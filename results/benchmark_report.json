@@ -1,0 +1,104 @@
+{
+  "splits": {
+    "train": {
+      "documents": 306,
+      "words": 1713909,
+      "mentions": 107997,
+      "mentions_method": 67464,
+      "mentions_task": 22335,
+      "mentions_metric": 10744,
+      "mentions_material": 7454
+    },
+    "dev": {
+      "documents": 66,
+      "words": 361953,
+      "mentions": 23365,
+      "mentions_method": 14717,
+      "mentions_task": 4835,
+      "mentions_metric": 2294,
+      "mentions_material": 1519
+    },
+    "test": {
+      "documents": 66,
+      "words": 411229,
+      "mentions": 25569,
+      "mentions_method": 16277,
+      "mentions_task": 5356,
+      "mentions_metric": 2294,
+      "mentions_material": 1642
+    }
+  },
+  "validation": {
+    "train": {
+      "relations": 1627,
+      "relations_with_unmentioned_entity": 1110
+    },
+    "dev": {
+      "relations": 251,
+      "relations_with_unmentioned_entity": 188
+    },
+    "test": {
+      "relations": 270,
+      "relations_with_unmentioned_entity": 156
+    }
+  },
+  "repeated_doc_ids": 0,
+  "near_duplicate_documents": [
+    {
+      "split_a": "train",
+      "doc_a": "16cd50316e41cbb1d9dfeafeb524b31654cef37a",
+      "split_b": "test",
+      "doc_b": "2f97ee95cad6a1f13596b108072b846c6f747d4e",
+      "overlap": 0.321
+    }
+  ],
+  "train_documents_excluded": [
+    "16cd50316e41cbb1d9dfeafeb524b31654cef37a"
+  ],
+  "short_documents_flagged": [
+    "1001c09821f6910b5b8038a3c5993456ba966946",
+    "121e30c48546e671dc5e16c694c5e69b392cf8fb"
+  ],
+  "clean_benchmark_documents": 435,
+  "floor_baseline": {
+    "method": "longest-match dictionary built from train",
+    "dev_micro_f1_by_threshold": {
+      "0.1": 0.4536,
+      "0.2": 0.4772,
+      "0.3": 0.4599,
+      "0.4": 0.4328,
+      "0.5": 0.4053,
+      "0.6": 0.3314,
+      "0.7": 0.2558
+    },
+    "chosen_threshold": 0.2,
+    "test": {
+      "Method": {
+        "precision": 0.5463,
+        "recall": 0.4422,
+        "f1": 0.4888
+      },
+      "Task": {
+        "precision": 0.473,
+        "recall": 0.3712,
+        "f1": 0.4159
+      },
+      "Metric": {
+        "precision": 0.5364,
+        "recall": 0.5658,
+        "f1": 0.5507
+      },
+      "Material": {
+        "precision": 0.4513,
+        "recall": 0.4038,
+        "f1": 0.4262
+      },
+      "macro_f1": 0.4704,
+      "micro": {
+        "precision": 0.5241,
+        "recall": 0.436,
+        "f1": 0.476
+      }
+    }
+  }
+}

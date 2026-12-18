@@ -1,0 +1,17 @@
+record_or_id,source,initial_keyword_hit,action,reason_for_exclusion_or_routing
+joss.02695,JOSS,solar (D08 candidate),routed_to_D09,Solar water heating is an energy engineering topic (D09), not astronomy (D08)
+joss.05195,JOSS,corpus (D01 candidate),routed_to_D04,Parser for music score files; "corpus" refers to music, not text - belongs in D04 Speech/Audio/Signal
+joss.03326,JOSS,signal/music (D01 candidate),routed_to_D04,Music signal processing, not text processing - belongs in D04 Speech/Audio/Signal
+joss.03434,JOSS,audio (D01 candidate),routed_to_D04,Audio and music synchronisation, not text processing - belongs in D04 Speech/Audio/Signal
+joss.03391,JOSS,transcription (D01 candidate),routed_to_D04,Automatic music transcription (audio) - belongs in D04 Speech/Audio/Signal
+joss.05213,JOSS,sequential (D01 candidate),routed_to_D04,Sequential music data, not natural language - belongs in D04 Speech/Audio/Signal
+joss.04303,JOSS,language map (D01 candidate),routed_to_D08,Mainly geospatial mapping of languages; belongs in D08 geospatial/earth
+joss.06244,JOSS,classification (D01 candidate),routed_to_D12,Sustainability classification tool; belongs in D12 social/policy/sustainability
+joss.01606,JOSS,quantum (D08 candidate),routed_to_D11,Cryptographic certificates; "quantum" is post-quantum security, not physics
+132 arXiv refs,arXiv-cited,ALL,excluded_from_inventory,No title in reference entry (logged in validation/arxiv_ids_without_title_excluded.csv)
+2 SciREX docs,SciREX,D03/D01,excluded_from_clean_manifest,Under min_1500_words gate (logged in benchmark/scirex/scirex_rejected_docs.csv)
+1 SciREX train doc,SciREX,D04,excluded_from_training,Near-duplicate 8-word overlap 0.321 with test doc 2f97ee95 (train leak guard)
+35 JOSS candidates,JOSS,ALL,excluded_from_gold_sample,PDF size >= 600 KB cap during 115-paper gold sampling (logged in benchmark/joss/joss_sampled_but_left_out.csv)
+10 JOSS records (5 pairs),JOSS,ALL,excluded_from_single_copy_corpus,Linked version pairs kept in results/joss_version_pairs_kept.csv to prevent duplicate tools
+20 arXiv records,arXiv-cited,ALL,removed_duplicate,Identical or >=94 fuzzy match to JOSS/SciREX records (logged in results/duplicates_removed_log.csv)
+1327 arXiv records,arXiv-cited/listing,ALL,metadata_only_no_pdf,Licence must be verified per paper on arXiv before storing/redistributing PDFs
