@@ -1,0 +1,210 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P351",
+ "doi": "10.21105/joss.07481",
+ "title": "constrained_manipulability: A ROS 2 library to Compute and Visualize Constrained Capacities for Robotic Manipulators",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.07481.pdf",
+ "pdf_sha256": "881f710c2f19908cb9a2e7872eb008a7b67060797ccefae6fad528e58533b6fc",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 436,
+   "doc_offset": 436,
+   "heading_end": 443,
+   "bbox": [
+    166.9,
+    301.4,
+    223.2,
+    315.3
+   ],
+   "section_end": 2809
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2809,
+   "doc_offset": 2809,
+   "heading_end": 2826,
+   "bbox": [
+    166.9,
+    698.4,
+    283.6,
+    712.3
+   ],
+   "section_end": 5755
+  },
+  {
+   "heading": "Polytope and Manipulator Model",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 183,
+   "doc_offset": 5755,
+   "heading_end": 5785,
+   "bbox": [
+    166.9,
+    504.8,
+    334.8,
+    516.4
+   ],
+   "section_end": 8999
+  },
+  {
+   "heading": "Block Diagram",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 1911,
+   "doc_offset": 8999,
+   "heading_end": 9012,
+   "bbox": [
+    166.9,
+    443.1,
+    242.8,
+    454.7
+   ],
+   "section_end": 10074
+  },
+  {
+   "heading": "Future Work",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 75,
+   "doc_offset": 10074,
+   "heading_end": 10085,
+   "bbox": [
+    166.9,
+    309.8,
+    244.1,
+    323.7
+   ],
+   "section_end": 10621
+  },
+  {
+   "heading": "Conflict of Interest",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 622,
+   "doc_offset": 10621,
+   "heading_end": 10641,
+   "bbox": [
+    166.9,
+    425.9,
+    282.3,
+    439.8
+   ],
+   "section_end": 10818
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 819,
+   "doc_offset": 10818,
+   "heading_end": 10834,
+   "bbox": [
+    166.9,
+    494.1,
+    281.3,
+    508.0
+   ],
+   "section_end": 11262
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1263,
+   "doc_offset": 11262,
+   "heading_end": 11272,
+   "bbox": [
+    166.9,
+    604.6,
+    231.8,
+    618.5
+   ],
+   "section_end": 14928
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3105,
+   "text": "constrained_manipulability: A ROS 2 library to\nCompute and Visualize Constrained Capacities for\nRobotic Manipulators\nMark Zolotas 1*¶, Philip Long 2*, Keerthi Sagar 3, and Taskin Padir 1,4\n\n1 Northeastern University, USA (at the time of this work) 2 Atlantic Technological University, Ireland 3\nIrish Manufacturing Research Limited, Mullingar, Ireland 4 Amazon Robotics, USA ¶ Corresponding\nauthor * These authors contributed equally.\n\nSummary\nThis paper presents constrained_manipulability, a C++ library to compute and visualize\na robot manipulator’s constrained motion capacities. Manipulability polytopes provide a\ngeometrical tool to evaluate the volume of free space surrounding the robotic arm when\nconsidering both environmental and intrinsic robot constraints, such as collisions and joint\nlimits, respectively. Moreover, the polytopes defined by these convex constraints represent\nfeasible configurations for the whole robot, that can be utilized in inverse kinematics (IK)\noptimization algorithms to produce collision-free motion trajectories.\nThe library is encapsulated in a Robot Operating System (ROS) package (Quigley et al.,\n2009). We include ROS 1 and ROS 2 (Macenski et al., 2022) implementations of the\ncore C++ library. The constrained_manipulability package also heavily depends on our\nrobot_collision_checking package (Zolotas et al., 2025), a ROS interface for collision\nchecking via the Flexible Collision Library (FCL) (Pan et al., 2012).\nThe main program of the constrained_manipulability package reads a Unified Robot\nDescription Format (URDF) kinematic chain from a user-defined root of the robot (e.g., the\nrobot’s base frame) to a tip (e.g., the end-effector or tool). Joint position and velocity limits\nare also read from the URDF, while a collision world is maintained to express environmental\nconstraints on the robot’s motion. A variety of collision objects can be added or removed\nusing common ROS message types, such as OctoMaps (Hornung et al., 2013), mesh files,\nor solid primitives. These joint limit and obstacle constraints are then stacked together to\ndefine different polytopes, such as the allowable motion polytope (Long et al., 2019) and the\nconstrained velocity polytope (Long & Padır, 2018).\nPolytopes computed by constrained_manipulability are published using ROS messages\nfrom the visualization_msgs::msg namespace. The primary type is MarkerArray, which\nutilizes Marker::TRIANGLE_LIST markers for facets and Marker::SPHERE_LIST markers for\nvertices. As a result, the manipulability polytopes calculated by our package for a given\nrobot manipulator can also be visualized using standard RViz (Kam et al., 2015) tools.\nAdditionally, the generated polytopes are published in vertex and hyperplane form, which is\neasily interpretable by third-party libraries.\n\nStatement of Need\nGenerating complex constraint geometries efficiently is a significant challenge for real-time\nrobot manipulation. For applications, like motion planning or remote teleoperation, being\nable to represent the space of obstacle-free allowable motion around an end-effector is vital.",
+   "margin_text": "DOI: 10.21105/joss.07481\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Chris Vernon\nReviewers:\n• @askuric\n• @JHartzer\n\nSubmitted: 15 August 2024\nPublished: 22 April 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3107,
+   "char_end": 5570,
+   "text": "Given such a representation a collision-free IK solution can be obtained to maximize the free\nspace of a robot moving in a constrained environment. Manipulability polytopes represent\nmanipulability capacities, e.g., the capacity for the robot to transmit velocities and forces from\nthe configuration space to the task space. The benefit of using convex polytopes is that they\ncapture exact velocity bounds, rather than the approximation provided by for example ellipsoids\n(Yoshikawa, 1984). While the aforementionned ellipsoids have been the dominant paradigm\ndue to historic computational constraints, more efficient polytope generation methods (Sagar\net al., 2023; Skuric et al., 2023) coupled with more computation availability has led to an\nincreased usage. Furthermore, since a polytope is defined by a set of inequality constraints,\nadditional constraints can be easily incorporated into existing polytopes, e.g., mobile robot\ntoppling constraints (Rasheed et al., 2018), friction cones (Caron et al., 2016), and maximum\ndanger values.\nThe constrained_manipulability ROS 2 package aims to fulfil this need for constrained robot\ncapacity calculation by supplying the robotics community with a fast C++ implementation\nthat computes various types of polytopes. These geometrical constructs can also be visualized\nfor workspace analysis or to guide an operator through the Cartesian motions available due to\njoint limits, kinematic constraints, and obstacles in the workspace, as illustrated in Figure 1.\nThe utility of these visualizations has proven advantageous in remote teleoperation scenarios\ninvolving virtual reality headsets (Zolotas et al., 2021). Moreover, the package interfaces\nwith the robot_collision_checking package (Zolotas et al., 2025) to perform distance and\ncollision checking between a robot manipulator and the environment.\nThere are currently few software libraries capable of computing robot manipulator capacities as\npolytopes while seamlessly interfacing with popular robotics middleware, such as ROS. Among\nthem, the one most similar to constrained_manipulability is pycapacity (Skuric et al.,\n2023), which is implemented in Python rather than C++. Unlike pycapacity, where velocity\nand force polytopes are solely computed based on the intrinsic constraints of a kinematic\nchain, our package accounts for additional constraints, such as positional joint limits and\nenvironmental obstacles, to represent the constrained motion space.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5572,
+   "char_end": 7086,
+   "text": "Figure 1: Collision-free path for a robot manipulator visualized as a trajectory of polytopes generated by\nmaximizing the volume of allowable motion around the robot’s end-effector.\n\nPolytope and Manipulator Model\nA polytope, 𝒫, can be represented as the convex hull of its vertex set, or as a volume bounded\nby a finite number of half-spaces, known as the 𝒱-representation and ℋ-representation, which\nare denoted as 𝒫𝑉 and 𝒫𝐻, respectively. Converting between the 𝒱 and ℋ representations\ncan be carried out in several ways, however the constrained_manipulability package uses\nthe double description method (Fukuda & Prodon, 1996).\nThe constrained_manipulability provides two types of polytope representations: 1. constrained motion polytopes, which modify the classic manipulability velocity polytope (Kokkinis\n& Paden, 1989) to include joint limits and capacity reductions due to nearby obstacles; and 2.\nallowable motion polytopes, which are a linearization of their constrained counterpart used\nto generate a measure of free space or allowable motion in which a robot can move while\nsatisfying all constraints.\nIn both cases, the polytope is constructed as follows. First, a system of linear inequalities is\nconstructed in joint space, for instance based on joint velocity limits:\n\n𝒬𝐻\n𝕀 𝑛\nq̇𝑚𝑎𝑥\n= [\n] q̇ ≤ [ −q̇𝑚𝑖𝑛 ] ,\n(1)\n−𝕀 𝑛\n\nwhere q̇𝑚𝑎𝑥 and q̇𝑚𝑖𝑛 are the robot’s maximum and minimum joint velocities. Using the\ndouble description method, an equivalent polytope in the 𝒱-representation (i.e., defined by its",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7088,
+   "char_end": 9997,
+   "text": "vertices) is written as:\n𝒬𝑉 = { q̇𝑣, 1 q̇𝑣, 2 … , q̇𝑣 𝑞 },\n(2)\nwhere q̇𝑣 𝑖 denotes the 𝑖𝑡ℎ vertex of the polytope 𝒬, given 𝑞 vertices in 𝑛-dimensional space. A\nCartesian polytope, denoted as ℳ𝒫, can then be obtained by transforming the vertices of\nEquation 2 to Cartesian space using the forward kinematics. ℳ𝒫’s vertex set representation\nof 𝑝 vertices in 3-dimensional space is given as:\nℳ𝒫𝑉 = { 𝜈𝑣, 1 … , 𝜈𝑣 𝑝 } = { J 𝑛 q̇𝑣, 1 … , J 𝑛 q̇𝑣 𝑝 },\n(3)\n\nwith 𝜈𝑣 𝑗 = J 𝑛 q̇𝑣 𝑗 and 𝑝 ≤ 𝑞. The convexity of a polytope is preserved under affine transformation, thus a bounded volume of ℳ𝒫 that represents the system’s manipulability can easily be\nobtained to serve as an exact indicator of robot performance.\nFor constrained motion polytopes, the following constraints are supported: joint velocity limits,\njoint velocity damping due to positional joint limits, and joint velocity damping due to obstacle\nproximity to the kinematic chain. For allowable motion polytopes the following constraints are\nsupported: positional joint limits, positional limits due to obstacle proximity to the kinematic\nchain, and linearization limits. Increasing the values of the linearization expands the free space\nvirtual fixture at a cost of reduced fidelity. Our implementation uses a scalar linearization\nlimit for all joints that can also be altered at run time, e.g., could be increased to enlarge the\nsolution or shrunk to guide the user towards a defined goal configuration, as defined in Eq. 20\nof Zolotas et al. (2021). Finally, in our implementation, we select at every instant the point\nalong each link nearest to all environmental obstacles. Hence, the system considers the set\nof instantaneous collision-free joint motion for each link along the robot’s kinematic chain,\nconsidering all surrounding obstacles.\nA more detailed formulation of the polytopes discussed here is available in Section II.B of Long\net al. (2019).\n\nBlock Diagram\nAny joint position and velocity limits are extracted from the robot’s URDF description via\nROS 2 parameter operations. Polytopes are calculated as described above using these limits\nand by obtaining the minimum distance from each link on the robot to objects in the collision\nworld. FCL (Pan et al., 2012) is required to compute these distances and is accessible via the\ninterface package: robot_collision_checking (Zolotas et al., 2025). Polytopes in Cartesian\nspace can then be returned from getter functions:\nPolytope getConstrainedAllowableMotionPolytope(\nconst sensor_msgs::msg::JointState& joint_state,\nbool show_polytope,\nEigen::MatrixXd& AHrep,\nEigen::VectorXd& bHrep,\nEigen::Vector3d& offset_position,\nconst std::vector<double>& color_pts,\nconst std::vector<double>& color_line);\n\nwhere AHrep and bHrep represent joint space polytope constraints.\nA diagram summarizing the constrained_manipulability package architecture and ROS 2\ncommunication flow is displayed in Figure 2.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9999,
+   "char_end": 11842,
+   "text": "Figure 2: Block diagram for the constrained_manipulability ROS 2 package.\n\nFuture Work\nThe constrained_manipulability package will continue to be maintained as a ROS 2 library\nfor computing and vizualizing a robot manipulator’s constrained capacities as polytopes.\nTo extend the widespread utility of this package, future work could also involve creating a\nstandalone library that is independent of ROS. For example, by creating Python bindings for\nthe core C++ library and its underlying algorithms. This would enable easier interfacing with\nother popular robotics software, such as Pinocchio (Carpentier et al., 2021).\n\nConflict of Interest\nThe authors declare that the research was conducted in the absence of any commercial or\nfinancial relationships that could be constructed as a potential conflict of interest.\n\nAcknowledgements\n\nMark Zolotas is currently at Toyota Research Institute (TRI), Cambridge, MA, USA. This\npaper describes work performed at Northeastern University and is not associated with TRI.\nTaskin Padir holds concurrent appointments as a Professor of Electrical and Computer Engineering at Northeastern University and as an Amazon Scholar. This paper describes work\nperformed at Northeastern University and is not associated with Amazon.\n\nReferences\n\nCaron, S., Pham, Q.-C., & Nakamura, Y. (2016). Zmp support areas for multicontact\nmobility under frictional constraints. IEEE Transactions on Robotics, 33(1), 67-80. https:\n//doi.org/10.1109/tro.2016.2623338\nCarpentier, J., Budhiraja, R., & Mansard, N. (2021, July). Proximal and Sparse Resolution of\nConstrained Dynamic Equations. Robotics: Science and Systems 2021. https://doi.org/10.\n15607/rss.2021.xvii.017\nFukuda, K., & Prodon, A. (1996). Double description method revisited. Combinatorics and\nComputer Science, 1120, 91. https://doi.org/10.1007/3-540-61576-8_77",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11844,
+   "char_end": 14928,
+   "text": "Hornung, A., Wurm, K. M., Bennewitz, M., Stachniss, C., & Burgard, W. (2013). OctoMap:\nAn efficient probabilistic 3D mapping framework based on octrees. Autonomous Robots,\n34, 189-206. https://doi.org/10.1007/s10514-012-9321-0\nKam, H. R., Lee, S.-H., Park, T., & Kim, C.-H. (2015). Rviz: A toolkit for real domain\ndata visualization. Telecommunication Systems, 60, 337-345. https://doi.org/10.1007/\ns11235-015-0034-5\nKokkinis, T., & Paden, B. (1989). Kinetostatic performance limits of cooperating robot\nmanipulators using force-velocity polytopes. Proceedings of the ASME Winter Annual\nMeeting, 151-155.\nLong, P., Keleştemur, T., Önol, A. Ö., & Padir, T. (2019). Optimization-based human-in-the-loop manipulation using joint space polytopes. International Conference on Robotics and\nAutomation, 204-210. https://doi.org/10.1109/ICRA.2019.8794071\nLong, P., & Padır, T. (2018). Evaluating robot manipulability in constrained environments\nby velocity polytope reduction. IEEE-RAS International Conference on Humanoid Robots,\n497-502. https://doi.org/10.1109/HUMANOIDS.2018.8624962\nMacenski, S., Foote, T., Gerkey, B., Lalancette, C., & Woodall, W. (2022). Robot operating\nsystem 2: Design, architecture, and uses in the wild. Science Robotics, 7(66), eabm6074.\nhttps://doi.org/10.1126/scirobotics.abm6074\nPan, J., Chitta, S., & Manocha, D. (2012). FCL: A general purpose library for collision and\nproximity queries. IEEE International Conference on Robotics and Automation, 3859-3866.\nhttps://doi.org/10.1109/ICRA.2012.6225337\nQuigley, M., Conley, K., Gerkey, B., Faust, J., Foote, T., Leibs, J., Wheeler, R., & Ng, A.\n(2009). ROS: An open-source robot operating system. ICRA Workshop on Open Source\nSoftware, 3.\nRasheed, T., Long, P., Marquez-Gamez, D., & Caro, S. (2018). Tension distribution algorithm\nfor planar mobile cable-driven parallel robots. Cable-Driven Parallel Robots: Proceedings\nof the Third International Conference on Cable-Driven Parallel Robots, 268-279. https:\n//doi.org/10.1007/978-3-319-61431-1_23\nSagar, K., Caro, S., Padır, T., & Long, P. (2023). Polytope-based continuous scalar performance\nmeasure with analytical gradient for effective robot manipulation. IEEE Robotics and\nAutomation Letters, 8(11), 7289-7296. https://doi.org/10.1109/LRA.2023.3313926\nSkuric, A., Padois, V., & Daney, D. (2023). Pycapacity: A real-time task-space capacity\ncalculation package for robotics and biomechanics. Journal of Open Source Software,\n8(89), 5670. https://doi.org/10.21105/joss.05670\nYoshikawa, T. (1984). Analysis and control of robot manipulators with redundancy. International Symposium on Robotics Research, 735-747.\nZolotas, M., Long, P., & Padir, T. (2025). Robot_collision_checking: A lightweight ROS\n2 interface to FCL (flexible collision library). Journal of Open Source Software, 10(105),\n7473. https://doi.org/10.21105/joss.07473\nZolotas, M., Wonsick, M., Long, P., & Padır, T. (2021). Motion Polytopes in Virtual Reality\nfor Shared Control in Remote Manipulation Applications. Frontiers in Robotics and AI, 8,\n286. https://doi.org/10.3389/frobt.2021.730433",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P498",
+ "doi": "10.21105/joss.01173",
+ "title": "NodeLab: A MATLAB package for meshfree node-generation and adaptive refinement",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.01173.pdf",
+ "pdf_sha256": "a2a0caeee9d60b04c71ebb82e3a60443276e959f0dbcb033912b9a99de2ad793",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 1,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 182,
+   "doc_offset": 182,
+   "heading_end": 189,
+   "bbox": [
+    166.9,
+    258.8,
+    228.2,
+    273.1
+   ],
+   "section_end": 2317
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2317,
+   "doc_offset": 2317,
+   "heading_end": 2327,
+   "bbox": [
+    166.9,
+    614.4,
+    237.6,
+    628.7
+   ],
+   "section_end": 2843
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2843,
+   "text": "NodeLab: A MATLAB package for meshfree\nnode-generation and adaptive refinement\n\nPankaj K Mishra1\n\n1 Department of Mathematics, Hong Kong Baptist University, Kowloon Tong, Hong Kong\n\nSummary\n\nMany real-world applications (like weather forecasting, tsunami modeling, geophysical imaging, and computational mechanics) require generating large number of nodes in arbitrary\ndomains as a vital step for meshfree numerical modeling.\nNodeLab is a simple MATLAB repository for node generation and adaptive refinement for\ntesting, and implementing various meshfree methods for solving PDEs in arbitrary 2D domains.\nThe core algorithm behind this package is the ‘node-placing’ approach (Fornberg & Flyer,\n2015) because of its simplicity, computational speed, and the quality of the distribution. The\n‘node-placing’ method has been used for creating an initial node-distribution in the boundingbox of the desired domain. A crucial decision in this context is how to represent the geometry\nof the domain. We compute the signed-distance field (SDF) for the domain geometry based\non a priori information about the domain, which is often used in mesh-generation for finite\nelement methods (Persson & Strang, 2004). This a priori information could be the geometry\ncreated using simple shapes, given as a function D(x; y) = 0, or some discrete set of seed\nnodes-later providing the flexibility to create the domain by manually digitizing the geometry.\nRefinement of the boundary nodes is done by formulating the problem in terms of differential\nequations that describe the path along the curve and interpolating through an ODE solver.\nThe node distribution in NodeLab can be refined non-uniformly by adapting the information\nprovided through ‘control-points’, which are an input from the user. ‘control-points’ provide\nspatial locations where the user needs relatively finer nodes.\nFuture developments in this package may include its extension to 3D and surfaces, an optional\ngraphical user interface, and improvements to adaptivity by using machine learning algorithms\nto decide the ‘control-points’. NodeLab is intended to be an open-source and collaborative\nproject, where developers and users could contribute to make (and keep) it state-of-the-art\nby incorporating the improvements as the research in this field grows with time.\n\nReferences\n\nFornberg, B., & Flyer, N. (2015). Fast generation of 2-D node distributions for mesh-free\nPDE discretizations. Computers & Mathematics with Applications, 69(7), 531-544. doi:10.\n1016/j.camwa.2015.01.009\nPersson, P.-O., & Strang, G. (2004). A simple mesh generator in MATLAB. SIAM Review,\n46(2), 329-345. doi:10.1137/s0036144503429121\n\nMishra, (2019). NodeLab: A MATLAB package for meshfree node-generation and adaptive refinement. Journal of Open Source Software, 1\n4(40), 1173. https://doi.org/10.21105/joss.01173",
+   "margin_text": "DOI: 10.21105/joss.01173\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 02 January 2019\nPublished: 15 August 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  }
+ ]
+}

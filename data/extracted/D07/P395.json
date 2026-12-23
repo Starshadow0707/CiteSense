@@ -1,0 +1,215 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P395",
+ "doi": "10.21105/joss.03539",
+ "title": "individual: An R package for individual-based epidemiological models",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.03539.pdf",
+ "pdf_sha256": "3b49a38d2e8967c54cd9106c51227fdcc186cab9e2a847e91e178dc4ea776f11",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 395,
+   "doc_offset": 395,
+   "heading_end": 402,
+   "bbox": [
+    166.9,
+    280.7,
+    228.2,
+    295.1
+   ],
+   "section_end": 1334
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1334,
+   "doc_offset": 1334,
+   "heading_end": 1351,
+   "bbox": [
+    166.9,
+    468.5,
+    289.7,
+    482.8
+   ],
+   "section_end": 3491
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 247,
+   "doc_offset": 3491,
+   "heading_end": 3509,
+   "bbox": [
+    166.9,
+    160.2,
+    279.2,
+    174.6
+   ],
+   "section_end": 3995
+  },
+  {
+   "heading": "General R packages",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 751,
+   "doc_offset": 3995,
+   "heading_end": 4013,
+   "bbox": [
+    166.9,
+    284.4,
+    256.7,
+    294.3
+   ],
+   "section_end": 4354
+  },
+  {
+   "heading": "Epidemiological R packages",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1110,
+   "doc_offset": 4354,
+   "heading_end": 4380,
+   "bbox": [
+    166.9,
+    376.1,
+    292.8,
+    386.1
+   ],
+   "section_end": 5317
+  },
+  {
+   "heading": "Design principles",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2073,
+   "doc_offset": 5317,
+   "heading_end": 5334,
+   "bbox": [
+    166.9,
+    578.8,
+    277.0,
+    593.1
+   ],
+   "section_end": 7759
+  },
+  {
+   "heading": "Licensing and availability",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 7759,
+   "heading_end": 7785,
+   "bbox": [
+    166.9,
+    100.2,
+    329.8,
+    114.5
+   ],
+   "section_end": 8174
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 415,
+   "doc_offset": 8174,
+   "heading_end": 8190,
+   "bbox": [
+    166.9,
+    216.2,
+    291.7,
+    230.6
+   ],
+   "section_end": 8428
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 669,
+   "doc_offset": 8428,
+   "heading_end": 8438,
+   "bbox": [
+    166.9,
+    308.4,
+    237.6,
+    322.8
+   ],
+   "section_end": 12406
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 159.0,
+   "char_start": 0,
+   "char_end": 3242,
+   "text": "individual: An R package for individual-based\nepidemiological models\n\nGiovanni D. Charles1 and Sean L. Wu2\n\n1 MRC Centre for Global Infectious Disease Analysis, Abdul Latif Jameel Institute for Disease and\nEmergency Analytics (J-IDEA), Imperial College London, London, UK. 2 Division of Epidemiology\nand Biostatistics, School of Public Health, University of California, Berkeley, CA 94720, USA\n\nSummary\n\nindividual is an R package which provides users a set of useful primitive elements for specifying individual-based models (IBMs), also called agent-based models (ABMs), with special\nattention to models for infectious disease epidemiology. Users build models by specifying\nvariables for each characteristic describing individuals in the simulated population using data\nstructures from the package. individual provides efficient methods for finding subsets of\nindividuals based on these variables, or cohorts. Cohorts can then be targeted for variable\nupdates or scheduled for events. Variable updates queued during a time step are executed at\nthe end of a discrete time step, and the code places no restrictions on how individuals are\nallowed to interact. These data structures are designed to provide an intuitive way for users\nto turn their conceptual model of a system into executable code, which is fast and memory\nefficient.\n\nStatement of need\n\nComplex stochastic models are crucial for many tasks in infectious disease epidemiology.\nSuch models can formalize theory, generate synthetic data, evaluate counterfactual scenarios,\nforecast trends, and be used for statistical inference (Ganyani et al., 2021). IBMs are a way to\ndesign disaggregated simulation models, usually contrasted with mathematical models, which\nmay model a density or concentration of individuals, or otherwise lump individuals with similar\nattributes together in some way (Shalizi, 2006). For modeling finite numbers of individuals\nwith significant between-individual heterogeneity and complex dynamics, IBMs are a natural\nmodeling choice when a representation using mathematical models would be cumbersome or\nimpossible (Willem et al., 2017). Even if an aggregated representation were feasible, there\nare many reasons why an individual-based representation is to be preferred. Synthetic data\nmay need to produce individual level outcomes, which aggregated models by their very nature\nare unable to provide (Tracy et al., 2018). Other complexities, such as when events occur\nafter a random delay whose distribution differs from a Markovian one, mean even aggregated\nmodels will need to store individual completion times, necessitating more complex simulation\nalgorithms and data structures; in such cases it is often more straightforward to adopt an\nindividual-based representation from the start.\nFor practical use, individual-based models need to balance comprehensibility and speed. A\nfast model whose code is only understood by the author can be difficult to use as a basis for\nscientific exploration, which necessarily requires the development of multiple models to test\nhypotheses or explore sensitivity to certain assumptions. On the other hand a clear yet slow\nmodel can be practically unusable for tasks such as uncertainty quantification or statistical",
+   "margin_text": "DOI: 10.21105/joss.03539\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mikkel Meyer Andersen\n\nReviewers:\n• @seabbs\n• @strengejacke\n• @SteRoe\n\nSubmitted: 16 June 2021\nPublished: 07 October 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3244,
+   "char_end": 6431,
+   "text": "inference. individual provides a toolkit for users to write models that is general enough\nto cover nearly all models of practical interest using simple, standardized code which is fast\nenough to be useful for computationally taxing applications.\n\nState of the field\n\nThere are many software libraries for epidemiological simulation, both in R and other programming languages. However, based on our review of existing software, no other library\nexists in the R language which provides users with a set of primitive elements for defining\nepidemiological models without imposing strong restrictions upon the type of model that may\nbe simulated (e.g.; compartmental, network, etc.), or limiting users to particular mathematical\nforms for model dynamics.\n\nGeneral R packages\n\nGeneric individual-based simulation packages in R include IBMPopSim (Giorgi et al., 2020),\nibm (Oliveros-Ramos, 2016) and ibmcraftr (Tun, 2016). IBMPopSim provides sophisticated\nsimulation algorithms, but requires users to input C++ code as a string which is then compiled,\nmaking it difficult to interface with the existing R ecosystem.\n\nEpidemiological R packages\n\nEpiModel (Jenness et al., 2018) allows the simulation of highly detailed discrete time models on\nnetworks, relying on the statnet (Krivitsky et al., 2003-2020) project for classes and algorithms.\nHowever due to its focus on directly transmitted diseases, individual may be more applicable\nto other epidemiological situations such as vector-borne diseases. In addition it does not offer\nan interface for compiled code.\nhybridModels (Marques et al., 2020), similarly provides tools for simulating epidemics on\ndynamic networks. However, it is fully implemented in R, limiting the scope for scale and\noptimisation.\nOther packages in R are more specialised or restrict the model’s transmission dynamics to\nspecific mathematical forms (e.g.; mass action). These include SimInf (Bauer et al., 2016),\nnosoi (Lequime et al., 2020), SPARSEMODr (Mihaljevic et al., 2021), EpiILMCT (Almutiry\n& Deardon, 2020) and EpiILM (Warriyar et al., 2020).\n\nDesign principles\n\nBecause in many epidemiological models the most important representation of state is a finite\nset of mutually exclusive values, such as the Susceptible, Infectious, Recovered classes from\nthe well-known SIR model (Allen, 2017), individual uses a bitset to store these data. At the\nR level users can call set operations (union, intersection, complement, symmetric difference,\nset difference) which are implemented as bitwise operations in the C++ source. This lets\nusers write clear, highly efficient code for updating their model, fully in R.\nIn contrast to other individual-based modeling software, where users focus on defining a\ntype for simulated individuals, in individual users instead define variables, one for each\ncharacteristic of the simulated population. Individual agents are defined by their their position\nin each bitset giving membership in a variable, or element in a vector of integers or floats.\nThis design is similar to a component system, a design pattern to help decouple complicated\ntypes (Nystrom, 2014). Because of this disaggregated representation of state, performing",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6433,
+   "char_end": 7757,
+   "text": "operations to find and schedule cohorts of individuals benefits from fast bitwise operators.\nThis state representation is (to our knowledge), novel for epidemiological simulation. While\nRizzi et al. (2018) proposed using a bitset to represent the state of each simulated individual,\nthe population was still stored as types in an array.\nindividual uses Rcpp (Eddelbuettel & François, 2011) to link to C++ source code, which\nunderlies the data structures exposed to the user. The API for individual uses R6 (Chang,\n2020) classes at the R level which users call to create, update, and query variables. indi\nvidual also provides a C++ header-only interface which advanced users can link to from\ntheir R package. Users can then write their own C++ code or benefit from other packages\nwith a compiled interface, significantly enhancing the extensibility of individual’s API,\nand documentation on interacting with individual’s C++ API is available in the package\ndocumentation.\nAfter a user has specified all the variables in their model, dynamics are specified by processes\nwhich run each time step, and events which can be scheduled to update specific cohorts in\nthe future. The simulation loop then executes processes, fires events and updates state on\neach discrete time step.\n\nFigure 1: A flow diagram for the simulation loop",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7759,
+   "char_end": 10579,
+   "text": "Licensing and availability\n\nindividual is licensed under the MIT License, with all source code stored at GitHub. Requests, suggestions, and bug reports are encouraged via filing an issue. A general guide on\nhow to contribute to individual is available at the package’s website. The automated test\ncoverage can be found at codecov.io. Example code can be found in the tutorial section of\nthe package documentation.\n\nAcknowledgements\n\nWe would like to thank Dr. Pete Winskill and Dr. Oliver Watson for their encouragement,\ntesting and contributions to the repository. And Dr. Richard Fitzjohn for his early technical\nfeedback and expert advice on R package development.\n\nReferences\n\nAllen, L. J. (2017). A primer on stochastic epidemic models: Formulation, numerical simulation, and analysis. Infectious Disease Modelling, 2(2), 128-142. https://doi.org/10.\n1016/j.idm.2017.03.001\nAlmutiry, W., & Deardon, R. (2020). EpiILMCT: Continuous time distance-based and\nnetwork-based individual level models for epidemics.\nhttps://CRAN.R-project.org/\npackage=EpiILMCT\nBauer, P., Engblom, S., & Widgren, S. (2016). Fast event-based epidemiological simulations\non national scales. The International Journal of High Performance Computing Applications, 30(4), 438-453. https://doi.org/10.1177/1094342016635723\nChang, W. (2020). R6: Encapsulated classes with reference semantics. https://CRAN.\nR-project.org/package=R6\nEddelbuettel, D., & François, R. (2011). Rcpp: Seamless R and C++ integration. Journal of\nStatistical Software, 40(8), 1-18. https://doi.org/10.18637/jss.v040.i08\nGanyani, T., Faes, C., & Hens, N. (2021). Simulation and analysis methods for stochastic\ncompartmental epidemic models. Annual Review of Statistics and Its Application, 8(1),\n69-88. https://doi.org/10.1146/annurev-statistics-061120-034438\nGiorgi, D., Kaakai, S., & Lemaire, V. (2020). IBMPopSim: Individual based model population\nsimulation. https://CRAN.R-project.org/package=IBMPopSim\nJenness, S. M., Goodreau, S. M., & Morris, M. (2018). EpiModel: An r package for mathematical modeling of infectious disease over networks. Journal of Statistical Software, 84.\nhttps://doi.org/10.18637/jss.v084.i08\nKrivitsky, P. N., Handcock, M. S., Hunter, D. R., Butts, C. T., Klumb, C., Goodreau, S. M.,\n& Morris, M. (2003-2020). Statnet: Software tools for the statistical modeling of network\ndata. Statnet Development Team. http://statnet.org\nLequime, S., Bastide, P., Dellicour, S., Lemey, P., & Baele, G. (2020). Nosoi: A stochastic agent-based transmission chain simulation framework in r. Methods in Ecology and\nEvolution, 11(8), 1002-1007. https://doi.org/10.1111/2041-210X.13422\nMarques, F. S., Grisi-Filho, J. H. H., Silva, J. C. R., Almeida, E. C., & Júnior, J. L. S.\n(2020). hybridModels: An R package for the stochastic simulation of disease spreading",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10581,
+   "char_end": 12406,
+   "text": "in dynamic networks. Journal of Statistical Software, 94(6), 1-32. https://doi.org/10.\n18637/jss.v094.i06\nMihaljevic, J. R., Borkovec, S., Ratnavale, S., Hocking, T. D., Banister, K. E., Eppinger, J.\nE., Hepp, C. M., & Doerry, E. (2021). SPARSEMODr: Rapid simulations of spatially\nexplicit and stochastic models of infectious disease. medRxiv. https://doi.org/10.1101/\n2021.05.13.21256216\nNystrom, R. (2014). Game programming patterns. Genever Benning.\nOliveros-Ramos, R. (2016). Ibm: Individual based models in r. https://CRAN.R-project.org/\npackage=ibm\nRizzi, R. L., Kaizer, W. L., Rizzi, C. B., Galante, G., & Coelho, F. C. (2018). Modeling\ndirect transmission diseases using parallel bitstring agent-based models. IEEE Transactions\non Computational Social Systems, 5(4), 1109-1120. https://doi.org/10.1109/tcss.2018.\n2871625\nShalizi, C. R. (2006).\nMethods and techniques of complex systems science:\nAn\noverview.\nComplex Systems Science in Biomedicine, 33-114.\nhttps://doi.org/10.\n1007/978-0-387-33532-2_2\nTracy, M., Cerdá, M., & Keyes, K. M. (2018). Agent-based modeling in public health:\nCurrent applications and future directions. Annual Review of Public Health, 39(1), 77-\n94. https://doi.org/10.1146/annurev-publhealth-040617-014317\nTun, S. T. T. (2016). Ibmcraftr: Toolkits to develop individual-based models in infectious\ndisease. https://CRAN.R-project.org/package=ibmcraftr\nWarriyar, V. K. V., Almutiry, W., & Deardon, R. (2020). EpiILM: Spatial and network based\nindividual level models for epidemics. https://CRAN.R-project.org/package=EpiILM\nWillem, L., Verelst, F., Bilcke, J., Hens, N., & Beutels, P. (2017).\nLessons from\na decade of individual-based models for infectious disease transmission:\nA systematic review (2006-2015).\nBMC Infectious Diseases, 17(1), 1-16.\nhttps:\n//doi.org/10.1186/s12879-017-2699-8",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P453",
+ "doi": "10.21105/joss.02781",
+ "title": "climpred: Verification of weather and climate forecasts",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.02781.pdf",
+ "pdf_sha256": "99f28213dfed8de5d5a9ff7d82f23a072c6586f70e5c4dad406a7226c9cabee7",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 388,
+   "doc_offset": 388,
+   "heading_end": 395,
+   "bbox": [
+    166.9,
+    269.8,
+    228.2,
+    284.1
+   ],
+   "section_end": 2028
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2028,
+   "doc_offset": 2028,
+   "heading_end": 2045,
+   "bbox": [
+    166.9,
+    565.1,
+    293.0,
+    579.4
+   ],
+   "section_end": 3481
+  },
+  {
+   "heading": "Prediction Simulation Types",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 699,
+   "doc_offset": 3481,
+   "heading_end": 3508,
+   "bbox": [
+    166.9,
+    239.5,
+    352.1,
+    253.8
+   ],
+   "section_end": 5194
+  },
+  {
+   "heading": "Climpred Classes and Object-Oriented Verification",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2412,
+   "doc_offset": 5194,
+   "heading_end": 5243,
+   "bbox": [
+    166.9,
+    528.1,
+    497.2,
+    542.5
+   ],
+   "section_end": 8295
+  },
+  {
+   "heading": "Use in Academic Literature",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2081,
+   "doc_offset": 8295,
+   "heading_end": 8321,
+   "bbox": [
+    166.9,
+    552.3,
+    346.4,
+    566.6
+   ],
+   "section_end": 8823
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2609,
+   "doc_offset": 8823,
+   "heading_end": 8839,
+   "bbox": [
+    166.9,
+    680.2,
+    291.7,
+    694.5
+   ],
+   "section_end": 9165
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 9165,
+   "heading_end": 9175,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 15222
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2780,
+   "text": "climpred: Verification of weather and climate forecasts\n\nRiley X. Brady1 and Aaron Spring2, 3\n\n1 Department of Atmospheric and Oceanic Sciences and Institute of Arctic and Alpine Research,\nUniversity of Colorado Boulder, Boulder, Colorado USA 2 Max Planck Institute for Meteorology,\nHamburg, Germany 3 International Max Planck Research School on Earth System Modelling,\nHamburg, Germany\n\nSummary\n\nPredicting extreme events and variations in weather and climate provides crucial information\nfor economic, social, and environmental decision-making (Merryfield et al., 2020). However,\nquantifying prediction skill for multi-dimensional geospatial model output is computationally\nexpensive and a difficult coding challenge. The large datasets (order gigabytes to terabytes)\nrequire parallel and out-of-memory computing to be analyzed efficiently. Further, aligning the\nmany forecast initializations with differing observational products is a straight-forward, but\nexhausting and error-prone exercise for researchers.\nTo simplify and standardize forecast verification across scales from hourly weather to decadal\nclimate forecasts, we built climpred: a community-driven python package for computationally\nefficient and methodologically consistent verification of ensemble prediction models. The code\nbase is maintained through open-source development. It leverages xarray (Hoyer & Hamman,\n2017) to anticipate core prediction ensemble dimensions (ensemble member, initialization\ndate and lead time) and dask (Dask Development Team, 2016; Rocklin, 2015) to perform\nout-of-memory and parallelized computations on large datasets.\nclimpred aims to offer a comprehensive set of analysis tools for assessing the quality of\ndynamical forecasts relative to verification products (e.g., observations, reanalysis products,\ncontrol simulations). The package includes a suite of deterministic and probabilistic verification metrics that are constantly expanded by the community and are generally organized in\nour companion package, xskillscore.\n\nStatement of Need\n\nWhile other climate verification packages exist (e.g., s2dverification (Manubens et al.,\n2018) written in R and MurCSS (Illing et al., 2014) written with python-based CDO-bindings\n(Schulzweida, 2019)), climpred is unique for many reasons.\n\n1. climpred spans broad temporal scales of prediction, supporting the weather,\nsubseasonal-to-seasonal (S2S), and seasonal-to-decadal (S2D) communities.\n\n2. climpred is highly modular and supports the research process from end-to-end, from\nloading in model output, to interactive pre-processing and analysis, to visualization.\n\n3. climpred supports dask (Dask Development Team, 2016; Rocklin, 2015) and thus\nworks across all computational scales, from personal laptops to supercomputers (HPC).",
+   "margin_text": "DOI: 10.21105/joss.02781\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: David Hagan\nReviewers:\n• @neerajdhanraj\n• @samjsilva91\n\nSubmitted: 16 October 2020\nPublished: 02 March 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2782,
+   "char_end": 6212,
+   "text": "4. Flexibility and scaling leads to verification of global 5° x 5° resolution climate predictions\nin 8 seconds, compared to the 8 minutes required by MurCSS. However, note that\nclimpred modularizes its workflow such that the verification step is performed on\nalready pre-processed output, while MurCSS uses a more rigid framework that always\nrequired pre-processing. This time scale of seconds allows for a truly interactive analysis\nexperience.\n\n5. climpred is part of the wider scientific python community, pangeo (Abernathey et al.,\n2017; Eynard-Bontemps et al., 2019). A wide adoption of climpred could standardize\nprediction model evaluation and make verification reproducible (Irving, 2015).\n\nPrediction Simulation Types\n\nWeather and climate modeling institutions typically run so-called “hindcasts,” where dynamical\nmodels are retrospectively initialized from many past observed climate states (Meehl et al.,\n2009). Initializations are then slightly perturbed to generate an ensemble of forecasts that\ndiverge solely due to their sensitive dependence on initial conditions (Lorenz, 1963). Hindcasts\nare evaluated by using some statistical metric to score their performance against historical\nobservations. “Skill” is established by comparing these results to the performance of some\n“reference” forecast (Jolliffe & Stephenson (2012); e.g., a persistence forecast). The main\nassumption is that the skill established relative to the past will propagate to forecasts of the\nfuture.\nA more idealized approach is the so-called “perfect-model” framework, which is ideal for\ninvestigating processes leading to potentially exploitable predictability (Bushuk et al., 2018;\nGriffies & Bryan, 1997; Séférian et al., 2018; Spring & Ilyina, 2020). Ensemble members are\nspun off an individual model (by slightly perturbing its state) to predict its own evolution.\nThis avoids initialization shocks (Kröger et al., 2017), since the framework is self-contained.\nHowever, it cannot predict the real world. The perfect-model setup rather estimates the\ntheoretical upper limit timescale after which the value of dynamical initialization is lost due\nto chaos in the Earth system, assuming that the model perfectly replicates the dynamics of\nthe real world. Skill quantification is accomplished by considering one ensemble member as\nthe verification data and the remaining members as the forecasts (Griffies & Bryan, 1997).\n\nClimpred Classes and Object-Oriented Verification\n\nclimpred supports both prediction system formats, offering HindcastEnsemble and Perfec\ntModelEnsemble objects. HindcastEnsemble is instantiated with an initialized hindcast\nensemble dataset and requires an observational dataset against which to verify. Perfect\nModelEnsemble is instantiated with an initialized perfect-model ensemble dataset and\nalso accepts a control dataset against which to evaluate forecasts. Both objects can also\ntrack an uninitialized dataset, which represents a historical simulation that evolves solely\ndue to random internal climate variability or can be used to isolate the influence of external\nforcing (e.g., Kay et al., 2014).\nAssessing skill for PredictionEnsemble objects (the parent class to HindcastEnsemble and\nPerfectModelEnsemble) is standardized into a one-liner:\n\nPredictionEnsemble.verify(\n# Score forecast using the Anomaly Correlation Coefficient.\nmetric='acc',\n# Compare the ensemble mean to observations.\ncomparison='e2o',",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6214,
+   "char_end": 9163,
+   "text": "# Keep the same set of initializations at each lead time.\nalignment='same_inits',\n# Reduce the verification over the initialization dimension.\ndim='init',\n# Score performance of a persistence forecast as well.\nreference='persistence',\n)\n\nEach keyword argument allows flexibility from the user’s end-one can select from a library\nof metrics, comparison types, alignment strategies, dimensional reductions, and reference\nforecasts. The most unique feature to climpred, however, is the ability for users to choose\nthe alignment strategy to pair initialization dates with verification dates over numerous lead\ntimes. In other words, initialization dates need to be converted to target forecast dates by\nshifting them using the lead time coordinate. This is tedious, since one must remedy disparities\nin calendar types between the model and observations and account for the time span of or\ngaps in observations relative to the time span of the model.\nThere is seemingly no unified approach to how hindcast initialization dates are aligned with\nobservational dates in the academic literature. The authors of climpred thus identified three\ntechniques, which can be selected by the user:\n\n1. Maximize the degrees of freedom by selecting all initialization dates that verify with the\navailable observations at each lead. In turn, initializations and verification dates are not\nheld constant for each lead.\n\n2. Use the identical set of initializations that can verify over the given observational window\nat all leads. However, the verification dates change at each lead.\n\n3. Use the identical verification window at each lead, while allowing the set of initializations\nused at each lead to change.\n\nThese strategies are shown graphically and explained in more detail in the documentation.\nNote that climpred offers extensive analysis functionality in addition to forecast verification,\nsuch as spatiotemporal smoothing (Goddard et al., 2013), bias removal (Boer et al., 2016),\nsignificance testing (Boer et al., 2016; DelSole & Tippett, 2016; Goddard et al., 2013), and\na graphics library.\n\nUse in Academic Literature\n\nclimpred has been used to drive analysis in three academic papers so far. Brady et al.\n(2020) used the HindcastEnsemble class to highlight multi-year predictability of ocean\nacidification in the California Current; Spring & Ilyina (2020) and Spring et al. (2021) used\nthe PerfectModelEnsemble class to highlight predictability horizons in the global carbon\ncycle; and Krumhardt et al. (2020) used the HindcastEnsemble class to illuminate multiyear predictability in marine Net Primary Productivity.\n\nAcknowledgements\n\nWe thank Andrew Huang for early stage refactoring and continued feedback on climpred.\nWe also thank Kathy Pegion for pioneering the seasonal, monthly, and subseasonal time\nresolutions. Thanks in addition to Ray Bell for initiating and maintaining xskillscore,\nwhich serves to host the majority of metrics used in climpred.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9165,
+   "char_end": 12560,
+   "text": "References\n\nAbernathey, R., Paul, K., Hamman, J., Rocklin, M., Lepore, C., Tippett, M., Henderson,\nN., Seager, R., May, R., & Del Vento, D. (2017). Pangeo NSF Earthcube Proposal.\nhttps://doi.org/gh3ts4\nBoer, G. J., Smith, D. M., Cassou, C., Doblas-Reyes, F., Danabasoglu, G., Kirtman, B.,\nKushnir, Y., Kimoto, M., Meehl, G. A., Msadek, R., Mueller, W. A., Taylor, K. E.,\nZwiers, F., Rixen, M., Ruprich-Robert, Y., & Eade, R. (2016). The Decadal Climate\nPrediction Project (DCPP) contribution to CMIP6. Geosci. Model Dev., 9(10), 3751-\n3777. https://doi.org/f89qdf\nBrady, R. X., Lovenduski, N. S., Yeager, S. G., Long, M. C., & Lindsay, K. (2020). Skillful\nmultiyear predictions of ocean acidification in the California Current System. Nature\nCommunications, 11(1), 1-9. https://doi.org/ggtpks\nBushuk, M., Msadek, R., Winton, M., Vecchi, G., Yang, X., Rosati, A., & Gudgel, R. (2018).\nRegional Arctic seaice prediction: Potential versus operational seasonal forecast skill. Climate Dynamics. https://doi.org/gd7hfq\nDask Development Team. (2016). Dask: Library for dynamic task scheduling. https://dask.\norg\nDelSole, T., & Tippett, M. K. (2016). Forecast comparison based on random walks. Monthly\nWeather Review, 144(2), 615-626. https://doi.org/f782pf\nEynard-Bontemps, G., Abernathey, R., Hamman, J., Ponte, A., & Willi, R. (2019). The\nPangeo big data ecosystem and its use at CNES [Proceedings paper]. https://doi.org/10.\n2760/848593\nGoddard, L., Kumar, A., Solomon, A., Smith, D., Boer, G., Gonzalez, P., Kharin, V., Merryfield, W., Deser, C., Mason, S. J., Kirtman, B. P., Msadek, R., Sutton, R., Hawkins,\nE., Fricker, T., Hegerl, G., Ferro, C. a. T., Stephenson, D. B., Meehl, G. A., … Delworth,\nT. (2013). A verification framework for interannual-to-decadal predictions experiments.\nClimate Dynamics, 40(1-2), 245-272. https://doi.org/f4jjvf\nGriffies, S. M., & Bryan, K. (1997). Predictability of North Atlantic multidecadal climate\nvariability. Science, 275(5297), 181-184. https://doi.org/dp65gs\nHoyer, S., & Hamman, J. (2017). Xarray: N-D labeled arrays and datasets in python. Journal\nof Open Research Software, 5(1). https://doi.org/gdqdmw\nIlling, S., Kadow, C., Oliver, K., & Cubasch, U. (2014). MurCSS: A tool for standardized\nevaluation of decadal hindcast systems. Journal of Open Research Software, 2(1), e24.\nhttps://doi.org/gfxr7x\nIrving, D. (2015). A Minimum Standard for Publishing Computational Results in the Weather\nand Climate Sciences. Bulletin of the American Meteorological Society, 97(7), 1149-1158.\nhttps://doi.org/gf4wzh\nJolliffe, I. T., & Stephenson, D. B. (2012). Forecast verification: A practitioner’s guide in\natmospheric science. John Wiley & Sons.\nKay, J. E., Deser, C., Phillips, A., Mai, A., Hannay, C., Strand, G., Arblaster, J. M., Bates, S.\nC., Danabasoglu, G., Edwards, J., Holland, M., Kushner, P., Lamarque, J.-F., Lawrence,\nD., Lindsay, K., Middleton, A., Munoz, E., Neale, R., Oleson, K., … Vertenstein, M. (2014).\nThe Community Earth System Model (CESM) large ensemble project: A community resource for studying climate change in the presence of internal climate variability. Bulletin\nof the American Meteorological Society, 96(8), 1333-1349. https://doi.org/f7r9st\nKröger, J., Pohlmann, H., Sienz, F., Marotzke, J., Baehr, J., Köhl, A., Modali, K., Polkova,\nI., Stammer, D., Vamborg, F. S. E., & Müller, W. A. (2017). Full-field initialized decadal",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12562,
+   "char_end": 15222,
+   "text": "predictions with the MPI earth system model: An initial shock in the North Atlantic.\nClimate Dynamics. https://doi.org/gdsnf8\nKrumhardt, K. M., Lovenduski, N. S., Long, M. C., Luo, J. Y., Lindsay, K., Yeager, S.,\n& Harrison, C. (2020). Potential predictability of net primary production in the ocean.\nGlobal Biogeochemical Cycles, 34(6), e2020GB006531. https://doi.org/gg9ss8\nLorenz, E. N. (1963). Deterministic nonperiodic flow. Journal of the Atmospheric Sciences, 20(2), 130-141. https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%\n3E2.0.CO;2\nManubens, N., Caron, L.-P., Hunter, A., Bellprat, O., Exarchou, E., Fučkar, N. S., Garcia-\nSerrano, J., Massonnet, F., Ménégoz, M., Sicardi, V., Batté, L., Prodhomme, C., Torralba,\nV., Cortesi, N., Mula-Valls, O., Serradell, K., Guemas, V., & Doblas-Reyes, F. J. (2018).\nAn R package for climate forecast verification. Environmental Modelling & Software, 103,\n29-42. https://doi.org/gc9wzk\nMeehl, G. A., Goddard, L., Murphy, J., Stouffer, R. J., Boer, G., Danabasoglu, G., Dixon,\nK., Giorgetta, M. A., Greene, A. M., Hawkins, E., Hegerl, G., Karoly, D., Keenlyside,\nN., Kimoto, M., Kirtman, B., Navarra, A., Pulwarty, R., Smith, D., Stammer, D., &\nStockdale, T. (2009). Decadal prediction: Can it be skillful? Bulletin of the American\nMeteorological Society, 90(10), 1467-1486. https://doi.org/dpsjbp\nMerryfield, W. J., Baehr, J., Batté, L., Becker, E. J., Butler, A. H., Coelho, C. A. S.,\nDanabasoglu, G., Dirmeyer, P. A., Doblas-Reyes, F. J., Domeisen, D. I. V., Ferranti, L.,\nIlynia, T., Kumar, A., Müller, W. A., Rixen, M., Robertson, A. W., Smith, D. M., Takaya,\nY., Tuma, M., … Yeager, S. (2020). Current and Emerging Developments in Subseasonal\nto Decadal Prediction. Bulletin of the American Meteorological Society, 101(6), E869-\nE896. https://doi.org/ggvcqv\nRocklin, M. (2015). Dask: Parallel Computation with Blocked algorithms and Task Scheduling. Python in Science Conference, 126-132. https://doi.org/gfz6s5\nSchulzweida, U. (2019). CDO: Climate Data Operators. https://doi.org/10.5281/zenodo.\n2558193\nSéférian, R., Berthet, S., & Chevallier, M. (2018). Assessing the decadal predictability of land\nand ocean carbon uptake. Geophysical Research Letters. https://doi.org/gdb424\nSpring, A., Dunkl, I., Li, H., Brovkin, V., & Ilyina, T. (2021). Trivial improvements of\npredictive skill due to direct reconstruction of global carbon cycle. Earth System Dynamics\nDiscussions, 1-36. https://doi.org/gh3tn3\nSpring, A., & Ilyina, T. (2020). Predictability horizons in the global carbon cycle inferred\nfrom a perfect-model framework. Geophysical Research Letters, 47(9), e2019GL085311.\nhttps://doi.org/ggtbv2",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P137",
+ "doi": "10.21105/joss.01488",
+ "title": "Delira: A High-Level Framework for Deep Learning in Medical Image Analysis",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.01488.pdf",
+ "pdf_sha256": "52b249bacd8a343b602e310e7deabbc71d8c5da1b124fb43a10af34bbb558453",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 248,
+   "doc_offset": 248,
+   "heading_end": 255,
+   "bbox": [
+    166.9,
+    263.5,
+    228.2,
+    277.8
+   ],
+   "section_end": 2627
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2627,
+   "doc_offset": 2627,
+   "heading_end": 2637,
+   "bbox": [
+    166.9,
+    692.2,
+    237.6,
+    706.5
+   ],
+   "section_end": 3555
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2879,
+   "text": "Delira: A High-Level Framework for Deep Learning in\nMedical Image Analysis\nChristoph Haarburger1, Justus Schock1, Michael Baumgartner1, Oliver\nRippel1, and Dorit Merhof1\n\n1 Institute of Imaging and Computer Vision, RWTH Aachen University, Germany\n\nSummary\n\nMedical image analysis research using deep neural networks often involves the development\nof problem-specific network architectures and the evaluation of models on several datasets.\nContemporary deep learning frameworks such as PyTorch (Paszke et al., 2017) and Tensorflow\n(Abadi et al., 2016), however, operate on a low level, such that for comparing different models\non several datasets, a lot of boilerplate code is necessary. So far, this boilerplate code is\noften copied and pasted for new projects and experiments. Reference implementations of new\nmethods may be implemented in either PyTorch or Tensorflow, leading to a lot of friction when\ncomparing two methods that are implemented in different low-level frameworks. Moreover,\ndata augmentation for 3D medical images such as from computed tomography or magnetic\nresonance images is not natively supported by many low-level frameworks. As a result, stand\nalone data augmentation solutions are often applied (MIC-DKFZ, 2019).\nIn order to integrate high level functionalities such as logging, data structures for image\ndatasets, data augmentation, trainer classes and model save and load functionality in a way\nthat is agnostic with respect to the low-level framework, we developed Delira (Deep Learning\nin Radiology).\nDelira sonsists of serveral subpackages and modules that are structured into data_loading,\nio, logging, models, training and utils. This modular structure enables the reuse of\ndatasets and data loading pipelines across different models. Moreover, reference models for\nclassification, segmentation and data synthesis problems using generative adversarial networks\n(Goodfellow et al., 2014) are provided in the models subpackage.\nThe actual training is carried out using a NetworkTrainer class that implements the actual\ntraining routine given a dataset and model. An Experiment class runs the training using\nNetworkTrainer, e.g. in a cross validation scheme. A quick tutorial showing how the most\nimportant data structures interact with each other and HTML documentation is provided at\nhttps://delira.readthedocs.io/en/master/classification_pytorch.html.\nCurrently, PyTorch and Tensorflow backends are supported and tested. Adding more backends\nis easily possible if needed.\nDelira is released under BSD Clause-2 license. The source code can be found at https:\n//github.com/justusschock/delira.\n\nReferences\n\nAbadi, M., Barham, P., Chen, J., Chen, Z., Davis, A., Dean, J., Devin, M., et al. (2016). Tensorflow: A system for large-scale machine learning. In 12th USENIX symposium on operating\nsystems design and implementation OSDI 16) (pp. 265-283).",
+   "margin_text": "DOI: 10.21105/joss.01488\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 27 May 2019\nPublished: 17 June 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2881,
+   "char_end": 3555,
+   "text": "Goodfellow, I., Pouget-Abadie, J., Mirza, M., Xu, B., Warde-Farley, D., Ozair, S., Courville,\nA., et al. (2014). Generative adversarial nets. In Z. Ghahramani, M. Welling, C. Cortes, N.\nD. Lawrence, & K. Q. Weinberger (Eds.), Advances in neural information processing systems\n27 (pp. 2672-2680). Curran Associates, Inc. Retrieved from http://papers.nips.cc/paper/\n5423-generative-adversarial-nets.pdf\nMIC-DKFZ. (2019). Batchgenerators. Retrieved May 17, 2019, from https://github.com/\nMIC-DKFZ/batchgenerators\nPaszke, A., Gross, S., Chintala, S., Chanan, G., Yang, E., DeVito, Z., Lin, Z., et al. (2017).\nAutomatic differentiation in pytorch. In NIPS 2017 autodiff workshop.",
+   "margin_text": ""
+  }
+ ]
+}

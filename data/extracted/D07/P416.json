@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P416",
+ "doi": "10.21105/joss.08038",
+ "title": "PyDrugLogics: A Python Package for Predicting Drug Synergies Using Boolean Models",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.08038.pdf",
+ "pdf_sha256": "cd3312af6d486ff75595ffed48795cca61213cc290d7f4b775724a57f611dbc7",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 357,
+   "doc_offset": 357,
+   "heading_end": 364,
+   "bbox": [
+    166.9,
+    286.1,
+    223.2,
+    300.0
+   ],
+   "section_end": 1310
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1310,
+   "doc_offset": 1310,
+   "heading_end": 1327,
+   "bbox": [
+    166.9,
+    479.8,
+    283.6,
+    493.7
+   ],
+   "section_end": 5614
+  },
+  {
+   "heading": "Brief Overview",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2504,
+   "doc_offset": 5614,
+   "heading_end": 5628,
+   "bbox": [
+    166.9,
+    497.0,
+    256.8,
+    510.9
+   ],
+   "section_end": 7395
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 143,
+   "doc_offset": 7395,
+   "heading_end": 7411,
+   "bbox": [
+    166.9,
+    144.3,
+    281.3,
+    158.2
+   ],
+   "section_end": 7803
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 551,
+   "doc_offset": 7803,
+   "heading_end": 7813,
+   "bbox": [
+    166.9,
+    314.1,
+    231.8,
+    328.0
+   ],
+   "section_end": 11780
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3108,
+   "text": "PyDrugLogics: A Python Package for Predicting Drug\nSynergies Using Boolean Models\n\nLaura Szekeres 1, Åsmund Flobak 2, and John Zobolas 1\n\n1 Department of Cancer Genetics, Institute for Cancer Research, Oslo University Hospital, Oslo,\nNorway\n2 Department of Clinical and Molecular Medicine, Norwegian University of Science and\nTechnology, Trondheim, Norway\n\nSummary\nFor complex diseases such as cancer, combined drug therapies can enhance the efficacy of\npersonalized treatment and minimize side effects (Jin et al., 2023). Combined drug therapies\nmay have a stronger effect than single-drug treatments, a concept referred to as synergy\n(Berenbaum, 1989). However, finding synergistic drug combinations is a challenging area of\nmodern medicine. The vast number of possible drug combinations, even for small sets of\ndrugs, makes it a complex problem due to the combinatorial growth in possibilities. This fact\nnecessitates longer testing time in the laboratory experiments and a significant amount of\nexperimental costs.\nPyDrugLogics is a Python package that generates optimized Boolean models that represent a\nbiological system and performs in-silico perturbations of these models to predict synergistic\ndrug combinations. The implemented method is derived from the pipeline published by Flobak\net al. (2023).\n\nStatement of Need\nLogical modeling is a powerful tool that can be used to reduce the costs of identifying synergistic\ndrug combinations. By formalizing biological networks into logical models, we are able to\nsimulate the behaviour of large-scale signaling networks and predict responses to perturbations\n(Eduati et al. (2020), Niederdorfer et al. (2020), Béal et al. (2021)).\nWithin this approach, the modeling process constructs a Boolean network to simulate the\nbiological system, such as a cancer cell, and identify stable states that reflect the system’s\nlong-term behaviour. During the optimization process, the network’s rules and topology are\nsystematically adjusted to match the experimental steady states (e.g., protein activities).\nMultiple Boolean models are generated from this calibration process. This model ensemble\nis used to simulate the in-silico effects of drug perturbations and predict synergy scores for\neach combination. These predicted synergy scores are validated using experimentally measured\noutcomes, ensuring their predictive accuracy.\nSeveral previous tools have addressed the challenges of modeling biological networks with\nlogical modeling approaches. For instance, CellNOptR (Terfve et al., 2012) trains protein\nsignaling networks to experimental data using multiple logic formalisms. In contrast, our tool\nfocuses on optimizing Boolean models for predicting synergy scores. Another pipeline that was\nintroduced in Dorier et al. (2016) uses Boolean models and a genetic algorithm for network\nconstruction and perturbation analysis, focusing on attractor identification and implemented\nas a command-line tool. PyDrugLogics builds on similar principles by leveraging advanced\ncomputational libraries such as MPBNs (Chatain et al., 2018) and PyBoolNet (Klarner et al.,",
+   "margin_text": "DOI: 10.21105/joss.08038\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Abhishek Tiwari\nReviewers:\n• @BobAubouin\n• @clreda\n\nSubmitted: 19 December 2024\nPublished: 04 October 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3110,
+   "char_end": 7250,
+   "text": "2017) to calculate stable states and trap spaces, with the added benefit of a Python-based\nimplementation.\nThe DrugLogics software pipeline was an important step forward for simulating biological networks with logical models and predicting synergy scores (Zobolas, 2020). Originally, structured\nas three separate Java packages, it preserved modular clarity. The Java implementation was\nwell-designed and robust; nevertheless, the Java and Maven environment presented challenges\nin terms of maintainability, installation, and integrability with other community tools (Naldi et\nal., 2018).\nNoticing these limitations, PyDrugLogics provides a practical solution that not only retains\nthe core functionality of the Java-based pipelines, but also significantly boosts it by reducing the code complexity, improving the execution time, and introducing new features that\nexpand its capabilities. By unifying the functionality of the three Java packages into a single\nPython package, PyDrugLogics simplifies the installation and software maintenance. Example\nimprovements include the use of a standardized format, BoolNet (Müssel et al., 2010), for\nloading the models, as well as visualization options (e.g., precision-recall (PR) and receiver\noperating characteristic (ROC) curves) and statistical analyses (e.g., repeated subsampling of\nthe ensemble Boolean models) for robust evaluation of prediction performance. Additional\nexamples and comparisons of the Python and Java pipelines are available on the project wiki\n(Szekeres, 2025). PyDrugLogics provides an easy-to-use, flexible, and up-to-date solution for\nsimulating Boolean networks and predicting synergistic drug combinations for the prioritization\nof follow-up lab experiments.\nThere has been a growing focus on developing tools that prioritize accessibility, reproducibility,\nand seamless integration in the logical modeling community. In particular, the CoLoMoTo\nInteractive Notebook aims to simplify integration and enables faster collaboration (Naldi et\nal., 2018). PyDrugLogics adopts this approach by integrating into the CoLoMoTo Docker,\nenabling compatibility with other tools so that researchers can combine methodologies and\nshare results more effectively. The comprehensive documentation for PyDrugLogics is provided\non the package website (Szekeres, 2024a), along with a detailed tutorial (Szekeres, 2024b).\nThe package is available on PyPI (Szekeres, 2024c), offering a simple installation process and\nintegration into Python workflows.\n\nBrief Overview\nThe PyDrugLogics pipeline involves two main stages: calibration and prediction.\nThe calibration (train) function is responsible for loading a Boolean model for a particular\nbiological system (e.g., a cancer cell) or the interactions for automatically constructing such a\nmodel. The next step is the optimization process that uses the PyGAD Genetic Algorithm\n(Gad, 2023) for finding the best set of Boolean models that fit the training data (e.g., protein\nmeasurements of the cancerous cell). The optimization process changes the model’s operators\nand topology to ensure its behaviour fits the training data.\nIn the prediction (predict) function, the calibrated models are used to perform in-silico\nperturbations to simulate the effect of various drug treatments and their combinations. The\nperturbations represent changes to the system to mimic drug effects such as inhibition or\nactivation of the affected proteins. The results of the perturbations are analyzed, and the\npredicted viability scores, which represent the system’s response to drug treatments, are\ncomputed. Synergy scores are then derived from these viability scores, quantifying drug\ninteractions and classifying combinations by synergistic potential. To verify the accuracy of the\npredictions, the pipeline requires the knowledge of the observed synergies, which serve as the\nground truth, and they are typically derived from experimental datasets or literature sources.\nUsing the observed synergies (binary labels: 0 for non-synergistic and 1 for synergistic) as\nthe ground truth, binary classification metrics such as the ROC and PR AUC (area under the",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7252,
+   "char_end": 10118,
+   "text": "curve) are generated to evaluate how well the predicted synergy scores distinguish between\nsynergistic and non-synergistic drug combinations.\n\nAcknowledgements\nJZ received funding from Astri og Birger Torsteds Legater for cancer research, which contributed\nto the completion of this work.\nThe following people have contributed code to this package or provided help with technical\nand scientific questions (in alphabetical order):\n• Daniel Nebdal\n• Eirini Tsirvouli\n• Marco Fariñas\nSpecial thanks are due for their valuable support and contributions.\n\nReferences\n\nBéal, J., Pantolini, L., Noël, V., Barillot, E., & Calzone, L. (2021). Personalized logical models\nto investigate cancer response to BRAF treatments in melanomas and colorectal cancers.\nPLOS Computational Biology, 17(1), e1007900. https://doi.org/10.1371/journal.pcbi.\n1007900\nBerenbaum, M. C. (1989). What is synergy? Pharmacological Reviews, 41(2), 93-141.\nhttps://doi.org/10.1016/S0031-6997(25)00026-2\nChatain, T., Haar, S., Kolčák, J., & Paulevé, L. (2018). Most permissive semantics of Boolean\nnetworks. arXiv. https://doi.org/10.48550/ARXIV.1808.10240\nDorier, J., Crespo, I., Niknejad, A., Liechti, R., Ebeling, M., & Xenarios, I. (2016). Boolean\nregulatory network reconstruction using literature based knowledge with a genetic algorithm optimization method. BMC Bioinformatics, 17(1), 410. https://doi.org/10.1186/\ns12859-016-1287-z\nEduati, F., Jaaks, P., Wappler, J., Cramer, T., Merten, C. A., Garnett, M. J., & Saez-Rodriguez,\nJ. (2020). Patient-specific logic models of signaling pathways from screenings on cancer\nbiopsies to prioritize personalized combination therapies. Molecular Systems Biology, 16(2),\ne8664. https://doi.org/10.15252/msb.20188664\nFlobak, Å., Zobolas, J., Vazquez, M., Steigedal, T. S., Thommesen, L., Grislingås, A.,\nNiederdorfer, B., Folkesson, E., & Kuiper, M. (2023). Fine tuning a logical model of cancer\ncells to predict drug synergies: Combining manual curation and automated parameterization.\nFrontiers in Systems Biology, 3, 1252961. https://doi.org/10.3389/fsysb.2023.1252961\nGad, A. F. (2023). PyGAD: An intuitive genetic algorithm python library. Multimedia Tools\nand Applications, 82, 30895-30917. https://doi.org/10.1007/s11042-023-17167-y\nJin, H., Wang, L., & Bernards, R. (2023). Rational combinations of targeted cancer therapies:\nBackground, advances and challenges. Nature Reviews Drug Discovery, 22(3), 213-234.\nhttps://doi.org/10.1038/s41573-022-00615-z\nKlarner, H., Streck, A., & Siebert, H. (2017). PyBoolNet: A python package for the\ngeneration, analysis and visualization of Boolean networks. Bioinformatics, 33(5), 770-772.\nhttps://doi.org/10.1093/bioinformatics/btw682\nMüssel, C., Hopfensitz, M., & Kestler, H. A. (2010). BoolNet-an R package for generation,\nreconstruction and analysis of Boolean networks. Bioinformatics, 26(10), 1378-1380.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10120,
+   "char_end": 11780,
+   "text": "https://doi.org/10.1093/bioinformatics/btq124\nNaldi, A., Hernandez, C., Levy, N., Stoll, G., Monteiro, P. T., Chaouiya, C., Helikar, T.,\nZinovyev, A., Calzone, L., Cohen-Boulakia, S., Thieffry, D., & Paulevé, L. (2018). The\nCoLoMoTo interactive notebook: Accessible and reproducible computational analyses for\nqualitative biological networks. Frontiers in Physiology, 9, 680. https://doi.org/10.3389/\nfphys.2018.00680\nNiederdorfer, B., Touré, V., Vazquez, M., Thommesen, L., Kuiper, M., Lægreid, A., & Flobak,\nÅ. (2020). Strategies to enhance logic modeling-based cell line-specific drug synergy\nprediction. Frontiers in Physiology, 11, 862. https://doi.org/10.3389/fphys.2020.00862\nSzekeres, L. (2024a). PyDrugLogics package documentation. GitHub Pages. https://\ndruglogics.github.io/pydruglogics/\nSzekeres, L. (2024b). PyDrugLogics package Jupyter notebook tutorial. GitHub. https:\n//github.com/druglogics/pydruglogics/blob/main/tutorials/pydruglogics_tutorial.ipynb\nSzekeres, L. (2024c). PyDrugLogics PyPI package website. PyPI. https://pypi.org/project/\npydruglogics/\nSzekeres, L. (2025). Pipeline evaluation of PyDrugLogics. https://github.com/druglogics/\npydruglogics/wiki/Pipeline-Evaluation-of-PyDrugLogics\nTerfve, C., Cokelaer, T., Henriques, D., MacNamara, A., Goncalves, E., Morris, M. K., Iersel,\nM. V., Lauffenburger, D. A., & Saez-Rodriguez, J. (2012). CellNOptR: A flexible toolkit\nto train protein signaling networks to data using multiple logic formalisms. BMC Systems\nBiology, 6(1), 133. https://doi.org/10.1186/1752-0509-6-133\nZobolas, J. (2020). DrugLogics software documentation. GitHub Pages. https://druglogics.\ngithub.io/druglogics-doc/",
+   "margin_text": ""
+  }
+ ]
+}

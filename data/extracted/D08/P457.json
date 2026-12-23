@@ -1,0 +1,205 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P457",
+ "doi": "10.21105/joss.03285",
+ "title": "exoplanet: Gradient-based probabilistic inference for exoplanet data other astronomical time series",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.03285.pdf",
+ "pdf_sha256": "91b3da98908c0c2d140d947f43bd577a7fcb5feefe078e835e40d253a9927f69",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 7,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2013,
+   "doc_offset": 2013,
+   "heading_end": 2020,
+   "bbox": [
+    166.9,
+    489.5,
+    228.2,
+    503.9
+   ],
+   "section_end": 3183
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 3183,
+   "doc_offset": 3183,
+   "heading_end": 3200,
+   "bbox": [
+    166.9,
+    704.7,
+    289.7,
+    719.1
+   ],
+   "section_end": 4259
+  },
+  {
+   "heading": "The exoplanet software ecosystem",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 872,
+   "doc_offset": 4259,
+   "heading_end": 4291,
+   "bbox": [
+    166.9,
+    244.2,
+    393.2,
+    258.5
+   ],
+   "section_end": 6615
+  },
+  {
+   "heading": "Documentation & case studies",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6615,
+   "heading_end": 6643,
+   "bbox": [
+    166.9,
+    100.2,
+    368.9,
+    114.5
+   ],
+   "section_end": 8193
+  },
+  {
+   "heading": "Similar tools",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1578,
+   "doc_offset": 8193,
+   "heading_end": 8206,
+   "bbox": [
+    166.9,
+    531.6,
+    248.5,
+    545.9
+   ],
+   "section_end": 10996
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1389,
+   "doc_offset": 10996,
+   "heading_end": 11012,
+   "bbox": [
+    166.9,
+    321.9,
+    291.7,
+    336.2
+   ],
+   "section_end": 11565
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1958,
+   "doc_offset": 11565,
+   "heading_end": 11575,
+   "bbox": [
+    166.9,
+    473.7,
+    237.6,
+    488.1
+   ],
+   "section_end": 23371
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3385,
+   "text": "exoplanet: Gradient-based probabilistic inference for\nexoplanet data & other astronomical time series\nDaniel Foreman-Mackey1, Rodrigo Luger1,2, Eric Agol3,2, Thomas\nBarclay4, Luke G. Bouma5, Timothy D. Brandt6, Ian Czekala7,8,9,10,\nTrevor J. David1,11, Jiayin Dong7,8, Emily A. Gilbert12, Tyler A.\nGordon3, Christina Hedges13,14, Daniel R. Hey15,16, Brett M. Morris17,\nAdrian M. Price-Whelan1, and Arjun B. Savel18\n\n1 Center for Computational Astrophysics, Flatiron Institute, New York, NY, USA 2 Virtual\nPlanetary Laboratory, University of Washington, Seattle, WA, USA 3 Department of Astronomy,\nUniversity of Washington, University of Washington, Seattle, WA, USA 4 Center for Space Sciences\nand Technology, University of Maryland, Baltimore County, Baltimore, MD, USA 5 Department of\nAstrophysical Sciences, Princeton University, Princeton, NJ, USA 6 Department of Physics,\nUniversity of California, Santa Barbara, Santa Barbara, CA, USA 7 Department of Astronomy and\nAstrophysics, The Pennsylvania State University, University Park, PA, USA 8 Center for Exoplanets\nand Habitable Worlds, The Pennsylvania State University, University Park, PA, USA 9 Center for\nAstrostatistics, The Pennsylvania State University, University Park, PA, USA 10 Institute for\nComputational and Data Sciences, The Pennsylvania State University, University Park, PA, USA 11\nDepartment of Astrophysics, American Museum of Natural History, New York, NY, USA 12\nDepartment of Astronomy and Astrophysics, University of Chicago, Chicago, IL, USA 13 NASA\nAmes Research Center, Moffett Field, CA, USA 14 Bay Area Environmental Research Institute,\nMoffett Field, CA, USA 15 Sydney Institute for Astronomy, School of Physics, University of Sydney,\nCamperdown, New South Wales, Australia 16 Stellar Astrophysics Centre, Department of Physics\nand Astronomy, Aarhus University, Aarhus, Denmark 17 Center for Space and Habitability,\nUniversity of Bern, Bern, Switzerland 18 Department of Astronomy, University of Maryland, College\nPark, MD, USA\n\nSummary\n\nexoplanet is a toolkit for probabilistic modeling of astronomical time series data, with a focus\non observations of exoplanets, using PyMC3 (Salvatier et al., 2016). PyMC3 is a flexible and\nhigh-performance model building language and inference engine that scales well to problems\nwith a large number of parameters. exoplanet extends PyMC3’s modeling language to support\nmany of the custom functions and probability distributions required when fitting exoplanet\ndatasets or other astronomical time series.\nWhile it has been used for other applications, such as the study of stellar variability (e.g., Gillen\net al., 2020; Medina et al., 2020), the primary purpose of exoplanet is the characterization\nof exoplanets (e.g., Gilbert et al., 2020; Plavchan et al., 2020) or multiple star systems\n(e.g., Czekala et al., 2021) using time series photometry, astrometry, and/or radial velocity.\nIn particular, the typical use case would be to use one or more of these datasets to place\nconstraints on the physical and orbital parameters of the system, such as planet mass or\norbital period, while simultaneously taking into account the effects of stellar variability.\n\nStatement of need\n\nTime domain astronomy is a priority of the observational astronomical community, with huge\nsurvey datasets currently available and more forthcoming. Within this research domain, there",
+   "margin_text": "DOI: 10.21105/joss.03285\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @grburgess\n• @benjaminpope\n\nSubmitted: 04 May 2021\nPublished: 22 June 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3387,
+   "char_end": 6613,
+   "text": "is significant investment into the discovery and characterization of exoplanets, planets orbiting\nstars other than our Sun. These datasets are large (on the scale of hundreds of thousands\nof observations per star from space-based observatories such as Kepler and TESS), and the\nresearch questions are becoming more ambitious (in terms of both the computational cost\nof the physical models and the flexibility of these models). The packages in the exoplanet\necosystem are designed to enable rigorous probabilistic inference with these large datasets and\nhigh-dimensional models by providing a high-performance and well-tested infrastructure for\nintegrating these models with modern modeling frameworks such as PyMC3. Since its initial\nrelease at the end of 2018, exoplanet has been widely used, with 64 citations of the Zenodo\nrecord (Foreman-Mackey et al., 2021) so far.\n\nThe exoplanet software ecosystem\n\nBesides the primary exoplanet package, the exoplanet ecosystem of projects includes several\nother libraries. This paper describes, and is the primary reference for, this full suite of packages.\nThe following provides a short description of each library within this ecosystem and discusses\nhow they are related.\n\n• exoplanet1 is the primary library, and it includes implementations of many special\nfunctions required for exoplanet data analysis. These include the spherical geometry\nfor computing orbits, some exoplanet-specific distributions for eccentricity (Kipping,\n2013a; Van Eylen et al., 2019) and limb darkening (Kipping, 2013b), and exposure-time\nintegrated limb darkened transit light curves.\n• exoplanet-core2 provides efficient, well-tested, and differentiable implementations of\nall of the exoplanet-specific operations that must be compiled for performance. These\ninclude an efficient solver for Kepler’s equation (based on the algorithm proposed by\nRaposo-Pulido & Peláez, 2017) and limb darkened transit light curves (Agol et al., 2020).\nBesides the implementation for PyMC3, exoplanet-core includes implementations in\nnumpy (Harris et al., 2020) and jax (Bradbury et al., 2018).\n• celerite23, is an updated implementation of the celerite algorithm4 (Foreman-Mackey,\n2018; Foreman-Mackey et al., 2017) for scalable Gaussian Process regression for time\nseries data. Like exoplanet-core, celerite2 includes support for numpy, jax, and\nPyMC3, as well as some recent generalizations of the celerite algorithm (Gordon et al.,\n2020).\n• pymc3-ext5, includes a set of helper functions to make PyMC3 more amenable to the\ntypical astronomical data analysis workflow. For example, it provides a tuning schedule\nfor PyMC3’s sampler (based on the method used by the Stan project and described\nby Carpenter et al., 2017) that provides better performance on models with correlated\nparameters.\n• rebound-pymc36 provides an interface between REBOUND (Rein & Liu, 2012), RE-\nBOUNDx (Tamayo et al., 2020), and PyMC3 to enable inference with full N-body orbit\nintegration.\n\n1https://github.com/exoplanet-dev/exoplanet\n2https://github.com/exoplanet-dev/exoplanet-core\n3https://celerite2.readthedocs.io\n4https://celerite.readthedocs.io\n5https://github.com/exoplanet-dev/pymc3-ext\n6https://github.com/exoplanet-dev/rebound-pymc3",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6615,
+   "char_end": 9605,
+   "text": "Documentation & case studies\n\nThe main documentation page for the exoplanet libraries lives at docs.exoplanet.codes where it\nis hosted on ReadTheDocs. The tutorials included with the documentation are automatically\nexecuted on every push or pull request to the GitHub repository, with the goal of ensuring\nthat the tutorials are always compatible with the current version of the code. The celerite2\nproject has its own documentation page at celerite2.readthedocs.io, with tutorials that are\nsimilarly automatically executed.\nAlongside these documentation pages, there is a parallel “Case Studies” website at\ngallery.exoplanet.codes that includes more detailed example use cases for exoplanet and\nthe other libraries described here. Like the tutorials on the documentation page, these case\nstudies are automatically executed using GitHub Actions, but at lower cadence (once a week\nand when a new release of the exoplanet library is made) since the runtime is much longer.\nFigure 1 shows the results of two example case studies demonstrating some of the potential\nuse cases of the exoplanet software ecosystem.\n\nFigure 1: Some examples of datasets fit using exoplanet. The full analyses behind these examples\nare available on the “Case Studies” page as Jupyter notebooks. (left) A fit to the light curves\nof a transiting exoplanet observed by two different space-based photometric surveys: Kepler and\nTESS. (right) The phase folded radial velocity time series for an exoplanet observed from different\nobservatories with different instruments, fit simultaneously using exoplanet.\n\nSimilar tools\n\nThere is a rich ecosystem of tooling available for inference with models such as the ones\nsupported by exoplanet. Each of these tools has its own set of strengths and limitations and\nwe will not make a detailed comparison here, but it is worth listing some of these tools and\nsituating exoplanet in this context.\nSome of the most popular tools in this space include (and note that this is far from a comprehensive list!) EXOFAST (J. Eastman et al., 2013; J. D. Eastman et al., 2019), radvel (Fulton\net al., 2018), juliet (Espinoza et al., 2019), exostriker (Trifonov, 2019), PYANETI (Barragán et al., 2019), allesfitter (Günther & Daylan, 2021), and orbitize (Blunt et al.,\n2020). Similar tools also exist for modeling observations of eclipsing binary systems, including JKTEBOP (Southworth et al., 2004), eb (Irwin et al., 2011), and PHOEBE (Conroy et al.,\n2020). These packages all focus on providing a high-level interface for designing models and\nthen executing a fit. exoplanet, however, is designed to be lower level and more conceptually similar to tools like batman (Kreidberg, 2015), PyTransit (Hannu Parviainen, 2015),\nldtk (H. Parviainen & Aigrain, 2015), ellc (Maxted, 2016), starry (Luger et al., 2019),\nor Limbdark.jl (Agol et al., 2020), which provide the building blocks for evaluating the\nmodels required for inference with exoplanet datasets. In fact, several of the higher-level",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9607,
+   "char_end": 13122,
+   "text": "packages listed above include these lower-level libraries as dependencies, and our hope is that\nexoplanet could provide the backend for future high-level libraries.\nAs emphasized in the title of this paper, the main selling point of exoplanet when compared to other tools in this space is that it supports differentiation of all components of the\nmodel and is designed to integrate seamlessly with the aesara (Willard et al., 2021) automatic differentiation framework used by PyMC3. It is worth noting that aesara was previously\nknown as Theano (Theano Development Team, 2016), so these names are sometimes used\ninterchangeably in the PyMC3 or exoplanet documentation7. This allows the use of modern\ninference algorithms such as No U-Turn Sampling (Hoffman & Gelman, 2014) or Automatic\nDifferentiation Variational Inference (Kucukelbir et al., 2017). These algorithms can have\nsome computational and conceptual advantages over inference methods that do not use gradients, especially for high-dimensional models. The computation of gradients is also useful\nfor model optimization; this is necessary when, say, searching for new exoplanets, mapping\nout degeneracies or multiple modes of a posterior, or estimating uncertainties from a Hessian.\nCare has been taken to provide gradients which are numerically stable, and more accurate and\nfaster to evaluate than finite-difference gradients.\n\nAcknowledgements\n\nWe would like to thank the Astronomical Data Group at Flatiron for listening to every iteration\nof this project and for providing great feedback every step of the way.\nThis research was partially conducted during the Exostar19 program at the Kavli Institute\nfor Theoretical Physics at UC Santa Barbara, which was supported in part by the National\nScience Foundation under Grant No. NSF PHY-1748958.\nBesides the software cited above, exoplanet is also built on top of ArviZ (Kumar et al.,\n2019) and AstroPy (Astropy Collaboration et al., 2018, 2013).\n\nReferences\n\nAgol, E., Luger, R., & Foreman-Mackey, D. (2020). Analytic Planetary Transit Light Curves\nand Derivatives for Stars with Polynomial Limb Darkening. The Astronomical Journal,\n159(3), 123. https://doi.org/10.3847/1538-3881/ab4fee\nAstropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M., Günther, H. M., Lim, P. L.,\nCrawford, S. M., Conseil, S., Shupe, D. L., Craig, M. W., Dencheva, N., Ginsburg, A.,\nVanderPlas, J. T., Bradley, L. D., Pérez-Suárez, D., de Val-Borro, M., Aldcroft, T. L.,\nCruz, K. L., Robitaille, T. P., Tollerud, E. J., … Astropy Contributors. (2018). The\nAstropy Project: Building an Open-science Project and Status of the v2.0 Core Package.\nThe Astronomical Journal, 156, 123. https://doi.org/10.3847/1538-3881/aabc4f\nAstropy Collaboration, Robitaille, T. P., Tollerud, E. J., Greenfield, P., Droettboom, M., Bray,\nE., Aldcroft, T., Davis, M., Ginsburg, A., Price-Whelan, A. M., Kerzendorf, W. E., Conley,\nA., Crighton, N., Barbary, K., Muna, D., Ferguson, H., Grollier, F., Parikh, M. M., Nair,\nP. H., … Streicher, O. (2013). Astropy: A community Python package for astronomy.\nAstronomy & Astrophysics, 558, A33. https://doi.org/10.1051/0004-6361/201322068\nBarragán, O., Gandolfi, D., & Antoniciello, G. (2019). PYANETI: a fast and powerful software\nsuite for multiplanet radial velocity and transit fitting. Monthly Notices of the Royal\nAstronomical Society, 482, 1017-1030. https://doi.org/10.1093/mnras/sty2472\n\n7More information about this distinction is available at https://docs.exoplanet.codes/en/stable/user/\ntheano/",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13124,
+   "char_end": 16936,
+   "text": "Blunt, S., Wang, J. J., Angelo, I., Ngo, H., Cody, D., De Rosa, R. J., Graham, J. R., Hirsch,\nL., Nagpal, V., Nielsen, E. L., Pearce, L., Rice, M., & Tejada, R. (2020). orbitize!: A\nComprehensive Orbit-fitting Software Package for the High-contrast Imaging Community.\nThe Astronomical Journal, 159(3), 89. https://doi.org/10.3847/1538-3881/ab6663\nBradbury, J., Frostig, R., Hawkins, P., Johnson, M. J., Leary, C., Maclaurin, D., Necula, G.,\nPaszke, A., VanderPlas, J., Wanderman-Milne, S., & Zhang, Q. (2018). JAX: Composable\ntransformations of Python+NumPy programs (Version 0.2.5) [Computer software]. http:\n//github.com/google/jax\nCarpenter, B., Gelman, A., Hoffman, M. D., Lee, D., Goodrich, B., Betancourt, M., Brubaker,\nM., Guo, J., Li, P., & Riddell, A. (2017). Stan: A Probabilistic Programming Language.\nJournal of Statistical Software, 76(1), 1-32. https://doi.org/10.18637/jss.v076.i01\nConroy, K. E., Kochoska, A., Hey, D., Pablo, H., Hambleton, K. M., Jones, D., Giammarco, J.,\nAbdul-Masih, M., & Prša, A. (2020). Physics of Eclipsing Binaries. V. General Framework\nfor Solving the Inverse Problem. The Astrophysical Journal Supplement Series, 250(2),\n34. https://doi.org/10.3847/1538-4365/abb4e2\nCzekala, I., Ribas, Á., Cuello, N., Chiang, E., Macías, E., Duchêne, G., Andrews, S. M.,\n& Espaillat, C. C. (2021). A Coplanar Circumbinary Protoplanetary Disk in the TWA 3\nTriple M Dwarf System. The Astrophysical Journal, 912(1), 6. https://doi.org/10.3847/\n1538-4357/abebe3\nEastman, J. D., Rodriguez, J. E., Agol, E., Stassun, K. G., Beatty, T. G., Vanderburg, A.,\nGaudi, B. S., Collins, K. A., & Luger, R. (2019). EXOFASTv2: A public, generalized,\npublication-quality exoplanet modeling code. arXiv e-Prints, arXiv:1907.09480. http:\n//arxiv.org/abs/1907.09480\nEastman, J., Gaudi, B. S., & Agol, E. (2013). EXOFAST: A Fast Exoplanetary Fitting Suite\nin IDL. Publications of the Astronomical Society of the Pacific, 125(923), 83. https:\n//doi.org/10.1086/669497\nEspinoza, N., Kossakowski, D., & Brahm, R. (2019). juliet: a versatile modelling tool for\ntransiting and non-transiting exoplanetary systems. Monthly Notices of the Royal Astronomical Society, 490(2), 2262-2283. https://doi.org/10.1093/mnras/stz2688\nForeman-Mackey, D. (2018). Scalable Backpropagation for Gaussian Processes using Celerite.\nResearch Notes of the American Astronomical Society, 2(1), 31. https://doi.org/10.3847/\n2515-5172/aaaf6c\nForeman-Mackey, D., Agol, E., Ambikasaran, S., & Angus, R. (2017). Fast and Scalable Gaussian Process Modeling with Applications to Astronomical Time Series. The Astronomical\nJournal, 154, 220. https://doi.org/10.3847/1538-3881/aa9332\nForeman-Mackey, D., Savel, A., Luger, R., Czekala, I., Agol, E., Price-Whelan, A., Hedges,\nC., Gilbert, E., Barclay, T., Bouma, L., & Brandt, T. D. (2021). exoplanet-dev/exoplanet\n(Version 0.4.5) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.1998447\nFulton, B. J., Petigura, E. A., Blunt, S., & Sinukoff, E. (2018). RadVel: The Radial Velocity\nModeling Toolkit. Publications of the Astronomical Society of the Pacific, 130(986),\n044504. https://doi.org/10.1088/1538-3873/aaaaa8\nGilbert, E. A., Barclay, T., Schlieder, J. E., Quintana, E. V., Hord, B. J., Kostov, V. B., Lopez,\nE. D., Rowe, J. F., Hoffman, K., Walkowicz, L. M., Silverstein, M. L., Rodriguez, J. E.,\nVanderburg, A., Suissa, G., Airapetian, V. S., Clement, M. S., Raymond, S. N., Mann,\nA. W., Kruse, E., … Winters, J. G. (2020). The First Habitable-zone Earth-sized Planet\nfrom TESS. I. Validation of the TOI-700 System. The Astronomical Journal, 160(3), 116.\nhttps://doi.org/10.3847/1538-3881/aba4b2\nGillen, E., Briegal, J. T., Hodgkin, S. T., Foreman-Mackey, D., Van Leeuwen, F., Jackman, J.\nA. G., McCormac, J., West, R. G., Queloz, D., Bayliss, D., Goad, M. R., Watson, C. A.,",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 16938,
+   "char_end": 20541,
+   "text": "Wheatley, P. J., Belardi, C., Burleigh, M. R., Casewell, S. L., Jenkins, J. S., Raynard, L.,\nSmith, A. M. S., … Vines, J. I. (2020). NGTS clusters survey - I. Rotation in the young\nbenchmark open cluster Blanco 1. Monthly Notices of the Royal Astronomical Society,\n492(1), 1008-1024. https://doi.org/10.1093/mnras/stz3251\nGordon, T. A., Agol, E., & Foreman-Mackey, D. (2020). A Fast, Two-dimensional Gaussian Process Method Based on Celerite: Applications to Transiting Exoplanet Discovery\nand Characterization. The Astronomical Journal, 160(5), 240. https://doi.org/10.3847/\n1538-3881/abbc16\nGünther, M. N., & Daylan, T. (2021). Allesfitter: Flexible Star and Exoplanet Inference from\nPhotometry and Radial Velocity. The Astrophysical Journal Supplement Series, 254(1),\n13. https://doi.org/10.3847/1538-4365/abe70e\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau,\nD., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Río, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nHoffman, M. D., & Gelman, A. (2014). The No-U-Turn sampler: adaptively setting path\nlengths in Hamiltonian Monte Carlo. Journal of Machine Learning Research, 15(1), 1593-\n1623. https://jmlr.org/papers/v15/hoffman14a.html\nIrwin, J. M., Quinn, S. N., Berta, Z. K., Latham, D. W., Torres, G., Burke, C. J., Charbonneau, D., Dittmann, J., Esquerdo, G. A., Stefanik, R. P., Oksanen, A., Buchhave, L. A.,\nNutzman, P., Berlind, P., Calkins, M. L., & Falco, E. E. (2011). LSPM J1112+7626:\nDetection of a 41 Day M-dwarf Eclipsing Binary from the MEarth Transit Survey. The\nAstrophysical Journal, 742(2), 123. https://doi.org/10.1088/0004-637X/742/2/123\nKipping, D. M. (2013a). Parametrizing the exoplanet eccentricity distribution with the beta\ndistribution. Monthly Notices of the Royal Astronomical Society, 434, L51-L55. https:\n//doi.org/10.1093/mnrasl/slt075\nKipping, D. M. (2013b). Efficient, uninformative sampling of limb darkening coefficients for\ntwo-parameter laws. Monthly Notices of the Royal Astronomical Society, 435, 2152-2160.\nhttps://doi.org/10.1093/mnras/stt1435\nKreidberg, L. (2015). batman: BAsic Transit Model cAlculatioN in Python. Publications of\nthe Astronomical Society of the Pacific, 127(957), 1161. https://doi.org/10.1086/683602\nKucukelbir, A., Tran, D., Ranganath, R., Gelman, A., & Blei, D. M. (2017). Automatic\nDifferentiation Variational Inference. Journal of Machine Learning Research, 18(14), 1-\n45. http://jmlr.org/papers/v18/16-107.html\nKumar, R., Carroll, C., Hartikainen, A., & Martin, O. A. (2019). ArviZ a unified library for\nexploratory analysis of Bayesian models in Python. The Journal of Open Source Software.\nhttps://doi.org/10.21105/joss.01143\nLuger, R., Agol, E., Foreman-Mackey, D., Fleming, D. P., Lustig-Yaeger, J., & Deitrick, R.\n(2019). starry: Analytic Occultation Light Curves. The Astronomical Journal, 157, 64.\nhttps://doi.org/10.3847/1538-3881/aae8e5\nMaxted, P. F. L. (2016). ellc: A fast, flexible light curve model for detached eclipsing\nbinary stars and transiting exoplanets. Astronomy & Astrophysics, 591, A111. https:\n//doi.org/10.1051/0004-6361/201628579\nMedina, A. A., Winters, J. G., Irwin, J. M., & Charbonneau, D. (2020). Flare Rates, Rotation\nPeriods, and Spectroscopic Activity Indicators of a Volume-complete Sample of Mid- to\nLate-M Dwarfs within 15 pc. The Astrophysical Journal, 905(2), 107. https://doi.org/\n10.3847/1538-4357/abc686",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 20543,
+   "char_end": 23371,
+   "text": "Parviainen, Hannu. (2015). PYTRANSIT: fast and easy exoplanet transit modelling in\nPYTHON. Monthly Notices of the Royal Astronomical Society, 450(3), 3233-3238. https:\n//doi.org/10.1093/mnras/stv894\nParviainen, H., & Aigrain, S. (2015). LDTK: Limb Darkening Toolkit. Monthly Notices of the\nRoyal Astronomical Society, 453(4), 3821-3826. https://doi.org/10.1093/mnras/stv1857\nPlavchan, P., Barclay, T., Gagné, J., Gao, P., Cale, B., Matzko, W., Dragomir, D., Quinn,\nS., Feliz, D., Stassun, K., Crossfield, I. J. M., Berardo, D. A., Latham, D. W., Tieu, B.,\nAnglada-Escudé, G., Ricker, G., Vanderspek, R., Seager, S., Winn, J. N., … Zilberman, P.\n(2020). A planet within the debris disk around the pre-main-sequence star AU Microscopii.\nNature, 582(7813), 497-500. https://doi.org/10.1038/s41586-020-2400-z\nRaposo-Pulido, V., & Peláez, J. (2017). An efficient code to solve the Kepler equation.\nElliptic case. Monthly Notices of the Royal Astronomical Society, 467(2), 1702-1713.\nhttps://doi.org/10.1093/mnras/stx138\nRein, H., & Liu, S.-F. (2012). REBOUND: an open-source multi-purpose N-body code for\ncollisional dynamics. Astronomy & Astrophysics, 537, A128. https://doi.org/10.1051/\n0004-6361/201118085\nSalvatier, J., Wiecki, T. V., & Fonnesbeck, C. (2016). Probabilistic programming in python\nusing PyMC3. PeerJ Computer Science, 2, e55. https://doi.org/10.7717/peerj-cs.55\nSouthworth, J., Maxted, P. F. L., & Smalley, B. (2004). Eclipsing binaries in open clusters -\nII. V453 Cyg in NGC 6871. Monthly Notices of the Royal Astronomical Society, 351(4),\n1277-1289. https://doi.org/10.1111/j.1365-2966.2004.07871.x\nTamayo, D., Rein, H., Shi, P., & Hernandez, D. M. (2020). REBOUNDx: a library for adding\nconservative and dissipative forces to otherwise symplectic N-body integrations. Monthly\nNotices of the Royal Astronomical Society, 491(2), 2885-2901. https://doi.org/10.1093/\nmnras/stz2870\nTheano Development Team. (2016). Theano: A Python framework for fast computation of\nmathematical expressions. arXiv e-Prints, abs/1605.02688. http://arxiv.org/abs/1605.\n02688\nTrifonov, T. (2019). The Exo-Striker: Transit and radial velocity interactive fitting tool for\norbital analysis and N-body simulations (p. ascl:1906.004).\nVan Eylen, V., Albrecht, S., Huang, X., MacDonald, M. G., Dawson, R. I., Cai, M. X.,\nForeman-Mackey, D., Lundkvist, M. S., Silva Aguirre, V., Snellen, I., & Winn, J. N.\n(2019). The Orbital Eccentricity of Small Planet Systems. The Astronomical Journal,\n157(2), 61. https://doi.org/10.3847/1538-3881/aaf22f\nWillard, B. T., Osthege, M., Ho, G., Vieira, R., Wiecki, T., Foreman-Mackey, D., Chaudhari,\nK., Legrand, N., Kumar, R., Lao, J., Abril-Pla, O., Fonnesbeck, C., Goldman, R. P.,\n& Gorelli, M. (2021). pymc-devs/aesara (Version 2.0.7) [Computer software]. Zenodo.\nhttps://doi.org/10.5281/zenodo.4695331",
+   "margin_text": ""
+  }
+ ]
+}

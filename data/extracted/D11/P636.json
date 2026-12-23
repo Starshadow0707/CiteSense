@@ -1,0 +1,725 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P636",
+ "doi": "10.21105/joss.03919",
+ "title": "Unishox: A hybrid encoder for Short Unicode Strings",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.03919.pdf",
+ "pdf_sha256": "fa309bd9ee957d6bf626caae83bfbdbdc80e02734a38f8b366585e4d171abda8",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 15,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 100,
+   "doc_offset": 100,
+   "heading_end": 107,
+   "bbox": [
+    166.9,
+    234.2,
+    228.2,
+    248.6
+   ],
+   "section_end": 1100
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1100,
+   "doc_offset": 1100,
+   "heading_end": 1117,
+   "bbox": [
+    166.9,
+    481.2,
+    289.7,
+    495.6
+   ],
+   "section_end": 1505
+  },
+  {
+   "heading": "Existing Techniques",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1505,
+   "doc_offset": 1505,
+   "heading_end": 1524,
+   "bbox": [
+    166.9,
+    596.9,
+    296.4,
+    611.3
+   ],
+   "section_end": 3766
+  },
+  {
+   "heading": "Short string compression techniques",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1502,
+   "doc_offset": 3766,
+   "heading_end": 3801,
+   "bbox": [
+    166.9,
+    402.4,
+    364.1,
+    414.4
+   ],
+   "section_end": 7131
+  },
+  {
+   "heading": "This research",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1370,
+   "doc_offset": 7131,
+   "heading_end": 7144,
+   "bbox": [
+    166.9,
+    369.7,
+    254.0,
+    384.0
+   ],
+   "section_end": 9144
+  },
+  {
+   "heading": "Model",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 9144,
+   "heading_end": 9149,
+   "bbox": [
+    166.9,
+    100.2,
+    208.3,
+    114.5
+   ],
+   "section_end": 10698
+  },
+  {
+   "heading": "Rules",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 10698,
+   "heading_end": 10703,
+   "bbox": [
+    166.9,
+    100.2,
+    201.6,
+    114.5
+   ],
+   "section_end": 10705
+  },
+  {
+   "heading": "Basic rules",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 7,
+   "doc_offset": 10705,
+   "heading_end": 10716,
+   "bbox": [
+    166.9,
+    133.9,
+    225.6,
+    145.9
+   ],
+   "section_end": 10900
+  },
+  {
+   "heading": "Upper case symbols",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 202,
+   "doc_offset": 10900,
+   "heading_end": 10918,
+   "bbox": [
+    166.9,
+    215.4,
+    275.5,
+    227.4
+   ],
+   "section_end": 11353
+  },
+  {
+   "heading": "Numbers and related symbols",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 655,
+   "doc_offset": 11353,
+   "heading_end": 11380,
+   "bbox": [
+    166.9,
+    332.8,
+    329.6,
+    344.8
+   ],
+   "section_end": 12013
+  },
+  {
+   "heading": "Sticky sets",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 1315,
+   "doc_offset": 12013,
+   "heading_end": 12024,
+   "bbox": [
+    166.9,
+    486.1,
+    225.7,
+    498.1
+   ],
+   "section_end": 12621
+  },
+  {
+   "heading": "Special symbols",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 1923,
+   "doc_offset": 12621,
+   "heading_end": 12636,
+   "bbox": [
+    166.9,
+    639.4,
+    253.1,
+    651.3
+   ],
+   "section_end": 13506
+  },
+  {
+   "heading": "Repeating letters",
+   "number": "",
+   "level": 2,
+   "page": 6,
+   "page_offset": 253,
+   "doc_offset": 13506,
+   "heading_end": 13523,
+   "bbox": [
+    166.9,
+    157.3,
+    260.8,
+    169.3
+   ],
+   "section_end": 13901
+  },
+  {
+   "heading": "Repeating sections",
+   "number": "",
+   "level": 2,
+   "page": 6,
+   "page_offset": 648,
+   "doc_offset": 13901,
+   "heading_end": 13919,
+   "bbox": [
+    166.9,
+    275.4,
+    269.6,
+    287.3
+   ],
+   "section_end": 14552
+  },
+  {
+   "heading": "Encoding Counts",
+   "number": "",
+   "level": 2,
+   "page": 6,
+   "page_offset": 1299,
+   "doc_offset": 14552,
+   "heading_end": 14567,
+   "bbox": [
+    166.9,
+    453.2,
+    259.7,
+    465.1
+   ],
+   "section_end": 15272
+  },
+  {
+   "heading": "Encoding Unicode characters",
+   "number": "",
+   "level": 2,
+   "page": 7,
+   "page_offset": 0,
+   "doc_offset": 15272,
+   "heading_end": 15299,
+   "bbox": [
+    166.9,
+    99.5,
+    325.8,
+    111.5
+   ],
+   "section_end": 16777
+  },
+  {
+   "heading": "Encoding continuous Unicode characters",
+   "number": "",
+   "level": 2,
+   "page": 7,
+   "page_offset": 1505,
+   "doc_offset": 16777,
+   "heading_end": 16815,
+   "bbox": [
+    166.9,
+    557.5,
+    389.0,
+    569.5
+   ],
+   "section_end": 17905
+  },
+  {
+   "heading": "Multi way access for Set 2",
+   "number": "",
+   "level": 2,
+   "page": 8,
+   "page_offset": 377,
+   "doc_offset": 17905,
+   "heading_end": 17931,
+   "bbox": [
+    166.9,
+    254.1,
+    312.2,
+    266.1
+   ],
+   "section_end": 18251
+  },
+  {
+   "heading": "Encoding punctuations",
+   "number": "",
+   "level": 2,
+   "page": 8,
+   "page_offset": 723,
+   "doc_offset": 18251,
+   "heading_end": 18272,
+   "bbox": [
+    166.9,
+    348.2,
+    291.5,
+    360.2
+   ],
+   "section_end": 18813
+  },
+  {
+   "heading": "Common templates",
+   "number": "",
+   "level": 2,
+   "page": 8,
+   "page_offset": 1285,
+   "doc_offset": 18813,
+   "heading_end": 18829,
+   "bbox": [
+    166.9,
+    490.2,
+    273.6,
+    502.1
+   ],
+   "section_end": 21722
+  },
+  {
+   "heading": "Compression of frequently occuring sequences",
+   "number": "",
+   "level": 2,
+   "page": 10,
+   "page_offset": 291,
+   "doc_offset": 21722,
+   "heading_end": 21766,
+   "bbox": [
+    166.9,
+    189.2,
+    418.9,
+    201.2
+   ],
+   "section_end": 22329
+  },
+  {
+   "heading": "Redefinition of Horizontal codes and Presets",
+   "number": "",
+   "level": 2,
+   "page": 10,
+   "page_offset": 898,
+   "doc_offset": 22329,
+   "heading_end": 22373,
+   "bbox": [
+    166.9,
+    376.2,
+    411.4,
+    388.1
+   ],
+   "section_end": 24083
+  },
+  {
+   "heading": "Applications",
+   "number": "",
+   "level": 1,
+   "page": 11,
+   "page_offset": 176,
+   "doc_offset": 24083,
+   "heading_end": 24095,
+   "bbox": [
+    166.9,
+    201.5,
+    246.8,
+    215.8
+   ],
+   "section_end": 24519
+  },
+  {
+   "heading": "Implementation",
+   "number": "",
+   "level": 1,
+   "page": 11,
+   "page_offset": 612,
+   "doc_offset": 24519,
+   "heading_end": 24533,
+   "bbox": [
+    166.9,
+    353.4,
+    269.6,
+    367.8
+   ],
+   "section_end": 25513
+  },
+  {
+   "heading": "Performance Comparison",
+   "number": "",
+   "level": 1,
+   "page": 12,
+   "page_offset": 0,
+   "doc_offset": 25513,
+   "heading_end": 25535,
+   "bbox": [
+    166.9,
+    100.2,
+    331.0,
+    114.5
+   ],
+   "section_end": 25681
+  },
+  {
+   "heading": "Comparison with Unicode compression techniques",
+   "number": "",
+   "level": 2,
+   "page": 12,
+   "page_offset": 168,
+   "doc_offset": 25681,
+   "heading_end": 25727,
+   "bbox": [
+    166.9,
+    177.2,
+    440.1,
+    189.2
+   ],
+   "section_end": 26710
+  },
+  {
+   "heading": "Comparison with non-Unicode compression techniques",
+   "number": "",
+   "level": 2,
+   "page": 12,
+   "page_offset": 1197,
+   "doc_offset": 26710,
+   "heading_end": 26760,
+   "bbox": [
+    166.9,
+    595.5,
+    464.5,
+    607.4
+   ],
+   "section_end": 27559
+  },
+  {
+   "heading": "Comparison of file compression",
+   "number": "",
+   "level": 2,
+   "page": 13,
+   "page_offset": 637,
+   "doc_offset": 27559,
+   "heading_end": 27589,
+   "bbox": [
+    166.9,
+    521.1,
+    336.7,
+    533.1
+   ],
+   "section_end": 28078
+  },
+  {
+   "heading": "Memory requirements",
+   "number": "",
+   "level": 2,
+   "page": 13,
+   "page_offset": 1156,
+   "doc_offset": 28078,
+   "heading_end": 28097,
+   "bbox": [
+    166.9,
+    693.0,
+    286.7,
+    704.9
+   ],
+   "section_end": 28314
+  },
+  {
+   "heading": "Speed",
+   "number": "",
+   "level": 1,
+   "page": 14,
+   "page_offset": 0,
+   "doc_offset": 28314,
+   "heading_end": 28319,
+   "bbox": [
+    166.9,
+    100.2,
+    206.8,
+    114.5
+   ],
+   "section_end": 28541
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 14,
+   "page_offset": 227,
+   "doc_offset": 28541,
+   "heading_end": 28551,
+   "bbox": [
+    166.9,
+    192.3,
+    237.3,
+    206.7
+   ],
+   "section_end": 28949
+  },
+  {
+   "heading": "Further work",
+   "number": "",
+   "level": 1,
+   "page": 14,
+   "page_offset": 635,
+   "doc_offset": 28949,
+   "heading_end": 28961,
+   "bbox": [
+    166.9,
+    314.3,
+    251.0,
+    328.6
+   ],
+   "section_end": 29284
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 14,
+   "page_offset": 970,
+   "doc_offset": 29284,
+   "heading_end": 29300,
+   "bbox": [
+    166.9,
+    424.3,
+    291.7,
+    438.7
+   ],
+   "section_end": 29956
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 14,
+   "page_offset": 1642,
+   "doc_offset": 29956,
+   "heading_end": 29966,
+   "bbox": [
+    166.9,
+    604.1,
+    237.6,
+    618.5
+   ],
+   "section_end": 32611
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2262,
+   "text": "Unishox: A hybrid encoder for Short Unicode Strings\nArundale Ramanathan1\n\n1 Independent Researcher\n\nSummary\n\nUnishox is a hybrid encoding technique with which short unicode strings could be compressed\nusing context aware pre-mapped codes and delta coding resulting in surprisingly good ratios.\nThis article discusses a hybrid encoding method for compressing Short Unicode Strings of\narbitrary lengths including Latin/English text and printable special characters. This has not\nbeen sufficiently addressed by lossless short text encoding methods so far as they have one or\nmore of the following drawbacks:\n\n• They apply only to either English text or Unicode strings and not both\n• They have specific criteria based on which best compression can be achieved\n• They are not suitable for low RAM devices\n\nTo the extent we know, the existing methods available for short string compression are Smaz\n(Sanfilippo, 2012), Shoco (Schramm, 2015), SCSU, (A Standard Compression Scheme for\nUnicode - UTR #6, 2005), BOCU (Scherer & Davis, 2002), SSE (Juncai Xu et. al, 2017)\nand AIMCS (Abedi & Pourkiani, 2020).\n\nStatement of need\n\nSpace occupied by short strings become significant in memory constrained environments such\nas Arduino Uno and ESP8266. Text exchange in Chat applications and social media posts is\nanother area where cost savings could be seen using such compression. It is also possible to\nachieve savings in bandwidth and storage cost by storing and retrieving independent strings\nin Cloud databases.\n\nExisting Techniques\n\nIn information theory, entropy encoding is a lossless data compression scheme that is\nindependent of the specific characteristics of the medium (MacKay, 2003).\nOne of the main types of entropy coding is about creating and assigning a unique prefix\n-free code to each unique symbol that occurs in the input. These entropy encoders then\ncompress data by replacing each fixed-length input symbol with the corresponding variablelength prefix-free output code word.\nAccording to Shannon’s source coding theorem, the optimal code length for a symbol is\n−log b P, where b is the number of symbols used to make output codes and P is the probability\nof the input symbol (Shannon, 1948). Therefore, the most common symbols use the shortest\ncodes.",
+   "margin_text": "DOI: 10.21105/joss.03919\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: George K. Thiruvathukal\n\nReviewers:\n• @gradvohl\n• @linuxscout\n\nSubmitted: 04 November 2021\nPublished: 18 January 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2264,
+   "char_end": 5759,
+   "text": "The most popular method for forming optimal prefix-free discrete codes is Huffman coding\n(Huffman, 1952).\nA Dictionary coder, also sometimes known as a substitution coder, is a class of lossless\ndata compression algorithms which operate by searching for matches between the text to\nbe compressed and a set of strings contained in a data structure (called the dictionary\nmaintained by the encoder. When the encoder finds such a match, it substitutes a reference\nto the string’s position in the data structure.\nThe LZ77 family of encoders use the dictionary encoding technique for compressing data (Ziv\n& Lempel, 1977).\nDelta coding is a technique applied where encoding the difference between the previously\nencoded symbol or set of symbols is smaller compared to encoding the symbol or the set\nagain. The differnce is determined by using the set minus operator or subtraction of values\n(Delta Encoding, 2019).\nIn contrast to these encoding methods, there are various other approaches to lossless coding\nincluding Run Length Encoding (RLE) and Burrows-Wheeler coding (Burrows & Wheeler,\n1994).\nWhile programs such as GZip, Deflate, Zip, LZMA and BZ2 that use such technologies are\navailable for general purpose compression, they do not provide optimal compression for short\nstrings. Even though these methods compress far more than what is proposed in this article,\nthey often expand the original source for short strings because the symbol-code mapping also\nneeds to be attached to aid decompression.\n\nShort string compression techniques\n\nTechniques available For compressing short English / Latin text are Smaz and shoco, but are\nnot developed with Unicode in mind.\nSmaz is a simple compression library suitable for compressing very short strings (Sanfilippo,\n2012). It was developed by Salvatore Sanfilippo and is released under the BSD license.\nShoco is a C library to compress short strings (Schramm, 2015). It was developed by Christian\nSchramm and is released under the MIT license.\nWhile both are lossless encoding methods, Smaz is dictionary based and Shoco classifies as\nan entropy coder (Schramm, 2015).\nIn addition to providing a default frequency table as model, shoco provides an option to\nre-define the frequency table based on training text (Schramm, 2015).\nFor compressing Unicode sequences, three technologies are available: SCSU (A Standard\nCompression Scheme for Unicode - UTR #6, 2005), BOCU (Scherer & Davis, 2002), and\nFAST (Pavel Studený, 2008). Ewell (2004) published a survey of these compression algorithms.\nThe Standard Compression Scheme for Unicode (SCSU) is defined in Unicode Technical Standard #6 and is based on a technique originally developed by Reuters. The basic premise of\nSCSU is to define dynamically positioned windows into the Unicode code space, so that\ncharacters belonging to small scripts (such as the Greek alphabet or Indic abugidas) can be\nencoded in a single byte, representing an index into the active window. These windows are\npreset to blocks expected to be in common use (e.g., Cyrillic), so the encoder doesn’t have\nto define them in these cases. There are also static windows that cannot be adjusted (A\nStandard Compression Scheme for Unicode - UTR #6, 2005; Ewell, 2004).\nThe Binary Ordered Compression for Unicode (BOCU) concept was developed in 2001 by Mark\nDavis and Markus Scherer for the ICU project. The main premise of BOCU-1 is to encode\neach Unicode character as the difference from the previous character, and to represent small",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5761,
+   "char_end": 9142,
+   "text": "differences in fewer bytes than large differences. By encoding differences, BOCU-1 achieves\nthe same compression for all small alphabetic scripts, regardless of the block in which they\nreside (Ewell, 2004; Scherer & Davis, 2002).\nIt is to be noted that SCSU is a Unicode Technical Standard (UTS#6) and BOCU is published\nas a Unicode Technical Note (UTN#6), although both have the same number assigned (6).\nFast Compression Algorithm For Unicode Text (FAST) is a compression algorithm developed\nbased on the Lempel Ziv algorithm (Ziv & Lempel, 1977). Essentially it achieves faster\ncompression by finding repeating unicode sequences instead of repeating bytes. There are\nother assumptions and variations made to LZ technique in addition to this (Pavel Studený,\n2008).\nAIMCS is an Artificial Intelligence based Method for Compression of Short Strings, which is\nspecifically designed for compression of strings with the size of less than 160 characters (tiny\nstrings) (Abedi & Pourkiani, 2020).\nSSE is a technique where texts are pre-processed by a method named sort and set empty\nand are then compressed through the traditional lossless compression methods (Juncai Xu et.\nal, 2017).\nFurther four different methods available for compressing short messages have been discussed in\nthis paper (Gardner-Stephen et. al, 2013) including Smaz and other closed source techniques.\n\nThis research\n\nA hybrid encoding method is proposed relying on the three encoding techniques viz. Entropy\nencoding, Dictionary coding and Delta encoding methods for optimal compression.\nWhile existing techniques focus on either Unicode character sequences or only English characters, Unishox uses multiple techhniques to achieve the best compression ratio all round.\nFor Unicode, Delta encoding is proposed because usually the difference between subsequent\nsymbols is quite less while encoding text of a particular language. SCSU is slightly better with\nswitching windows, but overall it was found that plain Delta coding works well considering\nthat usually there is only one language text to be compressed and some languages span a lot\nof windows.\nSCSU and BOCU do have special features for Unicode that Unishox does not address such as\ndynamic windows, binary order maintenance, XML suitability and MIME friendliness. Unishox\nuses plain delta encoding to achieve the best compression.\nFor English letters, unlike shoco, a fixed frequency table is proposed, generated based on\nthe characterestics of English language letter frequency. The research carried out by Oxford\nUniversity (What is the frequency of the letters of the alphabet in English?, 2012) and other\nsources (Statistical Distributions of English Text, Archived from the Original, 2017) have been\nused to arrive at a unique method that takes advantage of the conventions of the language.\nA single fixed model is used because of the advantages it offers over the training models\nof shoco. The disadvantage with the training model, although it may appear to offer more\ncompression, is that it does not consider the patterns that usually appear during text formation.\nIt can be seen that this performs better than pre-trained model of shoco (See performance\nsection).\nThis model, described in the subsequent section, along with a set of rules for switching between\nthe pre-defined sets of symbols in the model are used for encoding and decoding text.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9144,
+   "char_end": 10696,
+   "text": "Model\n\nIn the ASCII chart, we have 95 printable letters starting from 32 through 126. For the purpose\nof arriving at fixed codes for each of these letters, two sets of prefix-free codes are used.\nThe first set consists of 28 codes, which are: 00, 010, 011, 1000, 1001, 1010, 1011, 1100,\n11010, 11011, 111000, 111001, 111010, 1110110, 1110111, 1111000, 1111001, 1111010,\n11110110, 11110111, 11111000, 11111001, 11111010, 11111011, 11111100, 11111101,\n11111110, 11111111. These are called vertical codes (vcodes).\nThe second set consists of 5 codes, which by default will be 00, 01, 10, 110, 111. These\nare called horizontal codes (hcodes). These 5 codes can be configured according to the\ncomposition of text that needs to be compressed.\nWith these two sets of codes, several sets of letters are formed as shown in the table below\nand some rules are formed based on how patterns appear in short strings.\n\nhcode !\n00 01\n10 110\n111\n# vcode\nSet 1\nSet 2\nSet 3\nSet 4\nSet 5\nAlpha\nSym\nNum\nDictionary\nDelta\n00\nswitch\n”\nswitch\n<length>\n<code>\n010\nsp\n{\n,\n<distance>\n<sign>\n011\ne / E\n}\n.\n<delta>\n1000\nt / T\n_\n0\n1001\na / A\n<\n1\n1010\no / O\n>\n9\n1011\ni / I\n:\n2\n1100\nn / N\nlf\n5\n11010\ns / S\ncrlf\n-\n11011\nr / R\n[\n/\n111000\nl / L\n]\n3\n111001\nc / C\n\\\n4\n111010\nd / D\n;\n6\n1110110\nh / H\n’\n7\n1110111\nu / U\ntab\n8\n1111000\np / P\n@\n(\n1111001\nm / M\n*\n)\n1111010\nb / B\nj\nsp\n11110110\ng / G\n?\n=\n11110111\nw / W\n!\n+\n11111000\nf / F\n^\n$\n11111001\ny / Y\nj\n%\n11111010\nv / V\ncr\n#\n11111011\nk / K\n~\nseq4\n11111100\nq / Q\n‘\nseq5\n11111101\nj / J\nseq1\nseq6\n11111110\nx / X\nseq2\nrpt\n11111111\nz / Z\nseq3\nterm",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10698,
+   "char_end": 13251,
+   "text": "Rules\n\nBasic rules\n\n• It can be seen that the more frequent symbols are assigned smaller codes.\n• Set 1 is always active when beginning compression. So the letter e has the code 011, t\n1010 and so on.\n\nUpper case symbols\n\n• For encoding uppercase letters, the switch symbol is used followed by 00 and the code\nagainst the symbol itself. For example, E is encoded as 00 00 011.\n• If uppercase letters appear continuously, then the encoder may decide to switch to upper\ncase using the prefix 00 00 00 00. After that, the same codes for lower case are used\nto indicate upper case letters until the code sequence 00 00 is used again to return to\nlower case.\n\nNumbers and related symbols\n\n• Symbols in Set 2 are encoded by first switching to the set by using 00 followed by 01.\nSo the symbol ” is encoded as 00 01 00.\n• Numbers in Set 3 are encoded by first switching to the set by using 00 followed by 10.\nSo the symbol 9 is encoded as 00 10 1010.\n• For Set 3, whenever is switch is made from Set 1 to any number (0 to 9), it makes Set\n3 active. So subsequent numbers symbols in Set 3 can be encoded without the switch\nsymbol, as in 111000 for 3, 111001 for 4 and so on.\n• To return to Set 1 in this case, the code 0000 is used.\n• However, when other symbols in Set 3 are encoded from Set 1, Set 3 is not made active.\n\nSticky sets\n\n• When switching to Set 3 for encoding numbers (0-9), it becomes active and is said to\nbe sticky till Set 1 is made active using the symbol 0000.\n• Encoding Upper case symbols become sticky when switching using 0000 0000.\n• Encoding Unicode symbols become sticky when switching using 0000 010, as seen in a\nsubsequent section.\n• However, no other set is sticky. Set 1 is default. Set 3 automatically becomes sticky\nwhen any numeral is encoded and Upper case letters can be made sticky by using\n00000000.\n• Symbols in Set 2 are never sticky. Once encoded the previous sticky set becomes active.\n\nSpecial symbols\n\n• term in Set 3 indicates termination of encoding. This is used if length of the encoded\nstring is not available. In case the length of encoded string is available, term symbol\nneed not be encoded and encoding can stop with the last symbol encoded. However,\nthe first part of the term symbol needs to be encoded in the last byte after the bits for\nthe last symbol. Further if Unicode set is sticky and active, first it needs to be exited\nusing the exit sequence 11111 00 and then the term symbol should be encoded.\n• rpt in Set 3 indicates that the symbol last encoded is to be repeated specified number\nof times.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13253,
+   "char_end": 15270,
+   "text": "• CRLF in Set 2 is encoded using a single code. It will be expanded as two bytes CR LF.\nIf only LF is used, such as in Unix like systems, a separate code is used in Set 2. Also,\nin the rare case that only CR appears, another code is provided in Set 2.\n\nRepeating letters\n\n• If any letter repeats more than 3 times, a special code (rpt) is used as shown in Set 3\nof the model.\n• The encoder first codes the letter using the above codes. Then the rpt code is used\nfollowed by the number of times the letter repeats.\n• The number of times the letter repeats is coded using a special bit sequence as explained\nin section Encoding counts that follows.\n\nRepeating sections\n\n• If a section repeats, the switch code (00) and another horizontal code (110) is used\nfollowed by two fields as described next.\n- The first field indicates the length of the section that repeats.\n• The second field indicates the distance of the repeating section. The distance is counted\nfrom the current position.\n• The optional third field is coded only if an array of text is encoded. It is a number\nindicating the index of the array that the section belongs. If only one text is encoded,\nthen this field is not included.\n• The first, second and third fields are encoded as explained in the following section\nEncoding counts.\n\nEncoding Counts\n\n• For encoding counts such as length and distance, five codes are used: 0, 10, 110, 1110,\n1111, each code indicating how many bits will follow to indicate count.\n\n• If code is 0, 2 bits would follow, that is, count is between 0 and 3.\n\n• If code is 10, 4 bits would follow, that is, count is between 4 and 19.\n\n• If code is 110, 7 bits would follow, that is, count is between 20 and 147.\n\n• If code is 1110, 11 bits would follow, that is, count is between 148 and 2195.\n\n• If code is 1111, 16 bits would follow, that is, count is between 2196 and 67732.\n\n• This is shown in tabular form below\n\nCode\nRange\nNumber of bits\n0\n0 to 3\n2\n10 4 to 19\n5\n110\n20 to 147\n7\n1110\n148 to 2195\n11\n1111\n2196 to 67732\n16",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 15272,
+   "char_end": 17526,
+   "text": "Encoding Unicode characters\n\n• The switch code 00 followed by 111 is used as prefix to indicate that a Unicode character\nis being encoded.\n\n• First, the unicode number is decoded from the input source depending on how it was\nencoded, such as UTF-8 or UTF-16.\n\n• For the first unicode character, the number decoded is re-coded to the output as it is,\nusing 00 111 followed by a code as shown in the table below followed by a sign bit 0\n(positive), followed by given number of bits shown in the table, depending on the range\nthat the code belongs.\n\nCode\nRange\nNumber of bits\n0\n0 to 63\n6\n10 64 to 4159\n12\n110\n4160 to 20543\n14\n1110\n20544 to 86079\n16\n11110\n86080 to 2183231\n21\n11111\nSpecial code\n-\n\n• The Special code is explained in the next section.\n\n• For subsequent unicode characters, only the difference between the previous character\nis re-coded to the output, using sign bit as 1 if the difference is negative. Thus, here,\ndelta coding is used.\n\n• After 00 111, one of the above codes is used, followed by the sign bit. The sign bit is\na single bit. 1 indicates that the number following is negative and 0 indicates that the\nnumber following is positive.\n\n• After the sign bit, the unicode value (or difference) is encoded as a number. The number\nof bits used depends on the range, as shown in the above table.\n\n• After encoding the unicode number, the state returns to Set 1, or whichever set was\nactive earlier, unless continuous unicode encoding was started. This is explained in the\nnext section.\n\nEncoding continuous Unicode characters\n\n• Since the prefix 00 110 may become an overhead when several Unicode are to be encoded\ncontigously, a continuous unicode encoding code is used (0000 010).\n\n• After 0000 010 is encoded, unicode characters are encoded continously using delta encoding, until an English character is encountered. When this happens, state is returned\nto Set 1 using the Special code 11111 00 in the table shown in previous section is used.\n\n• The Special codes are used only when Unicode characters are coded continuously, to\nindicate special characters and situations occuring in-between. What follows the Special\ncode 11111 is indicated using the table below:\n\nCode\nCharacter/Situation\n0\nSpace character\n10 Switch\n110\nComma (,)",
+   "margin_text": ""
+  },
+  {
+   "page": 8,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 17528,
+   "char_end": 19461,
+   "text": "Code\nCharacter/Situation\n1110\nFull stop (.)\n1111\nLine feed (LF)\n\n• It is found that the above characters appear frequently in between continous Unicode\ncharacters and so Special codes are needed to avoid switching back and forth from Set\n2.\n\n• Other symbols in Set 2 or Set 3 can also be encoded within continuous Delta encoding\nmode using the Switch Code in the above table.\n\nMulti way access for Set 2\n\n• Set 2 can be accessed regardless of which set is active, such as Set 1, Set 3, Continuous\ndelta coding or even when continuous Upper case is active. This is because the symbols\noccur commonly in both Set 1 and 3 and Unicode symbol sequences.\n• For the same reason, the space symbol appears both in Set 1 and Set 3.\n\nEncoding punctuations\n\n• Some languages, such as Japanese and Chinese use their own punctuation characters.\nFor example full-stop is indicated using U+3002 which is represented visually as a small\ncircle.\n• Encoding such special full-stops were supported in the earlier version of Unishox for\nbetter compression. However since this was leading to confusion and ambiguity, any\nspecial treatment for such punctuations are excluded in the present version of Unishox\n(2) and this is left to delta coding. It also does not make much difference in compression\nratio.\n\nCommon templates\n\n• Some special templates are known to occur frequently and are encoded using 00 10 00\nfollowed the codes mentioned in the table below.\n\nCode\nSituation\n0\nTemplate for date, time and phone numbers\n10 Hex nibbles lower case\n110\nHex GUID lower case\n1110\nHex nibbles upper case\n11110\nHex GUID upper case\n11111\nBinary (ASCII 0-31, 128-255)\n\n• The code 0 indicates that one of the codes for Date, Time or Phone number follows,\nwhich is encoded according to the following table:\n\nCode\nDescription\nTemplate\n0\nStandard ISO timestamp\ntfff-of-tfTtf:rf:rf.fffZ\n10 Date only\ntfff-of-tf\n110\nUS Phone number\n(fff) fff-ffff\n1110\nTime only\ntf:rf:rf",
+   "margin_text": ""
+  },
+  {
+   "page": 9,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 19463,
+   "char_end": 21429,
+   "text": "Code\nDescription\nTemplate\n1111\nReserved\n\n• Partial matches of the template can also be encoded using this. For example, the\nstring “2021-07-15T20:00:00” can be compressed using above template by specifying\nhow many characters of the template are unused the end. In this case 5 characters are\nunused.\n\n• The encoding sequence would be: 00 10 00 0 <template code> <number of unused\nletters> <filled template>. The method described in Encoding counts section is used\nto encode <number of unused letters>.\n\n• In the template, following are the codes used and the size occupied in bits. Since fewer\nbits are sufficient to represent a number, it results in lot of savings.\n\nLetter\nBits\nRange\no\n1 0 to 1\nt\n2 0 to 3\nr\n3 0 to 7\nf\n4 0 to F\n\n• Using this method, the ISO timestamp which is 24 bytes in length compresses to only\n9 bytes.\n\n• For example, “2021-07-15T16:37:35” would be encoded as 00 10 00 0 0 10 0001 10\n0000 0010 0001 0 0111 01 0101 01 0110 011 0111 011 0101. The codes are explained\nin the table below:\n\nCode\nDescription\n00 10 00\nCode for common templates\n0\nCode for string template\n0\nTemplate used (tfff-of-tfTtf:rf:rf.fffZ)\n10 0001\nEncode count 5 unused at the end\n10 0000 0010 0001\n2021\n0 0111\n07\n01 0101\n15\n01 0110\n16\n011 0111\n37\n011 0101\n35\n\n• The codes 10 and 1110 are used to encode a sequence of lower and upper Hex nibbles\nrespectively. 10 or 1110 is followed by the count of nibbles encoded as explained in the\nEncoding counts section. After this, each nibble is encoded using 4 bits each.\n\n• The code 110 and 11110 are used to encode lower and upper GUIDs respectively. 110\nor 11110 is followed by each nibble of the GUID excluding the hyphens.\n\n• Finally the code 11111 is used for encoding binary symbols ranging from ASCII 0 to\n31 and ASCII 128 to 255. The prefix code 00 10 00 11111 is used, followed by the\nnumber of such binary symbols encoded as explained in Encoding counts section. After\nthis each byte is encoded with 8 bits per character.",
+   "margin_text": ""
+  },
+  {
+   "page": 10,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 21431,
+   "char_end": 23905,
+   "text": "• Encoding binary symbols this way is not efficient and is only available to cover the entire\ncharacter set.\n\n• The implementation actually tries to optimize encoding binary sequences by trying to\nidentify UTF-8 sequences within binary sequences in order to get a better compression\nratio.\n\nCompression of frequently occuring sequences\n\n• Provision for six frequently occuring text sequences is available with Unishox.\n\n• Depending on the type of text being encoded following sequences have been identified.\n\nType of text\nFrequently occuring sequences\nDefault (favours all types)\n[“:”], [“: ], [</], [=”], [“:”], [://]\nEnglish sentences\n[ the ], [ and ], [tion], [ with], [ing], [ment]\nURL\n[https://], [www.], [.com], [http://], [.org], [.net]\nJSON\n[“:”], [”: ], [”,], [}}}], [“:”], [}}]\nHTML\n[</], [=”], [div], [href], [class], [<p>]\nXML\n[</], [=”], [”> ], [<?xml version=“1.0”], [xmlns:], [://]\n\nRedefinition of Horizontal codes and Presets\n\n• The horizontal codes can be redefined to get better compression ratio, depending on\ncomposition of the text to be encoded.\n\n• Several “preset” codes have been identified for achieving better compression ratios for\ndifferent compositions as below (Codes are for Alpha, Sym, Num, Dict, Delta):\n\n• For preset 1 (Alpha only) there are no horizontal code required. For encoding upper\ncase symbols, just the switch code followed by the letter code is sufficient. Further,\ncontinuous upper case can be accomplished by using two switch codes. Termination of\nencoding is accomplished by encoding 3 or 4 switch codes continuously depending on\nwhether continuous upper case encoding is active or not.\n\n• The codes marked x in the table are the sets that are not expected in the text.\n\nPreset\nCodes\nFrequent Sequences\n0 Default (favours all types)\n00, 01, 10, 110, 111\nDefault\n1 Alpha only\nNone *\nEnglish sentences\n2 Alpha | Numeric only\n0, x, 1, x, x\nEnglish sentences\n3 Alpha, Num | Sym only\n0, 10, 11, x, x\nDefault\n4 Alpha, Num | Sym only (Text)\n0, 10, 11, x, x\nEnglish sentences\n5 Favor Alpha\n0, 100, 101, 110, 111\nEnglish sentences\n6 Favor Dictionary\n00, 01, 110, 10, 111\nDefault\n7 Favor Symbols\n100, 0, 101, 110, 111\nDefault\n8 Favor Umlaut\n100, 101, 110, 111, 0\nDefault\n9 No Dictionary\n00, 01, 10, x, 11\nDefault\n10 No Unicode\n00, 01, 10, 11, x\nDefault\n11 No Unicode (Text)\n00, 01, 10, 11, x\nEnglish sentences\n12 Favor URL\n00, 01, 10, 110, 111\nURL\n13 Favor JSON\n00, 01, 10, 110, 111\nJSON\n14 Favor JSON No Unicode\n00, 01, 10, 11, x\nJSON",
+   "margin_text": ""
+  },
+  {
+   "page": 11,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 23907,
+   "char_end": 25511,
+   "text": "Preset\nCodes\nFrequent Sequences\n15 Favor XML\n00, 01, 10, 110, 111\nXML\n16 Favor HTML\n00, 01, 10, 110, 111\nHTML\n\nHowever, the default horizontal codes work fine for most cases.\n\nApplications\n\n• Compression for low memory devices such as Arduino and ESP8266\n• Sending messages over Websockets\n• Compression of Chat application text exchange including Emojis\n• Storing compressed text in databases\n• Faster retrieval speed when used as join keys\n• Bandwidth cost saving for messages transferred to and from Cloud infrastructure\n• Storage cost reduction for Cloud databases\n• Some people even use it for obfuscation\n\nImplementation\n\nAccording to the above Rules and Frequency table, an implementation has been developed\nlicensed under Apache License 2.0.\nUnishox has been hosted on Github and used in several open source projects shown below:\n\n• Unishox\nhttps://github.com/siara-cc/Unishox\n\n• Unishox for Javascript\nhttps://github.com/siara-cc/Unishox/_JS\n\n• Python bindings for Unishox\nhttps://github.com/tweedge/unishox2-py3\n\n• Unishox 1 ported to Python for Tasmota\nhttps://github.com/arendst/Tasmota/tree/development/tools/unishox\n\n• Unishox Compression Library for Arduino Progmem\nhttps://github.com/siara-cc/Unishox/_Arduino/_Progmem/_lib\n\n• Sqlite3 User Defined Function for Unishox as loadable extension\nhttps://github.com/siara-cc/Unishox/_Sqlite/_UDF\n\n• Sqlite3 Library for ESP32\nhttps://github.com/siara-cc/esp32/_arduino/_sqlite3/_lib\n\n• Sqlite3 Library for ESP8266\nhttps://github.com/siara-cc/esp/_arduino/_sqlite3/_lib\n\n• Sqlite3 Library for ESP-IDF\nhttps://github.com/siara-cc/esp32-idf-sqlite3",
+   "margin_text": ""
+  },
+  {
+   "page": 12,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 25513,
+   "char_end": 26920,
+   "text": "Performance Comparison\n\nThe performance of Unishox was compared with the various implementations already available\nfor short strings and shown in subsequent sections.\n\nComparison with Unicode compression techniques\n\nLanguage and Text\nSize\nUnishox\nSCSU\nBOCU\nEnglish\n58 30\n58 58\nChinese\n49 36\n36 37\nSpanish\n69 38\n67 71\nHindi\n144\n53\n55 55\nBengali\n117\n41\n48 47\nPortugese\n60 36\n55 63\nRussian\n82 44\n48 53\nJapanese\n61 39\n37 45\nPunjabi\n141\n51\n57 59\nMarathi\n142\n52\n55 58\nTelugu\n104\n39\n42 44\nTurkish\n72 49\n64 78\nKorean\n82 45\n61 60\nFrench\n76 39\n73 79\nGerman\n68 36\n66 70\nVietnamese\n82 59\n72 83\nTamil\n128\n49\n50 52\n\n• All sizes are in bytes.\n\nThe above table compares the compression performance between SCSU, BOCU and Unishox\nfor languages that are spoken by over 75 million people (according to Wikipedia).\nThe text used is translation of Kahlil Gibran’s quote “Beauty is not in the face. Beauty is a\nlight in the heart.” in the above languages. The actual translated text could not be displayed\ndue to limitation of Markdown format.\nDisclaimer: Natives may not consider all translations to be accurate as they were translated\nonline, although some attempt was made to check accuracy by reverse translation.\n\nComparison with non-Unicode compression techniques\n\nString\nSize\nUnishox\nSmaz\nShoco\nBeauty is not in the\n58\n30\n31\n46\nface. Beauty is a\nlight in the heart.\nThe quick brown\n44\n31\n31\n38\nfox jumps over the\nlazy dog.",
+   "margin_text": ""
+  },
+  {
+   "page": 13,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 26922,
+   "char_end": 28312,
+   "text": "String\nSize\nUnishox\nSmaz\nShoco\nWRITING\n63\n49\n72\n63\nENTIRELY IN\nBLOCK CAPITALS\nIS SHOUTING, and\nit’s rude\nGrawlix is a string\n82\n60\n58\n63\nof typographical\nsymbols (such as\n%@$|*!) coined in\nthe 1960s\nRose is a rose is a\n35\n12\n20\n25\nrose is a rose.\nGravitational\n59\n50\n65\n51\nConstant (G):\n6.67300 x 10^{}-11\nm^{}3 kg^{}-1\ns^{}-2\n039f7094-83e4-\n36\n18\n53\n36\n4d7f-aa38-\n8844c67bd82d\n2021-07-\n24\n9\n32\n24\n15T16:37:35.897Z\n(760) 756-7568\n14\n7\n20\n14\nThis is a\n42\n15\n32\n25\nloooooooooooooooooooooong\nstring\n\n• All sizes are in bytes.\n\nThe above table compares the compression performance of Smaz, shoco and Unishox for\ndifferent types of strings.\n\nComparison of file compression\n\nFurther - world95.txt - the text file obtained from The Project Gutenberg Etext of th\ne 1995 CIA World Factbook was compressed using the three techniques and following are\nthe results:\nOriginal size: 2,988,577 bytes\nAfter Compression using shoco original model: 2,385,934 bytes\nAfter Compression using shoco trained using world95.txt: 2,088,141 bytes\nAfter Compression using Unishox (1024 block size): 1,689,289 bytes\nAfter Compression using Unishox (65536 block size): 1,128,302 bytes\n\nMemory requirements\n\nAs for operating memory required, Shoco requires over 2k bytes, smaz requires over 1k. But\nUnishox requires only around 300 bytes for compressor and decompressor together, ideal for\nusing it with even Arduino Uno.",
+   "margin_text": ""
+  },
+  {
+   "page": 14,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 28314,
+   "char_end": 30580,
+   "text": "Speed\n\nUnishox was found to be the slowest of all since employs several to achieve the best compression. However this should not be too much of an issue in most cases when a single string or\nfew strings are handled at a time.\n\nConclusion\n\nAs can be seen from the performance numbers, Unishox performs better than available techniques. It can also be seen that it provides optimal compression for text, numbers and special\ncharacters in different languages all round.\nIt is especially useful in memory constrained environments such as embedded devices and\nsending text messages over websockets to implement Chat bots and applications.\n\nFurther work\n\nIt is proposed to achieve better compression by choosing better codes during the course of\ncompression using a self-learning process.\nIt is also proposed to make Unishox available in more languages than just C, Javascript and\nPython, such as Java and C#.Net. It is also proposed to make it available for more platforms.\n\nAcknowledgements\n\nThe author is sincerely thankful to the following people who have notably contributed towards\nthe development of Unishox implementation:\n\n• Thanks to Jonathan Greenblatt for his port of Unishox2 that works on Particle Photon\n• Thanks to Chris Partridge for his port of Unishox2 to CPython and his comprehensive\ntests using Hypothesis and extensive performance tests.\n• Thanks to Stephan Hadinger for his port of Unishox1 to Python for Tasmota\n• Thanks to Luis Díaz Más for his PRs to support MSVC and CMake setup\n• Thanks to James Z.M. Gao for his PRs on improving presets, safety checks, terminator\ncodes, unit tests, bug fixes, documentation and more\n\nReferences\n\nA standard compression scheme for unicode - UTR #6. (2005). Unicode Consortium. https:\n//www.unicode.org/reports/tr6/tr6-4.html\nAbedi, M., & Pourkiani, M. (2020). AIMCS: An artificial intelligence based method for\ncompression of short strings. 2020 IEEE 18th World Symposium on Applied Machine Intelligence and Informatics (SAMI), 311-318. https://doi.org/10.1109/SAMI48414.2020.\n9108719\nBurrows, M., & Wheeler, D. (1994). A Block-Sorting Lossless Data Compression Algorithm.\nIn Research Report 124, Digital Equipment Corporation, Palo Alto, CA, USA. https://\nwww.hpl.hp.com/techreports/Compaq-DEC/SRC-RR-124.pdf",
+   "margin_text": ""
+  },
+  {
+   "page": 15,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 30582,
+   "char_end": 32611,
+   "text": "Delta encoding. (2019). Wikipedia. https://en.wikipedia.org/wiki/Delta_encoding\nEwell, D. (2004). A survey of Unicode compression, Unicode Technical Note #14, version 1.\nhttp://www.unicode.org/notes/tn14/\nGardner-Stephen et. al. (2013). Improving compression of short messages. International\nJournal of Communications, Network and System Sciences, 6, 497. https://doi.org/10.\n4236/ijcns.2013.612053\nHuffman, D. (1952). A method for the construction of minimum-redundancy codes. Proc.\nIRE, 40(9), 1098-1101. https://doi.org/10.1109/JRPROC.1952.273898\nJuncai Xu et. al. (2017). SSE lossless compression method for the text of the insignificance\nof the lines order. ArXiv, abs/1709.04035. https://arxiv.org/pdf/1709.04035\nMacKay, D. J. C. (2003). Information theory, inference and learning algorithms. Cambridge\nUniversity Press. https://doi.org/10.1109/tit.2004.834752\nPavel Studený, O. S. A., Ondřej Holeček. (2008). Fast Compression Algorithm For Unicode\nText, Unicode Technical Note #31, version 2. http://www.unicode.org/notes/tn31/\nSanfilippo, S. (2012). SMAZ - compression for very small strings. github.com. https://\ngithub.com/antirez/smaz\nScherer, M. W., & Davis, Mark. (2002). BOCU-1: MIME-Compatible Unicode Compression,\nUnicode Technical Note #6, version 1. http://www.unicode.org/notes/tn6/\nSchramm, C. (2015). Shoco: A fast compressor for short strings. https://ed-von-schleck.\ngithub.io/shoco\nShannon, C. E. (1948). A mathematical theory of communication. Bell Syst. Tech. J., 27(3),\n379-423. https://doi.org/10.1002/j.1538-7305.1948.tb01338.x\nStatistical distributions of english text, archived from the original.\n(2017).\ndatacompression.com.\nhttps://web.archive.org/web/20170918020907/http://www.\ndata-compression.com/english.html\nWhat is the frequency of the letters of the alphabet in English? (2012). Oxford University\nPress, Oxford Dictionary.\nZiv, J., & Lempel, A. (1977). A universal algorithm for sequential data compression. IEEE\nTrans. Inf. Theory, 23(3), 337-343. https://doi.org/10.1109/TIT.1977.1055714",
+   "margin_text": ""
+  }
+ ]
+}

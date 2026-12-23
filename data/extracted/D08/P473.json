@@ -1,0 +1,102 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P473",
+ "doi": "10.21105/joss.05663",
+ "title": "samgeo: A Python package for segmenting geospatial data with the Segment Anything Model (SAM)",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.05663.pdf",
+ "pdf_sha256": "461fd583627ede4726e791bac53248d1dfcc7e61bc3487e1fefec027bb9c4c50",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 404,
+   "doc_offset": 404,
+   "heading_end": 411,
+   "bbox": [
+    166.9,
+    285.7,
+    223.2,
+    299.6
+   ],
+   "section_end": 1608
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1608,
+   "doc_offset": 1608,
+   "heading_end": 1625,
+   "bbox": [
+    166.9,
+    485.8,
+    279.9,
+    499.7
+   ],
+   "section_end": 3425
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 6,
+   "doc_offset": 3425,
+   "heading_end": 3441,
+   "bbox": [
+    166.9,
+    132.4,
+    281.3,
+    146.3
+   ],
+   "section_end": 4027
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 608,
+   "doc_offset": 4027,
+   "heading_end": 4037,
+   "bbox": [
+    166.9,
+    278.3,
+    231.8,
+    292.2
+   ],
+   "section_end": 5990
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3417,
+   "text": "samgeo: A Python package for segmenting geospatial\ndata with the Segment Anything Model (SAM)\n\nQiusheng Wu 1 and Lucas Prado Osco 2\n\n1 Department of Geography & Sustainability, University of Tennessee, Knoxville, TN 37996, United\nStates 2 Faculty of Engineering and Architecture and Urbanism, University of Western São Paulo, Rod.\nRaposo Tavares, km 572 - Limoeiro, Pres. Prudente 19067-175, SP, Brazil\n\nSummary\n\nSegment-Geospatial (samgeo) is an open-source Python package designed to simplify the\nprocess of segmenting geospatial data with the Segment Anything Model (Kirillov et al., 2023).\nThe package leverages popular Python libraries, such as leafmap (Wu, 2021), ipywidgets (Grout\net al., 2021), rasterio (Gillies et al., 2013), geopandas (Jordahl et al., 2021), and segmentanything-py (Wu, 2023), to provide a straightforward interface for users to segment remote\nsensing imagery and export the results in various formats, including vector and raster data.\nThe segmentation can be run automatically, interactively in a graphical user interface (GUI),\nor by text prompts built upon Grounding DINO (Liu et al., 2023). However, it’s worth noting\nthat the text prompt approach has its limitations, which may require parameter fine-tuning.\nAdditionally, the package provides functionality for downloading remote sensing imagery and\nvisualizing segmentation results interactively in a Jupyter environment. Segment-Geospatial\naims to fill the gap in the Python ecosystem by providing a user-friendly, efficient, and flexible\ngeospatial segmentation tool without the need for training deep learning models.\n\nStatement of need\nImage segmentation is a critical task in geospatial analysis as it enables the identification and\nextraction of relevant features from satellite or aerial imagery. By segmenting an image into\nmeaningful regions, it becomes possible to extract information about the spatial distribution\nand characteristics of various objects and land cover types. This information can then be\nused to support decision-making in a wide range of fields, from agriculture and forestry to\nenvironmental monitoring and national security.\nTraditionally, image segmentation has been performed using manual or semi-automatic methods,\nwhich are time-consuming and labor-intensive. In recent years, deep learning models have been\ndeveloped to automate the segmentation process. However, these models generally require\nlarge amounts of training data and are computationally expensive, making them impractical\nfor many applications. The Segment Anything Model (SAM) (Kirillov et al., 2023) recently\nreleased by Meta AI is a promptable segmentation system with zero-shot generalization to\nunfamiliar objects and images, without the need for additional training. The model was trained\non 11 million images with over 1 billion masks. Users can segment any object in any image\nusing existing model checkpoints without the need for additional training. Since its release in\nApril 2023, there has been a plethora of applications of SAM in various fields (Ji et al., 2023;\nZhang et al., 2023), such as medical imaging (Ma & Wang, 2023). Currently, there are few\nPython packages available on PyPI and conda-forge for segmenting images in the geospatial\ndomain with SAM. Therefore, we developed the Segment-Geospatial Python package to fill\nthis gap and provide a low-code and no-code solution for segmenting geospatial data with",
+   "margin_text": "DOI: 10.21105/joss.05663\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Hugo Ledoux\nReviewers:\n• @ayoubft\n• @aazuspan\n• @SimonMolinsky\n\nSubmitted: 18 May 2023\nPublished: 12 September 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3419,
+   "char_end": 5990,
+   "text": "SAM.\n\nAcknowledgements\nThe segment-geospatial package draws its inspiration from segment-anything-eo repository\n(Hancharenka, 2023). We thank the author Aliaksandr Hancharenka for his excellent work.\nWe also thank the authors of the Segment Anything Model (Kirillov et al., 2023) for making\nthe model available to the public.\nThis project is based upon work partially supported by the National Aeronautics and Space\nAdministration (NASA) under Grant No. 80NSSC22K1742 issued through the Open Source\nTools, Frameworks, and Libraries 2020 Program. This project is also supported by Amazon\nWeb Services (AWS).\n\nReferences\n\nGillies, S., Ward, B., Petersen, A., & others. (2013). Rasterio: Geospatial raster i/o for python\nprogrammers. https://github.com/rasterio/rasterio\nGrout, J., Frederic, J., Corlay, S., Bugnion, P., & others. (2021). ipywidgets: Interactive\nHTML Widgets. Github. https://github.com/jupyter-widgets/ipywidgets\nHancharenka, A. (2023). Segment-anything-eo: Earth observation tools for meta AI segment\nanything. GitHub. https://github.com/aliaksandr960/segment-anything-eo\nJi, W., Li, J., Bi, Q., Li, W., & Cheng, L. (2023). Segment anything is not always perfect: An\ninvestigation of SAM on different real-world applications. https://doi.org/10.48550/arXiv.\n2304.05750\nJordahl, K., Van den Bossche, J., Fleischmann, M., McBride, J., Wasserman, J., & Gerard, J.\n(2021). geopandas/geopandas: v0.9.0. https://doi.org/10.5281/zenodo.4569086\nKirillov, A., Mintun, E., Ravi, N., Mao, H., Rolland, C., Gustafson, L., Xiao, T., Whitehead,\nS., Berg, A. C., Lo, W.-Y., Dollár, P., & Girshick, R. (2023). Segment Anything. http:\n//arxiv.org/abs/2304.02643\nLiu, S., Zeng, Z., Ren, T., Li, F., Zhang, H., Yang, J., Li, C., Yang, J., Su, H., Zhu, J.,\n& Zhang, L. (2023). Grounding DINO: Marrying DINO with grounded pre-training for\nopen-set object detection. https://arxiv.org/abs/2303.05499\nMa, J., & Wang, B. (2023). Segment anything in medical images. https://doi.org/10.48550/\narXiv.2304.12306\nWu, Q. (2021). Leafmap: A Python package for interactive mapping and geospatial analysis\nwith minimal coding in a Jupyter environment. Journal of Open Source Software, 6(63),\n3414. https://doi.org/10.21105/joss.03414\nWu, Q. (2023). Segment-anything-py: An unofficial python package for meta AI’s segment\nanything model (Version 1.0). Zenodo. https://doi.org/10.5281/zenodo.7948229\nZhang, C., Liu, L., Cui, Y., Huang, G., Lin, W., Yang, Y., & Hu, Y. (2023). A comprehensive\nsurvey on segment anything model for vision and beyond. https://doi.org/10.48550/arXiv.\n2305.08196",
+   "margin_text": ""
+  }
+ ]
+}

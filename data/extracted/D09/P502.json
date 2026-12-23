@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P502",
+ "doi": "10.21105/joss.01543",
+ "title": "pyMARS: automatically reducing chemical kinetic models in Python",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.01543.pdf",
+ "pdf_sha256": "1ac96d6005c0ce62ae0ce7860ae7683f2819323eaeea783eb5848f77a42a2e4b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 246,
+   "doc_offset": 246,
+   "heading_end": 253,
+   "bbox": [
+    166.9,
+    266.4,
+    228.2,
+    280.7
+   ],
+   "section_end": 2190
+  },
+  {
+   "heading": "Background and features",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2190,
+   "doc_offset": 2190,
+   "heading_end": 2213,
+   "bbox": [
+    166.9,
+    590.9,
+    331.2,
+    605.2
+   ],
+   "section_end": 5956
+  },
+  {
+   "heading": "Future work",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2784,
+   "doc_offset": 5956,
+   "heading_end": 5967,
+   "bbox": [
+    166.9,
+    586.9,
+    245.7,
+    601.2
+   ],
+   "section_end": 6334
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3162,
+   "doc_offset": 6334,
+   "heading_end": 6350,
+   "bbox": [
+    166.9,
+    690.8,
+    291.7,
+    705.2
+   ],
+   "section_end": 6456
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6456,
+   "heading_end": 6466,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 10229
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 3170,
+   "text": "pyMARS: automatically reducing chemical kinetic\nmodels in Python\nPhillip O. Mestas III1, Parker Clayton1, and Kyle E. Niemeyer1\n\n1 School of Mechanical, Industrial, and Manufacturing Engineering, Oregon State University,\nCorvallis, OR USA 97331\n\nSummary\n\nChemically reacting fluid flows occur in a diverse range of scientific and engineering fields,\nincluding combustion and fire, atmopsheric and oceanic fluid flows, electrochemical devices,\nheterogeneous catalysis, materials processing, and astrophysical fluid dynamics. Numerical\nsimulations of reacting fluid flows rely on accurate chemical kinetic models to describe the\nparticipating chemical species and elementary reactions through which they interact. However,\nas models grow in detail they also grow in size, adding more species and reactions to capture\nintermediates and pathways. In the field of combustion, kinetic models for molecules relevant\nto transportation fuels (e.g., gasoline, diesel, jet fuel) can contain thousands of species and\ntens of thousands of elementary reactions (T. Lu & Law, 2009). Incorporating such models\ninto multidimensional computational fluid dynamics simulations is practically impossible, due\nto the associated computational expense.\npyMARS, which stands for “Python-based Model Automatic Reduction Software”, is a software package that implements and applies literature methods for reducing chemical kinetic\nmodels, particularly targeted at combustion applications. pyMARS currently implements four\n“skeletal” reduction methods that identify and remove unimportant species and reactions: directed relation graph (DRG) (T. Lu & Law, 2005, 2006a, 2006b), directed relation graph with\nerror propagation (DRGEP) (Niemeyer & Sung, 2011; Pepiot-Desjardins & Pitsch, 2008), path\nflux analysis (PFA) (Sun, Chen, Gou, & Ju, 2010), and sensitivity analysis (Niemeyer & Sung,\n2015; Niemeyer, Sung, & Raju, 2010; Sankaran, Hawkes, Chen, Lu, & Law, 2007; Zheng,\nLu, & Law, 2007). pyMARS succeeds the earlier Fortran-based MARS package (Niemeyer &\nSung, 2014, 2015; Niemeyer et al., 2010), which used an in-house modified version of the\nproprietary Chemkin III library (Kee, Rupley, Meeks, & Miller, 1996).\n\nBackground and features\n\nDRG, DRGEP, and PFA represent the kinetic system as a graph, where nodes are species and\ndirected, weighted edges represent the dependence of one species on another, through their\nparticipation in reactions. All three methods define interaction coefficients that approximate\nthe error that would be induced in the overall production/consumption of one species if the\nother was removed from the model. To eliminate species, a cutoff threshold (e.g., 0.01-0.1)\nis applied to the system to eliminate unimportant connections or species. The methods differ\nin their definition of these coefficients and whether/how indirect relationships between species\nplay a role. For all three methods, pyMARS iteratively increases the cutoff threshold until\nreaching a user-specified error limit.\nSensitivity analysis can be applied directly to a starting model, but generally it should be\ninformed by and follow a graph-based method such as DRG or DRGEP (i.e., DRGASA and",
+   "margin_text": "DOI: 10.21105/joss.01543\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 24 June 2019\nPublished: 08 September 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3172,
+   "char_end": 6454,
+   "text": "DRGEPSA) due to the high cost associated with using such a brute-force approach on a\nlarge model. pyMARS implements two sensitivity analysis approaches: “initial” and “greedy”\n(Niemeyer & Sung, 2015). The initial algorithm finds the error induced by individually eliminating all species under consideration, one-by-one, then removes species in ascending order\nof induced error until reaching the limit. In contrast, the greedy algorithm reevaluates the\ninduced error of remaining species at each step, ensuring that it uses the most-current information; this increases computational expense significantly, but generates a smaller reduced\nmodel.\nRequired inputs for pyMARS to perform model reduction include the starting chemical kinetic\nmodel in the standard Cantera (Goodwin, Speth, Moffat, & Weber, 2018) or Chemkin (Kee\net al., 1996) formats (it first converts the latter to the former) and a YAML file with reduction\nparameters (including method and a maximum error limit to constrain the reduced model) and\na list of initial conditions for homogeneous autoignition simulations. These simulations are\nused both to obtain ignition delay values for gauging the error of a candidate model, and also\nto sample thermochemical state data for the reduction methods (where 20 points are sampled\nduring the ignition temperature rise). A graph-based reduction method can be specified\nusing the method key, the sensitivity-analysis key can be specified as True to perform\nstandalone sensitivity analysis, or both can be given to perform DRG/DRGEP/PFA-informed\nsensitivity analysis. Additional input keys include target species for DRG/DRGEP/PFA and\noptionally specifying a list of species to always retain.\nAdditional features include:\n\n• Simulations can be parallelized via the multiprocessing module by adding the --num\n_threads command-line option and specifying a value greater than one. (Including the\noption alone will lead to pyMARS using the available number of threads minus one.)\n• To save (potentially significant) time when performing multiple reductions for the same\nmodel, pyMARS saves and automatically reuses sampled autoignition data when possible.\n• pyMARS provides a conversion functionality between the Cantera and Chemkin model\nformats, accessible by passing the --convert option.\n\npyMARS relies on the Cantera suite (Goodwin et al., 2018) to handle the chemical kinetics\nand perform autoignition simulations; it temporarily stores full simulation results as HDF5\nfiles using PyTables (PyTables Developers Team, 2002-2019). It uses PyYAML (Simonov &\nothers, 2018) to parse simulation input files, and NumPy (Walt, Colbert, & Varoquaux, 2011)\narrays to store and manipulate data. Graph construction and searching rely on NetworkX\n(Hagberg, Schult, & Swart, 2008, 2019).\n\nFuture work\n\nFuture work includes adding more reduction stages, including unimportant reaction elimination and incorporating the quasi-steady-state approximation for species (Niemeyer & Sung,\n2015). In addition, we plan to add additional combustion phenomena for sampling and error\nevaluation, including one-dimensional laminar flame and perfectly stirred reactor simulations.\n\nAcknowledgements\n\nThis material is based upon work supported by the National Science Foundation under grant\nOAC-1535065.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6456,
+   "char_end": 9805,
+   "text": "References\n\nGoodwin, D. G., Speth, R. L., Moffat, H. K., & Weber, B. W. (2018). Cantera: An objectoriented software toolkit for chemical kinetics, thermodynamics, and transport processes.\nhttps://www.cantera.org. doi:10.5281/zenodo.1174508\nHagberg, A. A., Schult, D. A., & Swart, P. J. (2008). Exploring network structure, dynamics,\nand function using NetworkX. In G. Varoquaux, T. Vaught, & J. Millman (Eds.), Proceedings\nof the 7th python in science conference (pp. 11-15). Pasadena, CA USA.\nHagberg, A. A., Schult, D. A., & Swart, P. J. (2019). NetworkX. https://github.com/\nnetworkx/networkx.\nKee, R. J., Rupley, F. M., Meeks, E., & Miller, J. A. (1996, May). CHEMKIN-III: A FORTRAN\nchemical kinetics package for the analysis of gas-phase chemical and plasma kinetics. Sandia\nNational Laboratories Report SAND-96-8216. doi:10.2172/481621\nLu, T., & Law, C. K. (2005). A directed relation graph method for mechanism reduction.\nProceedings of the Combustion Institute, 30(1), 1333-1341. doi:10.1016/j.proci.2004.08.145\nLu, T., & Law, C. K. (2006a). Linear time reduction of large kinetic mechanisms with\ndirected relation graph: N-heptane and iso-octane. Combustion and Flame, 144(1-2), 24-36.\ndoi:10.1016/j.combustflame.2005.02.015\nLu, T., & Law, C. K. (2006b). On the applicability of directed relation graphs to the reduction of reaction mechanisms. Combustion and Flame, 146(3), 472-483. doi:10.1016/j.\ncombustflame.2006.04.017\nLu, T., & Law, C. K. (2009). Toward accommodating realistic fuel chemistry in large-scale\ncomputations. Progress in Energy and Combustion Science, 35(2), 192-215. doi:10.1016/j.\npecs.2008.10.002\nNiemeyer, K. E., & Sung, C.-J. (2011). On the importance of graph search algorithms for\nDRGEP-based mechanism reduction methods. Combustion and Flame, 158(8), 1439-1443.\ndoi:10.1016/j.combustflame.2010.12.010\nNiemeyer, K. E., & Sung, C.-J. (2014). Mechanism reduction for multicomponent surrogates:\nA case study using toluene reference fuels. Combustion and Flame, 161(11), 2752-2764.\ndoi:10.1016/j.combustflame.2014.05.001\nNiemeyer, K. E., & Sung, C.-J. (2015). Reduced chemistry for a gasoline surrogate valid at\nengine-relevant conditions. Energy & Fuels, 29(2), 1172-1185. doi:10.1021/ef5022126\nNiemeyer, K. E., Sung, C.-J., & Raju, M. P. (2010). Skeletal mechanism generation for\nsurrogate fuels using directed relation graph with error propagation and sensitivity analysis.\nCombustion and Flame, 157(9), 1760-1770. doi:10.1016/j.combustflame.2009.12.022\nPepiot-Desjardins, P., & Pitsch, H. (2008). An efficient error-propagation-based reduction\nmethod for large chemical kinetic mechanisms. Combustion and Flame, 154(1-2), 67-81.\ndoi:10.1016/j.combustflame.2007.10.020\nPyTables Developers Team. (2002-2019). PyTables: Hierarchical datasets in Python. Retrieved from https://www.pytables.org/\nSankaran, R., Hawkes, E. R., Chen, J. H., Lu, T., & Law, C. K. (2007). Structure of a\nspatially developing turbulent lean methane-air Bunsen flame. Proceedings of the Combustion\nInstitute, 31(1), 1291-1298. doi:10.1016/j.proci.2006.08.025\nSimonov, K., & others. (2018). PyYAML. https://github.com/yaml/pyyaml/.\nSun, W., Chen, Z., Gou, X., & Ju, Y. (2010). A path flux analysis method for the reduction\nof detailed chemical kinetic mechanisms. Combustion and Flame, 157(7), 1298-1307. doi:10.\n1016/j.combustflame.2010.03.006",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9807,
+   "char_end": 10229,
+   "text": "Walt, S. van der, Colbert, S. C., & Varoquaux, G. (2011). The NumPy array: A structure\nfor efficient numerical computation. Computing in Science & Engineering, 13(2), 22-30.\ndoi:10.1109/mcse.2011.37\nZheng, X. L., Lu, T. F., & Law, C. K. (2007). Experimental counterflow ignition temperatures\nand reaction mechanisms of 1,3-butadiene. Proceedings of the Combustion Institute, 31(1),\n367-375. doi:10.1016/j.proci.2006.07.182",
+   "margin_text": ""
+  }
+ ]
+}

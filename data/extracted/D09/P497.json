@@ -1,0 +1,102 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P497",
+ "doi": "10.21105/joss.00900",
+ "title": "GB code: A grain boundary generation code",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.00900.pdf",
+ "pdf_sha256": "d5ee3938f7f0ba70c6a2638aa8f4886003554b5dca65cedbf0bffaf3a095e01a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 154,
+   "doc_offset": 154,
+   "heading_end": 161,
+   "bbox": [
+    166.9,
+    226.3,
+    228.2,
+    240.7
+   ],
+   "section_end": 2737
+  },
+  {
+   "heading": "Statement of need:",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 2737,
+   "doc_offset": 2737,
+   "heading_end": 2755,
+   "bbox": [
+    166.9,
+    675.0,
+    255.2,
+    685.0
+   ],
+   "section_end": 3405
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 213,
+   "doc_offset": 3405,
+   "heading_end": 3421,
+   "bbox": [
+    166.9,
+    159.4,
+    291.7,
+    173.8
+   ],
+   "section_end": 3645
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 453,
+   "doc_offset": 3645,
+   "heading_end": 3655,
+   "bbox": [
+    166.9,
+    249.5,
+    237.5,
+    263.9
+   ],
+   "section_end": 5123
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3190,
+   "text": "GB code: A grain boundary generation code\nR. Hadian1, B. Grabowski1, and J. Neugebauer1\n\n1 Max-Planck-Institut fuer Eisenforschung, Duesseldorf, Germany\n\nSummary\n\nGrain boundaries (GBs) are crystalline borders between single crystals in materials microstructure. They play an important role in mechanical, chemical or electronic response\nof materials and are therefore essential to materials science and physics.\nGBs are geometrical entities with a large parameter space that has been well formulated\nwithin a coincident site lattice (CSL) mathematical framework (Sutton & Balluffi, 1996).\nOne important computational advantage of the CSL formalism is that it enables the construction of GBs in a periodic setup for atomistic simulations. GB_code (Hadian, 2018)\nuses the CSL construction to generate GB atomic structures (currently for cubic materials)\nsystematically. It provides input atomic structures for large-scale atomistic simulations\nwith interatomic potentials (as implemented e.g. in LAMMPS (Plimpton, 1995)) or ab initio, density-functional-theory (DFT) simulations (as implemented e.g. in VASP (Kresse &\nFurthmüller, 1996)). These atomistic codes can further calculate different properties of\nthe GBs. In addition to providing the input structures, the csl_generator.py script\nand the attached Jupyter notebooks have extra functionality to show how the CSL properties can be used to locate, classify and categorize different GBs and to extract detailed\ninformation about them.\nGB_code is designed to be a command line tool as it is documented in detail in the\nREADME file of the repository, but the modules can also be accessed separately for\nexample via the attached Jupyter notebooks. The code consists of two main scripts,\ncsl_generator.py and gb_generator.py, that should be used in this order to produce the final GB structures. The attached Jupyter notebooks in the Test directory,\nUsage_of_GB_code.ipynb and Dichromatic_pattern_CSL.ipynb, input the two scripts\nas modules. The former addresses the general usage of the code with some extra tips\nand functions to locate GBs of interest, the latter depicts how CSL properties such as the\noverlapping patterns and displacement shift complete (DSC) vectors can be extracted and\nvisualized. In the notebooks, two examples of the usage of the GB_code in our previous\npublications (Hadian, Grabowski, Race, & Neugebauer, 2016, Hadian, Grabowski, Finnis,\n& Neugebauer (2018)) have been shown as well.\nGB_code uses the analytical and mathematical formulations of the following works of\nSutton & Balluffi (1996), Bollmann (1982), Grimmer, Bollmann, & Warrington (1974).\nSome functionality from the code by Wojdyr (2013) on CSL has been used in a modified\nform in the GB_code.\n\nStatement of need:\n\nGB_code is an interactive toolbox to learn about grain boundaries and it is versatile\nfor running high-throughput calculations. The target audience is students/scientists of\nmaterials science and physics at any level of familiarity with the topic. Extensive use\nof the NumPy library in GB_code results in faster execution, especially when computing\nlarge structures. The user will be guided through in a step-by-step manner on how to",
+   "margin_text": "DOI: 10.21105/joss.00900\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 26 July 2018\nPublished: 23 September 2018\nLicense\nAuthors of papers retain copyright\nand release the work under a Creative Commons Attribution 4.0 International License (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3192,
+   "char_end": 5123,
+   "text": "find and create the GB of interest. The code has been designed to be simple to use and\ninstructive with a special attention to GB plane orientation, which is often lacking in\nother grain boundary creation codes.\n\nAcknowledgements\n\nR. Hadian would like to thank professor Mike Finnis for fruitful discussions. Funding\nfrom the European Union’s Horizon 2020 research and innovation programme (Grant\nagreement No. 639211) is also gratefully acknowledged.\n\nReferences\n\nBollmann, W. (1982). Crystal lattices, interfaces, matrices: An extension of crystallography. W. Bollmann. Retrieved from https://books.google.de/books?id=oBt0QgAACAAJ\nGrimmer, H., Bollmann, W., & Warrington, D. H. (1974). Coincidence-site lattices and\ncomplete pattern-shift in cubic crystals. Acta Crystallographica Section A, 30(2), 197-207.\ndoi:10.1107/S056773947400043X\nHadian, R. (2018).GitHub repository. https://github.com/oekosheri/GB_code; GitHub.\nHadian, R., Grabowski, B., Finnis, M. W., & Neugebauer, J. (2018).\nMigration mechanisms of a faceted grain boundary.\nPhysical Review Materials, 2(4).\ndoi:10.1103/PhysRevMaterials.2.043601\nHadian, R., Grabowski, B., Race, C. P., & Neugebauer, J. (2016). Atomistic migration\nmechanisms of atomically flat, stepped, and kinked grain boundaries. Physical Review B,\n94(16). doi:10.1103/PhysRevB.94.165413\nKresse, G., & Furthmüller, J. (1996). Efficient iterative schemes for ab initio totalenergy calculations using a plane-wave basis set. Phys. Rev. B, 54, 11169-11186.\ndoi:10.1103/PhysRevB.54.11169\nPlimpton, S. (1995). Fast parallel algorithms for short-range molecular dynamics. Journal\nof Computational Physics, 117(1), 1-19. doi:10.1006/jcph.1995.1039\nSutton, A., & Balluffi, R. (1996). Interfaces in crystalline materials. Clarendon Press.\nRetrieved from https://books.google.de/books?id=DMafQgAACAAJ\nWojdyr, M. (2013). Gosam. GitHub repository. https://github.com/wojdyr/gosam/blob/\nmaster/csl.py; GitHub.",
+   "margin_text": ""
+  }
+ ]
+}

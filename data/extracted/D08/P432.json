@@ -1,0 +1,151 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P432",
+ "doi": "10.21105/jose.00205",
+ "title": "Planet_LB: Lattice-Boltzmann solutions for planetary geodynamics problems",
+ "pdf_file": "data/pdfs/D08/10.21105.jose.00205.pdf",
+ "pdf_sha256": "90fbaaedfa07446e46153ee6d6c8dc7a50cf3794f6a225144e9ad23d25a07c3a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 173,
+   "doc_offset": 173,
+   "heading_end": 180,
+   "bbox": [
+    166.9,
+    258.2,
+    221.6,
+    271.8
+   ],
+   "section_end": 1808
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 453,
+   "doc_offset": 1808,
+   "heading_end": 1825,
+   "bbox": [
+    166.9,
+    509.7,
+    280.2,
+    523.2
+   ],
+   "section_end": 4301
+  },
+  {
+   "heading": "Functionality and Usage",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1009,
+   "doc_offset": 4301,
+   "heading_end": 4324,
+   "bbox": [
+    166.9,
+    494.8,
+    308.5,
+    508.3
+   ],
+   "section_end": 7071
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1800,
+   "doc_offset": 7071,
+   "heading_end": 7087,
+   "bbox": [
+    166.9,
+    602.0,
+    277.9,
+    615.5
+   ],
+   "section_end": 7345
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 2074,
+   "doc_offset": 7345,
+   "heading_end": 7355,
+   "bbox": [
+    166.9,
+    682.6,
+    229.9,
+    696.1
+   ],
+   "section_end": 8836
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 1353,
+   "text": "Planet_LB: Lattice-Boltzmann solutions for planetary\ngeodynamics problems\nCraig J O’Neill 1\n\n1 School of Earth and Atmospheric Science, Queensland University of Technology\n\nSummary\n\nGeodynamics involves the application of static and dynamic analysis techniques to geological problems, generally using a continuum approach. Modern geodynamics codes\nface challenges of small-scale resolution of geological features, non-linear rheologies of\ngeomaterials, and problem dimensionality (Moresi et al., 2007). Generally, these codes\nare optimised to run high-performance computing environments and have both significant\ncomputing overheads and steep learning curves for initiates or students.\nHowever, a subset of problems directly relevant to geology may be approached by basic\nadvection-diffusion solvers, particularly in 2D (Figure 1). Such problems include basic heat\ndiffusion from an initial condition (e.g. igneous intrusion), advection of heat in a known\nor prescribed flow field (e.g. subduction zones, Figure 2), or the development of a flow\nfield given appropriate system boundary conditions (e.g. convection, groundwater flow)\n(Fowler, 2005; Turcotte & Schubert, 2002). These problems are often of direct relevance to\ngeologists, both academically and in industry, but also lay the foundations for geodynamic\nunderstanding in teaching environments.",
+   "margin_text": "DOI: 10.21105/jose.00205\n\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 08 March 2023\nPublished: 10 August 2023\n\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 1355,
+   "char_end": 3290,
+   "text": "Figure 1: Simulation of a cooling crustal thrust structure. Contours and colorfield represent temperature (in\nCelsius).\n\nPlanet_LB introduces D1Q2 and D2Q9 Lattice-Boltzmann solvers for the solution of basic\nplanetary geodynamics problems (Mohamad, 2019). The functionality is packaged to take\nthe complexity of the solution step out of the basic geodynamic exercise, operating as a\ngateway code to the world of Earth-science simulation and modelling.\n\nStatement of Need\n\nThe pedagogy of geodynamics teaching may be considered as two end-members: i) approaching problems of crustal and lithosphere dynamics from a conceptual or mathematical\napproach, often tied with observational data, or ii) approaching geodynamics from the\ncomputational simulation of crust-mantle processes. The clear advantages of the latter\napproach include quantification of the problem, visualisation of the processes involved,\nand a predictive framework for assessing Earth observations. The main drawback of\nthe approach is that open-source geodynamic tools are designed for high-performance\ncomputing environments, generally using low-level codes like C or Fortran, and often\nrequire a high level of computational proficiency from the student. This can be challenging\nfor Earth Science majors.\nThe goal of Planet_LB is to bridge the accessibility gap in geodynamics tools both for\nthe classroom and for non-numerical geoscientists. It can be run in an existing Python\nenvironment (e.g. Anaconda) and requires minimal dependencies beyond basic scientific\nand numerical Python libraries. It is available for installation via pip. Very few existing\ngeodynamic codes utilise Lattice-Boltzmann methods (the majority implementing finite\nelement (e.g. Moresi et al. (2007)), finite volume or finite difference methods), and\nthus Planet_LB fills an important instructional gap in demonstrating the application of\nLattice-Boltzmann approaches to geoscience problems.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3292,
+   "char_end": 5269,
+   "text": "A large number of worked Jupyter notebooks are provided, which provide solutions to a\nnumber of classic geodynamical problems. The problems introduced in the notebooks include 1D time-dependent thermal modelling and oceanic geotherms, 2D thermal modelling\nof thrusted continental crust (Figure 1), the thermal decay of an intruded granite body,\nforced 2D cavity-driven lid flow, and simulating the thermal structure of a subduction zone\n(Figure 2). Both 1D oceanic geotherms, and 2D lid-driven cavity flow, and geothermal\nheat flow, have analytical solutions and are used as benchmarks for the routines. The\nnotebooks are intended to both a) provide clear templates to obtain quantitative thermal\nor dynamic information from common 1D or 2D geodynamic problems, and b) provide\na verbose introduction to the numeric expression of geodynamic problems, and develop\nstudent’s capacity in modelling and simulation.\n\nFigure 2: Example of a modelled subduction zone. Contours and colorfield are temperature (in C).\n\nFunctionality and Usage\nThe basic Lattice Boltzmann approach involves a statistical mechanics approach to\nmolecular distributions, where the Boltzmann transport equation is solved using discrete\n‘collision’ and ‘streaming’ steps (e.g. see d’Humieres (1992), Chen & Doolen (1998),\nGuo et al. (2000), Dong et al. (2008)). We use the Bhatnagar, Gross, and Krook\n(BGK) approximation for the collision operator (see (Mohamad, 2019)), and under this\napproximation, the discrete form of the equation under one dimension is:\n\n𝑓 𝑖 (𝑟 + 𝑐 𝑖 Δ𝑡, 𝑡 + Δ𝑡) = 𝑓 𝑖 (𝑟, 𝑡) + (Δ𝑡/𝜏)[𝑓𝑒𝑞(𝑟, 𝑖\n𝑡) − 𝑓 𝑖 (𝑟, 𝑡)]\n\nThe underlying grid is structured as shown in Figure 3, and the node numbering scheme\nis used both in the collision operator step (each node is weighted differently relative to the\ncell centre) and in the streaming step with advects the underlying distribution function,\nsubject to boundary conditions. For full details of Lattice-Boltzmann implementation, see\nMohamad (2019).",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5271,
+   "char_end": 7529,
+   "text": "Figure 3: Examples of LB grid structure and node numbering.\n\nAs noted, the library can be installed via pip (pip install planet_LB), and extensive\nexamples of usage are found in the associated Jupyter notebooks on GitHub. The code\nitself develops a Lattice-Boltzmann data structure which contains the details of the\nsimulation parameters, grid, initial conditions, and boundary conditions, and this may be\niteratively sent to an appropriate solver (D2Q9, or D1Q2, for either diffusion, advection,\nor some combination of these depending on the geodynamic problem), allowing the timeevolution of a simulation to be tracked. As the future system state depends on its current\nstate, system information is updated and iteratively solved within a loop of small timesteps,\ndefined by flow stability conditions (further details of the time-stepping are developed in\nthe file thrust_fault.ipynb).\n\nThe GitHub project implements a continuous integration approach to code development,\nwith small benchmark problems executed as test suits on Linux instances on GitHub\n(utilising a Ubuntu instance with linting via Flake8, and pytest).\nThe teaching experience of the code has been that it has lowered the threshold to quantitative geodynamics, in both keeping the mechanics of solvers under the hood and focussing\non relevant geodynamic factors to the problem at hand (e.g. experimenting with plate age\nand thermal structure of subducting slabs, rather than spending time developing/learning\nsolutions to the diffusion equation). The readability of the front-end Python code, and\nthe ability to extensively document Jupyter notebooks, have likewise enabled 3rd-year\nEarth science majors to focus on the geodynamics of these systems, rather than spending\nexcessive time on development or numerical underpinnings.\n\nAcknowledgements\n\nCO acknowledges the extremely helpful reviews from A/Prof Juan F. Paniagua-Arroyave\nand Dr Ben Mathers, as well as editorial guidance from Dr Nicolás Guarín-Zapata. He\nalso thanks the 3rd year geodynamic cohorts he has inflicted python on over the years.\n\nReferences\n\nChen, S., & Doolen, G. D. (1998). Lattice Boltzmann Method for Fluid Flow. Annual\nReview of Fluid Mechanics, 30(1), 329-364. https://doi.org/10.1146/annurev.fluid.30.\n1.329",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7531,
+   "char_end": 8836,
+   "text": "d’Humieres, D. (1992). Generalized Lattice Boltzmann Equations. In Rarefied Gas\nDynamics: Theory and Simulations (Vol. 159, pp. 450-458). https://doi.org/10.2514/\n5.9781600866319.0450.0458\nDong, Y.-H., Sagaut, P., & Marie, S. (2008). Inertial consistent subgrid model for largeeddy simulation based on the lattice Boltzmann method. Physics of Fluids, 20(3),\n035104. https://doi.org/10.1063/1.2842379\nFowler, C. M. R. (2005). The solid earth: An introduction to global geophysics (Second\nedition). Cambridge University Press. ISBN: 0-521-81066-3\nGuo, Z., Shi, B., & Wang, N. (2000). Lattice BGK Model for Incompressible Navier-Stokes\nEquation. Journal of Computational Physics, 165(1), 288-306. https://doi.org/10.\n1006/jcph.2000.6616\nMohamad, A. A. (2019). Lattice Boltzmann Method: Fundamentals and Engineering Applications with Computer Codes. Springer London. https://doi.org/10.1007/\n978-1-4471-7423-3\nMoresi, L., Quenette, S., Lemiale, V., Mériaux, C., Appelbe, B., & Mühlhaus, H.-B.\n(2007). Computational approaches to studying non-linear dynamics of the crust\nand mantle. Physics of the Earth and Planetary Interiors, 163(1-4), 69-82. https:\n//doi.org/10.1016/j.pepi.2007.06.009\nTurcotte, D., & Schubert, G. (2002). Geodynamics. Cambridge University Press. https:\n//doi.org/10.1017/CBO9780511807442",
+   "margin_text": ""
+  }
+ ]
+}

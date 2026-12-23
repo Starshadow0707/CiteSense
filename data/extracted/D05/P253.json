@@ -1,0 +1,54 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P253",
+ "doi": "10.21105/joss.00971",
+ "title": "Managing Larger Data on a GitHub Repository",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.00971.pdf",
+ "pdf_sha256": "7097205990e316d9c38e909cd1857f4bee2d00b22bdc53abb3551031afe66a52",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2221,
+   "doc_offset": 2221,
+   "heading_end": 2231,
+   "bbox": [
+    166.9,
+    616.8,
+    237.5,
+    631.1
+   ],
+   "section_end": 2886
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2714,
+   "text": "Managing Larger Data on a GitHub Repository\nCarl Boettiger1\n\n1 University of California, Berkeley\n\nPiggyback: Working with larger data in GitHub\n\nGitHub has become a central component for preserving and sharing software-driven analysis in academic research (Ram, 2013). As scientists adopt this workflow, a desire to\nmanage data associated with the analysis in the same manner soon emerges. While small\ndata can easily be committed to GitHub repositories along-side source code and analysis scripts, files larger than 50 MB cannot. Existing work-arounds introduce significant\ncomplexity and break the ease of sharing (Boettiger, 2018a).\nThis package provides a simple work-around by allowing larger (up to 2 GB) data files to\npiggyback on a repository as assets attached to individual GitHub releases. piggyback\nprovides a workflow similar to Git LFS (“Git LFS,” 2018), in which data files can be\ntracked by type and pushed and pulled to GitHub with dedicated commands. These files\nare not handled by git in any way, but instead are uploaded, downloaded, or edited directly\nby calls through the GitHub API (“GitHub API version 3,” 2018). These data files can be\nversioned manually by creating different releases. This approach works equally well with\npublic or private repositories. Data can be uploaded and downloaded programmatically\nfrom scripts. No authentication is required to download data from public repositories.\n\nExamples\n\nAs long as a repository has at least one release, users can upload a set of specified files from\nthe current repository to that release by simply passing the file names to pb_upload().\nSpecify individual files to download using pb_download(), or use no arguments to download all data files attached to the latest release. Alternatively, users can track files by a\ngiven pattern: for instance, pb_track(\"*.csv\") will track all *.csv files in the repository. Then use pb_upload(pb_track()) to upload all currently tracked files. piggyback\ncompares timestamps to avoid unnecessary transfer. The piggyback package looks for\nthe same GITHUB_TOKEN environmental variable for authentication that is used across\nGitHub APIs. Details are provided in an introductory vignette (Boettiger, 2018b).\n\nReferences\n\nBoettiger, C. (2018a). Piggyback comparison to alternatives. Retrieved from https://\nropensci.github.io/piggyback/articles/alternatives.html\nBoettiger, C. (2018b). Piggyback Data atop your GitHub Repository! Retrieved from\nhttps://ropensci.github.io/piggyback/articles/intro.html\nGit LFS. (2018). https://git-lfs.github.com/. Retrieved from https://git-lfs.github.com/\nGitHub API version 3. (2018). https://developer.github.com/v3/. Retrieved from https:\n//developer.github.com/v3/",
+   "margin_text": "DOI: 10.21105/joss.00971\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 21 September 2018\nPublished: 24 September 2018\nLicense\nAuthors of papers retain copyright\nand release the work under a Creative Commons Attribution 4.0 International License (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2716,
+   "char_end": 2886,
+   "text": "Ram, K. (2013). Git can facilitate greater reproducibility and increased transparency in\nscience. Source Code for Biology and Medicine, 8(1), 7. doi:10.1186/1751-0473-8-7",
+   "margin_text": ""
+  }
+ ]
+}

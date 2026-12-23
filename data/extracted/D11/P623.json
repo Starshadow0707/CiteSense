@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P623",
+ "doi": "10.21105/joss.01493",
+ "title": "slurmR: A lightweight wrapper for HPC with Slurm",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.01493.pdf",
+ "pdf_sha256": "7f6e1cb671367382fb274d8daed6e67b6582e00d1ea82b51d194d5e946e0f419",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 159,
+   "doc_offset": 159,
+   "heading_end": 166,
+   "bbox": [
+    166.9,
+    210.0,
+    228.2,
+    224.3
+   ],
+   "section_end": 3039
+  },
+  {
+   "heading": "Funding and Support",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3039,
+   "heading_end": 3058,
+   "bbox": [
+    166.9,
+    100.2,
+    305.1,
+    114.5
+   ],
+   "section_end": 3151
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 112,
+   "doc_offset": 3151,
+   "heading_end": 3161,
+   "bbox": [
+    166.9,
+    156.9,
+    237.6,
+    171.2
+   ],
+   "section_end": 4415
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3037,
+   "text": "slurmR: A lightweight wrapper for HPC with Slurm\nGeorge G Vega Yon1 and Paul Marjoram1\n\n1 Department of Preventive Medicine, University of Southern California\nSummary\n\nNowadays, high-performance-computing (HPC) clusters are commonly available tools for either in or out of cloud settings. Slurm Workload Manager (see Yoo et al. (2003)) is a program\nwritten in C that is used to efficiently manage resources in HPC clusters.\nWhile the R programming language (R Core Team, 2019) has not been developed for HPC\nsettings, there are currently several ways in which R can be enhanced by means of HPC. The\nslurmR R package is one of those ways.\nThe slurmR R package provides tools for using R in HPC settings that work with Slurm.\nIt provides wrappers and auxiliary functions that allow the user to seamlessly integrate their\nanalysis pipeline with HPC, putting emphasis on providing the user with a family of functions\nsimilar to those that the parallel R package (R Core Team, 2019) provides.\nWhile there are other tools for integrating R in a HPC envirnment that works with Slurm-see\nfor example rslurm(Marchand et al., 2017), batchtools (Lang et al., 2017), drake (Landau,\n2018), future.batchtools (Bengtsson, 2019), clustermq (Schubert, 2019)-slurmR has\nsome advantages regarding syntax, number of dependencies, and flexibility (in terms of the\nintegration with Slurm itself). In particular, you may want to use slurmR if you:\n1. Need a dependency-free tool. Besides of Slurm itself1, this R package only depends on\nother R packages that are part of base R.,\n2. Need an R package that is fully integrated with Slurm, e.g., submitting jobs with an arbitrary set of Slurm parameters without the need of using templates, call Slurm commands\nfrom within R like sacct, scancel, squeue, sbatch, etc. with their corresponding\nflags, and\n3. Want to use an R package that is ready-to-go. Once loaded, users can submit jobs by\njust specifying how many cores, for example, they need.\nOther features that are included with this R package, and that are available in some others,\nare:\n4. It uses a syntax similar to the apply family of functions in the parallel R package,\nincluding Slurm_lapply, Slurm_sapply, Slurm_EvalQ, and Slurm_Map,\n5. It can resubmit failed jobs: A very common issue with heterogenous computing clusters\nis the fact that some jobs succeed while others fail. Partial-job-resubmission is out-of-the-box as users can specify which jobs (as in Job Arrays) should be re-run.\nBoth of the latter two features also available in batchtools. A comparison table of R\npackages that work with Slurm is available at https://github.com/USCbiostats/slurmR.\nIn summary, slurmR provides a dependency-free and purpose-built alternative for R users\nworking in a HPC environment with Slurm.\n\n1In fact, users can install this R package regardless of whether or not they have Slurm on their systems.\nThe debug mode of this software allows users to setup jobs (including R scripts and batch files) without having\nto submit them to a Slurm job-scheduler.",
+   "margin_text": "DOI: 10.21105/joss.01493\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Karthik Ram\nReviewers:\n• @mschubert\n• @mllg\n\nSubmitted: 02 May 2019\nPublished: 08 October 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3039,
+   "char_end": 4415,
+   "text": "Funding and Support\n\nThis work is supported by the National Cancer Institute (NCI), Award Number 5P01CA196569.\n\nReferences\n\nBengtsson, H. (2019). Future.batchtools: A future API for parallel and distributed processing\nusing ’batchtools’. https://CRAN.R-project.org/package=future.batchtools\nLandau, W. M. (2018). The drake R package: A pipeline toolkit for reproducibility and\nhigh-performance computing. The Journal of Open Source Software, 3(21), 550. https:\n//doi.org/10.21105/joss.00550\nLang, M., Bischl, B., & Surmann, D. (2017). Batchtools: Tools for r to work on batch systems.\nThe Journal of Open Source Software, 2(10). https://doi.org/10.21105/joss.00135\nMarchand, P., Smorul, M., & Carrol, I. (2017). Rslurm: Submit r calculations to a slurm\ncluster. https://github.com/SESYNC-ci/rslurm\nR Core Team. (2019). R: A language and environment for statistical computing. R Foundation\nfor Statistical Computing. https://www.R-project.org/\nSchubert, M. (2019). Clustermq enables efficient parallelisation of genomic analyses. Bioinformatics. https://doi.org/10.1093/bioinformatics/btz284\nYoo, A. B., Jette, M. A., & Grondona, M. (2003). SLURM: Simple Linux Utility for Resource\nManagement. In D. Feitelson, L. Rudolph, & U. Schwiegelshohn (Eds.), Job scheduling\nstrategies for parallel processing (pp. 44-60). Springer Berlin Heidelberg. https://doi.\norg/10.1007/10968987_3",
+   "margin_text": ""
+  }
+ ]
+}

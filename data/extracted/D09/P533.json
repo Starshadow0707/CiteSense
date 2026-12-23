@@ -1,0 +1,204 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P533",
+ "doi": "10.21105/joss.07164",
+ "title": "A Python Library for Pre- and Post-Processing of DAMASK Simulations",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.07164.pdf",
+ "pdf_sha256": "11d41887d1b3084da9433fa450e753c608c99c827cfc13f431366f394eb0aa87",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 553,
+   "doc_offset": 553,
+   "heading_end": 560,
+   "bbox": [
+    166.9,
+    304.4,
+    223.2,
+    318.3
+   ],
+   "section_end": 1088
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1088,
+   "doc_offset": 1088,
+   "heading_end": 1105,
+   "bbox": [
+    166.9,
+    420.5,
+    279.9,
+    434.4
+   ],
+   "section_end": 1914
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1914,
+   "doc_offset": 1914,
+   "heading_end": 1922,
+   "bbox": [
+    166.9,
+    572.3,
+    218.1,
+    586.2
+   ],
+   "section_end": 3930
+  },
+  {
+   "heading": "Pre-Processing",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 882,
+   "doc_offset": 3930,
+   "heading_end": 3944,
+   "bbox": [
+    166.9,
+    242.5,
+    242.4,
+    254.1
+   ],
+   "section_end": 4794
+  },
+  {
+   "heading": "Post-Processing",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1746,
+   "doc_offset": 4794,
+   "heading_end": 4809,
+   "bbox": [
+    166.9,
+    396.4,
+    247.5,
+    408.0
+   ],
+   "section_end": 5878
+  },
+  {
+   "heading": "Alternatives",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2830,
+   "doc_offset": 5878,
+   "heading_end": 5890,
+   "bbox": [
+    166.9,
+    577.6,
+    238.7,
+    591.5
+   ],
+   "section_end": 6553
+  },
+  {
+   "heading": "Availability",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6553,
+   "heading_end": 6565,
+   "bbox": [
+    166.9,
+    102.0,
+    232.3,
+    115.9
+   ],
+   "section_end": 6783
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 230,
+   "doc_offset": 6783,
+   "heading_end": 6799,
+   "bbox": [
+    166.9,
+    182.2,
+    281.3,
+    196.2
+   ],
+   "section_end": 6870
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 317,
+   "doc_offset": 6870,
+   "heading_end": 6880,
+   "bbox": [
+    166.9,
+    238.5,
+    231.8,
+    252.4
+   ],
+   "section_end": 11909
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3046,
+   "text": "A Python Library for Pre- and Post-Processing of\nDAMASK Simulations\nDaniel Otto de Mentock 1, Sharan Roongta 1, Franz Roters 1, Philip\nEisenlohr 2, and Martin Diehl 3,4\n\n1 Max Planck Institute for Sustainable Materials, 40237 Düsseldorf, Germany 2 Chemical Engineering\nand Materials Science, Michigan State University, East Lansing, MI 48824, United States of America 3\nDepartment of Materials Engineering, KU Leuven, Kasteelpark Arenberg 44, 3001 Leuven, Belgium 4\nDepartment of Computer Science, KU Leuven, Celestijnenlaan 200a, 3001 Leuven, Belgium\n\nSummary\nDAMASK, the Düsseldorf Advanced Material Simulation Kit, is a modular multi-physics crystal\nplasticity simulation package distributed as free and open-source software under the GNU\nAffero General Public License (AGPL) (Roters et al., 2019). To facilitate easy pre- and\npost-processing of DAMASK simulations and simplify the creation of custom workflows for\nIntegrated Computational Materials Engineering (ICME), an accompanying Python library has\nbeen developed. This library, which is also AGPL-licensed, is introduced here.\n\nStatement of need\nMulti-physics-enriched crystal plasticity simulations are used to establish processing-struc-ture-property relationships of crystalline materials at engineering length and time scales. Setting\nup a simulation requires parameterization of the constitutive models, description of microstructure and geometry, and definition of boundary and initial conditions. The interpretation of the\nresulting data requires tools for statistical analysis, plotting, and 3D visualization. Moreover,\nthe design and study of complex materials using various computational techniques requires\ninteroperability between different software packages in ICME workflows (Shah et al., 2022).\nThese needs are best addressed by a modular set of routines for pre- and post-processing that\nintegrate seamlessly into an existing ecosystem.\n\nFeatures\nThe materialpoint models implemented in DAMASK can be used in conjunction with different\nsolvers: DAMASK_grid, DAMASK_mesh, DAMASK_Marc. The grid solver (DAMASK_grid) operates\non periodically repeated hexahedral domains discretized by a structured grid, whereas the\ntwo other solvers are based on the finite element method and can be used for unstructured\nmeshes, thus allowing for more complex geometries. Hence, the definition of the geometry\ntogether with boundary and initial conditions depends on the selected solver and requires\ndifferent pre-processing tools. In contrast, the configuration of the materialpoint model and\nthe DAMASK-specific HDF5 file format that is used to store the simulation results (Diehl et\nal., 2017) are solver-agnostic.\nThe DAMASK Python library is a package called damask and contains functionality for preprocessing tasks, such as the generation and modification of microstructures, load cases,\nmaterial definition, or numerical parameters, as well as functionality for post-processing that\nenables analysis and visualization of DAMASK results. A particular focus is laid on finite-strain",
+   "margin_text": "DOI: 10.21105/joss.07164\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Bonan Zhu\nReviewers:\n• @hakonanes\n• @mkuehbach\n\nSubmitted: 11 July 2024\nPublished: 28 January 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3048,
+   "char_end": 6551,
+   "text": "continuum mechanics and crystallography. The routines for conversion between the different\nkinds of orientation representations, such as Euler angles, rotation matrices, unit quaternions,\nor axis-angle pairs, are based on a consistent set of conventions (Rowenhorst et al., 2015).\nThe provided routines and data structures interoperate seamlessly with other libraries from the\nPython ecosystem, such as NumPy (Harris et al., 2020), pandas (McKinney, 2010), Matplotlib\n(Hunter, 2007), SciPy (Virtanen et al., 2020), VTK/PyVista (Ahrens et al., 2005) (Sullivan &\nKaszynski, 2019), PyYAML, h5py (Collette, 2013) (Folk et al., 2011), and orix (Johnstone et\nal., 2020) to facilitate the definition of custom ICME workflows.\nApart from its DAMASK-specific processing capabilities, many routines of the library can be\nused in other materials science and continuum mechanics applications.\n\nPre-Processing\nThe main goal of the pre-processing tools is to enable users to incorporate data from various\nsources into their simulation setup. For example, the users can integrate domain-specific\nsoftware such as Neper (Quey et al., 2011), DREAM.3D (Groeber & Jackson, 2014), and Gmsh\n(Geuzaine & Remacle, 2009) to define microstructures and employ the provided Python\nroutines to convert them into DAMASK-compatible input files. Similarly, the materialpoint\nconfiguration and load case definition are internally represented as particular Python classes\nthat simplify the creation, modification, and export to YAML files. In addition to the three\nmandatory input files, i.e., geometry definition, material configuration, and the load case\ndescription, the creation and modification of an optional YAML file to fine-tune numerical\nparameters is also supported.\n\nPost-Processing\nThe post-processing tools are centered around the HDF5 output file resulting from a DAMASK\nsimulation. This flexible file format is called DADF5, short for “DAMASK HDF5” (Diehl\net al., 2017), which allows data storage according to the FAIR principles (Wilkinson et al.,\n2016). All data in DADF5 is enriched with metadata, such as the date of creation, a humanunderstandable description, and the physical unit, to ensure that the data is findable by humans\nand computers. The Result class provides custom views on the hierarchical data layout of\nthe DADF5 file for easy accesibility. Moreover, it provides routines for the computation of\nderived quantities that are stored alongside with automatically created metadata in the output\nfile. The data can be further processed within Python or exported to various file formats for\nanalysis using third-party tools such as DREAM.3D, ParaView, or MTEX (Bachmann et al., 2010).\nThis, together with the fact that the complete simulation setup is stored in the DADF5 file,\nmakes it possible to re-use and re-evaluate the data.\n\nAlternatives\nSome of the functionality provided by the damask package overlaps with other packages, such\nas orix (crystallography and rotations), PyVista (3D visualization), and SciPy (rotations).\nBecause the orix and PyVista packages are currently in an early development status and\nnot available via native package managers on popular Linux distributions, the corresponding\ndamask functionality has been implemented independently of both. The rotation functionality\nof the damask package does not rely on SciPy in order to reproduce one-to-one the conventions\nused in the main simulation code of DAMASK written in Fortran, despite using SciPy routines\nfor other purposes.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6553,
+   "char_end": 9682,
+   "text": "Availability\nThe damask Python package is developed within the DAMASK main repository, but is also\navailable as a separate package via multiple channels. For documentation and installation\noptions we refer to the DAMASK website.\n\nAcknowledgements\nThis research was financially supported by Internal Funds KU Leuven.\n\nReferences\n\nAhrens, J., Geveci, B., & Law, C. (2005). ParaView: An end-user tool for large data\nvisualization. In C. D. Hansen & C. R. Johnson (Eds.), Visualization handbook (pp.\n717-731). Elsevier. https://doi.org/10.1016/B978-012387582-2/50038-1\nBachmann, F., Hielscher, R., & Schaeben, H. (2010). Texture analysis with MTEX -\nfree and open source software toolbox. Solid State Phenomena, 160, 63-68. https:\n//doi.org/10.4028/www.scientific.net/SSP.160.63\nCollette, A. (2013). Python and HDF5. O’Reilly. ISBN: 9781449367831\nDiehl, M., Eisenlohr, P., Zhang, C., Nastola, J., Shanthraj, P., & Roters, F. (2017). A flexible\nand efficient output file format for grain-scale multiphysics simulations. Integrating Materials\nand Manufacturing Innovation, 6(1), 83-91. https://doi.org/10.1007/s40192-017-0084-5\nFolk, M., Heber, G., Koziol, Q., Pourmal, E., & Robinson, D. (2011). An overview of the HDF5\ntechnology suite and its applications. Proceedings of the EDBT/ICDT 2011 Workshop on\nArray Databases, 36-47. https://doi.org/10.1145/1966895.1966900\nGeuzaine, C., & Remacle, J.-F. (2009). Gmsh: A 3-D finite element mesh generator with\nbuilt-in pre-and post-processing facilities. International Journal for Numerical Methods in\nEngineering, 79(11), 1309-1331. https://doi.org/10.1002/nme.2579\nGroeber, M. A., & Jackson, M. A. (2014). DREAM.3D: A digital representation environment\nfor the analysis of microstructure in 3D. Integrating Materials and Manufacturing Innovation,\n3, 56-72. https://doi.org/10.1186/2193-9772-3-5\nHarris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau, D.,\nWieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., del Río, J. F., Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nHunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing in Science &\nEngineering, 9(3), 90-95. https://doi.org/10.1109/MCSE.2007.55\nJohnstone, D. N., Martineau, B. H., Crout, P., Midgley, P. A., & Eggeman, A. S. (2020).\nDensity-based clustering of crystal (mis)orientations and the orix Python library. Journal of\nApplied Crystallography, 53(5), 1293-1298. https://doi.org/10.1107/S1600576720011103\nMcKinney, W. (2010). Data Structures for Statistical Computing in Python. In S. van der Walt\n& J. Millman (Eds.), Proceedings of the 9th Python in Science Conference (pp. 56-61).\nhttps://doi.org/10.25080/Majora-92bf1922-00a\nQuey, R., Dawson, P. R., & Barbe, F. (2011). Large-scale 3D random polycrystals for the\nfinite element method: Generation, meshing and remeshing. Computer Methods in Applied\nMechanics and Engineering, 200(17-20), 1729-1745. https://doi.org/10.1016/j.cma.2011.\n01.002",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9684,
+   "char_end": 11909,
+   "text": "Roters, F., Diehl, M., Shanthraj, P., Eisenlohr, P., Reuber, C., Wong, S. L., Maiti, T., Ebrahimi,\nA., Hochrainer, T., Fabritius, H.-O., Nikolov, S., Friak, M., Fujita, N., Grilli, N., Janssens,\nK. G. F., Jia, N., Kok, P. J. J., Ma, D., Meier, F., … Raabe, D. (2019). DAMASK - the\nDüsseldorf Advanced Material Simulation Kit for modeling multi-physics crystal plasticity,\nthermal, and damage phenomena from the single crystal up to the component scale.\nComputational Materials Science, 158, 420-478. https://doi.org/10.1016/j.commatsci.\n2018.04.030\nRowenhorst, D., Rollett, A. D., Rohrer, G. S., Groeber, M., Jackson, M., Konijnenberg, P.\nJ., & De Graef, M. (2015). Consistent representations of and conversions between 3D\nrotations. Modelling and Simulation in Materials Science and Engineering, 23(8), 083501.\nhttps://doi.org/10.1088/0965-0393/23/8/083501\nShah, V., Sedighiani, K., Van Dokkum, J. S., Bos, C., Roters, F., & Diehl, M. (2022). Coupling\ncrystal plasticity and cellular automaton models to study meta-dynamic recrystallization\nduring hot rolling at high strain rates. Materials Science and Engineering: A, 143471.\nhttps://doi.org/10.1016/j.msea.2022.143471\nSullivan, B., & Kaszynski, A. (2019). PyVista: 3D plotting and mesh analysis through a\nstreamlined interface for the Visualization Toolkit (VTK). https://doi.org/10.21105/joss.\n01450\nVirtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D.,\nBurovski, E., Peterson, P., Weckesser, W., Bright, J., van der Walt, S. J., Brett, M., Wilson,\nJ., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E., … SciPy\n1.0 Contributors. (2020). SciPy 1.0: Fundamental Algorithms for Scientific Computing in\nPython. Nature Methods, 17, 261-272. https://doi.org/10.1038/s41592-019-0686-2\nWilkinson, M. D., Dumontier, M., Aalbersberg, IJ. J., Appleton, G., Axton, M., Baak, A.,\nBlomberg, N., Boiten, J.-W., Bonino da Silva Santos, L., Bourne, P. E., Bouwman, J.,\nBrookes, A. J., Clark, T., Crosas, M., Dillo, I., Dumon, O., Edmunds, S., Evelo, C. T.,\nFinkers, R., … Mons, B. (2016). The FAIR guiding principles for scientific data management\nand stewardship. Scientific Data, 3(1). https://doi.org/10.1038/sdata.2016.18",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P506",
+ "doi": "10.21105/joss.01885",
+ "title": "SHARPy: A dynamic aeroelastic simulation toolbox for very flexible aircraft and wind turbines",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.01885.pdf",
+ "pdf_sha256": "4e0c2d51cc50cc57411ab878cd63def8a01f033b7b6bf1b76f352b032bd87b86",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 245,
+   "doc_offset": 245,
+   "heading_end": 252,
+   "bbox": [
+    166.9,
+    272.7,
+    228.2,
+    287.1
+   ],
+   "section_end": 3962
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 571,
+   "doc_offset": 3962,
+   "heading_end": 3970,
+   "bbox": [
+    166.9,
+    211.1,
+    213.3,
+    223.1
+   ],
+   "section_end": 5588
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5588,
+   "heading_end": 5604,
+   "bbox": [
+    166.9,
+    100.2,
+    291.7,
+    114.5
+   ],
+   "section_end": 5975
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 387,
+   "doc_offset": 5975,
+   "heading_end": 5985,
+   "bbox": [
+    166.9,
+    216.3,
+    237.6,
+    230.7
+   ],
+   "section_end": 7750
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 159.0,
+   "char_start": 0,
+   "char_end": 3389,
+   "text": "SHARPy: A dynamic aeroelastic simulation toolbox for\nvery flexible aircraft and wind turbines\n\nAlfonso del Carre1, Arturo Muñoz-Simón1, Norberto Goizueta1, and\nRafael Palacios1\n\n1 Department of Aeronautics, Imperial College London. London, UK.\n\nSummary\n\nAeroelasticity is the study of the dynamic interaction between unsteady aerodynamics and\nstructural dynamics on flexible streamlined bodies, which may include rigid-body dynamics.\nIndustry standard solutions in aeronautics and wind energy are built on the assumption of small\nstructural displacements, which lead to linear or quasi-linear theories. However, advances in\nareas such as energy storage and generation, and composite material manufacturing have\nfostered a new kind of aeroelastic structures that may undergo large displacements under\naerodynamic forces.\nIn particular, solar-powered High-Altitude Long-Endurance (HALE) aircraft have recently seen\nvery significant progress. New configurations are now able to stay airborne for longer than\nthree weeks at a time. Extreme efficiency is achieved by reducing the total weight of the\naircraft while increasing the lifting surfaces’ aspect ratio. In a similar quest for extreme\nefficiency, the wind energy industry is also trending towards longer and more slender blades,\nspecially for off-shore applications, where the largest blades are now close to 100-m long.\nThese longer and more slender structures can present large deflections and have relatively\nlow frequency structural modes which, in the case of aircraft, can interact with the flight\ndynamics modes with potentially unstable couplings. In the case of offshore wind turbines,\nplatform movement may generate important rotor excursions that cause complex aeroelastic\nphenomena which conventional quasi-linear methods may not accurately capture.\nSHARPy (Simulation of High-Aspect Ratio aeroplanes in Python) is a dynamic aeroelasticity\nsimulation toolbox for aircraft and wind turbines. It features a versatile interface and core code\nwritten in Python 3, while computationally expensive routines are included in libraries coded\nin C++ and Modern Fortran. SHARPy is easily extended through a modular object-oriented\ndesign, and includes tools for linear and nonlinear analysis of the time-domain aeroelastic\nresponse of flexible bodies in a large number of cases, such as 3-D discrete gust (Del Carre et\nal., 2019), turbulent field input (Deskos, del Carre, & Palacios, 2019; Hesse & Palacios, 2016),\ncontrol surface deflection and prescribed motion (Del Carre & Palacios, 2019). In addition,\nlinearised state-space models can be obtained for frequency domain analysis, controller design\nand model reduction.\nFew open source options are available for nonlinear aeroelastic analysis. A well known code\nfor wind energy is OpenFAST (National Wind Technology Center (NWTC), n.d.), developed\nat NREL and distributed under Apache 2.0 license. OpenFAST features a Geometrically-\nExact Composite Beam structural model and an actuator-line based aerodynamic solver. The\nwake is modelled using quasi-steady Blade Element Momentum theory. To the knowledge of\nthe authors, no other nonlinear aeroelasticity framework for aircraft is available under opensource terms. An example of a commonly-used aircraft-oriented software is ASWING (Drela,\n1999). It is based on geometrically nonlinear beams with approximated rigid body dynamics.",
+   "margin_text": "DOI: 10.21105/joss.01885\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Lorena A Barba\nReviewers:\n• @petebachant\n• @rafmudaf\n\nSubmitted: 07 November 2019\nPublished: 13 December 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3391,
+   "char_end": 5586,
+   "text": "Aerodynamic loads are calculated using a lifting-line theory solver with prescribed coefficients.\nLastly, UM/NAST (Del Carre et al., 2019) is a nonlinear aeroelastic code with GECB and\nUVLM solvers. However, it is a research code which has not been released as open source.\nSHARPy relies only on freely-available open-source dependencies such as Paraview for postprocessing The computationally expensive routines written in C++ and Fortran have been\ndesigned with Fluid-Structure Interaction (FSI) problems in mind, resulting in minimal overhead between function calls.\n\nFeatures\n\nThe structural model included in SHARPy is a Geometrically-Exact Composite Beam (GECB)\n(Géradin & Cardona, 2001; Hesse, Palacios, & Murua, 2014) supports multibody features\nsuch as hinges, joints and absolute and relative nodal velocity constraints through Lagrange\nMultipliers. Rigid body motion can be prescribed or simulated. The structural solver supports\ndistributed and lumped mass formulation (or a combination of both). Time-integration is\ncarried out using a Newmark-β scheme.\nThe aerodynamic solver is an Unsteady Vortex Lattice Method (UVLM) (Katz & Plotkin,\n2001; Simpson, Palacios, & Murua, 2013). It can simulate an arbitrary number of surfaces\ntogether with their interactions. A non conventional force evaluation scheme is used (Simpson\net al., 2013) in order to support large sideslip angles and obtain an induced drag estimation.\nIn addition to this, added mass effects can be obtained and introduced in the FSI problem.\nThis can be especially important in the case of very light flexible aircraft flying at low altitude.\nThe coupling algorithm included in the code is designed to allow fully coupled nonlinear\nsimulations, although weakly coupled solutions can be obtained. Independent structural or\naerodynamic simulation are supported natively. The nonlinear system can also be linearised\ntaking an arbitrary reference condition. The linearised system can be used for frequency\ndomain analysis, linear model order reduction methods and controller design.\n\nFigure 1: Aerodynamic grid and forces in the static aeroelastic equilibrium configuration on the\n\nXHALE aircraft (Del Carre et al., 2019)",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5588,
+   "char_end": 7750,
+   "text": "Acknowledgements\n\nA. Carre gratefully acknowledges the support provided by Airbus Defence and Space. Norberto\nGoizueta’s acknowledges and thanks the Department of Aeronautics at Imperial College for\nsponsoring his research. Arturo Muñoz-Simón’s research has received funding from the EU’s\nH2020 research and innovation programme under the Marie Sklodowska-Curie grant agreement\n765579.\n\nReferences\n\nDel Carre, A., & Palacios, R. (2019). Low-altitude dynamics of very flexible aircraft. In AIAA\nSciTech 2019 Forum. San Diego, California: American Institute of Aeronautics; Astronautics.\ndoi:10.2514/6.2019-2038\nDel Carre, A., Teixeira, Patricia, Cesnik, C. E. S., & Palacios, R. (2019). Nonlinear response\nof a very flexible aircraft under lateal gust. In IFASD 2019 Forum. Savannah, Georgia.\nDeskos, G., del Carre, A., & Palacios, R. (2019). Assessment of low-altitude atmospheric\nturbulence models for aircraft aeroelasticity. arXiv e-prints, arXiv:1908.00372. Retrieved from\nhttp://arxiv.org/abs/1908.00372\nDrela, M. (1999). Integrated simulation model for preliminary aerodynamic, structural, and\ncontrol-law design of aircraft. In 40th Structures, Structural Dynamics, and Materials Conference and Exhibit. American Institute of Aeronautics; Astronautics. doi:10.2514/6.1999-1394\nGéradin, M., & Cardona, A. (2001). Flexible multibody dynamics: A finite element approach.\nJohn Wiley.\nHesse, H., & Palacios, R. (2016). Dynamic load alleviation in wake vortex encounters. Journal\nof Guidance, Control, and Dynamics, 39(4), 801-813. doi:10.2514/1.g000715\nHesse, H., Palacios, R., & Murua, J. (2014). Consistent structural linearization in flexible\naircraft dynamics with large rigid-body motion. AIAA Journal, 52(3), 528-538. doi:10.2514/\n1.J052316\nKatz, J., & Plotkin, A. (2001). Low-speed aerodynamics. Cambridge Aerospace Series.\nCambridge University Press.\nNational Wind Technology Center (NWTC). (n.d.). NWTC Information Portal (OpenFAST).\nRetrieved from https://nwtc.nrel.gov/OpenFAST\nSimpson, R. J. S., Palacios, R., & Murua, J. (2013). Induced-drag calculations in the unsteady\nvortex lattice method. AIAA Journal, 51(7), 1775-1779. doi:10.2514/1.J052136",
+   "margin_text": ""
+  }
+ ]
+}

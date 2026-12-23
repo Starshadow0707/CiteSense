@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P568",
+ "doi": "10.21105/joss.02974",
+ "title": "Moead-framework: a modular MOEA/D Python framework",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.02974.pdf",
+ "pdf_sha256": "fee84be66a04ab2f312af6dffe1cd7fbd2c4e7027ef0dfc33d09b7efe6c934ca",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 193,
+   "doc_offset": 193,
+   "heading_end": 200,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 900
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 900,
+   "doc_offset": 900,
+   "heading_end": 917,
+   "bbox": [
+    166.9,
+    403.9,
+    283.6,
+    417.8
+   ],
+   "section_end": 3524
+  },
+  {
+   "heading": "Documentation",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 382,
+   "doc_offset": 3524,
+   "heading_end": 3537,
+   "bbox": [
+    166.9,
+    279.3,
+    259.8,
+    293.2
+   ],
+   "section_end": 3851
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 709,
+   "doc_offset": 3851,
+   "heading_end": 3867,
+   "bbox": [
+    166.9,
+    377.8,
+    281.3,
+    391.7
+   ],
+   "section_end": 4033
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 891,
+   "doc_offset": 4033,
+   "heading_end": 4043,
+   "bbox": [
+    166.9,
+    446.5,
+    231.8,
+    460.4
+   ],
+   "section_end": 6574
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3140,
+   "text": "Moead-framework: a modular MOEA/D Python\nframework\nGeoffrey Pruvost1, Bilel Derbel1, and Arnaud Liefooghe1\n\n1 Univ. Lille, CNRS, Inria, Centrale Lille, UMR 9189 CRIStAL, F-59000 Lille, France\n\nSummary\n\nThe Multi-Objective Evolutionary Algorithm based on Decomposition (MOEA/D) is a generalpurpose algorithm for approximating the Pareto set of multi-objective optimization problems\n(Zhang & Li, 2007). It decomposes the original multi-objective problem into a number of\nsingle-objective optimization sub-problems and then uses an evolutionary process to optimize\nthese sub-problems simultaneously and cooperatively. MOEA/D is a state-of-the-art algorithm\nin aggregation-based approaches for multi-objective optimization.\nThe goal of the moead-framework Python package is to provide a modular framework for\nscientists and researchers interested in experimenting with MOEA/D and its numerous variants.\n\nStatement of Need\n\nThe MOEA/D algorithm is now considered as a framework. MOEA/D is the basis of many\nvariants that improve or add new components to improve MOEA/D performance. The first\nversion of MOEA/D and its most famous variants (Li & Zhang, 2009; Zhang et al., 2009) are\nimplemented in recent multi-objective optimization software such as pymoo (Blank & Deb,\n2020), pygmo (Biscani & Izzo, 2020) and jMetal (Nebro et al., 2015). These implementations\noffer many state-of-the-art algorithms, visualization tools or parallelization abstraction, but\nthey are not modular enough to test easily all MOEA/D components. The modular R package\nMOEADr (Campelo et al., 2020) focuses on MOEA/D and allows the definition of different\nvariants for each component of MOEA/D. While some modular frameworks already exist in\nPython for evolutionary algorithms such as DEAP (Fortin et al., 2012) or ModEA (van Rijn et\nal., 2016), these do not (easily) support implementing MOEA/D variants. Instead, they focus\nmostly on single-objective optimization and CMA-ES variants respectively.\nWith the moead-framework package, we aim to provide the modularity of the MOEADr\npackage by using the flexibility of Python. Indeed, we want to allow the user to update\nthe behavior of MOEA/D components in their research works without being limited by the\npackage itself. The package is focused on a modular architecture for easily adding, updating or\ntesting the components of MOEA/D and for customizing how components interact with each\nother. Indeed, in contrast with other existing implementations, moead-framework does not\nlimit the users with a limited number of components available as parameters (8 components\nare available in MOEADr). Users can easily restructure the 10 existing components of the\nmoead-framework and include new ones to easily add new features without altering existing\ncomponents. Components are not only customizable with parameters as with MOEADr, but\nin fact they can be added with the inheritance mechanism on the main run() method of each\nalgorithm.\nFor example, the moead-framework package was used for creating novel sub-problem selection\nstrategies and analyzing them (Pruvost, Derbel, Liefooghe, Li, et al., 2020), and for rewriting",
+   "margin_text": "DOI: 10.21105/joss.02974\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Melissa Weber Mendonça\n\nReviewers:\n• @sjvrijn\n• @chkoar\n\nSubmitted: 07 December 2020\nPublished: 17 October 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3142,
+   "char_end": 5638,
+   "text": "the component used to generate new candidate (offspring) solutions with a variant based on\nWalsh surrogates (Pruvost, Derbel, Liefooghe, Verel, et al., 2020).\n\nCan add\nCan add a new\nCan modify the components of the\ncomponents to\nSoftware\nalgorithm\nalgorithms in a modular way\nalgorithms\nmoeadyes\nyes\nyes\nframework\nMOEADr\nyes\nyes\nno\npymoo\nyes\nno\nno\npygmo\nyes\nno\nno\njMetal\nyes\nno\nno\n\nDocumentation\n\nThe documentation is available at the following URL: moead-framework.github.io/framework/.\nA complete example and all components are described in details. Two tutorials are made\navailable for the user to experiment with their own multi-objective optimization problem and\nto implement their own MOEA/D variants.\n\nAcknowledgements\n\nThis work was supported by the French national research agency (ANR-16-CE23-0013-01) and\nthe Research Grants Council of Hong Kong (RGC Project No. A-CityU101/16).\n\nReferences\n\nBiscani, F., & Izzo, D. (2020). A parallel global multiobjective framework for optimization:\npagmo. Journal of Open Source Software, 5(53), 2338. https://doi.org/10.21105/joss.\n02338\nBlank, J., & Deb, K. (2020). Pymoo: Multi-objective optimization in python. IEEE Access, 8,\n89497-89509. https://doi.org/10.1109/ACCESS.2020.2990567\nCampelo, F., Batista, L. S., & Aranha, C. (2020). The MOEADr package: A component-based\nframework for multiobjective evolutionary algorithms based on decomposition. Journal of\nStatistical Software, 92(6). https://doi.org/10.18637/jss.v092.i06\nFortin, F.-A., De Rainville, F.-M., Gardner, M.-A., Parizeau, M., & Gagné, C. (2012). DEAP:\nEvolutionary algorithms made easy. Journal of Machine Learning Research, 13, 2171-2175.\nLi, H., & Zhang, Q. (2009). MOEA/D-DE : Multiobjective Optimization Problems With\nComplicated Pareto Sets, MOEA/D and NSGA-II. IEEE Transactions on Evolutionary\nComputation, 13(2), 284-302. https://doi.org/10.1109/TEVC.2008.925798\nNebro, A. J., Durillo, J. J., & Vergne, M. (2015). Redesigning the JMetal multi-objective\noptimization framework. Proceedings of the Companion Publication of the 2015 Annual\nConference on Genetic and Evolutionary Computation, 1093-1100. https://doi.org/10.\n1145/2739482.2768462\nPruvost, G., Derbel, B., Liefooghe, A., Li, K., & Zhang, Q. (2020). On the combined impact\nof population size and sub-problem selection in MOEA/d. In L. Paquete & C. Zarges\n(Eds.), Evolutionary computation in combinatorial optimization (pp. 131-147). Springer\nInternational Publishing. https://doi.org/10.1007/978-3-030-43680-3_9",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5640,
+   "char_end": 6574,
+   "text": "Pruvost, G., Derbel, B., Liefooghe, A., Verel, S., & Zhang, Q. (2020). Surrogate-assisted multiobjective combinatorial optimization based on decomposition and walsh basis. Proceedings\nof the 2020 Genetic and Evolutionary Computation Conference, 542-550. https://doi.org/\n10.1145/3377930.3390149\nvan Rijn, S., Wang, H., van Leeuwen, M., & Bäck, T. (2016). Evolving the structure of\nevolution strategies. 2016 IEEE Symposium Series on Computational Intelligence (SSCI).\nhttps://doi.org/10.1109/SSCI.2016.7850138\nZhang, Q., & Li, H. (2007). MOEA/d: A multiobjective evolutionary algorithm based\non decomposition. IEEE Transactions on Evolutionary Computation, 11(6), 712-731.\nhttps://doi.org/10.1109/TEVC.2007.892759\nZhang, Q., Liu, W., & Li, H. (2009). The performance of a new version of MOEA/d on CEC09\nunconstrained MOP test instances. 2009 IEEE Congress on Evolutionary Computation,\n203-208. https://doi.org/10.1109/CEC.2009.4982949",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P510",
+ "doi": "10.21105/joss.02563",
+ "title": "matador: a Python library for analysing, curating and performing high-throughput density-functional theory calculations",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.02563.pdf",
+ "pdf_sha256": "395446b9234081f8ce31d696a0edf016156781c18275dbee4cc91353add5d6b1",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 394,
+   "doc_offset": 394,
+   "heading_end": 401,
+   "bbox": [
+    166.9,
+    302.6,
+    228.2,
+    317.0
+   ],
+   "section_end": 1642
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1642,
+   "doc_offset": 1642,
+   "heading_end": 1659,
+   "bbox": [
+    166.9,
+    526.2,
+    289.7,
+    540.6
+   ],
+   "section_end": 2165
+  },
+  {
+   "heading": "matador",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2165,
+   "doc_offset": 2165,
+   "heading_end": 2172,
+   "bbox": [
+    166.9,
+    694.4,
+    219.6,
+    708.7
+   ],
+   "section_end": 3888
+  },
+  {
+   "heading": "Overview of functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1538,
+   "doc_offset": 3888,
+   "heading_end": 3913,
+   "bbox": [
+    166.9,
+    602.7,
+    330.9,
+    617.1
+   ],
+   "section_end": 7305
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2695,
+   "doc_offset": 7305,
+   "heading_end": 7321,
+   "bbox": [
+    166.9,
+    555.0,
+    291.7,
+    569.3
+   ],
+   "section_end": 12281
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2348,
+   "text": "matador: a Python library for analysing, curating and\nperforming high-throughput density-functional theory\ncalculations\n\nMatthew L. Evans1 and Andrew J. Morris2\n\n1 Theory of Condensed Matter Group, Cavendish Laboratory, University of Cambridge, J. J.\nThomson Avenue, Cambridge, CB3 0HE, U.K. 2 School of Metallurgy and Materials, University of\nBirmingham, Edgbaston, Birmingham, B15 2TT, U.K.\n\nSummary\n\nThe properties of materials depend heavily on their atomistic structure; knowledge of the\npossible stable atomic configurations that define a material is required to understand the\nperformance of many technologically and ecologically relevant devices, such as those used\nfor energy storage (A. F. Harper et al., 2020; Marbella et al., 2018). First-principles crystal\nstructure prediction (CSP) is the art of finding these stable configurations using only quantum mechanics (A. F. Harper, Evans, et al., 2020). Density-functional theory (DFT) is a\nubiquitous theoretical framework for finding approximate solutions to quantum mechanics;\ncalculations using a modern DFT package are sufficiently robust and accurate that insight\ninto real materials can be readily obtained. The computationally intensive work is performed\nby well-established, low-level software packages, such as CASTEP (Clark et al., 2005) or\nQuantum Espresso (Giannozzi et al., 2009), which are able to make use of modern highperformance computers. In order to use these codes easily, reliably and reproducibly, many\nhigh-level libraries have been developed to create, curate and manipulate the calculations from\nthese low-level workhorses; matador is one such framework.\n\nStatement of need\n\nThe purpose of matador is fourfold:\n\n• to promote the use of local databases and high-throughput workflows to increase the\nreproducibility of the computational results,\n• to perform reliable analysis of the stability, structure and properties of materials derived\nfrom calculations,\n• to provide tools to create customisable, publication-quality plots of phase diagrams,\nspectral properties and electrochemistry,\n• to make the above functionality available to those with limited programming experience.\n\nmatador\n\nmatador is a Python 3.6+ library and set of command-line tools for performing and analysing\nhigh-throughput DFT calculations using the CASTEP (Clark et al., 2005) and Quantum",
+   "margin_text": "DOI: 10.21105/joss.02563\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Jeff Gostick\nReviewers:\n• @mkhorton\n• @srmnitc\n\nSubmitted: 27 July 2020\nPublished: 27 October 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2350,
+   "char_end": 4608,
+   "text": "Espresso (Giannozzi et al., 2009) packages. It is well-tested and fully-documented at ReadThe-\nDocs, and comes with several tutorials and examples. The package is available on PyPI under\nthe name matador-db. As with many projects, matador is built on top of the scientific\nPython ecosystem of NumPy (Harris et al., 2020), SciPy (Virtanen et al., 2020) and matplotlib (Hunter, 2007).\nmatador has been developed with high-throughput CSP in mind and has found use in the\napplication of CSP to energy storage materials (Harper et al., 2020; Marbella et al., 2018);\nin this use case, a single compositional phase diagram can consist of tens of thousands of\nstructural relaxation calculations. This package is aimed at users of CASTEP or Quantum\nEspresso who are comfortable with the command-line, yet maybe lack the Python knowledge\nrequired to start from scratch with more sophisticated packages. There are many mature\npackages that provide overlapping functionality with matador, the most widespread of which\nbeing the Atomic Simulation Environment (ASE) (Larsen et al., 2017) and pymatgen (Ong\net al., 2013). A translation layer to and from the structure representation of both of these\npackages is provided, such that analysis can be reused and combined.\n\nZn\n0.0\n200\n\n175\n0.2\n0.1\n0.8\n−\n150\n0.2\n0.4\n−\n0.6\n125\n\n0.3\n0.6\n−\n100\n0.4\n0.4\n75\n−\n0.8\n0.2\n0.5\n50\n−\n25\nP\nLi\n0.6\n0.2\n0.4\n0.6\n0.8\n−\n0\n\nFigure 1: Li-Zn-P ternary phase diagram created with matador, plot generated with matplotlib\n(Hunter, 2007) and python-ternary (Harper & others, 2019).\n\nOverview of functionality\n\nThere are two ways of working with matador, either from the command-line interface (CLI)\nor through the Python library directly, with some features that are unique to each. The\nfunctionality of matador can be broadly split into three categories:\n\n1. Creation and curation of databases of the results of first-principles calculations.\n\nmatador allows for the creation of MongoDB databases of CASTEP (6.0+) geometry optimisations from the command-line, using matador import. Only calculations that are deemed\n“successful”, and that have fully-specified inputs are stored, with errors displayed for the rest.\nThe resulting database can be queried with matador query, either with Python or through",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4610,
+   "char_end": 8497,
+   "text": "the powerful CLI. The results can be filtered for structural “uniqueness” and written to one of\nseveral supported file types and exported for use in other frameworks, such as ASE or pymatgen. Prototyping of structures directly from the database is achieved using matador swaps,\nwhich uses the same interface as matador query to return structure files with “swapped”\nelements (Marbella et al., 2018).\n\n2. High-throughput calculations and automated workflows.\n\nThe run3 executable bundled with matador allows for high-throughput calculations to be\nperformed with little setup and no programming knowledge. Specialised support for CASTEP\nand the post-processing tool OptaDOS (Morris, Nicholls, Pickard, & Yates, 2014; Nicholls,\nMorris, Pickard, & Yates, 2012) is provided to perform high-throughput geometry optimisations, orbital-projected band structures and densities of states, phonon calculations and elastic\nproperties, however run3 can also be used to run generic MPI programs concurrently on a set\nof structures. Sensible defaults for these workflows are provided by leveraging the open-source\nSeeK-path (Hinuma, Pizzi, Kumagai, Oba, & Tanaka, 2017) and spglib (Togo & Tanaka,\n2018) libraries. The bundled dispersion script and associated library functionality allows for\nthe creation of publication-quality spectral and vibrational property plots, in a similar fashion\nto the sumo package (Ganose, Jackson, & Scanlon, 2018). The matador.compute module\nbehind run3 also powers the ilustrado genetic algorithm code (Evans, 2020).\n\n3. Stability and structural analysis (with an emphasis on battery materials).\n\nThe construction of reliable compositional phase diagrams requires several independent calculations to be performed on different atomic configurations with a compatible set of external\nparameters. These can be generated from a database query using matador hull, which allows\nthe user to filter between different sets of calculations, and, where relevant, matador voltage\ncan provide the electrochemical properties of that same phase diagram. Structural fingerprints\nimplemented include pair distribution functions, powder X-ray diffraction patterns, and periodic crystal bond graphs. As more calculations are performed, changes to phase diagrams\nstored in the local database can be tracked with matador hulldiff. Phase diagrams can\nalso be constructed from multiple energy values per structure, for example to show the effects\nof finite temperature (Harper et al., 2020), or in the specific case of ensemble-based exchangecorrelation functionals like the Bayesian Error Estimate Functional (BEEF) (Mortensen et al.,\n2005). An example of a ternary phase diagram is shown Figure 1.\n\nAcknowledgements\n\nWe acknowledge all the contributors, users and testers of this package, primarily Angela\nHarper, James Darby, Jordan Dorrell and Matthew Cliffe. M.E. would like to acknowledge\nthe EPSRC Centre for Doctoral Training in Computational Methods for Materials Science\nfor funding under grant number EP/L015552/1. A.J.M. acknowledges funding from EP-\nSRC (EP/P003532/1). The authors acknowledge networking support via the EPSRC Collaborative Computational Projects, CCP9 (EP/M022595/1) and CCP-NC (EP/T026642/1).\nMuch of the development and testing was performed on the Cambridge Service for Data\nDriven Discovery (CSD3) operated by the University of Cambridge Research Computing Service (http://www.csd3.cam.ac.uk/), provided by Dell EMC and Intel using Tier-2 funding\nfrom the Engineering and Physical Sciences Research Council, and DiRAC funding from the\nScience and Technology Facilities Council (www.dirac.ac.uk).\nClark, S. J., Segall, M. D., Pickard, C. J., Hasnip, P. J., Probert, M. I. J., Refson, K., & Payne,\nM. C. (2005). First principles methods using CASTEP. Zeitschrift für Kristallographie -\nCrystalline Materials, 220(5/6), 567-570. doi:10.1524/zkri.220.5.567.65075",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8499,
+   "char_end": 12033,
+   "text": "Evans, M. L. (2020, June). ml-evs/ilustrado: v0.3. Zenodo. doi:10.5281/zenodo.3904495\nGanose, A. M., Jackson, A. J., & Scanlon, D. O. (2018). Sumo: Command-line tools for\nplotting and analysis of periodic ab initio calculations. Journal of Open Source Software,\n3(28), 717. doi:10.21105/joss.00717\nGiannozzi, P., Baroni, S., Bonini, N., Calandra, M., Car, R., Cavazzoni, C., Ceresoli, D., et\nal. (2009). QUANTUM ESPRESSO: A modular and open-source software project for\nquantum simulations of materials. J. Phys.: Condens. Matter, 21(39), 395502. doi:10.\n1088/0953-8984/21/39/395502\nHarper, A. F., Evans, M. L., Darby, J. P., Karasulu, B., Koçer, C. P., Nelson, J. R., &\nMorris, A. J. (2020). Ab initio Structure Prediction Methods for Battery Materials : A\nreview of recent computational efforts to predict the atomic level structure and bonding\nin materials for rechargeable batteries. Johnson Matthey Technology Review, 64(2), 103-\n118. doi:10.1595/205651320X15742491027978\nHarper, A. F., Evans, M. L., & Morris, A. J. (2020). Novel Phases of Copper Phosphides\nfrom Computational Structure Searches. Chemistry of Materials, 32(15). doi:10.1021/\nacs.chemmater.0c02054\nHarper, M., & others. (2019, April). marcharper/python-ternary: Version 1.0.6. Zenodo.\ndoi:10.5281/zenodo.2628066\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau,\nD., Wieser, E., et al. (2020). Array programming with NumPy. Nature, 585, 357-362.\ndoi:10.1038/s41586-020-2649-2\nHinuma, Y., Pizzi, G., Kumagai, Y., Oba, F., & Tanaka, I. (2017). Band structure diagram\npaths based on crystallography. Computational Materials Science, 128, 140-184. doi:10.\n1016/j.commatsci.2016.10.015\nHunter, J. D. (2007). Matplotlib: A 2D Graphics Environment. Computing in Science\nEngineering, 9(3), 90-95. doi:10.1109/MCSE.2007.55\nLarsen, A. H., Mortensen, J. J., Blomqvist, J., Castelli, I. E., Christensen, R., Dułak, M.,\nFriis, J., et al. (2017). The atomic simulation environment-a Python library for working\nwith atoms. J. Phys.: Condens. Matter, 29(27), 273002. doi:10.1088/1361-648x/aa680e\nMarbella, L. E., Evans, M. L., Groh, M. F., Nelson, J., Griffith, K. J., Morris, A. J., & Grey,\nC. P. (2018). Sodiation and Desodiation via Helical Phosphorus Intermediates in High-\nCapacity Anodes for Sodium-Ion Batteries. Journal of the American Chemical Society,\n140(25), 7994-8004. doi:10.1021/jacs.8b04183\nMorris, A. J., Nicholls, R. J., Pickard, C. J., & Yates, J. R. (2014). OptaDOS: A tool for\nobtaining density of states, core-level and optical spectra from electronic structure codes.\nComputer Physics Communications, 185(5), 1477-1485. doi:10.1016/j.cpc.2014.02.013\nMortensen, J. J., Kaasbjerg, K., Frederiksen, S. L., Nørskov, J. K., Sethna, J. P., & Jacobsen,\nK. W. (2005). Bayesian Error Estimation in Density-Functional Theory. Physical Review\nLetters, 95(21). doi:10.1103/PhysRevLett.95.216401\nNicholls, R. J., Morris, A. J., Pickard, C. J., & Yates, J. R. (2012). OptaDOS - a new tool\nfor EELS calculations. J. Phys.: Conf. Ser., 371, 012062. doi:10.1088/1742-6596/371/\n1/012062\nOng, S. P., Richards, W. D., Jain, A., Hautier, G., Kocher, M., Cholia, S., Gunter, D., et\nal. (2013). Python Materials Genomics (pymatgen): A robust, open-source python library\nfor materials analysis. Computational Materials Science, 68, 314-319. doi:10.1016/j.\ncommatsci.2012.10.028\nTogo, A., & Tanaka, I. (2018). Spglib: A software library for crystal symmetry search.\narXiv:1808.01590 [cond-mat]. Retrieved from http://arxiv.org/abs/1808.01590",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12035,
+   "char_end": 12281,
+   "text": "Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D.,\nBurovski, E., et al. (2020). SciPy 1.0: Fundamental algorithms for scientific computing\nin Python. Nature Methods, 17(3), 261-272. doi:10.1038/s41592-019-0686-2",
+   "margin_text": ""
+  }
+ ]
+}

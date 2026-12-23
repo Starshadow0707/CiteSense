@@ -1,0 +1,97 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P065",
+ "doi": "10.21105/joss.00046",
+ "title": "pygtc: beautiful parameter covariance plots (aka. Giant Triangle Confusograms)",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.00046.pdf",
+ "pdf_sha256": "4f4fbae6851c366313b7d9d33df8b326d9034e04154dd68d3bf55ac97b60bb57",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 153,
+   "doc_offset": 153,
+   "heading_end": 160,
+   "bbox": [
+    166.9,
+    248.3,
+    228.2,
+    262.6
+   ],
+   "section_end": 2476
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2476,
+   "doc_offset": 2476,
+   "heading_end": 2492,
+   "bbox": [
+    166.9,
+    705.0,
+    291.7,
+    719.3
+   ],
+   "section_end": 2645
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 2645,
+   "heading_end": 2655,
+   "bbox": [
+    166.9,
+    100.2,
+    237.5,
+    114.5
+   ],
+   "section_end": 4112
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2607,
+   "text": "pygtc: beautiful parameter covariance plots (aka. Giant\nTriangle Confusograms)\nSebastian Bocquet1 and Faustin W. Carter1\n\n1 Argonne National Laboratory\n\nSummary\n\nMulti-dimensional model parameter spaces are commonly sampled using Markov Chain\nMonte-Carlo (MCMC) methods or more advanced algorithms as implemented, for instance, in emcee (Foreman-Mackey et al. 2013) or PyMultiNest (Buchner et al. 2014).\nThe recovered parameter constraints are usually displayed on a grid in which the diagonal\nshows the 1-dimensional posteriors and the lower-left half shows the pairwise projections.\nDue to the triangular appearance, such plots are typically referred to as “triangle” plots.\nIf the parameter space is large, the resulting plot can be visually overwhelming; we refer\nto such a figure as a Giant Triangle Confusogram (GTC).\nSeveral packages exist to produce these plots and range in functionality from the\nlightweight corner (Foreman-Mackey 2016), to the feature-heavy getdist (Lewis 2015),\nwhich allows arbitrary large data sets and contains nearly every conceivable option and\ncustomization (at the expense of a steep learning curve). pygtc aims to fill the parameter\nspace in between by producing beautiful publication-ready figures with as little as a\nsingle line of code, while allowing for an arbitrary number of sets of likelihood surfaces (a\ncrucial feature in our field of cosmology). Various user-friendly options allow for further\nadjustments and ensure that details such as font sizes are chosen to match the layout of\nseveral astrophysical journals.\nFigure 1 shows an example figure (comparing three sets of data from different analyses)\nthat was produced with the pygtc package and formatted for the Astrophysical Journal,\nall with the following line of code:\nGTC = pygtc.plotGTC(chains=[dat1,dat2,dat3],\nchainLabels=[\"data1\", \"data2\", \"data3\"],\nparamNames=['foo', 'bar', '$C$', '$\\\\nu$'],\ntruths=(None, 1, None, 0),\ntruthLabels='ref',\nfigureSize='APJ_page')\npygtc relies on numpy (Walt, Colbert, and Varoquaux 2011), matplotlib (Hunter 2007),\nand scipy (Jones et al. 2001-2001--) (optional) to produce aesthetically appealing GTCs,\nand is designed to accept the standard output of the emcee package or any other likelihood\nsampler that returns a list of (weighted or unit-weighted) sample points. The source code\nfor the latest release of pygtc is available at Zenodo (Bocquet and Carter 2016b) and\ndevelopment is ongoing at GitHub (Bocquet and Carter 2016a).\n\nAcknowledgements\n\nWork at Argonne National Laboratory was supported under the U.S. Department of\nEnergy contract DE-AC02-06CH11357.",
+   "margin_text": "DOI: 10.21105/joss.00046\nSoftware\n• Review\n• Repository\n• Archive\n\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2609,
+   "char_end": 2643,
+   "text": "Figure 1: A GTC produced by pygtc.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2645,
+   "char_end": 4112,
+   "text": "References\n\nBocquet, Sebastian, and Faustin W. Carter. 2016a. “Pygtc Github Repository.” https:\n//github.com/SebastianBocquet/pygtc.\n---. 2016b. “Pygtc Zenodo Archive.” doi:10.5281/zenodo.159091.\nBuchner, J., A. Georgakakis, K. Nandra, L. Hsu, C. Rangel, M. Brightman, A. Merloni,\nM. Salvato, J. Donley, and D. Kocevski. 2014. “X-ray spectral modelling of the AGN\nobscuring region in the CDFS: Bayesian model selection and catalogue” 564 (April): A125.\ndoi:10.1051/0004-6361/201322971.\nForeman-Mackey, Daniel. 2016. “Corner.py: Scatterplot Matrices in Python.” The Journal of Open Source Software 24. doi:10.21105/joss.00024.\nForeman-Mackey, Daniel, David W. Hogg, Dustin Lang, and Jonathan Goodman. 2013.\n“Emcee: The Mcmc Hammer.” Publications of the Astronomical Society of the Pacific 125\n(925): 306. http://stacks.iop.org/1538-3873/125/i=925/a=306.\nHunter, J. D. 2007. “Matplotlib: A 2d Graphics Environment.” Computing in Science &\nEngineering 9 (3). IEEE COMPUTER SOC: 90-95. doi:10.1109/MCSE.2007.55.\nJones, Eric, Travis Oliphant, Pearu Peterson, and others. 2001-2001--. “SciPy: Open\nSource Scientific Tools for Python.” doi:10.1109/MCSE.2011.37.\nLewis, Antony. 2015. “Getdist Github Repository.” https://github.com/cmbant/getdist.\nWalt, Stéfan van der, S. Chris Colbert, and Gaël Varoquaux. 2011. “The Numpy Array:\nA Structure for Efficient Numerical Computation.” Computing in Science & Engineering\n13 (2): 22-30. doi:http://dx.doi.org/10.1109/MCSE.2011.37.",
+   "margin_text": ""
+  }
+ ]
+}

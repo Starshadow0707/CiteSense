@@ -1,0 +1,97 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P081",
+ "doi": "10.21105/joss.01450",
+ "title": "PyVista: 3D plotting and mesh analysis through a streamlined interface for the Visualization Toolkit (VTK)",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.01450.pdf",
+ "pdf_sha256": "9f0d67872ac6f2de84e8ce13521cac7fe9bc941edf8d92fa7b5e50f240961853",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 277,
+   "doc_offset": 277,
+   "heading_end": 284,
+   "bbox": [
+    166.9,
+    279.9,
+    228.2,
+    294.3
+   ],
+   "section_end": 4117
+  },
+  {
+   "heading": "Mentions",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 826,
+   "doc_offset": 4117,
+   "heading_end": 4125,
+   "bbox": [
+    166.9,
+    574.3,
+    217.6,
+    586.2
+   ],
+   "section_end": 5076
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5076,
+   "heading_end": 5086,
+   "bbox": [
+    166.9,
+    99.5,
+    225.8,
+    111.5
+   ],
+   "section_end": 7582
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 3289,
+   "text": "PyVista: 3D plotting and mesh analysis through a\nstreamlined interface for the Visualization Toolkit (VTK)\nC. Bane Sullivan1 and Alexander A. Kaszynski2\n\n1 Department of Geophysics, Colorado School of Mines, Golden, CO, USA 2 Universal Technology\nCorporation, Dayton, OH, USA\n\nSummary\n\nThere are several options for 3D visualization in Python, a few notable projects include\nMatplotlib (Hunter, 2007), Mayavi (Ramachandran & Varoquaux, 2011), the yt Project\n(Turk et al., 2010), and the Visualization Toolkit (VTK) (Schroeder, Lorensen, & Martin, 2006). However, few open-source packages are capable of handling large, spatiallyreferenced datasets and some are powerful yet have inherently complex application programming interfaces (APIs), which might create a barrier to entry for new users. Notably,\nVTK is a powerful scientific visualization software library, and with Python bindings, it\ncombines the speed of C++ with the rapid prototyping of Python. Despite this, VTK\ncode programmed in Python using the base VTK Python package is unnecessarily complicated as its API binds existing C++ calls. The PyVista Python package provides a\nconcise, well-documented interface exposing VTK’s powerful visualization backend; enabling researchers to rapidly explore large datasets, communicate their spatial findings,\nand facilitate reproducibility. PyVista further seeks to simplify standard mesh creation\nand plotting routines without compromising on the speed of the C++ VTK backend.\nPlotting VTK datasets using only the VTK Python package or a similar visualization\nlibrary is often an ambitious programming endeavor. Reading a VTK supported file and\nplotting it requires a user to write a complicated sequence of routines to render the data\nobject while having to remember which VTK classes to use for file reading and dataset\nmapping. PyVista includes plotting routines that are intended to be intuitive and highly\ncontrollable with syntax and keyword arguments similar to Matplotlib (Hunter, 2007).\nThese plotting routines are defined to make the process of visualizing spatially referenced\ndata straightforward and easily implemented by novice programmers; streamlining the\nprocess for creating integrated scenes like that shown in Figure 1.\nVTK implements an object-oriented approach to 3D visualization (Schroeder et al., 2006),\nand PyVista adheres to that underlying structure to provide an API that expands on\nVTK’s data types. These expanded, wrapped types hold methods and attributes for\nquickly accessing scalar arrays, inspecting properties of the dataset, or using filtering\nalgorithms to transform datasets. PyVista wrapped objects have a suite of common\nfilters ready for immediate use directly on the objects. These filters are commonly used\nalgorithms in the VTK library that have been made more accessible by binding a method\nto control that algorithm directly onto all PyVista datasets, providing a shared set of\nfunctionality. Through the use of these bound filtering methods, powerful VTK algorithms\ncan be leveraged and controlled via keyword arguments designed to be intuitive for novice\nusers.\nAt its core, PyVista is a pure Python helper module for VTK that interfaces back to VTK\ndata objects through NumPy (Ascher et al., 2001) and direct array access adhering to",
+   "margin_text": "DOI: 10.21105/joss.01450\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 12 April 2019\nPublished: 19 May 2019\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3291,
+   "char_end": 5074,
+   "text": "Figure 1: A visually integrated scene of geospatial data (FORGE Geothermal Site). This rendering\nincludes a digital land surface with overlain satellite imagery and geologic map, a subsurface temperature model, scattered points of the sampled temperature values, geophysical well logging data, GIS\nsite boundary, and interpreted faulting surfaces.\n\nVTK’s object-oriented approach to 3D visualization (Schroeder et al., 2006). The PyVista\nPython package provides an accessible and intuitive interface back to the VTK library\nto facilitate rapid prototyping, analysis, and visual integration of spatially referenced\ndatasets.\nFigure 1 demonstrates an integrated scene of geospatial data generated by PyVista; to\nlearn more about how this visualization was created, please visit PVGeo’s FORGE project\nwebsite (forge.pvgeo.org).\n\nMentions\n\nPyVista is used extensively by the Air Force Research Labs (AFRL) for data visualization and plotting in research articles including figures visualizing 3D tessellated models\ngenerated from structured light optical scanner and results from finite element analysis. AFRL publications leveraging PyVista for 3D visualization include: (D. Gillaugh,\nKaszynski, Brown, Johnston, & Slater, 2017), (Brown, Beck, Kaszynski, & Clark, 2018a),\n(Brown, Beck, Kaszynski, & Clark, 2018b), (J. A. Beck, Brown, Kaszynski, & Carper,\n2018), (Kaszynski, Beck, & Brown, 2018), (D. L. Gillaugh, Kaszynski, Brown, Johnston,\n& Slater, 2018), (D. L. Gillaugh, Kaszynski, Brown, Beck, & Slater, 2019)\nPVGeo (github.com/OpenGeoVis/PVGeo) is a Python package of VTK-based algorithms\nto analyze geoscientific data and models. PyVista is used to make the inputs and outputs of PVGeo’s algorithms more accessible and to streamline the process of visualizing\ngeoscientific data.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5076,
+   "char_end": 7582,
+   "text": "References\n\nAscher, D., Dubois, P. F., Hinsen, K., Hugunin, J., Oliphant, T., & others. (2001).\nNumerical python. Citeseer. doi:10.1109/MCSE.2011.37\nBeck, J. A., Brown, J. M., Kaszynski, A. A., & Carper, E. B. (2018). Active subspace\ndevelopment of integrally bladed disk dynamic properties due to manufacturing variations.\nIn (p. V07AT32A011). doi:10.1115/GT2018-76800\nBrown, J. M., Beck, J., Kaszynski, A., & Clark, J. (2018a). Surrogate modeling of\nmanufacturing variation effects on unsteady interactions in a transonic turbine. Journal\nof Engineering for Gas Turbines and Power, 141(3), 032506-032506-12. doi:10.1115/1.\n4041314\nBrown, J. M., Beck, J., Kaszynski, A., & Clark, J. (2018b). Surrogate modeling of\nmanufacturing variation effects on unsteady interactions in a transonic turbine. In (p.\nV07AT32A010). doi:10.1115/GT2018-76609\nGillaugh, D. L., Kaszynski, A. A., Brown, J. M., Beck, J. A., & Slater, J. C. (2019).\nMistuning evaluation comparison via as-manufactured models, traveling wave excitation,\nand compressor rigs. Journal of Engineering for Gas Turbines and Power, 141(6), 061006-\n061006-13. doi:10.1115/1.4042079\nGillaugh, D. L., Kaszynski, A. A., Brown, J. M., Johnston, D. A., & Slater, J. C. (2018).\nAccurate strain gauge limits through geometry mistuning modeling. Journal of Propulsion\nand Power, 34(6), 1401-1408. doi:10.2514/1.B36849\nGillaugh, D., Kaszynski, A., Brown, J. M., Johnston, D. A., & Slater, J. C. (2017).\nAccurate strain gage limits through geometry mistuning modeling. In AIAA scitech\nforum. American Institute of Aeronautics; Astronautics. doi:10.2514/6.2017-0865\nHunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing in science &\nengineering, 9(3), 90. doi:10.1109/MCSE.2007.55\nKaszynski, A. A., Beck, J. A., & Brown, J. M. (2018). Automated meshing algorithm for\ngenerating as-manufactured finite element models directly from as-measured fan blades\nand integrally bladed disks. In (p. V07CT35A024). doi:10.1115/GT2018-76375\nRamachandran, P., & Varoquaux, G. (2011). Mayavi: 3D visualization of scientific data.\nComputing in Science & Engineering, 13(2), 40-51. doi:10.1109/MCSE.2011.35\nSchroeder, W. J., Lorensen, B., & Martin, K. (2006). The visualization toolkit (4th ed.).\nKitware.\nTurk, M. J., Smith, B. D., Oishi, J. S., Skory, S., Skillman, S. W., Abel, T., & Norman,\nM. L. (2010). Yt: A multi-code analysis toolkit for astrophysical simulation data. The\nAstrophysical Journal Supplement Series, 192(1), 9. doi:10.1088/0067-0049/192/1/9",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P499",
+ "doi": "10.21105/joss.01210",
+ "title": "surfinpy: A Surface Phase Diagram Generator",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.01210.pdf",
+ "pdf_sha256": "22b81d91175a119a09ad5a2b6a89e8868ec8a3f310fa592b547ab4dcd9e8d91f",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 316,
+   "doc_offset": 316,
+   "heading_end": 323,
+   "bbox": [
+    166.9,
+    273.2,
+    228.2,
+    287.5
+   ],
+   "section_end": 2466
+  },
+  {
+   "heading": "surfinpy",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2466,
+   "doc_offset": 2466,
+   "heading_end": 2474,
+   "bbox": [
+    166.9,
+    652.6,
+    227.1,
+    667.0
+   ],
+   "section_end": 3432
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 445,
+   "doc_offset": 3432,
+   "heading_end": 3448,
+   "bbox": [
+    166.9,
+    357.7,
+    291.7,
+    372.0
+   ],
+   "section_end": 3860
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 873,
+   "doc_offset": 3860,
+   "heading_end": 3870,
+   "bbox": [
+    166.9,
+    473.8,
+    237.6,
+    488.1
+   ],
+   "section_end": 5068
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2985,
+   "text": "surfinpy: A Surface Phase Diagram Generator\n\nAdam R. Symington1, Joshua Tse2, Marco Molinari2, Arnaud\nMarmier3, and Stephen C. Parker1\n\n1 Department of Chemistry, University of Bath 2 Department of Chemistry, University of\nHuddersfield 3 FET - Engineering, Design and Mathematics, University of the West of England\n\nSummary\n\nA surface phase diagram is a graphical representation of the different physical states of\na surface under different conditions. The surface represents the first point of contact\nbetween the material and the environment. Thus, understanding the state of surface\nis crucial for a wide range of problems in materials science concerning the relationship\nbetween the state of the surface and the surrounding environmental condtions. Examples\ninclude particle morphologies in solid state batteries (Canepa et al., 2018); determining the\nconcentration of adsorbed water at a surface depending on synthesis conditions (Molinari,\nParker, Sayle, & Islam, 2012) (Tegner, Molinari, Kerridge, Parker, & Kaltsoyannis, 2017);\ncatalytic reactions (Reuter & Scheffler, 2003); or determing the effect of dopants and\nimpurities on the surface stability.\nComputational modelling can be used to generate surface phase diagrams from energy\nminimisation data. One common research question is how water adsorption affects the\nsurface and material properties. The conventional starting point is to perform a series of\nenergy minimisation calculations with varying concentrations of water on several different\nslabs. From the energies, the surface free energy of each calculation (phase) as a function\nof temperature and pressure can be calculated using a well-established approach (Molinari\net al., 2012). Once the free energy is known under different constants, the phase which\nis most stable at a specific temperature and pressure, and thus a phase diagram, can be\ngenerated.\nA further degree of complexity can be introduced by considering surface defects, e.g.,\nvacancies or interstitials, or other adsorbants, e.g., carbon dioxide. Using surface defects\nas an example, it is important to consider the relationship between the defective surface,\nthe stoichiometric surface and the adsorbing water molecules. A surface phase diagram\ncan be constructed as a function of the chemcial potential of the adsorbing species (water)\nand the surface defect (e.g., oxygen, if oxygen vacancies are being considered). This is\ndone using the method of Marmier & Parker(2004).\n\nsurfinpy\n\nsurfinpy is a Python module for generating surface phase diagrams from DFT data. It\ncontains two core modules for generating surface phase diagrams using both the methods\nemployed in Molinari et al. (2012) and Marmier & Parker (2004). These allow fast\ngeneration of temperature vs. pressure phase diagrams and phase diagrams as a function\nof chemcial potential of species A and B. The plotting classes take the outputs of the\ncalculation modules and generate phase diagrams using matplotlib. surfinpy is aimed",
+   "margin_text": "DOI: 10.21105/joss.01210\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 25 January 2019\nPublished: 20 February 2019\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2987,
+   "char_end": 5068,
+   "text": "Figure 1: An example phase diagram as a function of chemical potential (a), and as a function of\ntemperature and pressure (b).\n\ntowards theoretical solid state physicist who have a basic familiarity with Python. The\nrepository contains examples of the core functionality as well as tutorials, implemented\nin Jupyter notebooks to explain the full theory. Furthermore, a detailed description of\ntheory is also available within the documentation.\n\nAcknowledgements\n\nARS would like to thank Andrew R. McCluskey for his guidance through this project. This\npackage was written during a PhD funded by AWE and EPSRC (EP/R010366/1). The\ninput data for the development and testing of this project was generated using ARCHER\nUK National Supercomputing Service (http://www.archer.ac.uk) via our membership of\nthe UK’s HEC Ma-terials Chemistry Consortium funded by EPSRC (EP/L000202).\n\nReferences\n\nCanepa, P., Dawson, J. A., Sai Gautam, G., Statham, J. M., Parker, S. C., & Islam, M.\nS. (2018). Particle morphology and lithium segregation to surfaces of the li7la3zr2o12\nsolid electrolyte. Chemistry of Materials, 30(9), 3019-3027. doi:10.1021/acs.chemmater.\n8b00649\nMarmier, A., & Parker, S. C. (2004). Ab initio morphology and surface thermodynamics\nof α − Al 2 O 3 . Phys. Rev. B, 69(11), 115409. doi:10.1103/PhysRevB.69.115409\nMolinari, M., Parker, S. C., Sayle, D. C., & Islam, M. S. (2012). Water adsorption and\nits effect on the stability of low index stoichiometric and reduced surfaces of ceria. The\nJournal of Physical Chemistry C, 116(12), 7073-7082. doi:10.1021/jp300576b\nReuter, K., & Scheffler, M. (2003). First-principles atomistic thermodynamics for oxidation catalysis: Surface phase diagrams and catalytically interesting regions. Phys. Rev.\nLett., 90(4), 046103. doi:10.1103/PhysRevLett.90.046103\nTegner, B. E., Molinari, M., Kerridge, A., Parker, S. C., & Kaltsoyannis, N. (2017). Water\nadsorption on ano2 111, 110, and 100 surfaces (an = u and pu): A density functional\ntheory + u study. The Journal of Physical Chemistry C, 121(3), 1675-1682. doi:10.1021/\nacs.jpcc.6b10986",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P095",
+ "doi": "10.21105/joss.04650",
+ "title": "MNELAB: a graphical user interface for MNE-Python",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.04650.pdf",
+ "pdf_sha256": "f11e67ffbfacb0eb45ed000f8a70432bd505ffc62fe0e0c05cf657a5b52e11a4",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 151,
+   "doc_offset": 151,
+   "heading_end": 158,
+   "bbox": [
+    166.9,
+    235.7,
+    223.2,
+    249.6
+   ],
+   "section_end": 685
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 685,
+   "doc_offset": 685,
+   "heading_end": 702,
+   "bbox": [
+    166.9,
+    352.1,
+    279.9,
+    366.0
+   ],
+   "section_end": 5381
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 700,
+   "doc_offset": 5381,
+   "heading_end": 5396,
+   "bbox": [
+    166.9,
+    216.1,
+    274.6,
+    229.9
+   ],
+   "section_end": 5575
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 894,
+   "doc_offset": 5575,
+   "heading_end": 5585,
+   "bbox": [
+    166.9,
+    284.2,
+    231.8,
+    298.1
+   ],
+   "section_end": 6603
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2090,
+   "text": "MNELAB: a graphical user interface for MNE-Python\nClemens Brunner 1\n\n1 Institute of Psychology, Educational Neuroscience, University of Graz, Austria\n\nSummary\n\nMNELAB is a graphical user interface (GUI) for MNE-Python (Gramfort et al., 2013), which\nis currently the most popular Python package for analyzing human neurophysiological data\nincluding EEG (electroencephalography), MEG (magnetoencephalography), ECoG (electrocorticography), and NIRS (near-infrared spectroscopy). Although MNE-Python has been actively\nmaintained for over 11 years (with its first stable release published in March 2022), the only\nway to interact with the package is still exclusively through Python code.\n\nStatement of need\n\nOf course, writing code to analyze data has several key advantages (such as reproducibility and\nstraightforward generalization to new data sets), but a GUI is better suited for a few specific\nuse cases.\nFirst, getting a quick overview of a given data set is often faster with MNELAB. The file can\nsimply be dragged onto the main window, which will automatically import the data. MNELAB\ndisplays important properties of the data set, such as the number and types of channels, the\ntotal duration of the signals, the sampling frequency, its size in memory and on disk, and so\non. Generating a time series plot or calculating the power spectral density for interactive data\ninspection is also only a mouse click away. Figure 1 shows the MNELAB main window (top\nleft), a tree view listing metadata (bottom left), and raw EEG traces in an interactive signal\nbrowser (right).\nIn contrast, the same analysis in the interactive Python interpreter (without a GUI) involves\n(1) specifying the full path of the file (or setting the working directory appropriately), (2)\nimporting MNE-Python, (3) reading the file with a suitable reader function, (4) printing the\nproperties of interest, and (5) generating plots with corresponding methods. The following\nexample shows what these steps might look like:\n\nimport mne\nraw = mne.io.read_raw(”/path/to/data.edf”)\nprint(raw.info)\nraw.plot()\nraw.plot_psd()",
+   "margin_text": "DOI: 10.21105/joss.04650\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kevin M. Moerman\nReviewers:\n• @vahid-sb\n• @tuliofalmeida\n\nSubmitted: 19 July 2022\nPublished: 10 October 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2092,
+   "char_end": 4679,
+   "text": "Figure 1: Main window (top left), metadata dialog (bottom left), and a signal browser window (right).\n\nThis code snippet also illustrates the second major use case for MNELAB. Users without a\nstrong programming background in Python might find it difficult to implement these steps\non their own. In fact, at least basic knowledge of MNE-Python and its underlying design\nprinciples is required to find the right functions and methods. Conversely, MNELAB can be\nused by complete novices, because available functions are explicitly exposed as menu items.\nBy simply exploring the user interface, it is straightforward to perform basic analysis tasks\nwithout having to write a single line of code.\nImportantly, the goal of MNELAB is not to replace MNE-Python, but rather to supplement it\nand offer an alternative way of interaction for specific use cases. Indeed, one of its central\nfeatures is the command history, which records all actions performed in MNELAB and translates\nthem to valid Python code. This makes it easy to discover which functions correspond to\nprevious actions, which might help speed up the process of learning MNE-Python.\nMNELAB offers extensive support for the XDF file format, which is commonly used for recording\nmultimodal data streams with a single synchronized time basis. MNELAB supports importing\nand automatic resampling of an arbitrary number of XDF streams (including marker streams),\nwhich is currently not easily possible with plain MNE-Python. Once an XDF file has been\nimported, all associated meta data is available in a tree-like view. In addition, raw chunk\ndata contained in XDF files can be inspected (without importing), which is useful to detect\ncorruptions or other problems associated with a particular file.\nOnce a data set has been imported (and possibly edited in subsequent steps), MNELAB\nsupports exporting to various formats, including FIF, EDF, EEGLAB, and BrainVision. Other\ndata structures such as events, annotations, and bad channels can also be saved to disk.\nCurrently, MNELAB includes only a relatively small subset of functionality available in MNE-\nPython. However, a basic EEG analysis workflow involving data inspection, artifact rejection,\nediting events and annotations, simple ERP (event-related potentials) analysis, ERSP (eventrelated spectral perturbation) also known as ERD/ERS (event-related desynchronization/synchronization) analysis, ICA (independent component analysis), and more is already supported.\nDepending on the availability and time of contributors, more features are planned and will be\nadded in the future.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4681,
+   "char_end": 6603,
+   "text": "MNELAB is neither the first nor the only GUI to facilitate EEG/MEG analysis. In fact, EEGLAB\n(Delorme & Makeig, 2004) and Brainstorm (Tadel et al., 2011) have been extremely popular\n(and continue to be actively developed and maintained) in the neuroscience community for quite\nsome time. Another popular tool for EEG/MEG analysis is FieldTrip (Oostenveld et al., 2011),\nalthough it does not feature a GUI. However, all three packages are MATLAB-based toolboxes,\nwhich means that they require a proprietary (and expensive) development environment to work.\nIn contrast, both MNELAB and MNE-Python are based on Python, which itself is completely\nopen source and available for many different platforms.\n\nAcknowledgments\nA big thank you goes out to all contributors who have fixed bugs or implemented new\nfunctionality. As with almost any open source project, new contributions are always welcome!\n\nReferences\n\nDelorme, A., & Makeig, S. (2004). EEGLAB: an open source toolbox for analysis of singletrial EEG dynamics including independent component analysis. Journal of Neuroscience\nMethods, 134(1), 9-21. https://doi.org/10.1016/j.jneumeth.2003.10.009\nGramfort, A., Luessi, M., Larson, E., Engemann, D. A., Strohmeier, D., Brodbeck, C., Goj,\nR., Jas, M., Brooks, T., Parkkonen, L., & Hämäläinen, M. (2013). MEG and EEG data\nanalysis with MNE-Python. Frontiers in Neuroscience, 7, 267. https://doi.org/10.3389/\nfnins.2013.00267\nOostenveld, R., Fries, P., Maris, E., & Schoffelen, J.-M. (2011). FieldTrip: open source software\nfor advanced analysis of MEG, EEG, and invasive electrophysiological data. Computational\nIntelligence and Neuroscience, 2011, 156869. https://doi.org/10.1155/2011/156869\nTadel, F., Baillet, S., Mosher, J. C., Pantazis, D., & Leahy, R. M. (2011). Brainstorm: a userfriendly application for MEG/EEG analysis. Computational Intelligence and Neuroscience,\n2011, 879716. https://doi.org/10.1155/2011/879716",
+   "margin_text": ""
+  }
+ ]
+}

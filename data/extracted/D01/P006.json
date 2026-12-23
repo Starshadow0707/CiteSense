@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P006",
+ "doi": "10.21105/joss.00653",
+ "title": "Spiral: splitters for identifiers in source code files",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.00653.pdf",
+ "pdf_sha256": "4da6416fe81c2969fdd860a40c85c8351a218d87faed1133d0efb1331a9fb7c6",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 185,
+   "doc_offset": 185,
+   "heading_end": 192,
+   "bbox": [
+    166.9,
+    237.3,
+    228.2,
+    251.6
+   ],
+   "section_end": 1284
+  },
+  {
+   "heading": "The need for sophisticated splitting algorithms",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1284,
+   "doc_offset": 1284,
+   "heading_end": 1331,
+   "bbox": [
+    166.9,
+    543.6,
+    472.9,
+    557.9
+   ],
+   "section_end": 2492
+  },
+  {
+   "heading": "Splitters available in Spiral",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2492,
+   "heading_end": 2521,
+   "bbox": [
+    166.9,
+    100.2,
+    342.0,
+    114.5
+   ],
+   "section_end": 4003
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1511,
+   "doc_offset": 4003,
+   "heading_end": 4018,
+   "bbox": [
+    166.9,
+    452.5,
+    284.4,
+    466.9
+   ],
+   "section_end": 4317
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1825,
+   "doc_offset": 4317,
+   "heading_end": 4327,
+   "bbox": [
+    166.9,
+    554.6,
+    237.5,
+    568.9
+   ],
+   "section_end": 5590
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2490,
+   "text": "Spiral: splitters for identifiers in source code files\nMichael Hucka1\n\n1 Department of Computing and Mathematical Sciences, California Institute of Technology,\nPasadena, CA 91125, USA\n\nSummary\n\nSpiral is a Python package that implements numerous algorithms for splitting identifiers.\nIdentifier splitting (also known as identifier name tokenization) is the task of partioning\nprogram identifiers such as readUTF8stream into component tokens: [read, UTF8, stream].\nThe need for splitting identifiers arises in a variety of contexts, including natural language\nprocessing (NLP) methods applied to source code analysis and program comprehension.\nSpiral is easy to use. Here are some examples of calling the Ronin splitter algorithm on\ninputs that would challenge simpler splitters. The following Python code,\nfrom spiral import ronin\nfor s in [ 'mStartCData', 'nonnegativedecimaltype', 'getUtf8Octets',\n'savefileas', 'nbrOfbugs']:\nprint(ronin.split(s))\nproduces the following output:\n['m', 'Start', 'C', 'Data']\n['nonnegative', 'decimal', 'type']\n['get', 'Utf8', 'Octets']\n['save', 'file', 'as']\n['nbr', 'Of', 'bugs']\nSpiral also includes a command-line program named spiral; it will split strings provided\non the command line or in a file, and is useful for experimenting with Spiral.\n\nThe need for sophisticated splitting algorithms\n\nSplitting identifiers is deceptively difficult and remains a research problem for which no\nperfect solution exists today. Even in cases where the input consists of identifiers that\nstrictly follow conventions such as camel case, ambiguities can arise. For example, to split\nJ2SEProjectTypeProfiler into [J2SE, Project, Type, Profiler] requires the reader to\nrecognize J2SE as a unit. The task of splitting identifiers is made more difficult when\nthere are no case transitions or other obvious boundaries in an identifier.\nSpiral provides some several basic naive splitting algorithms, such as a straightforward\ncamel-case splitter, as well as more elaborate heuristic splitters, including a novel algorithm we call Ronin. Ronin uses a variety of heuristic rules, English dictionaries constructed using NLTK (Bird and Loper 2004; Loper and Bird 2002) and WordNet (Fellbaum 1998; Miller 1995), and tables of token frequencies obtained from mining source\ncode repositories. It includes a default table of term frequencies derived from an analysis\nof over 46,000 randomly selected software projects in GitHub that contained at least one\nPython source code file.",
+   "margin_text": "DOI: 10.21105/joss.00653\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 23 March 2018\nPublished: 04 April 2018\nLicence\nAuthors of papers retain copyright\nand release the work under a Creative Commons Attribution 4.0 International License (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2492,
+   "char_end": 5305,
+   "text": "Splitters available in Spiral\n\nThe following table lists the splitters implemented in Spiral at this time:\n\nSplitter name\nOperation\ndelimiter_split\nsplit only at characters $ ~ _ . : / @\ndigit_split\nsplit only at digits\npure_camelcase_split\nsplit at forward camel case transitions (lower to upper case)\nsafe_simple_split\nsplit at hard delimiter characters and forward camel case\nonly; won’t split strings that don’t follow strict camel case\nsimple_split\nsplit at hard delimiter characters and forward camel case,\neven if a string doesn’t follow strict camel case conventions\nelementary_split\nsplit by hard delimiters, forward camel case, and digits\nheuristic_split\nsplit by hard delimiters, forward camel case, and digits,\nbut recognize special cases such as utf8, sha256, etc.\nSamurai\nfrequency-based approach published in the literature\nRonin\nfrequency-based approach originally based on Samurai\n\nThe name “Ronin” is a play on the use of the name “Samurai” (Enslen et al. 2009) for\ntheir identifier splitting algorithm. The core loop of Ronin is based on Samurai, but\nsubstantially modified and extended. A goal for Ronin was to produce a splitter that had\ngood performance using only a global table of token frequencies, without the need for an\nadditional table of frequencies mined from the source code currently being analyzed. This\nmakes Ronin usable even without preprocessing a code base to extract token frequencies.\nThe name Spiral is a loose acronym based on “SPlitters for IdentifieRs: A Library”.\n\nAcknowledgments\n\nThis material is based upon work supported by the National Science Foundation under\nGrant Number 1533792. Any opinions, findings, and conclusions or recommendations\nexpressed in this material are those of the author(s) and do not necessarily reflect the\nviews of the National Science Foundation.\n\nReferences\n\nBird, Steven, and Edward Loper. 2004. “NLTK: The Natural Language Toolkit.” In Proceedings of the ACL 2004 on Interactive Poster and Demonstration Sessions. ACLdemo\n’04. Stroudsburg, PA, USA: Association for Computational Linguistics. https://doi.org/\n10.3115/1219044.1219075.\nEnslen, Eric, Emily Hill, Lori Pollock, and K. Vijay-Shanker. 2009. “Mining Source\nCode to Automatically Split Identifiers for Software Analysis.” In Proceedings of the 6th\nIEEE International Working Conference on Mining Software Repositories (Msr’09), 71-80.\nIEEE Press. https://doi.org/10.1109/MSR.2009.5069482.\nFellbaum, Christiane. 1998. WordNet: An Electronic Lexical Database. MIT Press.\nhttps://market.android.com/details?id=book-Rehu8OOzMIMC.\nLoper, Edward, and Steven Bird. 2002. “NLTK: The Natural Language Toolkit.” In Proceedings of the ACL-02 Workshop on Effective Tools and Methodologies for Teaching Natural Language Processing and Computational Linguistics - Volume 1, 63-70. ETMTNLP",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5307,
+   "char_end": 5590,
+   "text": "’02. Stroudsburg, PA, USA: Association for Computational Linguistics. https://doi.org/\n10.3115/1118108.1118117.\nMiller, George A. 1995. “WordNet: A Lexical Database for English.” Communications\nof the ACM 38 (11). New York, NY, USA: ACM:39-41. https://doi.org/10.1145/219717.\n219748.",
+   "margin_text": ""
+  }
+ ]
+}

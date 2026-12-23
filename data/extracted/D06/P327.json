@@ -1,0 +1,205 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P327",
+ "doi": "10.21105/joss.02783",
+ "title": "SLAM Toolbox: SLAM for the dynamic world",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.02783.pdf",
+ "pdf_sha256": "001428ab44c8861b1d9410ef7909652cd86071f46b81723bd17d7ea7299821af",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 7,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 184,
+   "doc_offset": 184,
+   "heading_end": 191,
+   "bbox": [
+    166.9,
+    240.0,
+    228.2,
+    254.4
+   ],
+   "section_end": 3591
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 73,
+   "doc_offset": 3591,
+   "heading_end": 3608,
+   "bbox": [
+    166.9,
+    370.5,
+    293.0,
+    384.9
+   ],
+   "section_end": 3940
+  },
+  {
+   "heading": "Related Work",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 422,
+   "doc_offset": 3940,
+   "heading_end": 3952,
+   "bbox": [
+    166.9,
+    471.4,
+    241.8,
+    483.4
+   ],
+   "section_end": 6545
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 992,
+   "doc_offset": 6545,
+   "heading_end": 6553,
+   "bbox": [
+    166.9,
+    256.1,
+    222.6,
+    270.4
+   ],
+   "section_end": 11112
+  },
+  {
+   "heading": "Robots Using slam_toolbox",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 968,
+   "doc_offset": 11112,
+   "heading_end": 11137,
+   "bbox": [
+    166.9,
+    575.0,
+    350.6,
+    589.7
+   ],
+   "section_end": 11790
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 168,
+   "doc_offset": 11790,
+   "heading_end": 11806,
+   "bbox": [
+    166.9,
+    208.3,
+    291.7,
+    222.6
+   ],
+   "section_end": 11950
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 328,
+   "doc_offset": 11950,
+   "heading_end": 11960,
+   "bbox": [
+    166.9,
+    288.5,
+    237.6,
+    302.9
+   ],
+   "section_end": 14541
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3516,
+   "text": "SLAM Toolbox: SLAM for the dynamic world\nSteve Macenski1 and Ivona Jambrecic2\n\n1 Open-Source Robotics Engineering Lead, Samsung Research 2 Software Engineering Intern, Simbe\nRobotics\n\nSummary\n\nDevelopments in the field of mobile robotics and autonomous driving have resulted in the use\nof robots and vehicles in retail stores, hospitals, warehouses, on the roads, and on sidewalks.\nThese deployed areas are both dynamic and frequently massive in scale. The average size of a\nWalmart store is over 16,000 m2 (Walmart, 2020) and a single square block in Chicago is over\nm2\n21,000\n(Heramb, 2007). Retail and warehouse spaces can change drastically throughout\nthe year and the state of roadways can be changing by the hour. Much work has been made\nto address changing environments in robot perception (Macenski, Tsai, et al., 2020), but less\nhas been built in open-source to represent maps of dynamic spaces.\nFor fully autonomous deployed systems to operate in these large and changing environments,\nthey require tools that can be used to accurately map an area specified for their operation,\nupdate it over time, and scale to handle mapping of some of the largest indoor and outdoor\nspaces imaginable. The field of Simultaneous Localization and Mapping (SLAM) aims to solve\nthis problem using a variety of sensor modalities, including: laser scanners, radars, cameras,\nencoders, gps and IMUs. The most commonly used perception sensor used for localization and\nmapping in industrial environments is the laser scanner (Chong et al., 2015). SLAM methods\nusing laser scanners are generally considered the most robust in the SLAM field and can\nprovide accurate positioning in the presence of dynamic obstacles and changing environments\n(Cole & Newman, 2006).\nPreviously existing open-source laser scanner SLAM algorithms available to users in the popular Robot Operating System (ROS) include GMapping, Karto, Cartographer, and Hector.\nHowever, few of these can build accurate maps of large spaces on the scale of the average Walmart store. Even fewer can do so in real-time using the mobile processor typically\nfound in mobile robot systems today. The only package that could accomplish the above was\nCartographer. However, it was abandoned by Google and it is no longer maintained.\nWe propose a new fully open-source ROS package, SLAM Toolbox, to solve this problem.\nSLAM Toolbox builds on the legacy of Open Karto (Konolige et al., 2010), the open-source\nlibrary from SRI International, providing not only accurate mapping algorithms, but a variety of\nother tools and improvements. SLAM Toolbox provides multiple modes of mapping depending\non need, synchronous and asynchronous, utilities such as kinematic map merging, a localization\nmode, multi-session mapping, improved graph optimization, substantially reduced compute\ntime, and prototype lifelong and distributed mapping applications.\nThis package, slam_toolbox is open-source under an LGPLv2.1 at https://github.com/\nSteveMacenski/slam_toolbox.git and is available in every current ROS distribution. It was\nalso selected as the new default SLAM vendor in ROS 2, the second generation of robot\noperating systems, replacing GMapping. SLAM Toolbox was integrated into the new ROS 2\nNavigation2 project, providing real-time positioning in dynamic environments for autonomous\nnavigation (Macenski, Martín, et al., 2020). It has been shown to map spaces as large as\n24,000 m2, or 250,000 ft2, in real-time by non-expert technicians. An example map can be\nseen in Figure 1.",
+   "margin_text": "DOI: 10.21105/joss.02783\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @mosteo\n• @carlosjoserg\n\nSubmitted: 13 August 2020\nPublished: 13 May 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3518,
+   "char_end": 5551,
+   "text": "Figure 1: Retail store map created using SLAM Toolbox (Macenski, 2019).\n\nStatement of Need\n\nThis software package provides an approach for multi-session mapping and localization. It\nalso utilizes modern graph-optimization techniques and provides first of its kind pose-graph\nmanipulation tools and demo applications. Below we discuss related work and how slam_to\nolbox is meeting a currently unmet need in the community.\n\nRelated Work\n\nSLAM algorithms can be classified into two groups: the earlier algorithms that use the Bayesbased filter approaches (Thrun et al., 2005), and newer graph-based methods (Thrun &\nMontemerlo, 2006). Significant filter-based implementations available as ROS packages are\nGMapping (Grisetti et al., 2007) and HectorSLAM (Kohlbrecher et al., 2011). Cartographer (Hess et al., 2016) and KartoSLAM (Konolige et al., 2010) are the major graph-based\nimplementations available.\nGMapping is one of the most commonly used SLAM libraries, presented in 2007. It uses a\nparticle filter approach to SLAM for the purpose of building grid maps from 2D lidar data.\nHowever, GMapping is not well suited for large spaces and fails to accurately close loops at\nan industrial scale. Additionally, filter-based approaches cannot be easily reinitialized across\nmultiple sessions.\nHectorSLAM relies on lidar scan matching and 3D navigation filter based on EKF state estimation. This method focuses on real-time robot pose estimation and generates 2D map\nwith high update rate. Unlike other mentioned methods, Hector does not use odometry data,\nwhich can cause inaccurate pose and map updates when lidar scans arrive at a lower rate,\nor when mapping large or featureless spaces. HectorSLAM however does not provide loop\nclosure capabilities, making it unsuitable for reliable mapping of large spaces or when using\nlaser scanners with low update rates.\nKartoSLAM and Cartographer are both graph-based algorithms that store a graph of robot\nposes and features. Graph-based algorithms have to maintain only the pose-graph, which",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5553,
+   "char_end": 7787,
+   "text": "usually makes it efficient in handling resources, especially while building maps of a large scale.\nKartoSLAM uses Sparse Bundle Adjustment for loop-closure graph optimization. Cartographer consists of front-end, which is in charge of scan matching and building trajectory and\nsubmaps, and back-end that does the loop closure procedure. The graph solver used in Cartographer is Google Ceres (Agarwal et al., n.d.). Cartographer provides pure localization mode,\nwhen user has a satisfactory map for usage. It also provides data serialization for storing\nprocessed submaps only. However, Cartographer has stopped maintenance and support from\nGoogle and has been largely abandoned. Further, it fails to build suitable maps for annotation and localization with other localization software packages on robotic platforms without\nexceptional odometry. The software’s unusual complexity makes it challenging to modify or\nresolve seemingly simple issues, making it not suitable for many applications.\n\nFeatures\n\nSLAM Toolbox is able to map spaces effectively using mobile Intel CPUs commonly found on\nrobots well in excess of 100,000 ft2. It can be done easily using untrained technicans typically\nhired to deploy robot solutions or remotely using monitoring systems. Some applications have\nbeen created to automatically map a space using SLAM Toolbox as well as paired with\nexploration planners.\nIt can also serialize a current mapping session and deserialize it at a later time to continue\nrefining or expanding an existing map. This serialization saves the complete raw data and\npose-graph rather than submaps, as in Cartographer, allowing a variety of novel tools to be\ndeveloped and more accurate multi-session mapping. These utilities include manual posegraph manipulation, whereas a user can manually manipulate the pose-graph nodes and data\nto rotate a map or assist in a challenging loop closure, shown in Figure 2. It also includes\nkinematic map merging, the process of merging multiple serialized maps into a composite\nmap. A 3D visualizer plugin was also created to assist in utilization of these tools and the\ncore SLAM library capabilities. Many additional tools and utilities could be developed using\nthis representation as well.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7789,
+   "char_end": 10142,
+   "text": "Figure 2: Pose-graph manipulation in progress to manually match a node’s laser scan to the map\n(Macenski, 2019).\n\nIt provides 3 major operation modes and executables: synchronous mapping, asynchronous\nmapping, and pure localization. Synchronous mapping provides the ability to map and localize\nin a space keeping a buffer of measurements to add to the SLAM problem. This can be\nadvantageous when the quality of the map is of particular importance or when doing offline\nprocessing. By contrast, the asynchronous mode will only process new measurements when\nthe last measurement is completed and the new update criteria are met. As a result, this\nwill never lag behind real-time when running complex loop closures. However, the map may\nnot include all valid measurements if processing the last one takes too long. This mode is\nadvantageous when the quality of real-time localization is of particular importance. Both of\nthese modes can be used for multi-session SLAM, the process of reloading a prior session and\ncontinuing to refine the pose-graph. Figure 3 shows a map of a large office building created\nby partially mapping in one session and completing the map in another session. This map has\nmultiple loop closures between the two datasets and was later used with the pure-localization\nmode to navigate autonomously.\nThe pure localization mode cannot be used to persist changes in the environment. Instead,\nit uses a rolling buffer of measurements in the current session and matches them against the\noriginal session(s) measurements and pose-graph. The current session’s measurements will be\nadded to the pose-graph with new constraints and nodes in the graph. This allows changes\nin the environment to be embraced to increase localization quality based on new features or\nmoved objects. Over time, the measurements in the rolling buffer will “expire” and be removed\nfrom the pose-graph and localization problem, reverting the pose-graph to its original state for\nthat region. The authors refer to this process as elastic pose-graph deformation. An interesting\nside effect is that the pure-localization mode can be used for effective lidar odometry when\npaired with no prior mapping session data. It will simply match against its local buffer and\nkeep only a recent view of the environment, allowing lidar odometry to scale to infinite sized\nspaces.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10144,
+   "char_end": 11620,
+   "text": "Figure 3: Large office building map created using multiple SLAM sessions (Macenski, 2019).\n\nFinally, many updates were made to the OpenKarto SLAM libary. The measurement matching methods were restructured for a 10x speed-up enabling multi-threaded processing. The\nprovided Sparse Bundle Adjustment optimization interface was replaced with Google Ceres,\nproviding faster and more flexible optimization settings. Additionally, the optimizer interface\nwas turned into a run-time dynamically loaded plugin interface to allow future developers to\nuse the latest and greatest in optimization technologies without modifying the original code.\nSerialization and deserializion support was enabled to allow for saving and reloading mapping\nsessions. Finally, new processing modes and K-D tree search were developed to process measurements to enable localization and multi-session mapping. Various smaller improvements\nand optimizations were also made but excluded for brevity.\n\nRobots Using slam_toolbox\n\nSLAM Toolbox has been integrated, tested, and deployed on a number of robot platforms\nacross the world by both industry and researchers. It is also the default SLAM vendor for ROS\n2.\nA few known examples where SLAM Toolbox has been used or is being used are:\n\n• Simbe Robotics’ Tally\n• ROBOTIS’ Turtlebot3\n• Samsung Research America and Russia’s research teams\n• Rover Robotics’ Rover\n• Pal Robotics ARI\n• Intel’s Open Source Group\n• Queensland University of Technology researchers",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11622,
+   "char_end": 14290,
+   "text": "• Robosynthesis’ EXTRM SC2.0\n• Unbounded Robotics UBR-1\n• Byte Robotics’ Platform\n• Unmanned Life’s Platform\n• MT Robot AG\n• Magazino robot datasets\n• 6 River Systems\n\nAcknowledgements\n\nWe acknowledge this work was largely developed at Simbe Robotics and later continued opensource support and development at Samsung Research.\n\nReferences\n\nAgarwal, S., Mierle, K., & Others. (n.d.). Ceres solver. http://ceres-solver.org\nChong, T. J., Tang, X. J., Leng, C. H., Yogeswaran, M., Ng, O. E., & Yu Zheng, C. (2015).\nSensor technologies and simultaneous localization and mapping (SLAM). Procedia Computer Science, 76, 174-179. https://doi.org/10.1016/j.procs.2015.12.336\nCole, D. M., & Newman, P. M. (2006). Using laser range data for 3D SLAM in outdoor\nenvironments. Proceedings - IEEE International Conference on Robotics and Automation,\n2006, 1556-1563. https://doi.org/10.1109/ROBOT.2006.1641929\nGrisetti, G., Stachniss, C., & Burgard, W. (2007). Improved techniques for grid mapping with\nrao-blackwellized particle filters. IEEE Transactions on Robotics, 23(1), 34-46. https:\n//doi.org/10.1109/tro.2006.889486\nHeramb, C. (2007). Street and site plan design standards. City of Chicago.\nHess, W., Kohler, D., Rapp, H., & Andor, D. (2016). Real-time loop closure in 2D LIDAR\nSLAM. 2016 IEEE International Conference on Robotics and Automation (ICRA), 1271-\n1278. https://doi.org/10.1109/icra.2016.7487258\nKohlbrecher, S., von Stryk, O., Meyer, J., & Klingauf, U. (2011). A flexible and scalable SLAM\nsystem with full 3D motion estimation. 2011 IEEE International Symposium on Safety,\nSecurity, and Rescue Robotics, 155-160. https://doi.org/10.1109/ssrr.2011.6106777\nKonolige, K., Grisetti, G., Kümmerle, R., Burgard, W., Limketkai, B., & Vincent, R. (2010).\nEfficient sparse pose adjustment for 2D mapping. Proceedings of the IEEE/RSJ International Conference on Intelligent Robots and Systems. IEEE/RSJ International Conference\non Intelligent Robots and Systems, 22-29. https://doi.org/10.1109/IROS.2010.5649043\nMacenski, S. (2019). On use of SLAM toolbox. ROSCon. https://doi.org/10.36288/\nroscon2019-900903\nMacenski, S., Martín, F., White, R., & Ginés Clavero, J. (2020). The marathon 2: A navigation system. 2020 IEEE/RSJ International Conference on Intelligent Robots and Systems\n(IROS). https://doi.org/10.1109/iros45743.2020.9341207\nMacenski, S., Tsai, D., & Feinberg, M. (2020). Spatio-temporal voxel layer: A view on robot\nperception for the dynamic world. International Journal of Advanced Robotic Systems,\n17(2). https://doi.org/10.1177/1729881420910530\nThrun, S., Burgard, W., & Fox, D. (2005).\nProbabilistic robotics.\nMIT Press.\nISBN: 0262201623 9780262201629",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14292,
+   "char_end": 14541,
+   "text": "Thrun, S., & Montemerlo, M. (2006). The graph SLAM algorithm with applications to largescale mapping of urban structures. I. J. Robotic Res., 25, 403-429. https://doi.org/10.\n1177/0278364906065387\nWalmart. (2020). Walmart u.s. Our business. Walmart.",
+   "margin_text": ""
+  }
+ ]
+}

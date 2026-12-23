@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P346",
+ "doi": "10.21105/joss.06746",
+ "title": "DSSE: An environment for simulation of reinforcement learning-empowered drone swarm maritime search and rescue missions",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.06746.pdf",
+ "pdf_sha256": "1f32c619b2510b233fc1388ed90610abf6fe14f45c1ee8a7323d88b744635448",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 420,
+   "doc_offset": 420,
+   "heading_end": 427,
+   "bbox": [
+    166.9,
+    307.4,
+    223.2,
+    321.3
+   ],
+   "section_end": 1255
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1255,
+   "doc_offset": 1255,
+   "heading_end": 1272,
+   "bbox": [
+    166.9,
+    465.2,
+    279.9,
+    479.1
+   ],
+   "section_end": 3730
+  },
+  {
+   "heading": "Functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 624,
+   "doc_offset": 3730,
+   "heading_end": 3743,
+   "bbox": [
+    166.9,
+    210.1,
+    244.1,
+    224.0
+   ],
+   "section_end": 7814
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2066,
+   "doc_offset": 7814,
+   "heading_end": 7824,
+   "bbox": [
+    166.9,
+    544.8,
+    231.8,
+    558.7
+   ],
+   "section_end": 11358
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3104,
+   "text": "DSSE: An environment for simulation of reinforcement\nlearning-empowered drone swarm maritime search and\nrescue missions\nRenato Laffranchi Falcão 1*¶, Jorás Custódio Campos de Oliveira 1*,\nPedro Henrique Britto Aragão Andrade 1*, Ricardo Ribeiro Rodrigues 1*,\nFabrício Jailson Barth 1*, and José Fernando Basso Brancalion 2*\n1 Insper, Brazil 2 Embraer, Brazil ¶ Corresponding author * These authors contributed equally.\n\nSummary\nThe goal of this project is to advance research in maritime search and rescue missions using\nReinforcement Learning techniques. The software provides researchers with two distinct\nenvironments: one simulates shipwrecked people drifting with maritime currents, creating a\nstochastic setting for training and evaluating autonomous agents; the other features a realistic\nparticle simulation for mapping and optimizing search area coverage by autonomous agents.\nBoth environments adhere to open-source standards and offer extensive customization options,\nallowing users to tailor them to specific research needs. These tools enable Reinforcement\nLearning agents to learn efficient policies for locating shipwrecked individuals or maximizing\nsearch area coverage, thereby enhancing the effectiveness of maritime rescue operations.\n\nStatement of need\nMaritime navigation plays a crucial role across various domains, including leisure activities and\ncommercial fishing. However, maritime transportation is particularly significant as it accounts\nfor 80% to 90% of global trade (Safety and Shipping Review, 2023). While maritime navigation\nis essential for global trade, it also poses significant safety risks, as evidenced by the World\nHealth Organization’s report (Drowning, 2023) of approximately 236,000 annual drowning\ndeaths worldwide. Therefore, maritime safety is essential, demanding significant enhancements\nin search and rescue (SAR) missions. It is imperative that SAR missions minimize the search\narea and maximize the chances of locating the search object.\nTo achieve this objective, traditional SAR operations have utilized path planning algorithms\nsuch as parallel sweep, expanding square, and sector searches (“Chapter 5. Search Techniques\nand Operations,” 2022). However, these methods have not been optimal. Trummel & Weisinger\n(Trummel & Weisinger, 1986) demonstrated that finding an optimal search path, where the\nagent must search all sub-areas using the shortest possible path, is NP-complete. Recent\nresearch, however, proposes a different approach using Reinforcement Learning (RL) algorithms\ninstead of pre-determined search patterns (Ai et al., 2021; Wu et al., 2024). This is based\non the belief that RL can develop new, more efficient search patterns tailored to specific\napplications. The hypothesis is that maximizing reward fosters generalization abilities, thereby\ncreating powerful agents (Silver et al., 2021). Such advancements could potentially save more\nlives.\nThe two primary metrics for evaluating an efficient search are coverage rate and time to\ndetection. Coverage rate is the proportion of the search area covered by the search units over a",
+   "margin_text": "DOI: 10.21105/joss.06746\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kanishka B. Narayan\nReviewers:\n• @draabe\n• @wob86\n\nSubmitted: 02 May 2024\nPublished: 11 July 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3106,
+   "char_end": 5746,
+   "text": "specific period. Higher coverage rates typically indicate more effective search strategies. Time\nto detection is the time taken from the start of the search operation to the successful detection\nof the target. Minimizing this time is often a critical objective in SAR missions.\nExpanding on the state-of-the-art research presented by Ai et al. (2021) and Wu et al. (2024),\nthis project introduces a unique simulation environment that has not been made available by\nother researchers. Additionally, this new environment enables experiments on search areas that\nare significantly larger than those used in existing research.\n\nFunctionality\nIn order to contribute to research on the effectiveness of integrating RL techniques into SAR\npath planning, the Drone Swarm Search Environment (DSSE), distributed as a Python package,\nwas designed to provide a training environment using the PettingZoo (J. Terry et al., 2021)\ninterface. Its purpose is to facilitate the training and evaluation of single or multi-agent RL\nalgorithms. Additionally, it has been included as a third-party environment in the official\nPettingZoo documentation (Jordan Terry et al., 2021).\n\nFigure 1: Simulation environment showcasing the algorithm’s execution.\n\nThe environment depicted in Figure 1 comprises a grid, a probability matrix, drones, and\nan arbitrary number of persons-in-water (PIW). The movement of the PIW is influenced by,\nbut not identical to, the dynamics of the probability matrix, which models the drift of sea\ncurrents impacting the PIW (Wu et al., 2023). The probability matrix itself is defined using a\ntwo-dimensional Gaussian distribution, which expands over time, thus broadening the potential\nsearch area. This expansion simulates the diffusion of the PIW, approximating the zone where\ndrones are most likely to detect them. Moreover, the environment employs a reward function\nthat incentivizes the speed of the search, rewarding the agents for shorter successful search\ndurations.\nThe package also includes a second environment option. Similar to the first, this alternative\nsetup is designed for training agents, but with key differences in its objectives and mechanics.\nUnlike the first environment, which rewards agents for speed in their searches, this second\noption rewards agents that cover the largest area without repetition. It incorporates a trade-off\nby using a stationary probability matrix, but enhances the simulation with a more advanced\nLagrangian particle model (Dagestad et al., 2018) for pinpointing the PIW’s position. Moreover,\nthis environment omits the inclusion of shipwrecked individuals, focusing instead on promoting",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5748,
+   "char_end": 8798,
+   "text": "research into how agents can learn to efficiently expand their search coverage over broader\nareas.\nUsing this environment, any researcher or practitioner can write code and execute an agent’s\ntraining, such as the source code presented below.\nfrom DSSE import DroneSwarmSearch\n\nenv = DroneSwarmSearch()\n\nobservations, info = env.reset()\n\nrewards = 0\ndone = False\nwhile not done:\nactions = policy(observations, env.get_agents())\nobservations, rewards, terminations, truncations, infos = env.step(actions)\ndone = any(terminations.values()) or any(truncations.values())\n\nThe grid is divided into square cells, each representing a quadrant with sides measuring 130\nmeters in the real world. This correlation with real-world dimensions is crucial for developing\nagents capable of learning from realistic motion patterns. The drones, which are controlled by\nRL algorithms, serve as these agents. During the environment’s instantiation, users define the\ndrones’ nominal speeds. These drones can move both orthogonally and diagonally across the\ngrid, and they are equipped to search each cell for the presence of the PIW.\nSeveral works have been developed over the past few years to define better algorithms for the\nsearch and rescue of shipwrecks (Ai et al., 2021; Wu et al., 2024). However, no environment\nfor agent training is made available publicly. For this reason, the development and provision of\nthis environment as a Python library and open-source project are expected to have significant\nrelevance to the machine learning community and ocean safety.\nThis new library makes it possible to implement and evaluate new RL algorithms, such as Deep\nQ-Networks (DQN) (Mnih et al., 2015) and Proximal Policy Optimization (PPO) (Schulman\net al., 2017), with little effort. Additionally, several state-of-the-art RL algorithms have already\nbeen implemented and are available (Rodrigues et al., 2024). An earlier iteration of this\nsoftware was utilized in research that compared the Reinforce algorithm with the parallel sweep\npath planning algorithm (Abreu et al., 2023).\n\nReferences\nAbreu, L. D. M. de, Carrete, L. F. S., Castanares, M., Damiani, E. F., Brancalion, J. F. B.,\n& Barth, F. J. (2023). Exploration and rescue of shipwreck survivors using reinforcement\nlearning-empowered drone swarms (pp. 64-69). Simpósio de Aplicações Operacionais em\nÁreas de Defesa (SIGE).\nAi, B., Jia, M., Xu, H., Xu, J., Wen, Z., Li, B., & Zhang, D. (2021). Coverage path planning\nfor maritime search and rescue using reinforcement learning. Ocean Engineering, 241,\n110098. https://doi.org/10.1016/j.oceaneng.2021.110098\nChapter 5. Search techniques and operations. (2022). In International aeronautical and maritime search and rescue manual: Vol. II. International Maritime Organization; International\nCivil Aviation Organization. ISBN: 9789280117356\nDagestad, K.-F., Röhrs, J., Breivik, Ø., & Ådlandsvik, B. (2018). OpenDrift v1.0: A generic\nframework for trajectory modelling. Geoscientific Model Development, 11(4), 1405-1420.\nhttps://doi.org/10.5194/gmd-11-1405-2018",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8800,
+   "char_end": 11358,
+   "text": "Drowning. (2023). World Health Organization. https://www.who.int/news-room/fact-sheets/\ndetail/drowning\nMnih, V., Kavukcuoglu, K., Silver, D., Rusu, A. A., Veness, J., Bellemare, M. G., Graves,\nA., Riedmiller, M., Fidjeland, A. K., Ostrovski, G., Petersen, S., Beattie, C., Sadik, A.,\nAntonoglou, I., King, H., Kumaran, D., Wierstra, D., Legg, S., & Hassabis, D. (2015).\nHuman-level control through deep reinforcement learning. Nature, 518(7540), 529-533.\nhttps://doi.org/10.1038/nature14236\nRodrigues, R. R., Oliveira, J. C. C. de, Andrade, P. H. B. A., & Falcão, R. L.\n(2024). Algorithms for drone swarm search (DSSE). https://github.com/pfeinsper/\ndrone-swarm-search-algorithms\nSafety and shipping review (p. 4). (2023). Allianz Global Corporate & Specialty. https:\n//commercial.allianz.com/news-and-insights/reports/shipping-safety.html\nSchulman, J., Wolski, F., Dhariwal, P., Radford, A., & Klimov, O. (2017). Proximal policy\noptimization algorithms. https://doi.org/10.48550/arXiv.1707.06347\nSilver, D., Singh, S., Precup, D., & Sutton, R. S. (2021). Reward is enough. Artificial\nIntelligence, 299, 103535. https://doi.org/10.1016/j.artint.2021.103535\nTerry, J., Black, B., Grammel, N., Jayakumar, M., Hari, A., Sullivan, R., Santos, L. S.,\nDieffendahl, C., Horsch, C., Perez-Vicente, R., Williams, N., Lokesh, Y., & Ravi, P. (2021).\nPettingZoo: Gym for multi-agent reinforcement learning. In M. Ranzato, A. Beygelzimer, Y.\nDauphin, P. S. Liang, & J. W. Vaughan (Eds.), Advances in neural information processing\nsystems (Vol. 34, pp. 15032-15043). Curran Associates, Inc. https://proceedings.neurips.\ncc/paper_files/paper/2021/file/7ed2d3454c5eea71148b11d0c25104ff-Paper.pdf\nTerry, Jordan, Black, B., Grammel, N., Jayakumar, M., Hari, A., Sullivan, R., Santos, L., Perez,\nR., Horsch, C., Dieffendahl, C., Williams, N., & Lokesh, Y. (2021). PettingZoo: Gym for\nmulti-agent reinforcement learning. https://github.com/Farama-Foundation/PettingZoo\nTrummel, K., & Weisinger, J. (1986). The complexity of the optimal searcher path problem.\nOperations Research, 34(2), 324-327.\nWu, J., Cheng, L., & Chu, S. (2023). Modeling the leeway drift characteristics of personsin-water at a sea-area scale in the seas of china. Ocean Engineering, 270, 113444.\nhttps://doi.org/10.1016/j.oceaneng.2022.113444\nWu, J., Cheng, L., Chu, S., & Song, Y. (2024). An autonomous coverage path planning\nalgorithm for maritime search and rescue of persons-in-water based on deep reinforcement\nlearning. Ocean Engineering, 291, 116403. https://doi.org/10.1016/j.oceaneng.2023.\n116403",
+   "margin_text": ""
+  }
+ ]
+}

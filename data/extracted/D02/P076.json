@@ -1,0 +1,70 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P076",
+ "doi": "10.21105/joss.00808",
+ "title": "GMSimViz: Automated 3D Visualization of Ground Motion Simulation with Generic Mapping Tools (GMT)",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.00808.pdf",
+ "pdf_sha256": "8f2e126c6bee9629955dca9653ac9c7e669a65ca7244661a7d366fe2139a9225",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 373,
+   "doc_offset": 373,
+   "heading_end": 380,
+   "bbox": [
+    166.9,
+    295.1,
+    228.2,
+    309.4
+   ],
+   "section_end": 2527
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2527,
+   "doc_offset": 2527,
+   "heading_end": 2543,
+   "bbox": [
+    166.9,
+    698.0,
+    291.7,
+    712.4
+   ],
+   "section_end": 3010
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2672,
+   "text": "GMSimViz: Automated 3D Visualization of Ground\nMotion Simulation with Generic Mapping Tools (GMT)\n\nViktor Polak1, Yuezhang Zhu1, Sung Bae1, Jason Motha1, Brendon\nBradley2, and Hoby Razafindrakoto1\n\n1 QuakeCoRE, University of Canterbury, Christchurch, New Zealand 2 Department of Civil and\nNatural Resources Engineering, University of Canterbury, Christchurch, New Zealand\n\nSummary\n\nGMSimViz is an automation tool that produces an animated 3D visualization of geological faults, ground motion and other earthquake related data. Typically ground motion\nsimulations are computed by a High Performance Computing (HPC) facility, and its verification involves various data visualization methods. A 3D animation of the ground motion\nis an excellent media to understand the nature of an earthquake, and to communicate\nwith the general public. However, its production has been largely left to time-consuming\nmanual interaction with a 3D visualization software package, such as Paraview as no\nexisting solution provides a fully-automated workflow.\nGMSimViz was created to provide a fully automated workflow to produce a quality 3D\nanimation directly from the ground motion simulation data. It uses the Generic Mapping\nTools (GMT) (Wessel, Smith, Scharroo, Luis, & Wobbe, 2013) to create individual frames\nthat are joined by FFmpeg to create a movie file.\nGMT is a collection of command line interface (CLI) programs. Creating a fully featured 3D animation with a high frame rate often involves execution of millions of GMT\ncommands. GMSimViz has a Python wrapper to help automate the rendering process\nthrough scripting. Various visual effects such as tilt and rotation of the view and fading\nin/out of different elements are fully automated. The view window and related variables\nsuch as viewing angle, center, level of zoom etc. are determined algorithmically based on\nthe data extracted from the input files.\nGMSimViz extends the 3D support provided by GMT by using GMT datum to projection\ncoordinate conversion. This allows plotting vertical or near-vertical surfaces in any orientation. The output animation primarily contains the view of geological faults and ground\nmotion. Users can optionally add map data for liquefaction and landslide probability as\nwell as road network status data.\nThe rendering process is computationally intensive, yet provides an excellent opportunity\nto compute in parallel. GMSimViz uses Message Passing Interface (MPI) to utilize a\nmulti-core computer or High Performance Computing (HPC) facilities.\n\nAcknowledgements\n\nEric Thompson from USGS for collaborating with us and providing data and software\nrelating liquefaction and landslide analysis.",
+   "margin_text": "DOI: 10.21105/joss.00808\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 15 June 2018\nPublished: 18 March 2019\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2674,
+   "char_end": 3010,
+   "text": "The Generic Mapping Tools team, especially Paul Wessel for GMT support and quickly\nfixing issues we ran into while using GMT.\nWessel, P., Smith, W. H. F., Scharroo, R., Luis, J., & Wobbe, F. (2013). Generic mapping\ntools: Improved version released. Eos, Transactions American Geophysical Union, 94(45),\n409-410. doi:10.1002/2013EO450001",
+   "margin_text": ""
+  }
+ ]
+}

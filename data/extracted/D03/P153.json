@@ -1,0 +1,205 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P153",
+ "doi": "10.21105/joss.03419",
+ "title": "mpi4jax: Zero-copy MPI communication of JAX arrays",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.03419.pdf",
+ "pdf_sha256": "2a87e16fc5359bb131b4a66f7b418b20ebb72b3628cb27b0abf61b0078855f24",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 7,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 264,
+   "doc_offset": 264,
+   "heading_end": 271,
+   "bbox": [
+    166.9,
+    244.7,
+    228.2,
+    259.1
+   ],
+   "section_end": 1964
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1964,
+   "doc_offset": 1964,
+   "heading_end": 1981,
+   "bbox": [
+    166.9,
+    569.4,
+    293.0,
+    583.8
+   ],
+   "section_end": 4433
+  },
+  {
+   "heading": "Implementation",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1476,
+   "doc_offset": 4433,
+   "heading_end": 4447,
+   "bbox": [
+    166.9,
+    365.8,
+    269.6,
+    380.1
+   ],
+   "section_end": 8471
+  },
+  {
+   "heading": "Example & Benchmark: Non-linear Shallow Water Solver",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2063,
+   "doc_offset": 8471,
+   "heading_end": 8523,
+   "bbox": [
+    166.9,
+    675.2,
+    543.5,
+    689.6
+   ],
+   "section_end": 11883
+  },
+  {
+   "heading": "Outlook",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 52,
+   "doc_offset": 11883,
+   "heading_end": 11890,
+   "bbox": [
+    166.9,
+    136.6,
+    219.6,
+    150.9
+   ],
+   "section_end": 12973
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 1142,
+   "doc_offset": 12973,
+   "heading_end": 12989,
+   "bbox": [
+    166.9,
+    372.1,
+    291.7,
+    386.5
+   ],
+   "section_end": 13440
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 1609,
+   "doc_offset": 13440,
+   "heading_end": 13450,
+   "bbox": [
+    166.9,
+    524.0,
+    237.6,
+    538.3
+   ],
+   "section_end": 15998
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 2955,
+   "text": "mpi4jax: Zero-copy MPI communication of JAX arrays\nDion Häfner∗1 and Filippo Vicentini†2\n\n1 Niels Bohr Institute, University of Copenhagen, Copenhagen, Denmark 2 Institute of Physics,\nÉcole Polytechnique Fédérale de Lausanne (EPFL), CH-1015 Lausanne, Switzerland\n\nSummary\n\nThe tensor framework JAX (Bradbury et al., 2018) combines expressivity and performance\nwhile retaining an accessible pure Python interface. Expressivity is achieved by treating functions as first-class objects, while efficiency is obtained by compiling to machine code justahead-of-time.\nHowever, machine learning and (high-performance) scientific computing are often conducted\non different hardware stacks: Machine learning is typically done on few highly parallel units\n(GPUs or TPUs) connected to a single host CPU, while scientific models tend to run on\nclusters of dozens to thousands of CPUs. Unfortunately, support from JAX and the underlying\ncompiler XLA is more mature in the former case. Notably, there is so far no built-in solution\nto communicate data between different nodes that is as sophisticated as the widely used MPI\n(Message Passing Interface) libraries (Forum, 1994).\nWe attempt to fill this gap and introduce mpi4jax, a Python library bringing first-class support\nfor the most important MPI operations to JAX. We achieve this by defining a set of primitive\nfunctions matching MPI’s operations, instructing JAX how to transform them and providing\na native implementation to execute them. This has the result that users can communicate\narbitrary JAX data without performance or usability penalties. In particular, mpi4jax is\nable to communicate data without copying from CPU and GPU memory (if built against a\nCUDA-aware MPI library) between one or multiple hosts (e.g. via an Infiniband network on a\ncluster).\nThis also means that existing applications using NumPy and mpi4py can be ported seamlessly\nto the JAX ecosystem for potentially significant performance gains.\n\nStatement of Need\n\nFor decades, high-performance computing has been done primarily in low-level programming\nlanguages like Fortran or C. But the ubiquity of Python is starting to spill into this domain as\nwell, thanks to its strong library ecosystem and wide adoption throughout the sciences.\nWith a combination of NumPy (Harris et al., 2020) and mpi4py (Dalcín et al., 2005), Python\nusers can already build massively parallel applications without delving into low-level programming languages, which is often advantageous when human time is more valuable than computing time. However, such high-level frameworks are not always able to achieve peak performance, especially in more niche workloads.\nGoogle’s JAX library leverages the XLA compiler and supports just-in-time compilation (JIT) of\n(a subset of) Python code to XLA primitives. The result is highly competitive performance on\n\n∗Contributed equally, order determined by coin flip.\n†Contributed equally, order determined by coin flip.",
+   "margin_text": "DOI: 10.21105/joss.03419\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kelly Rowland\nReviewers:\n• @1313e\n• @Himscipy\n\nSubmitted: 10 June 2021\nPublished: 01 September 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2957,
+   "char_end": 6406,
+   "text": "both CPU and GPU (Häfner, 2020). This approach, conceptually similar to Julia’s deferred\ncompilation model (Bezanson et al., 2017), achieves low-level performance in a high-level\nlanguage. With a strong performance baseline on single devices, the only thing missing is easy\nscalability to massively parallel hardware stacks, which we supply here.\nTwo real-world use cases for mpi4jax are the ocean model Veros (Häfner et al., 2018) and\nthe machine learning toolkit for many-body quantum systems NetKet (Carleo et al., 2019):\n\n• In the case of Veros, MPI primitives are needed to communicate overlapping grid cells\nbetween processes. Communication primitives are buried deep into the physical subroutines. Therefore, refactoring the codebase to leave jax.jit every time data needs to\nbe communicated would severely break the control flow of the model and incur a hefty\nperformance loss (in addition to the cost of copying data from and to JAX). Through\nmpi4jax, it is possible to apply the JIT compiler to whole subroutines to avoid this\nentirely.\n\n• In the case of NetKet, a high efficiency algorithm for natural gradient optimization\nrequires finding the solution of a large linear system Ax = y. The matrix A is determined by running automatic differentiation on a neural network model whose inputs\nmight be distributed across several computing nodes and GPUs. Therefore, the need to\ndifferentiate through distributed reduction operations inside of a linear solver arises.\n\nImplementation\n\nmpi4jax combines JAX’s custom call mechanism with mpi4py.libmpi (which exposes MPI\nC primitives as Cython callables).\nThe implementation of a primitive in mpi4jax consists of two parts:\n\n1. A Python module, registering a new primitive with JAX. JAX primitives consist of an\nabstract evaluation rule and several translation rules. Abstract evaluation rules are used\nby the compiler to infer the output shapes and data types without running the actual\ncomputation, while translation rules determine the specific computational kernel and\nprepare the input buffers.\nIn particular, we need to ensure that all numerical input data is of the expected type\n(e.g., by converting Python integers to the C type uintptr_t) before passing it on to\nXLA. A different translation rule is necessary for every type of backend, such as CPUs,\nGPUs and TPUs.\nOn specific primitives we also define a transposition and JVP (Jacobian-vector product)\nrule to support forward and reverse mode automatic differentiation.\n\n2. A Cython (Behnel et al., 2011) function that casts raw input arguments passed by XLA\nto their true C type, so they can be passed on to MPI. On CPU, arguments are given in\nthe form of arrays of void pointers, void**, so we use static casts for conversion. On\nGPU, input data is given as a raw char array, char*, which we deserialize to a custom\nCython struct whose fields represent the input data.\nOn GPU, our Cython bridge also supports copying the data from device to host and back\nbefore and after calling MPI (by linking mpi4jax to the CUDA runtime library). This\nway, we support the communication of GPU data via main memory if the underlying\nMPI library is not built with CUDA support (at a minor performance penalty).\n\nThis is sufficient for our primitives to be callable from compiled JAX code. However, there is\none additional complication: we need to take special care to ensure that MPI statements are\nnot re-ordered. Consider the following example:",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6408,
+   "char_end": 8858,
+   "text": "@jax.jit\ndef exchange_data(arr):\nif rank == 0:\n# rank 0 sends, then receives\nmpi4jax.send(arr, dest=1)\nnewarr = mpi4jax.recv(arr, source=1)\nelse:\n# rank 1 receives, then sends\nnewarr = mpi4jax.recv(arr, source=0)\nmpi4jax.send(arr, dest=0)\nreturn newarr\n\nAs JAX and XLA operate on the assumption that all primitives are pure functions without\nside effects, the compiler is in principle free to re-order the send and recv statements above.\nThis would typically lead to a deadlock or crash, as both processes might wait for each others’\ninput at the same time.\nThe solution to this in JAX is a token mechanism that involves threading a dummy token\nvalue as input and output through each primitive. This introduces a fake data dependency\nbetween subsequent calls using the token, which prevents XLA from re-ordering them relative\nto each other.\nThe example above, using proper token management, reads:\n\n@jax.jit\ndef exchange_data(arr):\nif rank == 0:\ntoken = mpi4jax.send(arr, dest=1)\nnewarr, token = mpi4jax.recv(arr, source=1, token=token)\nelse:\nnewarr, token = mpi4jax.recv(arr, source=0)\ntoken = mpi4jax.send(arr, dest=0, token=token)\nreturn newarr\n\nAs a result, we are successfully able to execute MPI primitives just as if they were JAX\nprimitives. This incurs minimal overhead, as no data is copied between JAX and MPI. All\nmpi4jax primitives operate directly on device memory addresses (this is what we refer to as\nzero-copy).\nWe can quantify this overhead by comparing the runtime of a JAX function with and without\nusing an mpi4jax call. We also exclude the time spent inside the MPI library by using\nmpi4jax’s debug logging mechanism (benchmark script available online). This reveals an\noverhead of about 1µs, which is negligible in virtually any real-world application.\nAs of yet, mpi4jax supports the MPI operations allgather, allreduce, alltoall, bcast,\ngather, recv, reduce, scan, scatter, send, and sendrecv (Forum, 1994). Most still\nunsupported operations such as gatherv could be implemented with little additional work if\nneeded by an application.\n\nExample & Benchmark: Non-linear Shallow Water Solver\n\nAs a demo application, and to use as a benchmark, we have ported a non-linear shallow water\nsolver to JAX and parallelized it with mpi4jax (Figure 1).\nIn this simple example, all workers operate on a rectangular region of the 2D domain (split\nevenly into [nproc / 2, 2] chunks). All communication is handled via halo exchanges, i.e.,",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8860,
+   "char_end": 10337,
+   "text": "each chunk contains 1 extra cell around the perimeter of the domain and exchanges it with its\nneighbors when needed. As this is a simple problem on a regular grid, the mesh partitioning\nis done manually.\n\nt = 10.02 days\n800\n\n600\n\n400\n\n200\n\n0\n0 200\n400\n600\n800\n1000 1200 1400 1600\nx (km)\n\n10.0 7.5\n5.0 2.5\n0.0 2.5\n5.0 7.5\n10.0\nSurface height anomaly (m)\n\nFigure 1: Output snapshot of the non-linear shallow water model. Shading indicates surface height,\nquivers show the current’s velocity field.\n\nThe full example is available in the mpi4jax repository. It defines a function enforce_bou\nndaries where we use mpi4jax to handle halo exchanges between all MPI processes. The\ncore of it reads similar to this (plus some special cases to take care of processes at the edges\nof the domain):\n\n@jax.jit\ndef enforce_boundaries(arr, grid, token):\n# start sending west / receiving east, go clockwise\nsend_order = (\"west\", \"north\", \"east\", \"south\")\nrecv_order = (\"east\", \"south\", \"west\", \"north\")\n\n# loop over neighbors\nfor send_dir, recv_dir in zip(send_order, recv_order):\n# determine neighboring processes\nsend_proc = proc_neighbors[send_dir]\nrecv_proc = proc_neighbors[recv_dir]\n\n# determine data to send\nsend_idx = overlap_slices_send[send_dir]\nsend_arr = arr[send_idx]\n\n# determine where to place received data\nrecv_idx = overlap_slices_recv[recv_dir]\nrecv_arr = jnp.empty_like(arr[recv_idx])\n\n# execute send-receive operation\nrecv_arr, token = mpi4jax.sendrecv(\nsend_arr,\nrecv_arr,",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10339,
+   "char_end": 11829,
+   "text": "source=recv_proc,\ndest=send_proc,\ncomm=mpi_comm,\ntoken=token,\n)\n\n# update array with received data\narr = arr.at[recv_idx].set(recv_arr)\n\nreturn arr\n\nThen, it can be used in the physical simulation like this:\n\n@jax.jit\ndef shallow_water_step(state):\ntoken = jax.lax.create_token()\n# ...\nfe = fe.at[1:-1, 1:-1].set(\n0.5 * (hc[1:-1, 1:-1] + hc[1:-1, 2:]) * u[1:-1, 1:-1]\n)\nfn = fn.at[1:-1, 1:-1].set(\n0.5 * (hc[1:-1, 1:-1] + hc[2:, 1:-1]) * v[1:-1, 1:-1]\n)\nfe, token = enforce_boundaries(fe, \"u\", token)\nfn, token = enforce_boundaries(fn, \"v\", token)\n# ...\n\nNote how we are able to mix boundary communication with numerical computation in the\nsame jax.jit block. This would not be possible without mpi4jax.\nTo verify the performance scaling of the solver with additional processes, we performed a\nrudimentary benchmark by running a bigger version of this example (shape 3600 × 1800) on\nseveral combinations of platform (CPU / GPU) and number of processes.\n\nPlatform\n# processes\nElem. per worker\nTime (s)\nRel. speedup\nCPU\n1 (NumPy)\n6.5M\n770\n1\n\nCPU\n1\n6.5M\n112\n6.9\n2\n3.2M\n90\n8.6\n4\n1.6M\n39\n19\n6\n0.8M\n29\n27\n8\n0.4M\n21\n37\n16\n0.2M\n16\n48\n\nGPU\n1\n6.5M\n6.3\n122\n2\n3.2M\n3.9\n197\n\n(The test hardware consists of 2x Intel Xeon E5-2650 v4 CPUs and 2x NVIDIA Tesla P100\nGPUs.)\nAs we can see, switching from NumPy to JAX already yields a substantial speedup, which we\ncan then amplify by scaling to additional CPUs or GPUs.\nMore in-depth benchmarks on larger architectures are available for the Veros ocean model,",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11831,
+   "char_end": 14518,
+   "text": "which uses mpi4jax to parallelize its JAX backend.\n\nOutlook\n\nIn this paper, we introduced mpi4jax, which allows zero-copy communication of JAX-owned\ndata. mpi4jax provides an implementation of the most important MPI operations in a way\nthat is usable from JAX compiled code.\nHowever, JAX is much more than just a JIT compiler. It is also a full-fledged differentiable\nprogramming framework by providing tools for automatic differentiation (e.g. via jax.grad,\njax.vjp, and jax.jvp). Differentiable programming is a promising new paradigm to combine\nadvances in machine learning and physical modelling (Degrave et al., 2019; Li et al., 2021),\nand being able to freely distribute those models among different nodes will allow for even\nmore powerful applications.\nCombining automatic-differentiation with the multi-process nature of MPI workloads is not\ntrivial, and right now mpi4jax allows to differentiate only few communication primitives.\nAn interesting future development for the library will be to properly support the whole set\nof operations, enabling fully differentiable, distributed physical simulations without additional\nuser code.\n\nAcknowledgements\n\nWe thank all JAX developers, in particular Matthew Johnson and Peter Hawkins, for their\noutstanding support on the many issues we opened. We also thank Himanshu Sharma and\nEllert van der Velden for their insightful review comments.\nDH acknowledges funding from the Danish Hydrocarbon Research and Technology Centre\n(DHRTC).\nFV acknowledges support from G. Carleo and funding from the Simons Foundation and Ecole\nPolytechnique Federale de Lausanne.\n\nReferences\n\nBehnel, S., Bradshaw, R., Citro, C., Dalcin, L., Seljebotn, D. S., & Smith, K. (2011). Cython:\nThe best of both worlds. Computing in Science and Engg., 13(2), 31-39. https://doi.\norg/10.1109/MCSE.2010.118\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A fresh approach to\nnumerical computing. SIAM Review, 59(1), 65-98. https://doi.org/10.1137/141000671\nBradbury, J., Frostig, R., Hawkins, P., Johnson, M. J., Leary, C., Maclaurin, D., Necula, G.,\nPaszke, A., VanderPlas, J., Wanderman-Milne, S., & Zhang, Q. (2018). JAX: Composable\ntransformations of Python+NumPy programs (Version 0.2.5) [Computer software]. http:\n//github.com/google/jax\nCarleo, G., Choo, K., Hofmann, D., Smith, J. E. T., Westerhout, T., Alet, F., Davis, E. J.,\nEfthymiou, S., Glasser, I., Lin, S.-H., Mauri, M., Mazzola, G., Mendl, C. B., Nieuwenburg,\nE. van, O’Reilly, O., Théveniaut, H., Torlai, G., Vicentini, F., & Wietek, A. (2019).\nNetKet: A machine learning toolkit for many-body quantum systems. SoftwareX, 10,\n100311. https://doi.org/10.1016/j.softx.2019.100311",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14520,
+   "char_end": 15998,
+   "text": "Dalcín, L., Paz, R., & Storti, M. (2005). MPI for python. Journal of Parallel and Distributed\nComputing, 65(9), 1108-1115. https://doi.org/10.1016/j.jpdc.2005.03.010\nDegrave, J., Hermans, M., Dambre, J., & wyffels, F. (2019). A differentiable physics engine\nfor deep learning in robotics. Frontiers in Neurorobotics, 13. https://doi.org/10.3389/\nfnbot.2019.00006\nForum, M. P. (1994). MPI: A message-passing interface standard. University of Tennessee.\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau,\nD., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., R’ıo, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nHäfner, D. (2020). PyHPC benchmarks. In GitHub repository. GitHub. https://github.com/\ndionhaefner/pyhpc-benchmarks\nHäfner, D., Jacobsen, R. L., Eden, C., Kristensen, M. R. B., Jochum, M., Nuterman,\nR., & Vinter, B. (2018). Veros v0.1 - a fast and versatile ocean simulator in pure\nPython. Geoscientific Model Development, 11(8), 3299-3312. https://doi.org/10.5194/\ngmd-11-3299-2018\nLi, L., Hoyer, S., Pederson, R., Sun, R., Cubuk, E. D., Riley, P., & Burke, K. (2021). Kohnsham equations as regularizer: Building prior knowledge into machine-learned physics.\nPhys. Rev. Lett., 126, 036401. https://doi.org/10.1103/PhysRevLett.126.036401",
+   "margin_text": ""
+  }
+ ]
+}

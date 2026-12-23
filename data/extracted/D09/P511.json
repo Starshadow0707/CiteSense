@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P511",
+ "doi": "10.21105/joss.02677",
+ "title": "besos: Building and Energy Simulation, Optimization and Surrogate Modelling",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.02677.pdf",
+ "pdf_sha256": "892029ac82f2deef71bb5a7d0226ca1d9a8857390aca70550458e2cd7b934854",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 380,
+   "doc_offset": 380,
+   "heading_end": 387,
+   "bbox": [
+    166.9,
+    283.7,
+    228.2,
+    298.1
+   ],
+   "section_end": 1018
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1018,
+   "doc_offset": 1018,
+   "heading_end": 1035,
+   "bbox": [
+    166.9,
+    680.0,
+    293.0,
+    694.4
+   ],
+   "section_end": 5018
+  },
+  {
+   "heading": "Associated research and projects",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5018,
+   "heading_end": 5050,
+   "bbox": [
+    166.9,
+    100.2,
+    381.3,
+    114.5
+   ],
+   "section_end": 5866
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 848,
+   "doc_offset": 5866,
+   "heading_end": 5881,
+   "bbox": [
+    166.9,
+    288.4,
+    284.4,
+    302.7
+   ],
+   "section_end": 6329
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1311,
+   "doc_offset": 6329,
+   "heading_end": 6339,
+   "bbox": [
+    166.9,
+    416.5,
+    237.6,
+    430.8
+   ],
+   "section_end": 9326
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 1239,
+   "text": "besos: Building and Energy Simulation, Optimization\nand Surrogate Modelling\n\nPaul Westermann1,2, Theodor Victor Christiaanse1,2, Will Beckett1,\nPaul Kovacs1, and Ralph Evins∗1,2\n\n1 Energy in Cities group, Department of Civil Engineering, University of Victoria, British Columbia,\nCanada 2 Institute for Integrated Energy Systems, University of Victoria, British Columbia, Canada\n\nSummary\n\nThe buildings sector is one of the largest contributors to CO 2 emissions, comprising up to\n33% of the global total (ürge-Vorsatz et al., 2007). Improved computational methods are\nneeded to help design more energy-efficient buildings. The Python library besos along with\nits associated web-based platform BESOS help researchers and practitioners explore energy\nuse in buildings more effectively. This is achieved by providing an easy way of integrating\nmany disparate aspects of building modelling, district modelling, optimization and machine\nlearning into one common library.\n\nFigure 1: analysis domains encompassed by BESOS.\n\nStatement of Need\n\nAs in many domains, computational tools for exploring building energy use are currently\nfragmented, requiring users to manually integrate many different tools, each with their own\n\n∗Corresponding author",
+   "margin_text": "DOI: 10.21105/joss.02677\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Stefan Pfenninger\nReviewers:\n• @fneum\n• @willu47\n\nSubmitted: 31 August 2020\nPublished: 06 April 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 1241,
+   "char_end": 5016,
+   "text": "installation and configuration issues. This is particularly arduous when using machine-learning\nmodels together with building energy models, each requiring extensive domain knowledge to\nimplement from scratch. To alleviate this, besos interfaces with the following approaches to\nmodelling and optimization of buildings in one common library.\n\n• A parametric interface to the popular building simulation software EnergyPlus (https:\n//energyplus.net/) (Crawley et al., 2001), built on EPPy (https://pypi.org/project/\neppy/).\n• District-scale operational and capacity optimization using the Energy Hub (https://\npypi.org/project/pyehub/) (Evins et al., 2014) model.\n• Large-scale parametric analyses with easy results exploration (using Pandas DataFrames\nand standard plotting libraries).\n• Machine learning based surrogate models that approximate detailed physics-based simulations (P. Westermann & Evins, 2019) using scikit-learn (Pedregosa et al., 2011) and\nTensorFlow.\n• A pipeline to run building design optimizations (Waibel et al., 2019) using metaheuristics like genetic algorithms (using Platypus), either over EnergyPlus directly or\nover a surrogate model.\n• A set of data structures for handling the different parts of the approaches above: a\nProblem consisting of Parameters, and Objectives is associated with a building model,\nthen sampled and passed to an Evaluator.\n\nThe first key contribution of the besos library is the ease with which the above features can\nbe interlinked. For example, hourly energy demands for a year can be calculated for a set of\nbuildings using a parameterized EnergyPlus simulation, then linked to an Energy Hub model\nto find the optimal operation and sizing of a district system. This coupled model can then\nbe linked to a multi-objective genetic algorithm to find the trade-off between investment cost\nand carbon emissions by manipulating both building and district-level variables.\nThe second key contribution of the besos library is in facilitating surrogate modelling,\nwhere machine learning models are trained on many samples of simulation input and output\ndata so that the resulting model can be used as a fast but approximate surrogate for\nthe computationally-intensive simulation. This allows users to rapidly explore the entire\n‘design space’ of possible buildings, rather than optimizing for pre-specified objectives. The\nbesos library provides a complete set of scripts for deriving and using surrogate models of\nbuilding energy simulations, including problem definition, sampling and batch processing of\nsimulations, and machine learning model training and testing.\nTo facilitate the use of besos, we have created example notebooks and a supporting BESOS\nplatform. A multitude of example notebooks can be found in the repository which serve\nas tutorials, and can be copied and adapted to accomplish new tasks. These cover all the\nbesos library functionality, like optimizing building designs, deriving surrogate models (inc.\nuncertainty analysis and sensitivity analysis), and running coupled EnergyPlus and Energy\nHub models.\nThe BESOS Platform (Faure et al., 2019) provides executable Jupyter Notebooks (https:\n//jupyter.org/) via the Jupyter Lab interface that implement many of the features of the besos\nlibrary in a web-interface with no set-up required. These notebooks mix executable code, visual\noutputs and formatted explanations, making them ideal for non-expert programmers who want\nto get on with running building energy models without navigating a huge codebase. Expert\nusers have full control of their environment, with terminal access to pip install packages or to\npull from git repositories. The platform is made freely available to scholars associated with\nan academic institution after signup and approval.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5018,
+   "char_end": 8006,
+   "text": "Associated research and projects\n\n• The besos library is the foundation for the Net Zero Navigator (https://netzeronavigator.\nca/) tool which provides interactive visual design-space exploration for net-zero ready\nbuildings based on surrogate models.\n• Surrogate modelling research using the besos library includes using convolutional neural\nnetworks (CNN) as climate-independent building energy surrogate models (P. Westermann, Welzel, et al., 2020), the use of active learning to derive surrogate models with\nfewer samples (P. W. Westermann & Evins, 2020), and the use of a surrogate model\nto analyze the key parameters of ground-source heat pumps (P. Westermann, Deb, et\nal., 2020).\n• Energy Hub applications of the besos library include storage sizing (Rahimzadeh et al.,\n2021) and photovoltaic potential analysis (Christiaanse et al., 2021).\n\nAcknowledgments\n\nThe development of the besos library and the BESOS Platform was largely conducted by\nundergraduate students studying Computer Science or Software Engineering at the University\nof Victoria. Special thanks to the coop programming team; Will Beckett, Mark Hills, Chase\nXu, Dylan Kemp, Madhur Panwar, James Comish and Polina Chaikovsky. The work was\nfunded by the CANARIE Research Software Program (https://www.canarie.ca/software/)\n(grant RS-327).\n\nReferences\n\nChristiaanse, T. V., Loonen, R. C. G. M., & Evins, R. (2021). Techno-economic optimization for grid-friendly rooftop PV systems - a case study in British Columbia. Journal of\nTechnologies and Assessments (Under Review).\nCrawley, D. B., Lawrie, L. K., Winkelmann, F. C., Buhl, W. F., Huang, Y. J., Pedersen, C. O.,\nStrand, R. K., Liesen, R. J., Fisher, D. E., Witte, M. J., & others. (2001). EnergyPlus:\nCreating a new-generation building energy simulation program. Energy and Buildings,\n33(4), 319-331. https://doi.org/10.1016/S0378-7788(00)00114-6\nEvins, R., Orehounig, K., Dorer, V., & Carmeliet, J. (2014). New formulations of the ‘energy\nhub’ model to address operational constraints. Energy, 73, 387-398. https://doi.org/10.\n1016/j.energy.2014.06.029\nFaure, G., Christiaanse, T., Evins, R., & Baasch, G. M. (2019). BESOS: A Collaborative\nBuilding and Energy Simulation Platform. Proceedings of the 6th ACM International\nConference on Systems for Energy-Efficient Buildings, Cities, and Transportation, 350-\n351. https://doi.org/10.1145/3360322.3360995\nPedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel,\nM., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau,\nD., Brucher, M., Perrot, M., & Duchesnay, E. (2011). Scikit-learn: Machine learning in\nPython. Journal of Machine Learning Research, 12, 2825-2830. https://dl.acm.org/doi/\n10.5555/1953048.2078195\nRahimzadeh, A., Christiaanse, T. V., & Evins, R. (2021). Optimal storage systems for residential energy systems in British Columbia. Sustainable Energy Technologies and Assessments,\n45, 101108. https://doi.org/10.1016/j.seta.2021.101108",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8008,
+   "char_end": 9326,
+   "text": "ürge-Vorsatz, D., Harvey, L. D. D., Mirasgedis, S., & Mark D. Levine. (2007). Mitigating\nCO2 emissions from energy use in the world’s buildings. Building Research & Information,\n35(4), 379-398. https://doi.org/10.1080/09613210701325883\nWaibel, C., Wortmann, T., Evins, R., & Carmeliet, J. (2019). Building energy optimization:\nAn extensive benchmark of global search algorithms. Energy and Buildings, 187, 218-240.\nhttps://doi.org/10.1016/j.enbuild.2019.01.048\nWestermann, P., Deb, C., Schlueter, A., & Evins, R. (2020). Unsupervised learning of energy\nsignatures to identify the heating system and building type using smart meter data. Applied\nEnergy, 264, 114715. https://doi.org/10.1016/j.apenergy.2020.114715\nWestermann, P., & Evins, R. (2019). Surrogate modelling for sustainable building design-a\nreview. Energy and Buildings. https://doi.org/10.1016/j.enbuild.2019.05.057\nWestermann, P. W., & Evins, R. (2020). Adaptive Sampling For Building Simulation Surrogate\nModel Derivation Using The LOLA-Voronoi Algorithm. 1559-1563. https://doi.org/10.\n26868/25222708.2019.211232\nWestermann, P., Welzel, M., & Evins, R. (2020). Using a deep temporal convolutional network\nas a building energy surrogate model that spans multiple climate zones. Applied Energy,\n278, 115563. https://doi.org/10.1016/j.apenergy.2020.115563",
+   "margin_text": ""
+  }
+ ]
+}

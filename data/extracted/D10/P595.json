@@ -1,0 +1,204 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P595",
+ "doi": "10.21105/joss.09603",
+ "title": "TarGene: A Nextflow pipeline for the estimation of genetic effects on human traits via semi-parametric methods.",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.09603.pdf",
+ "pdf_sha256": "b8675b50bae82080d3ca4fa06367f0f40ff9e216acb3be324949708113c0a07e",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 740,
+   "doc_offset": 740,
+   "heading_end": 747,
+   "bbox": [
+    166.9,
+    351.2,
+    223.2,
+    365.1
+   ],
+   "section_end": 1517
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1517,
+   "doc_offset": 1517,
+   "heading_end": 1534,
+   "bbox": [
+    166.9,
+    503.1,
+    283.6,
+    517.0
+   ],
+   "section_end": 3324
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3324,
+   "heading_end": 3332,
+   "bbox": [
+    166.9,
+    102.0,
+    218.1,
+    115.9
+   ],
+   "section_end": 3718
+  },
+  {
+   "heading": "Scalability",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 394,
+   "doc_offset": 3718,
+   "heading_end": 3729,
+   "bbox": [
+    166.9,
+    250.4,
+    217.4,
+    262.0
+   ],
+   "section_end": 4073
+  },
+  {
+   "heading": "Databases",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 749,
+   "doc_offset": 4073,
+   "heading_end": 4082,
+   "bbox": [
+    166.9,
+    332.6,
+    218.5,
+    344.2
+   ],
+   "section_end": 4866
+  },
+  {
+   "heading": "Study Designs",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1542,
+   "doc_offset": 4866,
+   "heading_end": 4879,
+   "bbox": [
+    166.9,
+    528.4,
+    239.2,
+    539.9
+   ],
+   "section_end": 5204
+  },
+  {
+   "heading": "Estimators",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1880,
+   "doc_offset": 5204,
+   "heading_end": 5214,
+   "bbox": [
+    166.9,
+    610.5,
+    219.9,
+    622.1
+   ],
+   "section_end": 5698
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5698,
+   "heading_end": 5714,
+   "bbox": [
+    166.9,
+    102.0,
+    281.3,
+    115.9
+   ],
+   "section_end": 6486
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 788,
+   "doc_offset": 6486,
+   "heading_end": 6496,
+   "bbox": [
+    166.9,
+    254.3,
+    231.8,
+    268.2
+   ],
+   "section_end": 10442
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3322,
+   "text": "TarGene: A Nextflow pipeline for the estimation of\ngenetic effects on human traits via semi-parametric\nmethods.\nOlivier Labayle 1,2, Joshua Slaughter 1,2, Breeshey Roskams-Hieter 1,2,\nKelsey Tetley-Campbell1,2, Mark J. van der Laan 4, Chris P. Ponting 1,\nAva Khamseh 1,2,4, and Sjoerd Viktor Beentjes 1,3,4\n\n1 MRC Human Genetics Unit, Institute of Genetics and Cancer, University of Edinburgh, Edinburgh EH4\n2XU, United Kingdom. 2 School of Informatics, University of Edinburgh, Edinburgh EH8 9AB, United\nKingdom 3 School of Mathematics and Maxwell Institute for Mathematical Sciences, University of\nEdinburgh, Edinburgh EH9 3FD, United Kingdom 4 Division of Biostatistics, University of California,\nBerkeley, CA, United States of America\n\nSummary\nGenetic variants are the foundation of biological diversity, they play a crucial role in the\nadaptability, survival, and evolution of populations. Discovering which and how genetic variants\naffect human traits is an ongoing challenge with applications in healthcare and medicine. In\nsome cases, genetic variants have an obvious effect because they change the coding sequence\nof a gene and thus its function. In the vast majority of cases however, variants occur in\nsequences of unknown function and could impact human traits or disease mechanisms in\ncomplex ways. TarGene is a Nextflow pipeline leveraging highly flexible machine-learning\nmethods and semi-parametric estimation theory to capture these complex genetic dependencies\nincluding higher-order interactions.\n\nStatement of Need\nAll currently existing software for the estimation of genetic effects are based on parametric\ndistributions, additionally assuming linearity of the relationship between variants and traits (Loh\net al., 2018; Purcell et al., 2007; Yang et al., 2011; Zhou et al., 2018). If these assumptions are\nviolated, the reported effect sizes will be biased and error rates inflated. In particular, this can\nlead to inflated false discovery rates and suboptimal allocation of computational resources and\nresearch funding. Some recently published software also account for more complex relationships\nbut do not offer the full modelling flexibility provided by TarGene. REGENIE fits a two-stage\nwhole-genome model for each phenotype of interest but still assumes linearity and normality\n(Mbatchou et al., 2021). DeepNull is a semi-parametric method which models non-linear\ncovariate effects but also assumes genetic effects to be linear and does not allow complex\ninteractions between covariates and genetic variants (McCaw et al., 2022). KnockoffGWAS\n(Sesia et al., 2021) is non-parametric but does not estimate effect sizes, instead it aims at\ncontrolling the false discovery rate of variant selection in a genome-wide manner. In comparison,\nTarGene is the only method able to model arbitrarily complex genetic effects while preserving\nthe validity of statistical inference. It does so by leveraging Targeted Learning (Van der Laan\net al., 2011), a framework combining methods from causal inference, machine learning, and\nsemi-parametric statistical theory. The estimation process works as follows. In a first step,\nflexible machine-learning algorithms are fitted to the data. In the second, targeting step,\nTarGene regularises the estimate of the quantity of interest in a theoretically optimal way.",
+   "margin_text": "DOI: 10.21105/joss.09603\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Abhishek Tiwari\nReviewers:\n• @ZeyuanSong\n• @kescobo\n\nSubmitted: 14 July 2025\nPublished: 24 March 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3324,
+   "char_end": 5696,
+   "text": "Features\nTarGene is a Nextflow pipeline which can be run as follow:\nnextflow run https://github.com/TARGENE/targene-pipeline/ \\\n-r TARGENE_VERSION \\\n-c CONFIG_FILE \\\n-resume\n\nwhere the CONFIG_FILE provides the list of problem-specific parameters (data, arguments,\noptions). Below we list some important features of TarGene. For detailed explanations, please\nrefer to the online documentation.\n\nScalability\nMachine learning methods are computationally intensive, however statistical genetics analyses\nneed to scale to hundreds of thousands of variants and thousands of traits. For this reason,\nTarGene leverages Nextflow (Di Tommaso et al., 2017), a pipeline management system that\ncan parallelize independent estimation tasks across HPC platforms.\n\nDatabases\nTarGene works with standard formats, plink .bed and .bgen formats for genotypes, .csv or\n.arrow format for human traits. Furthermore, TarGene has direct support for two large scale\nbiomedical databases, the UK Biobank (Bycroft et al., 2018) and the All of Us cohort (All of\nUs Research Program Investigators, 2019). The example considers the UK Biobank for which\ngenotypes and traits are provided via BED_FILES and TRAITS_DATASET respectively. Because\nthe UK Biobank has a non-standard format, the UKB_CONFIG provides trait definition rules. The\nfollowing is an illustration for the body mass index phenotype, but the default is to consider\nall 768 traits as defined by geneAtlas (Canela-Xandri et al., 2018).\ntraits:\n- fields:\n- \"21001\"\nphenotypes:\n- name: \"Body mass index (BMI)\"\n\nStudy Designs\nTarGene supports traditional study designs in population genetics, that is, genome-wide\nassociation studies (GWAS) and phenome-wide association studies (PheWAS). Because TarGene\nhas a focus on complex effects, interactions (e.g. gene-gene, gene-environment, gene-gene-environment) can also be investigated up to any order.\n\nEstimators\nIn TarGene we default to using Targeted Maximum-Likelihood Estimation (Van der Laan &\nRose, 2018) and XGBoost (Chen & Guestrin, 2016) as the machine-learning model but any\nestimators defined in TMLE.jl is valid (Labayle, Ponting, et al., 2025). These defaults provided\nthe best performance in simulations across a variety of genetics tasks (Labayle, Roskams-Hieter,\net al., 2025). In the presence of computational restrictions, tradeoffs can be made and lighter\nmodels can be used.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5698,
+   "char_end": 9132,
+   "text": "Acknowledgements\n\nOlivier Labayle was supported by the United Kingdom Research and Innovation (grant\nEP/S02431X/1), UKRI Centre for Doctoral Training in Biomedical AI at the University of\nEdinburgh, School of Informatics. Breeshey Roskams-Hieter was supported by the Health Data\nResearch UK & The Alan Turing Institute Wellcome PhD Programme in Health Data Science\n(Grant Ref: 218529/Z/19/Z). Mark van der Laan is supported by NIH grant R01AI074345.\nChris P. Ponting was funded by the MRC (MC_UU_00007/15). Ava Khamseh was supported\nby the XDF Programme from the University of Edinburgh and Medical Research Council\n(MC_UU_00009/2), and by a Langmuir Talent Development Fellowship from the Institute of\nGenetics and Cancer, and a philanthropic donation from Hugh and Josseline Langmuir.\n\nReferences\n\nAll of Us Research Program Investigators. (2019). The “All of Us” research program. New\nEngland Journal of Medicine, 381(7), 668-676. https://doi.org/10.1056/NEJMsr1809937\nBycroft, C., Freeman, C., Petkova, D., Band, G., Elliott, L. T., Sharp, K., Motyer, A., Vukcevic,\nD., Delaneau, O., O’Connell, J., & others. (2018). The UK Biobank resource with deep\nphenotyping and genomic data. Nature, 562(7726), 203-209. https://doi.org/10.1038/\ns41586-018-0579-z\nCanela-Xandri, O., Rawlik, K., & Tenesa, A. (2018). An atlas of genetic associations in UK\nBiobank. Nature Genetics, 50(11), 1593-1599. https://doi.org/10.1038/s41588-018-0248-\nz\nChen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. Proceedings of\nthe 22nd Acm Sigkdd International Conference on Knowledge Discovery and Data Mining,\n785-794. https://doi.org/10.1145/2939672.2939785\nDi Tommaso, P., Chatzou, M., Floden, E. W., Barja, P. P., Palumbo, E., & Notredame, C.\n(2017). Nextflow enables reproducible computational workflows. Nature Biotechnology,\n35(4), 316-319. https://doi.org/10.1038/nbt.3820\nLabayle, O., Ponting, C. P., Laan, M. J. van der, Khamseh, A., & Beentjes, S. V. (2025).\nTMLE.jl: Targeted Minimum Loss-Based Estimation in Julia. Journal of Open Source\nSoftware, 10(112), 8446. https://doi.org/10.21105/joss.08446\nLabayle, O., Roskams-Hieter, B., Slaughter, J., Tetley-Campbell, K., Laan, M. J. van der,\nPonting, C. P., Beentjes, S. V., & Khamseh, A. (2025). Semiparametric efficient estimation\nof small genetic effects in large-scale population cohorts. Biostatistics, 26(1), kxaf030.\nhttps://doi.org/10.1093/biostatistics/kxaf030\nLoh, P.-R., Kichaev, G., Gazal, S., Schoech, A. P., & Price, A. L. (2018). Mixed-model\nassociation for biobank-scale datasets. Nature Genetics, 50(7), 906-908. https://doi.org/\n10.1038/s41588-018-0144-6\nMbatchou, J., Barnard, L., Backman, J., Marcketta, A., Kosmicki, J. A., Ziyatdinov, A.,\nBenner, C., O’Dushlaine, C., Barber, M., Boutkov, B., & others. (2021). Computationally\nefficient whole-genome regression for quantitative and binary traits. Nature Genetics, 53(7),\n1097-1103. https://doi.org/10.1038/s41588-021-00870-7\nMcCaw, Z. R., Colthurst, T., Yun, T., Furlotte, N. A., Carroll, A., Alipanahi, B., McLean, C.\nY., & Hormozdiari, F. (2022). DeepNull models non-linear covariate effects to improve\nphenotypic prediction and association power. Nature Communications, 13(1), 241. https:\n//doi.org/10.1038/s41467-021-27930-0\nPurcell, S., Neale, B., Todd-Brown, K., Thomas, L., Ferreira, M. A., Bender, D., Maller,\nJ., Sklar, P., De Bakker, P. I., Daly, M. J., & others. (2007). PLINK: A tool set for",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9134,
+   "char_end": 10442,
+   "text": "whole-genome association and population-based linkage analyses. The American Journal\nof Human Genetics, 81(3), 559-575. https://doi.org/10.1086/519795\nSesia, M., Bates, S., Candès, E., Marchini, J., & Sabatti, C. (2021). False discovery rate control\nin genome-wide association studies with population structure. Proceedings of the National\nAcademy of Sciences, 118(40), e2105841118. https://doi.org/10.1073/pnas.2105841118\nVan der Laan, M. J., & Rose, S. (2018). Targeted Learning in Data Science. Springer.\nhttps://doi.org/10.1007/978-3-319-65304-4\nVan der Laan, M. J., Rose, S., & others. (2011). Targeted Learning: Causal Inference for\nObservational and Experimental Data (Vol. 4). Springer. https://doi.org/10.1007/978-1-\n4419-9782-1\nYang, J., Lee, S. H., Goddard, M. E., & Visscher, P. M. (2011). GCTA: A tool for genomewide complex trait analysis. The American Journal of Human Genetics, 88(1), 76-82.\nhttps://doi.org/10.1016/j.ajhg.2010.11.011\nZhou, W., Nielsen, J. B., Fritsche, L. G., Dey, R., Gabrielsen, M. E., Wolford, B. N., LeFaive,\nJ., VandeHaar, P., Gagliano, S. A., Gifford, A., & others. (2018). Efficiently controlling for\ncase-control imbalance and sample relatedness in large-scale genetic association studies.\nNature Genetics, 50(9), 1335-1341. https://doi.org/10.1038/s41588-018-0184-y",
+   "margin_text": ""
+  }
+ ]
+}

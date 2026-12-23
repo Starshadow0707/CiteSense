@@ -1,0 +1,220 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P337",
+ "doi": "10.21105/joss.05100",
+ "title": "Melodie: Agent-based Modeling in Python",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.05100.pdf",
+ "pdf_sha256": "ee651841fb39c497e4e063aa6157a17c365d8117c65efa0b0ba8212bd7db6f58",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 279,
+   "doc_offset": 279,
+   "heading_end": 291,
+   "bbox": [
+    166.9,
+    263.6,
+    240.7,
+    277.5
+   ],
+   "section_end": 1565
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1565,
+   "doc_offset": 1565,
+   "heading_end": 1582,
+   "bbox": [
+    166.9,
+    511.6,
+    279.9,
+    525.5
+   ],
+   "section_end": 5148
+  },
+  {
+   "heading": "Overview",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2097,
+   "doc_offset": 5148,
+   "heading_end": 5156,
+   "bbox": [
+    166.9,
+    491.0,
+    222.2,
+    504.9
+   ],
+   "section_end": 5287
+  },
+  {
+   "heading": "Model",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2236,
+   "doc_offset": 5287,
+   "heading_end": 5292,
+   "bbox": [
+    166.9,
+    555.9,
+    199.0,
+    567.5
+   ],
+   "section_end": 6145
+  },
+  {
+   "heading": "Scenario",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6145,
+   "heading_end": 6153,
+   "bbox": [
+    166.9,
+    101.0,
+    209.1,
+    112.6
+   ],
+   "section_end": 6549
+  },
+  {
+   "heading": "Modelling Manager",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 404,
+   "doc_offset": 6549,
+   "heading_end": 6566,
+   "bbox": [
+    166.9,
+    213.1,
+    265.6,
+    224.7
+   ],
+   "section_end": 7806
+  },
+  {
+   "heading": "Infrastructure",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1661,
+   "doc_offset": 7806,
+   "heading_end": 7820,
+   "bbox": [
+    166.9,
+    576.2,
+    234.8,
+    587.8
+   ],
+   "section_end": 8374
+  },
+  {
+   "heading": "Resources",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 8374,
+   "heading_end": 8383,
+   "bbox": [
+    166.9,
+    102.0,
+    226.8,
+    115.9
+   ],
+   "section_end": 8973
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 599,
+   "doc_offset": 8973,
+   "heading_end": 8989,
+   "bbox": [
+    166.9,
+    230.1,
+    281.3,
+    244.0
+   ],
+   "section_end": 9361
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 987,
+   "doc_offset": 9361,
+   "heading_end": 9371,
+   "bbox": [
+    166.9,
+    322.3,
+    231.8,
+    336.2
+   ],
+   "section_end": 10235
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3049,
+   "text": "Melodie: Agent-based Modeling in Python\n\nSongmin Yu 1* and Zhanyi Hou 2*¶\n\n1 Fraunhofer Institute for Systems and Innovation Research, Germany 2 School of Reliability and\nSystems Engineering, Beihang University, China ¶ Corresponding author * These authors contributed\nequally.\n\nIntroduction\n\nAgent-based models (ABMs) characterize physical, biological, and social economic systems\nas dynamic interactions among agents from a bottom-up perspective. The agents can be\nmolecules, animals, or human beings. The interactions can be water molecules forming a\nvortex, ants searching for food, or people trading stocks in the market.\nAgents’ interactions can bring emergent properties to a system and turn it into a complex\nsystem. The core reason for using ABMs is usually to model such mechanisms. Besides,\ntaking social economic systems as example, ABMs are also flexible to consider agents’ (1)\nheterogeneity (e.g., wealth, risk attitude, preference, decision-making rule, etc.) based on\nmicro-data; and (2) bounded rationality and adaptation behavior based on psychological and\nbehavioral studies.\nMelodie is a general framework for developing agent-based models (ABMs) in Python. It is\npublished and maintained on the GitHub organization page of ABM4ALL, a developing community\namong agent-based modelers for sharing ideas and resources. Together with the code repository,\nwe have also published the documentation of Melodie, including a tutorial explaining how a\nminimum example - an agent-based covid contagion model - can be developed with Melodie\nstep by step.\n\nStatement of need\nAmong numerous frameworks for agent-based modeling in different programming languages,\nMesa (Kazil et al., 2020) and AgentPy (Foramitti, 2021) are the two open-source frameworks\nin Python. The object-oriented paradigm of Python seamlessly fits the “agent perspective” of\nABM. Modelers can also benefit from the wealth of packages available for statistical analysis,\ndata visualization, etc. Following the tradition of NetLogo (Wilensky, 1999), Mesa and AgentPy\nboth support interactive simulation but with different focus and style.\nIn summary, Melodie is distinguished from Mesa and AgentPy by the following aspects.\nFirst, Melodie separates an environment component from the model in Mesa and AgentPy\nfor two dedicated tasks: (1) storing the macro-level variables; and (2) coordinating the\nagents’ decision-making and interaction processes. With a separated environment component,\nthe “storyline” of the model can be clearly summarized under a run function in the model.\nCompared to the use of scheduler and step functions in different layers in Mesa and the\nbundling of the behavior functions of agents to the AgentList in AgentPy, we think this makes\nit easier for users to understand the logic.\nSecond, Melodie enhances the data_collector component with higher configurability. Users\ncan define functions for parsing specific data structure from the agents and the environment.\nFor example, in a financial ABM, the transactions could be saved in the environment",
+   "margin_text": "DOI: 10.21105/joss.05100\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mehmet Hakan Satman\n\nReviewers:\n• @JoelForamitti\n• @rusu24edward\n\nSubmitted: 21 January 2023\nPublished: 26 March 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3051,
+   "char_end": 6143,
+   "text": "as List[Transaction]. Then, in the data_collector, the users could define a function\ncollect_transaction_data() to first parse the list and to then save the results into the\ndatabase.\nThird, Melodie has wider infrastructure coverage and provides dedicated modules for scenario\nmanagement.\n• All input data are first registered and then loaded by a data_loader object into a\nscenario object. Then, as the input data container, scenario can be accessed by the\nmodel and its components, including environment, data_collector, and each agent.\n• Melodie provides two standard classes - DataFrameInfo and MatrixInfo - with which\nthe users can register the input dataframes and matrices, so they can be easily processed\nby the data_loader and the scenario objects.\nIn such a data flow, Melodie also checks if the registries are consistent with the input Excel\nfiles automatically. We think such design is helpful, especially when the scenario includes large\nand complicated input datasets. Having the channel through “Scenario” for delivering input\ndata at different parts of the model is also conceptually clear. Finally, Melodie uses an SQLite\ndatabase to save (1) a copy of the input data, and (2) the output data, i.e., model results.\nThe interaction between model and database is facilitated by the DB module in Melodie. Users\ncan easily save all the data in multiple long tables for post-processing or for sending the single\n.sqlite file to others.\nFourth, Melodie includes two modules that are not provided in Mesa and AgentPy: Calibrator,\nand Trainer. With these two modules, Melodie supports (1) automatic calibration of scenario\nparameters, and (2) evolutionary training of agents.\nFifth, Melodie uses the Cython package to accelerate its compatibility advantage over other\npackages like numba. The modules that are written in Cython are agent, environment,\nagent_list, and grid.\n\nIn the documentation, we also provide a detailed comparison between the three packages -\nMesa, AgentPy, and Melodie - based on one ABM developed with the three packages. You\ncan find the code in this repository.\n\nOverview\nThe modules in the Melodie framework can be organized into four clusters: Model, Scenario,\nModeling Manager, and Infrastructure.\n\nModel\nThe modules in the Model Cluster focus on describing the target system. Developed with\nMelodie, a model object can contain following components:\n• agent - makes decisions, interacts with others, and stores the micro-level variables.\n• agents - contains a list of agents and provides relevant functions.\n• environment - coordinates the agents’ decision-making and interaction processes and\nstores the macro-level variables.\n• data_collector - collects the micro- and macro-level variables from the agents and\nenvironment, and then saves them to the database.\n• grid - constructed with spot objects, describes the grid (if exists) that the agents walk\non, stores grid variables, and provides the relevant functions.\n• network - constructed with edge objects, describes the network (if exists) that links the\nagents, and provides the relevant functions.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6145,
+   "char_end": 8372,
+   "text": "Scenario\nThe modules in the Scenario Cluster focus on formatting, importing, and delivering the input\ndata to the model, including\n• DataFrameInfo and MatrixInfo - used to create standard data objects for input tables.\n• data_loader - loads all the input data into the model.\n• scenario - contains all the input data that is needed to run the model, and can be\naccessed by the model and its components.\n\nModelling Manager\nTo combine everything and finally start running, the Modelling Manager Cluster includes three\nmodules, which can be constructed and run for different objectives:\n• Simulator - simulates the logic written in the model.\n• Calibrator - calibrates the parameters of the scenario by minimizing the distance\nbetween model output and empirical evidence.\n• Trainer - trains the agents to update their behavioral parameters for higher payoff.\nBoth the Calibrator and Trainer modules are based on a Genetic Algorithm (GA), and the\nTrainer framework is introduced in detail in Yu (2022).\nTaking the Covid contagion model in the tutorial as an example, as shown below, the simulator\nis initialized with a config object (which includes a project name and a set of folder paths)\nand the class variables of the model, the scenario, and the data_loader.\nfrom Melodie import Simulator\nfrom config import config\nfrom source.model import CovidModel\nfrom source.scenario import CovidScenario\nfrom source.data_loader import CovidDataLoader\n\nsimulator = Simulator(\nconfig = config,\nmodel_cls = CovidModel,\nscenario_cls = CovidScenario,\ndata_loader_cls = CovidDataLoader\n)\nsimulator.run()\n\nFinally, by calling the simulator.run function, the simulation starts.\n\nInfrastructure\nThe last Infrastructure Cluster includes the modules that provide support for the modules\nabove.\n• Visualizer - provides the APIs to interact with MelodieStudio for visualization.\n• MelodieStudio - another library in parallel with Melodie, supports results visualization\nand interactive simulation in the browser.\n• Config - provides the channel to define project information, e.g., project name, folder\npaths.\n• DBConn - provides IO functions for the database.\n• MelodieException - provides the pre-defined exceptions in Melodie to support debugging.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8374,
+   "char_end": 10235,
+   "text": "Resources\nOn our GitHub organization page ABM4ALL, apart from the Melodie package and its documentation, we also have published a series of example models showing how different modules can\nbe used, including Grid, Network, Calibrator, Trainer, Visualizer, and MelodieStudio.\nThese example models are also documented in the “Model Gallery” section in the Melodie\ndocumentation. Finally, for those who are familiar with Mesa or AgentPy, a comparison between\nMelodie and the two packages is provided in the documentation, based on the same Covid\ncontagion model developed with all the three packages.\n\nAcknowledgements\nThis work is not supported by any funding. Dr. Songmin Yu would like to thank the free and\ncreative working atmosphere at Fraunhofer ISI, especially the inspiring talks and nice beer time\nwith colleagues. Zhanyi Hou would like to thank his supervisor, Prof. Shunkun Yang, and his\nresearch partners from Beihang University for their support and guidance for programming.\n\nReferences\n\nForamitti, J. (2021). AgentPy: A package for agent-based modeling in Python. Journal of\nOpen Source Software, 6(62), 3065. https://doi.org/10.21105/joss.03065\nKazil, J., Masad, D., & Crooks, A. (2020). Utilizing Python for agent-based modeling: The\nMesa framework. In R. Thomson, H. Bisgin, C. Dancy, A. Hyder, & M. Hussain (Eds.),\nSocial, cultural, and behavioral modeling (pp. 308-317). Springer International Publishing.\nISBN: 978-3-030-61255-9\nWilensky, U. (1999). NetLogo. Center for Connected Learning; Computer-Based Modeling,\nNorthwestern University. Evanston, IL. http://ccl.northwestern.edu/netlogo/\nYu, S. (2022). An agent-based framework for policy simulation: Modeling heterogeneous\nbehaviors with modified Sigmoid function and evolutionary training. IEEE Transactions on\nComputational Social Systems, 1-13. https://doi.org/10.1109/TCSS.2022.3196737",
+   "margin_text": ""
+  }
+ ]
+}

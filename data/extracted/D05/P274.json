@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P274",
+ "doi": "10.21105/joss.03824",
+ "title": "CHAMP is a HPC Access and Metadata Portal",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.03824.pdf",
+ "pdf_sha256": "0669b24d21047768c7897b8098af6d2eb69b32d7e7d9c63e0b739bc933575347",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 233,
+   "doc_offset": 233,
+   "heading_end": 240,
+   "bbox": [
+    166.9,
+    261.8,
+    228.2,
+    276.1
+   ],
+   "section_end": 1980
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 855,
+   "doc_offset": 1980,
+   "heading_end": 1997,
+   "bbox": [
+    166.9,
+    609.7,
+    293.0,
+    624.0
+   ],
+   "section_end": 2935
+  },
+  {
+   "heading": "Implementation and Features",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 256,
+   "doc_offset": 2935,
+   "heading_end": 2962,
+   "bbox": [
+    166.9,
+    160.5,
+    359.6,
+    174.8
+   ],
+   "section_end": 4974
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2295,
+   "doc_offset": 4974,
+   "heading_end": 4989,
+   "bbox": [
+    166.9,
+    509.7,
+    284.4,
+    524.1
+   ],
+   "section_end": 5097
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2418,
+   "doc_offset": 5097,
+   "heading_end": 5107,
+   "bbox": [
+    166.9,
+    589.9,
+    237.6,
+    604.2
+   ],
+   "section_end": 6292
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 1123,
+   "text": "CHAMP is a HPC Access and Metadata Portal\n\nChristopher Cave-Ayland1, Michael Bearpark2, Charles Romain2, and\nHenry S. Rzepa∗2\n\n1 Imperial College London, Research Computing Service 2 Imperial College London, Department of\nChemistry\n\nSummary\n\nCHAMP is a high performance computing (HPC) and metadata portal which provides an easy\nto use workflow for FAIR (Findable, Accessible, Interoperable, and Reusabe) data generation\nand publication. It provides a web based interface allowing submission of HPC workloads and\nsubsequent one-click publication of the results to data repositories such as Zenodo. Depositions support rich metadata to repositories that include a full implemention of the Subject\nproperty of the DataCite metadata schema (DataCite Metadata Working Group, 2021).\nUsers submit jobs simply by choosing from pre-configured software and computing resource\nspecifications (see Figure 1).\n\nFigure 1: The form for the initial step in job creation\n\nThe user is then asked to upload the required input files for their chosen software and may\noptionally provide a job description (see Figure 2).\n\n∗corresponding author",
+   "margin_text": "DOI: 10.21105/joss.03824\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Chris Vernon\nReviewers:\n• @thurber\n• @acrlakshman\n\nSubmitted: 11 October 2021\nPublished: 10 February 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 1125,
+   "char_end": 2677,
+   "text": "Figure 2: The form for the file upload step in job creation\n\nThe status of jobs is available via a dedicated view (see Figure 3). Publication to data\nrepositories is also possible once the job has completed, with the reserved persistent identifier\n(a DOI) shown associated with the job.\n\nFigure 3: Summary table of jobs run using the portal\n\nCHAMP makes use of the Open OnDemand (Hudak et al., 2018) (OOD) framework. This\nallows CHAMP to be portable across different HPC systems and to integrate flexibly with\ninstitutional infrastructure (e.g., authentication mechanisms).\nCHAMP represents over 15 years of experimentation in HPC portal design (Harvey et al.,\n2014). The recent 2.0 release is a ground up rewrite to facilitate its publication as an\nopen-source package, to modernise the code base and to address isues of portability and\nsustainability.\n\nStatement of Need\n\nAccess to HPC resources has traditionally been available almost exclusively via command line\ninterfaces which can present a barrier to entry for new and occasional users. The web interface\nprovided by CHAMP is simple and intuitive providing an ideal entry point for non-experts.\nOpen OnDemand, the framework used by CHAMP, also provides a web based interface for\nHPC job submission. CHAMP differs by providing a higher level of abstraction that completely\nremoves the need to deal with shell scripts or scheduler directives. This trade-off makes\nCHAMP much easier to use but introduces the restriction that only pre-configured software\nand resource configurations are supported.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2679,
+   "char_end": 5773,
+   "text": "The ability to publish job outputs to data repositories greatly simplifies the process of producing\nmetadata-enabled FAIR datasets. The relevant files to upload and various rich metadata items\nare collected using workflows based on the selected software.\n\nImplementation and Features\n\nCHAMP is written as a Passenger App within the OOD framework. It must therefore be\ndeployed within a local OOD instance. Use of OOD provides numerous advantages such as\nportability, a strong security model and an active community of users. This allows the CHAMP\ncode base to be quite minimal with mechanisms for authenticaton and system scheduler\ninteraction provided by the parent framework. The per-user NGINX (Reese, 2008) architecture\nof OOD ensures all relevant computational processes are run under individual user identifiers.\nCHAMP is written for use in Python (>3.6) using Django (Django Software Foundation, 2019)\nand supports extensive customisation via its main YAML (YAML Ain’t Markup Language)\nconfiguration file. Administrators may configure the relevant software packages and resource\nconfigurations for their local system. There are no restrictions on the software or resource types\nthat may be configured. Arbitrary workflows may be used to run software and to generate\nmetadata. For example, this allows flexibility to use a job restart file if uploaded by a user or\nvary metadata for publication depending on job inputs.\nThe workflow that CHAMP imposes for HPC usage also provides inherent reproducibility.\nIndividual jobs are structured within separate directories with relevant input files and scripts\npresent. Jobs are recorded with metadata such as resources used and a free text description\nand are organised into projects. Job history can be filtered and searched according to this\nmetadata allowing the portal to act as a simple electronic lab notebook.\nAn integration with Zenodo is included in the code base. Additional data repositories that\nsupport interaction via application programming interface and OAuth2 (Hardt, 2012) authentication may be configured via a plugin mechanism. This allows the development of custom\nintegrations with institutional data repositories where desired, as in the case of Imperial College\nwith an existing repository service (Harvey et al., 2017).\n\nAcknowledgments\n\nWe acknowledge the extensive contributions of Dr. Matthew Harvey for work on version 1 of\nthis software.\n\nReferences\n\nDataCite Metadata Working Group. (2021). DataCite metadata schema for the publication\nand citation of research data and other research outputs v4.4. https://doi.org/10.14454/\nFXWS-0523\nDjango Software Foundation. (2019). Django (Version 2.2) [Computer software]. https:\n//djangoproject.com\nHardt, D. (2012). The OAuth 2.0 Authorization Framework (No. 6749). RFC 6749; RFC\nEditor. https://doi.org/10.17487/RFC6749\nHarvey, M. J., Mason, N. J., & Rzepa, H. S. (2014). Digital data repositories in chemistry and\ntheir integration with journals and electronic notebooks. Journal of Chemical Information\nand Modeling, 54(10), 2627-2635. https://doi.org/10.1021/ci500302p",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5775,
+   "char_end": 6292,
+   "text": "Harvey, M. J., McLean, A., & Rzepa, H. S. (2017). A metadata-driven approach to\ndata repository design. Journal of Cheminformatics, 9(1). https://doi.org/10.1186/\ns13321-017-0190-6\nHudak, D., Johnson, D., Chalker, A., Nicklas, J., Franz, E., Dockendorf, T., & McMichael, B.\n(2018). Open OnDemand: A web-based client portal for HPC centers. Journal of Open\nSource Software, 3(25), 622. https://doi.org/10.21105/joss.00622\nReese, W. (2008). Nginx: The high-performance web server and reverse proxy. Linux J.,\n2008(173).",
+   "margin_text": ""
+  }
+ ]
+}

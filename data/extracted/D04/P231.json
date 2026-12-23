@@ -1,0 +1,172 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P231",
+ "doi": "10.21105/joss.08049",
+ "title": "Nkululeko 1.0: A Python package to predict speaker characteristics with a high-level interface",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.08049.pdf",
+ "pdf_sha256": "caf219a124416d6fed41f791449d19c692c11c71202b94291fab946e054cb4dd",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 286,
+   "doc_offset": 286,
+   "heading_end": 293,
+   "bbox": [
+    166.9,
+    274.5,
+    223.2,
+    288.4
+   ],
+   "section_end": 947
+  },
+  {
+   "heading": "Design Choices",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 947,
+   "doc_offset": 947,
+   "heading_end": 961,
+   "bbox": [
+    166.9,
+    403.0,
+    259.4,
+    416.9
+   ],
+   "section_end": 1441
+  },
+  {
+   "heading": "How Does It Work?",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1441,
+   "doc_offset": 1441,
+   "heading_end": 1458,
+   "bbox": [
+    166.9,
+    519.4,
+    290.2,
+    533.3
+   ],
+   "section_end": 2942
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 362,
+   "doc_offset": 2942,
+   "heading_end": 2959,
+   "bbox": [
+    166.9,
+    230.2,
+    283.6,
+    244.1
+   ],
+   "section_end": 3855
+  },
+  {
+   "heading": "Usage in Existing Research",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1275,
+   "doc_offset": 3855,
+   "heading_end": 3881,
+   "bbox": [
+    166.9,
+    453.9,
+    331.1,
+    467.8
+   ],
+   "section_end": 4513
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1933,
+   "doc_offset": 4513,
+   "heading_end": 4529,
+   "bbox": [
+    166.9,
+    636.1,
+    281.3,
+    650.0
+   ],
+   "section_end": 4749
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 4749,
+   "heading_end": 4759,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 9184
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2578,
+   "text": "Nkululeko 1.0: A Python package to predict speaker\ncharacteristics with a high-level interface\n\nFelix Burkhardt 1,2* and Bagus Tris Atmaja 3*\n\n1 audEERING GmbH, Germany 2 TU Berlin, Germany 3 Nara Institute of Science and Technology\n(NAIST), Japan * These authors contributed equally.\n\nSummary\n\nNkululeko (Burkhardt, Wagner, et al., 2022) is a Python toolkit for audio-based machine\nlearning that uses a command-line interface and configuration files, eliminating the need for\nusers to write code. Built on sklearn (Pedregosa et al., 2011) and PyTorch (Chaudhary et al.,\n2020), it enables training and evaluation of speech databases with state-of-the-art machine\nlearning approaches and acoustic features. Key capabilities include model demonstration,\ndatabase storage with predicted labels, and bias detection through correlation analysis of target\nlabels (e.g., depression) with speaker characteristics (age, gender) or signal quality metrics.\n\nDesign Choices\n\nNkululeko targets novice users interested in speaker characteristics detection (emotion, age,\ngender) without programming expertise, focusing on education and research. Core design\nprinciples include: (1) exploring combinations of acoustic features, models, and preprocessing\nfor optimal performance; (2) database analysis with visualizations; (3) inference on audio files\nor streams. Users run experiments via a single command: nkululeko.MODULE_NAME --config\nCONFIG_FILE.ini.\n\nHow Does It Work?\nNkululeko is a Python command-line tool that uses INI configuration files to specify experiments.\nData is imported via CSV format (file path, speaker ID, gender, task labels) or audformat.\nThe functionality is encapsulated by software modules that are called on the command line.\nKey modules include:\n• nkululeko: machine learning experiments combining features and learners (e.g., opensmile\nwith SVM);\n• explore: data exploration and analysis with visualizations;\n• predict: predict features like speaker diarization, signal distortion ratio, mean opinion\nscore, age/gender with deep learning models;\n• segment: segment database based on VAD (voice activity detection);\n• ensemble: combine several models to improve performance;\n• demo: demonstrate the current best model on command line or files;\n• augment: augment training data for bias reduction;\n• optim: search model’s best hyperparamaters;\n• flags: run several experiments at once.\nConfiguration files contain sections: DATA (database location, target labels), FEATS (acoustic\nfeatures: opensmile (Eyben et al., 2010), wav2vec 2.0 (Baevski et al., 2020)), MODEL",
+   "margin_text": "DOI: 10.21105/joss.08049\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Fabian-Robert Stöter\nReviewers:\n• @isdanni\n• @fakufaku\n\nSubmitted: 26 October 2024\nPublished: 03 November 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2580,
+   "char_end": 4747,
+   "text": "(classifiers/regressors), and PLOT (visualization). The overall workflow is shown in Figure 1.\nResults include images, text reports, and auto-generated LaTeX/PDF documentation.\n\nprocess\ndatabase\nExperiment\nCSV or\nConfiguration\nSpeeh\n(or other\nResults\nAUDFORMAT\nFile (INI)\nmodules)\nDataset\n\nFigure 1: Nkululeko’s workflow: from raw dataset to experiment results\n\nStatement of Need\nOpen-source tools accelerate science through security, customizability, and transparency. While\nseveral open-source tools exist for audio analysis-librosa (McFee et al., 2015), TorchAudio\n(Yang et al., 2021), pyAudioAnalysis (Giannakopoulos, 2015), ESPNET (Watanabe et al.,\n2018), and SpeechBrain (Ravanelli et al., 2021)-none specialize in speech analysis with\nhigh-level interfaces for novices. Nkululeko fills this gap with key principles:\n1. minimal programming skills (CSV data preparation and command-line execution);\n2. standardized data formats (CSV and AUDFORMAT);\n3. replicability through shareable configuration files;\n4. high-level INI-file interface requiring no Python coding;\n5. transparency via comprehensive debug output and automated reporting.\nNkululeko interfaces with Spotlight (Suwelack, 2023) for enhanced metadata visualization,\ncombining complementary functionalities.\n\nUsage in Existing Research\n\nNkululeko has been used in several research projects since 2022 (Burkhardt, Wagner, et al.,\n2022):\n• Burkhardt, Eyben, et al. (2022) evaluated synthesized emotional speech databases;\n• Burkhardt et al. (2024) demonstrated bias detection in UACorpus and Androids datasets;\n• Atmaja et al. (2024) showcased ensemble learning with uncertainty estimation;\n• Atmaja & Sasou (2025) evaluated handcrafted acoustic features and self-supervised\nlearning for pathological voice detection with early/late fusion strategies;\n• Atmaja et al. (2025) extended ensemble evaluations with performance weighting across\nfive tasks and ten datasets.\n\nAcknowledgements\n\nWe acknowledge support from: European SHIFT project (Grant 101060660); European EASIER\nproject (Grant 101016982); Project JPNP20006 (NEDO, Japan); Project 24K02967 (JSPS).\nWe thank audEERING GmbH for partial funding.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4749,
+   "char_end": 8446,
+   "text": "References\n\nAtmaja, B. T., Burkhardt, F., & Sasou, A. (2025). Performance-weighted ensemble learning for\nspeech classification. 2025 International Conference on Artificial Intelligence in Information\nand Communication (ICAIIC). https://doi.org/10.1109/ICAIIC64266.2025.10920862\nAtmaja, B. T., & Sasou, A. (2025). Pathological voice detection from sustained vowels: Handcrafted vs. Self-supervised learning. 2025 IEEE International Conference on\nAcoustics, Speech, and Signal Processing Workshops (ICASSPW). https://doi.org/10.\n1109/ICASSPW65056.2025.11011272\nAtmaja, B. T., Sasou, A., & Burkhardt, F. (2024). Uncertainty-based ensemble learning for\nspeech classification. 2024 27th Conference of the Oriental COCOSDA International Committee for the Co-Ordination and Standardisation of Speech Databases and Assessment Techniques (o-COCOSDA), 1-6. https://doi.org/10.1109/O-COCOSDA64382.2024.10800111\nBaevski, A., Zhou, Y., Mohamed, A., & Auli, M. (2020). wav2vec 2.0: A framework for\nself-supervised learning of speech representations. In H. Larochelle, M. Ranzato, R. Hadsell,\nM. F. Balcan, & H. Lin (Eds.), Advances in neural information processing systems (Vol. 33,\npp. 12449-12460). Curran Associates, Inc. https://doi.org/10.48550/arXiv.2006.11477\nBurkhardt, F., Atmaja, B. T., Derington, A., & Eyben, F. (2024). Check your audio data: Nkululeko for bias detection. 2024 27th Conference of the Oriental COCOSDA International Committee for the Co-Ordination and Standardisation of Speech Databases and Assessment Techniques (o-COCOSDA), 1-6. https://doi.org/10.1109/O-COCOSDA64382.2024.10800580\nBurkhardt, F., Eyben, F., & Schuller, W. (2022). SyntAct : A Synthesized Database of Basic\nEmotions. In Jonne Sälevä & C. Lignos (Eds.), Proc. Work. Dataset creat. Low. Lang.\nWithin 13th lang. Resour. Eval. conf. European Language Resources Association.\nBurkhardt, F., Wagner, J., Wierstorf, H., Eyben, F., & Schuller, B. (2022). Nkululeko: A\ntool for rapid speaker characteristics detection. 2022 Language Resources and Evaluation\nConference, LREC 2022, 1925-1932. ISBN: 9791095546726\nChaudhary, A., Chouhan, K. S., Gajrani, J., & Sharma, B. (2020). Deep learning with PyTorch.\nhttps://doi.org/10.4018/978-1-7998-3095-5.ch003\nEyben, F., Wöllmer, M., & Schuller, B. (2010). openSMILE - the munich versatile and fast\nopen-source audio feature extractor. MM’10 - Proceedings of the ACM Multimedia 2010\nInternational Conference, 1459-1462. https://doi.org/10.1145/1873951.1874246\nGiannakopoulos, T. (2015). pyAudioAnalysis: An open-source Python library for audio signal\nanalysis. PLoS One, 10(12), 1-17. https://doi.org/10.1371/journal.pone.0144610\nMcFee, B., Raffel, C., Liang, D., Ellis, D., McVicar, M., Battenberg, E., & Nieto, O. (2015).\nlibrosa: Audio and Music Signal Analysis in Python. Proc. 14th Python Sci. Conf., Scipy,\n18-24. https://doi.org/10.25080/majora-7b98e3ed-003\nPedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M.,\nPrettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D.,\nBrucher, M., Perrot, M., & Duchesnay, E. (2011). Scikit-learn: Machine learning in Python.\nJournal of Machine Learning Research, 12, 2825-2830. https://doi.org/10.5555/1953048.\n2078195\nRavanelli, M., Parcollet, T., Plantinga, P., Rouhe, A., Cornell, S., Lugosch, L., Subakan, C.,\nDawalatabad, N., Heba, A., Zhong, J., Chou, J.-C., Yeh, S.-L., Fu, S.-W., Liao, C.-F.,\nRastorgueva, E., Grondin, F., Aris, W., Na, H., Gao, Y., … Bengio, Y. (2021). SpeechBrain:\nA general-purpose speech toolkit. https://doi.org/10.48550/arXiv.2106.04624\nSuwelack, S. (2023). Spotlight. In GitHub repository. https://github.com/Renumics/\nspotlight/; GitHub.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8448,
+   "char_end": 9184,
+   "text": "Watanabe, S., Hori, T., Karita, S., Hayashi, T., Nishitoba, J., Unno, Y., Soplin, N. E. Y.,\nHeymann, J., Wiesner, M., Chen, N., Renduchintala, A., & Ochiai, T. (2018). ESPNet:\nEnd-to-end speech processing toolkit. Proc. Annu. Conf. Int. Speech Commun. Assoc. INTERSPEECH, 2018-Septe(September), 2207-2211. https://doi.org/10.21437/\nInterspeech.2018-1456\nYang, S., Chi, P.-H., Chuang, Y.-S., Lai, C.-I. J., Lakhotia, K., Lin, Y. Y., Liu, A. T., Shi,\nJ., Chang, X., Lin, G.-T., Huang, T.-H., Tseng, W.-C., Lee, K., Liu, D.-R., Huang,\nZ., Dong, S., Li, S.-W., Watanabe, S., Mohamed, A., & Lee, H. (2021). SUPERB:\nSpeech Processing Universal PERformance Benchmark. Interspeech 2021, 1194-1198.\nhttps://doi.org/10.21437/Interspeech.2021-1775",
+   "margin_text": ""
+  }
+ ]
+}

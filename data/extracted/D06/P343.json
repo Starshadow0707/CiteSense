@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P343",
+ "doi": "10.21105/joss.06030",
+ "title": "Fasten: a toolkit for streaming operations on fastq files",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.06030.pdf",
+ "pdf_sha256": "ea5f6e12f8458962a710bf15ce68b5d5e47b07d70fcd793cbfc8daa296c1d48f",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 415,
+   "doc_offset": 415,
+   "heading_end": 432,
+   "bbox": [
+    166.9,
+    276.1,
+    261.1,
+    287.6
+   ],
+   "section_end": 1382
+  },
+  {
+   "heading": "Implementation",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1382,
+   "doc_offset": 1382,
+   "heading_end": 1396,
+   "bbox": [
+    166.9,
+    441.9,
+    245.1,
+    453.5
+   ],
+   "section_end": 2033
+  },
+  {
+   "heading": "Documentation, testing, and benchmarking",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2033,
+   "doc_offset": 2033,
+   "heading_end": 2073,
+   "bbox": [
+    166.9,
+    565.9,
+    385.3,
+    577.5
+   ],
+   "section_end": 3305
+  },
+  {
+   "heading": "Conclusions",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 483,
+   "doc_offset": 3305,
+   "heading_end": 3316,
+   "bbox": [
+    166.9,
+    488.8,
+    225.4,
+    500.4
+   ],
+   "section_end": 3933
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1111,
+   "doc_offset": 3933,
+   "heading_end": 3943,
+   "bbox": [
+    166.9,
+    624.8,
+    221.0,
+    636.3
+   ],
+   "section_end": 4806
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2820,
+   "text": "Fasten: a toolkit for streaming operations on fastq\nfiles\nLee S. Katz 1,2, John Phan 3, and Henk C. den Bakker 1\n\n1 Enteric Diseases Laboratory Branch (EDLB), Centers for Disease Control and Prevention, Atlanta, GA,\nUnited States of America 2 Center for Food Safety, University of Georgia, Griffin, GA, United States of\nAmerica 3 General Dynamics Information Technology Inc., Atlanta, GA, United States of America\n\nStatement of need\nThere are still many gaps in basic command line tools for the handling of standard file formats\nin the field of bioinformatics. Bioinformaticians have been able to use many tools to manipulate\nsequence data files in the fastq format, such as seqkit (Shen et al., 2016), seqtk (Li, 2023),\nFASTX-Toolkit (Gordon, 2014), seqfu (Telatin et al., 2021), jellyfish (Marcais & Kingsford,\n2012), or BBTools (Bushnell, 2014). These tools only accept paired-end (PE) sequence data\nwhen split into multiple files per sample. Additionally, these tools do not always allow for\nUnix-style pipe file control. Sometimes they require explicitly input/output options instead of\nusing stdin and stdout. However, some bioinformaticians prefer to combine PE data from a\nsingle sample into one file using the interleaved fastq file format, but this format is not always\nwell supported in mainstream tools. Here, we provide Fasten to the community to address\nthese needs.\n\nImplementation\nWe leveraged the Cargo packaging system in Rust to create a basic framework for interleaved\nfastq file manipulation. Each executable reads from stdin and prints reads to stdout and only\nperforms one function at a time. The core executables perform these fundamental functions:\n1) converting to and from interleaved format, 2) converting to and from other sequence file\nformats, and 3) ‘straightening’ fastq files to a more standard 4-line-per-entry format.\nThere are 20 executables including but not limited to read metric generation, read cleaning,\nkmer counting, read validation, and regular expressions for interleaved fastq files.\n\nDocumentation, testing, and benchmarking\nBenchmarking scripts, documentation, the container, and code are available at GitHub.\nBenchmarking results were graphed into Figure 1. Analogous subcommands from widely used\ntools were timed and compared against Fasten using the Hyperfine framework (Peter, 2023).\nHyperfine options were kept as default, except using 100 replicates and 2 burn-ins. We added\ninline documentation in the Rust code, which helped make comprehensive and standardized\ndocumentation. Continuous integration was implemented in GitHub Actions for unit testing.\nEach executable is tested to make sure the expected output is obtained with each git push\nevent. We also used GitHub Actions to automatically create a Docker container which is also\navailable on the GitHub repo.",
+   "margin_text": "DOI: 10.21105/joss.06030\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kelly Rowland\nReviewers:\n• @telatin\n• @bovee\n\nSubmitted: 30 October 2023\nPublished: 12 February 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2822,
+   "char_end": 4396,
+   "text": "Figure 1: Benchmarks comparing fasten with other analogous tools. From left to right, then to bottom:\nTrimming with a minimum quality score; converting fastq to fasta; interleaving R1 and R2 reads;\nkmer counting; normalizing read depth using kmer coverage; searching for a sequence in a fastq file;\ndownsampling reads; sorting fastq entries by either sequence or ID; and converting nonstandard fastq\nfiles to a format whose entries are four lines each, and selecting the first 100.\n\nConclusions\nFasten is a powerful manipulation suite for interleaved fastq files, written in Rust. We\nbenchmarked Fasten on several categories. It exhibits strengths as shown in Figure 1 but it\ndoes not consistently hold the fastest position in all cases. Its major strengths include its\ncompetitive speeds, Unix-style pipes, paired-end handling, and the advantages afforded by the\nRust language including documentation and stability.\nFasten touts a comprehensive manual, continuous integration, and integration into the command\nline with unix pipes. It is well poised to be a crucial module for daily work on the command\nline.\n\nReferences\nBushnell, B. (2014). BBMap: A fast, accurate, splice-aware aligner. Lawrence Berkeley\nNational Lab.(LBNL), Berkeley, CA (United States).\nGordon. (2014). fastx toolkit. http://hannonlab.cshl.edu/fastx_toolkit/index.html\nLi, H. (2023). seqtk. https://github.com/lh3/seqtk\nMarcais, G., & Kingsford, C. (2012). Jellyfish: A fast k-mer counter. Tutorialis e Manuais, 1,\n1-8.\nPeter, D. (2023). hyperfine (Version 1.16.1). https://github.com/sharkdp/hyperfine",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4398,
+   "char_end": 4806,
+   "text": "Shen, W., Le, S., Li, Y., & Hu, F. (2016). SeqKit: A cross-platform and ultrafast toolkit\nfor FASTA/q file manipulation. PLOS ONE, 11(10), e0163962. https://doi.org/10.1371/\njournal.pone.0163962\nTelatin, A., Fariselli, P., & Birolo, G. (2021). SeqFu: A suite of utilities for the robust and\nreproducible manipulation of sequence files. Bioengineering, 8(5), 59. https://doi.org/10.\n3390/bioengineering8050059",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P630",
+ "doi": "10.21105/joss.02624",
+ "title": "DiffCapAnalyzer: A Python Package for Quantitative Analysis of Total Differential Capacity Data",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.02624.pdf",
+ "pdf_sha256": "e291a2f48127f71db9855535177c75f6a2eebf5edfeeea27638d974bc015881b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 600,
+   "doc_offset": 600,
+   "heading_end": 607,
+   "bbox": [
+    166.9,
+    316.4,
+    217.9,
+    328.4
+   ],
+   "section_end": 2315
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2315,
+   "doc_offset": 2315,
+   "heading_end": 2332,
+   "bbox": [
+    166.9,
+    595.9,
+    272.0,
+    607.8
+   ],
+   "section_end": 3344
+  },
+  {
+   "heading": "Description",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3344,
+   "heading_end": 3355,
+   "bbox": [
+    166.9,
+    99.5,
+    228.7,
+    111.5
+   ],
+   "section_end": 7695
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1709,
+   "doc_offset": 7695,
+   "heading_end": 7710,
+   "bbox": [
+    166.9,
+    553.1,
+    264.8,
+    565.1
+   ],
+   "section_end": 8210
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2224,
+   "doc_offset": 8210,
+   "heading_end": 8220,
+   "bbox": [
+    166.9,
+    671.2,
+    225.8,
+    683.1
+   ],
+   "section_end": 11059
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3342,
+   "text": "DiffCapAnalyzer: A Python Package for Quantitative\nAnalysis of Total Differential Capacity Data\n\nNicole L. Thompson1, Theodore A. Cohen2, 3, 4, Sarah Alamdari1,\nChih-Wei Hsu1, Grant A. Williamson2, David A. C. Beck1, 5, and\nVincent C. Holmberg1, 2, 6\n\n1 Dept. of Chemical Engineering, University of Washington 2 Molecular Engineering and Sciences\nInstitute, University of Washington 3 Dept. of Materials Science and Engineering, University of\nWashington 4 Dept. of Chemistry, University of Washington 5 eScience Institute, University of\nWashington 6 Clean Energy Institute, University of Washington\n\nSummary\n\nIn order to study long-term degradation and charge storage mechanisms in batteries, researchers often cycle these electrochemical cells for hundreds or even thousands of charge and\ndischarge cycles. The raw data produced during cycling can be interpreted via a variety of\ntechniques that each highlight specific aspects of how the battery is functioning. Differential\ncapacity (dQ/dV) analysis, one such technique, results in plots of the differential capacity\n- the charge introduced into the battery during a small change in voltage - vs. the voltage. Electrochemical reactions result in significant charge introduced into the cell across a\nsmall voltage window. In the differential capacity plot, this behavior results in a peak for\neach electrochemical reaction. Therefore, differential capacity plots are particularly useful for\nhighlighting the various electrochemical events occurring within the cell, specific to each cycle\n(Aihara et al., 2016; Christophersen et al., 2006; Christophersen & Shaw, 2010; Marzocca\n& Atwater, n.d.; Torai, Nakagomi, Yoshitake, Yamaguchi, & Oyama, 2016; Weng, Cui, Sun,\n& Peng, 2013). In turn, these peaks carry important characteristics of the electrochemical\nreaction. For example, the location of the peak indicates at what voltage the reaction occurs,\nand the area of the peak is linked to the amount of charge exchanged in the reaction.\nWe present DiffCapAnalyzer, a Python package for extracting and tracking differential capacity\ncurve features through multiple charge and discharge cycles. DiffCapAnalyzer provides cleaned\ndQ/dV curves, peak locations, peak heights, peak areas, and other characteristics specific to\neach cycle from raw battery cycling data.\n\nStatement of Need\n\nTraditionally, when using differential capacity plots, researchers have drawn conclusions based\non an arbitrarily chosen subset of cycles and reported mainly qualitative claims on how peaks\nshift during cycling, due to the difficulties in analyzing the full amount of data produced\nin the differential capacity plots. Additionally, although it is known that peak shapes and\nareas correlate to important electrochemical events, only a few papers report using peak\ndeconvolution as a method to interpret dQ/dV plots (Aihara et al., 2016; Bian, Liu, & Yan,\n2019; He, Bian, Liu, Wei, & Yan, 2020; Huang, 2019; Torai et al., 2016). Further, there\ndoes not exist any standardized method for peak deconvolution of differential capacity plots.\nThese issues can largely be attributed to the lack of software designed for investigating sets\nof dQ/dV curves. Prior to DiffCapAnalyzer, no open source software has been available to\nresearchers for the analysis of differential capacity curves through peak deconvolution.",
+   "margin_text": "DOI: 10.21105/joss.02624\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Jeff Gostick\nReviewers:\n• @yangbai90\n• @WardLT\n\nSubmitted: 11 July 2020\nPublished: 18 October 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3344,
+   "char_end": 5984,
+   "text": "Description\n\nThe software described herein, DiffCapAnalyzer, has been developed to address the drawbacks\nassociated with differential capacity analysis by processing cycling data in a chemistry-agnostic\nmanner. This is done by calculating differential capacity from the given raw cycling data using\nEquation 1, cleaning and smoothing the dQ/dV plots, and performing automatic peak locating\nand deconvolution for every cycle within the dataset.\n\n(dQ=dV ) i = (Q i − Q (i−1) )=(V i − V (i−1) )\n(1)\n\nIn differential capacity curves without any cleaning or smoothing, there is significant noise and\nlarge step-wise changes present. This is a common problem when the denominator of Equation\n1 approaches zero (Bloom et al., 2005; Huang, 2019). Therefore, in order to accurately\nidentify peaks, the data is cleaned by removing points such that the voltage difference between\ndatapoints is at least 0.001 V. Subsequently, the curve is smoothed using a Savitzky-Golay\nfilter, which is a moving polynomial of specified order fit over a specified number of data\npoints. At the current state of the software, the polynomial order of the Savitzky-Golay filter\nis set at 3 with a window length of 9 data points, as these seemed the best parameters on\nthe data tested to preserve important features while removing noise. This cleaning process is\nsummarized in Figure 1:\n\nFigure 1: Cleaning process on an example differential capacity curve.\n\nOnce the data is clean, the software automatically finds peaks in the dQ/dV curves utilizing\nthe PeakUtils Python package (“PeakUtils,” n.d.), and returns the peak heights and the peak\nlocations, as shown by an example cycle in Figure 2a. These peak heights and locations are\nthen used to inform the model build, which is individualized to each cycle contained in the\ndataset. The model consists of Pseudo-Voigt distributions positioned at the identified peak\nlocations and a baseline Gaussian distribution that captures the area that is not part of the\nPseudo-Voigt distributions. The Pseudo-Voigt distribution described by Equations 2 and 3 is\nsimply the linear combination of a Gaussian and a Lorentzian. This distribution is often used\nin fitting experimental spectral data due to it being a highly generalizable function able to fit\na large variety of peak shapes (Wertheim, Butler, West, & Buchanan, 1974).\n\n(1 − α)A\nαA\nσ\nf v (x; A; µ; σ; α) =\np\nexp [−(x − µ)2=2σ g 2] +\n[\n]\n(2)\nσ g\n2π\nπ (x − µ)2 + σ2\np\nσ g = σ= 2 ln 2\n(3)\n\nOnce the model is generated, an optimized fit is found by allowing all parameters to vary\nexcept the center position of the Pseudo-Voigt peaks, which are assigned via the previously",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5986,
+   "char_end": 8547,
+   "text": "identified peak locations. Figure 2b presents an example of an initial model fit and the model\nfit once optimized specifically for that charge cycle.\n\nFigure 2: Fitting process on an example differential capacity curve.\n\nFurther example model fits can be found on GitHub. From this model, peak areas, widths,\nand shapes can be extracted and examined to give further insight into the electrochemical\nprocesses occurring. The software also utilizes an SQLite database backend to store raw\ndata, cleaned data, model parameters, and peak descriptors for each cycle. In addition to the\ndata processing abilities of the software, a Dash-based web application has been developed\nwhere users can upload their own raw data to be processed and visualize the resulting dQ/dV\nplots and peak descriptors. Users can also evaluate the model fit, alter the threshold for\npeak detection, and update the model and descriptors in the database. From this application\nusers can also download the cycle descriptors data as a CSV file for their own uses. Further\ninstructions and descriptions of the software functionality can be found in the DiffCapAnalyzer\nGithub repo.\nIn summary, DiffCapAnalyzer provides the ability to quantitatively analyze battery cycling data.\nThe peak descriptors obtained from DiffCapAnalyzer could be used to classify electrochemical\nevents, visualize battery degradation over time, or as features in state of health analyses. This\npackage also lays the groundwork for a standardized method for cleaning and analyzing this\ntype of data. We hope that this Python package advances the field of electrochemistry and\nenables researchers to better analyze, interpret, and present their battery cycling data.\n\nAcknowledgments\n\nThis project was supported by: Data Intensive Research Enabling Clean Technology (DIRECT)\nNational Science Foundation (NSF) National Research Traineeship (DGE-1633216), the State\nof Washington through the University of Washington (UW) Clean Energy Institute and the UW\neScience Institute, in part upon the work of S.A. and G.A.W. supported by the NSF Graduate\nResearch Fellowship under Grants No. DGE-1762114 and DGE-1256082, respectively, and via\nfunding from the Washington Research Foundation.\n\nReferences\n\nAihara, Y., Ito, S., Omoda, R., Yamada, T., Fujiki, S., Watanabe, T., Park, Y., et al. (2016).\nThe electrochemical characteristics and applicability of an amorphous sulfide-based solid\nion conductor for the next-generation solid-state lithium secondary batteries. Frontiers in\nEnergy Research, 4. doi:10.3389/fenrg.2016.00018",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8549,
+   "char_end": 11059,
+   "text": "Bian, X., Liu, L., & Yan, J. (2019). A model for state-of-health estimation of lithium ion\nbatteries based on charging profiles. Energy, 177, 57-65. doi:10.1016/j.energy.2019.04.\n070\nBloom, I., Jansen, A. N., Abraham, D. P., Knuth, J., Jones, S. A., Battaglia, V. S., &\nHenriksen, G. L. (2005). Differential voltage analyses of high-power, lithium-ion cells: 1.\nTechnique and application. Journal of Power Sources, 139(1-2), 295-303. doi:10.1016/j.\njpowsour.2004.07.021\nChristophersen, J. P., Bloom, I., Thomas, E. V., Gering, K. L., Henriksen, G. L., Battaglia,\nV. S., & Howell, D. (2006). Advanced technology development program for lithium-ion\nbatteries: Gen 2 performance evaluation final report. doi:10.2172/911596\nChristophersen, J. P., & Shaw, S. R. (2010). Using radial basis functions to approximate\nbattery differential capacity and differential voltage. Journal of Power Sources, 195(4),\n1225-1234. doi:10.1016/j.jpowsour.2009.08.094\nHe, J., Bian, X., Liu, L., Wei, Z., & Yan, F. (2020). Comparative study of curve determination\nmethods for incremental capacity analysis and state of health estimation of lithium-ion\nbattery. Journal of Energy Storage, 29, 101400. doi:10.1016/j.est.2020.101400\nHuang, M. (2019). Incremental capacity analysis-based impact study of diverse usage patterns\non lithium-ion battery aging in electrified vehicles. Batteries, 5(3), 59. doi:10.3390/\nbatteries5030059\nMarzocca, L. M., & Atwater, T. B. (n.d.). Differential capacity-based modeling for in-use\nbattery diagnostics, prognostics, and quality assurance. U.S. Army RDECOM Communications, Electronics, Research, Development and Engineering Center Aberdeen Proving\nGround, MD 21005.\nPeakUtils. (n.d.).Bitbucket. Retrieved from https://bitbucket.org/lucashnegri/peakutils/src/\nmaster/\nTorai, S., Nakagomi, M., Yoshitake, S., Yamaguchi, S., & Oyama, N. (2016). State-of-health\nestimation of LiFePO 4 /graphite batteries based on a model using differential capacity.\nJournal of Power Sources, 306, 62-69. doi:10.1016/j.jpowsour.2015.11.070\nWeng, C., Cui, Y., Sun, J., & Peng, H. (2013). On-board state of health monitoring of\nlithium-ion batteries using incremental capacity analysis with support vector regression.\nJournal of Power Sources, 235, 36-44. doi:10.1016/j.jpowsour.2013.02.012\nWertheim, G. K., Butler, M. A., West, K. W., & Buchanan, D. N. E. (1974). Determination\nof the Gaussian and Lorentzian content of experimental line shapes. Review of Scientific\nInstruments, 45(11), 1369-1371. doi:10.1063/1.1686503",
+   "margin_text": ""
+  }
+ ]
+}

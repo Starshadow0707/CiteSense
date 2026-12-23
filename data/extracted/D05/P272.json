@@ -1,0 +1,215 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P272",
+ "doi": "10.21105/joss.03296",
+ "title": "Reiz: Structural Source Code Search",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.03296.pdf",
+ "pdf_sha256": "47c74c5f237167bab0b0ed097293f86ba268176f2227220349231d31d94a4ac7",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 78,
+   "doc_offset": 78,
+   "heading_end": 85,
+   "bbox": [
+    166.9,
+    210.0,
+    228.2,
+    224.3
+   ],
+   "section_end": 265
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 265,
+   "doc_offset": 265,
+   "heading_end": 282,
+   "bbox": [
+    166.9,
+    278.3,
+    289.7,
+    292.6
+   ],
+   "section_end": 1361
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1361,
+   "doc_offset": 1361,
+   "heading_end": 1379,
+   "bbox": [
+    166.9,
+    484.0,
+    279.2,
+    498.3
+   ],
+   "section_end": 2436
+  },
+  {
+   "heading": "Method",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2436,
+   "heading_end": 2442,
+   "bbox": [
+    166.9,
+    101.2,
+    218.4,
+    115.5
+   ],
+   "section_end": 3234
+  },
+  {
+   "heading": "Sampling Source Code",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 798,
+   "doc_offset": 3234,
+   "heading_end": 3254,
+   "bbox": [
+    166.9,
+    610.2,
+    290.9,
+    622.2
+   ],
+   "section_end": 4517
+  },
+  {
+   "heading": "Query Compiler",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 400,
+   "doc_offset": 4517,
+   "heading_end": 4531,
+   "bbox": [
+    166.9,
+    176.2,
+    252.7,
+    188.2
+   ],
+   "section_end": 6072
+  },
+  {
+   "heading": "Evaluation",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 279,
+   "doc_offset": 6072,
+   "heading_end": 6082,
+   "bbox": [
+    166.9,
+    215.2,
+    235.4,
+    229.6
+   ],
+   "section_end": 7763
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 7763,
+   "heading_end": 7773,
+   "bbox": [
+    166.9,
+    100.5,
+    225.6,
+    112.5
+   ],
+   "section_end": 8114
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 351,
+   "doc_offset": 8114,
+   "heading_end": 8124,
+   "bbox": [
+    166.9,
+    185.8,
+    237.6,
+    200.1
+   ],
+   "section_end": 9573
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2434,
+   "text": "Reiz: Structural Source Code Search\nBatuhan Taskaya1\n\n1 Python Core Developer\nSummary\nReiz is a structural source code search engine that can execute queries written in ReizQL to\nretrieve partially known syntactical constructs inside a pre-processed source index.\n\nStatement of need\nThe fact that developers search source code every day is undeniable. This need to search has\nvarious reasons by different groups of people. When introducing new features to a language,\ndevelopers often need to see what kind of an impact that those will have before actually\nbothering to implement it (or even discuss it in the first place). Prior to making any changes\non a publicly facing API, maintainers of those libraries do the pre-requisite work of collecting\nsamples and estimating the ramifications that operation might cause. When the documentation of a framework doesn’t sustain the curiosity, searching for a structure (e.g., a function,\na constant) to see how it can be utilized in real-world software is a common need among\ndevelopers (Xia et al., 2017).\nFor the problems mentioned above, we present Reiz: a source code search engine backend\nthat can exercise queries to match syntax trees in order to leverage the existing language\nsyntax to describe partial knowledge (e.g., a searching for a try/ finally construct without\nknowing what is under the try block).\n\nState of the field\n\nPopular source code search engines (e.g., GitHub Code Search GitHub Code Search (2021))\nuse full-text search where the code is treated no differently than a regular textual document.\nEven though this approach works for some basic queries, structurally it can’t go further than\nmatching token sequences. This often causes seeing irrelevant search results on complex\nqueries, or even not being able to express the search itself in a purely textual form. In the\npast, there has been some work done regarding making queries more expressive through regular\nexpressions (one example might codesearch.debian.net (Stapelberg, 2012)), and even annotating the result set with some semantic and structural knowledge (via finding and resolving\nAPI names (Bajracharya et al., 2014)). There also have been various tools (Kluyver, 2014;\nPaganini, 2017) to search AST patterns within source code, but with a limited query format\nand in a file-by-file basis (no index database) which makes them quite hard to work with in\norder to examine a large dataset of source code.",
+   "margin_text": "DOI: 10.21105/joss.03296\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Matthew Sottile\nReviewers:\n• @lutzhamel\n• @yuhc\n\nSubmitted: 24 April 2021\nPublished: 27 June 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2436,
+   "char_end": 4115,
+   "text": "Method\n\nFigure 1: Stages from the Reiz’s pipeline.\n\nThe internals consists of a pipeline that enables the ability to plug in and out different components, such as for frontends of different languages. The primary piece that every other\ncomponent directly or indirectly interacts with is the Index DB (a.k.a. source warehouse)\nwhere the serialized AASTs (Annotated Abstract Syntax Trees) are being held. It is based\non an EdgeDB (“EdgeDB,” 2020) instance which interprets the compiled queries and returns\nthe raw result set. The schema used in the Index DB is in the format of ESDL (EdgeDB\nSchema Definition Language) and automatically generated from the host language’s ASDL\n(Wang et al., 1997) declaration. ASDL is a common format used by many different projects,\nmost notably by CPython itself.\n\nSampling Source Code\nReiz is able to sample source code from a list of projects on a git remote (e.g., GitHub). The\nreference implementation for Reiz comes with an indexer which can automatically construct a\nlist for the most popular packages on PyPI, according to the download statistics (Kemenade\n& Si, 2021). The list then gets cross-linked to the project’s corresponding source control\nplatforms (so that, we can reference the revision that we are fetching). Later on, the data\ngets downloaded via git and then gets sanitized until there is nothing left besides valid source\nfiles for the host language.\nSubsequently, files get parsed to the AST form offered by the host language, and then annotated with some static knowledge, so that the computation of these properties won’t cost\nanything at runtime. The annotations include node tags (a unique identifier for a piece of AST",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4117,
+   "char_end": 5791,
+   "text": "that will be the same every time the same structure is annotated, like tree hash), ancestral\ninformation (like a set of 2-element tuples, where the first one points to the parent type and\nthe the second one points to the field that the child belongs to) and metadata regarding the\nproject (like the filename, project name, GitHub URL). Afterward the annotated AST gets\nserialized into the Index DB.\n\nQuery Compiler\nstart\n::= match_pattern\n\npattern\n::= negate_pattern\n| or_pattern\n| and_pattern\n| match_pattern\n| sequential_pattern\n| reference_pattern\n| match_string_pattern\n| atom_pattern\n\nnegate_pattern\n::= \"not\" pattern\nor_pattern\n::= pattern \"|\" pattern\nand_pattern\n::= pattern \"&\" pattern\nmatch_pattern\n::= NAME \"(\" \",\".argument+ \")\"\nsequential_pattern\n::= \"[\" \",\".(pattern | \"*\" IGNORE)+ \"]\"\nreference_pattern\n::= \"~\" NAME\natom_pattern\n::= NONE\n| STRING\n| NUMBER\n| IGNORE\n| \"f\" STRING\n\nargument\n::= pattern\n| NAME \"=\" pattern\n\nNONE\n::= \"None\"\nIGNORE\n::= \"...\"\nNAME\n::= \"a\"..\"Z\"\nNUMBER\n::= INTEGER | FLOAT\nThe grammar above describes the ReizQL language which is embedded into the execution\nengine. It can be used as is, or can be selected as a compilation target for a higher level\nlanguage that is more integrated with the syntax of the host language.\nFollowing query will search for all occurrences of a for loop, where the target’s result method\nis called subsequently in the loop body. The target is an example of the reference pattern,\nwhich has a query-bound value (e.g., if the first ~target capture is X, then the following\ncapture is also expected to be the same).\nFor(\ntarget=~target,\nbody=[\nExpr(\nvalue=Call(\nfunc=Attribute(value=~target, attr=\"result\")\n)\n)",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5793,
+   "char_end": 7761,
+   "text": "],\n)\nThe query in the example can be automatically generated through various forms, as well as\nbeing hand written. For example, the IRun project targets ReizQL with a python superset\nform to be a more human friendly interface to the engine:\nfor $target in ...:\n$target.result()\n\nEvaluation\nFor the limited subset of things that can be described in any of the competitor engines, we\nevaluate the performance of Reiz by running similiar queries in Github Code Search (GitHub\nCode Search, 2021) grep.app (Grep.app, 2021) and Krugle (Krugle.com, 2021) and report\nback the amount of true / false positives. Each result that contains an exact match with the\nintended objective, e.g., a call to len(...) function will be counted as a true positive, and\notherwise will be counted as a false positive. Some engines offer multiple matches per result,\nand they will be marked as true positive if any of them checks out with the objective. We\nalso discard match spans, since none of the competitors can successfully display the expression\nboundaries.\nObjective: search for a len(...) call\n\nengine\nquery\ntrue positives\nfalse positives\nGithub Code Search\nlanguage:python len()\n5\n5\ngrep.app\nlen\\((.*)\\)\n10\n0\nKrugle (advanced)\nlen functioncall:len\n10\n0\nReiz\nCall(Name(\"len\"))\n10\n0\n\nObjective: search for an addition or a subtraction operation\n\nengine\nquery\ntrue positives\nfalse positives\nGithub Code Search\nlanguage:python + -\n0\n0\nKrugle (fuzzy)\nexpr + expr / expr - expr\n0\n0\nKrugle (solr syntax)\n\\+ \\-\n2\n8\nKrugle (regex syntax)\n(.*)(\\+\\|\\-)(.*)\n1\n9\ngrep.app\n(.*)(\\+\\|\\-)(.*)\n2\n8\nReiz\nBinOp(op=Add() \\| Sub())\n10\n0\n\nObjective: search for a return statement that returns a tuple return ..., ...\n\nengine\nquery\ntrue positives\nfalse positives\nGithub Code Search\nlanguage:python return ,\n2\n8\nKrugle (solr syntax)\nreturn \\,\n1\n9\nKrugle (regex syntax)\nreturn ((.*))(,\\s*(.*))+\n0\n10\ngrep.app\nreturn ((.*))(,\\s*(.*))+\n0\n10\ngrep.app (2)\nreturn \\(((.*))(,\\s*(.*))+\\)\n9\n1\nReiz\nReturn(Tuple())\n10\n0",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7763,
+   "char_end": 9573,
+   "text": "Conclusion\nOn all three objectives, Reiz got all the matches as true-positive due to due to it’s ability\nto leverage syntax tree structure as well as other annotations that it could collect at preprocessing stage (such as node boundaries to report the exact location) unlike others where\nthe source code is exercised like a regular textual document.\n\nReferences\n\nBajracharya, S., Ossher, J., & Lopes, C. (2014). Sourcerer: An infrastructure for large-scale\ncollection and analysis of open-source code. Science of Computer Programming, 79, 241-\n259. https://doi.org/10.1016/j.scico.2012.04.008\nEdgeDB: The next generation relational database. (2020). In GitHub repository. EdgeDB.\nhttps://github.com/edgedb/edgedb\nGitHub code search. (2021). GitHub. https://github.com/search\nGrep.app. (2021). grep.app. https://grep.app\nKemenade, H. van, & Si, R. (2021). Hugovk/top-pypi-packages: Release 2021.04. https:\n//doi.org/10.5281/zenodo.4657163\nKluyver, T. (2014). Astsearch: Intelligently search in python code. In GitHub repository.\nhttps://github.com/takluyver/astsearch\nKrugle.com. (2021). krugle.com. https://krugle.com\nPaganini, J. D. (2017). Fast: Find in AST. In GitHub repository. https://github.com/jonatas/\nfast\nStapelberg, M. (2012). Debian code search. In Bachelor-Thesis. Hochschule Mannheim\nFakultät für Informatik. http://codesearch.debian.net/research/bsc-thesis.pdf\nWang, D. C., Appel, A. W., Korn, J. L., & Serra, C. S. (1997). The zephyr abstract syntax\ndescription language. Proceedings of the Conference on Domain-Specific Languages on\nConference on Domain-Specific Languages (DSL), 1997, 17.\nXia, X., Bao, L., Lo, D., Kochhar, P. S., Hassan, A. E., & Xing, Z. (2017). What do\ndevelopers search for on the web? Empirical Softw. Engg., 22(6), 3149-3185. https:\n//doi.org/10.1007/s10664-017-9514-4",
+   "margin_text": ""
+  }
+ ]
+}

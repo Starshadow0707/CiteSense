@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P263",
+ "doi": "10.21105/joss.02173",
+ "title": "Autorank: A Python package for automated ranking of classifiers",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.02173.pdf",
+ "pdf_sha256": "e9fce92c71b12e15b8d0e9abc3004c8018075d18bf9e3f2ebeee494d051d4313",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 152,
+   "doc_offset": 152,
+   "heading_end": 159,
+   "bbox": [
+    166.9,
+    258.8,
+    228.2,
+    273.1
+   ],
+   "section_end": 2918
+  },
+  {
+   "heading": "Using Autorank",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 481,
+   "doc_offset": 2918,
+   "heading_end": 2932,
+   "bbox": [
+    166.9,
+    483.6,
+    268.7,
+    497.9
+   ],
+   "section_end": 5534
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1444,
+   "doc_offset": 5534,
+   "heading_end": 5550,
+   "bbox": [
+    166.9,
+    570.7,
+    291.7,
+    585.1
+   ],
+   "section_end": 5607
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1517,
+   "doc_offset": 5607,
+   "heading_end": 5617,
+   "bbox": [
+    166.9,
+    638.9,
+    237.6,
+    653.3
+   ],
+   "section_end": 6179
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2435,
+   "text": "Autorank: A Python package for automated ranking of\nclassifiers\n\nSteffen Herbold1\n\n1 Institute for Computer Science, University of Goettingen, Germany\n\nSummary\n\nAnalyses to determine differences in the central tendency, e.g., mean or median values, are an\nimportant application of statistics. Often, such comparisons must be done with paired samples,\ni.e., populations that are not dependent on each other. This is, for example, required if the\nperformance different machine learning algorithms should be compared on multiple data sets.\nThe performance measures on each data set are then the paired samples, the difference in\nthe central tendency can be used to rank the different algorithms. This problem is not new\nand how such tests could be done was already described in the well-known article by Demšar\n(2006).\nRegardless, the correct use of Demšar’s guidelines is hard for non-experts in statistics. The\ndistribution of the populations must be analyzed with the Shapiro-Wilk test for normality\nand, depending on the normality with Levene’s test or Bartlett’s tests for homogeneity of the\ndata. Based on the results and the number of populations, researchers must decide whether the\npaired t-test, Wilcoxon’s rank sum test, repeated measures ANOVA with Tukey’s HSD as posthoc test, or Friedman’s tests and Nemenyi’s post-hoc test is the suitable statistical framework.\nAll this is already quite complex. Additionally, researchers must adjust the significance level\ndue to the number of tests to achieve the desired family-wise significance and control the\nfalse-positive rate of the test results.\nMoreover, there are important aspects that go beyond Demšar’s guidelines regarding best\npractice for the reporting of statistical result. Good reporting of the results goes beyond\nsimply stating the significance of findings. Additional aspects also matter, e.g., effect sizes,\nconfidence intervals, and the decision whether it is appropriate to report the mean value and\nstandard deviation, or whether the median value and the median absolute deviation are better\nsuited.\nThe goal of Autorank is to simplify the statistical analysis for non-experts. Autorank takes\ncare of all of the above with a single function call. This is the difference between Autorank\nother packages, like Scipy (Virtanen et al., 2020), who expect users to know which tests to\nuse and how to interpret the results. The decision flow of Autorank is as follows.",
+   "margin_text": "DOI: 10.21105/joss.02173\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @JonathanReardon\n• @ejhigson\n\nSubmitted: 17 February 2020\nPublished: 14 April 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2437,
+   "char_end": 4088,
+   "text": "Figure 1: Decision Flow\n\nAdditional functions allow the generation of appropriate plots, result tables, and even of a\ncomplete latex document. All that is required is the data about the populations is in a\ndataframe.\nWe believe that Autorank can help to avoid common statistical errors such as, such as the use\nof inappropriate statistical tests, reporting of parametric measures instead of non-parametric\nmeasures in case of non-normal data, and incomplete reporting in general.\n\nUsing Autorank\n\nIn our research, we recently used autorank to compare differences between data generation\nmethods for defect prediction research (Herbold, Trautsch, & Trautsch, 2020). In general,\nAutorank can be used anywhere, where different classifiers are compared on multiple data\nsets. The results must only be prepared as a dataframe. For example, the dataframe could\ncontain the accuracy of classifiers trained on different data sets.1 The following three lines\nwould then perform the statistical tests, generate the textual description of the results, as well\nas the plot of the results.\n\n> from autorank import autorank, create_report, plot_stats\n> results = autorank(data)\n> create_report(results)\nThe statistical analysis was conducted for 6 populations with 20 paired\nsamples.\nThe family-wise significance level of the tests is alpha=0.050.\nWe rejected the null hypothesis that the population is normal for the\npopulation Random Forest (p=0.000). Therefore, we assume that not all\npopulations are normal.\nBecause we have more than two populations and the populations and one of\n\n1See also: https://github.com/sherbold/autorank/tree/master/examples/sklearn.py",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4090,
+   "char_end": 5934,
+   "text": "them is not normal, we use the non-parametric Friedman test as omnibus\ntest to determine if there are any significant differences between the\nmedian values of the populations. We use the post-hoc Nemenyi test to\ninfer which differences are significant. We report the median (MD), the\nmedian absolute deviation (MAD) and the mean rank (MR) among all\npopulations over the samples. Differences between populations are\nsignificant, if the difference of the mean rank is greater than the\ncritical distance CD=1.686 of the Nemenyi test.\nWe reject the null hypothesis (p=0.000) of the Friedman test that there\nis no difference in the central tendency of the populations Naive Bayes\n(MD=0.875+-0.065, MAD=0.053, MR=2.750), Random Forest (MD=0.850+-0.100,\nMAD=0.062, MR=2.850), RBF SVM (MD=0.885+-0.217, MAD=0.059, MR=2.900),\nNeural Net (MD=0.876+-0.070, MAD=0.045, MR=3.300), Decision Tree\n(MD=0.810+-0.173, MAD=0.074, MR=4.525), and Linear SVM (MD=0.710+-0.245,\nMAD=0.253, MR=4.675). Therefore, we assume that there is a statistically\nsignificant difference between the median values of the populations.\nBased the post-hoc Nemenyi test, we assume that there are no significant\ndifferences within the following groups: Naive Bayes, Random Forest, RBF\nSVM, and Neural Net; Random Forest, RBF SVM, Neural Net, and Decision\nTree; Neural Net, Decision Tree, and Linear SVM. All other differences\nare significant.\n\n> plot_stats(data)\n\nFigure 2: CD Diagram\n\nAcknowledgements\n\nThis work is partially funded by DFG Grant 402774445.\n\nReferences\n\nDemšar, J. (2006). Statistical comparisons of classifiers over multiple data sets. J. Mach.\nLearn. Res., 7, 1-30.\nHerbold, S., Trautsch, A., & Trautsch, F. (2020). Issues with szz: An empirical assessment\nof the state of practice of defect prediction data collection. Retrieved from http://arxiv.\norg/abs/1911.08938",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5936,
+   "char_end": 6179,
+   "text": "Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D.,\nBurovski, E., et al. (2020). SciPy 1.0: Fundamental Algorithms for Scientific Computing\nin Python. Nature Methods, 17, 261-272. doi:10.1038/s41592-019-0686-2",
+   "margin_text": ""
+  }
+ ]
+}

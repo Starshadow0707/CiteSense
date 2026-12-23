@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P478",
+ "doi": "10.21105/joss.07745",
+ "title": "NMRInversions.jl, a Julia package for time-domain Nuclear Magnetic Resonance",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.07745.pdf",
+ "pdf_sha256": "b42409c2fd065fdfc78495e22701a4831035fbf3337371fee6616a1119024abb",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 391,
+   "doc_offset": 391,
+   "heading_end": 398,
+   "bbox": [
+    166.9,
+    279.5,
+    223.2,
+    293.4
+   ],
+   "section_end": 1252
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1252,
+   "doc_offset": 1252,
+   "heading_end": 1269,
+   "bbox": [
+    166.9,
+    467.2,
+    279.9,
+    481.1
+   ],
+   "section_end": 3623
+  },
+  {
+   "heading": "Theory",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 496,
+   "doc_offset": 3623,
+   "heading_end": 3629,
+   "bbox": [
+    166.9,
+    198.1,
+    209.2,
+    212.0
+   ],
+   "section_end": 5171
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2044,
+   "doc_offset": 5171,
+   "heading_end": 5187,
+   "bbox": [
+    166.9,
+    493.4,
+    281.3,
+    507.4
+   ],
+   "section_end": 5458
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2331,
+   "doc_offset": 5458,
+   "heading_end": 5468,
+   "bbox": [
+    166.9,
+    585.7,
+    231.8,
+    599.6
+   ],
+   "section_end": 6673
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3125,
+   "text": "NMRInversions.jl, a Julia package for time-domain\nNuclear Magnetic Resonance\nAristarchos Mavridis 1 and Carmine D’Agostino 1,2\n\n1 Department of Chemical Engineering, The University of Manchester, Oxford Road, Manchester, UK 2\nDipartimento di Ingegneria Civile, Chimica, Ambientale e dei Materiali (DICAM), Alma Mater Studiorum\nUniversità di Bologna, Via Terracini, 28, 40131 Bologna, Italy\n\nSummary\nThis package provides a library of functions as a user-friendly interface for performing timedomain Nuclear Magnetic Resonance (NMR) data processing and visualizations. It is aimed\ntowards NMR users who are not necessarily familiar with the Julia programming language, or\neven programming in general.\nFunctionality includes importing data from various NMR instrument formats, performing\nphase-correction on raw data, fitting multi-exponential curves using numerical inversions, and\ninteractively visualizing the results in a straightforward manner.\nIt should be noted that the aforementioned inversions should not be confused with harmonic\ninversions (Mandelshtam & Taylor, 1997) used in NMR spectroscopy. These can be handled\nby other packages such as “harminv” (Johnson, 2023), and are not yet implemented in\nNMRInversions.jl at the time of writing.\n\nStatement of need\nNMR relaxation and diffusion methods are popular in various fields of science and engineering,\nwith applications including studying the properties of porous rocks, catalyst supports and\nbiological tissues, among many others. In order to extract useful information from such\nmeasurements, numerical inversions are often used to uncover the different relaxation times or\ndiffusion coefficients contributing to the experimental data.\nHowever, working with the aforementioned inversion methods can be quite daunting towards\nusers who are not very familiar with linear algebra, optimization methods, or programming\nenvironments in general. This package can cover the needs of users who would like a very\nsimple interface for everyday data processing, without assuming any knowledge on the topic,\nwhile retaining the ability to dive into the details and have control over every step of the\nprocess if needed, once experience is acquired.\nThe Julia programming language (Bezanson et al., 2017) is an excellent option for such a\npackage, since it provides user-friendly, high level syntax which is similar to MATLAB, without\nany compromise when it comes to computational performance. It’s a thriving ecosystem for\nscientific computing applications, with several optimization libraries able to tackle the problems\narising in NMR applications. Julia’s capabilities can enable easy integration with the latest\nadvances from the literature, without the need for writing solvers in low-level languages for\nperformance purposes, in line with Julia’s philosophy of solving the “two language problem”.\nAdditionally, Julia’s “multiple dispatch” allow us to use the same function names for different\noperations, depending on the function inputs. This enables our package to be more user-friendly,\nas it reduces the number of functions that need to be memorized by the user.",
+   "margin_text": "DOI: 10.21105/joss.07745\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Bonan Zhu\nReviewers:\n• @cfarm6\n• @hessammehr\n\nSubmitted: 04 November 2024\nPublished: 23 May 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3127,
+   "char_end": 6233,
+   "text": "Instrument manufactures often provide algorithms similar to the ones provided in this package,\nhowever, they are often part of graphical user interfaces, which don’t offer customization\nopportunities, and lack the flexibility of writing scripts to efficiently process large sets of data.\nFurthermore, general efforts should be made in improving the reproducibility of scientific\nresearch, and having accessible, open-source algorithms is of paramount importance when\nworking towards such goals.\n\nTheory\nNumerical inversion methods have been used extensively in the NMR literature for the last fifty\nyears. Recent advances in computer performance have made these methods more accessible\nthan ever, with the average laptop computer nowadays being easily capable of tackling such\ncomputations with ease.\nRelaxation and diffusion NMR experiments in fluids yield exponentially-decaying signals,\naccording to the BPP theory (Bloembergen et al., 1948). Characterizing the rate of these\ndecays can provide valuable information on the physical and chemical characteristics of the\nsample.\nUsually, there are multiple relaxation times and/or diffusion coefficients within most samples\nof interest, which can represent different pore environments, functional groups, among others.\nTherefore, multi-exponential forms are commonly used to characterize the data. Recovering\nthe correct distributions is an inverse problem with many possible solutions. We must therefore\nrely on regularization methods, where we are looking to minimize not only the residuals of the\nfit, but also a penalty term, such as the norm of the solution.\nIt is very common to refer to these methods as “Inverse Laplace Transforms” (or “ILT’s”) in\nthe NMR literature. However, this terminology can be misleading (Fordham et al., 2017), and\nthus the more general term “Numerical Inversions” is preferred.\nThe methods used in this package are mainly based on (Mitchell et al., 2012) and (Hansen,\n2010). Mathematical notation in the source code mostly follows the aforementioned sources.\n\nAcknowledgements\nThe authors would like to acknowledge funding from bp-ICAM and the EPSRC, and support\nfrom the ICAM69 project mentors, Mark Sankey and Kuhan Chellappah. Furthermore, A.\nMavridis would like to thank the Julia community for numerous helpful discussions around the\ntopic.\n\nReferences\n\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A fresh approach to\nnumerical computing. SIAM Review, 59(1), 65-98. https://doi.org/10.1137/141000671\nBloembergen, N., Purcell, E. M., & Pound, R. V. (1948). Relaxation effects in nuclear magnetic\nresonance absorption. Phys. Rev., 73, 679-712. https://doi.org/10.1103/PhysRev.73.679\nFordham, E., Venkataramanan, L., Mitchell, J., & Valori, A. (2017). What are, and what are\nnot, inverse laplace transforms. Diffusion Fundamentals, 29. https://doi.org/10.62721/\ndiffusion-fundamentals.29.952\nHansen, P. C. (2010). Discrete inverse problems: Insight and algorithms. Society for Industrial;\nApplied Mathematics.\nJohnson, S. G. (2023). Harminv (Version 1.4.2). https://github.com/NanoComp/harminv",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6235,
+   "char_end": 6673,
+   "text": "Mandelshtam, V. A., & Taylor, H. S. (1997). Harmonic inversion of time signals and its\napplications. The Journal of Chemical Physics, 107(17), 6756-6769. https://doi.org/10.\n1063/1.475324\nMitchell, J., Chandrasekera, T. C., & Gladden, L. F. (2012). Numerical estimation of relaxation\nand diffusion distributions in two dimensions. Progress in Nuclear Magnetic Resonance\nSpectroscopy, 62, 34-50. https://doi.org/10.1016/j.pnmrs.2011.07.002",
+   "margin_text": ""
+  }
+ ]
+}

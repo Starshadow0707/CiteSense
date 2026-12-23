@@ -1,0 +1,167 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P342",
+ "doi": "10.21105/joss.05927",
+ "title": "Automatic Computation for Robot Design (ACRoD): A Python package for numerical calculation of Jacobian of a robot at a given configuration around a specified end-effector point",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.05927.pdf",
+ "pdf_sha256": "f2a4a457db0213069837a74f0a1132a2c371dbb645c95c6051f38998e6b9c335",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 416,
+   "doc_offset": 416,
+   "heading_end": 423,
+   "bbox": [
+    166.9,
+    312.4,
+    223.2,
+    326.3
+   ],
+   "section_end": 4326
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 661,
+   "doc_offset": 4326,
+   "heading_end": 4343,
+   "bbox": [
+    166.9,
+    216.1,
+    279.9,
+    229.9
+   ],
+   "section_end": 6206
+  },
+  {
+   "heading": "Method",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2541,
+   "doc_offset": 6206,
+   "heading_end": 6212,
+   "bbox": [
+    166.9,
+    496.0,
+    206.7,
+    507.6
+   ],
+   "section_end": 7275
+  },
+  {
+   "heading": "Comparison with other Jacobian-computation software packages",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 3610,
+   "doc_offset": 7275,
+   "heading_end": 7335,
+   "bbox": [
+    166.9,
+    673.8,
+    490.6,
+    685.4
+   ],
+   "section_end": 9735
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1933,
+   "doc_offset": 9735,
+   "heading_end": 9751,
+   "bbox": [
+    166.9,
+    554.4,
+    281.3,
+    568.3
+   ],
+   "section_end": 10143
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2341,
+   "doc_offset": 10143,
+   "heading_end": 10153,
+   "bbox": [
+    166.9,
+    657.6,
+    231.8,
+    671.5
+   ],
+   "section_end": 14422
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3663,
+   "text": "Automatic Computation for Robot Design (ACRoD):\nA Python package for numerical calculation of\nJacobian of a robot at a given configuration around a\nspecified end-effector point\nAkkarapakam Suneesh Jacob 1*¶ and Rituparna Datta 2*\n\n1 Indian Institute of Technology Kanpur, Kanpur, India. 2 Capgemini Technological Services India\nLimited, Bengaluru, India. ¶ Corresponding author * These authors contributed equally.\n\nSummary\nThe Jacobian of a robot refers to the matrix that linearly maps the velocity components of\nthe end-effector and the velocities at the actuated joints. The Jacobian is extensively used\nin dimensional synthesis for Jacobian-based optimal performances of robotic manipulators, in\nwhich the optimal dimensional parameters of robots are computed. Determination of accurate\nmobility (Yang et al., 2008) of planar and spatial mechanisms can also be performed by using\nJacobian in cases where Chebychev-Grübler-Kutzbach criterion cannot accurately determine\nthe mobility (Gogu, 2005). As a result, Jacobian is a significant part for both kinematic analysis,\ndimensional synthesis and mobility determination of a mechanism. Hence, the formulation\nof Jacobian has its key importance in the literature and in the application of performance\noptimisation along with mobility computation. Formulation of Jacobian for serial manipulators\ncan be computed easily, however, it is increasingly complicated to formulate Jacobian for\nparallel manipulators due to the existence of passive joint velocities and the nature in which\nthese are related to active joint velocities. Several studies (Altuzarra et al., 2006; Dutre et al.,\n1997; D. Kim et al., 2000; S.-G. Kim & Ryu, 2003) exist for formulation of parallel manipulators\nbut all these studies are dependent on human inspection at some level. Several open source\nsoftware packages are also available for Jacobian formulation (Baumgärtner & Miller, 2022;\nLee et al., 2018; Nadeau, 2019; Owan et al., 2018), but either their application is limited\nto serial manipulators, they require human intervention, or they are part of computationally\nexpensive simulations. For example, TriP (Baumgärtner & Miller, 2022) does facilitate Jacobian\ncomputation with closed-loop chains in the manipulator structure, however, as obvious from\nthe tripedal robot example in the documentary, human inspection is apparently required to\nappropriately join the legs of the robot. To alleviate the drawback of the requirement of human\ninspection, the present research aims to formulate Jacobian that is required for dimensional\nsynthesis for optimal performance around a single point that can be used for any non-redundant\nmanipulator without any dependency on human inspection. Jacob and Dasgupta (Jacob &\nDasgupta, 2022) used a systematic method as a tool to formulate Jacobian matrices for several\nmanipulators in bulk for performance optimisation around a given task point. However, several\nsteps in that algorithm are not totally computerised but rather human-intervention-dependent.\nMoreover, it can be applicable only with four types of joints. The current paper extends their\nmethod to present a fully computerisable Jacobian formulation algorithm that is applicable for\ngeneral non-redundant planar and spatial manipulators of any topological structure of seven\ntypes of joints, namely revolute, prismatic, cylindrical, spherical, universal, helical and plane\njoints. Based on this extended method, the Python package Automatic Computation for\nRobot Design (ACRoD) is developed by the authors. ACRoD provides a Python-based package\nfor generating functions required to compute the Jacobian at a given configuration for a",
+   "margin_text": "DOI: 10.21105/joss.05927\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kevin M. Moerman\nReviewers:\n• @gfadini\n• @CameronDevine\n• @JHartzer\n\nSubmitted: 24 May 2023\nPublished: 21 March 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3665,
+   "char_end": 7800,
+   "text": "given end-effector point, merely from the simple topological information of the robot in a\nfully automated manner. This can be directly used in optimisation process to derive optimal\ndimensions of the robot for optimal performance around a given end-effector point, thereby\navoiding many tedious steps in manual formulation, especially when a comparison study is\nperformed on multiple manipulators in bulk (Jacob & Dasgupta, 2022). ACRoD uses NumPy\n(Harris et al., 2020) and SymPy (Meurer et al., 2017) packages to generate the functions for\nJacobian, which can be directly used in optimisation process to find the optimal dimensional\nparameters of the robot.\n\nStatement of need\nFor a manipulator of a given topology, designing the dimensions based on optimising Jacobianbased performance parameters (such as manipulability index and condition number (Patel &\nSobh, 2015)) around a given end-effector point would require only the topological information\nfor the formulation of Jacobian, as every other step can be automated. Formulation of Jacobian\nfor parallel manipulators and serial-parallel hybrid manipulators are non-trivial, although all\nthe steps of Jacobian formulation even in those cases would have to stem from the mere\ninformation of topology of the robot. ACRoD automates the non-trivial formulation of Jacobian\nsystematically. It uses a matrix-based representation of the topology of the robotic manipulator\n(referred to here as the robot-topology matrix, of which more information is provided here)\nwhich is a modified version of the graph adjacency matrix representation (Jacob et al., 2022) of\nrobotic manipulators. This Jacobian formulation can be used to generate numerical Jacobian\nmatrices with a few random configurations, from which the singular values can be calculated\nwhich can confirm the Degree of Freedom (DoF). In other words, the DoF of a given robot\ntopology for a given base link and a given end-effector link can be verified by using this Jacobian\nfunction even in cases where Chebychev-Grübler-Kutzbach criterion fails to verify. This can be\nuseful in mechanism synthesis to accurately verify the mobility of a given manipulator directly\nfrom its robot-topology matrix by using the method shown in Yang et al.’s paper (Yang et\nal., 2008). Even though the repository does not include scripts for computing optimisation or\nperformance metrics for dimensional synthesis or for computing the validity of DOF, it does\ninclude scripts for computation of Jacobian which is an essential part for these analyses.\n\nMethod\nThe topology of a valid robot (with a single base-link and a single end-effector link and without\nnon-contributing chains) is to be specified using robot-topology matrix in NumPy matrix\nformat. The Jacobian class object takes this robot-topology matrix as input argument and\ngenerates functions that are required to compute Jacobian. As byproducts, the Jacobian\nfunction generation produces the symbolic matrices, the set of independent paths, etc., the\nsets of active joint velocities and passive joint velocities, etc., which can be accessed from\nthe attributes of the Jacobian class object. More technical details on formulation of Jacobian\n(along with appropriate algorithms) can be found here, and the notations and the nomenclature\nare explained here in detail. The robot-topology matrix representation is explained here in\ndetail. Jacobian formulation for three robot examples, namely the 3R planar serial robot, a\n4R-4P planar serial-parallel hybrid robot and an RSSR-SSR spatial parallel robot, are explained\nin detail in the corresponding hyperlinks.\n\nComparison with other Jacobian-computation software packages\nTriP (Baumgärtner & Miller, 2022) is a software that is developed to address kinematics of\nhybrid linkages. However, it is evident from the tripedal example that human inspection is\nrequired to develop the model for each leg of tripedal robot. DART (Lee et al., 2018) uses\nbiped robot (which can be seen as involving a closed-loop mechanism) in the examples, however\nit is imported from .sktl file rather than modelling a customised closed-loop robot from scratch.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7802,
+   "char_end": 10604,
+   "text": "Even though C++ based software packages such as DART (Lee et al., 2018), CoreRobotics\n(Owan et al., 2018) and pinocchio (Carpentier et al., 2019) may facilitate closed-loop linkages,\napparently no documentation is provided for modelling closed-loop linkages. Furthermore, all\nthese software (TriP, DART, CoreRobotics, pinocchio) apparently require human intervention\nto build a robot of a given topology. Even though some of them support importing models from\nURDF files, URDF has the limitation of “inability to model parallel linkages and closed-chain\nsystems” (Tola & Corke, 2023), and furthermore preparing a URDF file (or similar file) of\na robot from its mere topological information also requires human intervention. Pybotics\nprovides automatic modelling of robot from the mere information of DH parameters, however it\nis apparently limited to serial manipulators. ACRoD addresses this issue of human intervention\nby automatically generating functions required to compute Jacobian for a given end-effector\npoint. A comparison of ACRoD with other software packages is shown in the table below.\n\nBase\nClosed-\nAutomation Level\nSoft-\nLanloop\nFrom Mere\nware\nguage\nLinkages\nTopology\nPrimary focus\nTriP\nPython\nyes\nH*\nKinematics of Hybrid Linkages\n(2022)\nPy-\nPython\nno\nA\nKinematics, Dynamics, Trajectory\nbotics\nGenerations and Calibration of Serial\n(2019)\nRobots\nDART\nC++\nX\nH*\nKinematic and Dynamic Applications of\n(2018)\nRobotics\nCoreR-\nC++\nX\nH\nComputational Algorithms for Real Time\nobotics\nRobot Control\n(2018)\npinoc-\nC++\nX\nH*\nAnalytical Derivatives for Kinematics\nchio\nand Dynamics, Features for Control,\n(2019)\nPlanning and Simulation\nACRoD\nPython\nyes\nyes\nDimensional Synthesis\n(2023)\n\n• X = possible but neither documentation is provided nor an example is provided.\n• * = Accepts importing models from URDF files, etc.\n• H = Human intervention required to build the robot.\n• A = Automatically buildable from its DH parameters.\n\nAcknowledgements\nThis paper is an extended version of the Jacobian formulation presented in previous work\n(Jacob & Dasgupta, 2022) co-authored by Dr. Bhaskar Dasgupta, whom the authors would like\nto acknowledge for whatever credits applicable. However, the authors would like to clarify that\nthe technical extension of theory and the whole software are developed solely by the authors of\nthe current paper.\n\nReferences\n\nAltuzarra, O., Salgado, O., Petuya, V., & Hernández, A. (2006). Point-based jacobian\nformulation for computational kinematics of manipulators. Mechanism and Machine\nTheory, 41(12), 1407-1423. https://doi.org/10.1016/j.mechmachtheory.2006.01.011\nBaumgärtner, J., & Miller, T. (2022). TriP: A python package for the kinematic modeling\nof serial-parallel hybrid robots. Journal of Open Source Software, 7(71), 3967. https:\n//doi.org/10.21105/joss.03967",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10606,
+   "char_end": 14220,
+   "text": "Carpentier, J., Saurel, G., Buondonno, G., Mirabel, J., Lamiraux, F., Stasse, O., & Mansard,\nN. (2019). The pinocchio c++ library : A fast and flexible implementation of rigid\nbody dynamics algorithms and their analytical derivatives. 2019 IEEE/SICE International\nSymposium on System Integration (SII), 614-619. https://doi.org/10.1109/SII.2019.\n8700380\nDutre, S., Bruyninckx, H., & De Schutter, J. (1997). The analytical jacobian and its derivative\nfor a parallel manipulator. Proceedings of International Conference on Robotics and\nAutomation, 4, 2961-2966 vol.4. https://doi.org/10.1109/robot.1997.606737\nGogu, G. (2005). Chebychev-Grübler-Kutzbach’s criterion for mobility calculation of multi-loop\nmechanisms revisited via theory of linear transformations. European Journal of Mechanics -\nA/Solids, 24(3), 427-441. https://doi.org/10.1016/j.euromechsol.2004.12.003\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau, D.,\nWieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Río, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nJacob, A. S., & Dasgupta, B. (2022). Dimensional synthesis of spatial manipulators for velocity\nand force transmission for operation around a specified task point. https://doi.org/10.\n48550/arXiv.2210.04446\nJacob, A. S., Dasgupta, B., & Datta, R. (2022). Enumeration of spatial manipulators by using\nthe concept of adjacency matrix. arXiv. https://doi.org/10.48550/arXiv.2210.03327\nKim, D., Chung, W., & Youm, Y. (2000). Analytic jacobian of in-parallel manipulators.\nProceedings 2000 ICRA. Millennium Conference. IEEE International Conference on Robotics\nand Automation. Symposia Proceedings (Cat. No.00CH37065), 3, 2376-2381 vol.3.\nhttps://doi.org/10.1109/robot.2000.846382\nKim, S.-G., & Ryu, J. (2003). New dimensionally homogeneous jacobian matrix formulation\nby three end-effector points for optimal design of parallel manipulators. IEEE Transactions\non Robotics and Automation, 19(4), 731-736. https://doi.org/10.1109/tra.2003.814496\nLee, J., Grey, M. X., Ha, S., Kunz, T., Jain, S., Ye, Y., Srinivasa, S. S., Stilman, M., & Liu,\nC. K. (2018). DART: Dynamic animation and robotics toolkit. Journal of Open Source\nSoftware, 3(22), 500. https://doi.org/10.21105/joss.00500\nMeurer, A., Smith, C. P., Paprocki, M., Čertík, O., Kirpichev, S. B., Rocklin, M., Kumar,\nA., Ivanov, S., Moore, J. K., Singh, S., Rathnayake, T., Vig, S., Granger, B. E., Muller,\nR. P., Bonazzi, F., Gupta, H., Vats, S., Johansson, F., Pedregosa, F., … Scopatz, A.\n(2017). SymPy: Symbolic computing in python. PeerJ Computer Science, 3, e103.\nhttps://doi.org/10.7717/peerj-cs.103\nNadeau, N. (2019). Pybotics: Python toolbox for robotics. Journal of Open Source Software,\n4(41), 1738. https://doi.org/10.21105/joss.01738\nOwan, P., Devine, C., & Piaskowy, W. T. (2018). CoreRobotics: An object-oriented c++\nlibrary with cross-language wrappers for cross-platform robot control. Journal of Open\nSource Software, 3(22), 489. https://doi.org/10.21105/joss.00489\nPatel, S., & Sobh, T. (2015). Manipulator performance measures-a comprehensive literature\nsurvey. Journal of Intelligent & Robotic Systems, 77(3), 547-570. https://doi.org/10.\n1007/s10846-014-0024-y\nTola, D., & Corke, P. (2023). Understanding URDF: A survey based on user experience. 2023\nIEEE 19th International Conference on Automation Science and Engineering (CASE), 1-7.\nhttps://doi.org/10.1109/CASE56687.2023.10260660",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14222,
+   "char_end": 14422,
+   "text": "Yang, D.-C., Xiong, J., & Yang, X.-D. (2008). A simple method to calculate mobility with\njacobian. Mechanism and Machine Theory, 43(9), 1175-1185. https://doi.org/10.1016/j.\nmechmachtheory.2007.08.001",
+   "margin_text": ""
+  }
+ ]
+}

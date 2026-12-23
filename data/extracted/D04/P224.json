@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P224",
+ "doi": "10.21105/joss.06276",
+ "title": "pypfilt: a particle filter for Python",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.06276.pdf",
+ "pdf_sha256": "7022f9be704ea5101615270cc664fa0edda4a2d5981757fff7f2724de57d9ea4",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 145,
+   "doc_offset": 145,
+   "heading_end": 152,
+   "bbox": [
+    166.9,
+    235.7,
+    223.2,
+    249.6
+   ],
+   "section_end": 1246
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1246,
+   "doc_offset": 1246,
+   "heading_end": 1263,
+   "bbox": [
+    166.9,
+    429.4,
+    279.9,
+    443.3
+   ],
+   "section_end": 4069
+  },
+  {
+   "heading": "Availability and usage",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1029,
+   "doc_offset": 4069,
+   "heading_end": 4091,
+   "bbox": [
+    166.9,
+    287.8,
+    297.7,
+    301.7
+   ],
+   "section_end": 4871
+  },
+  {
+   "heading": "Ongoing research projects",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1831,
+   "doc_offset": 4871,
+   "heading_end": 4896,
+   "bbox": [
+    166.9,
+    667.8,
+    323.3,
+    681.7
+   ],
+   "section_end": 5431
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 175,
+   "doc_offset": 5431,
+   "heading_end": 5447,
+   "bbox": [
+    166.9,
+    321.2,
+    281.3,
+    335.1
+   ],
+   "section_end": 5945
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 689,
+   "doc_offset": 5945,
+   "heading_end": 5955,
+   "bbox": [
+    166.9,
+    437.2,
+    231.8,
+    451.1
+   ],
+   "section_end": 10988
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3038,
+   "text": "pypfilt: a particle filter for Python\nRobert Moss 1\n\n1 Melbourne School of Population and Global Health, The University of Melbourne, Australia\n\nSummary\nMathematical models are used to simulate real-world systems in many scientific fields. These\nmodels can be fitted to real-time data, and used to generate probabilistic forecasts that describe\nhow the system will behave in the future and convey the uncertainty in these predictions.\nParticle filters are a class of Sequential Monte Carlo (SMC) methods (Doucet et al., 2001)\nthat have been used in many scientific fields for real-time forecasting, with the COVID-19\npandemic being one of the most recent and high-profile examples. These methods can be used\nto estimate model parameters and state as new data become available (“online estimation”).\npypfilt is a Python package for online estimation and forecasting that implements several\nparticle filters. It was developed to enable real-time seasonal influenza forecasting in Australia,\nfor which we won two national innovation awards (Pyne, 2018), and played a key role in\ngenerating forecasts that have supported Australia’s COVID-19 response (Moss et al., 2023).\nThe package is deliberately generic and readily applicable to other domains.\n\nStatement of need\nParticle filters are provided by Python packages that implement a range of inference methods,\nsuch as PyMC (Abril-Pla et al., 2023), pyro (Bingham et al., 2019), and stonesoup (Hiscocks\net al., 2023); accompany textbooks, such as particles (Chopin & Papaspiliopoulos, 2020)\nand filterpy (Labbe, 2022); and focus on other applications, such as SMCPy (Leser & Wang,\n2023). However, pypfilt appears to be unique in supporting all of the following: (a) online\nstate estimation for time-series forecasting; (b) arbitrary state-space models; (c) non-analytic\nlikelihood functions; (d) control over memory usage for large-scale applications; (e) a declarative\napproach for defining and running forecasts; and (f) reproducible results. In brief:\n• Forecasts are generated efficiently. Repeated calculations are avoided when new data\nare received (online estimation), even when previous data are updated or corrected, due\nto a sophisticated caching system.\n• Complex models are easily defined. Models only need to define the state vector, with\narbitrarily nested fields and dimensions, and define an update rule for the state vector.\n• Likelihood functions are unconstrained. They do not need to be differentiable, and can\ninspect both the current state and any previous states.\n• Memory usage is flexible. The particle filter can retain only a sliding window of previous\nstates, and only record states at coarse intervals, so that forecasts with large numbers of\nparticles and/or very small time-steps do not exceed available memory.\n• Forecasts are simple to define and run. Forecasts are defined in plain-text configuration\nfiles, enforcing a clear separation between model implementation and experiment (e.g.,\nchoice of prior distributions, input data, particle filter settings).",
+   "margin_text": "DOI: 10.21105/joss.06276\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Patrick Diehl\nReviewers:\n• @tbrown122387\n• @Karangupta1994\n\nSubmitted: 16 January 2024\nPublished: 03 April 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3040,
+   "char_end": 5254,
+   "text": "• Reproducibility is ensured. Output files include all data and metadata required to\nreproduce the original results.\nAdditional features include supporting scalar and calendar time scales, providing a range of\nresampling strategies (Kitagawa, 1996) and summary statistics, post-regularisation (Musso et\nal., 2001), and measuring forecast performance with Continuous Ranked Probability Scores\n(CRPS) (Hyndman & Athanasopoulos, 2021). It also supports scenario modelling - simulating\nfrom multiple prior distributions and comparing matching particles in each ensemble - which\nprovides additional decision-support capabilities beyond those provided by real-time forecasts\n(Moss et al., 2020; Shearer et al., 2020).\nA suite of almost 150 test cases (comprising more than 6,000 lines of code) runs automatically\nevery time the code is updated. This includes tests which verify that outputs are reproducible,\nand tests which verify that outputs are identical whether or not the particle filter resumed\nfrom a previously-cached state.\n\nAvailability and usage\nThis is available as a Python package on PyPI and can be installed using pip. It deliberately\nsupports older versions of Python (≥ 3.8), NumPy (≥ 1.17), and SciPy (≥ 1.4). The\ndocumentation is available at https://pypfilt.readthedocs.io/, and includes a Getting Started\ntutorial that demonstrates how to construct a model, fit it to data, and generate forecasts\n(see Figure 1). In this tutorial we use the Lorenz-63 system of ordinary differential equations\n(which has chaotic solutions) to show how post-regularisation can greatly improve forecast\nperformance (see Figure 2), and to highlight how easy it is to define and run a suite of forecasts.\n\nFigure 1: An example forecast at time 𝑡 = 20 for the Lorenz-63 system. This figure was generated using\nthe pypfilt.plot module.\n\nOngoing research projects\nBeginning in 2015, pypfilt was developed to support real-time seasonal influenza forecasting\nin Australia (Moss et al., 2016, 2017, 2018; Moss, Zarebski, Carlson, et al., 2019; Moss,\nZarebski, Dawson, et al., 2019; Zarebski et al., 2017), and has been used to support the\nAustralian Government’s response to COVID-19 (Moss et al., 2023; Price et al., 2020).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5256,
+   "char_end": 7592,
+   "text": "Figure 2: An example of using Continuous Ranked Probability Scores (CPRS) to compare forecast\nperformance. Post-regularisation improves performance by 76.7% in this example.\n\nAcknowledgements\nPeter Dawson, James M. McCaw, David J. Price, and Alexander E. Zarebski contributed\nhelpful comments and suggestions. Package development was supported by the Defence\nScience and Technology Group project “Bioterrorism Preparedness Strategic Research Initiative\n07/301”, and by Australian National Health and Medical Research Council (NHMRC) Centres\nfor Research Excellence (PRISM, 1078068; APPRISE, 1116530; SPECTRUM, 1170960). RM\nwas supported by an NHMRC APPRISE Research Fellowship (1116530).\n\nReferences\nAbril-Pla, O., Andreani, V., Carroll, C., Dong, L., Fonnesbeck, C. J., Kochurov, M., Kumar,\nR., Lao, J., Luhmann, C. C., Martin, O. A., Osthege, M., Vieira, R., Wiecki, T., & Zinkov,\nR. (2023). PyMC: A modern, and comprehensive probabilistic programming framework in\nPython. PeerJ Computer Science, 9, e1516. https://doi.org/10.7717/peerj-cs.1516\nBingham, E., Chen, J. P., Jankowiak, M., Obermeyer, F., Pradhan, N., Karaletsos, T.,\nSingh, R., Szerlip, P. A., Horsfall, P., & Goodman, N. D. (2019). Pyro: Deep universal\nprobabilistic programming. Journal of Machine Learning Research, 20, 28:1-28:6. http:\n//jmlr.org/papers/v20/18-403.html\nChopin, N., & Papaspiliopoulos, O. (2020). An introduction to Sequential Monte Carlo.\nSpringer. https://doi.org/10.1007/978-3-030-47845-2\nDoucet, A., Freitas, N. de, & Gordon, N. (Eds.). (2001). Sequential Monte Carlo methods in\npractice (1st ed.). Springer. https://doi.org/10.1007/978-1-4757-3437-9\nHiscocks, S., Harrald, O., Barr, J., Perree, N., Vladimirov, L., Green, R., Rosoman, O., etfrogersdstl, idorrington-dstl, Glover, T., Hunter, E., Wright, J., gawebb-dstl, Harris, M., Fraser,\nB., spike, Pritchett, H., jjosborne-dstl, Carniglia, P., … Hiles, J. (2023). Dstl/stone-soup:\nv1.1 release (Version v1.1). Zenodo. https://doi.org/10.5281/zenodo.8308177\nHyndman, R. J., & Athanasopoulos, G. (2021). Forecasting: Principles and practice (3rd ed.).\nOTexts. https://otexts.com/fpp3\nKitagawa, G. (1996). Monte Carlo filter and smoother for non-Gaussian nonlinear state\nspace models. Journal of Computational and Graphical Statistics, 5(1), 1-25. https:\n//doi.org/10.1080/10618600.1996.10474692",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7594,
+   "char_end": 10988,
+   "text": "Labbe, R. R. (2022). FilterPy - Kalman filters and other optimal and non-optimal estimation\nfilters in Python. In GitHub repository. GitHub. https://github.com/rlabbe/filterpy\nLeser, P., & Wang, M. (2023). SMCPy - Sequential Monte Carlo with Python. In GitHub\nrepository. GitHub. https://github.com/nasa/SMCPy\nMoss, R., Fielding, J. E., Franklin, L. J., Stephens, N., McVernon, J., Dawson, P., &\nMcCaw., J. M. (2018). Epidemic forecasts as a tool for public health: Interpretation\nand (re)calibration. Australian and New Zealand Journal of Public Health, 42(1), 69-76.\nhttps://doi.org/10.1111/1753-6405.12750\nMoss, R., Price, D. J., Golding, N., Dawson, P., McVernon, J., Hyndman, R. J., Shearer,\nF. M., & McCaw, J. M. (2023). Forecasting COVID-19 activity in Australia to support\npandemic response: May to October 2020. Scientific Reports, 13(1). https://doi.org/10.\n1038/s41598-023-35668-6\nMoss, R., Wood, J., Brown, D., Shearer, F. M., Black, A. J., Glass, K., Cheng, A. C., McCaw,\nJ. M., & McVernon, J. (2020). Coronavirus disease model to inform transmission-reducing\nmeasures and health system preparedness, Australia. Emerging Infectious Diseases, 26(12),\n2844-2853. https://doi.org/10.3201/eid2612.202530\nMoss, R., Zarebski, A. E., Carlson, S. J., & McCaw., J. M. (2019). Accounting for healthcareseeking behaviours and testing practices in real-time influenza forecasts. Tropical Medicine\nand Infectious Disease, 4(1), 12. https://doi.org/10.3390/tropicalmed4010012\nMoss, R., Zarebski, A. E., Dawson, P., Franklin, L. J., Birrell, F. A., & McCaw., J. M. (2019).\nAnatomy of a seasonal influenza epidemic forecast. Communicable Diseases Intelligence,\n43, 1-14. https://doi.org/10.33321/cdi.2019.43.7\nMoss, R., Zarebski, A., Dawson, P., & McCaw, J. M. (2016). Forecasting influenza outbreak\ndynamics in Melbourne from Internet search query surveillance data. Influenza and Other\nRespiratory Viruses, 10(4), 314-323. https://doi.org/10.1111/irv.12376\nMoss, R., Zarebski, A., Dawson, P., & McCaw, J. M. (2017). Retrospective forecasting of the\n2010-14 Melbourne influenza seasons using multiple surveillance systems. Epidemiology\nand Infection, 145(1), 156-169. https://doi.org/10.1017/S0950268816002053\nMusso, C., Oudjane, N., & Le Gland, F. (2001). Improving regularised particle filters. In\nSequential Monte Carlo methods in practice (pp. 247-271). Springer. https://doi.org/10.\n1007/978-1-4757-3437-9_12\nPrice, D. J., Shearer, F. M., Meehan, M. T., McBryde, E. S., Moss, R., Golding, N.,\nConway, E. J., Dawson, P., Cromer, D., Wood, J., Abbott, S., McVernon, J., & McCaw,\nJ. M. (2020). Early analysis of the Australian COVID-19 epidemic. eLife, 9, e58785.\nhttps://doi.org/10.7554/eLife.58785\nPyne, C. (2018). Disease forecasting system takes out National Innovation Awards. In\nMedia release. Australian Department of Defence. https://www.minister.defence.gov.au/\nmedia-releases/2018-05-11/disease-forecasting-system-takes-out-national-innovation-awards\nShearer, F. M., Moss, R., McVernon, J., Ross, J. V., & McCaw, J. M. (2020). Infectious\ndisease pandemic planning and response: Incorporating decision analysis. PLOS Medicine,\n17, e1003018. https://doi.org/10.1371/journal.pmed.1003018\nZarebski, A. E., Dawson, P., McCaw, J. M., & Moss, R. (2017). Model selection for seasonal\ninfluenza forecasting. Infectious Disease Modelling, 2(1), 56-70. https://doi.org/10.1016/\nj.idm.2016.12.004",
+   "margin_text": ""
+  }
+ ]
+}

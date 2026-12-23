@@ -1,0 +1,65 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P007",
+ "doi": "10.21105/joss.00655",
+ "title": "Fast, Consistent Tokenization of Natural Language Text",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.00655.pdf",
+ "pdf_sha256": "a54b3aac9157561d929b418969446de9d7d6ceb02019b3dec1c68a56c84029f0",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 745,
+   "doc_offset": 4286,
+   "heading_end": 4296,
+   "bbox": [
+    166.9,
+    231.2,
+    237.5,
+    245.5
+   ],
+   "section_end": 7695
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3539,
+   "text": "Fast, Consistent Tokenization of Natural Language Text\nLincoln A. Mullen1, Kenneth Benoit2, Os Keyes3, Dmitry Selivanov4,\nand Jeffrey Arnold5\n\n1 Department of History and Art History, George Mason University 2 Department of Methodology,\nLondon School of Economics and Political Science 3 Department of Human Centered Design and\nEngineering, University of Washington 4 Open Data Science 5 Department of Political Science,\nUniversity of Washington\nComputational text analysis usually proceeds according to a series of well-defined steps.\nAfter importing texts, the usual next step is to turn the human-readable text into machinereadable tokens. Tokens are defined as segments of a text identified as meaningful units\nfor the purpose of analyzing the text. They may consist of individual words or of larger\nor smaller segments, such as word sequences, word subsequences, paragraphs, sentences,\nor lines (Manning, Raghavan, and Schütze 2008, 22). Tokenization is the process of\nsplitting the text into these smaller pieces, and it often involves preprocessing the text\nto remove punctuation and transform all tokens into lowercase (Welbers, Van Atteveldt,\nand Benoit 2017, 250-51). Decisions made during tokenization have a significant effect\non subsequent analysis (Denny and Spirling 2018; D. Guthrie et al. 2006). Especially for\nlarge corpora, tokenization can be computationally expensive, and tokenization is highly\nlanguage dependent. Efficiency and correctness are therefore paramount concerns for\ntokenization.\nThe tokenizers package for R provides fast, consistent tokenization for natural language\ntext (Mullen 2018; R Core Team 2017). (The package is available on GitHub and archived\non Zenodo.) Each of the tokenizers expects a consistent input and returns a consistent\noutput, so that the tokenizers can be used interchangeably with one another or relied on in\nother packages. To ensure the correctness of output, the package depends on the stringi\npackage, which implements Unicode support for R (Gagolewski 2018). To ensure the\nspeed of tokenization, key components such as the n-gram and skip n-gram tokenizers are\nwritten using the Rcpp package (Eddelbuettel 2013; Eddelbuettel and Balamuta 2017).\nThe tokenizers package is part of the rOpenSci project.\nThe most important tokenizers in the current version of the package can be grouped as\nfollows:\n• tokenizers for characters and shingled characters\n• tokenizers for words and word stems, as well as for Penn Treebank tokens\n• tokenizers n-grams and skip n-grams\n• tokenizers for tweets, which preserve formatting of usernames and hashtags\nIn addition the package provides functions for splitting longer documents into sentences\nand paragraphs, or for splitting a long text into smaller chunks each with the same number\nof words. This allows users to treat parts of very long texts as documents in their own\nright. The package also provides functions for counting words, characters, and sentences.\nThe tokenizers in this package can be used on their own, or they can be wrapped by higherlevel R packages. For instance, the tokenizers package is a dependency for the tidytext\n(Silge and Robinson 2016), text2vec (Selivanov and Wang 2018), and textreuse (Mullen\n2016) packages. More broadly, the output of the tokenization functions follows the guidelines set by the text-interchange format defined at an rOpenSci Text Workshop in 2017\n(rOpenSci Text Workshop 2017). Other packages which buy into the text-interchange\nformat can thus use the tokenizers package interchangeably.",
+   "margin_text": "DOI: 10.21105/joss.00655\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 27 March 2018\nPublished: 29 March 2018\nLicence\nAuthors of papers retain copyright\nand release the work under a Creative Commons Attribution 4.0 International License (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3541,
+   "char_end": 6597,
+   "text": "The tokenizers package has research applications in any discipline which uses computational text analysis. The package was originally created for\nhistorical research into the use of the Bible in American newspapers (Mullen forthcoming)\nand into the borrowing of legal codes of civil procedure in the nineteenth-century United\nStates (Funk and Mullen 2018, Funk and Mullen (2016)). The tokenizers package underlies the tidytext package (Silge and Robinson 2017), and via that package tokenizers has\nbeen used in disciplines such as political science (Sanger and Warin, n.d.), social science\n(Warin, Le Duc, and Sanger, n.d.), communication studies (Xu and Guo 2018), English\n(Ballier and Lissón 2017), and the digital humanities more generally.\n\nReferences\n\nBallier, Nicolas, and Paula Lissón. 2017. “R-Based Strategies for DH in English Linguistics: A Case Study.” In Teaching NLP for Digital Humanities, 1918:1-10. Berlin,\nGermany: Peggy Bockwinkel. https://hal.archives-ouvertes.fr/hal-01587126.\nDenny, Matthew J., and Arthur Spirling. 2018. “Text Preprocessing for Unsupervised\nLearning: Why It Matters, When It Misleads, and What to Do About It.” Political\nAnalysis. https://doi.org/10.1017/pan.2017.44.\nEddelbuettel, Dirk. 2013. Seamless R and C++ Integration with Rcpp. Springer. https:\n//doi.org/10.1007/978-1-4614-6868-4.\nEddelbuettel, Dirk, and James Joseph Balamuta. 2017. “Extending R with C++: A\nBrief Introduction to Rcpp.” PeerJ Preprints 5 (August):e3188v1. https://doi.org/10.\n7287/peerj.preprints.3188v1.\nFunk, Kellen, and Lincoln A. Mullen. 2016. “A Servile Copy: Text Reuse and Medium\nData in American Civil Procedure.” Rechtsgeschichte [Legal History], no. 24:341-43.\nhttps://doi.org/10.12946/rg24/341-343.\n---. 2018. “The Spine of American Law: Digital Text Analysis and U.S. Legal\nPractice.” American Historical Review 123 (1):132-64. https://doi.org/10.1093/ahr/123.\n1.132.\nGagolewski, Marek. 2018. R Package stringi: Character String Processing Facilities.\nhttp://www.gagolewski.com/software/stringi/.\nGuthrie, David, Ben Allison, Wei Liu, Louise Guthrie, and Yorick Wilks. 2006. “A\nCloser Look at Skip-Gram Modelling.” In Proceedings of the 5th International Conference\non Language Resources and Evaluation. http://www.lrec-conf.org/proceedings/lrec2006/\npdf/357_pdf.pdf.\nManning, C. D., P. Raghavan, and H. Schütze. 2008. Introduction to Information Retrieval. Cambridge University Press.\nMullen, Lincoln A. 2016. textreuse: Detect Text Reuse and Document Similarity. https:\n//github.com/ropensci/textreuse.\n---. 2018. tokenizers: Fast, Consistent Tokenization of Natural Language Text. http:\n//lincolnmullen.com/software/tokenizers/.\n---. forthcoming. America’s Public Bible: Biblical Quotations in U.S. Newspapers.\nStanford University Press. http://americaspublicbible.org.\nR Core Team. 2017. R: A Language and Environment for Statistical Computing. Vienna,\nAustria: R Foundation for Statistical Computing. https://www.R-project.org/.\nrOpenSci Text Workshop. 2017. tif: Text Interchange Format. https://github.com/\nropensci/tif.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6599,
+   "char_end": 7695,
+   "text": "Sanger, William, and Thierry Warin. n.d. “The 2015 Canadian Election on Twitter: A\nTidy Algorithmic Analysis.”\nSelivanov, Dmitriy, and Qing Wang. 2018. text2vec: Modern Text Mining Framework for\nR. https://CRAN.R-project.org/package=text2vec.\nSilge, Julia, and David Robinson. 2016. “tidytext: Text Mining and Analysis Using Tidy\nData Principles in R.” JOSS 1 (3). Journal of Open Source Software. https://doi.org/10.\n21105/joss.00037.\n---. 2017. Text Mining with R: A Tidy Approach. O’Reilly. http://tidytextmining.\ncom/.\nWarin, Thierry, Romain Le Duc, and William Sanger. n.d. “Mapping Innovations in\nArtificial Intelligence Through Patents: A Social Data Science Perspective.”\nWelbers, Kasper, Wouter Van Atteveldt, and Kenneth Benoit. 2017. “Text Analysis in R.”\nCommunication Methods and Measures 11 (4):245-65. https://doi.org/10.1080/19312458.\n2017.1387238.\nXu, Zhan, and Hao Guo. 2018. “Using Text Mining to Compare Online Pro- and Anti-\nVaccine Headlines: Word Usage, Sentiments, and Online Popularity.” Communication\nStudies 69 (1):103-22. https://doi.org/10.1080/10510974.2017.1414068.",
+   "margin_text": ""
+  }
+ ]
+}

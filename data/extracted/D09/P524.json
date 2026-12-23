@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P524",
+ "doi": "10.21105/joss.04962",
+ "title": "py-sc-fermi: self-consistent Fermi energies and defect concentrations from electronic structure calculations",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.04962.pdf",
+ "pdf_sha256": "d2e34e19931c915eef9e0c29d070284d6d6f0139f434f4c3a50a5d1b7cf406d9",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 456,
+   "doc_offset": 456,
+   "heading_end": 463,
+   "bbox": [
+    166.9,
+    293.4,
+    223.2,
+    307.3
+   ],
+   "section_end": 3595
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 327,
+   "doc_offset": 3595,
+   "heading_end": 3612,
+   "bbox": [
+    166.9,
+    168.2,
+    279.9,
+    182.1
+   ],
+   "section_end": 6350
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3082,
+   "doc_offset": 6350,
+   "heading_end": 6366,
+   "bbox": [
+    166.9,
+    642.9,
+    281.3,
+    656.8
+   ],
+   "section_end": 6753
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6753,
+   "heading_end": 6763,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 11460
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3266,
+   "text": "py-sc-fermi: self-consistent Fermi energies and defect\nconcentrations from electronic structure calculations\nAlexander G. Squires 1,4, David O. Scanlon 1,3,4, and Benjamin J.\nMorgan 2,4\n\n1 Department of Chemistry, University College London, London, United Kingdom 2 Department of\nChemistry, University of Bath, Bath, United Kingdom 3 Thomas Young Centre, University College\nLondon, London, United Kingdom 4 The Faraday Institution, Didcot, United Kingdom\n\nSummary\npy-sc-fermi is a Python package for calculating point-defect concentrations in crystalline\nmaterials, under the constraint of net-charge-neutrality and the assumption of thermodynamic\n(quasi-)equilibrium. The required inputs are the formation energies of all point defects of\ninterest and the electronic density of states. These can be obtained from electronic structure\ncalculations, e.g., density functional theory.\nPoint defects are atomic-scale imperfections in crystalline materials. They can strongly affect\na range of material properties, including electronic structure (Pastor et al., 2022), charge\ntransport (Maier, 2015), and energy-conversion processes (Kim et al., 2020). Point defect\nconcentrations are generally sensitive to synthesis conditions and to the inclusion of extrinsic\ndopants. By understanding the thermodynamics of point-defect formation, it is possible to\npredict the response of specific material properties to changes in synthesis or doping protocols\n(Park et al., 2018; Qu et al., 2022; Squires et al., 2019). The quantitative modelling of\npoint-defect populations in functional materials has become common practice in the materials\nmodelling community, often undertaken with the aim of informing the design of novel, highly\nperformant materials (Ganose et al., 2018; Jackson et al., 2022; Toriyama et al., 2021) or to\nrationalise and optimise the properties of known materials (Kim et al., 2018; Shimoda et al.,\n2022; Squires et al., 2022).\nWhile the formation energies of charge-neutral point defects can be calculated simply, e.g.,\nfrom electronic structure calculations, the formation energies of charged defects depend on the\nelectronic chemical potential (the Fermi energy), which, in turn, depends on the net population\nof all charged defects in the system. The equilibrium concentrations of charged point defects\nare therefore mutually dependent, and must be solved for as a unified self-consistent system.\nIn practice, self-consistent defect concentrations are calculated by imposing the constraint of\nnet-charge-neutrality (Buckeridge, 2019),\n\n0 = ∑ 𝑞 [𝑋, 𝑞] − 𝑛 0 + 𝑝 0 .\n(1)\n𝑋,𝑞\n\nHere, the first term is a sum over charge contributions from each defect 𝑋 in each of its\naccessible charge states 𝑞, and 𝑛 0 and 𝑝 0 are the concentrations of free electrons and electron\nholes respectively.\npy-sc-fermi provides a Python implementation of an iterative numerical approach for calculating the self-consistent solution for an arbitrary set of point-defects. The resulting self-consistent\nFermi energy can be used as a general descriptor for the electronic-transport properties of a\nmaterial (Jackson et al., 2022)&emdash;the calculated electronic charge-carrier concentrations\ncan be used to calculate electronic conductivities (Squires et al., 2022)&emdash;and the",
+   "margin_text": "DOI: 10.21105/joss.04962\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Rachel Kurchin\nReviewers:\n• @hongzhouye\n• @ajgoyal\n\nSubmitted: 10 November 2022\nPublished: 03 February 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3268,
+   "char_end": 6751,
+   "text": "point-defect concentrations, and how these vary with synthesis conditions or doping protocol,\ncan be used to model how the formation of competing defects affects material properties of\ninterest (Ganose et al., 2018; Kavanagh et al., 2021) as well as quantifying the doping response\nof a material (Squires et al., 2019, 2021).\n\nStatement of need\npy-sc-fermi is a Python package for determining the self-consistent Fermi energy of a material\nfrom pre-calculated point-defect data. This code allows the quantification of point defect\nand electronic carrier concentrations. Other software exists that is written to perform similar\ncalculations (Arrigoni & Madsen, 2021; Buckeridge, 2019; Neilson & Murphy, 2022; Ogawa\net al., 2022). To the best of our knowledge py-sc-fermi is unique in providing all of the\nfollowing features:\n• It is built on a flexible Python API which allows for rapid prototyping and convergence\ntesting of the solved-for Fermi energy.\n• It is not part of a larger “point-defects workflow” package, making it as flexible as\npossible for the end user.\n• It is agnostic towards the choice of simulation code used to generate the input data.\n• It possess both command-line functionality for those with little Python experience and an\nobject-oriented API that allows the user to easily construct objects representing individual\ndefects or complete systems of defects.\n• It allows for constraints on the concentrations of any combination of defects and specific\ncharge states of that defect, including the simulation of the influence of effective dopants.\n• It is fully documented with good unit-test coverage.\nThe code has been used in a number of studies, including some focussed on rationalising the\nproperties of known materials (Squires et al., 2022, 2021) and others focussed on predicting the\nproperties of novel materials (Jackson et al., 2022). The code can also assist with visualising\ndefect energetics (Haouari et al., 2021).\nOne notable feature of py-sc-fermi is the ability to fix the concentrations of specific defects\nor individual defect charge states. Defect and electronic carrier concentrations are functions\nof temperature. The initial defect concentrations in a material are often determined by hightemperature synthesis conditions. Subsequent rapid cooling can result in some or all of these\ndefect populations being “frozen in” (kinetically trapped) at their initial high-temperature\nvalues, while other defect populations remain free to vary, and establish new pseudo-equilibrium\ndefect concentrations (Maier, 2003). py-sc-fermi allows this scenario to be modelled through\na two-step calculation, where in the second step some defect concentrations are fixed to their\nhigh temperature “synthesis” values. The new pseudo-equilibrium defect concentrations can\nbe quickly computed as a function of quenching temperature, allowing defect concentrations\nto be calculated under a range of synthesis and quench scenarios (Squires et al., 2022).\nThere is some minor convenience functionality for users of the Vienna Ab initio Software\nPackage (VASP).\n\nAcknowledgements\nThe authors are grateful for feature requests and user testing from Seán Kavanagh, Joe Willis,\nJiayi Cen, Sabrine Hachmioune, and Lavan Ganeshkumar. This work was supported by the\nFaraday Institution grant number FIRG017. D.O.S. acknowledges support from the European\nResearch Council, ERC (Grant 758345). B.J.M. acknowledges support from the Royal Society\n(UF13032 and URF\\R\\191006).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6753,
+   "char_end": 10055,
+   "text": "References\n\nArrigoni, M., & Madsen, G. K. H. (2021). Spinney: Post-processing of first-principles\ncalculations of point defects in semiconductors with python. Comput. Phys. Commun.,\n264, 107946. https://doi.org/10.1016/j.cpc.2021.107946\nBuckeridge, J. (2019). Equilibrium point defect and charge carrier concentrations in a material\ndetermined through calculation of the self-consistent fermi energy. Comput. Phys. Commun.\nhttps://doi.org/10.1016/j.cpc.2019.06.017\nGanose, A. M., Matsumoto, S., Buckeridge, J., & Scanlon, D. O. (2018). Defect engineering\nof Earth-Abundant solar absorbers BiSI and BiSeI. Chem. Mater., 30(11), 3827-3835.\nhttps://doi.org/10.1021/acs.chemmater.8b01135.s001\nHaouari, C., Squires, A. G., Berthelot, R., Stievano, L., Sougrati, M. T., Morgan, B. J.,\nLebedev, O. I., Iadecola, A., Borkiewicz, O. J., & Dambournet, D. (2021). Impact of\nsolution chemistry on growth and structural features of Mo-Substituted spinel iron oxides.\nInorg. Chem., 60(10), 7217-7227. https://doi.org/10.1021/acs.inorgchem.1c00278\nJackson, A. J., Parrett, B. J., Willis, J., Ganose, A. M., Leung, W. W. W., Liu, Y., Williamson,\nB. A. D., Kim, T. K., Hoesch, M., Veiga, L. S. I., Kalra, R., Neu, J., Schmuttenmaer,\nC. A., Lee, T.-L., Regoutz, A., Lee, T.-C., Veal, T. D., Palgrave, R. G., Perry, R., &\nScanlon, D. O. (2022). Computational prediction and experimental realization of Earth-\nAbundant transparent conducting oxide Ga-Doped ZnSb 2 O 6 . ACS Energy Lett., 3807-3816.\nhttps://doi.org/10.1021/acsenergylett.2c01961\nKavanagh, S. R., Walsh, A., & Scanlon, D. O. (2021). Rapid recombination by cadmium vacancies in CdTe. ACS Energy Lett, 6(4), 1392-1398. https://doi.org/10.1021/acsenergylett.\n1c00380.s001\nKim, S., Márquez, J. A., Unold, T., & Walsh, A. (2020). Upper limit to the photovoltaic\nefficiency of imperfect crystals from first principles. Energy Environ. Sci., 13, 1481-1491.\nhttps://doi.org/10.1039/d0ee00291g\nKim, S., Park, J.-S., & Walsh, A. (2018). Identification of killer defects in kesterite Thin-Film\nsolar cells. ACS Energy Lett., 3(2), 496-500. https://doi.org/10.1021/acsenergylett.\n7b01313.s001\nMaier, J. (2003). Complex oxides: High temperature defect chemistry vs. Low temperature\ndefect chemistry. Phys. Chem. Chem. Phys., 5(11), 2164-2173. https://doi.org/10.1039/\nb300139n\nMaier, J. (2015). Review- battery materials: Why defect chemistry? Journal of The\nElectrochemical Society, 162(14), A2380-A2386. https://doi.org/10.1149/2.0011514jes\nNeilson, W. D., & Murphy, S. T. (2022). DefAP: A python code for the analysis of point\ndefects in crystalline solids. Comput. Mater. Sci., 210, 111434. https://doi.org/10.1016/j.\ncommatsci.2022.111434\nOgawa, T., Taguchi, A., & Kuwabara, A. (2022). An extended computational approach for\npoint-defect equilibria in semiconductor materials. Npj Computational Materials, 8(1),\n1-11. https://doi.org/10.1038/s41524-022-00756-0\nPark, J. S., Kim, S., Xie, Z., & Walsh, A. (2018). Point defect engineering in thin-film solar cells.\nNature Reviews Materials, 3(7), 194-210. https://doi.org/10.1038/s41578-018-0026-7\nPastor, E., Sachs, M., Selim, S., Durrant, J. R., Bakulin, A. A., & Walsh, A. (2022).\nElectronic defects in metal oxide photocatalysts. Nature Reviews Materials, 7(7), 503-521.\nhttps://doi.org/10.1038/s41578-022-00433-0",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10057,
+   "char_end": 11460,
+   "text": "Qu, J., Balvanz, A., Baranets, S., Bobev, S., & Gorai, P. (2022). Computational design of\nthermoelectric alloys through optimization of transport and dopability. Mater. Horiz., 9,\n720-730. https://doi.org/10.1039/D1MH01539G\nShimoda, M., Maegawa, M., Yoshida, S., Akamatsu, H., Hayashi, K., Gorai, P., & Ohno, S.\n(2022). Controlling defects to achieve reproducibly high ionic conductivity in Na 3 SbS 4 solid\nelectrolytes. Chem. Mater., 34(12), 5634-5643. https://doi.org/10.1021/acs.chemmater.\n2c00944\nSquires, A. G., Davies, D. W., Kim, S., Scanlon, D. O., Walsh, A., & Morgan, B. J. (2022).\nLow electronic conductivity of Li 7 La 3 Zr 2 O 12 solid electrolytes from first principles. Phys.\nRev. Mater., 6(8). https://doi.org/10.1103/PhysRevMaterials.6.085401\nSquires, A. G., Dean, J. M., & Morgan, B. J. (2021). Aliovalent doping strategies for enhancing\nionic conductivity in Li 3 OCl solid electrolytes: A first-principles assessment. ChemRxiv.\nhttps://doi.org/10.26434/chemrxiv-2021-hzrls\nSquires, A. G., Scanlon, D. O., & Morgan, B. J. (2019). Native defects and their doping\nresponse in the lithium solid electrolyte Li 7 La 3 Zr 2 O 12 . Chem. Mater. https://doi.org/10.\n1021/acs.chemmater.9b04319\nToriyama, M. Y., Qu, J., Snyder, G. J., & Gorai, P. (2021). Defect chemistry and doping\nof BiCuSeO. J. Mater. Chem. A Mater. Energy Sustain., 9(36), 20685-20694. https:\n//doi.org/10.1039/D1TA05112A",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P590",
+ "doi": "10.21105/joss.08063",
+ "title": "medRCT: Causal mediation analysis estimating interventional effects mapped to a target trial in R",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.08063.pdf",
+ "pdf_sha256": "6c2971c4d7e33f844bb0244fb6eba9aa62a2847ca7cd0f9e76dfdb89be00a4f0",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 418,
+   "doc_offset": 418,
+   "heading_end": 425,
+   "bbox": [
+    166.9,
+    279.5,
+    223.2,
+    293.4
+   ],
+   "section_end": 4447
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 788,
+   "doc_offset": 4447,
+   "heading_end": 4464,
+   "bbox": [
+    166.9,
+    245.9,
+    279.9,
+    259.8
+   ],
+   "section_end": 7958
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 146,
+   "doc_offset": 7958,
+   "heading_end": 7974,
+   "bbox": [
+    166.9,
+    144.3,
+    281.3,
+    158.2
+   ],
+   "section_end": 8277
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 465,
+   "doc_offset": 8277,
+   "heading_end": 8287,
+   "bbox": [
+    166.9,
+    236.9,
+    231.8,
+    250.8
+   ],
+   "section_end": 14626
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3657,
+   "text": "medRCT: Causal mediation analysis estimating\ninterventional effects mapped to a target trial in R\nTong Chen 1,2¶, S. Ghazaleh Dashti1,3, and Margarita Moreno-Betancur1,3\n\n1 Clinical Epidemiology and Biostatistics Unit, Murdoch Children’s Research Institute, Australia 2\nMelbourne Dental School, University of Melbourne, Australia 3 Department of Paediatrics, University of\nMelbourne, Australia ¶ Corresponding author\n\nSummary\nCausal mediation analysis is often used to explore the causal pathways linking exposures to\noutcomes across various research domains, including epidemiology, public health, and social\nsciences. It quantifies the extent to which the causal effect of an exposure on an outcome\nis mediated through one or more intermediate variables, known as mediators. The goal of\nstudies conducting mediation analyses, particularly in health research, is often to understand\nhow hypothetical interventions targeting mediators might counter exposure effects in order to\nguide future treatment and policy decisions as well as intervention development.\nThe modern causal inference literature initially defined the natural (in)direct effects (Pearl,\n2001; Robins & Greenland, 1992) as the estimands of interest in causal mediation analysis.\nGrounded in the potential outcomes framework, these effects are defined based on cross-world\ncounterfactuals (Robins & Richardson, 2011), and their identifiability relies on a cross-world\nindependence assumption. This assumption, however, can never be guaranteed to hold, not\neven with an experiment (Didelez et al., 2006; Robins & Richardson, 2011). Further, this\nassumption is not met in the presence of a mediator-outcome confounder that is itself affected\nby the exposure (Avin et al., 2005; VanderWeele et al., 2014; Vansteelandt & VanderWeele,\n2012), and more generally, in the presence of multiple mediators of interest (VanderWeele &\nVansteelandt, 2014).\nInterventional effects (Geneletti, 2007; VanderWeele et al., 2014) have been proposed as\nan alternative to address these limitations. In particular, these effects have been shown to\nimplicitly emulate target trials (Hernán & Robins, 2016) that assess the impact of hypothetical\ninterventions shifting the distribution of the mediators (Moreno-Betancur & Carlin, 2018).\nIt has thus been proposed that interventional effects be explicitly defined by mapping to a\nhypothetical randomised trial (a target trial) that assesses the hypothetical interventions of\ninterest (Moreno-Betancur et al., 2021). Specifying the target trial clarifies the causal question\nand makes the interventional effects directly policy-relevant and practically meaningful.\nMoreno-Betancur et al. (2021) proposed three interventional effects, with each one examining\na distinct policy-relevant question about how hypothetical interventions that would shift\nmediator distributions individually, together, or in sequence might impact the outcome. For\nexample, they examined the extent to which the increased risk of financial hardship in midadulthood (outcome) among adolescent self-harmers (exposed group) could be countered\nby a hypothetical intervention that would shift the distribution of weekly cannabis use in\nyoung adulthood (mediator) among adolescent self-harmers to the levels of those who did\nnot self-harm (unexposed group), either treating other mediators as independent or allowing\nfor flow-on effects on its causal descendants, such as education and employment. They also\nconsidered an interventional effect capturing the effect of an intervention that shifts the joint\ndistribution of all mediators (in their example, depression or anxiety, cannabis use in young",
+   "margin_text": "DOI: 10.21105/joss.08063\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Fabian Scheipl\nReviewers:\n• @ronikobrosly\n• @nhejazi\n\nSubmitted: 25 February 2025\nPublished: 27 June 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3659,
+   "char_end": 7810,
+   "text": "adulthood, education, and employment status) among adolescent self-harmers to the levels in\nthose who did not self-harm.\nThe medRCT package provides a user-friendly interface for estimating policy-relevant interventional effects as defined in Moreno-Betancur et al. (2021) using a Monte Carlo simulation-based\ng-computation approach. Key features of medRCT include support for multiple mediators,\nintermediate confounders (exposure-induced mediator-outcome confounders), and a Shiny\napplication (Chang et al., 2024) for comprehensive model assessment. Detailed definitions\nof the mediation estimands that can be estimated using the medRCT package, as well as the\ntarget trial to which they map, their identifiability and estimation procedures are given in\nMoreno-Betancur et al. (2021).\n\nStatement of need\n\nSeveral R (R Core Team, 2025) software packages are available for causal mediation analysis.\nThe mediation package (Tingley et al., 2014) implements the estimation of natural effects\nusing a generic approach based on Monte Carlo integration methods as described by Imai\net al. (2010). The package can also estimate path-specific effects when there are multiple\nmediators, and allows researchers to conduct sensitivity analyses to evaluate the robustness of\ntheir results to potential unmeasured confounding. The medflex package (Steen et al., 2017)\nimplements the methods proposed by Vansteelandt et al. (2012), which directly model the\nnatural effects based on a class of mean models for nested counterfactuals. The medoutcon\npackage (Hejazi et al., 2022) implements asymptotically efficient causal machine learning-based\nestimators of both the natural and interventional direct and indirect effects (Dıá z et al., 2020).\nHowever, the interventional effects considered are not defined explicitly in terms of a target\ntrial examining policy-relevant interventions, which may limit their direct practical relevance in\ninforming decision-making.\nThe medRCT package addresses these gaps by estimating policy-relevant interventional effects,\nexplicitly mapped to a target trial. However, as medRCT uses a Monte Carlo simulation-based\ng-computation approach, it requires a large number of replications to produce stable and reliable\ninference, which can be computationally intensive. Additionally, the approach is sensitive\nto model misspecification, as all nuisance parameters can only be estimated via restrictive\nparametric modelling. Furthermore, the method is not suited for settings with high-dimensional\nmediators or intermediate confounders, where causal machine learning-based estimators are\nrequired (Chen et al., 2025; Dıá z et al., 2020; Liu et al., 2024; Rudolph et al., 2024).\nThere are several published applications of this methodology in real-world studies, including\nDashti et al. (2022), Goldfeld et al. (2023), and Afshar et al. (2024), demonstrating its utility\nacross diverse research contexts. For instance, Dashti et al. (2022) studied the mediating roles\nof C-reactive protein, leptin, fasting insulin, and estradiol in the effect of adiposity on cancer risk\namong postmenopausal women. Goldfeld et al. (2023) assessed the extent to which inequities\ncould be mitigated by improving disadvantaged children’s parental mental health and preschool\nattendance. Before the development of medRCT, these studies had to rely on user-written code,\nwhich is prone to errors and limits both accessibility and reproducibility. Several ongoing studies\nat the Murdoch Children’s Research Institute are now using medRCT. For example, one study\naims to investigate the impact on cardiovascular outcomes of a hypothetical intervention that\nshifts the distribution of inflammatory markers in adolescents from high-income households to\nthe levels in those from low-income households, using data from multiple longitudinal cohort\nstudies.\nmedRCT has also been used in education and training. It has been used in workshops and\ntraining sessions, such as the ViCBiostat Summer School and workshop at the Society for\nEpidemiologic Research 2024 meeting.\nThe package is extensively documented at its website. Future developments for medRCT include",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7812,
+   "char_end": 11137,
+   "text": "extending its functionality to handle survey design weights to broaden its applicability to\nreal-world studies involving complex survey designs.\n\nAcknowledgements\n\nThis work was supported by an Investigator Grant fellowships to MMB [grant ID: 2009572]\nand SGD [grant ID: 2027171] from the National Health and Medical Research Council. The\nMurdoch Children’s Research Institute is supported by the Victorian Government’s Operational\nInfrastructure Support Program.\n\nReferences\nAfshar, N., Dashti, S. G., Mar, V., Marvelde, L. te, Evans, S., Milne, R. L., & English, D. R.\n(2024). Do age at diagnosis, tumour thickness and tumour site explain sex differences in\nmelanoma survival? A causal mediation analysis using cancer registry data. International\nJournal of Cancer, 154(5), 793-800. https://doi.org/10.1002/ijc.34752\nAvin, C., Shpitser, I., & Pearl, J. (2005). Identifiability of path-specific effects. Proceedings\nof the 19th International Joint Conference on Artificial Intelligence, 357-363. https:\n//dl.acm.org/doi/10.5555/1642293.1642350\nChang, W., Cheng, J., Allaire, J., Sievert, C., Schloerke, B., Xie, Y., Allen, J., McPherson,\nJ., Dipert, A., & Borges, B. (2024). Shiny: Web application framework for R. https:\n//doi.org/10.32614/CRAN.package.shiny\nChen, T., Vansteelandt, S., Burgner, D., Mansell, T., & Moreno-Betancur, M. (2025). Causal\nmachine learning for high-dimensional mediation analysis using interventional effects mapped\nto a target trial. arXiv Preprint arXiv:2504.15834. https://doi.org/10.48550/arXiv.2504.\n15834\nDashti, S. G., Simpson, J. A., Viallon, V., Karahalios, A., Moreno-Betancur, M., Brasky, T.,\nPan, K., Rohan, T. E., Shadyab, A. H., Thomson, C. A., Wild, R. A., Wassertheil-Smoller,\nS., Ho, G. Y. F., Strickler, H. D., English, D. R., & Gunter, M. J. (2022). Adiposity and\nbreast, endometrial, and colorectal cancer risk in postmenopausal women: Quantification\nof the mediating effects of leptin, c-reactive protein, fasting insulin, and estradiol. Cancer\nMedicine, 11(4), 1145-1159. https://doi.org/10.1002/cam4.4434\nDidelez, V., Dawid, P., & Geneletti, S. (2006). Direct and indirect effects of sequential\ntreatments. Proceedings of the Twenty-Second Conference on Uncertainty in Artificial\nIntelligence, 138-146. https://dl.acm.org/doi/10.5555/3020419.3020437\nDıá z, I., Hejazi, N. S., Rudolph, K. E., & Der Laan, M. J. van. (2020). Nonparametric\nefficient causal mediation with intermediate confounders. Biometrika, 108(3), 627-641.\nhttps://doi.org/10.1093/biomet/asaa085\nGeneletti, S. (2007). Identifying direct and indirect effects in a non-counterfactual framework.\nJournal of the Royal Statistical Society: Series B (Statistical Methodology), 69(2), 199-215.\nhttps://doi.org/10.1111/j.1467-9868.2007.00584.x\nGoldfeld, S., Moreno-Betancur, M., Gray, S., Guo, S., Downes, M., O’Connor, E., Azpitarte,\nF., Badland, H., Redmond, G., Williams, K., Woolfenden, S., Mensah, F., & O’Connor,\nM. (2023). Addressing child mental health inequities through parental mental health and\npreschool attendance. Pediatrics, 151(5), e2022057101. https://doi.org/10.1542/peds.\n2022-057101\nHejazi, N. S., Rudolph, K. E., & Dıá z, I. (2022). medoutcon: Nonparametric efficient\ncausal mediation analysis with machine learning in R. Journal of Open Source Software.\nhttps://doi.org/10.21105/joss.03979",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11139,
+   "char_end": 14576,
+   "text": "Hernán, M. A., & Robins, J. M. (2016). Using big data to emulate a target trial when a\nrandomized trial is not available. American Journal of Epidemiology, 183(8), 758-764.\nhttps://doi.org/10.1093/aje/kwv254\nImai, K., Keele, L., & Yamamoto, T. (2010). Identification, inference and sensitivity analysis\nfor causal mediation effects. Statistical Science, 25(1), 51-71. https://doi.org/10.1214/\n10-STS321\nLiu, R., Williams, N. T., Rudolph, K. E., & Díaz, I. (2024). General targeted machine\nlearning for modern causal mediation analysis. arXiv Preprint arXiv:2408.14620. https:\n//doi.org/10.48550/arXiv.2408.14620\nMoreno-Betancur, M., & Carlin, J. B. (2018). Understanding interventional effects: A\nmore natural approach to mediation analysis. Epidemiology, 29(5), 614-617. https:\n//doi.org/10.1097/EDE.0000000000000866\nMoreno-Betancur, M., Moran, P., Becker, D., Patton, G. C., & Carlin, J. B. (2021). Mediation\neffects that emulate a target randomised trial: Simulation-based evaluation of ill-defined\ninterventions on multiple mediators. Statistical Methods in Medical Research, 30(6),\n1395-1412. https://doi.org/10.1177/0962280221998409\nPearl, J. (2001). Direct and indirect effects. Proceedings of the 17th Conference on Uncertainty\nin Artificial Intelligence, 411-420. https://dl.acm.org/doi/10.5555/2074022.2074073\nR Core Team. (2025). R: A language and environment for statistical computing. R Foundation\nfor Statistical Computing. https://doi.org/10.32614/r.manuals\nRobins, J. M., & Greenland, S. (1992).\nIdentifiability and exchangeability for direct and indirect effects. Epidemiology, 3(2), 143-155. https://doi.org/10.1097/\n00001648-199203000-00013\nRobins, J. M., & Richardson, T. S. (2011). Alternative graphical causal models and the\nidentification of direct effects. In Causality and psychopathology: Finding the determinants\nof disorders and their cures. Oxford University Press. https://doi.org/10.1093/oso/\n9780199754649.003.0011\nRudolph, K. E., Williams, N. T., & Díaz, I. (2024). Practical causal mediation analysis:\nExtending nonparametric estimators to accommodate multiple mediators and multiple\nintermediate confounders. Biostatistics, 25(4), 997-1014. https://doi.org/10.1093/\nbiostatistics/kxae012\nSteen, J., Loeys, T., Moerkerke, B., & Vansteelandt, S. (2017). medflex: An R package for\nflexible mediation analysis using natural effect models. Journal of Statistical Software,\n76(11), 1-46. https://doi.org/10.18637/jss.v076.i11\nTingley, D., Yamamoto, T., Hirose, K., Keele, L., & Imai, K. (2014). mediation: R package\nfor causal mediation analysis. Journal of Statistical Software, 59(5), 1-38. https://doi.\norg/10.18637/jss.v059.i05\nVanderWeele, T. J., & Vansteelandt, S. (2014). Mediation analysis with multiple mediators.\nEpidemiologic Methods, 2(1), 95-115. https://doi.org/10.1515/em-2012-0010\nVanderWeele, T. J., Vansteelandt, S., & Robins, J. M. (2014). Effect decomposition in the\npresence of an exposure-induced mediator-outcome confounder. Epidemiology, 25(2),\n300-306. https://doi.org/10.1097/EDE.0000000000000034\nVansteelandt, S., Bekaert, M., & Lange, T. (2012). Imputation strategies for the estimation\nof natural direct and indirect effects. Epidemiologic Methods, 1(1), 131-158. https:\n//doi.org/10.1515/2161-962X.1014\nVansteelandt, S., & VanderWeele, T. J. (2012). Natural direct and indirect effects on the\nexposed: Effect decomposition under weaker assumptions. Biometrics, 68(4), 1019-1027.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14578,
+   "char_end": 14626,
+   "text": "https://doi.org/10.1111/j.1541-0420.2012.01777.x",
+   "margin_text": ""
+  }
+ ]
+}

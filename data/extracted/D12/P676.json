@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P676",
+ "doi": "10.21105/jose.00129",
+ "title": "SedEdu: software organizing sediment-related educational modules",
+ "pdf_file": "data/pdfs/D12/10.21105.jose.00129.pdf",
+ "pdf_sha256": "78a5529c1df37ec2fd797556e0fae15b081a91945f3055542ef7813cec3c5542",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 607,
+   "doc_offset": 607,
+   "heading_end": 614,
+   "bbox": [
+    166.9,
+    327.8,
+    228.2,
+    342.1
+   ],
+   "section_end": 3116
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 910,
+   "doc_offset": 3116,
+   "heading_end": 3133,
+   "bbox": [
+    166.9,
+    256.1,
+    289.7,
+    270.4
+   ],
+   "section_end": 5381
+  },
+  {
+   "heading": "Using SedEdu in the classroom",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3175,
+   "doc_offset": 5381,
+   "heading_end": 5410,
+   "bbox": [
+    166.9,
+    647.2,
+    371.2,
+    661.5
+   ],
+   "section_end": 7843
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1934,
+   "doc_offset": 7843,
+   "heading_end": 7853,
+   "bbox": [
+    166.9,
+    646.3,
+    237.6,
+    660.7
+   ],
+   "section_end": 9432
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2204,
+   "text": "SedEdu: software organizing sediment-related\neducational modules\n\nAndrew J. Moodie1, 2, Brandee Carlson1, 3, Brady Z. Foreman4, Jeffrey\nKwang5, 6, Kensuke Naito5, 7, and Jeffrey A. Nittrouer1, 8\n\n1 Rice University (Houston, TX, USA) 2 University of Texas at Austin (Austin, TX, USA) 3\nUniversity of Colorado Boulder (Boulder, CO, USA) 4 Western Washington University (Bellingham,\nWA, USA) 5 University of Illinois at Urbana-Champaign (Urbana, IL, USA) 6 University of\nMassachusetts Amherst (Amherst, MA, USA) 7 Universidad de Ingeniería y Tecnología (Lima,\nPeru) 8 Texas Tech University (Lubbock, TX, USA)\n\nSummary\n\nSedEdu is a software framework that organizes computer-based interactive educational\nactivities for sedimentology and stratigraphy courses. Modules are coupled with activities\nthat guide students by incrementally introducing components of a concept, and testing for\nunderstanding throughout the activity. The modules are computational and quantitative,\nbut the code is abstracted through a graphical user interface (GUI), through which the\nuser interacts with aspects of the computational model. This paper focuses on the SedEdu\nsoftware, and not the underlying modules, and so describes the high level functionality of\nthe SedEdu software package, includes a statement of need for this software package, and\nprovides a brief example of how the SedEdu software has been integrated into a classroom.\n\nFigure 1: SedEdu main screen and category page.\n\nThe SedEdu framework organizes modules into five categories (Figure 1, left): “Rivers and\ndeltas,” “Landscapes,” “Deserts,” “Coasts,” and “Stratigraphy.” Clicking on a category\nbutton brings the user to that category page, where the available modules (and associated\nmetadata and activities) are listed (Figure 1, right). Pressing the button “Run module”\nwill launch the module selected, and “Open activity” will open the activity on the users\ncomputer (typically a .pdf file).\nSedEdu is built on PyQt5, and is platform-agnostic, free, fully open source, and available\nfrom common software repositories (e.g., pip, conda). SedEdu utilizes gitsubmodules\nand continuous integration to package the educational modules, with the goal of making",
+   "margin_text": "DOI: 10.21105/jose.00129\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 16 August 2019\nPublished: 09 October 2022\nLicense\nAuthors of papers retain copyright and release the work under\na Creative Commons Attribution\n4.0 International License (CC BY\n4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2206,
+   "char_end": 5907,
+   "text": "it convenient for users to install, access, and use the software. Modules are developed by\nindividuals, utilizing existing Python libraries, thereby minimizing the development and\nmaintenance burden for SedEdu contributors. Robust developer instructions included\nin the repository describe the workflow to develop and integrate a module into SedEdu\n(SedEdu, 2022). The SedEdu software is independent of the underlying geologic content\nmaterial, such that the software may be adapted (i.e., forked) for use in other fields or\ncommunities. The SedEdu software framework was developed by Andrew J. Moodie, and\nmodules and/or activities have been contributed by Brandee Carlson, Brady Foreman,\nAndrew Moodie, Kensuke Naito, Jeffrey Kwang, and Jeffrey Nittrouer; there are 7 modules and 7 activities/worksheets in the (current) version v1.1.10, and SedEdu is actively\nseeking developers of modules and activities.\n\nStatement of need\n\nActive learning strategies improve student exam performance, engagement, attitudes,\nthinking, writing, self-reported participation and interest, help students become better acquainted with one another, and reduce the achievement gap that exists between\nunderrepresented minority (URM) students and non-URM students (Haak et al., 2011;\nPrince, 2004). Active learning is broadly considered any strategy that breaks up traditional lecture-format teaching with engaging activities that focus on developing students’\nhigher-order cognitive skills (Haak et al., 2011; Karahoca et al., 2010). Ideal active learning strategies minimize financial thresholds for entry and maximize availability (Haak et\nal., 2011; Tekian & Hruska, 2004). Thus, on-line and computer-based learning coupled\nwith in-person lessons, called “blended learning,” is a promising avenue to integrate active\nlearning into the classroom (Garrison & Kanuka, 2004). Active learning activities that\ncan be used in undergraduate Sedimentology/Stratigraphy and Geomorphology courses\nare especially needed.\nSeparately, research and education integration is a core strategy in the U.S.A. National\nScience Foundation program design (National Science Foundation, 2002), so grant writers\nfrequently develop active learning strategies as part of their broader research impacts.\nWhen developed, these active learning materials are often ineffectively disseminated, and\nso they are underutilized. There is a need for a framework that distributes active learning\nmodules, so that these materials are better incorporated into course work, and utilization\nof these externally-funded active learning materials is increased.\nSedEdu is beneficial for educators because it organizes high-quality active learning materials that can be easily integrated into their classrooms, and it provides educational\ninfrastructure in line with universal design for instruction principles (Scott et al., 2003).\nSedEdu is beneficial for researchers because it provides a tractable pathway for broader\nresearch impacts, and because developing activities for computer-based active learning\ntakes advantage of existing knowledge and skills researchers are likely to already possess\n(research and education integration).\n\nUsing SedEdu in the classroom\n\nIntegrating educational infrastructure into the classroom is challenging, in part, due to\nlogistical demand of installing multiple activities and modules; SedEdu provides a single installation that includes modules themselves and infrastructure to manage learning\nmodules and activities. SedEdu is installed via Python package managers pip and conda\n(described in the project repository documentation), and follows established conventions\nthat make installation straightforward for Python users.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5909,
+   "char_end": 8295,
+   "text": "Most SedEdu modules will be used in a similar manner, so this section provides the\nreader with a sense for how the SedEdu software and a module have been successfully\nintegrated into a classroom. rivers2stratigraphy (r2s, Figure 2) is an example of a SedEdu\nmodule that illustrates basin-scale development of fluvial (i.e., river) stratigraphy via a\nreal-time, rules-based model. The model simplifies a real-world system so to run efficiently,\nand yet produces realistic stratigraphic patterns. In the module GUI, the students may\nchange system parameters that represent the types of boundary conditions interpreted\nby geologists when evaluating the rock record (e.g., channel water discharge, avulsion\ntimescale, and basin subsidence rates). Thus, hypotheses regarding how certain conditions\ninfluence stratigraphic patterns over time and space can be sequentially tested.\n\nFigure 2: rivers2stratigraphy module after adjusting the subsidence rate of the basin to produce\nvariable channel stacking patterns over the stratigraphic height. Channel color indicates subsidence\nrate while that channel-body was deposited (purple!yellow for slow!fast).\n\nThis interactive approach improves on traditional static instruction methods taught in\nlaboratories, wherein students are provided an outcrop photograph and asked to measure\nproperties including channel stacking, sand-body thickness, and cross-cutting relationships. In these situations, interpretations are subjective and typically vary; moreover,\nthis style requires spatial abstraction and visualization skills, even before students learn\nabout how dynamic boundary conditions and various geological processes impact stratigraphic patterns. However, in the SedEdu r2s module, these hurdles are eliminated\nbecause the students interact in real-time with the key boundary conditions, evaluating\nhow stratigraphy is influenced, which enables students to learn quickly and efficiently.\n\nReferences\n\nGarrison, D. R., & Kanuka, H. (2004). Blended learning: Uncovering its transformative\npotential in higher education. The Internet and Higher Education, 7(2), 95-105.\nhttps://doi.org/10.1016/j.iheduc.2004.02.001\nHaak, D. C., HilleRisLambers, J., Pitre, E., & Freeman, S. (2011). Increased structure\nand active learning reduce the achievement gap in introductory biology. Science,\n332(6034), 1213-1216. https://doi.org/10.1126/science.1204820",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8297,
+   "char_end": 9432,
+   "text": "Karahoca, A., Karahoca, D., & Yengin, I. (2010). Computer assisted active learning\nsystem development for critical thinking in history of civilization. Cypriot Journal of\nEducational Sciences, 5, 4-25.\nNational Science Foundation. (2002). Merit Review Broader Impacts Criterion: Representative Activities. NSF. https://www.nsf.gov/pubs/2002/nsf022/bicexamples.pdf\nPrince, M. (2004). Does active learning work? A review of the research. The Research Journal for Engineering Education, 93(3), 223-231. https://doi.org/10.1002/\nj.2168-9830.2004.tb00809.x\nScott, S. S., Mcguire, J. M., & Shaw, S. F. (2003). Universal Design for Instruction:\nA New Paradigm for Adult Instruction in Postsecondary Education. Remedial and\nSpecial Education, 24(6), 369-379. https://doi.org/10.1177/07419325030240060801\nSedEdu. (2022). Example module for SedEdu. online. https://github.com/sededu/\nexample-module_sededu\nTekian, A., & Hruska, L. (2004). A review of medical school records to investigate the\neffectiveness of enrichment programs for ”at risk” students. Teaching and Learning in\nMedicine, 16(1), 28-33. https://doi.org/10.1207/s15328015tlm1601_7",
+   "margin_text": ""
+  }
+ ]
+}

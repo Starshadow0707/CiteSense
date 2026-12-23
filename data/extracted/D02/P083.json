@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P083",
+ "doi": "10.21105/joss.01704",
+ "title": "AXITOM: A Python package for reconstruction of axisymmetric tomograms acquired by a conical beam",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.01704.pdf",
+ "pdf_sha256": "935eeac5046ec60bd7203ea81ddfad092fc5edbb1c31e44b6a55095eec515ce0",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 284,
+   "doc_offset": 284,
+   "heading_end": 291,
+   "bbox": [
+    166.9,
+    269.8,
+    228.2,
+    284.1
+   ],
+   "section_end": 2507
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2507,
+   "doc_offset": 2507,
+   "heading_end": 2523,
+   "bbox": [
+    166.9,
+    654.8,
+    291.7,
+    669.1
+   ],
+   "section_end": 2702
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2702,
+   "heading_end": 2712,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 4284
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2700,
+   "text": "AXITOM: A Python package for reconstruction of\naxisymmetric tomograms acquired by a conical beam\n\nSindre Nordmark Olufsen1\n\n1 Structural Impact Laboratory (SIMLab), Department of Structural Engineering, NTNU,\nNorwegian University of Science and Technology, NO-7491 Trondheim, Norway\n\nSummary\n\nThe ability to picture the internals of a body in a non-invasive way is vital for both diagnostics\nand research in a broad range of fields. Tomography is the imaging of body sections, typically\nacquired from projections of the body by using a penetrating wave, and then reconstructed by\nemploying a reconstruction algorithm. Some cases allow for simplification of the tomographic\nproblem, one of them being the presence of symmetries within the tomogram. Axi-symmetry\nreduces the tomographic reconstruction to the inversion of the Abel transform, which can be\nobtained from a single projection, having a fractional acquisition cost compared to typical\ndatasets. In home-laboratory X-ray setups, X-rays are distributed in space as a conical beam\nrather than parallel rays, which has to be accounted for in the reconstruction of the tomogram.\nAXITOM is a Python package that allows for the reconstruction of axi-symmetric tomograms\nwhen the projections have been obtained by a conical beam. Excellent Python packages such\nas TomoPy (D. Gürsoy, De Carlo, Xiao, & Jacobsen, 2014) and the Astra toolbox (Aarle et\nal., 2015, 2016; Pelt et al., 2016) are already available for tomographic reconstruction, but are\ngeneral-purpose and do not exploit axi-symmetries. PyAbel (Hickstein, Yurchak, Das, Shih,\n& Gibson, 2016) is a Python project for inversion of the Abel transform but is focused on\nparallel beam geometries.\nAXITOM contains a collection of high-level functions that can be used to load datasets, perform\nvirtual experiments and perform the tomographic reconstruction. A Feldkamp David Kress\nalgorithm (Feldkamp, Davis, & Kress, 1984) is used to reconstruct the tomograms, with\nmodifications for reduced computational cost. The implementation relies on NumPy (T. E.\nOliphant, 2015) and SciPy (Jones, Oliphant, Peterson, & Others, n.d.), as well as numerous\npackages for visualization and IO.\nAXITOM was implemented for reconstructing axi-symmetric density fields measured by X-ray\nabsorption radiography. This project is a part of the ongoing research within the SFI CASA\nresearch group at NTNU and has been a key component in the pursuit of in-situ investigation\nof cavitation of polymers during deformation.\n\nAcknowledgements\n\nThe author gratefully appreciates the financial support from the Research Council of Norway\nthrough the Centre for Advanced Structural Analysis, Project No. 237885 (SFI-CASA).",
+   "margin_text": "DOI: 10.21105/joss.01704\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 19 August 2019\nPublished: 09 October 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2702,
+   "char_end": 4284,
+   "text": "References\n\nAarle, W. van, Palenstijn, W. J., Beenhouwer, J. D., Altantzis, T., Bals, S., Batenburg, K.\nJ., & Sijbers, J. (2015). The astra toolbox: A platform for advanced algorithm development\nin electron tomography. Ultramicroscopy, 157, 35-47. doi:10.1016/j.ultramic.2015.05.002\nAarle, W. van, Palenstijn, W. J., Cant, J., Janssens, E., Bleichrodt, F., Dabravolski, A.,\nBeenhouwer, J. D., et al. (2016). Fast and flexible x-ray tomography using the astra toolbox.\nOpt. Express, 24(22), 25129-25147. doi:10.1364/OE.24.025129\nFeldkamp, L. A., Davis, L. C., & Kress, J. W. (1984). Practical cone-beam algorithm. J.\nOpt. Soc. Am. A, 1(6), 612-619. doi:10.1364/JOSAA.1.000612\nGürsoy, D., De Carlo, F., Xiao, X., & Jacobsen, C. (2014). TomoPy: A framework for the\nanalysis of synchrotron tomographic data. Journal of Synchrotron Radiation, 21(5), 1188-\n1193. doi:10.1107/S1600577514013939\nHickstein, D. D., Yurchak, R., Das, D., Shih, C.-Y., & Gibson, S. T. (2016). PyAbel (v0.7):\nA Python Package for Abel Transforms. doi:10.5281/ZENODO.47423\nJones, E., Oliphant, T., Peterson, P., & Others. (n.d.). SciPy: Open source scientific tools\nfor Python. Retrieved from http://www.scipy.org/\nOliphant, T. E. (2015). Guide to NumPy (2nd ed.). USA: CreateSpace Independent Publishing Platform.\nPelt, D. M., Gürsoy, D., Palenstijn, W. J., Sijbers, J., De Carlo, F., & Batenburg, K. J. (2016).\nIntegration of TomoPy and the ASTRA toolbox for advanced processing and reconstruction\nof tomographic synchrotron data. Journal of Synchrotron Radiation, 23(3), 842-849. doi:10.\n1107/S1600577516005658",
+   "margin_text": ""
+  }
+ ]
+}

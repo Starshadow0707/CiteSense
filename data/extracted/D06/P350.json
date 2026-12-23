@@ -1,0 +1,145 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P350",
+ "doi": "10.21105/joss.07473",
+ "title": "robot_collision_checking: A Lightweight ROS 2 Interface to FCL (Flexible Collision Library)",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.07473.pdf",
+ "pdf_sha256": "05033584f45c6fc5f74169d919450e1f9c824200c3275f5c0a74d0ca3f7776d7",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 336,
+   "doc_offset": 336,
+   "heading_end": 343,
+   "bbox": [
+    166.9,
+    275.3,
+    223.2,
+    289.2
+   ],
+   "section_end": 2717
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2717,
+   "doc_offset": 2717,
+   "heading_end": 2734,
+   "bbox": [
+    166.9,
+    654.4,
+    283.6,
+    668.3
+   ],
+   "section_end": 6619
+  },
+  {
+   "heading": "Future Work",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3335,
+   "doc_offset": 6619,
+   "heading_end": 6630,
+   "bbox": [
+    166.9,
+    711.7,
+    244.1,
+    725.6
+   ],
+   "section_end": 7183
+  },
+  {
+   "heading": "Conflict of Interest",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 365,
+   "doc_offset": 7183,
+   "heading_end": 7203,
+   "bbox": [
+    166.9,
+    168.2,
+    282.3,
+    182.1
+   ],
+   "section_end": 7380
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 562,
+   "doc_offset": 7380,
+   "heading_end": 7396,
+   "bbox": [
+    166.9,
+    236.4,
+    281.3,
+    250.3
+   ],
+   "section_end": 7824
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1006,
+   "doc_offset": 7824,
+   "heading_end": 7834,
+   "bbox": [
+    166.9,
+    346.9,
+    231.8,
+    360.8
+   ],
+   "section_end": 9220
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3282,
+   "text": "robot_collision_checking: A Lightweight ROS 2\nInterface to FCL (Flexible Collision Library)\n\nMark Zolotas 1*¶, Philip Long 2*, and Taskin Padir 1,3\n\n1 Northeastern University, USA (at the time of this work) 2 Atlantic Technological University, Ireland 3\nAmazon Robotics, USA ¶ Corresponding author * These authors contributed equally.\n\nSummary\nThis paper presents robot_collision_checking, a C++ library that provides a Robot Operating System (ROS) (Quigley et al., 2009) interface to the Flexible Collision Library (FCL)\n(Pan et al., 2012) for typical robotics applications. FCL is an open-source C++ library that\nprovides efficient collision detection and distance computation for 3D environments. While\nthese capabilities are crucial in robotics to ensure safety and enable effective motion planning,\nFCL is not readily available for many robot architectures built atop ROS. Given that the\nrobotics community widely relies on ROS as the standard for software development, it would\ngreatly benefit from a lightweight ROS interface to FCL. The robot_collision_checking\npackage fulfils this demand by exposing FCL functionality to ROS message types, thereby\nallowing robotics researchers and practitioners that rely on ROS to easily access the collision\nand distance checking features of FCL.\nThe robot_collision_checking package can calculate collisions and distances between a\nvariety of collision objects, including solid primitives (spheres, boxes, cylinders), planes, meshes,\nvoxel grids, and octrees (via the OctoMap library (Hornung et al., 2013)). Collision worlds\nthat contain multiple collision objects can also be created and maintained. This enables\ncollision and distance checking between single objects, as well as entire collision worlds. The\nrobot_collision_checking package includes an example node that demonstrates how to\ncreate a collision world of ROS objects, use FCL functionality to perform collision-checking on\nthese objects, and visualize the world in RViz (Kam et al., 2015), e.g., for debugging purposes.\nAdditionally, we include ROS 1 and ROS 2 (Macenski et al., 2022) implementations of the\nrobot_collision_checking package. There are notable differences between these implementations due to the differences between ROS 1 and ROS 2, as well as how collision objects\nare handled by the collision world class and utility functions of the core C++ library. As the\nROS 2 version is up-to-date, more well-documented, and continues to receive ongoing support,\nwe encourage users of robot_collision_checking to opt for this implementation. End-users\nmay also test the Docker image available to the code repository if they wish to explore this\npackage without installing ROS on their machine.\n\nStatement of Need\nCollision-checking is an increasingly important tool as robots are deployed into unstructured\nand dynamic environments, while ROS 1 and ROS 2 provide the most popular means of\ncontrolling robots for research applications. In the ROS ecosystem, one popular means of\nenabling collision-checking is via MoveIt (Coleman et al., 2014), a path planning and trajectory\nexecution open-source software. The MoveIt collision-checking API can expose two different\ncollision checkers: bullet and FCL (Pan et al., 2012). However, to leverage this functionality",
+   "margin_text": "DOI: 10.21105/joss.07473\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Chris Vernon\nReviewers:\n• @Aravind-Sundararajan\n• @cadojo\n\nSubmitted: 15 August 2024\nPublished: 27 January 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3284,
+   "char_end": 6816,
+   "text": "users have to install the entire MoveIt suite and either integrate their robot into MoveIt or\nensure that their platform is already available to the software suite. Moreover, while MoveIt\nis an extremely sophisticated motion planning library, accessing lower-level functionality for\ncollision and distance checking requires in-depth knowledge of the library’s structure and\nhierarchy. Pinocchio (Carpentier et al., 2021) is another powerful robot modeling software\nthat is also built upon FCL (a specific variant, known as Coal) but suffers from the same\noverhead as MoveIt. The robot_collision_checking library aims to address the need for a\nlightweight alternative by providing a simple and transparent ROS interface to the FCL library.\nA comparison between robot_collision_checking, MoveIt, and Pinocchio is summarized in\nFigure 1.\n\nFigure 1: Table comparing robot_collision_checking, MoveIt, and Pinocchio.\n\nOur package is similar to Python-fcl, which provides a Python binding of FCL that could\nalso be used in a ROS architecture. The main distinction is that our implementation is\nwritten in C++, providing enhanced computational efficiency thanks to its compiled nature.\nFurthermore, our package includes convenience functions to directly interact with ROS/ROS 2\nmessages and easily display results in RViz. The ros_collision_checking package also offers a\ncollision-checking system for 2D vehicles in a ROS environment. Our collision-checking system\ninstead extends the general capabilities of FCL for proximity querying any geometric model\nand can thus be applied in numerous robotics contexts where proximity information about the\n3D environment is beneficial.\nThe interface supplied by robot_collision_checking is especially practical for obstacle avoidance and path planning in robotics use-cases. First, the robot’s collision geometry (e.g.,\nextracted from its URDF model) and surrounding objects perceived by the robot’s sensors\n(e.g., an OctoMap representation given depth data) can be added to a collision world that is\nconstructed and maintained through our robot_collision_checking interface. The resulting\ncollision and distance information exposed by this interface then enables safe plans for the\nrobot’s motion to be generated using standard motion planning algorithms. For instance, this\npackage could be employed to compute virtual repulsive forces based solely on the robot’s tool\npose, thereby enabling a potential fields method to navigate the tool through an environment\nwithout requiring MoveIt’s installation overhead. Lastly, the robot_collision_checking package facilitates rapid checks for distances and collisions between arbitrary objects and is not solely\nlimited to robotic components. This versatility is particularly valuable for applications involving\ncomplex environmental analysis, such as those encountered in human-robot interaction.\nThe robot_collision_checking library is currently being used by the constrained_manipulability package, a motion planning framework for robot manipulators developed by the same\nauthors. Within the constrained_manipulability package there are more examples of using\nthe robot_collision_checking library with URDF files and collision meshes to calculate\ncollisions and/or distances between a robot and environmental objects, such as primitives and\nOctoMaps.\n\nFuture Work\nOur objective is to maintain robot_collision_checking in a manner that ensures seamless integration with future advancements in the core FCL library (Pan et al., 2012). As FCL continues",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6818,
+   "char_end": 9220,
+   "text": "to evolve, introducing new collision-checking functionality, support for more complex geometric\nrepresentations, or other enhancements, we aim to maintain our package and capitalize on\nthese developments. This forward-looking approach ensures that robot_collision_checking\nremains robust, versatile, and aligned with state-of-the-art collision detection software.\n\nConflict of Interest\nThe authors declare that the research was conducted in the absence of any commercial or\nfinancial relationships that could be constructed as a potential conflict of interest.\n\nAcknowledgements\n\nMark Zolotas is currently at Toyota Research Institute (TRI), Cambridge, MA, USA. This\npaper describes work performed at Northeastern University and is not associated with TRI.\nTaskin Padir holds concurrent appointments as a Professor of Electrical and Computer Engineering at Northeastern University and as an Amazon Scholar. This paper describes work\nperformed at Northeastern University and is not associated with Amazon.\n\nReferences\n\nCarpentier, J., Budhiraja, R., & Mansard, N. (2021, July). Proximal and Sparse Resolution of\nConstrained Dynamic Equations. Robotics: Science and Systems 2021. https://hal.inria.\nfr/hal-03271811\nColeman, D., Sucan, I., Chitta, S., & Correll, N. (2014). Reducing the barrier to entry of\ncomplex robotic software: A moveit! Case study. Journal of Software Engineering for\nRobotics, 5(1), 3-16.\nHornung, A., Wurm, K. M., Bennewitz, M., Stachniss, C., & Burgard, W. (2013). OctoMap:\nAn efficient probabilistic 3D mapping framework based on octrees. Autonomous Robots.\nhttps://doi.org/10.1007/s10514-012-9321-0\nKam, H. R., Lee, S.-H., Park, T., & Kim, C.-H. (2015). Rviz: A toolkit for real domain data\nvisualization. Telecommunication Systems, 60, 337-345.\nMacenski, S., Foote, T., Gerkey, B., Lalancette, C., & Woodall, W. (2022). Robot operating\nsystem 2: Design, architecture, and uses in the wild. Science Robotics, 7(66), eabm6074.\nhttps://doi.org/10.1126/scirobotics.abm6074\nPan, J., Chitta, S., & Manocha, D. (2012). FCL: A general purpose library for collision and\nproximity queries. IEEE International Conference on Robotics and Automation, 3859-3866.\nhttps://doi.org/10.1109/ICRA.2012.6225337\nQuigley, M., Conley, K., Gerkey, B., Faust, J., Foote, T., Leibs, J., Wheeler, R., & Ng, A.\n(2009). ROS: An open-source robot operating system. ICRA Workshop on Open Source\nSoftware, 3.",
+   "margin_text": ""
+  }
+ ]
+}

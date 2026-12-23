@@ -1,0 +1,81 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P377",
+ "doi": "10.21105/joss.00362",
+ "title": "dms2dfe: Comprehensive Workflow for Analysis of Deep Mutational Scanning Data",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.00362.pdf",
+ "pdf_sha256": "9db1ac1eef86bad9b28f608999b97764cf28749a1128a621643d9f133e5c53dc",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 191,
+   "doc_offset": 191,
+   "heading_end": 198,
+   "bbox": [
+    166.9,
+    248.3,
+    228.2,
+    262.6
+   ],
+   "section_end": 2958
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2958,
+   "heading_end": 2968,
+   "bbox": [
+    166.9,
+    100.2,
+    237.5,
+    114.5
+   ],
+   "section_end": 6875
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2956,
+   "text": "dms2dfe: Comprehensive Workflow for Analysis of Deep\nMutational Scanning Data\nRohan Dandage1 and Kausik Chakraborty1\n\n1 CSIR-Institute of Genomics and Integrative Biology, New Delhi, India.\n\nSummary\n\ndms2dfe is an integrative analysis workflow designed for end-to-end analysis of Deep\nMutational Scanning (Fowler, Stephany, and Fields 2014) data. Using this workflow,\nusers can implement various processing methods and downstream applications for a pairwise enrichment analysis of ultra-deep sequencing data.\nRecently, owing to the evolution of sequencing and phenotyping technologies, large scale\ngenotype to phenotype data is increasingly being generated. Along this line of research,\nDeep Mutational Scanning method allows comprehensive assessment of all possible amino\nacid substitutions of an entire gene or part of a gene. In the analysis of Deep Mutational\nScanning data, dms2dfe addresses crucial issue of noise control using widely used DE-\nSeq2 (Love, Huber, and Anders 2014) workflow and offers variety of downstream analyses\nto contextualize results. In downstream analyses, dms2dfe workflow provides identification of potential molecular constraints, comparative analysis across different experimental\nconditions and generation of data-rich visualizations (Dandage and Chakraborty 2016).\nWhile a number of tools have been developed for analysis of DMS data (Fowler et al.\n2011; Bloom 2015; Rubin et al. 2017), users familiar with commonly used state-of-art genomics tools such as Trimmomatic (Bolger, Lohse, and Usadel 2014), Bowtie (Langmead\nand Salzberg 2012), samtools (Li et al. 2009) and DESeq2 (Love, Huber, and Anders\n2014) can opt for dms2dfe workflow for analysis of preferential enrichments. Note that\ndms2dfe workflow is designed exclusively for experimental designs in which there is a need\nof pair-wise analysis of samples eg. before and after selection.\nAs an input for the workflow, deep sequencing data (whether unaligned or aligned) or\nlist of genotypic variants can be provided. For a demonstration purpose, sample datasets\nfrom various studies (Firnberg et al. 2014; C. A. Olson, Wu, and Sun 2014; Melnikov\net al. 2014) are available here.1 dms2dfe uses DataFrames from robust Pandas library\n(McKinney 2010) for processing all the tabular data. For enabling downstream analyses,\nfrom user-provided PDB file, structural features are extracted (Kabsch and Sander 1983;\nSanner, Olson, and Spehner 1996) and conservation scores are obtained from multiple\nsequence alignments (Sievers and Higgins 2014; Pupko et al. 2002). As an optional step,\nvisualizations of preferential enrichments onto PDB structure are generated using UCSF\nChimera (Pettersen et al. 2004).\nSource code and issue tracker is available in dms2dfe’s GitHub repository.2 Documentation and API3 are generated using Sphinx.4\n\n1https://github.com/rraadd88/ms_datasets\n2https://github.com/kc-lab/dms2dfe\n3https://kc-lab.github.io/dms2dfe\n4http://www.sphinx-doc.org",
+   "margin_text": "DOI: 10.21105/joss.00362\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 06 July 2017\nPublished: 07 December 2017\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2958,
+   "char_end": 6402,
+   "text": "References\n\nBloom, Jesse D. 2015. “Software for the analysis and visualization of deep mutational\nscanning data.” BMC Bioinformatics 16 (1): 1-13. doi:10.1186/s12859-015-0590-4.\nBolger, Anthony M, Marc Lohse, and Bjoern Usadel.\n2014.\n“Trimmomatic: A\nflexible trimmer for Illumina sequence data.”\nBioinformatics 30 (15):\n2114-20.\ndoi:10.1093/bioinformatics/btu170.\nDandage, Rohan, and Kausik Chakraborty. 2016. “dms2dfe : Comprehensive Workflow\nfor Analysis of Deep Mutational Scanning Data.” bioRxiv, 072645. doi:10.1101/072645.\nFirnberg, Elad, Jason W Labonte, Jeffrey J Gray, and Marc Ostermeier. 2014. “A\ncomprehensive, high-resolution map of a Gene’s fitness landscape.” Molecular Biology\nand Evolution 31 (6): 1581-92. doi:10.1093/molbev/msu081.\nFowler, Douglas M, Carlos L Araya, Wayne Gerard, and Stanley Fields. 2011. “Enrich: Software for analysis of protein function by enrichment and depletion of variants.”\nBioinformatics 27 (24): 3430-1. doi:10.1093/bioinformatics/btr577.\nFowler, Douglas M, Jason J Stephany, and Stanley Fields. 2014. “Measuring the activity\nof protein variants on a large scale using deep mutational scanning.” Nature Protocols 9\n(9). Nature Publishing Group: 2267-84. doi:10.1038/nprot.2014.153.\nKabsch, Wolfgang, and Christian Sander. 1983. “Dictionary of Protein Secondary Structure: Pattern Recognition of Hydrogen-Bonded and Geometrical Features.” Biopolymers\n22 (12). Wiley Online Library: 2577-2637.\nLangmead, Ben, and Steven L Salzberg. 2012. “Fast gapped-read alignment with Bowtie\n2.” Nat Methods 9 (4): 357-59. doi:10.1038/nmeth.1923.\nLi, Heng, Bob Handsaker, Alec Wysoker, Tim Fennell, Jue Ruan, Nils Homer, Gabor\nMarth, Goncalo Abecasis, and Richard Durbin. 2009. “The Sequence Alignment/Map format and SAMtools.” Bioinformatics 25 (16): 2078-9. doi:10.1093/bioinformatics/btp352.\nLove, Michael I, Wolfgang Huber, and Simon Anders. 2014. “Moderated estimation of\nfold change and dispersion for RNA-seq data with DESeq2.” Genome Biology 15 (12):\n550. doi:10.1186/s13059-014-0550-8.\nMcKinney, Wes. 2010. “Data Structures for Statistical Computing in Python.” In Proceedings of the 9th Python in Science Conference, edited by Stéfan van der Walt and\nJarrod Millman, 51-56.\nMelnikov, Alexandre, Peter Rogov, Li Wang, Andreas Gnirke, and Tarjei S. Mikkelsen.\n2014. “Comprehensive mutational scanning of a kinase in vivo reveals substrate-dependent\nfitness landscapes.” Nucleic Acids Research 42 (14). doi:10.1093/nar/gku511.\nOlson, C Anders, Nicholas C Wu, and Ren Sun. 2014. “A comprehensive biophysical\ndescription of pairwise epistasis throughout an entire protein domain.” Current Biology\n24 (22). Elsevier Ltd: 2643-51. doi:10.1016/j.cub.2014.09.072.\nPettersen, Eric F, Thomas D Goddard, Conrad C Huang, Gregory S Couch, Daniel M\nGreenblatt, Elaine C Meng, and Thomas E Ferrin. 2004. “UCSF Chimera-a Visualization System for Exploratory Research and Analysis.” Journal of Computational Chemistry\n25 (13). Wiley Online Library: 1605-12.\nPupko, Tal, Rachel E Bell, Itay Mayrose, Fabian Glaser, and Nir Ben-Tal.\n2002.\n“Rate4Site: An Algorithmic Tool for the Identification of Functional Regions in Proteins by Surface Mapping of Evolutionary Determinants Within Their Homologues.”\nBioinformatics 18 (suppl_1). Oxford University Press: S71-S77.\nRubin, Alan F, Hannah Gelman, Nathan Lucas, Sandra M Bajjalieh, Anthony T Papenfuss, Terence P Speed, and Douglas M Fowler. 2017. “A statistical framework for",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6404,
+   "char_end": 6875,
+   "text": "analyzing deep mutational scanning data.” Genome Biology 18 (1). Genome Biology:\n150. doi:10.1186/s13059-017-1272-5.\nSanner, Michel F, Arthur J Olson, and Jean-Claude Spehner. 1996. “Reduced Surface:\nAn Efficient Way to Compute Molecular Surfaces.” Biopolymers 38 (3). Wiley Online\nLibrary: 305-20.\nSievers, Fabian, and Desmond G Higgins. 2014. “Clustal Omega, Accurate Alignment\nof Very Large Numbers of Sequences.” Multiple Sequence Alignment Methods. Springer,\n105-16.",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P157",
+ "doi": "10.21105/joss.04073",
+ "title": "Elephas: Distributed Deep Learning with Keras & Spark",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.04073.pdf",
+ "pdf_sha256": "ca682e365aa9b5c443e5dd071ac8c80f361ac8a99d213859a9cfe15e32d46587",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 218,
+   "doc_offset": 218,
+   "heading_end": 225,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 1281
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1281,
+   "doc_offset": 1281,
+   "heading_end": 1298,
+   "bbox": [
+    166.9,
+    462.2,
+    279.9,
+    476.2
+   ],
+   "section_end": 3121
+  },
+  {
+   "heading": "Design and API",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3121,
+   "heading_end": 3135,
+   "bbox": [
+    166.9,
+    102.0,
+    264.4,
+    115.9
+   ],
+   "section_end": 3415
+  },
+  {
+   "heading": "Basic Spark training",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 294,
+   "doc_offset": 3415,
+   "heading_end": 3435,
+   "bbox": [
+    166.9,
+    178.8,
+    268.7,
+    190.4
+   ],
+   "section_end": 4469
+  },
+  {
+   "heading": "Distributed Inference",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1348,
+   "doc_offset": 4469,
+   "heading_end": 4490,
+   "bbox": [
+    166.9,
+    601.7,
+    273.0,
+    613.3
+   ],
+   "section_end": 4852
+  },
+  {
+   "heading": "Spark MLlib and ML integrations",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 4852,
+   "heading_end": 4883,
+   "bbox": [
+    166.9,
+    101.0,
+    336.6,
+    112.6
+   ],
+   "section_end": 6021
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1169,
+   "doc_offset": 6021,
+   "heading_end": 6037,
+   "bbox": [
+    166.9,
+    461.6,
+    281.3,
+    475.5
+   ],
+   "section_end": 6140
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1288,
+   "doc_offset": 6140,
+   "heading_end": 6150,
+   "bbox": [
+    166.9,
+    529.7,
+    231.8,
+    543.6
+   ],
+   "section_end": 7550
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3119,
+   "text": "Elephas: Distributed Deep Learning with Keras &\nSpark\nMax Pumperla1,2 and Daniel Cahall3\n\n1 IU Internationale Hochschule, Erfurt, Germany 2 Anyscale Inc, San Francisco, USA 3 Independent\nresearcher, Philadelphia, USA\n\nSummary\nElephas is an extension of Keras, which allows you to run distributed deep learning models at\nscale with Apache Spark. It was built to allow researchers and developers to distribute their\ndeep learning experiments as easily as possible on a Spark computer cluster. With elephas,\nresearchers can currently run data-parallel training of deep learning models with distribution\nmodes as suggested in (Dean et al., 2012), (Recht et al., 2011) and (Noel & Osindero, 2014).\nAdditionally, elephas supports distributed training of ensemble models. Until version 2.1.,\nelephas also supported distributed hyper-parameter optimization of Keras models.\nElephas keeps the simplicity and high usability of Keras, thereby allowing for fast prototyping of\ndistributed models. When ready, researchers can then scale out their experiments on massive\ndata sets. Elephas comes with full API documentation and examples to get you started.\nInitiated in late 2015, elephas has been actively maintained since then and has reached maturity\nfor distributed deep learning on Spark.\n\nStatement of need\nModern deep learning solutions require ever more data and computation power. A study by\nOpenAI suggests that the number of operations needed for AI systems, by now measured in\npetaflops, shows exponential growth and has in fact been doubling every 3.4 months since\n2012. This vastly outweighs the computational gains to expect from single machines, even\naccording to the most optimistic version of Moore’s law. There’s a clear need for solutions\nthat can scale to compute clusters. While some large companies have such large deep learning\nmodels that they have to resort to distributing the models themselves (model-parallelism),\nfor most researchers and the majority of companies, compute time and data volume are the\npredominant bottlenecks.\nApache Spark has established itself as one of the most popular platforms for distributed\ncomputing. However, its native machine learning (ML) capabilities are limited by design.\nSpark excels when transforming massive datasets and applying built-in ML algorithms with\nSpark MLlib, but does not support implementation of custom algorithms with deep learning\nframeworks such as Google’s TensorFlow and specifically its convenient Keras API.\nElephas was the first open-source framework to support distributed training with Keras on\nSpark. It was followed by libraries such as Yahoo’s TensorFlowOnSpark, which does not follow\nKeras API design principles, later on. In recent years, other popular distributed deep learning\nframeworks have emerged, such as the powerful Horovod (Sergeev & Balso, 2018), which\ninitially did not have Spark support. BigDL (Dai et al., 2019) is another such framework worth\nmentioning, especially in conjunction with Intel’s Analytics Zoo. Elephas is still in active use\nand has been leveraged by millions of users in the Python deep learning community.",
+   "margin_text": "DOI: 10.21105/joss.04073\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Patrick Diehl\nReviewers:\n• @sepandhaghighi\n• @nmoran\n\nSubmitted: 18 November 2021\nPublished: 15 December 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3121,
+   "char_end": 4850,
+   "text": "Design and API\nElephas has a tight integration with many of Spark’s core abstraction layers. Apart from the\nbasic integration for Spark’s resilient distributed datasets (RDDs), elephas works with MLlib\nmodels, with Spark ML estimators, can train ensemble models and run distributed inference.\n\nBasic Spark training\nElephas’ core abstraction to bring Keras models to Spark is called SparkModel. To use it, you\ndefine a Keras model, load your data, define your SparkModel with the training mode and\nupdate frequency of your choice, and then fit your model on distributed data:\nfrom elephas.spark_model import SparkModel\nfrom elephas.utils.rdd_utils import to_simple_rdd\nfrom pyspark import SparkContext, SparkConf\nfrom tensorflow.keras.models import Sequential\n\n# Define Spark context\nconf = SparkConf().setAppName('Elephas_App')\\\n.setMaster('local[8]')\nsc = SparkContext(conf=conf)\n\n# Define Keras model\nmodel = Sequential()\nmodel.add(...)\nmodel.compile(...)\n\n# Load training data\nx_train, y_train = ...\n\n# Convert to Spark RDD\nrdd = to_simple_rdd(sc, x_train, y_train)\n\n# Define Elephas model\nspark_model = SparkModel(model, frequency='epoch', mode='asynchronous')\n\n# Run distributed training\nspark_model.fit(rdd, ...)\n\nAfterwards your training job can be submitted to any Spark cluster like this:\nspark-submit --driver-memory 1G ./your_script.py\n\nDistributed Inference\nWhen your model spark_model has finished training, you can easily run distributed inference\non your test data or compute evaluation metrics on it as follows.\n\n# Load test data\nx_test, y_test = ...\n\n# Perform\ndistributed inference\npredictions = spark_model.predict(x_test)\n\n# Run distributed evaluation/scoring\nevaluation = spark_model.evaluate(x_test, y_test)",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4852,
+   "char_end": 7290,
+   "text": "Spark MLlib and ML integrations\nTo leverage Spark’s LabeledPoint RDD to encode features and labels for a prediction task,\nyou can use helper functions provided by elephas and then train a so-called SparkMLlibModel\non your data for your Keras model.\nfrom elephas.utils.rdd_utils import to_labeled_point\nfrom elephas.spark_model import SparkMLlibModel\n\n# Create a LabeledPoint RDD\nlp_rdd = to_labeled_point(sc, x_train, y_train, categorical=True)\n\n# Define and train a SparkMLlib model\nspark_model = SparkMLlibModel(model, frequency='batch', mode='hogwild')\nspark_model.train(lp_rdd, ...)\n\nLikewise, to create a Spark ML Estimator to fit it on a Spark DataFrame, you can use elephas’\ns SparkEstimator.\n\nfrom elephas.ml.adapter import to_data_frame\nfrom elephas.ml_model import ElephasEstimator\n\n# Create a Spark DataFrame\ndf = to_data_frame(sc, x_train, y_train, categorical=True)\n\n# Define and fit an Elephas Estimator\nestimator = ElephasEstimator(model, ...)\nfitted_model = estimator.fit(df)\n\nTo summarize, elephas provides you with training and evaluation support for custom Keras\nmodels for many practical scenarios and data structures supported on a Spark cluster.\n\nAcknowledgements\nWe would like to thank all the open-source contributors that helped making elephas what it\nis today.\n\nReferences\n\nDai, J. (Jinquan)., Wang, Y., Qiu, X., Ding, D., Zhang, Y., Wang, Y., Jia, X., Zhang, L.\n(Cherry)., Wan, Y., Li, Z., Wang, J., Huang, S., Wu, Z., Wang, Y., Yang, Y., She, B.,\nShi, D., Lu, Q., Huang, K., & Song, G. (2019). BigDL: A distributed deep learning\nframework for big data. Proceedings of the ACM Symposium on Cloud Computing, 50-60.\nhttps://doi.org/10.1145/3357223.3362707\nDean, J., Corrado, G., Monga, R., Chen, K., Devin, M., Mao, M., Ranzato, M., Senior, A.,\nTucker, P., Yang, K., Le, Q., & Ng, A. (2012). Large scale distributed deep networks. In\nF. Pereira, C. J. C. Burges, L. Bottou, & K. Q. Weinberger (Eds.), Advances in neural\ninformation processing systems (Vol. 25). Curran Associates, Inc. https://proceedings.\nneurips.cc/paper/2012/file/6aca97005c68f1206823815f66102863-Paper.pdf\nNoel, C., & Osindero, S. (2014). Dogwild! - distributed hogwild for CPU & GPU.\nRecht, B., Re, C., Wright, S., & Niu, F. (2011). Hogwild!: A lock-free approach to parallelizing stochastic gradient descent. In J. Shawe-Taylor, R. Zemel, P. Bartlett, F.\nPereira, & K. Q. Weinberger (Eds.), Advances in neural information processing systems",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7292,
+   "char_end": 7550,
+   "text": "(Vol. 24). Curran Associates, Inc. https://proceedings.neurips.cc/paper/2011/file/\n218a0aefd1d1a4be65601cc6ddc1520e-Paper.pdf\nSergeev, A., & Balso, M. D. (2018). Horovod: Fast and easy distributed deep learning in\nTensorFlow. arXiv Preprint arXiv:1802.05799.",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P396",
+ "doi": "10.21105/joss.03678",
+ "title": "Opfi: A Python package for identifying gene clusters in large genomics and metagenomics data sets",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.03678.pdf",
+ "pdf_sha256": "10ad231d2f5e1dbf3305c09ee65cc941457f026ad07e3f01a654921fde3761c8",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 498,
+   "doc_offset": 498,
+   "heading_end": 505,
+   "bbox": [
+    166.9,
+    305.6,
+    228.2,
+    320.0
+   ],
+   "section_end": 1270
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1270,
+   "doc_offset": 1270,
+   "heading_end": 1287,
+   "bbox": [
+    166.9,
+    469.5,
+    289.7,
+    483.8
+   ],
+   "section_end": 2680
+  },
+  {
+   "heading": "Implementation",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2680,
+   "heading_end": 2694,
+   "bbox": [
+    166.9,
+    100.2,
+    269.6,
+    114.5
+   ],
+   "section_end": 3295
+  },
+  {
+   "heading": "Example Gene Finder usage",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 615,
+   "doc_offset": 3295,
+   "heading_end": 3320,
+   "bbox": [
+    166.9,
+    237.1,
+    318.9,
+    249.1
+   ],
+   "section_end": 5292
+  },
+  {
+   "heading": "Example Operon Analyzer usage",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2612,
+   "doc_offset": 5292,
+   "heading_end": 5321,
+   "bbox": [
+    166.9,
+    685.9,
+    344.4,
+    697.9
+   ],
+   "section_end": 7787
+  },
+  {
+   "heading": "Candidate visualization",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 2090,
+   "doc_offset": 7787,
+   "heading_end": 7810,
+   "bbox": [
+    166.9,
+    504.4,
+    292.7,
+    516.4
+   ],
+   "section_end": 9692
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1212,
+   "doc_offset": 9692,
+   "heading_end": 9708,
+   "bbox": [
+    166.9,
+    617.5,
+    291.7,
+    631.9
+   ],
+   "section_end": 10123
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 10123,
+   "heading_end": 10133,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 12791
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2678,
+   "text": "Opfi: A Python package for identifying gene clusters in\nlarge genomics and metagenomics data sets\n\nAlexis M. Hill∗1, James R. Rybarski†2, Kuang Hu1,2, Ilya J.\nFinkelstein2,3, and Claus O. Wilke1\n\n1 Department of Integrative Biology, The University of Texas at Austin, Austin, Texas 78712, USA\n2 Department of Molecular Biosciences, The University of Texas at Austin, Austin, Texas 78712,\nUSA 3 Center for Systems and Synthetic Biology, The University of Texas at Austin, Austin, Texas,\n78712, USA\n\nSummary\n\nGene clusters are sets of co-localized, often contiguous genes that together perform specific\nfunctions, many of which are relevant to biotechnology. There is a need for software tools that\ncan extract candidate gene clusters from vast amounts of available genomic data. Therefore,\nwe developed Opfi: a modular pipeline for identification of arbitrary gene clusters in assembled\ngenomic or metagenomic sequences. Opfi contains functions for annotation, de-deduplication,\nand visualization of putative gene clusters. It utilizes a customizable rule-based filtering\napproach for selection of candidate systems that adhere to user-defined criteria. Opfi is\nimplemented in Python, and is available on the Python Package Index and on Bioconda\n(Grüning et al., 2018).\n\nStatement of need\n\nGene clusters have been successfully repurposed for a number of biotechnical applications,\nincluding biofuel production, organic compound synthesis, and gene editing (Fischbach &\nVoigt, 2010). Despite the broad utility of known gene clusters, identification of novel gene\nclusters remains a challenging task. While there are many tools available for annotation\nof singular genes (or protein domains) in biological sequence data (Buchfink et al., 2021;\nCamacho et al., 2009; Steinegger & Söding, 2017), these programs do not identify whole\ngene clusters out of the box. In many cases, researchers must combine bioinformatics tools\nad hoc, resulting in one-off pipelines that can be difficult to reproduce. Several software\npackages have been developed for the discovery of specific types of gene clusters (Blin et\nal., 2019; Santos-Aberturas et al., 2019; van Heel et al., 2018), but these tools may not be\nsufficiently flexible to identify clusters of an arbitrary genomic composition. To address these\ngaps, we developed a modular pipeline that integrates multiple bioinformatics tools, providing\na flexible, uniform computational framework for identification of arbitrary gene clusters. In\na recent study, we used Opfi to uncover novel CRISPR-associated transposons (CASTs) in a\nlarge metagenomics dataset (Rybarski et al., 2021).\n\n∗co-first author, corresponding author\n†co-first author",
+   "margin_text": "DOI: 10.21105/joss.03678\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Charlotte Soneson\nReviewers:\n• @Thomieh73\n• @afrubin\n\nSubmitted: 20 August 2021\nPublished: 27 October 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2680,
+   "char_end": 5695,
+   "text": "Implementation\n\nOpfi is implemented in Python, and uses several bioinformatics tools for feature annotation\n(Buchfink et al., 2021; Camacho et al., 2009; Edgar, 2007; Shi & Liang, 2019; Steinegger &\nSöding, 2017). Users can install Opfi and all of its dependencies through Bioconda (Grüning\net al., 2018). Opfi consists of two major components: Gene Finder, for discovery of gene\nclusters, and Operon Analyzer, for rule-based filtering, deduplication, and visualization of\ngene clusters identified by Gene Finder. All modules generate output in a comma-separated\n(CSV) format that is common to the entire package.\n\nExample Gene Finder usage\n\nThe following example script searches for putative CRISPR-Cas loci in the genome of Rippkaea\norientalis PCC 8802. Information about the biological significance of this example, as well\nas data inputs and descriptions, can be found in the tutorials directory in the project\nGitHub repository. The example illustrates the use of the Pipeline class for setting up a\ngene cluster search. First, add_seed_step specifies a step to annotate cas1 genes, using\nprotein BLAST (BLASTP) (Camacho et al., 2009) and a database of representative Cas1\nprotein sequences. 10,000 bp regions directly up- and downstream of each putative cas1 gene\nare selected for further analysis, and all other regions are discarded. Next, add_filter_step\nadds a step to annotate candidate regions for additonal cas genes. Candidates that do not\nhave at least one additional cas gene are discarded from the master list of putative systems.\nFinally, add_crispr_step adds a step to search remaining candidates for CRISPR arrays,\ni.e. regions of alternating ~30 bp direct repeat and variable sequences, using the PILER-CR\nrepeat finding software (Edgar, 2007).\n\nfrom gene_finder.pipeline import Pipeline\nimport os\n\ngenomic_data = \"GCF_000024045.1_ASM2404v1_genomic.fna.gz\"\njob_id = \"r_orientalis\"\n\np = Pipeline()\np.add_seed_step(db=\"cas1\", name=\"cas1\", e_val=0.001, blast_type=\"PROT\")\np.add_filter_step(db=\"cas_all\", name=\"cas\", e_val=0.001, blast_type=\"PROT\")\np.add_crispr_step()\n\np.run(job_id=job_id, data=genomic_data, span=10000, gzip=True)\n\nRunning this code creates the CSV file r_orientalis_results.csv, which contains information about each system identified; in this example, that is two canonical CRISPR-Cas\nsystems, and one locus with weak homology to cas genes. Each line in the file represents a\nsingle putative feature in a candidate locus. Features from the same candidate are grouped\ntogether in the CSV. Detailed information about the output format can be found in the Opfi\ndocumentation.\n\nExample Operon Analyzer usage\n\nIn the previous example, passing systems must meet the relatively permissive criterion of having\nat least one cas1 gene co-localized with one additional cas gene. This is sufficient to identify\nCRISPR-Cas loci, but may also capture regions that do not contain functional CRISPR-Cas\nsystems, but rather consist of open reading frames (ORFs) with weak homology to cas genes.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5697,
+   "char_end": 8478,
+   "text": "These improbable systems could be eliminated during the homology search by making the\nmatch acceptance threshold more restrictive (i.e., by decreasing the e-value), however, this\ncould result in the loss of interesting, highly diverged systems. Therefore, we implemented a\nmodule that enables post-homology search filtering of candidate systems, using flexible rules\nthat can be combined to create sophisticated elimination functions. This allows the user to\nfirst perform a broad homology search with permissive parameters, and then apply rules to cull\nunlikely candidates without losing interesting and/or novel systems. Additionally, rules may be\nuseful for selecting candidates with a specific genomic composition for downstream analysis.\nIt should be noted that the use of the term “operon” throughout this library is an artifact\nfrom early development of Opfi. At this time, Opfi does not predict whether a candidate\nsystem represents a true operon, that is, a set of genes under the control of a single promoter.\nAlthough a candidate gene cluster may certainly qualify as an operon, it is currently up to the\nuser to make that distinction.\nRule-based filtering is illustrated with the following example. The sample script takes the\noutput generated by the previous example and reconstructs each system as an Operon object.\nNext, the RuleSet class is used to assess each candidate; here, passing systems must contain\ntwo cascade genes (cas5 and cas7) no more than 1000 bp apart, and at least one cas3\n(effector) gene. For a complete list of rules, see the Opfi documentation.\n\nfrom operon_analyzer import analyze, rules\n\nrs = rules.RuleSet()\nrs.contains_group([\"cas5\", \"cas7\"], max_gap_distance_bp = 1000)\nrs.require(\"cas3\"))\n\nwith open(\"r_orientalis_results.csv\", \"r\") as input_csv:\nwith open(\"filtered_output.csv\", \"w\") as output_csv:\nanalyze.evaluate_rules_and_reserialize(input_csv, rs, output_csv)\n\nAfter running this code, the file filtered_output.csv contains only high-confidence type-I\nCRISPR-Cas systems (re-serialized to CSV format) that passed all rules in the rule set.\n\nCandidate visualization\n\nOpfi integrates the DNAFeaturesViewer package (Zulkower & Rosser, 2020) to create gene\ndiagrams of candidate systems. Each input system is visualized as a single PNG image.\nThe sample script below reads in output from the previous example, and generates two gene\ndiagram images, one for each CRISPR-Cas system present in Rippkaea orientalis. One image\nis provided for reference in Figure 1.\n\nfrom operon_analyzer import load, rules, visualize\n\nfeature_colors = { \"cas1\": \"lightblue\",\n\"cas2\": \"seagreen\",\n\"cas3\": \"gold\",\n\"cas4\": \"springgreen\",\n\"cas5\": \"darkred\",\n\"cas6\": \"thistle\",\n\"cas7\": \"coral\",\n\"cas8\": \"red\",\n\"cas9\": \"palegreen\",\n\"cas10\": \"blue\",\n\"cas11\": \"tan\",",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8480,
+   "char_end": 10121,
+   "text": "\"cas12\": \"orange\",\n\"cas13\": \"saddlebrown\",\n\"CRISPR array\": \"purple\"\n}\n\nfs = rules.FilterSet().pick_overlapping_features_by_bit_score(0.9)\nwith open(\"filtered_output.csv\", \"r\") as operon_data:\noperons = [operon for operon in load.load_operons(operon_data)]\nfor operon in operons:\nfs.evaluate(operon)\nvisualize.plot_operons(operons, output_directory=\".\", \\\nplot_ignored=False, feature_colors=feature_colors)\n\nThe FilterSet class is used to resolve features with sequences that overlap by more than\n90%. Specifically, only the overlapping feature with the highest bitscore value (a quantity\nthat describes the overall quality of an alignment) is rendered when pick_overlapping_fea\ntures_by_bit_score is applied. Note that is not a requirement for candidate visualization,\nbut can improve gene diagram clarity.\n\nFigure 1: One of two type-I CRISPR-Cas systems present in the genome of Rippkaea orientalis PCC\n8802. Note that the ORF beginning at position ~2500 has homology with both cas1 and cas4. These\nalignments have identical bitscores (i.e., the goodness of alignments is quivalent, using this metric), so\nboth annotations appear in the diagram, even though pick_overlapping_features_by_bit_score\nwas applied.\n\nAcknowledgements\n\nThe authors would like to thank the staff of the Texas Advanced Computing Center for\nproviding computational resources, and members of the Finkelstein and Wilke labs for helpful\ndiscussions. This work was supported by an NIGMS grant R01GM124141 (to I.J.F.), the\nWelch Foundation grant F-1808 (to I.J.F.), NIGMS grant R01 GM088344 (to C.O.W.), and\nthe College of Natural Sciences Catalyst Award for seed funding.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10123,
+   "char_end": 12791,
+   "text": "References\n\nBlin, K., Shaw, S., Steinke, K., Villebro, R., Ziemert, N., Lee, S. Y., Medema, M. H., & Weber,\nT. (2019). antiSMASH 5.0: updates to the secondary metabolite genome mining pipeline.\nNucleic Acids Research, 47(W1), W81-W87. https://doi.org/10.1093/nar/gkz310\nBuchfink, B., Reuter, K., & Drost, H.-G. (2021). Sensitive protein alignments at tree-of-life scale using DIAMOND. Nature Methods, 18(4), 366-368. https://doi.org/10.1038/\ns41592-021-01101-x\nCamacho, C., Coulouris, G., Avagyan, V., Ma, N., Papadopoulos, J., Bealer, K., & Madden,\nT. L. (2009). BLAST+: Architecture and applications. BMC Bioinformatics, 10(1), 421.\nhttps://doi.org/10.1186/1471-2105-10-421\nEdgar, R. C. (2007). PILER-CR: Fast and accurate identification of CRISPR repeats. BMC\nBioinformatics, 8(1), 18. https://doi.org/10.1186/1471-2105-8-18\nFischbach, M., & Voigt, C. A. (2010). Prokaryotic gene clusters: A rich toolbox for synthetic biology. Biotechnology Journal, 5(12), 1277-1296. https://doi.org/10.1002/biot.\n201000181\nGrüning, B., Dale, R., Sjödin, A., Chapman, B., Rowe, J., Tomkins-Tinch, CH., Valieris, R.,\nKöster, J., & The Bioconda Team. (2018). Bioconda: sustainable and comprehensive\nsoftware distribution for the life sciences. Nature Methods, 15(7), 475-476. https://doi.\norg/10.1038/s41592-018-0046-7\nRybarski, J. R., Hu, K., Hill, A. M., Wilke, C. O., & Finkelstein, I. J. (2021). Metagenomic\ndiscovery of CRISPR-associated transposons. bioRxiv. https://doi.org/10.1101/2021.08.\n16.456562\nSantos-Aberturas, J., Chandra, G., Frattaruolo, L., Lacret, R., Pham, T. H., Vior, N. M.,\nEyles, T. H., & Truman, A. W. (2019). Uncovering the unexplored diversity of thioamidated ribosomal peptides in Actinobacteria using the RiPPER genome mining tool. Nucleic\nAcids Research, 47(9), 4624-4637. https://doi.org/10.1093/nar/gkz192\nShi, J., & Liang, C. (2019). Generic Repeat Finder: A High-Sensitivity Tool for Genome-Wide\nDe Novo Repeat Detection. Plant Physiology, 180(4), 1803-1815. https://doi.org/10.\n1104/pp.19.00386\nSteinegger, M., & Söding, J. (2017). MMseqs2 enables sensitive protein sequence searching\nfor the analysis of massive data sets. Nature Biotechnology, 35(11), 1026-1028. https:\n//doi.org/10.1038/nbt.3988\nvan Heel, A. J., de Jong, A., Song, C., Viel, J. H., Kok, J., & Kuipers, O. P. (2018).\nBAGEL4: a user-friendly web server to thoroughly mine RiPPs and bacteriocins. Nucleic\nAcids Research, 46(W1), W278-W281. https://doi.org/10.1093/nar/gky383\nZulkower, V., & Rosser, S. (2020). DNA Features Viewer: a sequence annotation formatting\nand plotting library for Python. Bioinformatics, 36(15), 4350-4352. https://doi.org/10.\n1093/bioinformatics/btaa213",
+   "margin_text": ""
+  }
+ ]
+}

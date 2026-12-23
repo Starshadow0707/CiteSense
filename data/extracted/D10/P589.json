@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P589",
+ "doi": "10.21105/joss.08027",
+ "title": "Vectorized, Python Array API Standard Compatible Functions for Quadrature, Series Summation, Differentiation, Optimization, and Root Finding in SciPy",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.08027.pdf",
+ "pdf_sha256": "c866b66cf76dd492a9b62793f6e141a8f3d9c56597c2311b928d3f30cf8d0b64",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 424,
+   "doc_offset": 424,
+   "heading_end": 431,
+   "bbox": [
+    166.9,
+    326.3,
+    223.2,
+    340.2
+   ],
+   "section_end": 2649
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2649,
+   "doc_offset": 2649,
+   "heading_end": 2666,
+   "bbox": [
+    166.9,
+    711.3,
+    279.9,
+    725.2
+   ],
+   "section_end": 4500
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1654,
+   "doc_offset": 4500,
+   "heading_end": 4516,
+   "bbox": [
+    166.9,
+    365.5,
+    281.3,
+    379.4
+   ],
+   "section_end": 4900
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2054,
+   "doc_offset": 4900,
+   "heading_end": 4910,
+   "bbox": [
+    166.9,
+    469.6,
+    231.8,
+    483.6
+   ],
+   "section_end": 8024
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2844,
+   "text": "Vectorized, Python Array API Standard Compatible\nFunctions for Quadrature, Series Summation,\nDifferentiation, Optimization, and Root Finding in\nSciPy\nMatt Haberland 1¶, Albert Steppi 2, Pamphile Roy 3, and Jake\nBowhay 4\n\n1 California Polytechnic State University, San Luis Obispo, USA 2 Quansight, Austin, USA 3 Consulting\nManao GMBH, Vienna, Austria 4 University of Bristol, Bristol, United Kingdom ¶ Corresponding author\n\nSummary\nNumerical integration, series summation, differentiation, optimization, and root finding are\nfundamental problems with applications in essentially all domains of science and engineering.\nFrequently, such problems do not arise individually, but rather in batches; e.g., differentiation\nof a single curve at many points or minimization of a function for many values of a parameter.\nIn array computing, operations on batches of values can be vectorized. With NumPy (Harris\net al., 2020), operations on arrays expressed in Python can be evaluated as (sequential) loops\nin efficient native code, or in some cases in parallel with SIMD (Adel et al., 2019). Other\nPython array libraries such as CuPy (Okuta et al., 2017), PyTorch (Ansel et al., 2024), and\nJAX (Bradbury et al., 2018) are able to exploit GPUs to parallelize vectorized computations.\nHowever, SciPy (Virtanen et al., 2020) - the de facto standard Python library for solving the\nabove problems - offered few functions capable of vectorizing the solution of such problems\nwith NumPy (Harris et al., 2020), let alone with alternative array libraries.\nThis paper discusses several new features that fill this gap, included in SciPy 1.15.0:\n• scipy.differentiate (Haberland & others, 2024a), a sub-package for numerical\ndifferentiation of scalar or vector-valued functions of one or more variables,\n• scipy.integrate.tanhsinh (Haberland & others, 2023) for quadrature of scalar or\nvector-valued integrands of one variable,\n• scipy.integrate.nsum (Haberland & others, 2024b) for summation of real-valued finite\nor infinite series,\n• scipy.optimize.elementwise (Haberland et al., 2023) for finding roots and\nminimization of single-input, single-output functions.\nAlthough the details of the algorithms are inherently distinct, these features rely on a common\nframework for elementwise iterative methods and share similar interfaces, and the same\nimplementation works with several Python Array API Standard (Consortium for Python Data\nAPI Standards, 2024) compatible arrays, including CuPy and PyTorch. These features will\ndramatically improve performance of end-user applications, and together, they form the\nbackbone of SciPy’s new random variable infrastructure.\n\nStatement of need\nBefore the release of SciPy 1.15.0, the need for these capabilities was partially met in the\nscientific Python ecosystem. As popular examples, Numdifftools (Brodtkorb, 2022) and",
+   "margin_text": "DOI: 10.21105/joss.08027\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Vincent Knight\nReviewers:\n• @alexhroom\n• @pescap\n• @hoanganhngo610\n\nSubmitted: 08 January 2025\nPublished: 19 March 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2846,
+   "char_end": 6289,
+   "text": "PyNumDiff (Breugel et al., 2022) provide tools for numerical differentiation, quadpy (Schlömer,\n2023) and scipy.integrate offer several functions for numerical integration, mpmath‘s (The\nmpmath development team, 2023) nsum function is for series summation, and scipy.optimize\noffers functions for scalar minimization and root finding. However, to the authors’ knowledge,\nthe new implementations are unique in that they offer the following advantages.\n• Backend-independence: all of these features are “Array API compatible” in the sense\nthat they rely almost entirely on the Python standard library and calls to Python Array\nAPI Standard functions/methods. Consequently, the functions accept objects other\nthan NumPy arrays, such as PyTorch tensors and CuPy arrays, and the calculations are\nperformed by the underlying array library.\n• Speed: the features take full advantage of vectorized user callables, avoiding slow Python\nloops and the excessive overhead of repeatedly calling compiled code.\n• Prevalence: SciPy is one of the most popular scientific Python packages. If a scientific\nPython user needs these features, chances are that they already have SciPy installed,\neliminating the need to find and learn a new package.\n• Ease-of-use: the API reference for these new functions is thorough, and the interfaces\nshare common features and operate smoothly with other SciPy functions.\n• Dependability: as with all new SciPy code, these features were designed and implemented\nfollowing good software development practices. They have been carefully peer-reviewed,\nand extensive unit tests protect against backward incompatible changes and regressions.\n\nAcknowledgements\nWe gratefully acknowledge the support of Chan Zuckerberg Initiative Essential Open Source\nSoftware for Science Grant CZI EOSS5-0000000176, “SciPy: Fundamental Tools for Biomedical\nResearch”. Thanks to all those who have submitted feature requests, bug reports, and review\ncomments related to these features, and especially to SciPy maintainers who reviewed and\nmerged related work.\n\nReferences\n\nAdel, S., Picus, M., & Gommers, R. (2019). NEP 38: Using SIMD optimization instructions\nfor performance. https://numpy.org/neps/nep-0038-SIMD-optimizations.html\nAnsel, J., Yang, E., He, H., Gimelshein, N., Jain, A., Voznesensky, M., Bao, B., Bell, P.,\nBerard, D., Burovski, E., & others. (2024). PyTorch 2: Faster machine learning through\ndynamic Python bytecode transformation and graph compilation. Proceedings of the 29th\nACM International Conference on Architectural Support for Programming Languages and\nOperating Systems, Volume 2, 929-947. https://doi.org/10.1145/3620665.3640366\nBradbury, J., Frostig, R., Hawkins, P., Johnson, M. J., Leary, C., Maclaurin, D., Necula, G.,\nPaszke, A., VanderPlas, J., Wanderman-Milne, S., & Zhang, Q. (2018). JAX: Composable\ntransformations of Python+NumPy programs (Version 0.3.13). http://github.com/jaxml/jax\nBreugel, F. V., Liu, Y., Brunton, B. W., & Kutz, J. N. (2022). PyNumDiff: A Python package\nfor numerical differentiation of noisy time-series data. Journal of Open Source Software,\n7(71), 4078. https://doi.org/10.21105/joss.04078\nBrodtkorb, P. A. (2022).\nNumdifftools 0.9.41.\nGitHub.\nhttps://github.com/pbrod/\nnumdifftools\nConsortium for Python Data API Standards. (2024). Python array API standard. https://dataapis.org/array-api/latest/\nHaberland, M., & others. (2023). tanhsinh - SciPy manual. https://docs.scipy.org/doc/",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6291,
+   "char_end": 8024,
+   "text": "scipy/reference/generated/scipy.integrate.tanhsinh.html\nHaberland, M., & others. (2024a). Finite difference differentiation (scipy.differentiate) -\nSciPy manual. https://docs.scipy.org/doc/scipy/reference/differentiate.html\nHaberland, M., & others. (2024b). nsum - SciPy manual. https://docs.scipy.org/doc/scipy/\nreference/generated/scipy.integrate.nsum.html\nHaberland, M., Steppi, A., & others.\n(2023).\nElementwise scalar optimization\n(scipy.optimize.elementwise) - SciPy manual.\nhttps://docs.scipy.org/doc/scipy/\nreference/optimize.elementwise.html\nHarris, C. R., Millman, K. J., Van Der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau,\nD., Wieser, E., Taylor, J., Berg, S., Smith, N. J., & others. (2020). Array programming\nwith NumPy. Nature, 585(7825), 357-362. https://doi.org/10.1038/s41586-020-2649-2\nOkuta, R., Unno, Y., Nishino, D., Hido, S., & Loomis, C. (2017). CuPy: A NumPy-compatible\nlibrary for NVIDIA GPU calculations. Proceedings of Workshop on Machine Learning\nSystems (LearningSys) in The Thirty-First Annual Conference on Neural Information\nProcessing Systems NIPS.\nSchlömer, N. (2023). Quadpy. GitHub. https://github.com/sigma-py/quadpy\nThe mpmath development team. (2023). mpmath: A Python library for arbitrary-precision\nfloating-point arithmetic. http://mpmath.org/\nVirtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D.,\nBurovski, E., Peterson, P., Weckesser, W., Bright, J., van der Walt, S. J., Brett, M.,\nWilson, J., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E., …\nSciPy 1.0 Contributors. (2020). SciPy 1.0: Fundamental algorithms for scientific computing\nin Python. Nature Methods, 17, 261-272. https://doi.org/10.1038/s41592-019-0686-2",
+   "margin_text": ""
+  }
+ ]
+}

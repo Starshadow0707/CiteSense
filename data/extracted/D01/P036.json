@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P036",
+ "doi": "10.21105/joss.04515",
+ "title": "pyndl: Naïve Discriminative Learning in Python",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.04515.pdf",
+ "pdf_sha256": "feef2eb29d14edf159930a8225e39d95e85c00c7bdcd292b77051eaf602a1f7e",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 266,
+   "doc_offset": 266,
+   "heading_end": 273,
+   "bbox": [
+    166.9,
+    260.4,
+    223.2,
+    274.3
+   ],
+   "section_end": 1160
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1160,
+   "doc_offset": 1160,
+   "heading_end": 1177,
+   "bbox": [
+    166.9,
+    424.5,
+    279.9,
+    438.4
+   ],
+   "section_end": 3641
+  },
+  {
+   "heading": "Implementation and use in research",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 287,
+   "doc_offset": 3641,
+   "heading_end": 3675,
+   "bbox": [
+    166.9,
+    156.3,
+    381.6,
+    170.2
+   ],
+   "section_end": 7705
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1546,
+   "doc_offset": 7705,
+   "heading_end": 7721,
+   "bbox": [
+    166.9,
+    341.6,
+    281.3,
+    355.5
+   ],
+   "section_end": 8892
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2733,
+   "doc_offset": 8892,
+   "heading_end": 8902,
+   "bbox": [
+    166.9,
+    571.2,
+    231.8,
+    585.1
+   ],
+   "section_end": 13072
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3352,
+   "text": "pyndl: Naïve Discriminative Learning in Python\nKonstantin Sering1, Marc Weitz1,2, Elnaz Shafaei-Bajestan1, and David-Elias\nKünstle1,3\n\n1 University of Tübingen 2 UiT The Arctic University of Norway 3 International Max Planck Research\nSchool for Intelligent Systems\n\nSummary\n\nThe pyndl package implements Naïve Discriminative Learning (NDL) in Python. NDL is an\nincremental learning algorithm grounded in the principles of discrimination learning (Rescorla\n& Wagner, 1972; Widrow & Hoff, 1960) and motivated by animal and human learning research\n(e.g. Baayen et al., 2011; Rescorla, 1988). Lately, NDL has become a popular tool in language\nresearch to examine large corpora and vocabularies, with 750,000 spoken word tokens (Shafaei-\nBajestan et al., 2022) and a vocabulary size of 52,402 word types (Sering et al., 2018). In\ncontrast to previous implementations, pyndl allows for a broader range of analysis, including\nnon-English languages, adds further learning rules and provides better maintainability while\nhaving the same fast processing speed. As of today, it supports multiple research groups in\ntheir work and led to several scientific publications.\n\nStatement of need\n\nNaïve Discriminative Learning (NDL) is a computational modelling framework that phrases\nlanguage comprehension as a multiple label classification problem (Baayen et al., 2011; Sering\net al., 2018). It is grounded in the simple but powerful principles of discrimination learning\nimplemented on a 2-layer symbolic network combined with the Rescorla-Wagner learning rule\n(Rescorla & Wagner, 1972). This learning rule explains phenomena, where animals associate\nco-occurring cues and outcomes, e.g. a flashing light and food, only if the cue is effective in\npredicting the outcome (see Baayen & Ramscar, 2015, for an introduction). In linguistics,\nNDL models are trained on large corpora to investigate the language’s structure and to provide\ninsights into the learning process of life long language acquisition (please find an extensive list\nof examples in Baayen & Ramscar, 2015, sec. 5).\nSeveral implementations of NDL have been created over time but are struggling with modern\nchallenges of linguistic research like multi-language support, increasing model sizes, and open\nscience principles. The first implementation was the R package ndl (Arppe et al., 2018), which\ncould solve the Danks equilibrium equations (Danks, 2003), but did not provide an exact\niterative solver. An iterative solver was added to the R package ndl2 (Shaoul et al., 2014).\nndl and ndl2 made efficient implementations to learning algorithms available to language\nresearchers.\nHowever, the code of ndl2 was only available upon request until end of the year 2022. One\nreason for this has been that it only runs on Linux and CRAN’s guidelines make it difficult\nto publish single platform packages (R Core Team, 2022). Another reason is the limited\nmaintainability through low level C and C++ code next to high level R code. A severe\nlimitation of ndl and ndl2 is that both packages have difficulties with non-ASCII input, causing\nproblems in the analysis of non-English text corpora due to special characters or non-Latin\nalphabets. An example would be the processing of Arabic or Slavic languages; even German\numlauts are inconvenient to use in ndl and ndl2. Furthermore, in ndl2, it is impossible to",
+   "margin_text": "DOI: 10.21105/joss.04515\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Øystein Sørensen\nReviewers:\n• @frankier\n• @jinhangjiang\n• @VenkteshV\n\nSubmitted: 23 June 2022\nPublished: 15 December 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3354,
+   "char_end": 6157,
+   "text": "conveniently access huge weight matrices due to a size limitation of arrays in the R programming\nlanguage (R Core Team, 2022). This limit does not allow for more than 46,340 word types in a\nword-type to word-type model, which is too small to capture the full lexicon in most languages.\n\nImplementation and use in research\npyndl reimplements the learning rule of NDL mainly in Python with small code chunks\noutsourced to Cython to speed up the processing. This allows the processing of UTF-8 encoded\ncorpora enabling the analysis of many non-European languages and alphabets (e.g. Mandarin\nor Cyrillic, Milin et al., 2020). Using the Python ecosystem, the size of weight matrices in\npyndl is only limited by the memory available. Computed weights using the xarray format\n(Hoyer & Hamman, 2017) can be easily integrated into down-stream tasks like analyzing the\nassociation strength between grapheme clusters a word types.\nThe input to pyndl is agnostic to the actual domain as long as it is tokenized as Unicode\ncharacter strings. Input sequences can consist of multiple tokens separated by underscores\nwhich is together with the tab-character the only special character in pyndl. While pyndl\nprovides some basic preprocessing for grapheme tokenization, the preprocessing of ideograms,\npictograms, logograms, and speech is possible using custom preprocessing. For example, word\nclassification using tokenized speech audio recordings was investigated in Arnold et al. (2017).\nInputs in this work consisted of around 50 tokens per time slice, where each token encoded\nthe pitch, loudness, and variability into a string.\nThe input format is based on previous implementations of NDL. In contrast to previous\nimplementations, pyndl was open-source software from the beginning and developed with\nusability and maintainability in mind. The better maintainability of pyndl does not come at the\ncost of performance: The benchmark results in Figure 1, described in detail in our package’s\ndocumentation, shows that pyndl is faster than ndl and ndl2. Memory is used efficiently by\nstoring data records in compressed form and loading data points as they are needed during\nlearning. pyndl provides the same core functionality as the previous R packages in Python.\nAfter installation, pyndl can be called from R or Julia scripts by convenient bridges, like any\nPython library. An example on how to use pyndl from R can be found in our documentation.\n\nFigure 1: Execution wall time for different implementations of the Rescorla-Wagner learning rule for\ndifferent number of learning events. The mean and standard-error (𝑛=10) for the wall time show that\nour implementation, pyndl, is the fastest for larger numbers of events.\n\nThe improved maintainability of pyndl also allows for an easier addition of new features. For",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6159,
+   "char_end": 9820,
+   "text": "example, the NDL learner was extended to a learner for continuous inputs as cues, outcomes\nor both. When both cues and outcomes are continuous, the Rescorla-Wagner learning rule\nchanges to the Widrow-Hoff learning rule. This extension is added by keeping the API to\nthe learner comparable to NDL and computationally exploiting the structure of the multi-hot\nencoded features in the symbolic representation of language.\npyndl is used by several research groups to analyse language data and is regularly used in\nscholarly work. These works use pyndl for models in a wide range of linguistic subfields and\nexplicitly use the easy extensibility and UTF-8 support of pyndl. Tomaschek et al. (2019)\nand Baayen & Smolka (2020) investigate morphological effects of the context of German and\nEnglish languages, while Shafaei-Bajestan & Baayen (2018) and Sering et al. (2018) show\nauditory comprehension based on simple acoustic features, and Romain et al. (2022) model\nthe learning of tenses. Milin et al. (2020) profited from pyndl’s UTF-8 support when using\nCyrillic cues to show different language phenomena with the simple Widrow-Hoff learning rule\nas a special case of the Rescorla-Wagner. Tomaschek & Duran (2019) used pyndl to model\nthe McGurk effect across different languages. Shafaei-Bajestan et al. (2021) presented a\nlinearized version of the Rescorla-Wagner rule that they could add to pyndl and compare with\nthe classic version. Divjak et al. (2020) showed the benefits of learning language models over\nprobabilistic and rule-based models.\n\nAcknowledgements\nThe authors thank R. Harald Baayen for his support in creating and maintaining pyndl as a\nscientific software package in the Python ecosystem. Furthermore, the authors thank Lennart\nSchneider for his major contributions, as well as all other contributors on GitHub.\nThis research was supported by an ERC advanced Grant (no. 742545) and by the Alexander\nvon Humboldt Professorship awarded to R. Harald Baayen and by the University of Tübingen.\nThe authors thank the International Max Planck Research School for Intelligent Systems\n(IMPRS-IS) for supporting David-Elias Künstle, funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) under Germany’s Excellence Strategy - EXC\nnumber 2064/1 - Project number 390727645 and the High North Population Studies at UiT\nThe Arctic University of Norway for supporting Marc Weitz.\nFinally, this paper and the associated package benefited from constructive and conscientious\npeer review. We would like to thank our three reviewers, Venktesh V, Jinhang Jiang, and\nespecially Frankie Robertson, for their constructive and in-depth feedback and their suggestions\non how to make the package more user-friendly.\n\nReferences\n\nArnold, D., Tomaschek, F., Sering, K., Lopez, F., & Baayen, R. H. (2017). Words from\nspontaneous conversational speech can be recognized with human-like accuracy by an\nerror-driven learning algorithm that discriminates between meanings straight from smart\nacoustic features, bypassing the phoneme as recognition unit. PLOS ONE, 12(4), e0174623.\nhttps://doi.org/10.1371/journal.pone.0174623\nArppe, A., Hendrix, P., Milin, P., Baayen, R. H., Sering, T., & Shaoul, C. (2018). Package\n“ndl”.\nBaayen, R. H., Milin, P., Đurđević, D. F., Hendrix, P., & Marelli, M. (2011). An amorphous\nmodel for morphological processing in visual comprehension based on naive discriminative\nlearning. Psychological Review, 118(3), 438-481. https://doi.org/10.1037/a0023851\nBaayen, R. H., & Ramscar, M. (2015). 5. Abstraction, storage and naive discriminative\nlearning. In Handbook of cognitive linguistics (pp. 100-120). DE GRUYTER. https:",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9822,
+   "char_end": 13072,
+   "text": "//doi.org/10.1515/9783110292022-006\nBaayen, R. H., & Smolka, E. (2020). Modeling morphological priming in german with naive\ndiscriminative learning. Frontiers in Communication, 5. https://doi.org/10.3389/fcomm.\n2020.00017\nDanks, D. (2003). Equilibria of the rescorla-wagner model. Journal of Mathematical Psychology, 47(2), 109-121. https://doi.org/10.1016/s0022-2496(02)00016-0\nDivjak, D., Milin, P., Ez-zizi, A., Józefowski, J., & Adam, C. (2020). What is learned from\nexposure: An error-driven approach to productivity in language. Language, Cognition and\nNeuroscience, 36(1), 60-83. https://doi.org/10.1080/23273798.2020.1815813\nHoyer, S., & Hamman, J. (2017). Xarray: N-D labeled arrays and datasets in Python. Journal\nof Open Research Software, 5(1). https://doi.org/10.5334/jors.148\nMilin, P., Madabushi, H. T., Croucher, M., & Divjak, D. (2020). Keeping it simple: Implementation and performance of the proto-principle of adaptation and learning in the language\nsciences. arXiv Preprint arXiv:2003.03813.\nR Core Team. (2022). R: A language and environment for statistical computing. R Foundation\nfor Statistical Computing. https://www.R-project.org\nRescorla, R. A. (1988). Pavlovian conditioning: It’s not what you think it is. The American\nPsychologist, 43(3), 151-160. https://doi.org/10.1037/0003-066x.43.3.151\nRescorla, R. A., & Wagner, A. R. (1972). A theory of pavlovian conditioning: Variations in\nthe effectiveness of reinforcement and nonreinforcement. In Classical conditioning: Current\nresearch and theory.\nRomain, L., Ez-zizi, A., Milin, P., & Divjak, D. (2022). What makes the past perfect and the\nfuture progressive? Experiential coordinates for a learnable, context-based model of tense\nand aspect. Cognitive Linguistics, 0(0). https://doi.org/10.1515/cog-2021-0006\nSering, K., Milin, P., & Baayen, R. H. (2018). Language comprehension as a multi-label\nclassification problem. Statistica Neerlandica, 72(3), 339-353. https://doi.org/10.1111/\nstan.12134\nShafaei-Bajestan, E., & Baayen, R. H. (2018, September). Wide learning for auditory\ncomprehension. Interspeech 2018. https://doi.org/10.21437/interspeech.2018-2420\nShafaei-Bajestan, E., Moradipour-Tari, M., Uhrig, P., & Baayen, R. H. (2021). LDL-AURIS: A\ncomputational model, grounded in error-driven learning, for the comprehension of single\nspoken words. Language, Cognition and Neuroscience, 1-28. https://doi.org/10.1080/\n23273798.2021.1954207\nShafaei-Bajestan, E., Uhrig, P., & Baayen, R. H. (2022). Making sense of spoken plurals.\nShaoul, C., Schilling, N., Bitschnau, S., Arppe, A., Hendrix, P., & Baayen, R. H. (2014). Ndl2:\nNaı̈ve discriminative learning. R Package Version, 1. https://github.com/quantling/ndl2\nTomaschek, F., & Duran, D. (2019). Modelling multi-modal integration-the case of the\nMcGurk effect. https://doi.org/10.31234/osf.io/prvzq\nTomaschek, F., Plag, I., Ernestus, M., & Baayen, R. H. (2019). Phonetic effects of morphology\nand context: Modeling the duration of word-final s in english with naïve discriminative learning. Journal of Linguistics, 57(1), 123-161. https://doi.org/10.1017/s0022226719000203\nWidrow, B., & Hoff, M. E. (1960). Adaptive switching circuits. Stanford Univ Ca Stanford\nElectronics Labs. https://doi.org/10.21236/ad0241531",
+   "margin_text": ""
+  }
+ ]
+}

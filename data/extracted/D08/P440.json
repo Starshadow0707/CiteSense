@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P440",
+ "doi": "10.21105/joss.01387",
+ "title": "coronagraph: Telescope Noise Modeling for Exoplanets in Python",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.01387.pdf",
+ "pdf_sha256": "abfb6bf5388a48089524861547fdfad5a4eb5b610011e899e6d73d903bf05b9e",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 216,
+   "doc_offset": 216,
+   "heading_end": 223,
+   "bbox": [
+    166.9,
+    237.9,
+    228.2,
+    252.2
+   ],
+   "section_end": 3364
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3364,
+   "heading_end": 3380,
+   "bbox": [
+    166.9,
+    100.2,
+    291.7,
+    114.5
+   ],
+   "section_end": 3787
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 423,
+   "doc_offset": 3787,
+   "heading_end": 3797,
+   "bbox": [
+    166.9,
+    216.3,
+    237.6,
+    230.7
+   ],
+   "section_end": 5836
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3362,
+   "text": "coronagraph: Telescope Noise Modeling for Exoplanets\nin Python\nJacob Lustig-Yaeger1, Tyler D. Robinson2, and Giada Arney3\n\n1 University of Washington 2 Northern Arizona University 3 NASA Goddard Space Flight Center\n\nSummary\n\ncoronagraph is an open-source Python package for generalized telescope noise modeling for\nextrasolar planet (exoplanet) science. This package is based on Interactive Data Language\n(IDL) code originally developed by T. Robinson (Robinson, 2018), and described in detail with\nscience applications in (Robinson, Stapelfeldt, & Marley, 2016).\nBriefly, coronagraph uses analytic relations to calculate the photon count rates for a variety\nof astrophysical, telescope, and instrumental noise sources. These include photons from coronagraph speckles, zodiacal and exozodiacal dust, telescope thermal emission, dark current,\nread noise, and clock-induced charge. The model also includes Earth’s atmospheric transmission and emission spectrum from the UV through the near IR for ground-based telescope\nmodeling (Meadows et al., 2018). Photons from a user-provided exoplanet source spectrum\nare compared against sources of noise to provide wavelength-dependent signal-to-noise (S/N)\nratios and synthetic observations. The model also features “reverse” S/N calculations, which\nprovide the requisite exposure times per wavelength interval such that a user-specified S/N is\nachieved on the exoplanet spectrum.\nThe coronagraph model was designed to assess exoplanet science capabilities for near- and\nfar-term future telescopes. Since the computations are all relatively simple and analytic,\ncoronagraph is ideal for fast sweeps across a range of possible telescope, instrumental,\nastrophysical, and planetary parameters to investigate primary noise sources and the feasibility\nof different science case. However, coronagraph may be impractical for existing telescopes\nor telescope concepts that have mature designs due to the “first order” nature of the model.\nAdditionally, systematic errors (e.g. from speckle subtraction), stray light from companion stars\nand/or background objects, and time-dependent (red) noise terms are not considered. More\nspecific or detailed use cases than those outlined above may be appropriate for the Exoplanet\nOpen-Source Imaging Mission Simulator (EXOSIMS) (Savransky, Delacroix, & Garrett, 2017).\ncoronagraph has already been used in numerous practical science applications. This includes\npeer-reviewed work on the potential for direct-imaging Proxima Centauri b with ground- and\nspace-based telescopes (Meadows et al., 2018), and the detectability of exoplanet aurorae on\nProxima Centauri b (Luger et al., 2017). The coronagraph model is used within NASA Goddard’s interactive tool Coronagraphic Spectra of Exoplanets (Tumlinson & Arney, 2018),\nand is actively being used to motivate science cases for next-generation, space-based, directimaging mission concepts (Bolcar et al., 2016; Mennesson et al., 2016).\nThe coronagraph package may also be used to simulate signal-to-noise ratios and synthetic\nspectra for transiting exoplanets in transmission and emission. The transiting exoplanet modules extend the potential science applications of coronagraph to non-coronagraph-equipped\ntelescopes, enabling studies relevant to a far-infrared surveyor mission concept (Cooray &\nOrigins Space Telescope Study Team, 2017).",
+   "margin_text": "DOI: 10.21105/joss.01387\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 12 April 2019\nPublished: 23 August 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3364,
+   "char_end": 5836,
+   "text": "Acknowledgements\n\nThis work was performed as part of NASA’s Virtual Planetary Laboratory, supported by the\nNational Aeronautics and Space Administration through the NASA Astrobiology Institute\nunder solicitation NNH12ZDA002C and Cooperative Agreement Number NNA13AA93A, and\nby the NASA Astrobiology Program under grant 80NSSC18K0829 as part of the Nexus for\nExoplanet System Science (NExSS) research coordination network.\n\nReferences\n\nBolcar, M. R., Feinberg, L., France, K., Rauscher, B. J., Redding, D., & Schiminovich, D.\n(2016). Initial technology assessment for the Large-Aperture UV-Optical-Infrared (LUVOIR)\nmission concept study. In Space telescopes and instrumentation 2016: Optical, infrared, and\nmillimeter wave (Vol. 9904, p. 99040J). doi:10.1117/12.2230769\nCooray, A. R., & Origins Space Telescope Study Team. (2017). Origins Space Telescope.\nIn American astronomical society meeting abstracts #229, American astronomical society\nmeeting abstracts (Vol. 229, p. 405.01).\nLuger, R., Lustig-Yaeger, J., Fleming, D. P., Tilley, M. A., Agol, E., Meadows, V. S., Deitrick,\nR., et al. (2017). The Pale Green Dot: A Method to Characterize Proxima Centauri b Using\nExo-Aurorae, 837, 63. doi:10.3847/1538-4357/aa6040\nMeadows, V. S., Arney, G. N., Schwieterman, E. W., Lustig-Yaeger, J., Lincowski, A. P.,\nRobinson, T., Domagal-Goldman, S. D., et al. (2018). The Habitability of Proxima Centauri\nb: Environmental States and Observational Discriminants. Astrobiology, 18, 133-189. doi:10.\n1089/ast.2016.1589\nMennesson, B., Gaudi, S., Seager, S., Cahoy, K., Domagal-Goldman, S., Feinberg, L., Guyon,\nO., et al. (2016). The Habitable Exoplanet (HabEx) Imaging Mission: preliminary science\ndrivers and technical requirements. In Space telescopes and instrumentation 2016: Optical,\ninfrared, and millimeter wave (Vol. 9904, p. 99040L). doi:10.1117/12.2240457\nRobinson, T. (2018). Retrieved October 12, 2018, from https://github.com/tdrobinson/\ncoronagraph_noise\nRobinson, T. D., Stapelfeldt, K. R., & Marley, M. S. (2016). Characterizing Rocky and\nGaseous Exoplanets with 2 m Class Space-based Coronagraphs. Publications of the Astronomical Society of the Pacific, 128(2), 025003. doi:10.1088/1538-3873/128/960/025003\nSavransky, D., Delacroix, C., & Garrett, D. (2017, June). EXOSIMS: Exoplanet Open-Source\nImaging Mission Simulator.\nTumlinson, J., & Arney, G. (2018). Coronagraphic spectra of exoplanets. Retrieved October\n13, 2018, from http://luvoir.stsci.edu/coron_model",
+   "margin_text": ""
+  }
+ ]
+}

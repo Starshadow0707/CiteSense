@@ -1,0 +1,269 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P538",
+ "doi": "10.21105/joss.10003",
+ "title": "MyMesh: General purpose, implicit, and image-based meshing in Python",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.10003.pdf",
+ "pdf_sha256": "9074ea0a6d172f2df95c41637f1b5c73bf0ef9de7f58022df96231bdf83c4c3c",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 7,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 383,
+   "doc_offset": 383,
+   "heading_end": 390,
+   "bbox": [
+    166.9,
+    279.3,
+    223.2,
+    293.2
+   ],
+   "section_end": 1455
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1455,
+   "doc_offset": 1455,
+   "heading_end": 1473,
+   "bbox": [
+    166.9,
+    508.6,
+    271.1,
+    522.5
+   ],
+   "section_end": 3348
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 127,
+   "doc_offset": 3348,
+   "heading_end": 3365,
+   "bbox": [
+    166.9,
+    144.3,
+    279.9,
+    158.2
+   ],
+   "section_end": 4017
+  },
+  {
+   "heading": "Research impact statement",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 796,
+   "doc_offset": 4017,
+   "heading_end": 4042,
+   "bbox": [
+    166.9,
+    272.3,
+    331.5,
+    286.2
+   ],
+   "section_end": 4829
+  },
+  {
+   "heading": "Software design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1608,
+   "doc_offset": 4829,
+   "heading_end": 4844,
+   "bbox": [
+    166.9,
+    424.3,
+    261.7,
+    438.2
+   ],
+   "section_end": 7147
+  },
+  {
+   "heading": "Features and Examples",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 107,
+   "doc_offset": 7147,
+   "heading_end": 7168,
+   "bbox": [
+    166.9,
+    144.3,
+    306.3,
+    158.2
+   ],
+   "section_end": 10302
+  },
+  {
+   "heading": "License & Availability",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 309,
+   "doc_offset": 10302,
+   "heading_end": 10324,
+   "bbox": [
+    166.9,
+    328.9,
+    298.1,
+    342.8
+   ],
+   "section_end": 10549
+  },
+  {
+   "heading": "AI usage disclosure",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 556,
+   "doc_offset": 10549,
+   "heading_end": 10568,
+   "bbox": [
+    166.9,
+    409.1,
+    283.0,
+    423.0
+   ],
+   "section_end": 11409
+  },
+  {
+   "heading": "CRediT Author Statement",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1416,
+   "doc_offset": 11409,
+   "heading_end": 11432,
+   "bbox": [
+    166.9,
+    590.9,
+    328.7,
+    604.8
+   ],
+   "section_end": 11632
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1639,
+   "doc_offset": 11632,
+   "heading_end": 11648,
+   "bbox": [
+    166.9,
+    671.1,
+    281.3,
+    685.0
+   ],
+   "section_end": 11938
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 0,
+   "doc_offset": 11938,
+   "heading_end": 11948,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 16665
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3219,
+   "text": "MyMesh: General purpose, implicit, and image-based\nmeshing in Python\nTimothy O. Josephson 1,2¶ and Elise F. Morgan 1,2,3\n\n1 Department of Biomedical Engineering, Boston University, United States 2 Center for Multiscale and\nTranslational Mechanobiology, Boston University, United States 3 Department of Mechanical\nEngineering, Boston University, United States ¶ Corresponding author\n\nSummary\nA mesh is a discrete representation that subdivides a geometry or computational domain\ninto a collection of points (nodes) connected by simple shapes (elements). Meshes are\nused for a variety of purposes, including simulations (e.g., finite element, finite volume, and\nfinite difference methods), visualization and computer graphics, image analysis, and additive\nmanufacturing. mymesh is a general purpose set of tools for generating, manipulating, and\nanalyzing meshes. mymesh is particularly focused on implicit function and image-based meshing,\nwith other functionality including:\n• geometric and curvature analysis,\n• intersection and inclusion tests (e.g., ray-surface intersection and point-in-surface tests),\n• mesh boolean operations (intersection, union, difference),\n• sweep construction methods (extrusions, revolutions),\n• point set, mesh, and image registration,\n• mesh quality evaluation and improvement, and\n• mesh type conversion (e.g. volume to surface, hexahedral or mixed-element to tetrahedral,\nfirst-order elements to second-order elements).\n\nState of the field\nMesh-based representations of geometries are essential in a wide variety of research applications,\nand as such, there is a need for robust, efficient, and easy-to-use software for creating, analyzing,\nand manipulating meshes. There are a variety of software packages for working with and\ngenerating meshes. Some are general purpose, like CGAL (The CGAL Project, 2025), VTK\n(Schroeder et al., 2006), and Gmsh (Geuzaine & Remacle, 2009), while others are more\nfocused on specific tasks, such as triangular or tetrahedral mesh generation (e.g., Triangle\n(Shewchuk, 1996) and TetGen (Si, 2015), respectively). In Python (van Rossum, 1995), most\nmeshing packages depend on (or are direct wrappers to) one or more of these libraries, such as\nPyVista (Sullivan & Kaszynski, 2019) (a Pythonic interface to VTK), pygalmesh (a Pythonic\ninterface to CGAL) (Schlömer, 2021), nanomesh (an image-based meshing workflow tool that\nutilizes Triangle and TetGen) (Smeets et al., 2022), MeshPy (which interfaces to Triangle and\nTetGen) (Kloeckner et al., 2025), and PyMesh (which depends on CGAL, Triangle, TetGen,\nand others) (Zhou, 2019). While these interfaces are useful and provide access to powerful\nmesh generation tools, their reliance on external dependencies can make them less easy to use\nand limit code readability, making it more difficult to understand how the code works. TriMesh\n(Dawson-Haggerty, 2026) stands out as a capable, pure-Python library focused on triangular\nsurface meshes, but it isn’t intended for use with quadrilateral, mixed-element, or volumetric\nmeshes. Given the intended focus and/or design philosophies of these existing softwares, it\nwas determined that building mymesh, rather than making contributions to existing software,",
+   "margin_text": "DOI: 10.21105/joss.10003\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Richard Littauer\nReviewers:\n• @jorgensd\n• @Ingvord\n\nSubmitted: 16 December 2025\nPublished: 01 June 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3221,
+   "char_end": 7038,
+   "text": "was the best way to achieve a full-featured, accessible, and easy to use Python package for\ncreating and working with meshes.\n\nStatement of need\nmymesh strives to meet the need for a library of meshing tools, written in Python, with clear\ndocumentation that makes it both easy to use and easy to understand. mymesh has a particular\nfocus on implicit function and image-based meshes, but also supplies a wide variety of general\npurpose tools. Rather than wrapping other libraries, algorithms are implemented from scratch,\noften based on or inspired by published algorithms and research. By providing an easily usable\ninterface to both high-level and low-level functionality, we hope to provide both complete\nsolutions and a set of building blocks for the development of other mesh-related tools.\n\nResearch impact statement\nmymesh was originally developed in support of research within the Skeletal Mechanobiology\nand Biomechanics Lab at Boston University. It was used extensively in the scaffold design\noptimization research by Josephson & Morgan (2024) and is currently being used within\nmultiple labs and institutions (e.g., Lim, M., pers. comm., Mtchedlishvili, M., pers. comm.),\nfor various ongoing projects including vertebral modeling, hip fracture modeling (Olowu et\nal., 2026), growth modeling of skeletal tissue, and analysis of objects and biological tissues\nimaged using micro-computed tomography (μCT). mymesh has proven useful in a variety of\nresearch applications, well beyond those that inspired its original development, and we expect\nit to remain a valuable tool in future research efforts.\n\nSoftware design\nThe mymesh package is designed around meshes defined by two fundamental components, the\ncoordinates of nodes (NodeCoords or points) and the connectivity of those nodes to form\nelements (NodeConn or cells). These components are stored in the mesh object, which contains\na variety of convenience functions and cached properties (e.g., Centroids, NodeNormals) that\ncan be calculated on-demand and stored for future use. mymesh was developed from the\nbeginning to support various element types and mixed-element meshes, so the node connectivity\ncan be defined as either a numpy (Harris et al., 2020) array or a non-rectangular list of lists,\nwith the code designed to take advantage of the added efficiency of numpy arrays when possible\nwithout being reliant on them in a way that would prohibit mixed-element meshes.\nIn addition to overall ease of use, the framework of mymesh was designed to be easy to get\ninto and out of, so that users can easily utilize the strengths and benefits of other code or\nsoftware. The mesh object facilitates conversion to the data structures of two other popular\nmeshing softwares, meshio (Schlömer, 2024) and pyvista, and, through meshio, facilitates the\nreading and writing of the mesh to and from many different file formats (mesh.read(filename),\nmesh.write(filename)). Additionally, most low-level functions in mymesh operate on just the\nnode coordinates and connectivity, making it easy for users of other software/packages to\ndirectly utilize individual functions, without needing to convert to mymesh’s mesh data structure.\nPython was chosen as the programming language for mymesh because of its popularity in\ncomputational research and its focus on factors such as simplicity and readability. Many other\nlanguages, such as Matlab (The MathWorks Inc., 2026) and Julia (Bezanson et al., 2017),\nas well as finite element softwares, such as Abaqus (Dassault Systèmes Simulia Corp., 2026)\nand FEniCS (Baratta et al., 2023), interface with Python, extending the value of mymesh\nbeyond Python users. While Python is often regarded as relatively inefficient compared to\nother languages, vectorization with numpy and just-in-time compilation with numba (Lam et al.,",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7040,
+   "char_end": 8731,
+   "text": "2026) are used in performance-critical operations to achieve efficiency competitive with other\nlanguages.\n\nFeatures and Examples\nA key focus of mymesh, and part of the original motivation for its development, is meshing\nof implicit functions. Implicit functions take the form 𝑓(𝑥, 𝑦, 𝑧) = 0, with 0 indicating the\nsurface of an object and, by convention, negative values indicating the inside of an object.\nGeometries described by these functions, such as those representing triply periodic minimal\nsurfaces, cannot always be generated in traditional, parametric, computer aided design (CAD)\nsoftwares. For example, the implicit function representation of the Fischer-Koch S surface\n(Figure 1.a, Fischer & Koch (1987), von Schnering & Nesper (1991)) is\n\n𝑓(𝑥, 𝑦, 𝑧) = cos(2𝑥) sin(𝑦) cos(𝑧) + cos(𝑥) cos(2𝑦) sin(𝑧) + sin(𝑥) cos(𝑦) cos(2𝑧) = 0.\n\nTriangular surface meshes and tetrahedral volume meshes can be generated from implicit\nfunctions by using contouring approaches like marching cubes (Lorensen & Cline, 1987)\nand marching tetrahedra (Bloomenthal, 1994). Implicit meshing approaches can also be\nused for boolean operations to merge or modify different shapes (Figure 1.b). Many of the\nsame approaches used for implicit mesh generation can also be applied to image-based mesh\ngeneration, which is useful for visualizing, modeling, and analyzing objects captured by imaging\ntechniques such as CT scans (Figure 2).\n\nFigure 1: Examples of implicit mesh generation: (a) the Fischer-Koch S TPMS surface shown as both\n\na function evaluated over a domain and the meshed surface at 𝑓(𝑥, 𝑦, 𝑧) = 0 and (b) a geometry\nconstructed by subtracting an implicit representation of a sphere from a cube.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8733,
+   "char_end": 9991,
+   "text": "Figure 2: Image-based meshing of the CT-scanned Stanford Bunny (Stanford University Computer\nGraphics Laboratory, 2026; Turk & Levoy, 1994): (a) One mid-plane of the 3D image, (b) a coarsened\nvoxel mesh, (c) a triangular surface mesh, and (d) a cross-sectional view of a tetrahedral volume mesh.\nA zoomed in region shows the mesh edges to illustrate the arrangement of the tetrahedral mesh.\n\nWhile implicit and image-based meshing is a focus of mymesh, it is not the only functionality.\nmymesh has a variety of low-level capabilities, like determining node/element connectivity and\nadjacency information, calculating surface normal vectors, and conversion between meshes\nof different types, which can be useful building blocks for more complex meshing algorithms.\nmymesh also possesses capabilities for geometric analysis (such as surface curvature calculation,\nFigure 3.a), mesh refinement, coarsening, and/or quality improvement (Figure 3.b), registration\nor alignment of meshes and images, and contouring/thresholding (Figure 3.c). In addition\nto the capabilities of the software itself, the documentation features a theory guide intended\nas an educational resource to help those who are curious to understand the algorithms and\napproaches used by mymesh.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9993,
+   "char_end": 11936,
+   "text": "Figure 3: Examples of additional capabilities of mymesh: (a) Mean curvature calculated on the surface of\nthe Stanford bunny, (b) the Stanford bunny coarsened from 504k triangles (Figure 2.c) to 15.5k triangles,\n(c) the Stanford bunny contoured by a thickened version of the Fischer-Koch S TPMS (Figure 1.a).\n\nLicense & Availability\nmymesh is distributed under the MIT license. It is available on PyPI and GitHub, and is archived\non Zenodo. The documentation provides guides for getting started, examples, and detailed\nusage information for each function.\n\nAI usage disclosure\nGenerative AI was not used to write this paper, the documentation, or the functionality of\nmymesh. Initial development of mymesh began in the summer of 2021, before the release of\nOpenAI’s ChatGPT (Nov. 30, 2022) and the widespread proliferation of powerful generative\nAI chatbots. While generative AI was never used to generate code for mymesh, it was in\nsome instances consulted alongside other resources (e.g., scientific literature, StackExchange).\nGenerative AI has been used in the following ways throughout the development of mymesh:\n• as a resource for some mesh-specific and general-purpose programming concepts, such\nas methods for improving efficiency of certain operations,\n• assistance in setting up packaging infrastructure (e.g., pyproject.toml, GitHub workflows),\nand\n• conceptualization of test cases for some unit tests.\n\nCRediT Author Statement\nTimothy O. Josephson: Conceptualization, Software, Methodology, Writing - Original Draft.\nElise F. Morgan: Conceptualization, Supervision, Resources, Funding acquisition, Writing -\nReview & Editing\n\nAcknowledgements\n\nThis work was developed with funding support from the National Institutes of Health (Grant\n#AG073671). We are additionally grateful to all of the users who have tested the code, reported\nbugs, requested features, and provided feedback which has been vital to the development of\n\nmymesh.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11938,
+   "char_end": 15228,
+   "text": "References\nBaratta, I. A., Dean, J. P., Dokken, J. S., Habera, M., Hale, J. S., Richardson, C. N., Rognes,\nM. E., Scroggs, M. W., Sime, N., & Wells, G. N. (2023). DOLFINx: The next generation\nFEniCS problem solving environment. Zenodo. https://doi.org/10.5281/zenodo.10447665\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A fresh approach to\nnumerical computing. SIAM Review, 59, 65-98. https://doi.org/10.1137/141000671\nBloomenthal, J. (1994). An implicit surface polygonizer. Graphics Gems, 324-349. https:\n//doi.org/10.1016/b978-0-12-336156-1.50040-9\nDassault Systèmes Simulia Corp. (2026). Abaqus analysis user’s manual, version 2026.\nDawson-Haggerty, M. (2026). Trimesh. https://trimesh.org/\nFischer, W., & Koch, E. (1987). On 3 periodic minimal surfaces. Zeitschrift Fur Kristallographie\n- New Crystal Structures, 52, 31-52. https://doi.org/10.1524/zkri.1987.179.1-4.31\nGeuzaine, C., & Remacle, J. F. (2009). Gmsh: A 3-d finite element mesh generator with\nbuilt-in pre- and post-processing facilities. International Journal for Numerical Methods in\nEngineering, 79, 1309-1331. https://doi.org/10.1002/nme.2579\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau, D.,\nWieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk, M. H.\nvan, Brett, M., Haldane, A., Río, J. F. del, Wiebe, M., Peterson, P., … Oliphant, T. E. (2020).\nArray programming with NumPy. Nature, 585, 357-362. https://doi.org/10.1038/s41586-\n020-2649-2\nJosephson, T. O., & Morgan, E. F. (2024). Mechanobiological optimization of scaffolds for\nbone tissue engineering. Biomechanics and Modeling in Mechanobiology, 1-18. https:\n//doi.org/10.1007/S10237-024-01880-0\nKloeckner, A., Brun, L., Liu, B., Klemenc, S., Fkikl, A., Gohlke, C., Coon, E., Oxberry, G.,\nVeselý, J., Wala, M., Smith, M., Potrowl, P., & Kurtz, A. (2025). MeshPy. Zenodo.\nhttps://doi.org/10.5281/zenodo.7296459\nLam, S. K., stuartarchibald, Pitrou, A., Florisson, M., Markall, G., Seibert, S., Self-Construct,\nE., Anderson, T. A., Leobas, G., rjenc29, Kaustubh, Patel, S., Collison, M., luk-f-a,\nBourque, J., Meurer, A., Oliphant, T. E., Wang, M., densmirn, … MattyG. (2026). Numba.\nZenodo. https://doi.org/10.5281/zenodo.4343230\nLorensen, W. E., & Cline, H. E. (1987). Marching cubes: A high resolution 3D surface\nconstruction algorithm. Proceedings of the 14th Annual Conference on Computer Graphics\nand Interactive Techniques, SIGGRAPH 1987, 21, 163-169. https://doi.org/10.1145/\n37401.37422\nOlowu, B. D., Auger, J. D., & Morgan, E. F. (2026). Can proton density-weighted MRI-based\nfinite element predict bone strength? Bone (In Review).\nSchlömer, N. (2021). Pygalmesh: Python interface for CGAL’s meshing tools. Zenodo.\nhttps://doi.org/10.5281/zenodo.5564818\nSchlömer, N. (2024). Meshio: Tools for mesh files. https://doi.org/10.5281/zenodo.1173115\nSchroeder, W., Martin, K., & Lorensen, B. (2006). The visualization toolkit (4th ed.). Kitware.\nISBN: 978-1-930934-19-1\nShewchuk, J. R. (1996). Triangle: Engineering a 2D quality mesh generator and Delaunay\ntriangulator. Workshop on Applied Computational Geometry, 203-222. https://doi.org/\n10.1007/bfb0014497\nSi, H. (2015). TetGen, a Delaunay-based quality tetrahedral mesh generator. ACM Transactions",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 15230,
+   "char_end": 16665,
+   "text": "on Mathematical Software, 41. https://doi.org/10.1145/2629697\nSmeets, S., Renaud, N., & Willenswaard, L. J. C. van. (2022). Nanomesh: A Python workflow\ntool for generating meshes from image data. Journal of Open Source Software, 7, 4654.\nhttps://doi.org/10.21105/joss.04654\nStanford University Computer Graphics Laboratory. (2026). The Stanford 3D scanning\nrepository: Stanford bunny. https://graphics.stanford.edu/data/3Dscanrep/\nSullivan, C., & Kaszynski, A. (2019). PyVista: 3D plotting and mesh analysis through a\nstreamlined interface for the visualization toolkit (VTK). Journal of Open Source Software,\n4, 1450. https://doi.org/10.21105/joss.01450\nThe CGAL Project. (2025). CGAL user and reference manual (6.1 ed.). CGAL Editorial Board.\nhttps://doc.cgal.org/6.1/Manual/packages.html\nThe MathWorks Inc. (2026). MATLAB version: 26.1 (R2026a). The MathWorks Inc.\nhttps://www.mathworks.com\nTurk, G., & Levoy, M. (1994). Zippered polygon meshes from range images. 311-318.\nhttps://doi.org/10.1145/192161.192241\nvan Rossum, G. (1995). Python tutorial, technical report CS-R9526. Centrum voor Wiskunde\nen Informatica (CWI).\nvon Schnering, H. G., & Nesper, R. (1991). Nodal surfaces of Fourier series: Fundamental\ninvariants of structured matter. Zeitschrift Für Physik B Condensed Matter, 83, 407-412.\nhttps://doi.org/10.1007/BF01313411\nZhou, Q. (2019). Pymesh-geometry processing library for Python. https://github.com/\nPyMesh/PyMesh",
+   "margin_text": ""
+  }
+ ]
+}

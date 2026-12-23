@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P528",
+ "doi": "10.21105/joss.05771",
+ "title": "Chitin Builder: a VMD tool for the generation of structures of chitin molecular crystals for atomistic simulations",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.05771.pdf",
+ "pdf_sha256": "862e46c88c4f97603fddb55978271c664d1381a67da9efb443883c1a7f51ba73",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 280,
+   "doc_offset": 280,
+   "heading_end": 287,
+   "bbox": [
+    166.9,
+    290.4,
+    223.2,
+    304.4
+   ],
+   "section_end": 1559
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1559,
+   "doc_offset": 1559,
+   "heading_end": 1576,
+   "bbox": [
+    166.9,
+    502.1,
+    283.6,
+    516.0
+   ],
+   "section_end": 4729
+  },
+  {
+   "heading": "Brief Description of the Program Use and Features",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1527,
+   "doc_offset": 4729,
+   "heading_end": 4778,
+   "bbox": [
+    166.9,
+    347.6,
+    479.0,
+    361.5
+   ],
+   "section_end": 6456
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3254,
+   "doc_offset": 6456,
+   "heading_end": 6472,
+   "bbox": [
+    166.9,
+    625.4,
+    281.3,
+    639.3
+   ],
+   "section_end": 7005
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 7005,
+   "heading_end": 7015,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 10535
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3200,
+   "text": "Chitin Builder: a VMD tool for the generation of\nstructures of chitin molecular crystals for atomistic\nsimulations\nDavid Malaspina 1 and Jordi Faraudo 1¶\n\n1 Institut de Ciencia de Materials de Barcelona (ICMAB-CSIC),Campus UAB Bellaterra, Barcelona,\nSpain ¶ Corresponding author\n\nSummary\nChitin is the second most abundant organic material in nature after cellulose and its study is\nnow of great interest in the field of biocompatible and eco-friendly materials. Computational\nstudies of natural polymers such as cellulose and chitin are often hindered by the practical\ndifficulties in generating structures suitable for the simulations. This has motivated the recent\nintroduction of a cellulose builder tool that generates coordinate, structure and topology files\nfor atomistic simulations of cellulose crystal polymorphs. Here we present an analogous tool\nfor chitin, the Chitin Builder tool, a program that enhances the Visual Molecular Dynamics\n(VMD) environment with the ability to generate coordinate and structure files of chitin organic\ncrystals. The program generates Cartesian coordinates and atomic connectivity and structure\nfiles for crystalline structures of chitin polymorphs 𝛼 and 𝛽. Crystal structures of any size\nwith or without bonds in the periodic directions can be easily built. The resulting structure is\nautomatically saved in Protein Data Bank (PDB) and Protein Structure Format (PSF) format\n(used by well-known simulation packages such as NAMD) and it can be easily converted to\nmany other file formats using VMD build-in features.\n\nStatement of Need\nChitin is a polysaccharide present in the exoskeleton and internal structure of many invertebrates\nlike molluscs, crustaceans, insects, fungus, algae, and other related organisms (Dutta et al.,\n2002; Zargar et al., 2015). It is so prevalent in nature that it constitutes the second most\nabundant polymerized form of carbon on Earth. From the point of view of material sciences,\nchitin is biorenewable, environmentally friendly, biocompatible and biodegradable material. It\nhas applications as a chelating agent, water treatment additive, drug carrier, biodegradable\npressure‐sensitive adhesive tape, wound‐healing agents and many others (Ravi Kumar, 2000;\nShamshina et al., 2019; Zargar et al., 2015).\nThe possibility to generate atomic coordinates of the crystal structures of chitin is important\nfrom both a fundamental and practical point of view, since it opens the possibility to predict\nthe properties of chitin based materials and derivatives (mechanical, thermal, interaction with\nsolvents, etc.). Starting from the atomic coordinates provided by crystal structures, it is\npossible to perform Molecular Dynamics (MD) simulations of chitin and study its properties\nand its interactions with other materials. However, to date, there are only a few works that deal\nwith all-atomic MD simulations of chitin (Jin et al., 2013; McDonnell et al., 2016; Střelcová\net al., 2016; Yu & Lau, 2017). These studies explore important practical questions such as the\ninteraction of chitin with proteins or the mechanical properties of chitin.\nThe lack of atomistic simulations of chitin is even more surprising when we compare this",
+   "margin_text": "DOI: 10.21105/joss.05771\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mark A. Jensen\nReviewers:\n• @amoeba\n• @tonigi\n\nSubmitted: 15 February 2023\nPublished: 29 January 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3202,
+   "char_end": 7003,
+   "text": "situation with the case of cellulose, which is the other most abundant polysaccharide. In the\ncase of cellulose, there are many atomistic simulation works, deriving the most diverse features\nof cellulose from the known crystal structure (Malaspina & Faraudo, 2019). We think that one\npossible reason for this difference is the availability of a cellulose builder tool (Gomes & Skaf,\n2012) that allows an easy build up of atomistic configurations and structure and topology files\nthat can be used for MD simulations. Since these materials are complex materials, the build up\nof the files required for the simulations is not a trivial task. It is clear that the existence of tools\nthat facilitate the build up of appropriate files for atomistic simulation of polymeric organic\ncrystals will fuel the use of simulation techniques for the understanding of these important\nmaterials.\nIn this work we present Chitin Builder, a tool implemented as a plugin of the Visual Molecular\nDynamics (VMD) program (Humphrey et al., 1996). The plugin produces files in PDB and\nPSF formats containing atomic coordinates and topology information of pure 𝛼 and 𝛽 chitin\ncrystals of arbitrary size.\nThis plugin will greatly facilitate the process of generation of input files (coordinates, structures,\ntopology) for atomistic simulations and we expect that it will fuel the use of these techniques in\nthe study of these materials. Future developments of the plugin will incorporate the generation\nof crystal structures of other polymeric crystals.\n\nBrief Description of the Program Use and Features\n\nThe code is a plugin for VMD written in the Tcl/Tk v8.4 programming language. It can be\nexecuted from a graphical user interface (GUI) or from the VMD Tk console command line.\nThe source code contains two main parts: the code that calculates the atomic coordinates of\nthe atoms of the crystal and the structure and topology of the crystal and code responsible\nfor the graphical user interface (GUI). The calculation of the atomic coordinates is made\nbased on published unit cells for the different chitin crystal allomorphs (see Methods section\nin the User Manual for details). The program generates two main outputs: a coordinate file\n(PDB) containing the position of all the atoms in the generated structure and a topology file\n(PSF) containing all the bonds, angles and dihedrals according to CHARMM36 carbohydrate\nsection (Guvench et al., 2011). These output files are named crystal-alpha-psf.pdb/psf or\ncrystal-beta-psf.pdb/psf depending on the allomorph, and are stored in the working folder\nchosen by the user. This two files, plus the included CHARMM36 parameters file (located in\nthe /ForceField/ folder) allow the user to easily start a molecular dynamics simulation using the\nNAMD simulation program (Phillips et al., 2005) that accompanies VMD. Also, using VMD,\nthe users can easily export the data from these two files (PDB and PSF) to other coordinates\nformats or convert the topology to the formats required by other programs such as GROMACS\n(Hess et al., 2008; Van Der Spoel et al., 2005) using the topotools plugin included in VMD.\nDetails on installation of the software, the user manual and examples of code use are provided\nin the GitHub code repository.\n\nAcknowledgements\nWe acknowledge financial support from the Spanish Government through the RTI2018-096273-\nB-I00 grant and the “Severo Ochoa” Grant CEX2019-000917-S for Research Centres of\nExcellence awarded to ICMAB. We also thank the Government of Catalonia (AGAUR) for grant\n2021SGR01519. D.C. Malaspina was supported by the European Union’s Horizon 2020 research\nand innovation programme under Marie Sklodowska-Curie grant agreement No 6655919. We\nacknowledge discussions with Prof. Lars A. Berglund and Dr Yamila Garcia about chitin\nmaterials.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7005,
+   "char_end": 10307,
+   "text": "References\n\nDutta, P. K., Ravikumar, M. N. V., & Dutta, J. (2002). CHITIN AND CHITOSAN FOR\nVERSATILE APPLICATIONS. Journal of Macromolecular Science, Part C: Polymer Reviews,\n42(3), 307-354. https://doi.org/10.1081/MC-120006451\nGomes, T. C. F., & Skaf, M. S. (2012). Cellulose-Builder: A toolkit for building crystalline\nstructures of cellulose. Journal of Computational Chemistry, 33(14), 1338-1346. https:\n//doi.org/10.1002/jcc.22959\nGuvench, O., Mallajosyula, S. S., Raman, E. P., Hatcher, E., Vanommeslaeghe, K., Foster, T.\nJ., Jamison, F. W., & MacKerell, A. D. (2011). CHARMM Additive All-Atom Force Field\nfor Carbohydrate Derivatives and Its Utility in Polysaccharide and Carbohydrate-Protein\nModeling. Journal of Chemical Theory and Computation, 7(10), 3162-3180. https:\n//doi.org/10.1021/ct200328p\nHess, B., Kutzner, C., Van Der Spoel, D., & Lindahl, E. (2008). GROMACS 4: Algorithms\nfor highly efficient, load-balanced, and scalable molecular simulation. Journal of Chemical\nTheory and Computation, 4(3), 435-447. https://doi.org/10.1021/ct700301q\nHumphrey, W., Dalke, A., & Schulten, K. (1996). VMD: Visual molecular dynamics. Journal\nof Molecular Graphics, 14(1), 33-38. https://doi.org/10.1016/0263-7855(96)00018-5\nJin, K., Feng, X., & Xu, Z. (2013). Mechanical Properties of Chitin-Protein Interfaces: A\nMolecular Dynamics Study. BioNanoScience, 3(3), 312-320. https://doi.org/10.1007/\ns12668-013-0097-2\nMalaspina, D. C., & Faraudo, J. (2019). Molecular insight into the wetting behavior and\namphiphilic character of cellulose nanocrystals. Advances in Colloid and Interface Science,\n267, 15-25. https://doi.org/10.1016/J.CIS.2019.02.003\nMcDonnell, M. T., Greeley, D. A., Kit, K. M., & Keffer, D. J. (2016). Molecular Dynamics Simulations of Hydration Effects on Solvation, Diffusivity, and Permeability in\nChitosan/Chitin Films. The Journal of Physical Chemistry B, 120(34), 8997-9010.\nhttps://doi.org/10.1021/acs.jpcb.6b05999\nPhillips, J. C., Braun, R., Wang, W., Gumbart, J., Tajkhorshid, E., Villa, E., Chipot, C., Skeel,\nR. D., Kalé, L., & Schulten, K. (2005). Scalable molecular dynamics with NAMD. Journal\nof Computational Chemistry, 26(16), 1781-1802. https://doi.org/10.1002/jcc.20289\nRavi Kumar, M. N. V. (2000). A review of chitin and chitosan applications. Reactive and\nFunctional Polymers, 46(1), 1-27. https://doi.org/10.1016/S1381-5148(00)00038-9\nShamshina, J. L., Berton, P., & Rogers, R. D. (2019). Advances in Functional Chitin\nMaterials: A Review. ACS Sustainable Chemistry & Engineering, 7(7), 6444-6457.\nhttps://doi.org/10.1021/acssuschemeng.8b06372\nStřelcová, Z., Kulhánek, P., Friák, M., Fabritius, H.-O., Petrov, M., Neugebauer, J., & Koča,\nJ. (2016). The structure and dynamics of chitin nanofibrils in an aqueous environment\nrevealed by molecular dynamics simulations. RSC Advances, 6(36), 30710-30721. https:\n//doi.org/10.1039/C6RA00107F\nVan Der Spoel, D., Lindahl, E., Hess, B., Groenhof, G., Mark, A. E., & Berendsen, H. J. C.\n(2005). GROMACS: Fast, flexible, and free. Journal of Computational Chemistry, 26(16),\n1701-1718. https://doi.org/10.1002/jcc.20291\nYu, Z., & Lau, D. (2017). Flexibility of backbone fibrils in 𝛼-chitin crystals with different\ndegree of acetylation. Carbohydrate Polymers, 174, 941-947. https://doi.org/10.1016/j.\ncarbpol.2017.06.099",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10309,
+   "char_end": 10535,
+   "text": "Zargar, V., Asghari, M., & Dashti, A. (2015). A Review on Chitin and Chitosan Polymers:\nStructure, Chemistry, Solubility, Derivatives, and Applications. ChemBioEng Reviews, 2(3),\n204-226. https://doi.org/10.1002/cben.201400025",
+   "margin_text": ""
+  }
+ ]
+}

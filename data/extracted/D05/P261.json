@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P261",
+ "doi": "10.21105/joss.02074",
+ "title": "pyGOURGS - global optimization of n-ary tree representable problems using uniform random global search",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.02074.pdf",
+ "pdf_sha256": "da1abf9b1e586ef0c58b8ef8aebfce9249ecef811017dbf476a9fc436a93af4a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 168,
+   "doc_offset": 168,
+   "heading_end": 175,
+   "bbox": [
+    166.9,
+    280.7,
+    228.2,
+    295.1
+   ],
+   "section_end": 3243
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3243,
+   "heading_end": 3259,
+   "bbox": [
+    166.9,
+    100.2,
+    291.7,
+    114.5
+   ],
+   "section_end": 3382
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 139,
+   "doc_offset": 3382,
+   "heading_end": 3392,
+   "bbox": [
+    166.9,
+    180.3,
+    237.6,
+    194.7
+   ],
+   "section_end": 4778
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3241,
+   "text": "pyGOURGS - global optimization of n-ary tree\nrepresentable problems using uniform random global\nsearch\n\nSohrab Towfighi1\n\n1 Faculty of Medicine, University of Toronto\n\nSummary\n\nGlobal optimization problems are ubiquitous to engineering and the sciences. Many such problems are not amenable to analytical techniques and examinations of some potential solutions\nfor these problems often suggest that hill-climbing algorithms would be unable to navigate\nthe jagged and confusing terrain. Despite this, genetic programming is often applied to these\nproblems in the hopes that it will be able to identify high-quality solutions. We suspect that\ngenetic programming would perform no better than random search, in agreement with the\nNo Free Lunch Theorems (Wolpert, Macready, & others, 1997), and we devised this software\nto allow us to perform uniform random global search, also known as pure random search, on\nthese problems. The challenge lies in creating a system that enumerates all possible solutions,\nsuch that we are then able to randomly select from this space of solutions, giving each solution\nthe same probability of being selected.\nWe use a dense enumeration of full binary trees (Tychonievich, 2013) and modify it to allow\nfor enumeration of n-ary trees. The enumeration algorithm we use is flexible, modifying its\nenumeration depending on the arity of the functions that the user supplies and the number\nof variables that the user supplies. Uniform random global search is proven to converge\nto the ideal solution as the number of iterations tends to infinity (Solis & Wets, 1981),\nand this is intuitive because with infinite repetitions, the algorithm reduces to an exhaustive\nsearch. The software comes with three ready examples derived from the popular DEAP\nsoftware (Fortin, Rainville, Gardner, Parizeau, & Gagné, 2012). These include the artificial\nant problem, the even parity problem, and the multiplexer problem. The software is the\nsuccessor to our earlier work (Towfighi, 2019) but uses a different enumeration algorithm that\nis much more generalizable whereas our previous algorithm was only suitable for symbolic\nregression problems.\nIn seminal work, Langdon & Poli enumerated the solution space using brute force and were\nable to determine that different types of random search can require different amounts of\ncomputational effort to reach a high-quality solution (1998). They found that the random\nsearch method commonly used to generate the initial population of genetic programming\nsolutions performs much worse than does uniform random search. We found one highly\ncited paper that claimed that genetic programming outperformed random search (Sipper, Fu,\nAhuja, & Moore, 2018), when in fact it was comparing genetic programming to a biased type\nof random search which was then put on a further unequal footing. This software has broad\napplicability in the examination of the solution space for global optimization problems and\nin the analysis of benchmark problems, as it permits brute force computations in addition to\nrandom search. This software will be of use to researchers looking to compare the performance\nof their algorithms with that of pure random search on a wide variety of global optimization\nproblems.",
+   "margin_text": "DOI: 10.21105/joss.02074\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Ariel Rokem\nReviewers:\n• @iljah\n• @nicoguaro\n\nSubmitted: 02 January 2020\nPublished: 20 March 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3243,
+   "char_end": 4778,
+   "text": "Acknowledgements\n\nLuther Tychonievich was the original author of the algorithm which mapped non-negative\nintegers to unique binary trees.\n\nReferences\n\nFortin, F.-A., Rainville, F.-M. D., Gardner, M.-A., Parizeau, M., & Gagné, C. (2012). DEAP:\nEvolutionary algorithms made easy. Journal of Machine Learning Research, 13(Jul), 2171-\n2175.\nLangdon, W. B., & Poli, R. (1998). Why ants are hard. In J. R. Koza, W. Banzhaf, K.\nChellapilla, K. Deb, M. Dorigo, D. B. Fogel, M. H. Garzon, et al. (Eds.), Proceedings of\nthe Third Annual Conference on Genetic Programming (GP98) (pp. 193-201). University\nof Wisconsin, Madison, Wisconsin, USA: Morgan Kaufmann. Retrieved from http://www.\ncs.ucl.ac.uk/staff/W.Langdon/ftp/papers/WBL.antspace/_gp98.pdf\nSipper, M., Fu, W., Ahuja, K., & Moore, J. H. (2018). Investigating the parameter space of\nevolutionary algorithms. BioData Min., 11(1), 2. doi:10.1186/s13040-018-0164-x\nSolis, F. J., & Wets, R. J.-B. (1981). Minimization by random search techniques. Mathematics\nof Operations Research, 6(1), 19-30. doi:10.1287/moor.6.1.19\nTowfighi, S. (2019). PySRURGS - a python package for symbolic regression by uniform\nrandom global search. The Journal of Open Source Software, 4(41), 1675. doi:10.21105/\njoss.01675\nTychonievich, L. (2013). Enumerating Trees. Retrieved from https://www.cs.virginia.edu/\n~lat7h/blog/posts/434.html\nWolpert, D. H., Macready, W. G., & others. (1997). No free lunch theorems for optimization.\nIEEE Transactions on Evolutionary Computation, 1(1), 67-82. doi:10.1109/4235.585893",
+   "margin_text": ""
+  }
+ ]
+}

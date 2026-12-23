@@ -1,0 +1,226 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P238",
+ "doi": "10.21105/joss.10189",
+ "title": "VowSpace: A vowel formant analysis application for phonetic research",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.10189.pdf",
+ "pdf_sha256": "6c16c0a334365d69dad1e98bba90b4bf194712efe07803dd4269549946c464ce",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 163,
+   "doc_offset": 163,
+   "heading_end": 170,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 2691
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2691,
+   "doc_offset": 2691,
+   "heading_end": 2708,
+   "bbox": [
+    166.9,
+    660.5,
+    279.9,
+    674.4
+   ],
+   "section_end": 4206
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 960,
+   "doc_offset": 4206,
+   "heading_end": 4224,
+   "bbox": [
+    166.9,
+    257.9,
+    271.1,
+    271.8
+   ],
+   "section_end": 5829
+  },
+  {
+   "heading": "Software design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2583,
+   "doc_offset": 5829,
+   "heading_end": 5844,
+   "bbox": [
+    166.9,
+    523.2,
+    261.7,
+    537.1
+   ],
+   "section_end": 8262
+  },
+  {
+   "heading": "Research impact statement",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 894,
+   "doc_offset": 8262,
+   "heading_end": 8287,
+   "bbox": [
+    166.9,
+    275.8,
+    331.5,
+    289.7
+   ],
+   "section_end": 9597
+  },
+  {
+   "heading": "Figures",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 9597,
+   "heading_end": 9604,
+   "bbox": [
+    166.9,
+    102.0,
+    210.4,
+    115.9
+   ],
+   "section_end": 9680
+  },
+  {
+   "heading": "AI usage disclosure",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 32,
+   "doc_offset": 9680,
+   "heading_end": 9699,
+   "bbox": [
+    166.9,
+    348.2,
+    283.0,
+    362.1
+   ],
+   "section_end": 10012
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 364,
+   "doc_offset": 10012,
+   "heading_end": 10028,
+   "bbox": [
+    166.9,
+    440.3,
+    281.3,
+    454.2
+   ],
+   "section_end": 10704
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1056,
+   "doc_offset": 10704,
+   "heading_end": 10714,
+   "bbox": [
+    166.9,
+    586.3,
+    231.8,
+    600.2
+   ],
+   "section_end": 13621
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3244,
+   "text": "VowSpace: A vowel formant analysis application for\nphonetic research\nAli Çağan Kaya 1\n\n1 Hacettepe University, Department of English Linguistics, Ankara, Türkiye\n\nSummary\nVowel formant frequencies, which vary by vowel and speaker, are crucial parameters in phonetic\nand sociolinguistic studies. These frequencies reveal language- and speaker-specific traits\n(Clopper et al., 2005), where F1 and F2 relate to vowel height and backness, while higher\nformants (i.e., F3, F4, and F5) provide detailed information regarding speaker identity (Fant,\n1960; K. N. Stevens, 1999). Measuring these frequencies is key across phonetics, sociolinguistics,\ndialectology, speech technology, and language learning.\nHowever, formant values are inherently affected by a speaker’s vocal tract length, gender\nand age, making comparisons difficult. To address this, researchers have developed various\nvowel normalization techniques to reduce physiological differences while preserving phonetic\ncontrasts (Adank et al., 2004; Disner, 1980; Lobanov, 1971). Such normalization is essential\nfor cross-speaker and cross-dialectal analysis, as it allows for the isolation of linguistic variation\nfrom biological variance.\nVowSpace facilitates these analyses by providing an integrated environment that supports\ndiverse input formats, including raw audio files (e.g., .wav, .flac, .mp3) for extraction and\ntabular datasets (e.g., CSV, Excel) for visualization. Visualization of formant values through\nF1-F2 scatterplots enables the study of vowel inventories, regional and diachronic differences,\nand speech perception experiments. To provide analytic depth, the application offers multiple\nvisualization methods, including convex hulls and ellipses to delineate category boundaries and\noverlaps, as well as grouping by vowel or speaker to examine vowel inventories and enable\ncross-speaker comparisons on a vowel space. The application also offers a comprehensive\nnormalization and conversion suite which includes the Bark Difference Metric (Traunmüller,\n1990), Lobanov (Lobanov, 1971; Remirez, 2022), Nearey 1 and 2 (Nearey, 1978) normalizations,\nand Bark (Traunmüller, 1990), Log, Mel (S. S. Stevens & Volkmann, 1940), and Erb (Moore\n& Glasberg, 1983) conversions applicable by buttons, implemented as standardized functions\nto ensure reproducibility across different research settings and longitudinal datasets. While\nthese processes often require complex scripting or specialized software, VowSpace provides an\naccessible graphical user interface (GUI) suitable for a wide range of use cases, from classroom\ninstruction to phonetic fieldwork to specialized research in forensic phonetics and language\nacquisition.\n\nStatement of need\nIn phonetic and sociophonetic research, analyzing vowel formants is essential for understanding\nlanguage variation, speaker physiology, and vowel space. Researchers often use generalpurpose software, such as R (R Core Team, 2021) or Praat (Boersma & Weenink, 2025),\nwhich require advanced skills and time for custom normalizations and visualizations. This\ntechnical barrier can increase the workload because learning complex scripting tools may\ndistract researchers, particularly students and non-specialists, from focusing on the main",
+   "margin_text": "DOI: 10.21105/joss.10189\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Richard Littauer\nReviewers:\n• @hadware\n• @FredericBlum\n\nSubmitted: 30 September 2025\nPublished: 29 April 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3246,
+   "char_end": 7366,
+   "text": "phonetic analysis. VowSpace is an open source tool for vowel space plotting, combining raw\nand normalized data. While R packages like phonR (McCloy, 2016) and vowels (Kendall &\nThomas, 2018), as well as Praat, offer similar functions, they either assume programming\nexpertise or lack accessible GUI features for normalization and visualization.\nVowSpace was developed to fill this gap by providing an offline desktop application for acquiring,\nhandling, normalizing, and visualizing vowel formant data within a single environment. It was\ndesigned to minimize the level of technical expertise required to work with vowel formants,\nthereby making this area of research more accessible to newcomers. Considering the limited\navailability of dedicated applications for vowel formant analysis and the requirements of fields\nsuch as forensic phonetics, which necessitate offline platforms, VowSpace can serve as a primary\ntool for a wide range of phonetic analyses.\n\nState of the field\nBesides R packages like phonR and vowels, and the widely used desktop application Praat,\nthere are two web-based tools for vowel formant data normalization and visualization. NORM\n(Thomas & Kendall, 2007) supports multiple normalization algorithms, including Lobanov,\nNearey, Watt & Fabricius, and Bark difference, and allows for vowel space plotting and data\nexport for cross-speaker and dialect comparisons. Visible Vowels (Heeringa & Van de Velde,\n2018) offers an interactive platform for uploading formant data, creating vowel plots, and\nconducting exploratory analyses such as clustering and multidimensional scaling, focusing on\nvisual analytics for phonetic and sociolinguistic research.\nVowSpace offers advantages over web-based tools like NORM and Visible Vowels, making\nit suitable for large-scale or advanced phonetic research. As a desktop application, it avoids\nbrowser and internet limitations, provides offline data security, and offers comprehensive\nnormalization and visualization options. It integrates normalization methods, along with\ninteractive plotting features like zoomable vowel charts, customizable colors, and high-quality\nexports. Additionally, VowSpace provides simple data reading and writing, graphical plotting\nwith speaker metadata, exportable figures suitable for publication, and audio analysis tools for\nvowel formant acquisition through spectrograms and formant lines. These capabilities make\nVowSpace a flexible, precise, and user-friendly alternative for research and teaching across\nphonetics, phonology, sociolinguistics, and language teaching and acquisition.\n\nSoftware design\nDeveloped in Python, VowSpace’s design heavily focuses on ease of use for students and\nprofessionals focusing on vowel formants in acquiring, visualizing, normalizing, comparing, and\nanalyzing vowel formant frequencies from audio files and/or datasets. To this end, it features an\nintuitive GUI for exploring vowel space across speakers and groups with integrated normalization\nand visualization methods. By providing these tools in a unified environment, VowSpace enables\nresearchers to load, normalize, and visualize formant data, providing publication-ready results\nacross platforms that support interactive, reproducible workflows.\nVowSpace has a modular architecture consisting of a main interface and two specialized tools:\nAudio Analysis and DataFrame Editor. The Audio Analysis window serves as a primary data\nextraction point, allowing users to load audio files in supported formats (i.e., .aiff, .aif, .aifc,\n.flac, .wav, .mp3, .ogg), visualize them as spectrograms, and extract acoustic features such\nas intensity, pitch, and vowel formants (F1-F5) using the Parselmouth library (Jadoul et al.,\n2018). Users can also add extracted formant values directly to the visualizer by clicking on the\ngenerated spectrogram, which minimizes manual transcription errors and facilitates immediate\nvalidation against existing distributions, thereby streamlining the transition from raw signal to\nanalyzed data. These spectrogram images can be saved as JPEG, PNG, or TIFF files with\nvisualized acoustic/prosodic information.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7368,
+   "char_end": 9595,
+   "text": "The built-in DataFrame Editor allows in-app data editing with instant scatterplot updates upon\nsaving to ensure that visualization remains synchronized with the underlying dataset. Data\ncan be exported as a spreadsheet. VowSpace uses a minimal input format to stay compatible\nwith other tools and to fit easily into phonetic research workflows without requiring complex\ndata structures. The supported minimal format is as follows:\nvowel f1 f2 speaker\n/æ/ 123 1234 Özlem\n\nSupported columns include ‘bark_f1’ for Bark-transformed values, logarithmic values such\nas ‘log_f1’, and z-scores such as ‘zsc_f1’, all of which can be visualized. This integrated\nworkflow ensures that data moves efficiently from extraction to publication-ready visualization.\nTabular data can be imported from and exported to CSV (.csv) and Excel (.xlsx, .xls) formats\nto facilitate data sharing and long-term archival.\n\nResearch impact statement\nVowSpace was first developed in order to streamline the process of acquiring and plotting vowels,\ni.e., tasks traditionally requiring R scripts, without the need for multiple, disparate applications.\nSince then, it has evolved into a full-suite application that serves as a primary analysis tool\nin independent research. Initially focused on a visualization interface, its development has\nexpanded to include standardized normalization methods, dedicated windows for spectrogram\nanalysis, integrated data handling, and an IPA keyboard.\nVowSpace was developed as the primary technical output and analytical framework for TÜBİTAK\n2209-A project titled “Vowel Space of Standard Turkish”. The application was specifically\ndesigned to handle the data collection and processing requirements of this research, which\nfocuses on formant distributions across speakers. Additionally, VowSpace serves as the central\nanalysis tool for the ongoing methodological study, “Acoustic Analysis of Turkish Vowel\nFormants: A Methodological Perspective”, which focuses on normalization techniques for\ncross-speaker comparison in the Turkish language. By integrating these research requirements\ninto a single environment, the tool has already demonstrated its utility in structured phonetic\nfieldwork and academic data management.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9597,
+   "char_end": 9646,
+   "text": "Figures\n\nFigure 1: VowSpace’s main user interface",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9648,
+   "char_end": 11464,
+   "text": "Figure 2: Audio Analysis Tools\n\nAI usage disclosure\nGenerative AI tools were used during the development of this application to assist with problem\nsolving and code refactoring. All generated content was reviewed, tested, and validated by the\nauthor. No generative AI tools were used in the writing of this manuscript, or the preparation\nof supporting materials.\n\nAcknowledgements\nVowSpace’s development has been supervised by Dr. Emre Yağlı from Hacettepe University.\nFurther, the research was funded by the Scientific and Technological Research Council of\nTurkey under the project number 1919B012414090.\nThe human participant data (i.e., audio recordings) provided in the tutorial were collected\nin accordance with the ethical principles of the Declaration of Helsinki. The study received\nformal approval from the Hacettepe University Social Sciences and Humanities Ethics Board\non 10 September 2024 (Ref: 2024/16). All participants provided written informed consent for\ntheir voice data to be recorded and used for research and instructional purposes.\n\nReferences\n\nAdank, P., Smits, R., & Hout, R. van. (2004). A comparison of vowel normalization procedures\nfor language variation research. The Journal of the Acoustical Society of America, 116(5),\n3099-3107. https://doi.org/10.1121/1.1795335\nBoersma, P., & Weenink, D. (2025). Praat: Doing phonetics by computer (Version 6.4.39).\nhttps://praat.org/\nClopper, C. G., Pisoni, D. B., & De Jong, K. (2005). Acoustic characteristics of the vowel\nsystems of six regional varieties of American English. Journal of the Acoustical Society of\nAmerica, 118(3 Pt 1), 1661-1676. https://doi.org/10.1121/1.2000774\nDisner, S. F. (1980). Evaluation of vowel normalization procedures. Journal of the Acoustical\nSociety of America, 67(1), 253-261. https://doi.org/10.1121/1.383734",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11466,
+   "char_end": 13621,
+   "text": "Fant, G. (1960). Acoustic theory of speech production. Mouton.\nHeeringa, W. J., & Van de Velde, H. (2018). Visible vowels: A tool for the visualization of\nvowel variation. Proceedings of the CLARIN Annual Conference 2018.\nJadoul, Y., Thompson, B., & Boer, B. de. (2018). Introducing Parselmouth: A Python interface\nto Praat. Journal of Phonetics, 71, 1-15. https://doi.org/10.1016/j.wocn.2018.07.001\nKendall, T., & Thomas, E. R. (2018). Package ’vowels’: Vowel manipulation, normalization,\nand plotting (Version 1.2-2). https://cran.r-project.org/web/packages/vowels/vowels.pdf.\nhttps://doi.org/10.32614/CRAN.package.vowels\nLobanov, B. M. (1971). Classification of Russian vowels spoken by different speakers. Journal\nof the Acoustical Society of America, 49, 606-608. https://doi.org/10.1121/1.1912396\nMcCloy, D. R. (2016). phonR: Tools for phoneticians and phonologists (Version 1.0-7).\nhttps://cran.r-project.org/web/packages/phonR/phonR.pdf. https://doi.org/10.32614/\nCRAN.package.phonR\nMoore, B. C., & Glasberg, B. R. (1983). Suggested formulae for calculating auditory-filter\nbandwidths and excitation patterns. Journal of the Acoustical Society of America, 74(3),\n750-753. https://doi.org/10.1121/1.389861\nNearey, T. M. (1978). Phonetic feature systems for vowels [PhD thesis]. Indiana University.\nR Core Team. (2021). R: A language and environment for statistical computing. R Foundation\nfor Statistical Computing. https://doi.org/10.32614/R.manuals\nRemirez, E. (2022, October 20). Vowel plotting in Python. https://doi.org/10.5281/zenodo.\n7232005\nStevens, K. N. (1999). Acoustic phonetics. The MIT Press. https://doi.org/10.7551/mitpress/\n1072.001.0001\nStevens, S. S., & Volkmann, J. (1940). The relation of pitch to frequency: A revised scale.\nThe American Journal of Psychology, 53(3), 329-353. https://doi.org/10.2307/1417526\nThomas, E. R., & Kendall, T. (2007). NORM: The vowel normalization and plotting suite.\nOnline resource. http://ncslaap.lib.ncsu.edu/tools/norm/\nTraunmüller, H. (1990). Analytical expressions for the tonotopic sensory scale. Journal of the\nAcoustical Society of America, 88(1), 97-100. https://doi.org/10.1121/1.399849",
+   "margin_text": ""
+  }
+ ]
+}

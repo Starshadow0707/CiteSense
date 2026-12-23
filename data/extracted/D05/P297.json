@@ -1,0 +1,172 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P297",
+ "doi": "10.21105/joss.09261",
+ "title": "ReciPies: A Lightweight Data Transformation Pipeline for Reproducible ML",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.09261.pdf",
+ "pdf_sha256": "b095f79b3d5d7b8f74d4dc1525ea97588f1285d4de92f279a44658f0734ff702",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 417,
+   "doc_offset": 417,
+   "heading_end": 424,
+   "bbox": [
+    166.9,
+    293.0,
+    223.2,
+    306.9
+   ],
+   "section_end": 985
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 985,
+   "doc_offset": 985,
+   "heading_end": 1002,
+   "bbox": [
+    166.9,
+    408.9,
+    279.9,
+    422.8
+   ],
+   "section_end": 1830
+  },
+  {
+   "heading": "Related work",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1830,
+   "doc_offset": 1830,
+   "heading_end": 1842,
+   "bbox": [
+    166.9,
+    560.3,
+    245.8,
+    574.2
+   ],
+   "section_end": 2613
+  },
+  {
+   "heading": "Design and implementation",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2613,
+   "doc_offset": 2613,
+   "heading_end": 2638,
+   "bbox": [
+    166.9,
+    711.8,
+    332.4,
+    725.8
+   ],
+   "section_end": 6586
+  },
+  {
+   "heading": "Future steps",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 371,
+   "doc_offset": 6586,
+   "heading_end": 6598,
+   "bbox": [
+    166.9,
+    168.2,
+    241.8,
+    182.1
+   ],
+   "section_end": 6949
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 734,
+   "doc_offset": 6949,
+   "heading_end": 6965,
+   "bbox": [
+    166.9,
+    260.4,
+    281.3,
+    274.4
+   ],
+   "section_end": 7193
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 978,
+   "doc_offset": 7193,
+   "heading_end": 7203,
+   "bbox": [
+    166.9,
+    340.6,
+    231.8,
+    354.5
+   ],
+   "section_end": 11682
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2810,
+   "text": "ReciPies: A Lightweight Data Transformation Pipeline\nfor Reproducible ML\nRobin P. van de Water 1,2¶, Hendrik Schmidt 1, and Patrick\nRockenschaub 3\n\n1 Hasso Plattner Institute, University of Potsdam, Potsdam, Germany 2 Hasso Plattner Institute for\nDigital Health at Mount Sinai, Icahn School of Medicine at Mount Sinai, New York City, NY, USA 3\nInnsbruck Medical University, Innsbruck, Austria ¶ Corresponding author\n\nSummary\n\nMachine Learning (ML) workflows live or die by their data‑preprocessing steps. In Python,\nthese steps are often scattered across ad‑hoc scripts or opaque scikit-learn snippets that are\nhard to read, audit, or reuse. ReciPies provides a concise, human‑readable, and reproducible\nway to declare, execute, and share preprocessing pipelines following configuration-as-code\nprinciples. It lowers the cognitive load of feature engineering, improves reproducibility, and\nmakes methodological choices explicit for researchers, engineering teams, and peer reviewers.\n\nStatement of need\nTransparent and reproducible preprocessing remains a weak link in many scientific ML studies.\nThe consequences are (1) confounded research results (Gundersen & Kjensmo, 2018), (2)\ncomplicated peer review (Semmelrock et al., 2025), and (3) poor reuse (Samuel et al., 2021).\nResearchers and engineers working with longitudinal regulated data (e.g., in energy production,\nhealth, finance, or environmental monitoring) in particular need pipelines they can audit,\nserialize, and hand to collaborators without reverse‑engineering a tangle of imperative code.\nThe current lack of reproducibility has been documented extensively in the literature (Gundersen\n& Kjensmo, 2018; Johnson et al., 2017; Kelly et al., 2019; Raff, 2019; Semmelrock et al.,\n2025); moreover, scientific venues have begun to address this issue (Various, 2024).\n\nRelated work\nScikit-learn provides Pipeline and ColumnTransformer, along with a rich estimator ecosystem\n(Pedregosa et al., 2011), but lacks role-based variable grammar, limited human readability, and\nawkward serialization. Feature-engine (Galli, 2021), pyjanitor (J. et al., 2019), or scikit-lego\n(Warmerdam et al., 2025) add helpful transformers and data-cleaning verbs. However, none\nprovide a unified, role-centric abstraction with backend flexibility. The R recipes package\nestablished the prep/bake pattern and a clean grammar for preprocessing (Kuhn et al., 2024).\nReciPies brings these ideas to Python, extends them with backend-agnostic execution on\nPandas and Polars, and emphasizes configuration-as-code artifacts suitable for a wide range of\nmachine learning pipelines.\n\nDesign and implementation\nReciPies adopts a tidy, stepwise recipe interface that emphasizes semantic roles over\ncolumn names and a strict separation of fitting from application. Transformations are",
+   "margin_text": "DOI: 10.21105/joss.09261\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Chris Vernon\nReviewers:\n• @simonprovost\n• @panagiotisanagnostou\n\nSubmitted: 24 July 2025\nPublished: 05 January 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2812,
+   "char_end": 6213,
+   "text": "declared on roles such as predictor, outcome, identifier, or timestamp. Recipes are prepped\non training data and baked on new data to prevent leakage. Each step is inspectable,\nversionable, and serializable to JSON or YAML for provenance and review. Steps are\ncomposable with explicit state and deterministic behavior given fixed inputs and seeds.\nReciPies supports both Pandas (McKinney, 2010), which is widely adopted in the ML\ncommunity, and the more recent Polars (Vink et al., 2024), which offers increased performance.\n\nStep\nStep\nDefine step-wise\nS tep\nSte p\npreprocessing\n\nSelectors\nStep\nStep\nRecipe\nStep\nTrain DataFrame\nIngredients\nPrep\nSign in/up\nDefine your reusable\nDefine which features\npipeline using steps\nto select for this step\napplied to selectors\nRole\nRole\nRole\n\nPrepped Recipe\nLoad DataFrame\nDefine semantic roles\nin your data\nBaked train\nDataFrame\nCreate and share beautiful images of your source code.\nStart typing or drop a file into the text area to get started.\nML pipeline\n\nBake\nB a k e d te s t\nTest DataFrame\nIngredients\nD a ta F r a m e\n\nA typical workflow 1) loads a Pandas or Polars training DataFrame, 2) wraps it\naVSsCodaen Ingredients object Ptyhthaotn records role metadata, 3) defines aTwe R e e t cipe frEoxmport\nSteps operating on columns selected based on roles by Selectors, 4) preps the\nrecipe on the training split to estimate parameters, and 5) bakes it on the heldout split to apply those parameters without leakage.\nThe baked outputs feed\ndownstream modeling and evaluation. RFecigiPuierse 1 gives an overview of this workflow.\nimport polars as pl\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.impute import MissingIndicator\nfrom recipies import Ingredients, Recipe\nfrom recipies.selector import has_role\nfrom recipies.step import StepImputeFill, StepScale, StepSklearn\n\n# Load and split Physionet Computing in Cardiology Challenge 2019 dataset\ndf = pl.read_csv(\"Physionet_CiCC_2019.csv\", sep=\"|\")\ndf_train, df_test = train_test_split(df, test_size=0.2, random_state=42)\n\n# Define ingredients (training set + roles)\nroles = {\"outcomes\": [\"SepsisLabel\"], \"predictors\": [\"Age\", \"HR\", \"Temp\"], \"groups\": [\"PatientID\"],\n\"sequences\": [\"ICULOS\"]}\ning = Ingredients(df_train, roles=roles)\n\n# Define the recipe for processing the ingredients (e.g., scaling and imputation)\nrec = Recipe(ing)\nrec.add_step(StepScale())\nrec.add_step(StepSklearn(MissingIndicator(features=\"all\"), sel=has_role(\"predictor\")))\nrec.add_step(StepImputeFill(strategy=\"forward\"), sel=has_role(\"predictor\"))\n\n# Prepare (=fit) recipe on training data and apply the same recipe to the test set\ndf_train = rec.prep()\ndf_test = rec.bake(df_test)\n\nFigure 2 demonstrates usage on the PhysioNet Computing in Cardiology 2019 dataset (Reyna\net al., 2020), including role assignment, temporal imputation, and normalization. The prepped\nrecipe serializes to JSON or YAML, and reloading the artifact reproduces the transforms across\nsupported platforms.\nabout source terms privacy offsets\nComplete code and interactive notebooks created are by available @carbon_app in ¬ the project documentation. ReciPies\nalso provides a benchmarking suite comparing the performance of different preprocessing steps\non (generated) data. ReciPies is already used as the bedrock of reproducible pipelines in Yet\nAnother ICU Benchmark (Van de Water et al., 2024) The adaptable, configurable code modules",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6215,
+   "char_end": 9426,
+   "text": "that make extensive use of ReciPies can be found here; this demonstrates that ReciPies can\nbe used for arbitrary research domains. Our work shows that there is no need to sacrifice\nreadability for performance, nor flexibility for simplicity. We encourage the development of\ndomain-specific step libraries and integration patterns that can benefit the broader ecosystem.\n\nFuture steps\nOur first step is to expand the library of Polars-native steps to fully leverage its columnar\nexecution model, particularly for time-series operations and large-scale aggregations, where\nPolars shows significant performance advantages. Second, we aim to integrate with ML\nversioning systems to streamline the transition from research to production.\n\nAcknowledgements\nRobin P. van de Water is funded by the European Commission in the Horizon 2020 project\nINTERVENE (Grant agreement ID: 101016775). This work has been edited with the help of\nLarge Language Models (LLMs) to improve readability.\n\nReferences\n\nGalli, S. (2021). Feature-engine: A Python package for feature engineering for machine learning.\nJournal of Open Source Software, 6(65), 3642. https://doi.org/10.21105/joss.03642\nGundersen, O. E., & Kjensmo, S. (2018). State of the art: Reproducibility in artificial\nintelligence. Proceedings of the Thirty-Second AAAI Conference on Artificial Intelligence\nand Thirtieth Innovative Applications of Artificial Intelligence Conference and Eighth\nAAAI Symposium on Educational Advances in Artificial Intelligence, 1644-1651. https:\n//doi.org/10.1609/aaai.v32i1.11503\nJ., E., Barry, Z., Zuckerman, S., & Sailer, Z. (2019). Pyjanitor: A Cleaner API for Cleaning\nData. Proceedings of the Python in Science Conference, 50-53. https://doi.org/10.25080/\nmajora-7ddc1dd1-007\nJohnson, A. E. W., Pollard, T. J., & Mark, R. G. (2017). Reproducibility in critical care: A\nmortality prediction case study. Proceedings of the 2nd Machine Learning for Healthcare\nConference, 361-376. https://doi.org/10.1101/2024.06.04.24308417\nKelly, C. J., Karthikesalingam, A., Suleyman, M., Corrado, G., & King, D. (2019). Key\nchallenges for delivering clinical impact with artificial intelligence. BMC Medicine, 17(1),\n195. https://doi.org/10.1186/s12916-019-1426-2\nKuhn, M., Wickham, H., Hvitfeldt, E., Software, P., & PBC. (2024). Recipes: Preprocessing\nand Feature Engineering Steps for Modeling (Version 1.1.0). https://doi.org/10.32614/\nCRAN.package.recipes\nMcKinney, W. (2010). Data Structures for Statistical Computing in Python. In S. van der Walt\n& J. Millman (Eds.), Proceedings of the 9th Python in Science Conference (pp. 56-61).\nhttps://doi.org/10.25080/Majora-92bf1922-00a\nPedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel,\nM., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau,\nD., Brucher, M., Perrot, M., & Duchesnay, É. (2011). Scikit-learn: Machine Learning in\nPython. Journal of Machine Learning Research, 12(85), 2825-2830. https://dl.acm.org/\ndoi/10.5555/1953048.2078195\nRaff, E. (2019). A step toward quantifying independently reproducible machine learning research.\nProceedings of the 33rd International Conference on Neural Information Processing Systems,",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9428,
+   "char_end": 11682,
+   "text": "5485-5495. https://dl.acm.org/doi/10.5555/3454287.3454779\nReyna, M. A., Josef, C. S., Jeter, R., Shashikumar, S. P., Westover, M. B., Nemati, S.,\nClifford, G. D., & Sharma, A. (2020). Early Prediction of Sepsis From Clinical Data: The\nPhysioNet/Computing in Cardiology Challenge 2019. Critical Care Medicine, 48(2), 210.\nhttps://doi.org/10.1097/CCM.0000000000004145\nSamuel, S., Löffler, F., & König-Ries, B. (2021). Machine Learning Pipelines: Provenance,\nReproducibility and FAIR Data Principles. In B. Glavic, V. Braganholo, & D. Koop (Eds.),\nProvenance and Annotation of Data and Processes (pp. 226-230). Springer International\nPublishing. https://doi.org/10.1007/978-3-030-80960-7_17\nSemmelrock, H., Ross-Hellauer, T., Kopeinik, S., Theiler, D., Haberl, A., Thalmann, S., &\nKowald, D. (2025). Reproducibility in machine-learning-based research: Overview, barriers,\nand drivers. AI Magazine, 46(2), e70002. https://doi.org/10.1002/aaai.70002\nVan de Water, R., Schmidt, H. N. A., Elbers, P., Thoral, P., Arnrich, B., & Rockenschaub, P.\n(2024, May 7). Yet Another ICU Benchmark: A Flexible Multi-Center Framework for Clinical\nML. Proceedings of The Twelfth International Conference on Learning Representations.\nThe Twelfth International Conference on Learning Representations. https://doi.org/10.\n48550/arXiv.2306.05109\nVarious, A. (2024). ACM REP ’24: Proceedings of the 2nd ACM conference on reproducibility\nand replicability. ACM REP ’24: Proceedings of the 2nd ACM Conference on Reproducibility\nand Replicability. https://doi.org/10.1145/3641525\nVink, R., Gooijer, S. de, Beedie, A., Gorelli, M. E., Guo, W., Zundert, J. van, Peters, O.,\nHulselmans, G., Grinstead, C., nameexhaustion, Marshall, chielP, Burghoorn, G., Turner-\nTrauring, I., Santamaria, M., Heres, D., Magarick, J., ibENPC, Wilksch, M., … Koutsouris,\nI. (2024). Pola-rs/polars: Python Polars 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.\n12606903\nWarmerdam, V. D., Bruzzesi, F., MBrouns, Collot, S., Boer, J. de, Kübler, R., pim-hoeven,\nmkalimeri, Paulino, A., Gorelli, M. E., Verheijen, P., Borry, M., Hoogland, K., Masip,\nD., Kowalczuk, M., ktiamur, AminaZ, Sharma, G., Lepelaars, C., … Payne, S. (2025).\nKoaning/scikit-lego: V0.9.5. Zenodo. https://doi.org/10.5281/zenodo.15313097",
+   "margin_text": ""
+  }
+ ]
+}

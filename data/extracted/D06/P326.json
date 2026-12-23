@@ -1,0 +1,188 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P326",
+ "doi": "10.21105/joss.02752",
+ "title": "The o80 C++ templated toolbox: Designing customized Python APIs for synchronizing realtime processes",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.02752.pdf",
+ "pdf_sha256": "783abcd80d7dd1bc5fb3ae23cedebb62d092b4696546997865439c87f173df27",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 296,
+   "doc_offset": 296,
+   "heading_end": 313,
+   "bbox": [
+    166.9,
+    270.8,
+    289.7,
+    285.1
+   ],
+   "section_end": 1616
+  },
+  {
+   "heading": "Overview",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1616,
+   "doc_offset": 1616,
+   "heading_end": 1624,
+   "bbox": [
+    166.9,
+    512.3,
+    226.9,
+    526.7
+   ],
+   "section_end": 4349
+  },
+  {
+   "heading": "Modular Implementation",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1678,
+   "doc_offset": 4349,
+   "heading_end": 4371,
+   "bbox": [
+    166.9,
+    438.6,
+    329.5,
+    452.9
+   ],
+   "section_end": 5160
+  },
+  {
+   "heading": "Examples of usage",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2489,
+   "doc_offset": 5160,
+   "heading_end": 5177,
+   "bbox": [
+    166.9,
+    653.7,
+    288.4,
+    668.0
+   ],
+   "section_end": 5179
+  },
+  {
+   "heading": "Integration with SL",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2508,
+   "doc_offset": 5179,
+   "heading_end": 5198,
+   "bbox": [
+    166.9,
+    687.3,
+    273.5,
+    699.2
+   ],
+   "section_end": 5667
+  },
+  {
+   "heading": "HYSR training",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 107,
+   "doc_offset": 5667,
+   "heading_end": 5680,
+   "bbox": [
+    166.9,
+    145.0,
+    246.9,
+    157.0
+   ],
+   "section_end": 6528
+  },
+  {
+   "heading": "Franka Emica Panda Robot System",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 968,
+   "doc_offset": 6528,
+   "heading_end": 6559,
+   "bbox": [
+    166.9,
+    363.8,
+    361.7,
+    375.7
+   ],
+   "section_end": 6649
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1089,
+   "doc_offset": 6649,
+   "heading_end": 6659,
+   "bbox": [
+    166.9,
+    424.6,
+    237.6,
+    439.0
+   ],
+   "section_end": 8566
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2669,
+   "text": "The o80 C++ templated toolbox: Designing customized\nPython APIs for synchronizing realtime processes\nVincent Berenz∗1, Maximilien Naveau1, Felix Widmaier1, Manuel\nWüthrich1, Jean-Claude Passy1, Simon Guist1, and Dieter Büchler1\n\n1 Max Planck Institute for Intelligent Systems, Tübingen, Germany\n\nStatement of need\n\no80 (pronounced “oh-eighty”) is software for synchronizing and organizing message exchange\nbetween (realtime) processes via simple customized Python APIs. Its target domain is robotics\nand machine learning. Our motivation for developing o80 is to ease the setup of robotics\nexperiments (i.e., integration of various hardware and software) by machine learning scientists.\nSuch setup typically requires time and technical effort, especially when realtime processes are\ninvolved. Ideally, scientists should have access to a simple Python API that hides the lower level\ncommunication details and simply allows the sending of actions and receiving of observations.\no80 is a tool box for creating such API.\no80 is, in some aspects, similar to ROS’s actionlib (Carroll et al., 2009), as both allow a process\nto create and monitor execution of commands executed by another process, with Python and\nC++ interoperability. A particular feature of o80 is its support for queues of command and\nthe ability to request the server to automatically perform linear interpolation between them.\no80 also introduces new synchronization methods (see “bursting mode” in the next section).\nUnlike actionlib, o80 does not support network communication as it expects the processes it\norchestrates to run on the same computer.\n\nOverview\n\nFor implementing synchronization, o80 organizes two types of processes:\n\n• A server process encapsulates an instance of the o80 back-end and an instance of a\ndriver. At each iteration, the back-end instance computes for each actuator the desired\nstate to be transmitted to the hardware via the driver. The back-end also reads sensory\ninformation from the driver. Typically, the server process is programmed in C++ in\nconsideration of realtime needs.\n• A client process encapsulates instances of the o80 front-end, which provides: 1) an\ninterface to send commands to the back-end (e.g., requests to compute desired states),\n2) methods for querying sensory information, and 3) methods for synchronizing the\nclient with the server process.\n\nIn the background, back-end and front-end(s) communicate by exchanging serialized object\ninstances via a interprocess shared memory. Serialization is based on the cereal library (W. &\nVoorhies, 2017), and the shared memory is based on the Boost interprocess library (Schling,\n2011).\n\n∗corresponding author",
+   "margin_text": "DOI: 10.21105/joss.02752\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: George K. Thiruvathukal\n\nReviewers:\n• @traversaro\n• @vissarion\n\nSubmitted: 07 July 2020\nPublished: 05 October 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2671,
+   "char_end": 5558,
+   "text": "o80 is templated over actuator states and driver, and may therefore support a wide range of\nsystems.\no80’s core API supports:\n\n• methods for specifying via commands either full desired state trajectories or partial\ntrajectories relying on interpolation.\n• interpolation methods based on specified duration, speed, or number of server iterations.\n• methods for either queuing or interrupting trajectories.\n• frontend methods for setting commands that are either blocking or non blocking.\n• frontend methods for retrieving sensory data that request the latest available information, sensor information corresponding to a specific past server iteration, or the full\nhistory of sensory information.\n• client processes and the server processes that run asynchronously or synchronously.\n\nSynchronization methods may be based on a fixed desired frequency set for the server, or may\nbe set up by the client process (“bursting mode”).\nThe o80 library may be considered complex, as it is versatile and can be used in the context\nof a wide range of control strategies. Yet, the objective of o80 is to provide robot users with\na simple Python API. For this purpose, o80 provides convenience functions for generating\napplication tailored Python bindings. The expected usage is that an expert developer uses\no80 to design the Python API that will hide, from end users, the complexities related to\ninterprocess communication and synchronization. Scientists may then use this simplified API\nto design new robotic experiments. In this sense, o80 aims to be a toolbox for creating\ncustomized Python APIs. Generation of Python bindings via the o80 API is based on pybind11\n(Wenzel et al., 2016).\n\nModular Implementation\n\no80 is based on open source packages that are maintained by the Max Planck Institute for\nIntelligent Systems, and that may be reused in other contexts. These packages are available\non the GitHub organizations “intelligent-soft-robots,” “machines-in-motion,” “mpi-is,” and\n“open dynamic robot initiative.” Examples of such packages are:\n\n• synchronizer: a library for synchronizing processes\n• shared memory: a wrapper over the Boost interprocess library that makes exchange of\nserialized data over an interprocess shared memory trivial\n• time series: a templated circular buffer with time stamps, supporting multiprocess access\nand synchronization\n\nThe complete list, the sources, the binaries, as well as the documentation of theses packages\ncan be found online (Naveau et al., 2020).\n\nExamples of usage\n\nIntegration with SL\n\nAn instance of the o80 backend has been integrated into the SL realtime library (Schaal,\n2009) used for the control of the Apollo manipulator (Kappler et al., 2018). This allows\nscientists to program robot behavior using a simple Python interface running at a low nonrealtime frequency that synchronizes with the realtime higher frequency C++ control loop of",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5560,
+   "char_end": 8156,
+   "text": "the robot. This interface was used, for example, for the experiments described in (Baumann\net al., 2020).\n\nHYSR training\n\no80 has been used in the context of reinforcement learning applied to real robotic hardware.\n(Büchler et al., 2020) describes a setup in which a robot arm driven by pneumatic artificial\nmuscles autonomously learns to play table tennis using an hybrid sim and real training approach\n(HYSR), i.e, performing real hardware motions to interact with simulated balls. o80 was used\nin this context to:\n\n• provide a Python API that has been integrated into a Gym environment to provide an\ninterface to reinforcement algorithms (Brockman et al., 2016)\n• setting up the synchronization between the real robot control and the MuJoCo simulator\n(Todorov et al., 2012) used for HYSR\n• setting up asynchronous processes for live plotting of the robot state\n\nThe code and documentation of this project are available as open source online (Berenz et\nal., 2020).\n\nFranka Emica Panda Robot System\n\no80 drivers for the Franka Emica Panda Robot System are also available (Kyrylo, 2021).\n\nReferences\n\nBaumann, D., Solowjow, F., Johansson, K. H., & Trimpe, S. (2020). Identifying causal\nstructure in dynamical systems. http://arxiv.org/abs/2006.03906\nBerenz, V., Guist, S., & Büchler, D. (2020). PAM robot software documentation. http:\n//people.tuebingen.mpg.de/mpi-is-software/pam/docs/\nBrockman, G., Cheung, V., Pettersson, L., Schneider, J., Schulman, J., Tang, J., & Zaremba,\nW. (2016). OpenAI gym. http://arxiv.org/abs/1606.01540\nBüchler, D., Guist, S., Calandra, R., Vincent, B., Schölkopf, B., & Peters, J. (2020). Learning\nto play table tennis from scratch using muscular robots. http://arxiv.org/abs/2006.05935\nCarroll, M., Perron, J., Marder-Eppstein, E., Pradeep, V., & Arguedas, M. (2009). actionlib.\nhttp://wiki.ros.org/actionlib\nKappler, D., Meier, F., Issac, J., Mainprice, J., Garcia Cifuentes, C., Wüthrich, M., Berenz,\nV., Schaal, S., Ratliff, N., & Bohg, J. (2018). Real-time perception meets reactive motion\ngeneration. IEEE Robotics and Automation Letters, 3(3), 1864-1871. https://doi.org/\n10.1109/LRA.2018.2795645\nKyrylo, S. (2021). o80 franka. https://github.com/Data-Science-in-Mechanical-Engineering/\nfranka_o80\nNaveau, M., Berenz, V., Widemaier, F., Viereck, J., & Wüthrich, M. (2020). corerobotics.\nhttp://people.tuebingen.mpg.de/mpi-is-software/corerobotics/docs\nSchaal, S. (2009). The SL simulation and real-time control software package. http://\nwww-clmc.usc.edu/publications/S/schaal-TRSL.pdf\nSchling, B. (2011). The Boost C++ libraries. XML Press. ISBN: 0982219199",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8158,
+   "char_end": 8566,
+   "text": "Todorov, E., Erez, T., & Tassa, Y. (2012). MuJoCo: A physics engine for model-based\ncontrol. IROS, 5026-5033. https://doi.org/10.1109/iros.2012.6386109\nW., S. G., & Voorhies, R. (2017). cereal - a C++11 library for serialization. http://uscilab.\ngithub.io/cereal/\nWenzel, J., Rhinelander, J., & Moldovan, D. (2016). pybind11 - seamless operability between\nC++11 and Python. https://github.com/pybind/pybind11",
+   "margin_text": ""
+  }
+ ]
+}

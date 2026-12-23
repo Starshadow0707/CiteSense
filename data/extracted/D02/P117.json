@@ -1,0 +1,247 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P117",
+ "doi": "10.21105/joss.10485",
+ "title": "ExonViz: Transcript visualization made easy",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.10485.pdf",
+ "pdf_sha256": "81d73007e79bb389b9aaaa5e52557ee9b396d73a17fa69f6644412c62263f908",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 664,
+   "doc_offset": 664,
+   "heading_end": 671,
+   "bbox": [
+    166.9,
+    304.4,
+    223.2,
+    318.3
+   ],
+   "section_end": 2120
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2120,
+   "heading_end": 2137,
+   "bbox": [
+    166.9,
+    102.0,
+    279.9,
+    115.9
+   ],
+   "section_end": 3358
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1238,
+   "doc_offset": 3358,
+   "heading_end": 3376,
+   "bbox": [
+    166.9,
+    319.6,
+    271.1,
+    333.5
+   ],
+   "section_end": 4306
+  },
+  {
+   "heading": "Software design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2186,
+   "doc_offset": 4306,
+   "heading_end": 4321,
+   "bbox": [
+    166.9,
+    501.5,
+    261.7,
+    515.4
+   ],
+   "section_end": 6697
+  },
+  {
+   "heading": "Method",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 850,
+   "doc_offset": 6697,
+   "heading_end": 6703,
+   "bbox": [
+    166.9,
+    263.5,
+    214.7,
+    277.4
+   ],
+   "section_end": 8327
+  },
+  {
+   "heading": "Research impact statement",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2480,
+   "doc_offset": 8327,
+   "heading_end": 8352,
+   "bbox": [
+    166.9,
+    596.2,
+    331.5,
+    610.1
+   ],
+   "section_end": 8839
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2992,
+   "doc_offset": 8839,
+   "heading_end": 8849,
+   "bbox": [
+    166.9,
+    711.8,
+    231.6,
+    725.8
+   ],
+   "section_end": 9554
+  },
+  {
+   "heading": "AI usage disclosure",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 511,
+   "doc_offset": 9554,
+   "heading_end": 9573,
+   "bbox": [
+    166.9,
+    192.1,
+    283.0,
+    206.0
+   ],
+   "section_end": 9664
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 621,
+   "doc_offset": 9664,
+   "heading_end": 9679,
+   "bbox": [
+    166.9,
+    248.4,
+    274.6,
+    262.3
+   ],
+   "section_end": 10054
+  },
+  {
+   "heading": "Financial support",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1011,
+   "doc_offset": 10054,
+   "heading_end": 10071,
+   "bbox": [
+    166.9,
+    352.4,
+    270.1,
+    366.4
+   ],
+   "section_end": 10402
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1359,
+   "doc_offset": 10402,
+   "heading_end": 10412,
+   "bbox": [
+    166.9,
+    444.6,
+    231.8,
+    458.6
+   ],
+   "section_end": 13657
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2118,
+   "text": "ExonViz: Transcript visualization made easy\nRedmar R. van den Berg 1,2,3, Marlen C. Lauffer 1,2,4, and Jeroen F.J.\nLaros 1,5\n\n1 Department of Human Genetics, Leiden University Medical Center, The Netherlands 2 Dutch Center\nfor RNA Therapeutics, Department of Human Genetics, Leiden University Medical Center, The\nNetherlands 3 Department of Hematology, Leiden University Medical Center, The Netherlands 4\nInstitute of Developmental and Regenerative Medicine, Department of Peadiatrics, University of Oxford,\nOxford, United Kingdom 5 Department of Bioinformatics and Computational Services, National Institute\nof Public Health and the Environment, The Netherlands\n\nSummary\nTranscripts of a gene contain one or more exons, which encode the functional parts of the\ntranscript, and introns, which are removed in a process called splicing. A single gene typically\nencodes multiple transcripts by including different exons. Protein coding genes include one or\nmore coding exons, which encode a protein using three-letter sequences called codons. These\ncodons do not necessarily coincide with exon boundaries, because a single codon can span two\nexons. If the codon boundaries of adjacent exons are not aligned, an often detrimental frame\nshift is introduced. Taking exon boundary reading frames, which we will call exon boundary\nframes, into account is crucial when considering the effect of mutations and when designing\ngenetic therapies such as exon skipping.\nExonViz is a Python package and web application that creates biologically accurate RNA\ntranscript figures, including features such as coding region (CDS), untranslated regions (UTR),\ngenetic variants and exon boundary frames. Any transcript defined by Ensembl (Harrison et\nal., 2023) or RefSeq (O’Leary et al., 2016) (which contains over 150.000 species as of 2026)\ncan be retrieved and visualized automatically.\n\nFigure 1: Example transcript highlighting ExonViz features. 5’ UTR: Non coding region at the start of\n\nthe transcript. CDS start: Start of the coding region. CDS end: End of the coding region. 3’ UTR:\nNon coding region at the end of the transcript.",
+   "margin_text": "DOI: 10.21105/joss.10485\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Augusto Borges\nReviewers:\n• @biermanr\n• @bebatut\n• @samuelortion\n\nSubmitted: 17 October 2025\nPublished: 07 October 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2120,
+   "char_end": 5845,
+   "text": "Statement of need\nVisualization of transcripts, including features like exon boundary frames, coding and non\ncoding regions is important within the field of clinical and human genetics (Walker et al., 2023).\nIllustrating the exon structure and the location of variants is common practice, especially\nwhen new genes, variants or transcripts have been discovered. These illustrations are also\nused to assess potential genetic treatment options (e.g., canonical exon skipping), in teaching\nsettings, in diagnostics, to identify mutational hotspots and for genetic counseling. In particular,\nknowledge about the exon boundary frames aids in the assessment of the pathogenicity of\ngenetic variants using the ACMG-AMP guidelines (Richards et al., 2015), when evaluating exon\nspanning deletions (Cheerie et al., 2025) and when interpreting the effects of splice altering\nvariants (Walker et al., 2023).\nTo date, most people have to resort to manually drawing transcripts with tools like Illustrator,\nPhotoshop or BioRender, or forgo illustrations altogether. Creating transcript visualizations\nshould be quick and easy to be utilized in clinical and day to day settings, rather than to create\na bespoke figure for a manuscript or presentation.\n\nState of the field\nSeveral tools have been made available to visualize various aspects of genes and transcripts.\nggtranscript (Gustavsson et al., 2022) and wiggleplotr (Alasoo, 2017) can visualize transcripts\nand exons, while tools like genepainter (Mühlhausen et al., 2015) or Swan (Reese & Mortazavi,\n2021) can be used to visualize different transcript isoforms. Variants can be shown on the\ntranscript with Variant View (Ferstay et al., 2013). However, all of these tools require\nsubstantial expertise to setup and retrieve the required transcript models, which make them\nhard to use for users with minimal technical expertise. Furthermore, none of them have the\noption to indicate exon boundary frames.\nTo our knowledge there are currently no easily usable tools available which allow a non-technical\nuser to quickly draw all features required for a comprehensive overview of a transcript’s structure\nand the location of variants of interest.\n\nSoftware design\nBiological transcripts are deceptively complex and can consist of introns, exons and a coding\nregion defined on either the forward or reverse strand of a reference sequence. Introns are\nusually the largest structures in a transcript, as a single intron can be larger than all exons of\na transcript combined.\nFor ExonViz, we opted to hide this complexity and focus on the exon as the central unit,\nwith a transcript being defined simply as a sequence of Exons. We also ignore the strand\nof the transcript on the reference sequence, effectively rewriting all transcripts to be defined\non the forward orientation. The information of each exon is stored in the Exon class, which\nconsist only of a size and optional coding region, without a specified location on the reference\nsequence. Exons can also have a name, color and a list of (named) variants which will be\nincluded in the visualization.\nThe Exon class also hold the required functionality for drawing an exon, such as the rendered\nsize of the exon, the minimum scale at which the exon can be drawn, as well as methods to\nsplit an Exon (analogous to how long words can be split over multiple lines).\nThe Exon class can be imported and used directly and users can also specify exons in a simple\nTSV format as described in the documentation of ExonViz. To give users access to existing\ntranscript definitions, ExonViz supports automatic retrieval of transcript definitions from the\nMutalyzer API (Lefter et al., 2021), which helps avoid the complexities of retrieving and",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5847,
+   "char_end": 9041,
+   "text": "processing various different transcript definition formats. This gives ExonViz access to all\ntranscripts defined in the RefSeq (O’Leary et al., 2016) and Ensembl (Harrison et al., 2023)\ndatabases across many species, ranging from human and mouse to fruit fly and coelacanth.\nThis wide range of supported transcripts is also why we decided not to bundle any transcript\ndefinitions with ExonViz itself.\nMutalyzer is actively being developed in our group and will be maintained for the foreseeable\nfuture, which made it an obvious choice to use. Should the mutalyzer website become\nunavailable, it is also possible to run a local installation of mutalyzer with caching for offline\nusage.\nDue to the simple structure of the Exon class, adding novel sources of transcript information\nin the future, such as gtf or gff files, should not be too difficult.\n\nMethod\nExonViz visualizes the exon boundary frames by using different shapes for the boundary of\nexons. Figure 2 shows all possible combinations of exon and codon boundaries, and the\ncorresponding exon boundary shapes. When the exon and codon boundaries coincide (frame\n0) the exons are drawn with a straight edge, as is the case of exon 1 and 2. Exon 2 ends one\nbase into the codon (in frame 1), which is drawn using an arrow on the end of the exon. Exon\n3 starts in frame 1, and is drawn with a notch at the start of the exon. This is reversed for the\nboundary between exons 3 and 4, which is in frame 2. Since the exons of a transcript should\nfit together, exons in conflicting frames (e.g. because of a frame shift inducing variant) are\neasily spotted due to the fact that the exon boundaries do not fit together.\n\nFigure 2: Visualization of the relation between codons and exon boundary frames. The shapes of the\nexons illustrate the relation between the exon boundaries and the codon boundaries. Exon 1 ends in\nframe 0, Exon 2 ends in frame 1, Exon 3 ends in frame 2. The start and stop codon are colored in green\nand red, the other codons alternate between orange and blue.\n\nThe output of ExonViz is an SVG figure generated using the svg-py library, which can be used\ndirectly or modified using modern graphical editing programs. It is also possible to output the\ntranscript and variants in TSV format, edit the transcript using any text editor or spreadsheet\nprogram, and draw the modified transcript using ExonViz. The online documentation has a\nnumber of examples of custom transcripts that can be visualized this way.\n\nResearch impact statement\nExonViz has proven to be a useful resource to quickly visualize exon reading frames and\ncheck the location of variants in a transcript. ExonViz is actively being used in the field\nof personalized medicine and is one of the recommended resources in the latest consensus\nguidelines for assessing pathogenic variants for RNA therapies (Cheerie et al., 2025). In\naddition, the ExonViz website has been used to generate over 14000 transcript figures between\nSeptember 2023 and August 2026.\n\nConclusion\nTo our knowledge, ExonViz is the first publicly available application that allows for automatic\nvisualization of transcripts with additional features such as exon boundary frames and variants",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9043,
+   "char_end": 12056,
+   "text": "along the transcript. ExonViz can be used for illustrations within publications, assessment of\ntreatment options, teaching purposes and genetic counseling. Figures generated by ExonViz\nare free to use under the Creative Commons BY license. Furthermore, we allow the user to\nconstruct their own transcripts, for example to visualize non-standard exons or alternative\nisoforms. ExonViz can be accessed as a web application via exonviz.rnatherapy.nl or installed\nvia PyPI. The source code is available on Github.\n\nAI usage disclosure\nNo generative AI tools have been used for ExonViz, the documentation or this manuscript.\n\nAcknowledgments\nWe would like to thank the members of the Dutch Center for RNA Therapeutics for their\nideas, suggestions and their feedback on earlier versions of ExonViz. We also thank Maximilian\nHaeussler and his colleagues at the UCSC for their efforts implementing exon boundary frame\ninformation into the UCSC Genome Browser. We also thank Nanieke van den Berg for creating\nFigure 1.\n\nFinancial support\nRedmar R. van den Berg is supported by a ZonMW PSIDER grant and a grant from the\nHuman Genetics department of the Leiden University Medical Center. Marlen C. Lauffer is\nsupported by a Walter Benjamin Fellowship from the German Research Foundation and a\nSectorplannen position in the Neuroscience Theme from the Dutch government.\n\nReferences\n\nAlasoo, K. (2017). Wiggleplotr: Make read coverage plots from BigWig files. Bioconductor,\n10, B9. https://doi.org/10.18129/B9.bioc.wiggleplotr\nCheerie, D., Meserve, M. M., Beijer, D., Kaiwar, C., Newton, L., Tavares, A. L. T., Verran, A.\nS., Sherrill, E., Leonard, S., Sanders, S. J., & others. (2025). Consensus guidelines for\nassessing eligibility of pathogenic DNA variants for antisense oligonucleotide treatments.\nThe American Journal of Human Genetics. https://doi.org/10.1016/j.ajhg.2025.02.017\nFerstay, J. A., Nielsen, C. B., & Munzner, T. (2013). Variant view: Visualizing sequence\nvariants in their gene context. IEEE Transactions on Visualization and Computer Graphics,\n19(12), 2546-2555. https://doi.org/10.1109/TVCG.2013.214\nGustavsson, E. K., Zhang, D., Reynolds, R. H., Garcia-Ruiz, S., & Ryten, M.\n(2022).\nGgtranscript: An r package for the visualization and interpretation of\ntranscript isoforms using ggplot2.\nBioinformatics, 38(15), 3844-3846.\nhttps:\n//doi.org/10.1093/bioinformatics/btac409\nHarrison, P. W., Amode, M. R., Austine-Orimoloye, O., Azov, A. G., Barba, M., Barnes, I.,\nBecker, A., Bennett, R., Berry, A., Bhai, J., Bhurji, S. K., Boddu, S., BrancoÂ Lins, P. R.,\nBrooks, L., Ramaraju, S. B., Campbell, L. I., Martinez, M. C., Charkhchi, M., Chougule,\nK., … Yates, A. D. (2023). Ensembl 2024. Nucleic Acids Research, 52(D1), D891-D899.\nhttps://doi.org/10.1093/nar/gkad1049\nLefter, M., Vis, J. K., Vermaat, M., Dunnen, J. T. den, Taschner, P. E. M., & Laros, J. F.\nJ. (2021). Mutalyzer 2: next generation HGVS nomenclature checker. Bioinformatics,\n37(18), 2811-2817. https://doi.org/10.1093/bioinformatics/btab051",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12058,
+   "char_end": 13657,
+   "text": "Mühlhausen, S., Hellkamp, M., & Kollmar, M. (2015). GenePainter v. 2.0 resolves the\ntaxonomic distribution of intron positions. Bioinformatics, 31(8), 1302-1304. https:\n//doi.org/10.1093/bioinformatics/btu798\nO’Leary, N. A., Wright, M. W., Brister, J. R., Ciufo, S., Haddad, D., McVeigh, R., Rajput,\nB., Robbertse, B., Smith-White, B., Ako-Adjei, D., & others. (2016). Reference sequence\n(RefSeq) database at NCBI: Current status, taxonomic expansion, and functional annotation.\nNucleic Acids Research, 44(D1), D733-D745. https://doi.org/10.1093/nar/gkv1189\nReese, F., & Mortazavi, A. (2021). Swan: A library for the analysis and visualization of\nlong-read transcriptomes. Bioinformatics, 37(9), 1322-1323. https://doi.org/10.1093/\nbioinformatics/btaa836\nRichards, S., Aziz, N., Bale, S., Bick, D., Das, S., Gastier-Foster, J., Grody, W. W., Hegde, M.,\nLyon, E., Spector, E., & others. (2015). Standards and guidelines for the interpretation of\nsequence variants: A joint consensus recommendation of the american college of medical\ngenetics and genomics and the association for molecular pathology. Genetics in Medicine,\n17(5), 405-423. https://doi.org/10.1038/gim.2015.30\nWalker, L. C., Hoya, M. de la, Wiggins, G. A., Lindy, A., Vincent, L. M., Parsons, M. T.,\nCanson, D. M., Bis-Brewer, D., Cass, A., Tchourbanov, A., & others. (2023). Using the\nACMG/AMP framework to capture evidence related to predicted and observed impact on\nsplicing: Recommendations from the ClinGen SVI splicing subgroup. The American Journal\nof Human Genetics, 110(7), 1046-1067. https://doi.org/10.1016/j.ajhg.2023.06.002",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P037",
+ "doi": "10.21105/joss.04879",
+ "title": "teiphy: A Python Package for Converting TEI XML Collations to NEXUS and Other Formats",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.04879.pdf",
+ "pdf_sha256": "6509e60a547a86f2098af7be88005ec8164001901b27cb189be5c6b0fc46957c",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 10,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 286,
+   "doc_offset": 286,
+   "heading_end": 293,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 1129
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1129,
+   "doc_offset": 1129,
+   "heading_end": 1146,
+   "bbox": [
+    166.9,
+    432.2,
+    283.6,
+    446.2
+   ],
+   "section_end": 8224
+  },
+  {
+   "heading": "Design",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 368,
+   "doc_offset": 8224,
+   "heading_end": 8230,
+   "bbox": [
+    166.9,
+    168.2,
+    208.1,
+    182.1
+   ],
+   "section_end": 10660
+  },
+  {
+   "heading": "Use Case",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2804,
+   "doc_offset": 10660,
+   "heading_end": 10668,
+   "bbox": [
+    166.9,
+    559.2,
+    223.6,
+    573.1
+   ],
+   "section_end": 21638
+  },
+  {
+   "heading": "Availability",
+   "number": "",
+   "level": 1,
+   "page": 8,
+   "page_offset": 193,
+   "doc_offset": 21638,
+   "heading_end": 21650,
+   "bbox": [
+    166.9,
+    156.3,
+    232.3,
+    170.2
+   ],
+   "section_end": 22047
+  },
+  {
+   "heading": "Acknowledgements and Funding",
+   "number": "",
+   "level": 1,
+   "page": 8,
+   "page_offset": 602,
+   "doc_offset": 22047,
+   "heading_end": 22075,
+   "bbox": [
+    166.9,
+    260.3,
+    361.0,
+    274.2
+   ],
+   "section_end": 22367
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 8,
+   "page_offset": 922,
+   "doc_offset": 22367,
+   "heading_end": 22377,
+   "bbox": [
+    166.9,
+    352.5,
+    231.8,
+    366.4
+   ],
+   "section_end": 28971
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3196,
+   "text": "teiphy: A Python Package for Converting TEI XML\nCollations to NEXUS and Other Formats\nJoey McCollum 1 and Robert Turnbull 2\n\n1 Institute for Religion and Critical Inquiry, Australian Catholic University, Australia 2 Melbourne Data\nAnalytics Platform, University of Melboune, Australia\n\nSummary\nTextual scholars have been using phylogenetics to analyze manuscript traditions since the\nearly 1990s (Robinson & O’Hara, 1992). Many standard phylogenetic software packages\naccept as input the NEXUS file format (Maddison et al., 1997). The teiphy program takes\na collation of texts encoded in TEI XML format and can convert it to any of the following\nformats amenable to phylogenetic analysis: NEXUS (with support for ambiguous states and\nclock model calibration data blocks for MrBayes or BEAST2), Hennig86, PHYLIP (relaxed\nfor use with RAxML), FASTA (relaxed for use with RAxML), and STEMMA (designed for\nStephen C. Carlson’s stemmatic software tailored for textual data). For machine learning-based\nanalyses, teiphy can also convert a TEI XML collation to a collation matrix in NumPy, Pandas\nDataFrame, CSV, TSV, or Excel format.\n\nStatement of Need\nFor over a decade, the Text Encoding Initiative has endeavored to provide an international\nstandard for digitally encoding textual information for the humanities (Ide & Sperberg-McQueen,\n1995). Their guidelines describe a standard format for encoding material details, textual\ntranscriptions, and critical apparatuses (TEI Consortium, 2022). Due to its rich and welldocumented set of elements for expressing a wide range of features in these settings, the\nText Encoding Initiative’s Extensible Markup Language format (hereafter abbreviated TEI\nXML) has become the de facto format for textual data in the digital humanities (Fischer,\n2020). Its expressive power has proven increasingly valuable since its release, as scholars have\nlearned-sometimes the hard way-that digital transcriptions and collations should\n1. preserve as much detail as they can from their material sources, including paratextual\nfeatures;\n2. reproduce the text of their sources as closely as possible, with editorial regularizations to\nthings like orthography, accentuation, and scribal shorthand encoded alongside rather\nthan in place of the source text; and\n3. describe uncertainties about a source’s contents as accurately as possible, allowing for\ndegrees of uncertainty and multiple choices for disambiguations if necessary.\nThese principles have much bearing on the editing of critical texts, a task fundamental to the\nfield of philology. Phylogenetic algorithms developed in the context of evolutionary biology have\nbeen popular approaches to this task, especially as philology itself has taken a digital turn over\nthe years. Taking the most arduous part of reconstructing a textual tradition and delegating it\nto a computer proved to be a promising technique, and its successful demonstration with a\nportion of The Canterbury Tales was a milestone in the development of the field (Barbrook\net al., 1998). Soon after this, the same methods were applied more comprehensively to the\ntradition of Lanseloet van Denemerken in a work that would formalize many practical rules",
+   "margin_text": "DOI: 10.21105/joss.04879\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mark A. Jensen\nReviewers:\n• @tresoldi\n• @SimonGreenhill\n\nSubmitted: 22 September 2022\nPublished: 19 December 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3198,
+   "char_end": 7854,
+   "text": "for computer-assisted textual criticism (Salemans, 2000). Over the decades preceding and\nfollowing these developments, biologists have continued to develop and improve phylogenetic\nmethods (Felsenstein, 2004), and textual critics have adapted these improvements and even\nadded their own innovations to make the process more suitable for their purposes (Carlson,\n2015; Edmondson, 2019; Hyytiäinen, 2021; Spencer et al., 2002, 2004; Turnbull, 2020).\nPhylogenetic algorithms have a natural place in textual criticism given the deep analogy between\ntextual traditions and evolutionary trees of life: a sequence alignment, which consists of taxa,\nsites or characters, and the states of taxa at those characters, corresponds almost identically\nto a collation, which consists of witnesses to the text, locations of textual variation (which\nwe will call “variation units” from here on), and the variant readings attested by witnesses at\nthose points.\nThe problem is that no currently available phylogenetic software accepts inputs in TEI XML\nformat. Instead, most phylogenetic programs expect inputs in NEXUS format (Maddison\net al., 1997). This format was conceived with versatility-including use in stemmatic and\nnon-biological applications-in mind, and this design choice has been vindicated in its general\napplicability, but NEXUS is neither equipped nor meant to express the same kinds of details\nthat TEI XML is. Conversely, for those interested primarily in working with the collation as an\nalignment, TEI XML is overkill. Thus, a chasm continues to separate data born in the digital\nhumanities from phylogenetic tools born in the biological sciences, and the only way to bridge\nit is by conversion.\nThe challenge is made more daunting by the variety of tools available for phylogenetic and\nother analyses, some of which expect inputs other than NEXUS files or NEXUS files augmented\nin different ways. For instance, the cladistic software PAUP*, which has historically been the\ntool of choice for text-critical applications that evaluate candidate trees using the criterion of\nmaximum parsimony, reads inputs in NEXUS format (Swofford, 2003), but the TNT software,\nits main competitor among maximum parsimony-based programs, expects inputs in Hennig86\nformat (Farris, 1988; Goloboff & Catalano, 2016). While Hennig86 format does not allow\nfor as much flexibility in the input as NEXUS does (e.g., it does not support ambiguous\ncharacter states that can be disambiguated as some states but not others), TNT’s extensive\nsupport for morphological state models makes it potentially more suitable for textual data, and\ntextual critics may prefer it to PAUP*. In the same regime, Stephen C. Carlson’s STEMMA\nsoftware, initially developed for the cladistic analysis of biblical texts known to be affected by\ncontamination, makes substantial adaptations to the basic maximum-parsimony phylogenetic\napproach to account for this problem and other constraints common in a text-critical setting\n(Carlson, 2015); however, the input collation data must be provided in a STEMMA-specific\nformat. Likewise, among programs that use the maximum likelihood criterion instead of\nmaximum parsimony, IQ-TREE accepts inputs in NEXUS format (Minh et al., 2020), but\nRAxML interfaces primarily with inputs in PHYLIP and FASTA format (Stamatakis, 2014).\nFinally, for phylogenetic programs that attempt to estimate the posterior distribution of\ncandidate trees in a Bayesian fashion, MrBayes and BEAST2 both accept inputs in NEXUS\nformat (or can convert NEXUS inputs to their standard input format), but they expect taxon\ndates (for the calibration of evolutionary clock models) to be specified in the NEXUS file in\ndifferent code blocks (Bouckaert et al., 2019; Ronquist et al., 2012).\nFurthermore, end users of textual collations may be interested in non-phylogenetic analyses.\nIn this case, the desired input format is often not a NEXUS-style sequence alignment, but\na collation matrix with a row for each variant reading and a column for each witness (or\nvice-versa). For Python machine-learning libraries like Scikit-learn (Pedregosa et al., 2011),\nNIMFA (Zitnik & Zupan, 2012), and TensorFlow (Abadi et al., 2015), the standard input\nformat is a NumPy array (Harris et al., 2020), although Pandas DataFrames, which support\nrow and column labels (McKinney, 2010; The pandas development team, 2020), may also be\nsupported. (The latter format also extends the conversion pipeline to many other formats,\nincluding CSV, TSV, and Excel files; Pandas DataFrames can even write their contents to\ndatabase tables.) To give an example, the text of the New Testament has served as a testbed",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7856,
+   "char_end": 11917,
+   "text": "for multiple analyses of this type, which have generally applied clustering and biclustering\nalgorithms to collation matrices (Baldwin, 2010; Finney, 2018; McCollum, 2019; Thorpe, 2002;\nWillker, 2008). Given the prevalence of efforts like these, the need for a means of converting\nTEI XML collations to NumPy collation matrices or labeled Pandas DataFrames is clear.\n\nDesign\nWhile the conversion process is a straightforward one for most collation data, various sources\nof ambiguity can make a one-to-one mapping of witnesses to readings impossible. One such\nsource of ambiguity is lacunae, or gaps in the text due to erasure, faded ink, or damage to the\npage. Another is retroversions, or readings in the original language of the text reconstructed\nthrough the back-translation of subsequent versions of the text in other languages. Mechanisms\nfor modeling ambiguous states resulting from situations like these exist in both TEI XML and\nNEXUS, and in both parsimony- and likelihood-based phylogenetic methods, ambiguities about\nthe states at the leaves and even at the root of the tree can be encoded and leveraged in the\ninference process. For these reasons, it is imperative to ensure that these types of judgments, as\nwell as other rich features from TEI XML, can be respected (and, where necessary, preserved)\nin the conversion process.\nCollations should preserve as much detail as possible, including information on how certain\ntypes of data can be normalized and collapsed for analysis. Since one might want to conduct\nthe same analysis at different levels of granularity, the underlying collation data should be\navailable for use in any case, and only the output of the conversion should reflect changes\nin the desired level of detail. Likewise, as noted in the previous section, uncertainty about\nwitnesses’ attestations should be encoded in the collation and preserved in the conversion of\nthe collation.\nFor text-critical purposes, differences in granularity typically concern which types of variant\nreadings we consider important for analysis. At the lowest level, readings with uncertain\nor reconstructed portions are almost always considered identical with their reconstructions\n(provided these reconstructions can be made unambiguously) for the purpose of analysis.\nDefective forms that are obvious misspellings of a more substantive reading are often treated\nthe same way. Even orthographic subvariants that reflect equally “correct” regional spelling\npractices may be considered too common and of too trivial a nature to be of value for\nanalysis. Other readings that do not fall under these rubrics but are nevertheless considered\nmanifestly secondary (due to late and/or isolated attestion, for instance), may also be considered\nuninformative “noise” that is better left filtered out.\n\nUse Case\nDue to the availability of extensive collation data for the Greek New Testament, and because\nthis project was originally developed for use with such data, we tested this library on a sample\ncollation of the book of Ephesians in thirty-eight textual witnesses (including the first-hand texts\nof manuscripts, corrections made to manuscripts by later hands, translations to other languages,\nand quotations from church fathers). The manuscript transcriptions used for this collation\nwere those produced by the University of Birmingham’s Institute for Textual Scholarship and\nElectronic Editing (ITSEE) for the International Greek New Testament Project (IGNTP); they\nare freely accessible at https://itseeweb.cal.bham.ac.uk/epistulae/XML/igntp.xml. To achieve\na balance between variety and conciseness, we restricted the collation to a set of forty-two\nvariation units in Ephesians corresponding to variation units in the United Bible Societies Greek\nNew Testament (Aland et al., 2014), which highlights variation units that affect substantive\nmatters of translation.\nIn our example collation, witnesses are described in the listWit element under the teiHeader.\nBecause most New Testament witnesses are identified by numerical Gregory-Aland identifiers,",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11919,
+   "char_end": 15724,
+   "text": "these witnesses are identified with @n attributes; the recommended practice is to identify such\nelements by @xml:id attributes, but this software is designed to work with either identifying\nattribute (preferring @xml:id if both are provided), and we have left things as they are to\ndemonstrate this feature.\nThe witness elements in the example collation also contain origDate elements that provide\ndates or date ranges for the corresponding witnesses. Where a witness can be dated to a\nspecific year, the @when attribute is sufficient to specify this; if it can be dated within a range\nof years, the @from and @to attributes or the @notBefore and @notAfter attributes should\nbe used; the software will work with any of these options. While such dating elements are\nnot required, our software includes them in the conversion process whenever possible. This\nway, phylogenetic methods that employ clock models and other chronological constraints can\nbenefit from this information when it is provided.\nEach variation unit is encoded as an app element with a unique @xml:id attribute. Within a\nvariation unit, a lem element without a @wit attribute presents the main text, and it is followed\nby rdg elements that describe variant readings (with the first rdg duplicating the lem reading\nand detailing its witnesses) and their attestations among the witnesses. (Situations where\nthe lem reading is not duplicated by the first rdg element, but has its own @wit attribute,\nare also supported.) For conciseness, we use the @n attribute for each reading as a local\nidentifier; the recommended practice for readings that will be referenced elsewhere is to use\nthe @xml:id attribute, and this software will use this as the identifier if it is specified, but we\nhave only specified @xml:id attributes for rdg elements referenced in other variation units to\ndemonstrate the flexibility of the software. For witnesses with missing or ambiguous readings\nat a given variation unit, we use the witDetail element. For ambiguous readings, we specify\ntheir possible disambiguations with the @target attribute and express our degrees of certainty\nabout these disambiguations using certainty elements under the witDetail element.\nThe TEI XML file for this example is available in the example directory of the GitHub repository.\nFull instructions for converting this file using teiphy and analyzing it with several different\nphylogenetic packages are provided in the documentation, but here, we will walk through the\ncommand-line arguments involved in installing teiphy and using it to convert our example\nTEI XML collation (1) to a NEXUS file suitable for use with IQ-TREE, and (2) to input for\nthe STEMMA program.\nBecause teiphy is published in the Python Package Index (PyPI), it can be installed via the\ncommand\npip install teiphy\n\nNow we are ready to convert our TEI XML collation to a NEXUS file for IQ-TREE. Let\nus suppose that we would like to treat reconstructions of unclear or missing text, defective\nspellings, and orthographic variations in spelling as trivial variants for the purposes of our\nphylogenetic analysis. We can specify this to teiphy with the -t flag for each trivial type of\nreading as follows:\n-t reconstructed -t defective -t orthographic\n\nIn addition, suppose we would like to treat placeholders for overlapping variants from larger\nunits and lacunae as missing data. We can specify this to teiphy with the -m flag for each\ntype of reading to be read as missing data as follows:\n-m overlap -m lac\n\nIf, in variation units where manuscripts are corrected or have alternate readings provided by\nother hands, our collation adds * and T suffixes to manuscript sigla to mark the work of the\noriginal hand, we can tell teiphy to ignore these suffixes using the -s flag with each trivial\nsuffix:\n\n-s”*” -s T",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 15726,
+   "char_end": 17574,
+   "text": "(Note that because the * character is reserved on the command-line, we must place it between\nquotation marks directly after the -s flag.)\nWhen corrections are made to a manuscript, they are typically sporadic, and as a result, the\ntext of corrector witnesses like 06C1 and 06C2 will tend to be too fragmentary to be useful for\nanalysis. But if we wish to assume that each corrector tacitly adopted all of the readings from\nthe previous hand that he or she did not change, then teiphy can “fill out” each corrector’s\ntext using the text of the first hand (in the case of the first corrector) or the filled-out text of\nthe previous corrector (for all subsequent correctors). Thus, 06C1 would replicate the text of\n06* (i.e., the first hand responsible for the text of 06) where it does not introduce its own\nreadings, and 06C2 would then replicate the text of 06C1 where it does not introduce its own\nreadings. If we want to apply this transformation during the conversion process, then we can\nspecify this with the --fill-correctors flag.\nFinally, we must specify the required arguments to teiphy, which are the input TEI XML\nfile (example/ubs_ephesians.xml) and the name of the output NEXUS file (ubs_ephesiansiqtree.nexus). Note that we do not have to specify the desired output format explicitly;\nteiphy will determine from the output filename that it should write a NEXUS file. Combining\nthe previous options and arguments, the complete command is\nteiphy -t reconstructed -t defective -t orthographic -m overlap -m lac\n-s”*” -s T --fill-correctors\nexample/ubs_ephesians.xml ubs_ephesians-iqtree.nexus\n\nIf we pass the resulting NEXUS file to IQ-TREE and specify appropriate settings for our textual\ndata (in this case, the Lewis Mk substitution model with ascertainment bias correction), we\nwill get an output tree like the one shown in Figure 1.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 17576,
+   "char_end": 19305,
+   "text": "UBS\n33\n28\n1175\n68\nP46\n85\n03\n35\nJerome\n19\n424C\n83\n1739\n41\n22\n1881\n01\n45\n02\n55\n04\n67\ncopsa\n77\ncopbo\n06C2\nvg\n57\n82\nPelagius\n70\nAmbrosiaster\n99\nMariusVictorinus\n96\n06\n73\n90\n06C1\n71\n010\n98\n012\nTheodoreOfMopsuestia\n18\n56\n74\n35\n57\n424\n64\nChrysostom\n48\nsyrh\n60\nsyrp\n38\n1611\n60 syrhmg\n40 1505\n42 2495\n29\n88\n92\n915\n53\n606\n81\n1910\n\nFigure 1: A phylogenetic tree inferred by IQ-TREE for the UBS Ephesians example data with support\nvalues on the branches based on 1000 bootstrap replicates. Reconstructed, defective, and orthographic\nsub-variants were treated as identical to their parent readings, and changes made to the text by later\ncorrectors (represented as distinct witnesses with sigla like 06C1 and 06C2) were filled in with the readings\nof the first hand or the previous corrector where the corrector was not active.\n\nIf we want to generate input files for the STEMMA program using the same options, only a few\nadjustments are required. First, since multiple files are written for STEMMA input (namely,\na collation file with no file extension and a .chron file containing information about witness\ndates), we only specify the base of the filename for our output. Second, since the filename\nnow has no extension, we must specify the desired output format to teiphy with the argument\n--format stemma\n\nCombining the options and arguments we used before with these changes, the complete\ncommand is\nteiphy -t reconstructed -t defective -t orthographic -m overlap -m lac\n-s”*” -s T --fill-correctors --format stemma\nexample/ubs_ephesians.xml stemma_example\n\nIf we process the output files with the PREP utility that accompanies STEMMA and then pass\nthe resulting files to STEMMA, we will get an output tree like the one shown in Figure 2.",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 19307,
+   "char_end": 21443,
+   "text": "UBS\n33\nP46\n03\n48%1175\nJerome\n01\n424C\n1739\n68%1881\n02\ncopsa\ncopbo\nvg\nPelagius\nAmbrosiaster\nMariusVictorinus\n010\n06\n06C1\n37%06C2\nTheodoreOfMopsuestia\n63%06C2\n1611\nsyrp\nsyrhmg\nsyrh\n18\n424\nChrysostom\n1505\n52%1175\n2495\n606\n1910\n88\n915\n32%1881\n\nFigure 2: A phylogenetic tree inferred by STEMMA for the UBS Ephesians example data using 100\niterations of simulated annealing. Mixed witnesses are split (with proportions of their readings indicated\nby the percentages before their sigla) and located at different parts of the tree. Note that some witnesses\n(e.g., 012, 35) from the collation are excluded from this tree by STEMMA because they have the same\nreading sequence as another witness after their reconstructed, defective, and orthographic readings have\nbeen regularized.\n\nFor the small sample of variation units covered in the UBS apparatus for Ephesians, the\nphylogenetic results depicted in Figures 1 and 2 are impressive. The trees produced by IQ-\nTREE and STEMMA agree on several traditionally established groupings of manuscripts,\nincluding Family 1739 (1739, 1881, and the corrections to 424); the “Western” tradition\n(as preserved in the Greek-Latin diglots 06, 010, and 012, the Latin Vulgate, and the early\nLatin church fathers Ambrosiaster, Marius Victorinus, and Pelagius); and the later Byzantine\ntradition (with representative manuscripts 18 and 35 and church fathers Chrysostom and\nTheodore of Mopsuestia). The Harklean Syriac translation (syrh) and the witnesses to its\nGreek Vorlage (1505, 1611, 2495) are correctly placed within the Byzantine tradition, although\nthe two programs disagree on how to describe their relationships within that tradition. While\nIQ-TREE does not account for mixture complicating the tradition, STEMMA identifies three\nwitnesses suspected to exhibit Byzantine contamination: 1175, 1881, and the second corrector\nof 06. Both programs also identify the Codex Alexandrinus (02) as closely related to both the\nSahidic and Bohairic Coptic translations of Ephesians (copsa, copbo), although they disagree\non where this clade is located in the larger tradition. Despite their discrepancies regarding",
+   "margin_text": ""
+  },
+  {
+   "page": 8,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 21445,
+   "char_end": 24379,
+   "text": "certain subtrees, the extent of their agreements speaks to the level of genealogically significant\ndetail preserved in the TEI XML apparatus and the NEXUS and STEMMA inputs generated\nfrom it.\n\nAvailability\nAs noted above, the software is published in PyPI and can be installed from there using pip.\nThe source code is available under the MIT license from the GitHub repository. The automated\ntesting suite has 100% coverage, and functional tests where our example TEI XML file is\nconverted and run through RAxML, IQ-TREE, MrBayes, and STEMMA are part of teiphy’s\ncontinuous integration (CI) pipeline.\n\nAcknowledgements and Funding\nThe authors wish to thank Stephen C. Carlson for his feedback during the development of\nteiphy and the JOSS reviewers for their thorough and insightful comments on earlier drafts of\nthis work. This work was supported by an Australian Government Research Training Program\n(RTP) Scholarship.\n\nReferences\nAbadi, M., Agarwal, A., Barham, P., Brevdo, E., Chen, Z., Citro, C., Corrado, G. S., Davis,\nA., Dean, J., Devin, M., Ghemawat, S., Goodfellow, I., Harp, A., Irving, G., Isard, M., Jia,\nY., Jozefowicz, R., Kaiser, L., Kudlur, M., … Zheng, X. (2015). TensorFlow: Large-scale\nmachine learning on heterogeneous systems. https://www.tensorflow.org/\nAland, B., Aland, K., Karavidopoulos, J., Martini, C. M., & Metzger, B. M. (Eds.). (2014).\nThe Greek New Testament (5th ed.). Deutsche Bibelgesellschaft.\nBaldwin, C. S. (2010). Factor analysis: A new method for classifying New Testament Greek\nmanuscripts. Andrews University Seminary Studies, 48(1), 29-53.\nBarbrook, A. C., Howe, C. J., Blake, N., & Robinson, P. (1998). The phylogeny of The\nCanterbury Tales. Nature, 394, 839. https://doi.org/10.1038/29667\nBouckaert, R., Vaughan, T. G., Barido-Sottani, J., Duchêne, S., Fourment, M., Gavryushkina,\nA., Heled, J., Jones, G., Kühnert, D., De Maio, N., Matschiner, M., Mendes, F. K.,\nMüller, N. F., Ogilvie, H. A., du Plessis, L., Popinga, A., Rambaut, A., Rasmussen, D.,\nSiveroni, I., … Drummond, A. J. (2019). BEAST 2.5: An advanced software platform\nfor Bayesian evolutionary analysis. PLOS Computational Biology, 15(4), 1-28. https:\n//doi.org/10.1371/journal.pcbi.1006650\nCarlson, S. C. (2015). The text of Galatians and its history. Mohr Siebeck. https://doi.org/\n10.1628/978-3-16-153324-2\nEdmondson, A. C. (2019). An analysis of the coherence-based genealogical method using\nphylogenetics. University of Birmingham. http://etheses.bham.ac.uk/id/eprint/9150\nFarris, J. S. (1988). Hennig86, ver. 1.5. Program and documentation. James S. Farris.\nFelsenstein, J. (2004). Inferring phylogenies. Sinauer Associates.\nFinney, T. J. (2018). How to discover textual groups. Digital Studies/Le Champ Numérique,\n8. https://doi.org/10.16995/dscn.291\nFischer, F. (2020). Representing the critical text. In P. Roelli (Ed.), Handbook of stemmatology:\nHistory, methodology, digital approaches (pp. 405-427). De Gruyter.",
+   "margin_text": ""
+  },
+  {
+   "page": 9,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 24381,
+   "char_end": 27868,
+   "text": "Goloboff, P. A., & Catalano, S. A. (2016). TNT, version 1.5, including a full implementation\nof phylogenetic morphometrics. Cladistics, 32(3), 221-238. https://doi.org/10.1111/cla.\n12160\nHarris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau,\nD., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., van\nKerkwijk, M. H., Brett, M., Haldane, A., del Río, J. F., Wiebe, M., Peterson, P., …\nOliphant, T. E. (2020). Array programming with NumPy. Nature, 585, 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nHyytiäinen, P. (2021). The changing text of Acts: A phylogenetic approach. TC: A Journal of\nBiblical Textual Criticism, 26, 1-28.\nIde, N. M., & Sperberg-McQueen, C. M. (1995). The TEI: History, goals and future. Computers\nand the Humanities, 29(1), 5-15. https://doi.org/10.1007/978-94-011-0325-1_2\nMaddison, D. R., Swofford, D. L., & Maddison, W. P. (1997). NEXUS: An extensible file\nformat for systematic information. Systematic Biology, 46(4), 590-621. https://doi.org/\n10.1093/sysbio/46.4.590\nMcCollum, J. (2019). Biclustering readings and manuscripts via non-negative matrix factorization, with application to the text of Jude. Andrews University Seminary Studies, 57(1),\n61-89.\nMcKinney, W. (2010). Data structures for statistical computing in Python. In S. van der Walt\n& J. Millman (Eds.), Proceedings of the 9th Python in Science Conference (pp. 56-61).\nhttps://doi.org/10.25080/Majora-92bf1922-00a\nMinh, B. Q., Schmidt, H. A., Chernomor, O., Schrempf, D., Woodhams, M. D., von Haeseler,\nA., & Lanfear, R. (2020). IQ-TREE 2: New models and efficient methods for phylogenetic\ninference in the genomic era. Molecular Biology and Evolution, 37(5), 1530-1534. https:\n//doi.org/10.1093/molbev/msaa015\nPedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M.,\nPrettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D.,\nBrucher, M., Perrot, M., & Duchesnay, É. (2011). Scikit-learn: Machine learning in Python.\nJournal of Machine Learning Research, 12(85), 2825-2830.\nRobinson, P., & O’Hara, R. J. (1992). Report on the Textual Criticism Challenge 1991. Bryn\nMawr Classical Review, 3(4), 331-337.\nRonquist, F., Teslenko, M., van der Mark, P., Ayres, D. L., Darling, A., Höhna, S., Larget, B.,\nLiu, L., Suchard, M. A., & Huelsenbeck, J. P. (2012). MRBAYES 3.2: Efficient Bayesian\nphylogenetic inference and model selection across a large model space. Systematic Biology,\n61(3), 539-542. https://doi.org/10.1093/sysbio/sys029\nSalemans, B. J. P. (2000). Building stemmas with the computer in a cladistic, neo-Lachmannian,\nway: The case of fourteen text versions of Lanseloet van Denemerken. Katholieke Universiteit Nijmegen. https://hdl.handle.net/2066/147058\nSpencer, M., Wachtel, K., & Howe, C. J. (2002). The Greek Vorlage of the Syra Harclensis:\nA comparative study on method in exploring textual genealogy. TC: A Journal of Biblical\nTextual Criticism, 7. http://jbtc.org/v07/SWH2002/index.html\nSpencer, M., Wachtel, K., & Howe, C. J. (2004). Representing multiple pathways of textual flow\nin the Greek manuscripts of the Letter of James using reduced median networks. Computers\nand the Humanities, 38, 1-14. https://doi.org/10.1023/B:CHUM.0000009290.14571.59\nStamatakis, A. (2014). RAxML version 8: A tool for phylogenetic analysis and postanalysis of large phylogenies. Bioinformatics, 30(9), 1312-1313. https://doi.org/10.\n1093/bioinformatics/btu033",
+   "margin_text": ""
+  },
+  {
+   "page": 10,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 27870,
+   "char_end": 28971,
+   "text": "Swofford, D. L. (2003). PAUP*: Phylogenetic analysis using parsimony (*and other methods).\nVersion 4. Sinauer Associates.\nTEI Consortium. (2022). TEI P5: Guidelines for electronic text encoding and interchange:\nCritical apparatus [v.4.4.0]. https://www.tei-c.org/release/doc/tei-p5-doc/en/html/TC.\nhtml.\nThe pandas development team. (2020). Pandas-dev/pandas: pandas. Zenodo. https:\n//doi.org/10.5281/zenodo.3509134\nThorpe, J. C. (2002). Multivariate statistical analysis for manuscript classification. TC: A\nJournal of Biblical Textual Criticism, 7. http://jbtc.org/v07/Thorpe2002.html\nTurnbull, R. (2020). The textual history of Codex Sinaiticus Arabicus and its family. Ridley\nCollege.\nWillker, W. (2008). Principal component analysis of manuscripts of the Gospel of John.\nhttp://www.willker.de/wie/TCG/PCA/index.html\nZitnik, M., & Zupan, B. (2012). NIMFA: A Python library for nonnegative matrix factorization.\nJournal of Machine Learning Research, 13, 849-853.\n\nMcCollum, & Turnbull. (2022). teiphy: A Python Package for Converting TEI XML Collations to NEXUS and Other Formats. Journal of Open10",
+   "margin_text": ""
+  }
+ ]
+}

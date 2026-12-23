@@ -1,0 +1,145 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P050",
+ "doi": "10.21105/joss.07024",
+ "title": "densify: An R package to reduce empty cells in data frames of typological linguistic data",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.07024.pdf",
+ "pdf_sha256": "613043379cbde26aa93710325a2b212817aaae635b5937c5acaa439762e12ea9",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 534,
+   "doc_offset": 534,
+   "heading_end": 541,
+   "bbox": [
+    166.9,
+    304.4,
+    223.2,
+    318.3
+   ],
+   "section_end": 1308
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1308,
+   "doc_offset": 1308,
+   "heading_end": 1325,
+   "bbox": [
+    166.9,
+    456.3,
+    283.6,
+    470.2
+   ],
+   "section_end": 3994
+  },
+  {
+   "heading": "Usage",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 708,
+   "doc_offset": 3994,
+   "heading_end": 3999,
+   "bbox": [
+    166.9,
+    222.0,
+    203.9,
+    235.9
+   ],
+   "section_end": 6137
+  },
+  {
+   "heading": "Conclusions",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2851,
+   "doc_offset": 6137,
+   "heading_end": 6148,
+   "bbox": [
+    166.9,
+    577.6,
+    237.1,
+    591.5
+   ],
+   "section_end": 6574
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3288,
+   "doc_offset": 6574,
+   "heading_end": 6590,
+   "bbox": [
+    166.9,
+    699.6,
+    281.3,
+    713.5
+   ],
+   "section_end": 6653
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6653,
+   "heading_end": 6663,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 8558
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3284,
+   "text": "densify: An R package to reduce empty cells in data\nframes of typological linguistic data\nAnna Graff 1,2,3¶, Marc Lischka 4, Taras Zakharko 1,3, Reinhard\nFurrer 3,4, and Balthasar Bickel 1,3\n\n1 University of Zurich, Department of Comparative Language Science 2 University of Zurich,\nDepartment of Evolutionary Biology and Environmental Studies 3 University of Zurich, Center for the\nInterdisciplinary Study of Language Evolution 4 University of Zurich, Department of Mathematical\nModeling and Machine Learning ¶ Corresponding author\n\nSummary\nThe R package densify provides a procedure to prune input data frames containing empty\ncells (or cells with values {?} or {NA}) to denser sub-matrices with fewer empty cells. The\npruning process trades off a series of variably weighted concerns, including data retention,\ncoding density (proportion of non-empty cells) and taxonomic diversity of rows (representing for\nexample phylogenetic relations). Users can adapt the relative weights given to these concerns\nthrough various parameters so that the densification process best fits their needs. As such, the\nsoftware is useful for several purposes, including the densification of sparse input matrices and\nthe subsampling of large input matrices according to a procedure that is sensitive to taxonomic\nstructure.\n\nStatement of Need\nLinguistic typological data is increasingly available in large-scale databases, and many analyses\nthat aim at exploring diversity or testing hypotheses rely on such databases. Some of these\nresources have information for nearly all features (sometimes also called characters, parameters\nor variables) across nearly all languages in the database (i.e. they have complete or nearcomplete coding density), but the dataframe may be too large for certain computationally\nintensive analyses (e.g., PHOIBLE (Moran & McCloy, 2019), Grambank (Skirgård et al., 2023)).\nOther databases (e.g., WALS (Dryer & Haspelmath, 2013), AUTOTYP (Bickel et al., 2023),\nLexibank (List et al., 2023)) exhibit features that are coded for different sets of languages,\nresulting in sparse language-feature matrices. Combining data from various databases via\nlanguage identifiers like glottocodes (Hammarström et al., 2024) usually increases sparsity\nbecause the language samples do not match.\nWhen datasets are too large or too sparse for computational applications, it can thus be\nnecessary to generate and subsequently operate on a subset of the data represented in a\nsmaller and denser matrix. Thereby, researchers might be particularly interested in maintaining\ntaxonomic diversity in the languages represented, preferentially removing languages belonging\nto clades represented by many other languages in the sample and penalizing the removal of\nlanguage isolates or languages which represent small language families.\nWhile certain packages exist to generate sub-matrices from varying input matrices according\nto principled criteria (e.g., admmDensestSubmatrix (Ames & Bombina, 2019), which identifies\nthe densest sub-matrix of an input graph of a specified size; or FSelector (Romanski et al.,\n2023) and varrank (Kratzer & Furrer, 2022), which perform attribute subset selection based\non various tests and entropy measures to identify the most relevant attributes of a data input),",
+   "margin_text": "DOI: 10.21105/joss.07024\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Øystein Sørensen\nReviewers:\n• @elenlefoll\n• @yjunechoe\n• @stefanocoretta\n\nSubmitted: 05 June 2024\nPublished: 06 September 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3286,
+   "char_end": 6651,
+   "text": "densify adds sensitivity to taxonomic structure and generally more flexibility in parameter\nsettings for the user. The algorithm focuses both on the removal of rows and columns and\ndoes not require the size of the sub-matrix to be specified a priori.\nThe software therefore addresses recurring problems researchers face when working with\ntypological linguistic data, and it was primarily designed to handle such data frames (with\nrows representing languages and columns representing typological features). However, it will\nrun on any data frame with rows representing any entities with or without taxonomic structure\nand columns representing variables. It may thus be of use for other applications as well.\n\nUsage\n\nThe package densify provides the data from The World Atlas of Language Structures (WALS)\n(Dryer & Haspelmath, 2013) and the language taxonomy provided by Glottolog v. 5.0\n(Hammarström et al., 2024) as example data. The accompanying package vignette features a\ndetailed demonstration of the utility and flexibility of densify to subsample an input matrix\naccording to varying needs, using this data.\nInput data must be prepared in a dataframe with rows representing taxa or observations with\ntaxon names specified in a dedicated column, and columns representing variables with variable\nnames as column names. Cells that are empty or contain non-applicable or question mark entries\nmust be coded as NA. If densification should be sensitive to taxonomic structure, a taxonomy\nmust be provided as (i) a phylo object (cf. Paradis & Schliep, 2019), (ii) as an adjacency\ntable (i.e. a data frame containing columns id and parent_id, with each row encoding one\nparent-child relationship), or (iii) by the glottolog_languoids dataframe provided by the\npackage. Every taxon in the input data frame must be included in the taxonomy (as a tip or\nnode).\nIterative pruning of the input matrix is performed by the densify() function, which can\nbe modulated by several parameters (described in detail in the function documentation and\nthe vignette). It returns a specially formatted tibble (a densify_result object), which\ndescribes the result of each densification step alongside some summary statistics. The function\nrank_results() ranks the densify results accoring to a specifiable, subjectively useful scoring\nfunction that recruits these summary statistics. The optimal sub-matrix according to the scoring\nfunction receives rank 1 and can be directly retrieved by the function prune(). visualize(),\nan alias of plot(), visually compares the quality scores between different pruning steps. The\ndefault scoring function used by rank_results(), prune() and visualize() maximizes the\nproduct of the number of available data points and the overall coding density, but it can be\nadjusted to include other measures and trade off their relative weight.\n\nConclusions\nThe R package densify provides users with a flexible and explicit method to generate submatrices from an input matrix in a mathematically principled way. The package documents\ncase examples using a standard sparse linguistic dataset (WALS) and the standard linguistic\ntaxonomy provided by Glottolog.\nExamples and further usage details for this software are found in the vignette hosted in the\nsoftware repository on GitHub.\n\nAcknowledgements\nThe authors declare that there are no conflicts of interest.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6653,
+   "char_end": 8558,
+   "text": "References\n\nAmes, B., & Bombina, P. (2019). admmDensestSubmatrix: Alternating direction method\nof multipliers to solve dense dubmatrix problem. https://doi.org/10.32614/cran.package.\nadmmdensestsubmatrix\nBickel, B., Nichols, J., Zakharko, T., Witzlack-Makarevich, A., Hildebrandt, K., Rießler, M.,\nBierkandt, L., Zúñiga, F., & Lowe, J. B. (2023). The AUTOTYP database (v1.1.1).\nhttps://doi.org/10.5281/zenodo.7976754\nDryer, M. S., & Haspelmath, M. (Eds.). (2013). WALS online (v2020.3) [Data set]. Zenodo.\nhttps://doi.org/10.5281/zenodo.7385533\nHammarström, H., Forkel, R., Haspelmath, M., & Bank, S. (2024). Glottolog/glottolog:\nGlottolog database 5.0 (Version v5.0) [Data set]. Zenodo. https://doi.org/10.5281/\nzenodo.10804357\nKratzer, G., & Furrer, R. (2022). Varrank: Heuristics tools based on mutual information for\nvariable ranking. https://doi.org/10.32614/cran.package.varrank\nList, J.-M., Forkel, R., Greenhill, S. J., Rzymski, C., Englisch, J., & Gray, R. D. (2023). Lexibank\nanalysed (Version v1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.7836668\nMoran, S., & McCloy, D. (2019). cldf-datasets/phoible: PHOIBLE 2.0.1 as CLDF dataset\n(Version v2.0.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.2677911\nParadis, E., & Schliep, K. (2019). Ape 5.0: An environment for modern phylogenetics\nand evolutionary analyses in R. Bioinformatics, 35, 526-528. https://doi.org/10.1093/\nbioinformatics/bty633\nRomanski, P., Kotthoff, L., & Schratz, P. (2023). FSelector: Selecting attributes. https:\n//doi.org/10.32614/cran.package.fselector\nSkirgård, H., Haynie, H. J., Hammarström, H., Blasi, D. E., Collins, J., Latarche, J., Lesage,\nJ., Weber, T., Witzlack-Makarevich, A., Dunn, M., Reesink, G., Singer, R., Bowern, C.,\nEpps, P., Hill, J., Vesakoski, O., Abbas, N. K., Ananth, S., Auer, D., … Gray, R. D. (2023).\nGrambank v1.0 (Version v1.0). Zenodo. https://doi.org/10.5281/zenodo.7740140",
+   "margin_text": ""
+  }
+ ]
+}

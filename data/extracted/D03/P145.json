@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P145",
+ "doi": "10.21105/joss.02644",
+ "title": "GENRE (GPU Elastic-Net REgression): A CUDA-Accelerated Package for Massively Parallel Linear Regression with Elastic-Net Regularization",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.02644.pdf",
+ "pdf_sha256": "87ee12b3d18d4444e968ef64fd91a248391c840ec7cd0288ec354a5afb85fb12",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 198,
+   "doc_offset": 198,
+   "heading_end": 205,
+   "bbox": [
+    166.9,
+    280.3,
+    228.2,
+    294.6
+   ],
+   "section_end": 3437
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 230,
+   "doc_offset": 3437,
+   "heading_end": 3454,
+   "bbox": [
+    166.9,
+    160.3,
+    293.0,
+    174.6
+   ],
+   "section_end": 7911
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 215,
+   "doc_offset": 7911,
+   "heading_end": 7927,
+   "bbox": [
+    166.9,
+    160.5,
+    291.7,
+    174.8
+   ],
+   "section_end": 8031
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 335,
+   "doc_offset": 8031,
+   "heading_end": 8041,
+   "bbox": [
+    166.9,
+    240.7,
+    237.6,
+    255.1
+   ],
+   "section_end": 10457
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3205,
+   "text": "GENRE (GPU Elastic-Net REgression): A\nCUDA-Accelerated Package for Massively Parallel Linear\nRegression with Elastic-Net Regularization\n\nChristopher Khan1 and Brett Byram1\n\n1 Vanderbilt University\n\nSummary\n\nGENRE (GPU Elastic-Net REgression) is a package that allows for many instances of linear\nregression with elastic-net regularization to be processed in parallel on a GPU by using the\nC programming language and NVIDIA’s (NVIDIA Corporation, Santa Clara, CA, USA) Compute Unified Device Architecture (CUDA) parallel programming framework. Linear regression\nwith elastic-net regularization (Zou & Hastie, 2005) is a widely utilized tool when performing\nmodel-based analyses. The basis of this method is that it allows for a combination of L1-\nregularization and L2-regularization to be applied to a given regression problem. Therefore,\nfeature selection and coefficient shrinkage are performed while still allowing for the presence of\ngroups of correlated features. The process of performing these model fits can be computationally expensive, and one of the fastest packages that is currently available is glmnet (Friedman,\nHastie, & Tibshirani, 2010; Hastie & Qian, 2014; Qian, Hastie, Tibshirani, & Simon, 2013).\nThis package provides highly efficient Fortran implementations of several different types of\nregression. In the case of its implementation of linear regression with elastic-net regularization,\nthe objective function shown in (eq. 1) is minimized.\n\n0\n1 (\n)\n2\n1 ∑N\n∑P\n(1 − α) ∥β∥2\nβ^ = argmin\n@ y −\nX β A + λ α ∥β∥ +\n2\n(1)\n2N\ni\nij j\n1\n2\nβ\ni=1\nj=1\n\nTo minimize this objective function, cyclic coordinate descent is utilized as the optimization\nalgorithm. This algorithm consists of minimizing the objective function with respect to one\nmodel coefficient at a time. Cycling through all of the coefficients results in one iteration, and\nthis process continues until specified convergence criteria are satisfied. As previously stated,\nglmnet is highly efficient for single model fits, but performing thousands of these fits will\nstill require significant computational time due to each one being executed in a serial fashion\non a CPU. However, by using GENRE to perform massively parallel processing on a GPU, a\nsignificant speedup can potentially be achieved. This is due to the fact that modern GPUs\nconsist of thousands of computational cores that can be utilized. Moreover, although the\nprocessing in GENRE is performed using the C programming language and CUDA, a MEXinterface is included to allow for this code to be called within the MATLAB (The MathWorks,\nInc., Natick, MA, USA) programming language for convenience. This also means that with\nmodification, the MEX-interface can be replaced with another interface if it is desired to call\nthe C/CUDA code in another language, or the C/CUDA code can be utilized without an\ninterface. Note that other packages have been developed that can utilize GPUs for linear\nregression with elastic-net regularization, such as H2O4GPU (“H2O4GPU,” 2020). However,\nfor this application, these packages typically focus on performing parallel computations on the\nGPU for one model fit at a time in order to achieve acceleration when compared to a serial",
+   "margin_text": "DOI: 10.21105/joss.02644\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Stefan Pfenninger\nReviewers:\n• @marouenbg\n• @krystophny\n\nSubmitted: 10 July 2020\nPublished: 10 October 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3207,
+   "char_end": 7694,
+   "text": "CPU implementation. For GENRE, the computations for a single model fit are not parallelized\non the GPU. Instead, many model fits on the GPU are executed in parallel, where each model\nfit is performed by one computational thread.\n\nStatement of Need\n\nThe core motivation for developing GENRE was that many of the available packages for performing linear regression with elastic-net regularization focus on achieving high performance\nin terms of computational time or resource consumption for single model fits. However, they\noften do not address the case in which there is a need to perform many model fits in parallel.\nFor example, the research project that laid the foundation for GENRE involved performing\nultrasound image reconstruction using an algorithm called Aperture Domain Model Image REconstruction (ADMIRE) (Byram, Dei, Tierney, & Dumont, 2015; Byram & Jakovljevic, 2014;\nDei & Byram, 2017). This algorithm is computationally expensive due to the fact that in one\nstage, it requires thousands of instances of linear regression with elastic-net regularization to\nbe performed in order to fit models of ultrasound data. When this algorithm was implemented\non a CPU, it typically required an amount of time that was on the scale of minutes to reconstruct one ultrasound image. The primary bottleneck was performing all of the required model\nfits due to the fact that a custom C implementation of cyclic coordinate descent was used to\ncompute each fit serially. However, a GPU implementation of the algorithm was developed,\nand this implementation provided a speedup of over two orders of magnitude, which allowed\nfor multiple ultrasound images to be reconstructed per second. For example, on a computer\ncontaining dual Intel (Intel Corporation, Santa Clara, CA) Xeon Silver 4114 CPUs @ 2.20 GHz\nwith 10 cores each along with an NVIDIA GeForce GTX 1080 Ti GPU and an NVIDIA GeForce\nRTX 2080 Ti GPU, the CPU implementation of ADMIRE had an average processing time of\n94.326 ± 0.437 seconds for one frame of ultrasound channel data while the GPU implementation had an average processing time of 0.436 ± 0.001 seconds. The average processing time\nwas obtained for each case by taking the average of 10 runs for the same dataset, and timing\nwas performed using MATLAB’s built-in timing capabilities. The 2080 Ti GPU was used to\nperform GPU processing, and the number of processing threads was set to 1 for the CPU\nimplementation. The main contributor to this speedup was the fact that the model fits were\nperformed in parallel on the GPU. For this particular case, 152,832 model fits were performed.\nNote that double precision was used for the CPU implementation while single precision was\nutilized for the GPU implementation due to the fact there is typically a performance penalty\nwhen using double precision on a GPU. Moreover, for the CPU implementation, MATLAB was\nused, and a MEX-file was used to call the C implementation of cyclic coordinate descent for\nthe model fitting stage. In addition, note that one additional optimization when performing\nthe model fits on the GPU in the case of ADMIRE is that groups of model fits can use the\nsame model matrix, which allows for improved coalesced memory access and GPU memory\nbandwidth use. This particular optimization is not used by GENRE.\nAside from this application, there are a number of other applications that can potentially\nbenefit from having the ability to perform model fits in a massively parallel fashion, which is\nwhy the code was developed into a package. For example, linear regression with elastic-net\nregularization has been applied to the field of genomics in order to develop predictive models\nthat utilize genetic markers (Ogutu, Schulz-Streeck, & Piepho, 2012; Waldmann, Mészáros,\nGredler, Fuerst, & Sölkner, 2013). In addition, like ADMIRE, there are a variety of other\nsignal processing applications. For example, this regression method has been used to create\nmodels of functional magnetic resonance imaging data in order to predict the mental states\nof subjects and provide insight into neural activity (Carroll, Cecchi, Rish, Garg, & Rao, 2009).\nMoreover, another signal processing example is that linear regression models with elastic-net\nregularization have been used in combination with hidden Markov random field segmentation\nto perform computed tomography estimation for the purposes of magnetic resonance imagingbased attenuation correction for positron emission tomography/magnetic resonance imaging",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7696,
+   "char_end": 10457,
+   "text": "(Chen et al., 2014). Now, through the use of GENRE, it is possible to reduce the amount\nof processing time that is required in each of the aforementioned examples by computing the\nmodels in parallel for each case.\n\nAcknowledgements\n\nThis work was supported by NIH grants R01EB020040 and S10OD016216-01 and NAVSEA\ngrant N0002419C4302.\n\nReferences\n\nByram, B., Dei, K., Tierney, J., & Dumont, D. (2015). A model and regularization scheme\nfor ultrasonic beamforming clutter reduction. IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control, 62(11), 1913-1927. doi:10.1109/tuffc.2015.007004\nByram, B., & Jakovljevic, M. (2014). Ultrasonic multipath and beamforming clutter reduction:\nA chirp model approach. IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency\nControl, 61(3), 428-440. doi:10.1109/tuffc.2014.2928\nCarroll, M., Cecchi, G., Rish, I., Garg, R., & Rao, A. (2009). Prediction and interpretation\nof distributed neural activity with sparse models. NeuroImage, 44(1), 112-122. doi:10.\n1016/j.neuroimage.2008.08.020\nChen, Y., Juttukonda, M., Lee, Y., Su, Y., Espinoza, F., Lin, W., Shen, D., et al. (2014).\nMRI based attenuation correction for pet/mri via mrf segmentation and sparse regression\nestimated ct. 2014 IEEE 11th International Symposium on Biomedical Imaging (ISBI).\ndoi:10.1109/isbi.2014.6868131\nDei, K., & Byram, B. (2017). The impact of model-based clutter suppression on cluttered,\naberrated wavefronts. IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency\nControl, 64(10), 1450-1464. doi:10.1109/tuffc.2017.2729944\nFriedman, J., Hastie, T., & Tibshirani, R. (2010). Regularization paths for generalized linear\nmodels via coordinate descent. Journal of Statistical Software, 33(1). doi:10.18637/jss.\nv033.i01\nH2O4GPU. (2020). Retrieved from https://github.com/h2oai/h2o4gpu\nHastie, T., & Qian, J. (2014). Glmnet vignette. Retrieved from http://www.web.stanford.\nedu/~hastie/Papers/Glmnet_Vignette.pdf\nOgutu, J. O., Schulz-Streeck, T., & Piepho, H. P. (2012). Genomic selection using regularized\nlinear regression models: Ridge regression, lasso, elastic net and their extensions. BMC\nProceedings, 6(S2). doi:10.1186/1753-6561-6-s2-s10\nQian, J., Hastie, T., Tibshirani, R., & Simon, N. (2013). Glmnet for matlab. Retrieved from\nhttp://www.stanford.edu/~hastie/glmnet_matlab/\nWaldmann, P., Mészáros, G., Gredler, B., Fuerst, C., & Sölkner, J. (2013). Evaluation of\nthe lasso and the elastic net in genome-wide association studies. Frontiers in Genetics, 4.\ndoi:10.3389/fgene.2013.00270\nZou, H., & Hastie, T. (2005). Regularization and variable selection via the elastic net.\nJournal of the Royal Statistical Society: Series B (Statistical Methodology), 67(2), 301-\n320. doi:10.1111/j.1467-9868.2005.00503.x",
+   "margin_text": ""
+  }
+ ]
+}

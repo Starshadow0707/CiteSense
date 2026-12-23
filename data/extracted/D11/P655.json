@@ -1,0 +1,247 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P655",
+ "doi": "10.21105/joss.07571",
+ "title": "fortran-src: Fortran static analysis infrastructure",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.07571.pdf",
+ "pdf_sha256": "e86d97c7a773ff653c61471c78c292ccb05a1b5c9dfb5fc6932125ee3ee8e2a7",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 458,
+   "doc_offset": 458,
+   "heading_end": 465,
+   "bbox": [
+    166.9,
+    284.8,
+    223.2,
+    298.6
+   ],
+   "section_end": 950
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 950,
+   "doc_offset": 950,
+   "heading_end": 967,
+   "bbox": [
+    166.9,
+    400.0,
+    279.9,
+    413.9
+   ],
+   "section_end": 2761
+  },
+  {
+   "heading": "Related software",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 2761,
+   "doc_offset": 2761,
+   "heading_end": 2777,
+   "bbox": [
+    166.9,
+    691.7,
+    250.5,
+    703.3
+   ],
+   "section_end": 3635
+  },
+  {
+   "heading": "Functionality in brief",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 593,
+   "doc_offset": 3635,
+   "heading_end": 3657,
+   "bbox": [
+    166.9,
+    222.0,
+    291.1,
+    235.9
+   ],
+   "section_end": 4643
+  },
+  {
+   "heading": "Work building on fortran-src",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1601,
+   "doc_offset": 4643,
+   "heading_end": 4671,
+   "bbox": [
+    166.9,
+    529.8,
+    338.2,
+    543.7
+   ],
+   "section_end": 4673
+  },
+  {
+   "heading": "CamFort",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1631,
+   "doc_offset": 4673,
+   "heading_end": 4680,
+   "bbox": [
+    166.9,
+    557.4,
+    211.0,
+    569.0
+   ],
+   "section_end": 6813
+  },
+  {
+   "heading": "fortran-vars memory model library",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1035,
+   "doc_offset": 6813,
+   "heading_end": 6846,
+   "bbox": [
+    166.9,
+    272.4,
+    337.1,
+    284.0
+   ],
+   "section_end": 7557
+  },
+  {
+   "heading": "Nonstandard INTEGER refactoring",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1779,
+   "doc_offset": 7557,
+   "heading_end": 7588,
+   "bbox": [
+    166.9,
+    402.4,
+    345.6,
+    414.0
+   ],
+   "section_end": 8463
+  },
+  {
+   "heading": "Project maintenance and documentation",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2685,
+   "doc_offset": 8463,
+   "heading_end": 8500,
+   "bbox": [
+    166.9,
+    565.7,
+    412.2,
+    579.6
+   ],
+   "section_end": 8894
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 3116,
+   "doc_offset": 8894,
+   "heading_end": 8910,
+   "bbox": [
+    166.9,
+    669.7,
+    281.3,
+    683.6
+   ],
+   "section_end": 9967
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 616,
+   "doc_offset": 9967,
+   "heading_end": 9977,
+   "bbox": [
+    166.9,
+    334.8,
+    231.8,
+    348.7
+   ],
+   "section_end": 12423
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3040,
+   "text": "fortran-src: Fortran static analysis infrastructure\nMistral Contrastin 1,2, Raoul Hidalgo Charman 3, Matthew Danish 4,\nBenjamin Orchard 5, Dominic Orchard 5,6, Andrew Rice 1, and Jason\nXu 3\n\n1 Department of Computer Science and Technology, University of Cambridge, UK 2 Meta, London, UK\n3 Bloomberg, US 4 Utrecht University, Netherlands 5 School of Computing, University of Kent, UK 6\nInstitute of Computing for Climate Science, University of Cambridge, UK\n\nSummary\nfortran-src is an open-source Haskell library and command-line application for the lexing,\nparsing, and static analysis of Fortran source code. It provides an interface to build other\ntools, e.g., for static analysis, automated refactoring, verification, and compilation. The library\nsupports FORTRAN 66, FORTRAN 77, Fortran 90, Fortran 95, some legacy extensions, and\npartially Fortran 2003. The library has been deployed in several language tool projects in\nacademia and industry.\n\nStatement of need\n\nAs one of the oldest surviving programming languages (Backus, 1978), Fortran underpins a vast\namount of software; Fortran is not only a mainstay of legacy software, but is also used to write\nnew software. Fortran remains a popular language in the international scientific community;\nVanderbauwhede (2022) reports data from 2016 on the UK’s Archer supercomputer, showing\nthe vast majority of use being Fortran code. Fortran is particularly notable for its prevalence in\nearth sciences, e.g., for implementing climate models that inform international policy decisions\n(Méndez et al., 2014). In 2024, Fortran re-entered the Top 10 programming languages in the\nTIOBE Index, showing its enduring popularity. The continued use of Fortran, particularly in\nscientific contexts, was the catalyst for this software package.\nA challenge in writing language tools for Fortran is its long history. There have been several\nmajor language standards (FORTRAN I-IV, FORTRAN 66 and 77, Fortran 90, 95, 2003, 2008,\netc.) Newer standards often deprecate features that are known to be a ready source of errors,\nor difficult to specify or understand. However, compilers often support an amalgam of features\nacross standards (Urma et al., 2014), enabling developers to keep using deprecated features\nand mix language standards. This complicates the development of new tools for manipulating\nFortran source code; one must tame the weight of decades of language evolution.\nOur package, fortran-src, provides an open-source unified core for statically analysing Fortran\ncode across language standards, with a focus on legacy code over cutting-edge modern Fortran.\nIt is both a standalone tool and a library, providing a suite of standard static analyses as a\nbasis for further programming language tools and systems.\n\nRelated software\nA variety of other tools exist for analysing Fortran, but most are commercial and closed\nsource, e.g., plusFORT1 (which includes the SPAG refactoring tool), the SimCon fpt tool2\n\n1https://polyhedron.com/?product=plusfort\n2http://simconglobal.com/fpt_summary.html",
+   "margin_text": "DOI: 10.21105/joss.07571\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Daniel S. Katz\nReviewers:\n• @fzhao70\n• @filippi\n• @tclune\n\nSubmitted: 26 September 2024\nPublished: 07 February 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3042,
+   "char_end": 5776,
+   "text": "(which includes further verification features like dimensional analysis), and Forcheck3. General\ncommercial static analysis tools, like Coverity4 and Understand5, can also handle Fortran.\nPhotran6 is an open-source plugin for refactoring in Eclipse, but does not provide more general\nstatic analysis facilities. More recent work has developed open-source tools for refactoring\nFortran (Vanderbauwhede, 2022): RefactorF4Acc7 is an open-source tool for upgrading\nFORTRAN 77 code to Fortran 95.\nNo comprehensive lexing, parsing, and analysis library was available from which to build new\ntools.\n\nFunctionality in brief\n\n• Lexing (of both fixed and free form code) and parsing of Fortran to an expressive unified\nAbstract Syntax Tree;\n• Static analyses, e.g., general data flow analysis including:\n- Reaching definitions;\n- Def-use/use-def;\n- Constant evaluation;\n- Constant propagation;\n- Live variable analysis;\n- Induction variable analysis.\n• Type checking;\n• Module graph analysis;\n• Pretty printing;\n• “Reprinting” (patching sections of source code without removing secondary notation\nsuch as comments);\n• Exporting to JSON.\nfortran-src is primarily a Haskell library but it also packages a command-line tool. By exporting\nparsed code to JSON, the parsing and analyses that fortran-src provides may be utilized by\nnon-Haskell tools.\nFunctionality and example usage of the tool and library is described in detail on the fortran-src\nwiki. A demonstration of fortran-src for static analysis is provided by a small demo tool which\ndetects if an allocatable array is used before it has been allocated.8\n\nWork building on fortran-src\n\nCamFort\nThe fortran-src package originated in the CamFort project9 whose aim was to (1) develop\npractical tools for scientists to help reduce the accidental complexity of models through evolving\na code base, and (2) provide tools for automatically verifying properties of code. The work\nresulted in the CamFort tool, of which fortran-src is the core infrastructure.\nCamFort provides automatic refactoring of deprecated or error-prone programming patterns,\nwith the goal of helping to meet core quality requirements, such as maintainability (D. Orchard\n\n3https://codework.com/solutions/developer-tools/forcheck-fortran-analysis/\n4https://www.synopsys.com/software-integrity/static-analysis-tools-sast/coverity.html\n5https://scitools.com/\n6https://projects.eclipse.org/projects/tools.ptp.photran\n7https://github.com/wimvanderbauwhede/RefactorF4Acc\n8https://github.com/camfort/allocate-analysis-example\n9Funded from 2015-18 by the EPSRC under the project title CamFort: Automated evolution and verification of\ncomputational science models https://gow.epsrc.ukri.org/NGBOViewGrant.aspx?GrantRef=EP/M026124/1",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5778,
+   "char_end": 9349,
+   "text": "& Rice, 2013). It can rewrite EQUIVALENCE and COMMON blocks (both of which were\ndeprecated in the Fortran 90 standard) into more modern style.\nCamFort also provides code analysis and lightweight verification tools (Contrastin et al., 2016).\nSource-code annotations (comments) provide specifications of certain aspects of a program’s\nmeaning or behaviour. CamFort can check that code conforms to these specifications (and for\nsome features can suggest places to insert specifications or infer specifications from existing\ncode). Facilities include: units-of-measure typing (Danish et al., 2024; D. Orchard et al.,\n2020; D. A. Orchard et al., 2015), array access patterns (for capturing the shape of stencil\ncomputations) (D. A. Orchard et al., 2017), deductive reasoning via pre- and post-conditions\nin Hoare logic style, and various code safety checks.\nCamFort has been previously deployed at the Met Office, with its analysis tooling run on the\nUnified Model (Walters et al., 2017) to ensure internal code quality standards are met.\n\nfortran-vars memory model library\nfortran-vars is a static analysis library built on top of fortran-src. Many static analysis\nquestions depend on knowing the value and type of expressions. fortran-vars provides an\nAPI to answer this question. It has modules for symbol table construction, constant expression\nevaluation, and type checking. Additionally, fortran-vars provides a memory model to resolve\naliases introduced by equivalence statements, which are very common in legacy Fortran 77\ncode. It is possible to construct such a memory model because variables in Fortran 77 are\nstatically allocated by default. Data flow analysis, such as constant propagation analysis, can\nbe conducted based on memory locations instead of variable names.\n\nNonstandard INTEGER refactoring\nfortran-src has been used to build refactoring tools to help migration and improve the quality\nof large legacy codebases. One example is an effort to fix issues around the use of integers\nwhere logical types are expected. This tool uses the typechecker to find integer expressions\nwhich are then normalised while flagging anything potentially changing behaviour for further\nmanual inspection. These might be situations in which some code is hard to statically analyse\nbut safe, or it may have uncovered an existing bug. The tool uncovered many such bugs in a\nparticular codebase during this effort, including several in the form of the snippet above.\nThis effort, along with a number of others, allowed the team working at Bloomberg (a subset\nof the authors here) to eventually migrate a codebase from a legacy compiler to a modified\nGFortran, with no change in behaviour.\n\nProject maintenance and documentation\nfortran-src may be built and used on Windows, Mac, and Linux systems using a recent version\nof the Glasgow Haskell Compiler. The project includes an expansive test suite covering various\nparsing edge cases and behaviours, which is automatically executed for changes to the project\n(on the above three systems). Bug reports and other contributions are welcomed at the\nfortran-src GitHub page.\n\nAcknowledgements\nThe initial work on the fortran-src infrastructure was funded by an EPSRC grant CamFort:\nAutomated evolution and verification of computational science models (EP/M026124/1),\nfrom 2015-18, and by an EPSRC Impact Acceleration Award and then Knowledge Transfer\nPartnership grant from 2018-19. Orchard is also supported by the generosity of Eric and Wendy\nSchmidt by recommendation of the Schmidt Sciences program, through which he carries on",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9351,
+   "char_end": 12090,
+   "text": "his work supporting scientists through programming languages, tools, and systems as part of\nthe Institute of Computing for Climate Science at the University of Cambridge. Furthermore,\nthis work was supported by a grant from Bloomberg.\nA number of other people have been associated with the project and have contributed to the\ndevelopment of the package over the years (in alphabetical order of surname):\n• Daniel Beer\n• Anthony Burzillo\n• Harry Clarke\n• Aiden Jeffrey\n• Lukasz Kolodziejczyk\n• Vilem-Benjamin Liepelt\n• Darius Makovsky\n• Benjamin Moon\n• Daniel Ruoso\n• Eric Seidel\n• Poppy Singleton-Hoare\n• Jay Torry\n\nReferences\n\nBackus, J. (1978). The history of FORTRAN I, II, and III. SIGPLAN Not., 13(8), 165-180.\nhttps://doi.org/10.1145/960118.808380\nContrastin, M., Danish, M., Orchard, D., & Rice, A. (2016). Lightning talk: Supporting\nsoftware sustainability with lightweight specifications. Proceedings of the Fourth Workshop\non Sustainable Software for Science: Practice and Experiences (WSSSPE4), University of\nManchester, Manchester, UK, September 12-14, 1686.\nDanish, M., Orchard, D., & Rice, A. (2024). Incremental units-of-measure verification. In\nCoRR (Vol. abs/2406.02174). https://doi.org/10.48550/ARXIV.2406.02174\nMéndez, M., Tinetti, F. G., & Overbey, J. L. (2014). Climate models: Challenges for Fortran\ndevelopment tools. 2014 Second International Workshop on Software Engineering for\nHigh Performance Computing in Computational Science and Engineering, 6-12. https:\n//doi.org/10.1109/SE-HPCCSE.2014.7\nOrchard, D. A., Contrastin, M., Danish, M., & Rice, A. C. (2017). Verifying spatial properties\nof array computations. Proc. ACM Program. Lang., 1(OOPSLA), 75:1-75:30. https:\n//doi.org/10.1145/3133899\nOrchard, D. A., Rice, A. C., & Oshmyan, O. (2015). Evolving Fortran types with inferred unitsof-measure. J. Comput. Science, 9, 156-162. https://doi.org/10.1016/j.jocs.2015.04.018\nOrchard, D., Contrastin, M., Danish, M., & Rice, A. (2020). Guiding user annotations for\nunits-of-measure verification. CoRR, abs/2011.06094. https://arxiv.org/abs/2011.06094\nOrchard, D., & Rice, A. (2013). Upgrading Fortran source code using automatic refactoring.\nProceedings of the 2013 ACM Workshop on Refactoring Tools, WRT@SPLASH 2013,\nIndianapolis, IN, USA, October 27, 2013, 29-32. https://doi.org/10.1145/2541348.\n2541356\nUrma, R.-G., Orchard, D., & Mycroft, A. (2014). Programming language evolution workshop\nreport. Proceedings of the 1st Workshop on Programming Language Evolution, 1-3.\nhttps://doi.org/10.1145/2717124.2717125\nVanderbauwhede, W. (2022). Making legacy Fortran code type safe through automated\nprogram transformation. The Journal of Supercomputing, 78(2), 2988-3028. https:\n//doi.org/10.1007/S11227-021-03839-9",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12092,
+   "char_end": 12423,
+   "text": "Walters, D., Boutle, I., Brooks, M., Melvin, T., Stratton, R., Vosper, S., Wells, H., Williams,\nK., Wood, N., Allen, T., & others. (2017). The Met Office unified model global atmosphere\n6.0/6.1 and JULES global land 6.0/6.1 configurations. Geoscientific Model Development,\n10(4), 1487-1520. https://doi.org/10.5194/gmd-10-1487-2017",
+   "margin_text": ""
+  }
+ ]
+}

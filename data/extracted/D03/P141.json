@@ -1,0 +1,97 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P141",
+ "doi": "10.21105/joss.01761",
+ "title": "xrnet: Hierarchical Regularized Regression to Incorporate External Data",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.01761.pdf",
+ "pdf_sha256": "4c0c72bb2ae00591e89b8642718348c23634ee12022c2c3edf061eba56f17935",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 189,
+   "doc_offset": 189,
+   "heading_end": 196,
+   "bbox": [
+    166.9,
+    258.8,
+    228.2,
+    273.1
+   ],
+   "section_end": 6444
+  },
+  {
+   "heading": "Funding and Support",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 739,
+   "doc_offset": 6444,
+   "heading_end": 6463,
+   "bbox": [
+    166.9,
+    335.0,
+    305.1,
+    349.3
+   ],
+   "section_end": 6550
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 845,
+   "doc_offset": 6550,
+   "heading_end": 6560,
+   "bbox": [
+    166.9,
+    403.6,
+    237.6,
+    417.9
+   ],
+   "section_end": 8140
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 160.0,
+   "char_start": 0,
+   "char_end": 3193,
+   "text": "xrnet: Hierarchical Regularized Regression to Incorporate\nExternal Data\n\nGarrett M Weaver1 and Juan Pablo Lewinger1\n\n1 Department of Preventive Medicine, University of Southern California\n\nSummary\n\nRegularized regression is an essential tool for both feature selection and prediction with highdimensional data. A number of R (R Core Team, 2019) packages have been developed to\nfit regularized regression models, including glmnet (Friedman, Hastie, & Tibshirani, 2010),\nbiglasso (Zeng & Breheny, 2017), and ncvreg (Breheny & Huang, 2011). These packages\ncan fit multiple model types including linear, multivariate linear, logistic, and Cox regression\nwith different regularization penalties. The penalties control the complexity of the models\nby shrinking the coefficients toward zero, with the degree of shrinkage controlled by a tuning\nparameter that is typically selected by cross-validation. In addition to shrinkage, penalties like\nthe lasso, elastic-net, SCAD (Fan & Li, 2001), and MCP (Zhang, 2010) also perform feature\nselection by shrinking some coefficients to exactly zero.\nIn statistical genetics and bioinformatics, there has been an increased interest in extending\nregularized regression methods to integrate external data that may be informative for the association of high-dimensional genomic features (i.e., gene expression, methylation, genotypes)\nwith a health-related outcome (i.e., cancer recurrence). Potential sources of external information within these domains include genomic annotations that describe the underlying functions\nof a genomic region, and summary statistics derived from external data sources or previous\nstudies. The primary interest is to exploit the external data to both improve the estimation of\nthe regression coefficients and increase the overall predictive performance of the fitted model.\nThe xrnet R package implements a novel extension of regularized regression that enables the\nintegration of meta-features, a particular type of external data. Meta-features, also known\nas meta-variables or co-data, refer to characteristics of the predictor variables. For example,\nmeta-features of a gene expression variable can be the known function/s of the particular\ngene. Meta-features of a single nucleotide polymorphism (SNP) genotype variable could be\ninformation about whether the SNP is within a regulatory region. Let y be an n-dimensional\noutcome vector, X be a set of p potential predictors measured for the n observations, and Z\nbe a set of q meta-features available for the p predictors. Our model is related to a standard\ntwo-level hierarchical regression model, where the mean effects of the predictors, β, on a\noutcome are assumed to be dependent on the set of meta-features, Z, through a second set\nof regression coefficients, α.\n\ny = Xβ + ϵ\nβ = α 0 1 p + Zα + γ\n\nwhere ϵ and γ are error terms and 1 p denotes a vector of ones of dimension p. As a concrete\nexample, assume that X is a set of gene expression features measured on n subjects and that\nZ is a single meta-feature, Z 1 , consisting of a 0-1 indicator variable for whether each gene in\nX has function “A”. In this simple case, the hierarchical model assumes that the mean effect",
+   "margin_text": "DOI: 10.21105/joss.01761\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Melissa Gymrek\nReviewers:\n• @juanvillada\n• @jsgalan\n\nSubmitted: 08 September 2019\nPublished: 06 December 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3195,
+   "char_end": 5703,
+   "text": "of expression on the outcome among genes with function “A” is α 0 +α 1 and the effect among\ngenes that do not have function “A” is α 0 .\nThe general form of our model extends this two level hierarchy to a high-dimensional setting\nby jointly modeling X and Z in a regularized regression framework that accounts for the\nhierarchical nature of the data. In the case of a continuous outcome, the model can be\nexpressed by the following convex optimization problem.\n\n1\nλ ∑p\nλ ∑q\nmin\njjy − Xβjj2 + 1\njβ − α − ZT αjr + 2\njα js\n2\n2 r\nj\n0 j\ns\nk\nβ;α0;α\nj=1\nk=1\n\nIn the joint minimization above, λ 1 and λ 2 are hyperparameters and r; s = 1(lasso); 2(ridge)\ndetermine the type of regularization at each level. xrnet can also penalize either level with an\nelastic-net penalty as well. Unlike standard regularized regression, the predictor coefficients,\nβ, are not shrunk towards zero, but rather towards α 0 1 p + Zα as λ 1 increases. The third\nterm in the model allows for variable selection of the ‘meta-features’ and can shrink α towards\nzero. To efficiently solve this convex optimization problem for various hyperparameter combinations, the variable substitution γ = β − α 0 I p − Zα is used to re-express the problem. The\nobjective function is then a standard regularized regression where the type of regularization\nand hyperparameter values are variable-specific.\n\n1\nλ ∑p\nλ ∑q\nmin\njjy − Xγ − α X1 + XZα)jj2 + 1\njγ jr + 2\njα js\n2\n0 p\n2 r\nj\ns\nk\nγ;α0;α\nj=1\nk=1\n\nThis package extends the coordinate descent algorithm of Friedman (Friedman et al., 2010)\nto allow for this variable-specific penalization in order to fit the model described above.\nAlong with this extension, xrnet can fit standard regularized regression models and integrates\npopular features from the R packages glmnet and biglasso. Below is a comparison of\nfeatures that are available in xrnet, glmnet, and biglasso. In addition to continuous and\nbinary outcomes, there is active development to extend xrnet to survival outcomes, including\nCox regression and accelerated failure time models.\n\nFeature\nxrnet\nglmnet\nbiglasso\nMatrix types\nDense\nDense\nMemory-mapped\nsupported\n(In-Memory),\n(In-Memory),\nSparse\nSparse\n(In-Memory),\n(In-Memory)\nMemorymapped\nOutcome types\nGaussian,\nGaussian,\nGaussian, Binomial\nsupported\nBinomial\nMultiresponse\nGaussian,\nBinomial, Poisson,\nCox\nFeature-specific\nyes\nyes\nyes\npenalty scaling\nFeature-specific\nyes\nno\nno\npenalty types\nUser controls feature\nyes\nyes\nno\nstandardization\nUser controls\nyes\nyes\nno\ninclusion of intercept",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5705,
+   "char_end": 8140,
+   "text": "Feature\nxrnet\nglmnet\nbiglasso\nBox (upper/lower\nyes\nyes\nno\nconstrains on)\nestimates\nEnhanced feature\nno\nno\nyes\nscreening\nIntegration of\nyes\nno\nno\nexternal data\n\nThe core functionality of the package is written in C++ with integration to R by using the Rcpp\nR package (Eddelbuettel & François, 2011). The Eigen linear algebra library (Guennebaud,\nJacob, & others, 2010) and RcppEigen (Bates & Eddelbuettel, 2013) R package are utilized\nto handle the dense and sparse data structures. Overall, this R package aims to provide a set\nof functions to fit and tune hierarchical regularized regression models and unifies some of the\nbest features from currently available R packages for regularized regression into a single easy\nto use interface.\n\nFunding and Support\n\nThis work is supported by the National Institute of Health (NIH) Grant P01CA196569.\n\nReferences\n\nBates, D., & Eddelbuettel, D. (2013). Fast and elegant numerical linear algebra using the\nRcppEigen package. Journal of Statistical Software, 52(5), 1-24. doi:10.18637/jss.v052.i05\nBreheny, P., & Huang, J. (2011). Coordinate descent algorithms for nonconvex penalized\nregression, with applications to biological feature selection. Annals of Applied Statistics,\n5(1), 232-253. doi:doi:10.1214/10-AOAS388\nEddelbuettel, D., & François, R. (2011). Rcpp: Seamless R and C++ integration. Journal of\nStatistical Software, 40(8), 1-18. doi:10.18637/jss.v040.i08\nFan, J., & Li, R. (2001). Variable selection via nonconcave penalized likelihood and its oracle\nproperties. Journal of the American Statistical Association, 96(456), 1348-1360. doi:10.\n1198/016214501753382273\nFriedman, J., Hastie, T., & Tibshirani, R. (2010). Regularization paths for generalized linear\nmodels via coordinate descent. Journal of Statistical Software, 33(1), 1-22. doi:10.18637/\njss.v033.i01\nGuennebaud, G., Jacob, B., & others. (2010). Eigen v3. http://eigen.tuxfamily.org.\nR Core Team. (2019). R: A language and environment for statistical computing. Vienna,\nAustria: R Foundation for Statistical Computing. Retrieved from https://www.R-project.org/\nZeng, Y., & Breheny, P. (2017). The biglasso package: A memory- and computation-efficient\nsolver for lasso model fitting with big data in R. ArXiv e-prints. Retrieved from https://arxiv.\norg/abs/1701.05936\nZhang, C.-H. (2010). Nearly unbiased variable selection under minimax concave penalty. The\nAnnals of Statistics, 38(2), 894-942. doi:10.1214/09-AOS729",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P665",
+ "doi": "10.21105/jose.00032",
+ "title": "nbgrader: A Tool for Creating and Grading Assignments in the Jupyter Notebook",
+ "pdf_file": "data/pdfs/D12/10.21105.jose.00032.pdf",
+ "pdf_sha256": "6668b7d29b7b52af07836fb3ce98ed6a8da2657e8003137f8ae8c180e935c7e4",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 625,
+   "doc_offset": 625,
+   "heading_end": 632,
+   "bbox": [
+    166.9,
+    358.5,
+    228.2,
+    372.9
+   ],
+   "section_end": 3077
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3077,
+   "heading_end": 3094,
+   "bbox": [
+    166.9,
+    100.2,
+    293.0,
+    114.5
+   ],
+   "section_end": 8114
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 719,
+   "doc_offset": 8114,
+   "heading_end": 8124,
+   "bbox": [
+    166.9,
+    238.2,
+    237.6,
+    252.5
+   ],
+   "section_end": 10129
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 3075,
+   "text": "nbgrader: A Tool for Creating and Grading Assignments\nin the Jupyter Notebook\nProject Jupyter1, Douglas Blank7, David Bourgin1, Alexander Brown8,\nMatthias Bussonnier1, Jonathan Frederic2, Brian Granger3, Thomas L.\nGriffiths1, Jessica Hamrick4, Kyle Kelley9, M Pacer9, Logan Page5,\nFernando Pérez1, Benjamin Ragan-Kelley6, Jordan W. Suchow1, and\nCarol Willing3\n\n1 University of California, Berkeley 2 Google Inc. 3 Cal Poly, San Luis Obispo 4 DeepMind 5\nUniversity of Pretoria 6 Simula Research Laboratory 7 Bryn Mawr College 8 Lafayette College 9\nNetflix, Inc.\n\nNote: Authors on this paper are listed in alphabetical order.\n\nSummary\n\nnbgrader is a flexible tool for creating and grading assignments in the Jupyter Notebook\n(Kluyver et al., 2016). nbgrader allows instructors to create a single, master copy of an\nassignment, including tests and canonical solutions. From the master copy, a student\nversion is generated without the solutions, thus obviating the need to maintain two separate versions. nbgrader also automatically grades submitted assignments by executing the\nnotebooks and storing the results of the tests in a database. After auto-grading, instructors can manually grade free responses and provide partial credit using the formgrader\nJupyter Notebook extension. Finally, instructors can use nbgrader to leave personalized feedback for each student’s submission, including comments as well as detailed error\ninformation.\nnbgrader can also be used with JupyterHub (Jupyter Development Team, 2018), which\nis a centralized, server-based installation that manages user logins and management of\nJupyter Notebook servers. When used with JupyterHub, nbgrader provides additional\nworkflow functionality, covering the entire grading process. After creating an assignment,\ninstructors can distribute it to students, who can then fetch a copy of the assignment\ndirectly through the Jupyter Notebook server interface. Students can submit their completed assignment through the same interface, making it available for instructors. After\nstudents submit their assignments, instructors can collect the assignments with a single\ncommand and use the auto-grading functionality in the normal way.\nSince its conception in September 2014, nbgrader has been used in a number of educational\ncontexts, including courses at UC Berkeley, Cal Poly, University of Pretoria, University of\nEdinburgh, Northeastern University, Central Connecticut State University, KTH Royal\nInstitute of Technology, CU Boulder, University of Amsterdam, George Washington University, Texas A&M, Bryn Mawr College, Lafayette College, and University of Maryland;\nand, as of May 2018, over 10,000 nbgrader-based notebooks exist on GitHub. In addition\nto its core functionality, nbgrader has expanded to support a number of other features,\nincluding the ability to handle multiple courses on the same JupyterHub instance; the option to either include or hide automatically graded tests; customizable late penalties; and\nsupport for importing assignment files downloaded from a Learning Management System\n(LMS).",
+   "margin_text": "DOI: 10.21105/jose.00032\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 06 October 2018\nPublished: 06 January 2019\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3077,
+   "char_end": 7393,
+   "text": "Statement of Need\n\nThe use of computational methods has become increasingly widespread in fields outside\nof computer science (Wing, 2008). As these disciplines begin to require computational\ntools, undergraduate curricula also begin to include topics in programming and computer science. However, perhaps because students are focused on the discipline that is\nthe object of their study-and programming is likely a secondary interest-it has been\nshown that teaching computer science can be more effective when courses include interdisciplinary motivations (Cortina, 2007; Forte & Guzdial, 2005; Guzdial & Forte, 2005).\nOne approach for teaching programming in a way that facilitates exploration with interdisciplinary questions is to teach students computational concepts in an interactive\nenvironment where it is possible to quickly write, test, and tweak small units of code.\nMany such environments exist, including Mathematica (Wolfram Research, Inc., 2018),\nMaple (Maplesoft, a division of Waterloo Maple Inc., n.d.), MATLAB (The MathWorks,\nInc., 2018), Sage (Stein & others, 2018) and IPython (Pérez & Granger, 2007). However,\nthese are often focused on programming in a single language, and lack an efficient system\nfor distributing, collecting, and evaluating student work.\nIn recent years, the IPython project introduced the Jupyter Notebook (Kluyver et al.,\n2016), an interface that is conducive to interactive and literate computing, where programmers can interleave prose with code, equations, figures, and other media. The Jupyter\nNotebook was originally developed for programming in the Python programming language, but multiple languages are now supported using the same infrastructure. The\nJupyter Notebook is ideal for educators because it allows them to create assignments\nwhich include instructions along with code or Markdown cells, in which students can provide solutions to exercises. Students can, for example, write code both to compute and\nvisualize a particular result. Because the Jupyter Notebook is interactive, students can\niterate on a coding problem without needing to switch back and forth between a command\nline and a text editor, and they can rapidly see results alongside the code which produced\nthem.\nInstructors in many fields have begun using the Jupyter Notebook as a teaching platform. The Jupyter Notebook has appeared in over 100 classes (Castaño, 2018a, 2018b;\nJ. B. Hamrick & Team, 2016) on subjects including geology, mathematics, mechanical\nengineering, data science, chemical engineering, and bioinformatics. Software Carpentry,\nan organization that aims to teach graduate students basic computational skills, has also\nadopted the Jupyter Notebook for some of its lessons (Wilson, 2014).\nDespite its appearance in many classrooms, yet before the existence of nbgrader, the\nJupyter Notebook was rarely used on a large scale for graded assignments. Instead, it was\noften used either for ungraded in-class exercises, or in classes small enough that notebooks\ncould be graded by hand (sometimes even by printing them out on paper and grading\nthem like a traditional assignment). This is because there are several challenges to using\nthe Jupyter Notebook for graded assignments at scale. First, for large classes, it is not\nfeasible for an instructor to manually grade the code that students write: there must be a\nway to automatically grade the assignments. However, a notebook is not a typical script\nthat can be run and may contain multiple parts of a problem within the same notebook;\nthus, automatically grading a notebook is less straightforward than it is for a traditional\nscript. Second, for many courses, programming is a means to an end: understanding\nconcepts in a specific domain. Specifically, instructors may want students to provide\nboth code and written free-responses interpreting the results of that code. Instructors\nthus need to be able to rely on automatic grading for the coding parts of an assignment,\nbut also be able to manually grade the written responses in the surrounding context of\nthe student’s code. Third, the process of distributing assignments to students and later\ncollecting them can be tedious, even more so with the Jupyter Notebook because there\nis a separate interface for accessing notebooks beyond the standard system file browser.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7395,
+   "char_end": 10129,
+   "text": "This often leads to confusion on the part of students about how to open notebooks after\ndownloading them, and where to find the notebooks in order to submit them.\nnbgrader streamlines the repetitive tasks found in course management and grading, and\nits flexibility allows greater communication between instructor and student. nbgrader has\nmoreover enabled instructors to use Jupyter Notebook-based assignments in classes with\nhundreds of students, which was previously not possible to do without excessive human\neffort. Overall, nbgrader does-and with further development will continue to-improve\nthe learning experience for both instructors and students, enabling them to focus on\ncontent and building understanding.\n\nReferences\n\n• nbgrader source code: https://github.com/jupyter/nbgrader\n• nbgrader documentation: http://nbgrader.readthedocs.io/en/stable/\n\nCastaño, E. L. (2018a, May). Jupyter map. doi:10.5281/zenodo.1245087\nCastaño, E. L. (2018b, May).\nJupyter usage in institutions with coordinates.\ndoi:10.5281/zenodo.1244833\nCortina, T. J. (2007). An introduction to computer science for non-majors using principles\nof computation. ACM SIGCSE Bulletin, 39(1), 218. doi:10.1145/1227504.1227387\nForte, A., & Guzdial, M. (2005). Motivation and non-majors in computer science: Identifying discrete audiences for introductory courses. IEEE Transactions on Education,\n48(2), 248-253. doi:10.1109/TE.2004.842924\nGuzdial, M., & Forte, A. (2005). Design process for a non-majors computing course.\nACM SIGCSE Bulletin, 37(1), 361. doi:10.1145/1047124.1047468\nHamrick, J. B., & Team, J. D. (2016, May).\n2016 Jupyter education survey.\ndoi:10.5281/zenodo.51701\nJupyter Development Team. (2018). JupyterHub.\nKluyver, T., Ragan-Kelley, B., Pérez, F., Granger, B. E., Bussonnier, M., Frederic, J.,\nKelley, K., et al. (2016). Jupyter notebooks: A publishing format for reproducible\ncomputational workflows. In ELPUB (pp. 87-90). doi:10.3233/978-1-61499-649-1-87\nMaplesoft, a division of Waterloo Maple Inc. (n.d.). Maple. Waterloo, Ontario.\nPérez, F., & Granger, B. E. (2007). IPython: A system for interactive scientific computing. Computing in Science and Engineering, 9(3), 21-29. doi:10.1109/MCSE.2007.53\nStein, W., & others. (2018). Sage Mathematics Software. The Sage Development Team.\nThe MathWorks, Inc. (2018). MATLAB. Natick, MA.\nWilson, G. (2014).\nSoftware Carpentry: lessons learned.\nF1000Research, 3, 62.\ndoi:10.12688/f1000research.3-62.v1\nWing, J. M. (2008). Computational thinking and thinking about computing. Philosophical Transactions of the Royal Society of London A: Mathematical, Physical and\nEngineering Sciences, 366(1881), 3717-3725. doi:10.1098/rsta.2008.0118\nWolfram Research, Inc. (2018). Mathematica. Champaign, IL.",
+   "margin_text": ""
+  }
+ ]
+}

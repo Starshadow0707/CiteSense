@@ -1,0 +1,242 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P339",
+ "doi": "10.21105/joss.05194",
+ "title": "A C++ Implementation of a Cartesian Impedance Controller for Robotic Manipulators",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.05194.pdf",
+ "pdf_sha256": "6885fe3c6a0850d97a692c815f3601a735672e2d92fef6795612854d8afacd7c",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 381,
+   "doc_offset": 381,
+   "heading_end": 388,
+   "bbox": [
+    166.9,
+    279.3,
+    223.2,
+    293.2
+   ],
+   "section_end": 1785
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1785,
+   "doc_offset": 1785,
+   "heading_end": 1802,
+   "bbox": [
+    166.9,
+    568.5,
+    283.6,
+    582.4
+   ],
+   "section_end": 5003
+  },
+  {
+   "heading": "Control Implementation",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2204,
+   "doc_offset": 5003,
+   "heading_end": 5025,
+   "bbox": [
+    166.9,
+    569.0,
+    310.8,
+    582.9
+   ],
+   "section_end": 7732
+  },
+  {
+   "heading": "Safety Measures",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1787,
+   "doc_offset": 7732,
+   "heading_end": 7747,
+   "bbox": [
+    166.9,
+    531.3,
+    250.2,
+    542.9
+   ],
+   "section_end": 7897
+  },
+  {
+   "heading": "Filtering",
+   "number": "",
+   "level": 3,
+   "page": 3,
+   "page_offset": 1952,
+   "doc_offset": 7897,
+   "heading_end": 7906,
+   "bbox": [
+    166.9,
+    588.3,
+    201.6,
+    597.9
+   ],
+   "section_end": 8959
+  },
+  {
+   "heading": "Saturation",
+   "number": "",
+   "level": 3,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 8959,
+   "heading_end": 8969,
+   "bbox": [
+    166.9,
+    102.4,
+    210.5,
+    112.0
+   ],
+   "section_end": 9268
+  },
+  {
+   "heading": "Rate Limiter",
+   "number": "",
+   "level": 3,
+   "page": 4,
+   "page_offset": 309,
+   "doc_offset": 9268,
+   "heading_end": 9280,
+   "bbox": [
+    166.9,
+    194.5,
+    220.1,
+    204.2
+   ],
+   "section_end": 9435
+  },
+  {
+   "heading": "Block Diagram",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 476,
+   "doc_offset": 9435,
+   "heading_end": 9448,
+   "bbox": [
+    166.9,
+    277.7,
+    258.0,
+    291.6
+   ],
+   "section_end": 9765
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 806,
+   "doc_offset": 9765,
+   "heading_end": 9781,
+   "bbox": [
+    166.9,
+    652.6,
+    281.3,
+    666.5
+   ],
+   "section_end": 10269
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 10269,
+   "heading_end": 10279,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 14064
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2797,
+   "text": "A C++ Implementation of a Cartesian Impedance\nController for Robotic Manipulators\nMatthias Mayr 1,2 and Julian M. Salt-Ducaju 2,3\n\n1 Department of Computer Science, Faculty of Engineering (LTH), Lund University, Sweden 2\nWallenberg AI, Autonomous Systems and Software Program (WASP), Sweden 3 Department of\nAutomatic Control, Faculty of Engineering (LTH), Lund University, Sweden\n\nSummary\nA Cartesian impedance controller is a type of control strategy that is used in robotics to regulate\nthe motion of robot manipulators. This type of controller is designed to provide a robot with\nthe ability to interact with its environment in a stable and compliant manner. Impedance\ncontrol increases the safety in contact-rich environments by establishing a mass-spring-damper\nrelationship between the external forces acting on the robot and the variation from its reference\ndefined by a set of coordinates that describe the motion of a robot. As a consequence, the\ncontrolled robot behaves in a compliant way with respect to its external forces, which has\nthe added benefit of allowing a human operator to interact with the robot, such as manually\nguiding it.\nIn this package, we provide a C++ implementation of a controller that allows collaborative\nrobots:\n1. To achieve compliance in Cartesian task-frame coordinates;\n2. To allow for joint compliance in the nullspace of task-frame coordinates; and\n3. To be able to apply desired forces and torques to their environments, e.g., for direct\nforce control.\nThis package can be used in any torque-controlled robotic manipulator. Its implementation in\nRobot Operating System (ROS) integrates it into ros_control (Chitta et al., 2017) and can\nautomatically utilize the Unified Robot Description Format (URDF) description of the robot’s\ngeometry.\n\nStatement of Need\nModern robotics is moving more and more past the traditional robot systems that have\nhard-coded paths and stiff manipulators. Many use cases require the robots to work in\nsemi-structured environments. These environments impose uncertainties that could cause\ncollisions. Furthermore, many advanced assembly, manufacturing, and household scenarios\nsuch as insertions or wiping motions require the robot to excert a controlled force on the\nenvironment. Finally, the robot workspace is becoming increasingly shared with human workers\nto leverage both agents and allow them to complement each other.\nAn implementation of compliant control for robotic manipulators is an attractive solution for\nrobots in contact-rich environments. To cover the wide variety of tasks and scenarios, we think\nthat it needs to fulfill the following criteria:\n1. Dynamically adapt the end-effector reference point.\n2. Dynamically adjust the robot’s impedance (i.e., its ability to resist or comply with external\nforces).",
+   "margin_text": "DOI: 10.21105/joss.05194\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Adi Singh\nReviewers:\n• @JHartzer\n• @ShravanTata\n\nSubmitted: 20 December 2022\nPublished: 23 January 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2799,
+   "char_end": 5943,
+   "text": "3. Apply commanded forces and torques (i.e., a wrench) with the end-effector of the robot.\n4. Command a joint configuration and apply it in the nullspace of the Cartesian robotic\ntask.\n5. Execute joint-space trajectories.\nA complete implementation with respect to items 1-5 above of compliance for torquecommanded robotic manipulators is not available, and the existing solutions franka_ros\n(Franka Emika, 2017a) and libfranka (Franka Emika, 2017b) as well as the KUKA FRI\nCartesian impedance controller can only be used for a single type of robotic manipulator:\n\nKUKA FRI\ncontroller\nfranka_ros\nlibfranka\nThis package\nReference Pose Update\n(x)1\nx\nx\nCartesian Stiffness Update\nx\nx\nCartesian Wrench Update\n(x)1\nx\nNullspace Control\n?\nx\nx\nKinesthetic Teaching\n(x)2,3\nx\n(x)3\nx\nTrajectory Execution\nx\nMulti-Robot Support\nx\n\nThis implementation offers a base library that can easily be integrated into other software\nand also implements a ros_control controller on top of the base library for the popular ROS\nmiddleware. The base library can be used with simulation software such as DART (Lee et al.,\n2018). It is used for contact-rich applications such as wiping a surface Mayr et al. (2023).\nFurthermore it is used in several research papers such as those by Mayr, Ahmad, et al. (2022);\nMayr, Hvarfner, et al. (2022); Ahmad et al. (2022); and Ahmad et al. (2023) that explore\nreinforcement learning as a strategy to accomplish contact-rich industrial robot tasks.\nThe Robot Operating System (ROS) is an open-source middleware that is widely used in the\nrobotics community for the development of robotic software systems (Quigley et al., 2009).\nWithin ROS, an implementation of compliant control is available for position-commanded\nand velocity-commanded robotic manipulators with the cartesian_controllers package\n(Scherzinger et al., 2017). However, if a robotic manipulator supports direct control of the joint\ntorques, e.g., the KUKA LBR iiwa or the Franka Emika Robot (Panda), torque-commanded\nCartesian impedance control is often the preferred control strategy, since a stable compliant\nbehavior might not be achieved for position-commanded and velocity-commanded robotic\nmanipulators (Lawrence, 1988).\n\nControl Implementation\nThe gravity-compensated rigid-body dynamics of the controlled robot can be described, in the\njoint space of the robot 𝑞 ∈ ℝ𝑛, as (Siciliano & Khatib, 2016):\n\n𝑀(𝑞)𝑞 ̈+ 𝐶(𝑞, 𝑞)̇ 𝑞 ̇= 𝜏 c + 𝜏ext\n(1)\n\nwhere 𝑀(𝑞) ∈ ℝ𝑛×𝑛 is the generalized inertia matrix, 𝐶(𝑞, 𝑞)̇ ∈ ℝ𝑛×𝑛 captures the effects\nof Coriolis and centripetal forces, 𝜏 c ∈ ℝ𝑛 represents the input torques, and 𝜏ext ∈ ℝ𝑛\nrepresents the external torques, with 𝑛 being the number of joints of the robot. Since the\nproposed controller was evaluated using robots that are automatically gravity-compensated\n(KUKA LBR iiwa and Franka Emika Robot (Panda)), the gravity-induced torques have not\nbeen included in Equation 1. However, the proposed controller can be used in robots that\n\n1An FRI connection can send either joint position updates or wrench updates\n2Reaching a joint limit triggers a safety stop\n3Can be implemented by setting the Cartesian stiffness to zero",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5945,
+   "char_end": 8957,
+   "text": "are not automatically gravity-compensated by adding a gravity-compensation term to the\ncommanded torque signal, 𝜏 c .\nMoreover, the torque signal commanded by the proposed controller to the robot, 𝜏 c in\nEquation 1, is composed by the superposition of three joint-torque signals:\n𝜏 c = 𝜏ca c + 𝜏ns c + 𝜏ext c\n(2)\nwhere\n• 𝜏ca c is the torque commanded to achieve a Cartesian impedance behavior (Hogan, 1985)\nwith respect to a Cartesian pose reference in the 𝑚-dimensional task space, 𝜉D ∈ ℝ𝑚,\nin the frame of the end-effector of the robot:\n𝜏ca c = 𝐽T(𝑞) [−𝐾caΔ𝜉 − 𝐷ca𝐽(𝑞)𝑞]̇\n(3)\nwith 𝐽(𝑞) ∈ ℝ𝑚×𝑛 being the Jacobian relative to the end-effector (task) frame of the\nrobot, and 𝐾ca ∈ ℝ𝑚×𝑚 and 𝐷ca ∈ ℝ𝑚×𝑚 being the virtual Cartesian stiffness and\ndamping matrices, respectively. Also, the Cartesian pose error, Δ𝜉 in Equation 3 is\ndefined as Δ𝜉 tr = 𝜉 tr − 𝜉D tr for the translational degrees of freedom of the Cartesian\nΔ𝜉 = 𝜉 (𝜉D ) −1\npose and as\nro\nro\nro\nfor the rotational degrees of freedom.\n• 𝜏ns c is the torque commanded to achieve a joint impedance behavior with respect to a\ndesired configuration and projected in the null-space of the robot’s Jacobian, to not\naffect the Cartesian motion of the robot’s end-effector (Ott, 2008):\n𝜏ns c = (𝐼 𝑛 − 𝐽T(𝑞)(𝐽T(𝑞))†) 𝜏 0\n(4)\nwith the superscript † denoting the Moore-Penrose pseudoinverse matrix (Khatib, 1995)4\ngiven by 𝐽† = (𝐽T𝐽)−1𝐽T (Ben-Israel & Greville, 2003), and 𝜏 0 being an arbitrary joint\ntorque formulated to achieve joint compliance,\n𝜏 0 = −𝐾ns(𝑞 − 𝑞D) − 𝐷ns𝑞 ̇\n(5)\nwhere 𝐾ns ∈ ℝ𝑛×𝑛 and 𝐷ns ∈ ℝ𝑛×𝑛 are the virtual joint stiffness and damping matrices,\nrespectively.\n• 𝜏ext c\nis the torque commanded to achieve the desired external force command in the\nframe of the end-effector of the robot, 𝐹ext: c\n𝜏ext c\n= 𝐽T(𝑞)𝐹ext c\n(6)\n\nSafety Measures\nAs described in Figure 1, there are several safety measures that have been implemented in the\ncontroller to achieve a smooth behavior of the robot:\n\nFiltering\nThe proposed controller allows the online modification of relevant variables: 𝜉D, 𝐾ca and 𝐷ca\nin Equation 3, 𝐾ns and 𝐷ns in Equation 5, and 𝐹ext c\nin Equation 6. However, for a smoother\nbehavior of the controller, the values of these variables are low-pass filtered. The update law\nat each time-step 𝑘 is:\n𝛼 𝑘+1 = (1 − 𝑎)𝛼 𝑘 + 𝑎𝛼D\n(7)\nwhere 𝛼D is the desired new variable value and 𝑎 ∈ (0, 1] is defined in such a way that a\nuser-defined percentage of the difference between the desired value 𝛼D and the variable value\nat the time of the online modification instruction, 𝛼 0 , is applied after a user-defined amount\nof time.\n\n4The Moore-Penrose pseudoinverse is computationally cheap and allows a null-space projection disregarding\nthe dynamics of the robot. However, not using the dynamics of the robot to fomulate a pseudoinverse matrix\nfor null-space projection may cause that a non-zero arbitrary torque, 𝜏 0 in Equation 4, generates interfering\nforces in the Cartesian space if the joint of the robot are not in a static equilibrium (𝑞̇= 𝑞̈= 0).",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8959,
+   "char_end": 10267,
+   "text": "Saturation\nTo increase safety in the controller, some of the filtered variables (the stiffness and damping\nfactors 𝐾ca, 𝐷ca, 𝐾ns, and 𝐷ns, and the desired external force command 𝐹ext) c\ncan be\nsaturated between user-defined maximum and minimum limits, i.e., for an example variable 𝛼:\n\n𝛼 min ≤ 𝛼 ≤ 𝛼 max\n(8)\n\nRate Limiter\nThe rate of the commanded torque, 𝜏 c in Equation 2, can be limited. For two consecutive\ncommands at times 𝑘 and 𝑘 + 1:\n\nΔ𝜏 max ≥ ‖𝜏 c,𝑘+1 − 𝜏 c,𝑘 ‖\n(9)\n\nBlock Diagram\n\nROS Messages\n\nDynamic Reconfigure\nAction\n\nCommanded\nStiffness\nEnd-Effector\nJoint-Space\nWrench\nPose\nTrajectory\n\nROS Controller\n\nSaturation\nSaturation\nFiltering\nTrajectory Server\nState\nFiltering\nFiltering\nBase Library\n\nRate Limiter\n\nCommanded\nTorques\ntf frames\nState Info\n\nFigure 1: Block diagram of the controller.\n\nAcknowledgements\nWe thank Björn Olofsson and Anders Robertsson for the discussions and feedback as well as\nKonstantinos Chatzilygeroudis for the permission to use the RBDyn wrapper code. Finally, we\nthank Oussama Chouman for his contributions during his thesis project.\nThis work was partially supported by the Wallenberg AI, Autonomous Systems and Software\nProgram (WASP) funded by Knut and Alice Wallenberg Foundation. The authors are members\nof the ELLIIT Strategic Research Area at Lund University.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10269,
+   "char_end": 13635,
+   "text": "References\n\nAhmad, F., Mayr, M., & Krueger, V. (2023). Learning to adapt the parameters of behavior\ntrees and motion generators (BTMGs) to task variations. 2023 IEEE/RSJ International\nConference on Intelligent Robots and Systems (IROS), 10133-10140. https://doi.org/10.\n1109/IROS55552.2023.10341636\nAhmad, F., Mayr, M., Topp, E. A., Malec, J., & Krueger, V. (2022). Generalizing behavior\ntrees and motion-generator (BTMG) policy representation for robotic tasks over scenario\nparameters. 2022 IJCAI Planning and Reinforcement Learning Workshop.\nBen-Israel, A., & Greville, T. N. (2003). Generalized inverses: Theory and applications.\nSpringer-Verlag, New York, USA. https://doi.org/10.1007/b97366\nChitta, S., Marder-Eppstein, E., Meeussen, W., Pradeep, V., Rodríguez Tsouroukdissian, A.,\nBohren, J., Coleman, D., Magyar, B., Raiola, G., Lüdtke, M., & Fernández Perdomo, E.\n(2017). Ros_control: A generic and simple control framework for ROS. The Journal of\nOpen Source Software. https://doi.org/10.21105/joss.00456\nFranka Emika. (2017a). Franka Emika Panda - franka_ros Documentation. https://\nfrankaemika.github.io/docs/franka_ros.html.\nFranka Emika. (2017b). Franka Emika Panda - libfranka Documentation. https://frankaemika.\ngithub.io/docs/libfranka.html.\nHogan, N. (1985). Impedance control: An approach to manipulation: Parts I-III. J. Dynamic\nSyst., Measurement, and Control, 107(1), 1-24. https://doi.org/10.1115/1.3140702\nKhatib, O. (1995). Inertial properties in robotic manipulation: An object-level framework.\nThe International Journal of Robotics Research, 14(1), 19-36. https://doi.org/10.1177/\n027836499501400103\nLawrence, D. A. (1988). Impedance control stability properties in common implementations.\nIEEE International Conference on Robotics and Automation (ICRA), 1185-1190. https:\n//doi.org/10.1109/ROBOT.1988.12222\nLee, J., Grey, M. X., Ha, S., Kunz, T., Jain, S., Ye, Y., Srinivasa, S. S., Stilman, M., & Liu, C.\nK. (2018). DART: Dynamic animation and robotics toolkit. The Journal of Open Source\nSoftware, 3(22), 500. https://doi.org/10.21105/joss.00500\nMayr, M., Ahmad, F., Chatzilygeroudis, K., Nardi, L., & Krueger, V. (2022). Skill-based\nmulti-objective reinforcement learning of industrial robot tasks with planning and knowledge\nintegration. 2022 IEEE International Conference on Robotics and Biomimetics (ROBIO),\n1995-2002. https://doi.org/10.1109/ROBIO55434.2022.10011996\nMayr, M., Ahmad, F., Duerr, A., & Krueger, V. (2023). Using knowledge representation and\ntask planning for robot-agnostic skills on the example of contact-rich wiping tasks. 2023\nIEEE 19th International Conference on Automation Science and Engineering (CASE), 1-7.\nhttps://doi.org/10.1109/CASE56687.2023.10260413\nMayr, M., Hvarfner, C., Chatzilygeroudis, K., Nardi, L., & Krueger, V. (2022). Learning\nskill-based industrial robot tasks with user priors. 2022 IEEE 18th International Conference\non Automation Science and Engineering (CASE), 1485-1492. https://doi.org/10.1109/\nCASE49997.2022.9926713\nOtt, C. (2008). Cartesian impedance control of redundant and flexible-joint robots. Springer,\nBerlin, Germany.\nQuigley, M., Conley, K., Gerkey, B., Faust, J., Foote, T., Leibs, J., Wheeler, R., Ng, A. Y.,\n& others. (2009). ROS: An open-source robot operating system. IEEE International\nConference on Robotics and Automation (ICRA): Workshop on Open Source Software.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13637,
+   "char_end": 14064,
+   "text": "Scherzinger, S., Roennau, A., & Dillmann, R. (2017). Forward dynamics compliance control\n(FDCC): A new approach to cartesian compliance for robotic manipulators. IEEE/RSJ\nInternational Conference on Intelligent Robots and Systems (IROS), 4568-4575. https:\n//doi.org/10.1109/IROS.2017.8206325\nSiciliano, B., & Khatib, O. (2016). Springer handbook of robotics. Springer, Berlin, Germany.\nhttps://doi.org/10.1007/978-3-319-32552-1",
+   "margin_text": ""
+  }
+ ]
+}

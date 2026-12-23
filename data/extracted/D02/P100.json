@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P100",
+ "doi": "10.21105/joss.04949",
+ "title": "InspectorCell: Finding Ground Truth in Multiplexed Microscopy Images",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.04949.pdf",
+ "pdf_sha256": "af72228db42a919bb1a4f7ee7ca4b194a6c3b12107500c37f5b1c8de78ca250e",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 575,
+   "doc_offset": 575,
+   "heading_end": 582,
+   "bbox": [
+    166.9,
+    303.7,
+    223.2,
+    317.6
+   ],
+   "section_end": 1794
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1794,
+   "doc_offset": 1794,
+   "heading_end": 1811,
+   "bbox": [
+    166.9,
+    502.6,
+    283.6,
+    516.5
+   ],
+   "section_end": 4923
+  },
+  {
+   "heading": "Figures",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1361,
+   "doc_offset": 4923,
+   "heading_end": 4930,
+   "bbox": [
+    166.9,
+    317.7,
+    210.4,
+    331.6
+   ],
+   "section_end": 5984
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5984,
+   "heading_end": 6000,
+   "bbox": [
+    166.9,
+    102.0,
+    281.3,
+    115.9
+   ],
+   "section_end": 6247
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 263,
+   "doc_offset": 6247,
+   "heading_end": 6257,
+   "bbox": [
+    166.9,
+    182.1,
+    231.8,
+    196.0
+   ],
+   "section_end": 8630
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3560,
+   "text": "InspectorCell: Finding Ground Truth in Multiplexed\nMicroscopy Images\nAndre Gosselink 1,2, Tatsiana Hofer3, Elvira Criado-Moronati2, Arndt von\nHaeseler3,4, and Jutta Kollet2\n\n1 Institute of Medical Statistics and Computational Biology, Faculty of Medicine, University of Cologne,\nCologne, Germany 2 R&D Department, Miltenyi Biotec B.V. & Co. KG, Bergisch Gladbach, Germany 3\nCenter for Integrative Bioinformatics Vienna, Max Perutz Labs, University of Vienna, Medical University\nof Vienna, Vienna, Austria 4 Faculty of Computer Science, University of Vienna, Vienna, Austria\n\nSummary\nMultiplexed immunofluorescence microscopy gives deep insights into biological samples, like\ncancer tissues. The image intensities reflect the expression of immunological markers on the\nsurfaces of cells that make up the tissue. Typical tasks in analyzing such images are segmenting\ncells and quantifying their cell surface markers. Novel microscopy methods generate large\ndatasets with hundreds of images per biological sample. The analysis of such large datasets can\nonly be performed using automation, nowadays by machine learning. However, training models\nfor segmentation and quantification require high-quality labeled datasets. Moreover, with\nrecent increases in image stack sizes, the generation of labeled datasets for machine learning\nhas become a significant bottleneck. InspectorCell alleviates this bottleneck by providing an\nintuitive, graphical interface for synchronized manual segmentation and annotation of cells in\nhighly multiplexed microscopy images. The modular implementation of InspectorCell in Python\nenables tight integration into existing applications such as Orange3 or CellProfiler. An image\ndataset with exemplary annotations is available at: https://doi.org/10.7303/syn37910913.2\n\nStatement of Need\nThe cellular composition of tumors is of great scientific interest as the presence of tumorinfiltrating lymphocytes correlates with the survival of cancer patients (Idos et al., 2020;\nSantoiemma & Powell, 2015). Multiplexed tissue imaging methods like CODEX (Goltsev et al.,\n2018) or MACSima™ (Kinkhabwala et al., 2022) can capture tumor samples’ characteristics\nfor hundreds of markers in a short time and generate large image stacks. Each image in a\nstack covers the spatially resolved intensity profile of a specific cell surface marker. Typically,\nall cells in a tissue sample slice are categorized - for example, into cancer and immune cells -\nbased on the cell surface marker intensities on each cell. However, with ever-growing large\ndatasets, scientific analysis of these image stacks is only feasible with machine learning.\nGenerating training datasets for machine learning is time-consuming and cumbersome because\ncurrent software does not integrate synchronized viewing, editing, and annotation of multiple\nimages. While it is possible to edit cell segments in CellProfiler (Carpenter et al., 2006), only a\nsingle channel can be evaluated simultaneously. FIJI (Schindelin et al., 2012) displays several\nimmune images in parallel, but the different views on the images are not synchronized. An\nannotation or change of a cell segment must be performed in each window individually, but\nfinding the exact location of a single cell in all images is cumbersome. Applications like ilastik\n(Sommer et al., 2011) or CellPose (Stringer et al., 2021) fuse the analysis of images with the\ntraining of a machine learning model. However, a user can evaluate only one image at a time,\nand the generated data is not viable for subsequent model training.",
+   "margin_text": "DOI: 10.21105/joss.04949\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Frederick Boehm\nReviewers:\n• @suresh-lab\n• @cinnetcrash\n\nSubmitted: 07 October 2022\nPublished: 13 December 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3562,
+   "char_end": 5982,
+   "text": "We used InspectorCell to manually analyze cells in multiplexed immunofluorescence microscopy\nimages of an ovarian cancer tissue slice obtained with the MACSima™ imaging platform. The\ntissue was stained with 99 cell markers, and a subset of the dataset is freely available1. An\ninitial cell segmentation was generated with CellProfiler and imported into InspectorCell. The\ncell segmentations were refined, and the cell marker expressions were quantified (fig. Figure 1a).\nIn the initial CellProfiler segments were 1960 cells, and after refinement with InspectorCell, only\n1750 cells remained. Among the immunological analysis results, we obtained a ground truth\ntraining dataset for subsequent model training, e.g., for continuous training of the CellPose\nmodel.\nA synchronized overview over multiple images with editing capabilities for single-cell segmentation and quantification made this manual analysis possible. With InspectorCell, we provide a\nsolution for efficient manual segmentation and annotation of large image stacks. The primary\nbenefit of InspectorCell is the ability to view cells within the context of multiple cell markers,\nwhich accelerates manual analysis of cells in large image stacks. Expert immunologists can use\nInspectorCell to evaluate various cell characteristics at a glance and simultaneously generate\nhigh-quality training data.\n\nFigures\n\nFigure 1: Exemplary use cases of InspectorCell. A cell segmentation of an image stack is opened with\n\nInspectorCell. (a) Six immunofluorescence images of the image stack are displayed side-by-side in a\n3×2 grid. Cell segments are displayed as blue polygons (top). A synchronized multi-cursor (orange) is\na visual anchor in all channels. The CD3 channel (lower middle) is enlarged below the main window.\nThe cell segment annotation is editable and displayed for the active cell segment in green font. (b)\nOver-segmentation can be merged with a single keystroke after mouse selection. (c) A cell segment\n(light blue) can be edited to embrace the marker signal area attributable to a distinct cell. Multiple\nsegments can enclose the same areas to reflect cell overlaps and interactions. The manual edits of cell\nsegmentations and annotations are saved in a single JSON file. Additionally, the JSON file can store\nextracted cell features, for example, mean pixel intensities.\n\n1Ovarian Cancer Dataset at Synapse.org: https://doi.org/10.7303/syn37910913.2",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5984,
+   "char_end": 8630,
+   "text": "Acknowledgements\nWe thank Ali Kinkhabwala for his help during development, Bianca Heemskerk for releasing\nthe data, Paurush Praveen, Werner Müller and Achim Tresch for reviewing the manuscript.\nThis project was partially funded by Miltenyi Biotec B.V. & Co. KG.\n\nReferences\nCarpenter, A. E., Jones, T. R., Lamprecht, M. R., Clarke, C., Kang, I. H., Friman, O.,\nGuertin, D. A., Chang, J. H., Lindquist, R. A., Moffat, J., Golland, P., & Sabatini, D. M.\n(2006). CellProfiler: Image analysis software for identifying and quantifying cell phenotypes.\nGenome Biology, 7(10), R100. https://doi.org/10.1186/gb-2006-7-10-r100\nGoltsev, Y., Samusik, N., Kennedy-Darling, J., Bhate, S., Hale, M., Vazquez, G., Black, S., &\nNolan, G. P. (2018). Deep Profiling of Mouse Splenic Architecture with CODEX Multiplexed\nImaging. Cell, 174(4), 968-981.e15. https://doi.org/10.1016/j.cell.2018.07.010\nIdos, G. E., Kwok, J., Bonthala, N., Kysh, L., Gruber, S. B., & Qu, C. (2020). The Prognostic Implications of Tumor Infiltrating Lymphocytes in Colorectal Cancer: A Systematic\nReview and Meta-Analysis. Scientific Reports, 10(1), 3360. https://doi.org/10.1038/\ns41598-020-60255-4\nKinkhabwala, A., Herbel, C., Pankratz, J., Yushchenko, D. A., Rüberg, S., Praveen, P., Reiß,\nS., Rodriguez, F. C., Schäfer, D., Kollet, J., Dittmer, V., Martinez-Osuna, M., Minnerup,\nL., Reinhard, C., Dzionek, A., Rockel, T. D., Borbe, S., Büscher, M., Krieg, J., … Bosio,\nA. (2022). MACSima imaging cyclic staining (MICS) technology reveals combinatorial\ntarget pairs for CAR T cell treatment of solid tumors. Scientific Reports, 12(1), 1911.\nhttps://doi.org/10.1038/s41598-022-05841-4\nSantoiemma, P. P., & Powell, D. J. (2015). Tumor infiltrating lymphocytes in ovarian cancer.\nCancer Biology & Therapy, 16(6), 807-820. https://doi.org/10.1080/15384047.2015.\n1040960\nSchindelin, J., Arganda-Carreras, I., Frise, E., Kaynig, V., Longair, M., Pietzsch, T., Preibisch,\nS., Rueden, C., Saalfeld, S., Schmid, B., Tinevez, J.-Y., White, D. J., Hartenstein, V.,\nEliceiri, K., Tomancak, P., & Cardona, A. (2012). Fiji: An open-source platform for\nbiological-image analysis. Nature Methods, 9(7), 676-682. https://doi.org/10.1038/\nnmeth.2019\nSommer, C., Strähle, C., Köthe, U., & Hamprecht, F. A. (2011). Ilastik: Interactive learning\nand segmentation toolkit. Eighth IEEE International Symposium on Biomedical Imaging\n(ISBI 2011).Proceedings, 230-233. https://doi.org/10.1109/isbi.2011.5872394\nStringer, C., Wang, T., Michaelos, M., & Pachitariu, M. (2021). Cellpose: A generalist\nalgorithm for cellular segmentation. Nature Methods, 18(1), 100-106. https://doi.org/10.\n1038/s41592-020-01018-x",
+   "margin_text": ""
+  }
+ ]
+}

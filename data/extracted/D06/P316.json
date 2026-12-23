@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P316",
+ "doi": "10.21105/joss.01448",
+ "title": "labjack-controller: Robust and Easy Data Collection with Labjack T-Series DAQs in Python",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.01448.pdf",
+ "pdf_sha256": "8a09f2e379b12ae9b7298f6a80402fa8bee300c02254e5a1918137318e4f25bf",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 169,
+   "doc_offset": 169,
+   "heading_end": 176,
+   "bbox": [
+    166.9,
+    245.6,
+    228.2,
+    259.9
+   ],
+   "section_end": 3103
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 3103,
+   "doc_offset": 3103,
+   "heading_end": 3119,
+   "bbox": [
+    166.9,
+    716.7,
+    291.7,
+    731.0
+   ],
+   "section_end": 3187
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3187,
+   "heading_end": 3197,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 3477
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3185,
+   "text": "labjack-controller: Robust and Easy Data Collection with\nLabjack T-Series DAQs in Python\nBenjamin A. Montgomery1 and Paul A. Nakroshis1\n\n1 University of Southern Maine\n\nSummary\n\nThe ability to accurately collect and computationally process data from sensors in both a logging and interactive sense is crucial to many scientific experiments. Researchers in many field\nare results driven and want to be able to easily and inexpensively gather data at high speeds\nwith uniform sampling rates without having to invest weeks of time learning a complicated\nAPI. Common (expensive) paid solutions are found in Digital Acquisition Devices (DAQs)\nprovided by companies like National Instruments (NI). These pre-built DAQs are generally\nunderstood to be tied to proprietary analysis software or languages, such as NI’s paid language LabView. In light of this, there has been a recent surge in DAQ offerings from multiple\nmanufacturers to capture the market. These solutions tend to have cost-effective, versatile\nhardware, but interfaces that are poorly designed or immature (“Model 301/302 developer\napplication software,” 2017), which makes it difficult for non-specialists to use. Current offerings from Labjack (“Labjack,” 2019) are one such example; their hardware is used in major\nindustrial applications, but the interface is exceedingly nuanced and provides little in the way\nof error recovery.\nlabjack-controller is a Python package for Labjack’s most recent DAQs, the T-series\ndevices, and serves a similar overall purpose as NI’s nidaqmx-python (“Nidaqmx-python,”\n2017) data collection package for NI devices. It focuses on providing thread-safe functions\nthat abstract and automate data collection, error handling, and configuration procedures that\nare normally exceedingly nuanced or complex. Care was given to writing efficient code for\nstreaming data from and communicating to these devices, and using as many optimized tools\nas possible, such as Labjack’s provided low-level C interface. In the interest of versatility,\nlabjack-controller fully supports Linux, OSX, and Windows, along with any connection\nmethod or protocol supported by any of the T-series devices.\nlabjack-controller is designed to be used by anyone who has at least an introductory\nknowledge of Python and intends to involve a computer in the process of reading sensor\ndata, from data backup purposes to live reaction to sensor readings. We emphasize that\nthis package is a huge time saver for researchers interested in gathering data so that they\ncan focus on the science rather than losing valuable time in development or being forced\ninto expensive proprietary options. It is currently used in upper-level undergraduate physics\nlaboratory courses and a research lab at the University of Southern Maine for the purposes\nof reacting to live data, most notably with a torsion pendulum with dynamic electromagnetic\ndamping. We expect that the speed, error handling abilities, and parallelization support of\nthis library will make robust and reliable data collection one of the least challenging aspects\nof experimental science.\n\nAcknowledgements\n\nWe acknowledge funding through the University of Southern Maine.",
+   "margin_text": "DOI: 10.21105/joss.01448\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 10 April 2019\nPublished: 18 June 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3187,
+   "char_end": 3477,
+   "text": "References\n\nLabjack. (2019, May). https://labjack.com/support/software/installers/ljm.\nModel 301/302 developer application software. (2017, October). http://www.lawsonlabs.\ncom/specExternal301_Developer.html#30xLinux.\nNidaqmx-python. (2017, December). https://github.com/ni/nidaqmx-python/.",
+   "margin_text": ""
+  }
+ ]
+}

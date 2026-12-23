@@ -1,0 +1,177 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P167",
+ "doi": "10.21105/joss.06224",
+ "title": "SelfEEG: A Python library for Self-Supervised Learning in Electroencephalography",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.06224.pdf",
+ "pdf_sha256": "b9d7c9246796d55f01f6cf099109e932e706fd1d44b68d858ae8309bd6224138",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 571,
+   "doc_offset": 571,
+   "heading_end": 578,
+   "bbox": [
+    166.9,
+    310.4,
+    223.2,
+    324.3
+   ],
+   "section_end": 1927
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1927,
+   "doc_offset": 1927,
+   "heading_end": 1944,
+   "bbox": [
+    166.9,
+    564.0,
+    279.9,
+    577.9
+   ],
+   "section_end": 3273
+  },
+  {
+   "heading": "Library Overview",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 334,
+   "doc_offset": 3273,
+   "heading_end": 3289,
+   "bbox": [
+    166.9,
+    186.2,
+    268.4,
+    200.1
+   ],
+   "section_end": 4227
+  },
+  {
+   "heading": "Related open-source projects",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1288,
+   "doc_offset": 4227,
+   "heading_end": 4255,
+   "bbox": [
+    166.9,
+    391.9,
+    341.5,
+    405.9
+   ],
+   "section_end": 4881
+  },
+  {
+   "heading": "Future development",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1942,
+   "doc_offset": 4881,
+   "heading_end": 4899,
+   "bbox": [
+    166.9,
+    519.9,
+    287.2,
+    533.8
+   ],
+   "section_end": 5353
+  },
+  {
+   "heading": "CRediT Authorship Statement",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2414,
+   "doc_offset": 5353,
+   "heading_end": 5380,
+   "bbox": [
+    166.9,
+    624.0,
+    352.2,
+    637.9
+   ],
+   "section_end": 5864
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5864,
+   "heading_end": 5880,
+   "bbox": [
+    166.9,
+    102.0,
+    281.3,
+    115.9
+   ],
+   "section_end": 6294
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 430,
+   "doc_offset": 6294,
+   "heading_end": 6304,
+   "bbox": [
+    166.9,
+    206.2,
+    231.8,
+    220.1
+   ],
+   "section_end": 8254
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2937,
+   "text": "SelfEEG: A Python library for Self-Supervised Learning\nin Electroencephalography\n\nFederico Del Pup 1,2,3, Andrea Zanola 3*, Louis Fabrice Tshimanga 2,3*,\nPaolo Emilio Mazzon3, and Manfredo Atzori 2,3,4\n\n1 Department of Information Engineering, University of Padova, Padova, Italy 2 Department of\nNeuroscience, University of Padova, Padova, Italy 3 Padova Neuroscience Center, University of Padova,\nPadova, Italy 4 Information Systems Institute, University of Applied Sciences Western Switzerland\n(HES-SO Valais), Sierre, Switzerland * These authors contributed equally.\n\nSummary\nSelfEEG is an open-source Python library developed to assist researchers in conducting Self-\nSupervised Learning (SSL) experiments on electroencephalography (EEG) data. Its primary\nobjective is to offer a user-friendly but highly customizable environment, enabling users to\nefficiently design and execute self-supervised learning tasks on EEG data.\nSelfEEG covers all the stages of a typical SSL pipeline, ranging from data import to model\ndesign and training. It includes modules specifically designed to: split data at various granularity\nlevels (e.g., session-, subject-, or dataset-based splits); effectively manage data stored with\ndifferent configurations (e.g., file extensions, data types) during mini-batch construction;\nprovide a wide range of standard deep learning models, data augmentations and SSL baseline\nmethods applied to EEG data.\nMost of the functionality offered by selfEEG can be executed both on GPUs and CPUs,\nexpanding its usability beyond the self-supervised learning area. Additionally, selfEEG can\nbe employed for the analysis of other biomedical signals often coupled with EEGs, such as\nelectromyography or electrocardiography data.\nThese features make selfEEG a versatile deep learning tool for biomedical applications and a\nuseful resource in SSL, one of the currently most active fields of artificial intelligence.\n\nStatement of need\n\nSelfEEG answers to the lack of Self-Supervised Learning (SSL) frameworks for the analysis of\nEEG data.\nIn fact, despite the recent high number of publications (more than 20 journal papers in the\nlast 4 years; Del Pup & Atzori, 2023), there are currently no frameworks or common standards\nfor developing EEG-based SSL pipelines, contrary to other fields such as computer vision (see\nLightly SSL; Susmelj et al., 2024, or ViSSL; Goyal et al., 2024).\nIn the field of EEG data analysis, where it has been demonstrated that SSL can improve models’\naccuracy and mitigate overfitting (Banville et al., 2021; Rafiei et al., 2022), the absence of a\nself-supervised learning framework dedicated to EEG signals limits the development of novel\nstrategies, reproducibility of results, and the progress of the field.\nThanks to selfEEG, researchers can instead easily build SSL pipelines, speeding up experimental\ndesign and improving the reproducibility of results. Reproducibility is a key factor in this",
+   "margin_text": "DOI: 10.21105/joss.06224\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Elizabeth DuPre\nReviewers:\n• @vferat\n• @wmvanvliet\n\nSubmitted: 16 December 2023\nPublished: 17 March 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2939,
+   "char_end": 5862,
+   "text": "area, as it enhances the comparison of different strategies and supports the creation of useful\nbenchmarks.\nSelfEEG was also developed considering the needs of deep learning researchers, for whom this\nlibrary has been primarily designed. For this reason, selfEEG aims to preserve a high but easily\nmanageable level of customization.\n\nLibrary Overview\nSelfEEG is a comprehensive library for SSL applications to EEG data. It is built on top of\nPyTorch (Paszke et al., 2019) and includes several modules targeting all the steps required for\ndeveloping EEG-based SSL pipelines. In particular, selfEEG comprises the following modules:\n• dataloading: a collection of functions and classes designed to support data splitting and\nthe construction of efficient PyTorch dataloaders in the EEG context.\n• augmentation: a collection of EEG data augmentation functions and other classes\ndesigned to combine them in more complex patterns.\n• models: a collection of EEG deep learning models.\n• losses: a collection of self-supervised learning losses.\n• ssl: a collection of self-supervised learning algorithms applied to EEG analysis with highly\ncustomizable fit methods.\n• utils: a collection of utility functions and classes for various purposes, such as a PyTorch\ncompatible EEG sampler and scaler.\n\nRelated open-source projects\nDespite several deep learning frameworks having been developed for the analysis of EEG data,\na library focused on the construction of self-supervised learning pipelines on EEG data is\nstill not available to the best of our knowledge, hindering the advancement of the scientific\nknowledge and the progress in the field. A comprehensive review of open-source projects\nrelated to neuroscientific data analysis is provided in (Tshimanga et al., 2023). A few examples\nare EEG-DL (Hou et al., Feb. 2020) and torchEEG (Zhang et al., 2024), which characterized\nfor their completeness and spread among the neuroscientific community.\n\nFuture development\nConsidering how rapidly self-supervised learning is evolving, this library is expected to be\nconstantly updated by the authors and the open-source community, especially by adding novel\nSSL algorithms, deep learning models, and functionalities that can enhance the comparison\nbetween different developed strategies. In particular, the authors plan to continue working on\nselfEEG during the next years via several ongoing European and national projects.\n\nCRediT Authorship Statement\nFDP: Conceptualization, Writing - Original Draft, Software - Development, Software - Design,\nSoftware - Testing; AZ: Writing - Review & Editing, Software - design (dataloading and utils\nmodules), Software - Testing; LFT: Writing - Review & Editing, Software - design (dataloading\nand utils modules), Software - Testing; PEM: Technical support, Writing - Review & Editing,\nSoftware - Testing; MA: Funding Acquisition, Project Administration, Supervision, Writing -\nReview & Editing.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5864,
+   "char_end": 8254,
+   "text": "Acknowledgements\nThis work was supported by the STARS@UNIPD funding program of the University of Padova,\nItaly, through the project: MEDMAX. This project has received funding from the European Union’s Horizon Europe research and innovation programme under grant agreement no\n101137074 - HEREDITARY. We would also like to thank the other members of the Padova\nNeuroscience Center for their support during the project development.\n\nReferences\n\nBanville, H., Chehab, O., Hyvärinen, A., Engemann, D.-A., & Gramfort, A. (2021). Uncovering\nthe structure of clinical EEG signals with self-supervised learning. Journal of Neural\nEngineering, 18(4), 046020. https://doi.org/10.1088/1741-2552/abca18\nDel Pup, F., & Atzori, M. (2023). Applications of self-supervised learning to biomedical\nsignals: A survey. IEEE Access, 11, 144180-144203. https://doi.org/10.1109/ACCESS.\n2023.3344531\nGoyal, P., Duval, Q., Reizenstein, J., Leavitt, M., Xu, M., Lefaudeux, B., Singh, M., Reis,\nV., Caron, M., Bojanowski, P., Joulin, A., & Misra, I. (2024). VISSL (Version 0.1.6).\nhttps://github.com/facebookresearch/vissl\nHou, Y., Zhou, L., Jia, S., & Lun, X. (Feb. 2020). A novel approach of decoding EEG\nfour-class motor imagery tasks via scout ESI and CNN. Journal of Neural Engineering,\n17(1), 016048. https://doi.org/10.1088/1741-2552/ab4af6\nPaszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin,\nZ., Gimelshein, N., Antiga, L., & others. (2019). Pytorch: An imperative style, highperformance deep learning library. Advances in Neural Information Processing Systems, 32.\nhttps://doi.org/10.48550/arXiv.1912.01703\nRafiei, M. H., Gauthier, L. V., Adeli, H., & Takabi, D. (2022). Self-supervised learning for\nelectroencephalography. IEEE Transactions on Neural Networks and Learning Systems.\nhttps://doi.org/10.1109/TNNLS.2022.3190448\nSusmelj, I., Heller, M., Wirth, P., Prescott, J., Ebner, M., & others. (2024). Lightly (Version\n1.5.0). https://github.com/lightly-ai/lightly\nTshimanga, L. F., Del Pup, F., Corbetta, M., & Atzori, M. (2023). An overview of open\nsource deep learning-based libraries for neuroscience. Applied Sciences, 13(9). https:\n//doi.org/10.3390/app13095472\nZhang, Z., Zhong, S., & Liu, Y. (2024). TorchEEGEMO: A deep learning toolbox towards\nEEG-based emotion recognition. Expert Systems with Applications, 123550. https://doi.\norg/10.1016/j.eswa.2024.123550",
+   "margin_text": ""
+  }
+ ]
+}

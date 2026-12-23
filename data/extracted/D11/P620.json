@@ -1,0 +1,59 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P620",
+ "doi": "10.21105/joss.00865",
+ "title": "The Glasgow Fortran Source-to-Source Compiler",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.00865.pdf",
+ "pdf_sha256": "708977654ccb6ec149aeb3fd9fa8c73f53d6d836e3e600dd9b6545fe598a168b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 1,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 121,
+   "doc_offset": 121,
+   "heading_end": 128,
+   "bbox": [
+    166.9,
+    248.3,
+    228.2,
+    262.6
+   ],
+   "section_end": 2030
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2030,
+   "doc_offset": 2030,
+   "heading_end": 2040,
+   "bbox": [
+    166.9,
+    671.1,
+    237.6,
+    685.5
+   ],
+   "section_end": 2408
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2408,
+   "text": "The Glasgow Fortran Source-to-Source Compiler\n\nWim Vanderbauwhede1\n\n1 University of Glasgow School of Computing Science\n\nSummary\n\nThe Glasgow Fortran Source-to-Source Compiler is a source-to-source compiler that automatically refactors legacy FORTRAN77 code into modern and maintainable Fortran-95\ncode that is ready for acceleration with OpenCL, OpenMP, OpenACC etc. This is the\nmain purpose of the compiler. It also allows to translate code into C and the OpenCL\nkernel language to further assist with acceleration of code, and is an essential component\nof our toolchain for automatic parallelization of Fortran code using OpenCL (Vanderbauwhede & Davidson, 2018).\nThe compiler is entirely self-contained and written in Perl.\nThe compiler is intended to work on typical scientific simulation code, but it works on\nthe complete NIST FORTRAN78 test suite.\nOur compiler successfully generates refactored code for all tests, and the refactored code\ncompiles correctly and passes all tests (2887 tests in total). The tests are available in the\nrepository under tests/NIST_F78_test_suite.\nFurthermore, we tested the compiler on four real-word physics simulation models:\n\n• The 2-D Shallow Water example from the book “Ocean Modelling for Beginners: Using Open-Source Software” by Jochen Kämpf. (188 loc), available in\ntests/ShallowWater2D.\n• The Large Eddy Simulator, a high-resolution turbulent flow model (1,391 loc)\n• The shallow water component of Gmodel, an ocean model (1,533 loc)\n• Flexpart-WRF, a version of the Flexpart particle dispersion simulator that takes\ninput data from WRF (13,829 loc)\n• The Linear Baroclinic Model, an atmospheric climate model (39,336 loc)\n\nEach of these models has a different coding style, specifically in terms of the use of\ncommon blocks, include files, etc that affect the refactoring process. All of these codes\nare refactored fully automatically without changes to the original code and build and run\ncorrectly. The performance of the original and refactored code is the same in all cases.\n\nReferences\n\nVanderbauwhede, W., & Davidson, G. (2018). Domain-specific acceleration and autoparallelization of legacy scientific code in fortran 77 using source-to-source compilation.\nComputers & Fluids. doi:10.1016/j.compfluid.2018.06.005\n\nVanderbauwhede, (2018). The Glasgow Fortran Source-to-Source Compiler. Journal of Open Source Software, 3(32), 865. https://doi.org/10. 1",
+   "margin_text": "DOI: 10.21105/joss.00865\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 23 July 2018\nPublished: 12 December 2018\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY).\n\n21105/joss.00865"
+  }
+ ]
+}

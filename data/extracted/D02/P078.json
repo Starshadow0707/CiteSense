@@ -1,0 +1,75 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P078",
+ "doi": "10.21105/joss.01063",
+ "title": "3D ultrasound file reading and coordinate transformations",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.01063.pdf",
+ "pdf_sha256": "682629924f47ed1537e9807f3320894405fec33c652bb6edffbf9b1698132074",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 1,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 429,
+   "doc_offset": 429,
+   "heading_end": 436,
+   "bbox": [
+    166.9,
+    303.1,
+    228.2,
+    317.4
+   ],
+   "section_end": 1010
+  },
+  {
+   "heading": "Tests",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1010,
+   "doc_offset": 1010,
+   "heading_end": 1015,
+   "bbox": [
+    166.9,
+    454.9,
+    201.3,
+    469.3
+   ],
+   "section_end": 1955
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1955,
+   "doc_offset": 1955,
+   "heading_end": 1965,
+   "bbox": [
+    166.9,
+    660.7,
+    237.6,
+    675.1
+   ],
+   "section_end": 2244
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2244,
+   "text": "3D ultrasound file reading and coordinate\ntransformations\n\nPádraig T. Looney1, Gordon N. Stevenson2, and Sally L. Collins1, 3\n\n1 Nuffield Department of Obstetrics and Gynaecology, University of Oxford,Level 3, Women’s\nCentre, John Radcliffe Hospital, Oxford 2 School of Womens and Childrens Health, University of\nNew South Wales, Randwick, NSW, Australia 3 Fetal Medicine Unit, The Womens Centre, John\nRadcliffe Hospital Oxford\n\nSummary\n\nThe Kretzfile format is used to store 3D ultrasound data from GE Voluson ultrasound\nscanners. The geometry used in these files is a toroidal coordinate system. Cartesian\ncoordinates are required to allow application of advanced image libraries like ITK and\nscikit-image.\nWe present ITK transformation and utilities to convert Kretzfiles to cartesian coordinates.\nPrevious work (SlicerHeart, 2017) has enabled the reading of kretz files and approximate\ncoordinate transformations. This work will enable medical imaging researchers to investigate clinically 3D ultrasound.\n\nTests\n\nThere are four tests included. A sample KretzFile is downloaded to the test directory\nand is used in the first three tests. The first test runs the executable KretzFileWriter\nand writes the image data out to a Nifti format where the coordinates are in toroidal\nformat. The second test runs the executable KretzConverter to output the image data\nto the cartesian coordinates with a voxel spacing of 0.6mm. The third test runs the executable KretzFileWriter to convert the output from the second test back into the toroidal\ncoordinate system and saves the resulting image in Nifti format. These executables will\nallow researchers to analyes 3D ultrasound data in uncompressed Kretzfile format. By\nallowing the mapping back and forth from the toroidal coordinate system analysis can be\nperformed in either coordinate system.\nThe toroidal planes through the volume are shown on the top row. The cartesian planes\nare shown on the bottom row.\n\nReferences\n\nSlicerHeart. (2017). 3D slicer extension for cardiac analysis. Retrieved February 27,\n2018, from https://github.com/SlicerHeart/SlicerHeart\n\nLooney et al., (2019). 3D ultrasound file reading and coordinate transformations. Journal of Open Source Software, 4(33), 1063. https: 1",
+   "margin_text": "DOI: 10.21105/joss.01063\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 28 February 2018\nPublished: 11 January 2019\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY).\n\n//doi.org/10.21105/joss.01063"
+  }
+ ]
+}

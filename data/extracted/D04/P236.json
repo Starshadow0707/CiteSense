@@ -1,0 +1,151 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P236",
+ "doi": "10.21105/joss.09881",
+ "title": "zea: A Toolbox for Cognitive Ultrasound Imaging",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.09881.pdf",
+ "pdf_sha256": "829c9d7186dba334737d303c0c61e6c86ae7070a172c6df259f4b0b093c72862",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 349,
+   "doc_offset": 349,
+   "heading_end": 356,
+   "bbox": [
+    166.9,
+    277.5,
+    223.2,
+    291.4
+   ],
+   "section_end": 3582
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 233,
+   "doc_offset": 3582,
+   "heading_end": 3599,
+   "bbox": [
+    166.9,
+    320.3,
+    279.9,
+    334.2
+   ],
+   "section_end": 4783
+  },
+  {
+   "heading": "Overview of functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1434,
+   "doc_offset": 4783,
+   "heading_end": 4808,
+   "bbox": [
+    166.9,
+    520.0,
+    317.6,
+    533.9
+   ],
+   "section_end": 6773
+  },
+  {
+   "heading": "Availability, Development, and Documentation",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 629,
+   "doc_offset": 6773,
+   "heading_end": 6817,
+   "bbox": [
+    166.9,
+    234.0,
+    448.8,
+    247.9
+   ],
+   "section_end": 7351
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1207,
+   "doc_offset": 7351,
+   "heading_end": 7361,
+   "bbox": [
+    166.9,
+    349.9,
+    231.8,
+    363.8
+   ],
+   "section_end": 14279
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3347,
+   "text": "zea: A Toolbox for Cognitive Ultrasound Imaging\nTristan S. W. Stevens 1¶, Wessel L. van Nierop 1, Ben Luijten 1,\nVincent van de Schaft 1, Oisín Nolan 1, Beatrice Federici 1, Louis D.\nvan Harten 1, Simon W. Penninga 1, Noortje I. P. Schueler 1, and Ruud\nJ. G. van Sloun 1\n1 Eindhoven University of Technology, the Netherlands ¶ Corresponding author\n\nSummary\nUltrasound imaging is a powerful medical imaging modality that is widely used in clinical\nsettings for various applications, including obstetrics, cardiology, and abdominal imaging.\nWhile ultrasound imaging is non-invasive, real-time, and relatively low-cost compared to other\nimaging modalities such as MRI or CT, it still faces challenges in terms of image quality\nand interpretation. Many signal processing steps are required to extract useful information\nfrom the raw ultrasound data, such as filtering, beamforming, and image reconstruction.\nTraditional ultrasound imaging techniques often suffer from reduced image quality as naive\nassumptions are made in these processing steps, which do not account for the complex nature\nof ultrasound signals. Furthermore, acquisition (action) and reconstruction (perception) of\nultrasound is often performed disjointly. Cognitive ultrasound imaging (Sloun, 2024), see\nFigure 1, is a novel approach that aims to address these challenges by leveraging more powerful\ngenerative models, enabled by advances in deep learning, to close the action-perception loop.\nThis approach requires a redesign of current common ultrasound imaging pipelines, where\nparameters are expected to be changed dynamically based on past and current observations.\nFurthermore, the high-dimensional nature of ultrasound data requires powerful deep generative\nmodels to learn the structured distribution of ultrasound signals and to effectively solve inverse\nproblems that capture the challenges of ultrasound imaging (Stevens, Overdevest, et al.,\n2025). This necessitates a flexible and efficient toolbox that can handle the complexities of\ncognitive ultrasound imaging, including a real-time ultrasound reconstruction pipeline, dynamic\nparameter adjustment, and advanced generative modeling.\nWe present zea (pronounced ze-yah), a Python package for cognitive ultrasound imaging that\nprovides a flexible, modular and differentiable pipeline for ultrasound data processing, as well\nas a collection of pre-defined models for ultrasound image and signal processing. The toolbox\nis designed to be easy to use, with a high-level interface that allows users to define their own\nultrasound reconstruction pipelines, and to integrate deep learning models into the pipeline.\nThe toolbox is built on top of Keras 3 (Chollet & others, 2015), which provides a framework for\nbuilding and training deep learning models with the three major deep learning frameworks as\nbackend: TensorFlow (Abadi et al., 2016), PyTorch (Paszke et al., 2019) and JAX (Bradbury\net al., 2018). This means that it is easy to integrate a custom ultrasound reconstruction\npipeline in a machine learning workflow. In the past few years, several works have used and\ncontributed to zea, including Luijten et al. (2020), Schaft et al. (2025), Stevens et al. (2024),\nNolan et al. (2025), Federici et al. (2025), Stevens, Nolan, Robert, et al. (2025), Penninga et\nal. (2025) and Stevens, Nolan, Somphone, et al. (2025).",
+   "margin_text": "DOI: 10.21105/joss.09881\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Adam Tyson\nReviewers:\n• @tomelse\n• @benfrey\n• @rafaelorozco\n\nSubmitted: 25 June 2025\nPublished: 02 May 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3349,
+   "char_end": 6142,
+   "text": "Action Selection zea.agent.selection\nAcquisition zea.Scan\n\nData Handling\nPerception zea.models.generative\nzea.data\n\nBeamforming zea.Pipeline\n\nFigure 1: High-level overview of an ultrasound perception-action loop implemented in zea.\n\nStatement of need\nThe ultrasound research community has advanced significantly due to publicly available highquality software, including simulation tools such as Field II (Jensen, 2004) and k-wave\n(Treeby & Cox, 2010), as well as reconstruction and real-time processing libraries like USTB\n(Rodriguez-Molares et al., 2017), MUST (Garcia, 2021), ARRUS (Jarosik & others, 2020), FAST\n(Smistad, 2021), QUPS (Brevett, 2024), and vbeam (Kvalevåg et al., 2023). However, existing\nsolutions are not well-equipped for cognitive ultrasound imaging, where the integration of deep\nlearning and dynamic, closed-loop ultrasound reconstruction pipelines is essential. Our aim\nwith zea is to provide a complementary, highly flexible and differentiable pipeline written in a\nmodern deep learning framework, as well as offer a convenient platform for pretrained models.\nThis addresses the need for a modular and extensible library that supports cognitive ultrasound\nworkflows and seamless integration with state-of-the-art machine learning models. While the\nfull realization of cognitive ultrasound imaging remains an ongoing effort, we hope this toolbox\nwill help spur further research and development in the field.\n\nOverview of functionality\n\nzea is an open-source Python package, available at http://github.com/tue-bmd/zea, that\nconsists of the following core components:\n• Data:\nA set of data handling classes such as zea.File, zea.Dataset and\nzea.Dataloader, suited for machine learning workflows.\nzea works with HDF5\nfiles, storing data and acquisition parameters together in a single file, which can be\neasily loaded and saved through the zea API. For more demanding workflows, such as\ntraining deep learning models, zea offers robust data loading utilities such as batching,\nshuffling, caching, and preprocessing. Additionally, we provide examples and conversion\nscripts for popular ultrasound datasets, such as CAMUS (Leclerc et al., 2019), PICMUS\n(Liebgott et al., 2016), and EchoNet (Ouyang et al., 2020).\n• Pipeline: A modular and differentiable pipeline class that allows users to define a sequence\nof operations (zea.Operation) to process ultrasound data. The pipeline is stateless and\nsupports Just in Time (JIT) compilation. Ultimately, this allows for dynamic parameter\nadjustment, as well as real-time integration of deep learning models inside the ultrasound\nreconstruction pipeline.\n• Models: A collection of pre-defined models for ultrasound image and signal processing.\nSimilar to the data, these models can be loaded locally or from the Hugging Face Hub.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6144,
+   "char_end": 9420,
+   "text": "Besides supervised models, zea also provides a set of (deep) generative models, with an\ninterface to solve inverse problems in ultrasound imaging within a probabilistic machine\nlearning framework.\n• Agents: A set of tools to interact with the pipeline and models. These agents can be\nused to alter the pipeline parameters, or select a subset of acquired data. The agent\nmodule closes the action-perception loop (Sloun, 2024), tying together acquisition and\nreconstruction of ultrasound data.\nFor detailed examples and use cases, please refer to the example notebooks available on the\ndocumentation: https://zea.readthedocs.io/.\n\nAvailability, Development, and Documentation\nzea is available through PyPI via pip install zea, and the development version is available\nvia GitHub. GitHub Actions manage continuous integration through automated code testing\n(PyTest), code linting and formatting (Ruff), and documentation generation (Sphinx). The\ndocumentation is hosted on ReadTheDocs. At the time of writing, 20 example notebooks are\navailable, covering the various discussed components of the toolbox. The package is licensed\nunder the Apache License 2.0, which allows for both academic and commercial use.\n\nReferences\nAbadi, M., Barham, P., Chen, J., Chen, Z., Davis, A., Dean, J., Devin, M., Ghemawat,\nS., Irving, G., Isard, M., Kudlur, M., Levenberg, J., Monga, R., Moore, S., Murray,\nD. G., Steiner, B., Tucker, P. A., Vasudevan, V., Warden, P., … Zheng, X. (2016).\nTensorFlow: A System for Large-scale Machine Learning. In K. Keeton & T. Roscoe\n(Eds.), 12th USENIX symposium on operating systems design and implementation, OSDI\n2016, savannah, GA, USA, november 2-4, 2016 (pp. 265-283). USENIX Association.\nhttps://www.usenix.org/conference/osdi16/technical-sessions/presentation/abadi\nBradbury, J., Frostig, R., Hawkins, P., Johnson, M. J., Leary, C., Maclaurin, D., Necula, G.,\nPaszke, A., VanderPlas, J., Wanderman-Milne, S., & Zhang, Q. (2018). JAX: Composable\ntransformations of Python+NumPy programs (Version 0.3.13). http://github.com/jaxml/jax\nBrevett, T. (2024). QUPS: A MATLAB Toolbox for Rapid Prototyping of Ultrasound\nBeamforming and Imaging Techniques. J. Open Source Softw., 9(101), 6772. https:\n//doi.org/10.21105/JOSS.06772\nChollet, F., & others. (2015). Keras. https://keras.io.\nFederici, B., Sloun, R. J. G. van, & Mischi, M. (2025). Active Inference for Closed-loop Transmit\nBeamsteering in Fetal Doppler Ultrasound. IEEE Open Journal of Ultrasonics, Ferroelectrics,\nand Frequency Control, 1-1. https://doi.org/10.1109/OJUFFC.2025.3636108\nGarcia, D. (2021). Make the most of MUST, an open-source Matlab UltraSound Toolbox.\n2021 IEEE International Ultrasonics Symposium (IUS), 1-4. https://doi.org/10.1109/\nIUS52206.2021.9593605\nJarosik, P., & others. (2020). ARRUS: Research/remote ultrasound platform. https://github.\ncom/us4useu/arrus\nJensen, J. A. (2004). Simulation of advanced ultrasound systems using Field II. 2004 2nd\nIEEE International Symposium on Biomedical Imaging: Nano to Macro (IEEE Cat No.\n04EX821), 1, 636-639. https://doi.org/10.1109/ISBI.2004.1398618\nKvalevåg, M. D., Vrålstad, A. E., Rindal, O. M. H., Bjåstad, T. G., Denarie, B., Kristoffersen,\nK., Måsøy, S.-E., & Løvstakken, L. (2023). Vbeam: A Fast and Differentiable Beamformer",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9422,
+   "char_end": 13165,
+   "text": "for Optimizing Ultrasound Imaging. 2023 IEEE International Ultrasonics Symposium (IUS),\n1-4. https://doi.org/10.1109/IUS51837.2023.10307255\nLeclerc, S., Smistad, E., Pedrosa, J., Østvik, A., Cervenansky, F., Espinosa, F., Espeland,\nT., Berg, E. A. R., Jodoin, P.-M., Grenier, T., Lartizien, C., D’hooge, J., Løvstakken,\nL., & Bernard, O. (2019). Deep Learning for Segmentation Using an Open Large-scale\nDataset in 2D Echocardiography. IEEE Trans. Medical Imaging, 38(9), 2198-2210.\nhttps://doi.org/10.1109/TMI.2019.2900516\nLiebgott, H., Rodriguez-Molares, A., Cervenansky, F., Jensen, J. A., & Bernard, O. (2016).\nPlane-wave Imaging Challenge in Medical Ultrasound. 2016 IEEE International Ultrasonics\nSymposium (IUS), 1-4. https://doi.org/10.1109/ULTSYM.2016.7728908\nLuijten, B., Cohen, R., Bruijn, F. J. de, Schmeitz, H. A. W., Mischi, M., Eldar, Y. C., & Sloun,\nR. J. G. van. (2020). Adaptive Ultrasound Beamforming Using Deep Learning. IEEE Trans.\nMedical Imaging, 39(12), 3967-3978. https://doi.org/10.1109/TMI.2020.3008537\nNolan, O., Stevens, T. S. W., Nierop, W. L. van, & Sloun, R. van. (2025). Active Diffusion\nSubsampling. Trans. Mach. Learn. Res., 2025. https://openreview.net/forum?id=\nOGifiton47\nOuyang, D., He, B., Ghorbani, A., Yuan, N., Ebinger, J., Langlotz, C. P., Heidenreich, P.\nA., Harrington, R. A., Liang, D. H., Ashley, E. A., & others. (2020). Video-based AI\nfor beat-to-beat assessment of cardiac function. Nature, 580(7802), 252-256. https:\n//doi.org/10.1038/s41586-020-2145-8\nPaszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T.,\nLin, Z., Gimelshein, N., Antiga, L., Desmaison, A., Köpf, A., Yang, E. Z.,\nDeVito, Z., Raison, M., Tejani, A., Chilamkurthy, S., Steiner, B., Fang, L., …\nChintala, S. (2019).\nPyTorch:\nAn Imperative Style, High-performance Deep\nLearning Library.\nIn H. M. Wallach, H. Larochelle, A. Beygelzimer, F. d’Alché-\nBuc, E. B. Fox, & R. Garnett (Eds.), Advances in neural information processing\nsystems 32:\nAnnual conference on neural information processing systems 2019,\nNeurIPS 2019, december 8-14, 2019, vancouver, BC, canada (pp.\n8024-8035).\nhttps://proceedings.neurips.cc/paper/2019/hash/bdbca288fee7f92f2bfa9f7012727740-\nAbstract.html\nPenninga, S. W., Gorp, H. V., & Sloun, R. J. G. van. (2025). Deep Sylvester Posterior\nInference for Adaptive Compressed Sensing in Ultrasound Imaging. 2025 IEEE International\nConference on Acoustics, Speech and Signal Processing, ICASSP 2025, Hyderabad, India,\nApril 6-11, 2025, 1-5. https://doi.org/10.1109/ICASSP49660.2025.10888253\nRodriguez-Molares, A., Rindal, O. M. H., Bernard, O., Nair, A., Lediju Bell, M. A., Liebgott, H.,\nAusteng, A., & LØvstakken, L. (2017). The UltraSound ToolBox. 2017 IEEE International\nUltrasonics Symposium (IUS), 1-4. https://doi.org/10.1109/ULTSYM.2017.8092389\nSchaft, V. van de, Nolan, O., & Sloun, R. J. G. van. (2025). Off-grid Ultrasound Imaging by\nStochastic Optimization. IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency\nControl, 72, 1245-1255. https://doi.org/10.1109/TUFFC.2025.3586377\nSloun, R. J. G. van. (2024). Active inference and deep generative modeling for cognitive\nultrasound. IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control,\n71(11), 1478-1490. https://doi.org/10.1109/TUFFC.2024.3466290\nSmistad, E. (2021). FAST: A framework for high-performance medical image computing and\nvisualization. In S. McIntosh-Smith (Ed.), IWOCL’21: International workshop on OpenCL,\nmunich germany, april, 2021 (pp. 14:1-14:2). ACM. https://doi.org/10.1145/3456669.\n3456717\nStevens, T. S. W., Meral, F. C., Yu, J., Apostolakis, I. Z., Robert, J.-L., & Sloun, R. J. G.\nvan. (2024). Dehazing Ultrasound Using Diffusion Models. IEEE Trans. Medical Imaging,",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13167,
+   "char_end": 14279,
+   "text": "43(10), 3546-3558. https://doi.org/10.1109/TMI.2024.3363460\nStevens, T. S. W., Nolan, O., Robert, J.-L., & Sloun, R. J. G. van. (2025). Sequential\nPosterior Sampling with Diffusion Models. IEEE International Conference on Acoustics,\nSpeech and Signal Processing (ICASSP), Hyderabad, India, 1-5. https://doi.org/10.1109/\nICASSP49660.2025.10889752\nStevens, T. S. W., Nolan, O., Somphone, O., Robert, J.-L., & Sloun, R. J. G. van. (2025).\nHigh Volume Rate 3D Ultrasound Reconstruction with Diffusion Models. IEEE Trans.\nMedical Imaging. https://doi.org/10.1109/TMI.2025.3645849\nStevens, T. S. W., Overdevest, J., Nolan, O., Nierop, W. L. van, Sloun, R. J. G. van, &\nEldar, Y. C. (2025). Deep generative models for Bayesian inference on high-rate sensor\ndata: Applications in automotive radar and medical imaging. Philosophical Transactions A,\n383(2299), 20240327. https://doi.org/10.1098/rsta.2024.0327\nTreeby, B. E., & Cox, B. T. (2010). K-Wave: MATLAB toolbox for the simulation\nand reconstruction of photoacoustic wave fields. Journal of Biomedical Optics, 15(2),\n021314-021314. https://doi.org/10.1117/1.3360308",
+   "margin_text": ""
+  }
+ ]
+}

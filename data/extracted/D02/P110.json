@@ -1,0 +1,167 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P110",
+ "doi": "10.21105/joss.06973",
+ "title": "GEOS: A performance portable multi-physics simulation framework for subsurface applications",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.06973.pdf",
+ "pdf_sha256": "2309cc679571d1d96bf56c2e1c3b3037e2b64521c27e0b088d7e103b84d4c5a4",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1351,
+   "doc_offset": 1351,
+   "heading_end": 1358,
+   "bbox": [
+    166.9,
+    485.7,
+    223.2,
+    499.6
+   ],
+   "section_end": 2115
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2115,
+   "doc_offset": 2115,
+   "heading_end": 2132,
+   "bbox": [
+    166.9,
+    625.8,
+    279.9,
+    639.7
+   ],
+   "section_end": 3945
+  },
+  {
+   "heading": "GEOS Components",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 977,
+   "doc_offset": 3945,
+   "heading_end": 3960,
+   "bbox": [
+    166.9,
+    251.9,
+    286.0,
+    265.8
+   ],
+   "section_end": 6438
+  },
+  {
+   "heading": "Applications",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3470,
+   "doc_offset": 6438,
+   "heading_end": 6450,
+   "bbox": [
+    166.9,
+    678.8,
+    240.3,
+    692.7
+   ],
+   "section_end": 9539
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 9539,
+   "heading_end": 9555,
+   "bbox": [
+    166.9,
+    102.0,
+    281.3,
+    115.9
+   ],
+   "section_end": 10573
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1034,
+   "doc_offset": 10573,
+   "heading_end": 10583,
+   "bbox": [
+    166.9,
+    301.8,
+    231.8,
+    315.7
+   ],
+   "section_end": 15429
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2966,
+   "text": "GEOS: A performance portable multi-physics\nsimulation framework for subsurface applications\nRandolph R. Settgast 1¶, Ryan M. Aronson 2,3, Julien R. Besset7, Andrea\nBorio 5, Quan M. Bui 1, Thomas J. Byer1, Nicola Castelletto 1,\nAurélien Citrain 7, Benjamin C. Corbett 1, James Corbett1, Philippe\nCordier 2, Matthias A. Cremon 1, Cameron M. Crook 1, Matteo\nCusini 1, Fan Fei 1, Stefano Frambati 7, Jacques Franc 3, Andrea\nFranceschini 3, Matteo Frigo 3, Pengcheng Fu 1, Thomas Gazzola 2,\nHerve Gross 2, Francois Hamon 2, Brian M. Han 1, Yue Hao 1, Rasim\nHasanzade3,4, Michael Homel 1, Jian Huang 2, Tao Jin 1, Isaac Ju 3,\nDickson Kachuma2, Mohammad Karimi-Fard 3, Taeho Kim2, Sergey\nKlevtsov 3, Alexandre Lapene2, Victor A. P. Magri 1, Antoine\nMazuyer 2,3, Mamadou N’diaye3, Daniel Osei-Kuffuor 1, Stefan Povolny1,\nGuotong Ren 4, Shabnam J. Semnani6, Chris S. Sherman 1, Melvin Rey8,\nHamdi A. Tchelepi 3, William R. Tobin 1, Pavel Tomin 4, Lionel\nUntereiner 8, Arturo Vargas 1, Sohail Waziri3,4, Xianhuan Wen 4,\nJoshua A. White 1, and Hui Wu 1\n\n1 Lawrence Livermore National Laboratory, USA 2 TotalEnergies E&P Research & Technology, USA 3\nStanford University, USA 4 Chevron Technical Center, USA 5 Politecnico di Torino, Italy 6 University of\nCalifornia San Diego 7 Inria, Universite de Pau et des Pays de l’Adour 8 Independent ¶ Corresponding\nauthor\n\nSummary\nGEOS is a simulation framework focused on solving tightly coupled multi-physics problems with\nan initial emphasis on subsurface reservoir applications. Currently, GEOS supports capabilities\nfor studying carbon sequestration, geothermal energy, hydrogen storage, and related subsurface\napplications. The unique aspect of GEOS that differentiates it from existing reservoir simulators\nis the ability to simulate tightly coupled compositional flow, poromechanics, fault slip, fracture\npropagation, and thermal effects, etc. Extensive documentation is available on the GEOS\ndocumentation pages (GEOS Documentation, 2024). Note that GEOS, as presented here, is a\ncomplete rewrite of the previous incarnation of the GEOS referred to in (Settgast et al., 2017).\n\nStatement of need\nThe threat of climate change has resulted in an increased focus on mitigating carbon emissions\ninto the atmosphere. Carbon Capture and Storage (CCS) of CO 2 in subsurface reservoirs and\nsaline aquifers is an important component in the strategy to meet global climate goals. Given\nthe 2050 net-zero emissions goals, CO storage capacities required to offset emissions is orders\n2\nof magnitude greater than current levels (Intergovernmental Panel on Climate Change IPCC,\n2023). Evaluation of reservoir performance and containment risks associated with the injection\nof liquefied CO 2 in the subsurface in a reproducible and transparent manner is an important\nconsideration when evaluating new storage sites. As an example of typical complexities in\ncarbon storage reservoirs, the 11th Society of Petroleum Engineers Comparative Solution",
+   "margin_text": "DOI: 10.21105/joss.06973\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Lucy Whalley\nReviewers:\n• @MakisH\n• @timokoch\n• @berenger-eu\n\nSubmitted: 31 May 2024\nPublished: 10 October 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2968,
+   "char_end": 6809,
+   "text": "Project (SPE11) (Nordbotten et al., 2024) provides a benchmark example for evaluating the\nthe predictions of carbon storage simulators. The goal of GEOS is to provide the global\ncommunity with an exascale capable open-source tool that is capable of simulating the complex\ncoupled physics that occurs when liquefied CO 2 is injected into a subsurface reservoir. To\nthis end, GEOS is freely available and focused on the simulation of reservoir integrity through\nvarious failure mechanisms such as caprock failure, fault leakage, and wellbore failure. Open\nsource projects such as OPM (Rasmussen et al., 2021), OpenGeoSys (Naumov et al., 2024),\nDuMux (Koch et al., 2020) and Darts (Voskov et al., 2024) are example efforts that share\nsimilar objectives. However, GEOS stands out in two key areas: the explicit fault modeling\ncoupled with flow and mechanical deformation, and the focus on performance portability on\nplatforms ranging from workstations to exascale supercomputers.\n\nGEOS Components\nThe core C++17 infrastructure provides common computer science capabilities typically\nrequired for solving differential equations using a spatially discrete method. The components of\nthe infrastructure provided by GEOS include a data hierarchy, a discrete mesh data structure,\na mesh-based MPI communications interface, degree-of-freedom management, IO services,\nand a physics package interface.\nBy design, GEOS is intended to be a generic multi-physics simulation platform. The physics\npackage interface in GEOS is intended to encapsulate the development of numerical methods\napplied to the solution of governing equations relevant to a problem. When implementing a\nphysics package for a set of coupled physics equations, each individual physics package is first\ndeveloped as a stand-alone capability. The single physics capabilities are then applied together\nin a coupled physics package and solved through a flexible strategy ranging from solving the\nfully monolithic system to a split operator approach.\nTo solve the linear systems that arise from the boundary value problem, GEOS maintains\na generic linear algebra interface (LAI) capable of wrapping various linear algebra packages\nsuch as hypre (Falgout & Yang, 2002), PETSc (Balay et al., 2024), and Trilinos (Heroux\net al., 2005). Currently, in GEOS only the hypre interface is actively maintained. For every\nmulti-physics problem involving the solution of a coupled linear system, GEOS currently relies\non a multigrid reduction preconditioning strategy available in hypre (Bui et al., 2020, 2021).\nThe performance portability strategy utilized by GEOS applies LLNL’s suite of portability\ntools RAJA (David A. Beckingsale et al., 2019), CHAI (CHAI, 2023), and Umpire (D. A.\nBeckingsale et al., 2020). The RAJA performance portability layer provides performance\nportable kernel launching and wrappers for reductions, atomics, and local/shared memory to\nachieve performance on both CPU and GPU hardware. The combination of CHAI/Umpire\nprovides memory motion management for platforms with heterogeneous memory spaces\n(i.e., host and device memory). Through this strategy, GEOS has been successfully run on\nplatforms ranging from GPU-based Exa-scale systems to CPU-based laptops with near-optimal\nof performance.\nIn addition to its C++ core, the GEOS project provides a Python3 interface that allows for the\nintegration of the simulation capabilities into complex Python workflows involving components\nunrelated to GEOS.\n\nApplications\nTo date GEOS has been used to simulate problems relevant to CO 2 storage, enhanced\ngeothermal systems, hydrogen storage, and both conventional and unconventional oil and gas\nextraction. Often these simulations involve coupling between compositional multiphase flow\nand transport, poroelasticity, thermal transport, and interactions with faults and fractures.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6811,
+   "char_end": 9537,
+   "text": "As an example of a field case where GEOS has been applied, we present a coupled compositional\nflow/mechanics simulation of CO 2 injection and storage at a large real-world storage site.\nFigure 1a illustrates the computational mesh and Figure 1b shows results after 25 years of\ninjection. Simulations such as this will play a critical role in predicting the viability of potential\nCO 2 storage sites.\n\ntetrahedra: 1,579,378\ninjection well\npyramids:\n457,793\nhexahedra: 1,464,796\n\n~5 km\nsea floor\n\nCO2 plume\noverburden\n\nreservoir\n~60 km\n\nunderburden\n\n~20 km\n\n(a)\n(b)\n\nFigure 1: Real world CO 2 storage site: (a) discrete mesh, transparency is used for the overburden region\nto reveal the complex faulted structure of the storage reservoir; (b) results of a compositional flow\nsimulation after 25 years of CO 2 injection. The CO 2 plume is shown in white near the bottom of the well.\nColors in the reservoir layer indicate changes in fluid pressure, and the colors in the overburden indicate\nvertical displacement resulting from the injection. Note that color scales have been removed intentionally.\n\nAs an example of the weak scalability of GEOS on an exascale class system, we present two\nweak scaling studies on a simple wellbore geometry run on the Frontier supercomputer at\nOak Ridge National Laboratory. Frontier is comprised of 9,472 Cray EX235a nodes that\neach contain a single AMD EPYC 7A53 CPU and four AMD MI250X GPUs (Atchley et al.,\n2023). Note that each MI250X is comprised of two Graphics Compute Dies (GCD), with\neach GCD appearing as a GPU to the operating system. A more detailed discussion and\ninstructions to reproduce the results are available in the Performance Benchmarks of the GEOS\ndocumentation.\nThe weak scaling results for mechanics are presented in (Figure 2a) and shows nearly flat\nscaling of the GEOS processes (assembly/field synchronization) up to 32,768 GPUs (81.3×109\ndegrees-of-freedom). There is a moderate decrease in efficiency with the application of the\nhypre preconditioner setup and solve, but given the complexity of those algorithms, this level\nof scaling efficiency is excellent. The weak scaling results of compositional flow are presented\nin Figure 2b shows excellent scaling up to 2,048 GPUs.\n\n(a) Mechanics\n(b) Compositional flow\n8\n1.25\n\n6\n1.00\nGEOS\nMatrix creation\n0.75\n4\nHypre setup\n0.50\nHypre solve\nTotal\n2\n0.25\n\n0\n0.00\n(20.7M)\n\n(162M) 512 (1.3B)\n\n(10.2B)\n\n(81.3B)\n\n(19.2M)\n\n(153M)\n\n256 (1.2B)\n\n(9.8B)\n8\n64\n4,096\n32,768\n\n4\n32\n2,048\nNumber of GPUs (Global DOFs)\nNumber of GPUs (Global DOFs)\n\nFigure 2: Weak scaling results on ORNL/Frontier: average execution time per newton iteration vs\n\nnumber of GPUs for a mechanics (a) and a compositional flow (b) simulation, respectively.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9539,
+   "char_end": 13014,
+   "text": "Acknowledgements\nThis work was performed under the auspices of the U.S. Department of Energy by Lawrence\nLivermore National Laboratory under Contract DE-AC52-07NA27344. LLNL release number\nLLNL-JRNL-864747.\nThis research was supported by the Exascale Computing Project (ECP), Project Number:\n17-SC-20-SC, a collaborative effort of two DOE organizations - the Office of Science and\nthe National Nuclear Security Administration, responsible for the planning and preparation of\na capable exascale ecosystem, including software, applications, hardware, advanced system\nengineering and early testbed platforms, to support the nation’s exascale computing imperative.\nSupport was provided by TotalEnergies and Chevron through the FC-MAELSTROM project, a\ncollaborative effort between Lawrence Livermore National Laboratory, TotalEnergies, Chevron,\nand Stanford University, aiming to develop an exascale compatible, multiscale, research-oriented\nsimulator for modeling fully coupled flow, transport and geomechanics in geological formations.\n\nReferences\nAtchley, S., Zimmer, C., Lange, J., Bernholdt, D., Melesse Vergara, V., Beck, T., Brim,\nM., Budiardja, R., Chandrasekaran, S., Eisenbach, M., Evans, T., Ezell, M., Frontiere,\nN., Georgiadou, A., Glenski, J., Grete, P., Hamilton, S., Holmen, J., Huebl, A., …\nYeung, P. K. (2023). Frontier: Exploring exascale. Proceedings of the International\nConference for High Performance Computing, Networking, Storage and Analysis. https:\n//doi.org/10.1145/3581784.3607089\nBalay, S., Abhyankar, S., Adams, M. F., Benson, S., Brown, J., Brune, P., Buschelman, K.,\nConstantinescu, E. M., Dalcin, L., Dener, A., Eijkhout, V., Faibussowitsch, J., Gropp, W.\nD., Hapla, V., Isaac, T., Jolivet, P., Karpeev, D., Kaushik, D., Knepley, M. G., … Zhang, J.\n(2024). PETSc Web page. https://petsc.org/\nBeckingsale, David A., Burmark, J., Hornung, R., Jones, H., Killian, W., Kunen, A. J.,\nPearce, O., Robinson, P., Ryujin, B. S., & Scogland, T. R. W. (2019). RAJA: Portable\nperformance for large-scale scientific applications. 2019 IEEE/ACM International Workshop\non Performance, Portability and Productivity in HPC (P3HPC), 71-81. https://doi.org/10.\n1109/P3HPC49587.2019.00012\nBeckingsale, D. A., McFadden, M. J., Dahm, J. P. S., Pankajakshan, R., & Hornung,\nR. D. (2020). Umpire: Application-focused management and coordination of complex\nhierarchical memory. IBM Journal of Research and Development, 64(3/4), 15:1-15:10.\nhttps://doi.org/10.1147/JRD.2019.2954403\nBui, Q. M., Hamon, F. P., Castelletto, N., Osei-Kuffuor, D., Settgast, R. R., & White, J. A.\n(2021). Multigrid reduction preconditioning framework for coupled processes in porous and\nfractured media. Computer Methods in Applied Mechanics and Engineering, 387, 114111.\nhttps://doi.org/10.1016/j.cma.2021.114111\nBui, Q. M., Osei-Kuffuor, D., Castelletto, N., & White, J. A. (2020). A scalable multigrid\nreduction framework for multiphase poromechanics of heterogeneous media. SIAM Journal\non Scientific Computing, 42(2), B379-B396. https://doi.org/10.1137/19M1256117\nCHAI. (2023). CHAI. In GitHub repository. GitHub. https://github.com/LLNL/chai\nFalgout, R. D., & Yang, U. M. (2002). Hypre: A library of high performance preconditioners.\nLecture Notes in Computer Science, 632-641. https://doi.org/10.1007/3-540-47789-6_66\nGEOS documentation. (2024). https://geosx-geosx.readthedocs-hosted.com/en/latest/\nHeroux, M. A., Bartlett, R. A., Howle, V. E., Hoekstra, R. J., Hu, J. J., Kolda, T. G.,",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13016,
+   "char_end": 15429,
+   "text": "Lehoucq, R. B., Long, K. R., Pawlowski, R. P., Phipps, E. T., Salinger, A. G., Thornquist,\nH. K., Tuminaro, R. S., Willenbring, J. M., Williams, A., & Stanley, K. S. (2005). An\noverview of the Trilinos project. ACM Trans. Math. Softw., 31(3), 397-423. https:\n//doi.org/10.1145/1089014.1089021\nIntergovernmental Panel on Climate Change IPCC. (2023). Climate Change 2022 - Mitigation\nof Climate Change: Working Group III Contribution to the Sixth Assessment Report of\nthe Intergovernmental Panel on Climate Change. Cambridge University Press. https:\n//doi.org/10.1017/9781009157926\nKoch, T., Glaser, D., Weishaupt, K., Ackermann, S., Beck, M., Becker, B., Burbulla, S.,\nClass, H., Coltman, E., Emmert, S., Fetzer, T., Gruninger, C., Heck, K., Hommel, J.,\nKurz, T., Lipp, M., Mohammadi, F., Scherrer, S., Schneider, M., … Flemisch, B. (2020).\nDuMux 3 - an open-source simulator for solving flow and transport problems in porous\nmedia with a focus on model coupling. Computers & Mathematics with Applications.\nhttps://doi.org/10.1016/j.camwa.2020.02.012\nNaumov, D., Bilke, L., Lehmann, C., Fischer, T., Wang, W., Silbermann, C., Thiedau, J., &\nSelzer, P. (2024). OpenGeoSys (Version 6.5.2). Zenodo. https://doi.org/10.5281/zenodo.\n11652195\nNordbotten, J. M., Ferno, M. A., Flemisch, B., Kovscek, A. R., & Lie, K. A. (2024). The 11th\nSociety of Petroleum Engineers Comparative Solution Project: Problem Definition. SPE\nJournal, 29(5), 2507-2524. https://doi.org/10.2118/218015-PA\nRasmussen, A. F., Sandve, T. H., Bao, K., Lauser, A., Hove, J., Skaflestad, B., Klöfkorn,\nR., Blatt, M., Rustad, A. B., Sævareid, O., Lie, K.-A., & Thune, A. (2021). The Open\nPorous Media Flow reservoir simulator. Computers & Mathematics with Applications, 81,\n159-185. https://doi.org/10.1016/j.camwa.2020.05.014\nSettgast, R. R., Fu, P., Walsh, S. D. C., White, J. A., Annavarapu, C., & Ryerson, F. J.\n(2017). A fully coupled method for massively parallel simulation of hydraulically driven\nfractures in 3-dimensions. International Journal for Numerical and Analytical Methods in\nGeomechanics, 41(5), 627-653. https://doi.org/10.1002/nag.2557\nVoskov, D., Saifullin, I., Novikov, A., Wapperom, M., Orozco, L., Seabra, G. S., Chen, Y.,\nKhait, M., Lyu, X., Tian, X., Hoop, S. de, & Palha, A. (2024). open Delft Advanced\nResearch Terra Simulator (open-DARTS). Journal of Open Source Software, 9(99), 6737.\nhttps://doi.org/10.21105/joss.06737",
+   "margin_text": ""
+  }
+ ]
+}

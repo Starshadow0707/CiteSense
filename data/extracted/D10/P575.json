@@ -1,0 +1,183 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P575",
+ "doi": "10.21105/joss.04522",
+ "title": "haldensify: Highly adaptive lasso conditional density estimation in R",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.04522.pdf",
+ "pdf_sha256": "665c6e0077fb0f15e369e6369db7e137f669963baad6f554b9aa79b6052edc45",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 474,
+   "doc_offset": 474,
+   "heading_end": 481,
+   "bbox": [
+    166.9,
+    290.4,
+    223.2,
+    304.4
+   ],
+   "section_end": 1867
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1867,
+   "doc_offset": 1867,
+   "heading_end": 1884,
+   "bbox": [
+    166.9,
+    514.1,
+    283.6,
+    528.0
+   ],
+   "section_end": 3501
+  },
+  {
+   "heading": "Conditional Density Estimation and Modern Causal Inference",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3501,
+   "heading_end": 3559,
+   "bbox": [
+    166.9,
+    102.0,
+    539.0,
+    115.9
+   ],
+   "section_end": 8779
+  },
+  {
+   "heading": "haldensify’s Scope",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 359,
+   "doc_offset": 8779,
+   "heading_end": 8797,
+   "bbox": [
+    166.9,
+    168.2,
+    288.3,
+    182.1
+   ],
+   "section_end": 11434
+  },
+  {
+   "heading": "Availability",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 3014,
+   "doc_offset": 11434,
+   "heading_end": 11446,
+   "bbox": [
+    166.9,
+    565.3,
+    232.3,
+    579.2
+   ],
+   "section_end": 12512
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 12512,
+   "heading_end": 12527,
+   "bbox": [
+    166.9,
+    102.0,
+    274.6,
+    115.9
+   ],
+   "section_end": 12661
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 149,
+   "doc_offset": 12661,
+   "heading_end": 12671,
+   "bbox": [
+    166.9,
+    170.3,
+    231.8,
+    184.2
+   ],
+   "section_end": 18311
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3499,
+   "text": "haldensify: Highly adaptive lasso conditional density\nestimation in R\nNima S. Hejazi 1, Mark J. van der Laan 2,3, and David Benkeser 4\n\n1 Department of Biostatistics, T.H. Chan School of Public Health, Harvard University 2 Division of\nBiostatistics, School of Public Health, University of California, Berkeley 3 Department of Statistics,\nUniversity of California, Berkeley 4 Department of Biostatistics and Bioinformatics, Rollins School of\nPublic Health, Emory University\n\nSummary\nThe haldensify R package serves as a toolbox for nonparametric conditional density estimation\nbased on the highly adaptive lasso, a flexible nonparametric algorithm for the estimation of\nfunctional statistical parameters (e.g., conditional mean, hazard, density). Building upon an\nearlier proposal (Dı́az & van der Laan, 2011), haldensify leverages the relationship between\nthe hazard and density functions to estimate the latter by applying pooled hazard regression to\na synthetic repeated measures dataset created from the input data, relying upon the framework\nof cross-validated loss-based estimation to yield an optimal estimator (Dudoit & van der Laan,\n2005; van der Laan et al., 2004). While conditional density estimation is a fundamental problem\nin statistics, arising naturally in a variety of applications (including machine learning), it plays\na critical role in estimating the causal effects of continuous- or ordinal-valued treatments. In\nsuch settings this covariate-conditional treatment density has been termed the generalized\npropensity score (Hirano & Imbens, 2004; Imai & Van Dyk, 2004), and, like its analog for\nbinary treatments (Rosenbaum & Rubin, 1983), serves as a key ingredient in developing both\ninverse probability weighted and doubly robust estimators of causal effects (Dı́az & van der\nLaan, 2012, 2018; Haneuse & Rotnitzky, 2013; Hejazi et al., 2022).\n\nStatement of Need\nConditional density estimation is an important fundamental problem in the computational\nsciences and statistics, having garnered (independent) attention in machine learning (Sugiyama\net al., 2012; Takeuchi et al., 2009), semiparametric estimation (Cheng & Chu, 2004; Qin,\n1998), and causal inference (Dı́az & van der Laan, 2011; Hirano & Imbens, 2004; Zhu et\nal., 2015). Techniques for the nonparametric estimation of this quantity, complete with\nasymptotic optimality guarantees, have received comparatively limited attention. Similarly,\ndespite the critical role of the generalized propensity score in the estimation of the causal\neffects of continuous treatments, this nuisance parameter is usually estimated with restrictive\nparametric modeling strategies, ultimately sharply limiting the quality of downstream point\nestimates and corresponding statistical inference (e.g., hypothesis tests, confidence intervals).\nApproaches for flexibly estimating the generalized propensity score have received limited\nattention (Dı́az & van der Laan, 2011; Zhu et al., 2015), and software implementations of\nthese techniques are, to the best of our knowledge, exceedingly rare, compared to, for example,\nregression algorithms for estimating conditional means. haldensify aims to partially fill this\ngap by implementing a flexible, nonparametric estimator of a conditional (or marginal) density,\nappropriate for estimation of the generalized propensity score and useful for the construction of\ninverse probability weighted or doubly robust estimators of a class of causal effect parameters\ntailored to continuous treatments.",
+   "margin_text": "DOI: 10.21105/joss.04522\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mark A. Jensen\nReviewers:\n• @turgeonmaxime\n• @adibender\n\nSubmitted: 18 May 2022\nPublished: 23 September 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3501,
+   "char_end": 8418,
+   "text": "Conditional Density Estimation and Modern Causal Inference\nConditional density estimation is a challenging and fundamental problem in statistical learning\ntheory. Owing to the high frequency with which conditional density estimation arises in\nstatistics and machine learning, a wide range of techniques have been proposed - under a\ncorrespondingly wide range of assumptions. Some techniques are based in kernel smoothing\n(e.g., Takeuchi et al., 2009), others in specialized neural network architectures (e.g., Neuneier\net al., 1994), and others still in the direct estimation of ratios of conditional densities (e.g.,\nSugiyama et al., 2012). Most approaches make restrictive (parametric) assumptions about the\nform of the underlying density functional or fail to achieve convergence rates (of the estimator\nto the true, underlying conditional density) necessary for semiparametric inference. As such,\nanalysts must often negotiate a difficult tradeoff between tractability, ease of implementation,\nand optimality properties of the chosen estimator. To partially resolve this open challenge,\nhaldensify implements a nonparametric conditional density estimation procedure, making few\nassumptions regarding the underlying form of the density functional, with rate-convergence\nguarantees compatible with modern semiparametric inference and causal machine learning.\nThe algorithm implemented in haldensify is an improved and tailored version of the proposal\nof Dı́az & van der Laan (2011), who formulated a nonparametric conditional density estimator\nbased on the relationship between the density and hazard functions. This algorithm proceeds\nby, first, partitioning the support of the dependent variable into a user-specified number of bins\nand recasting the input dataset into a repeated measures structure, in which each observational\nunit is represented by a variable number of records (with the terminal record corresponding\nto the position of the bin over the discretized support into which the observed value of the\ndependent variable falls). Next, the hazard probability, conditional on any covariates, of the\ndependent variable falling in a given bin along the discretized support is estimated by applying\nthe highly adaptive lasso (HAL) algorithm (Benkeser & van der Laan, 2016; van der Laan,\n2015, 2017) (in this case, for binary regression), via the hal9001 package (Coyle et al., 2022;\nHejazi, Coyle, et al., 2020); this step is often labeled “pooled hazards” regression. Under\nplausible assumptions on the global variation of the target functional, HAL has been shown to\nconverge at a suitable rate (≈ 𝑛−1/3 per Bibaut & Laan (2019)) for standard semiparametric\nefficiency theory to apply to any estimators incorporating this conditional density estimator;\nhowever, in this application, the ℓ 1 (i.e., lasso) penalty of the HAL estimator is updated to\nutilize a loss function suitable for density estimation (Dudoit & van der Laan, 2005; van der\nLaan et al., 2004). In a final step, the conditional hazard estimates are rescaled to conditional\ndensity estimates by dividing the estimated hazard probabilities by the respective bin widths.\nThe advantages derived from the flexibility and rate-convergence properties of this algorithm are\nespecially apparent in causal inference problems with continuous treatments. In such problems,\na key nuisance parameter is the generalized propensity score (GPS), the conditional density of\nthe treatment, given covariates. This nuisance parameter is required to be well-estimated (in\na rate-convergence sense) for the construction of asymptotically efficient estimators (e.g., of\ntreatment effects), which attain the minimal possible variance in a given regularity class. Such\nestimators are desirable since, theoretically speaking, they admit the tightest confidence intervals\nand most sensitive hypothesis tests, making inference based upon these more informative for\ndownstream decision making. For example, the GPS is a nuisance parameter required for\nestimation of the counterfactual mean of a modified treatment policy (MTP) (Dı́az & van der\nLaan, 2018; Haneuse & Rotnitzky, 2013), a type of intervention that perturbs the natural (or\nobserved) value of the treatment. Doubly robust estimators of this counterfactual quantity are\nimplemented in the txshift R package (Hejazi & Benkeser, 2020, 2022), which relies upon\nhaldensify for estimation of the GPS and has been used in estimating counterfactual vaccine\nefficacy based on MTPs interpretable as corresponding to hypothetical (next-generation)\nvaccines that modulate the activity of target immunologic biomarkers in vaccine efficacy\nclinical trials (Hejazi, van der Laan, et al., 2020). Alternative, asymptotically efficient and\nnonparametric inverse probability weighted (IPW) estimators (Ertefaie et al., 2022) of such\ncounterfactual mean parameters are implemented in haldensify’s ipw_shift() function, which",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8420,
+   "char_end": 12510,
+   "text": "constructs these IPW estimators by combining haldensify’s GPS estimator (implemented\nin the eponymous haldensify() function) with the sieve estimation framework to select\nan asymptotically optimal IPW estimator with respect to criteria rooted in semiparametric\nefficiency theory; Hejazi et al. (2022) give a formal description of these novel IPW estimators.\n\nhaldensify’s Scope\n\nThe haldensify R package combines the binning and hazard estimation strategy of Dı́az & van\nder Laan (2011) with HAL regression (Benkeser & van der Laan, 2016), resulting in a flexible,\nnonparametric conditional density estimator. This procedure - accessible via the eponymous\nhaldensify() function - relies upon the hal9001 R package (Coyle et al., 2022; Hejazi, Coyle,\net al., 2020) for the HAL regression step and upon the origami R package (Coyle & Hejazi,\n2018) for cross-validated selection of tuning parameters (e.g., number of bins, ℓ 1 regularization)\nso as to empirically minimize the negative log-density loss (Dudoit & van der Laan, 2005).\nhaldensify additionally adjusts the proposal of Dı́az & van der Laan (2011) to (1) incorporate\nsample-level weights and (2) apply HAL regression to the repeated measures data structure\nin a manner tailored for density estimation on the hazard scale. The nonparametric IPW\nestimators of Hejazi et al. (2022) have been implemented in the ipw_shift() function.\nIn order to ensure a simplified and minimal API, the haldensify package exposes only a\nlimited set of functions: (1) the haldensify() function, which facilitates the estimation of\nconditional (or marginal) densities as described above, and (2) the ipw_shift() function,\nwhich implements nonparametric IPW estimators of the causal effect of an additive modified\ntreatment policy. As IPW estimators require estimation of the generalized propensity score\nas an intermediate (nuisance) step, this latter function internally calls the former; moreover, the ipw_shift() function and the various selectors to which it provides access (e.g.,\nselector_gcv() for estimator selection based on “global” cross-validation) have been studied\nfrom a theoretical-methodological perspective in Hejazi et al. (2022). The haldensify()\nfunction is complemented by appropriate predict() and plot() methods, the former to allow\nfor the estimated conditional density to be evaluated at new values of the variable of interest\nand its conditioning set and the latter to visualize the resultant estimators along the regularization trajectory. The ipw_shift() function is accompanied by a corresponding confint()\nmethod to easily generate confidence intervals around the IPW point estimates. The S3 classes\nreturned by both of these functions have custom print() methods to allow for their results to\nbe easily inspected. Several internal utility functions, including, for example, cv_haldensify(),\nmap_hazard_to_density(), and selector_dcar(), implement core aspects of the conditional\ndensity estimation and nonparametric IPW estimation methodology.\n\nAvailability\n\nFuture software development efforts will be focused primarily along two avenues: (1) improving the computational aspects of the conditional density estimation procedure, possibly to\ninclude random sampling from the internally generated repeated measures dataset, and (2)\nfurther adjustments to the undersmoothing estimator selection strategies implemented for\nnonparametric IPW estimation, to be based on future methodological progress. Software\nmaintenance efforts will focus on ensuring that the package remains compatible with future\nversions of the hal9001 package (Coyle et al., 2022; Hejazi, Coyle, et al., 2020). Currently,\nstable releases of the haldensify package are made available via the Comprehensive R Archive\nNetwork (CRAN, R Core Team, 2022) at https://CRAN.R-project.org/package=haldensify,\nwhile development efforts are carried out on the package’s version-controlled repository, publicly hosted at https://github.com/nhejazi/haldensify. To date (mid-September 2022), CRAN\nrecords indicate that haldensify has been downloaded over 14,400 times.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12512,
+   "char_end": 15671,
+   "text": "Acknowledgments\nNSH’s contributions to this work were supported in part by a grant from the National Science\nFoundation (award number DMS 2102840).\n\nReferences\n\nBenkeser, D., & van der Laan, M. J. (2016). The highly adaptive lasso estimator. Proceedings\nof the International Conference on Data Science and Advanced Analytics, 2016, 689.\nhttps://doi.org/10.1109/dsaa.2016.93\nBibaut, A. F., & Laan, M. J. van der. (2019). Fast rates for empirical risk minimization with\ncadlag losses with bounded sectional variation norm. arXiv Preprint arXiv:1907.09244.\nhttps://arxiv.org/abs/1907.09244\nCheng, K. F., & Chu, C.-K. (2004). Semiparametric density estimation under a two-sample\ndensity ratio model. Bernoulli, 10(4), 583-604. https://doi.org/10.3150/bj/1093265631\nCoyle, J. R., & Hejazi, N. S. (2018). origami: A generalized framework for cross-validation in\nR. The Journal of Open Source Software, 3(21). https://doi.org/10.21105/joss.00512\nCoyle, J. R., Hejazi, N. S., Phillips, R. V., van der Laan, L. W., & van der Laan, M. J. (2022).\nhal9001: The scalable highly adaptive lasso. https://doi.org/10.5281/zenodo.3558313\nDı́az, I., & van der Laan, M. J. (2011). Super learner based conditional density estimation\nwith application to marginal structural models. International Journal of Biostatistics, 7(1),\n1-20. https://doi.org/10.2202/1557-4679.1356\nDı́az, I., & van der Laan, M. J. (2012). Population intervention causal effects based on\nstochastic interventions. Biometrics, 68(2), 541-549. https://doi.org/10.1111/j.1541-0420.\n2011.01685.x\nDı́az, I., & van der Laan, M. J. (2018). Stochastic treatment regimes. In Targeted learning in\ndata science: Causal inference for complex longitudinal studies (pp. 167-180). Springer.\nhttps://doi.org/10.1007/978-3-319-65304-4_14\nDudoit, S., & van der Laan, M. J. (2005). Asymptotics of cross-validated risk estimation in\nestimator selection and performance assessment. Statistical Methodology, 2(2), 131-154.\nhttps://doi.org/10.1016/j.stamet.2005.02.003\nErtefaie, A., Hejazi, N. S., & van der Laan, M. J. (2022). Nonparametric inverse-probability-weighted estimators based on the highly adaptive lasso. Biometrics, (in press). https:\n//doi.org/10.1111/biom.13719\nHaneuse, S., & Rotnitzky, A. (2013). Estimation of the effect of interventions that modify the\nreceived treatment. Statistics in Medicine, 32(30), 5260-5277. https://doi.org/10.1002/\nsim.5907\nHejazi, N. S., & Benkeser, D. C. (2020). txshift: Efficient estimation of the causal effects\nof stochastic interventions in R. Journal of Open Source Software, 5(54), 2447. https:\n//doi.org/10.21105/joss.02447\nHejazi, N. S., & Benkeser, D. C. (2022). txshift: Efficient estimation of the causal effects of\nstochastic interventions. https://doi.org/10.5281/zenodo.4070042\nHejazi, N. S., Benkeser, D., Dı́az, I., & van der Laan, M. J. (2022). Efficient estimation\nof modified treatment policy effects based on the generalized propensity score. https:\n//arxiv.org/abs/2205.05777\nHejazi, N. S., Coyle, J. R., & van der Laan, M. J. (2020). hal9001: Scalable highly adaptive lasso\nregression in R. Journal of Open Source Software. https://doi.org/10.21105/joss.02526",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 15673,
+   "char_end": 18311,
+   "text": "Hejazi, N. S., van der Laan, M. J., Janes, H. E., Gilbert, P. B., & Benkeser, D. C. (2020).\nEfficient nonparametric inference on the effects of stochastic interventions under twophase sampling, with applications to vaccine efficacy trials. Biometrics, 77(4), 1241-1253.\nhttps://doi.org/10.1111/biom.13375\nHirano, K., & Imbens, G. W. (2004). The propensity score with continuous treatments. Applied\nBayesian Modeling and Causal Inference from Incomplete-Data Perspectives, 226164, 73-84.\nImai, K., & Van Dyk, D. A. (2004). Causal inference with general treatment regimes:\nGeneralizing the propensity score. Journal of the American Statistical Association, 99(467),\n854-866.\nNeuneier, R., Hergert, F., Finnoff, W., & Ormoneit, D. (1994). Estimation of conditional\ndensities: A comparison of neural network approaches. International Conference on Artificial\nNeural Networks, 689-692. https://doi.org/10.1007/978-1-4471-2097-1_162\nQin, J. (1998). Inferences for case-control and semiparametric two-sample density ratio models.\nBiometrika, 85(3), 619-630. https://doi.org/10.1093/biomet/85.3.619\nR Core Team. (2022). R: A language and environment for statistical computing. R Foundation\nfor Statistical Computing. https://www.R-project.org/\nRosenbaum, P. R., & Rubin, D. B. (1983). The central role of the propensity score in\nobservational studies for causal effects. Biometrika, 70(1), 41-55. https://doi.org/10.\n1017/cbo9780511810725.016\nSugiyama, M., Suzuki, T., & Kanamori, T. (2012). Density ratio estimation in machine\nlearning. Cambridge University Press.\nTakeuchi, I., Nomura, K., & Kanamori, T. (2009). Nonparametric conditional density estimation\nusing piecewise-linear solution path of kernel quantile regression. Neural Computation,\n21(2), 533-559. https://doi.org/10.1162/neco.2008.10-07-628\nvan der Laan, M. J. (2015). A generally efficient targeted minimum loss based estimator\n(No. 343). University of California, Berkeley. https://biostats.bepress.com/ucbbiostat/\npaper343/\nvan der Laan, M. J. (2017). A generally efficient targeted minimum loss-based estimator\nbased on the highly adaptive lasso. International Journal of Biostatistics, 13(2). https:\n//doi.org/10.1515/ijb-2015-0097\nvan der Laan, M. J., Dudoit, S., & Keles, S. (2004). Asymptotic optimality of likelihood-based\ncross-validation. Statistical Applications in Genetics and Molecular Biology, 3(1), 1-23.\nhttps://doi.org/10.2202/1544-6115.1036\nZhu, Y., Coffman, D. L., & Ghosh, D. (2015). A boosting algorithm for estimating generalized\npropensity scores with continuous treatments. Journal of Causal Inference, 3(1), 25-40.\nhttps://doi.org/10.1515/jci-2014-0022",
+   "margin_text": ""
+  }
+ ]
+}

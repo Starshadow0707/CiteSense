@@ -1,0 +1,172 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P399",
+ "doi": "10.21105/joss.04363",
+ "title": "RedOak: a reference-free and alignment-free structure for indexing a collection of similar genomes",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.04363.pdf",
+ "pdf_sha256": "ad7bbb23946452008e9cd57956383d409275d36e2d8d730f3a195c7f18640aea",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 562,
+   "doc_offset": 562,
+   "heading_end": 569,
+   "bbox": [
+    166.9,
+    304.4,
+    223.2,
+    318.3
+   ],
+   "section_end": 1216
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1216,
+   "doc_offset": 1216,
+   "heading_end": 1233,
+   "bbox": [
+    166.9,
+    432.4,
+    279.9,
+    446.3
+   ],
+   "section_end": 2893
+  },
+  {
+   "heading": "Complexity",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2893,
+   "heading_end": 2903,
+   "bbox": [
+    166.9,
+    102.0,
+    233.8,
+    115.9
+   ],
+   "section_end": 4141
+  },
+  {
+   "heading": "Implementation",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1248,
+   "doc_offset": 4141,
+   "heading_end": 4155,
+   "bbox": [
+    166.9,
+    412.9,
+    260.8,
+    426.9
+   ],
+   "section_end": 8562
+  },
+  {
+   "heading": "Example",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2330,
+   "doc_offset": 8562,
+   "heading_end": 8569,
+   "bbox": [
+    166.9,
+    451.2,
+    217.9,
+    465.1
+   ],
+   "section_end": 10279
+  },
+  {
+   "heading": "Results",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 10279,
+   "heading_end": 10286,
+   "bbox": [
+    166.9,
+    102.0,
+    210.3,
+    115.9
+   ],
+   "section_end": 11025
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 746,
+   "doc_offset": 11025,
+   "heading_end": 11035,
+   "bbox": [
+    166.9,
+    417.5,
+    231.8,
+    431.4
+   ],
+   "section_end": 12451
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2891,
+   "text": "RedOak: a reference-free and alignment-free structure\nfor indexing a collection of similar genomes\nClément Agret 1,2,5¶, Annie Chateau 1,4, Gaetan Droc 2, Gautier\nSarah 3, Manuel Ruiz 2,4, and Alban Mancheron 1,4\n\n1 LIRMM, Univ Montpellier, CNRS, Montpellier, France 2 Cirad, UMR AGAP, Avenue Agropolis,\nMontpellier, France 3 INRA, UMR AGAP, 2 Place Pierre Viala, Montpellier, France 4 Institut de\nBiologie Computationnelle, Montpellier, France 5 CRIStAL, Centre de Recherche en Informatique Signal\net Automatique de Lille, Lille, France ¶ Corresponding author\n\nSummary\nHere we present RedOak, a reference-free and alignment-free software package that allows for\nthe indexing of a large collection of similar genomes. RedOak can also be applied to reads from\nunassembled genomes, and it provides a nucleotide sequence query function. Our method is\nabout the analysis of complete genomes from the 3000 rice genomes sequencing project, but\nour indexing structure is generic enough to be used in similar projects. This software is based\non a k-mer approach and has been developed to be heavily parallelized and distributed on\nseveral nodes of a cluster. The source code of our RedOak algorithm is available at RedOak.\n\nStatement of need\nRedOak may be really useful for biologists and bioinformaticians expecting to extract information\nfrom large sequence datasets.\nThe indexation of complete genomes is an important stage in the exploration and understanding\nof data from living organisms. Complete genomes, or at least a set of sequences representing\nwhole genomes, i.e., draft genomes, are becoming increasingly easy to obtain through the\nintensive use of high-throughput sequencing. A new genomic era is coming, therein not only\nbeing focused on the analyses of specific genes and sequences regulating them but moving\ntoward studies using from ten to several thousands of complete genomes per species. Such a\ncollection is usually called a pan-genome [Computational Pan-Genomics (2016)](Golicz et al.,\n2016). Within pan-genomes, large portions of genomes are shared between individuals. This\nfeature could be exploited to reduce the storage cost of the genomes.\nBased on this idea, this paper introduces an efficient data structure to index a collection of\nsimilar genomes in a reference- and alignment-free manner. A reference-free and alignmentfree approach avoids the loss of information about genetic variation not found in the direct\nmapping of short sequence reads onto a reference genome (Computational Pan-Genomics,\n2016). Furthermore, the method presented in this paper can be applied to next-generation\nsequencing (NGS) reads of unassembled genomes. The method enables the easy and fast\nexploration of the presence-absence variation (PAV) of genes among individuals without needing\nthe time-consuming step of de novo genome assembly nor the step of mapping to a reference\nsequence.",
+   "margin_text": "DOI: 10.21105/joss.04363\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Lorena Pantano\nReviewers:\n• @swatimanekar\n• @samhorsfield96\n\nSubmitted: 15 February 2022\nPublished: 28 December 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2893,
+   "char_end": 6230,
+   "text": "Complexity\nIn this part, we present the time and space complexity of the algorithm, using the notations\nbelow: Total number of distinct k-mers: 𝑁 = 𝐾 Total number of core k-mers: 𝑁∗ = 𝐾∗\nTotal number of shell k-mers: 𝑁+ = 𝐾+ Total number of cloud k-mers: 𝑁− = 𝐾− Number\nof instances running in parallel: 𝑛𝑝 Size in bits of a memory word: 𝑢\nTheorem1. The space needed for indexing 𝑛 genomes is equal to 2𝑘 2 𝑁 +𝑁+(𝑛+𝑢)+𝑂(4𝑘 1 𝑛)\nbits.\n𝑘\n𝑘 = log(𝑁)−log(log(𝑁))+𝑂(1)\nIf 1 is defined as 1\n2\n,then the memory space required by RedOak to\nindex the k-mers of 𝑛 genomes is increased by 𝑁(2, 𝑘 2 + 𝑛) + 𝑜(𝑛, 𝑁) bits.\nTheorem 2. The time needed to index the 𝑁 distinct k-mers of 𝑛 genomes is 𝑂(𝑛𝑁𝑘).\nTheorem 3 Assuming that the number of genomes per indexed k-mer follows a Poisson\ndistribution of parameter 𝜆 (where 𝜆 is the average number of genome sharing a k-mer), the\nsize of 𝑁 is 𝑂(𝑛𝑚 𝜆 ).\nProof Since the run time clearly depends on the number of indexed k-mers, let us use a simple\nmodel to approximate the time complexity. Suppose that each genome has 𝑚 distinct k-mers\nand that each k-mer has a fixed probability 𝑝 𝑖 to be shared exactly by 𝑖 genomes out of 𝑛.\nThe total number of indexed k-mers is then\n𝑛 𝑝 𝑚\n𝑛 𝑝\n𝑁 = 𝑛 ∑ 𝑖\n= 𝑛𝑚 ∑ 𝑖\n𝑖=1\n𝑖\n𝑖=1 𝑖\n.\n\nImplementation\nRedOak is implemented in C++ and its construction relies on parallelized data processing. A\npreliminary step, before indexing genomes, is performing an analysis of the composition in\nk-mers of the different genomes. During this step, k-mer counting tools could be involved\nand their performance is crucial in the whole process(Manekar & Sathe, 2018). We looked\nfor a library allowing us to handle a large collection of genomes or reads, zipped or not,\nworking in RAM memory, and providing a sorted output. Indeed, RedOak uses libGkArrays-\nMPI from private communication, Mancheron et al. which is based on the Gk Arrays library\n(Nicolas Philippe et al., 2011). The Gk array library and libGkArrays-MPI are available under\nCeCILL license (GPL compliant). The libGkArrays-MPI library is highly parallelized with both\nOpen~MPI and OpenMP.\nTo manipulate k-mers, the closest method is Jellyfish (Marcais & Kingsford, 2011). This\napproach is not based on disk but uses memory and allows the addition of genomes to an\nexisting index. However, we did not use it because in the output, k-mers are in “fairly\npseudo-random” order and “no guarantee is made about the actual randomness of this order”\n(see the Jellyfish documentation).\nValue of 𝑘 and 𝑘 1 , in most of the k-mer based studies, the k-mer size varies between 25 (with\nreference genome) and 40 (without reference genome). The value of this parameter can be\nstatistically estimated as stated in (N. Philippe et al., 2009).\nThe 𝑘 1 prefix length in our experiments has been defined on the basis of analytic considerations\npresented in (Park et al., 2009) but can be arbitrarily fixed to some value between 10 and 16,\nwhich respectively leads to an initial memory allocation from 8MiB to 32GiB, equally split\nacross the running instances of RedOak. Setting a higher value is not necessary; otherwise, it\nmay allocate unused memory.\nTo efficiently store and query the k-mers, each k-mer is split into two parts: its prefix of size\n𝑘 1 and its suffix of size 𝑘 2 , with 𝑘 1 + 𝑘 2 = 𝑘. Actually, the k-mers are clustered by their",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6232,
+   "char_end": 10277,
+   "text": "common prefix, and for each cluster, only the suffixes are stored. The choice of the value of 𝑘 1\nminimizing memory consumption is guided by both analytic considerations (Park et al., 2009)\nand empirical estimation. Each k-mer can be associated a bit vector of size 𝑛 to denote the\npresence (1) or absence (0) in each genome. Structure1. Representation of the data structure\nused to index the k-mers from 𝑛 genomes. The (A) The green array represent core k-mers,\n(B) Blue cells the shell k-mers, and (C) in orange the cloud k-mers Structure2.\nThe concrete representation of the data structure used to store the k-mers having the same\nprefix is shown in (Structure 2). The k-mers absent from all genomes are obviously deduced\nfrom present k-mers and thus are not physically represented (and they all share the same\n0-filled bit vector). The k-mers present in all genomes (core k-mers) are simply represented\nby a sorted vector where each suffix is encoded by its lexicographic rank (array (𝐴)). These\nk-mers share the same 1-filled bit vector. The other k-mers (shell k-mers) are represented by\nan unsorted vector where each suffix is encoded by its lexicographic rank (array (𝐶)). To each\nsuffix is associated its presence/absence bit vector (array (3)). The order relationship between\nthe suffixes is stored in a separate vector (array (𝐵)).\n⌈2 𝑘 2 ⌉\nIn the RedOak implementation, both the core and shell k-mer suffixes are stored using\n8\nbytes each. The remaining unused bits are set to 0. This choice greatly improves the comparison\ntime between k-mers suffixes. Moreover, because the presence/absence bit vectors are all of\nsize 𝑛 (the number of genomes), RedOak provides its own implementation for that structure,\nwhich removes the need to store the size of each vector. This implementation also emulates\nthe 0-filled and 1-filled bit vector (arrays (4) and (5) of the Structure 1).\nThe choice of this data structure was guided by the desire to allow genome addition without\nhaving to rebuild the whole structure from scratch. Indeed, indexing a new genome can be\nrepresented by some basic operations on sets. First, it is obvious that the only case where the\nset of core k-mers expands is when the first genome is added. The other updates of the core\nk-mers occur and only lead to the removal of some k-mers from this set.\n\nExample\n\nAnalysis of presence-absence variation (PAV) of genes among different genomes is a classical\noutput of pan-genomic approaches. RedOak has a nucleotide sequence query function (including\nreverse complements) that can be used to quickly analyze the PAV of a specific gene among a\nlarge collection of genomes. Indeed, we can query, using all k-mers contained in a given gene\nsequence, the index of genomes. For each genome, if the k-mer is present in any direction\nwe increment the score by 1. If the k-mer is absent but the preceding k-mer (overlapping on\nthe first k − 1 nucleotides) is present, we note that there is an overlap, but RedOak does not\nincrease the score. If the score divided by the size of the query sequence is greater than some\ngiven threshold, then we admit that the query is present in the genome. As an example, we\nindexed the 67 rice genomes with RedOak using k = 30, and we accessed the PAV of all the\ngenes from Nipponbare and one gene from A. Thaliana using a threshold of 0.9. The gene\nPstol, which controls phosphorus-deficiency tolerance. For a specific genome (GP104), we\nwere able to detect the gene presence of the gene Pstol.\nWe need to keep in mind that this score under-estimates the percentage of identity. Indeed, let\nus suppose that the query sequence (of length ℓ) can be aligned with some indexed genome\nwith only one mismatch, then all the k-mers (of the query) overlapping this mismatch may not\nbe indexed for this genome. This implies that only one mismatch can reduce the final score by\nℓ−𝑘 , whereas the percentage of identity is ℓ−1 . In this experiment, a query having a score �\nℓ\nℓ\n0.9 can potentially be aligned with a percentage of identity greater than 97%.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10279,
+   "char_end": 12451,
+   "text": "Results\n\nbenchmark-(JellyFish-RedOak-BFT)\n10800s\nRedOak-RAM\nJellyFish-RAM\n559GiB\n9900s\nBFT-RAM\nRedOak-TIME\n9000s\nJellyFish-TIME\nBFT-TIME/100\n466GiB\n8100s\n\n7200s\n373GiB\n\n6300s\n\n5400s\n279GiB\n\n4500s\n186GiB\n3600s\n\n2700s\n93GiB\n\n1800s\n\n900s\n0 B\n10\n20\n30\n40\n50\n60\nNumber of genomes\n\nFigure 1: Performance comparison between RedOak, Jellyfish and BFT for the index build step.\n\nThe size of the data set was successively set to 10, 20, 30, 40, 50, 60 and 67 genomes out of\nthe original data set (x-axis). A dot represents the wall-clock run time (y-axis) or the RAM\nusage (y2-axis) required to build the index. The colors represent the software used: RedOak,\nJellyfish or BFT. For BFT, we divided the construction time by 100 to fit our figure Figure 1.\n\nReferences\n\nComputational Pan-Genomics, C. (2016). Computational pan-genomics: Status, promises and\nchallenges [Journal Article]. Brief Bioinform. https://doi.org/10.1093/bib/bbw089\nGolicz, A. A., Batley, J., & Edwards, D. (2016). Towards plant pangenomics [Journal Article].\nPlant Biotechnol J, 14(4), 1099-1105. https://doi.org/10.1111/pbi.12499\nManekar, S. C., & Sathe, S. R. (2018). A benchmark study of k-mer counting methods for\nhigh-throughput sequencing [Journal Article]. Gigascience, 7(12). https://doi.org/10.\n1093/gigascience/giy125\nMarcais, G., & Kingsford, C. (2011). A fast, lock-free approach for efficient parallel counting\nof occurrences of k-mers. Bioinformatics, 27(6), 764-770. https://doi.org/10.1093/\nbioinformatics/btr011\nPark, G., Hwang, H.-K., Nicodème, P., & Szpankowski, W. (2009). Profiles of Tries. Journal\non Computing, 38(5), 1821-1880. https://doi.org/10.1137/070685531\nPhilippe, N., Boureux, A., Brehelin, L., Tarhio, J., Commes, T., & Rivals, E. (2009). Using\nreads to annotate the genome: influence of length, background distribution, and sequence\nerrors on prediction capacity. Nucleic Acids Research, 37(15), e104. https://doi.org/10.\n1093/nar/gkp492\nPhilippe, Nicolas, Salson, M., Lecroq, T., Léonard, M., Commes, T., & Rivals, E. (2011).\nQuerying large read collections in main memory: a versatile data structure. BMC Bioinformatics, 12(1), 242. https://doi.org/10.1186/1471-2105-12-242",
+   "margin_text": ""
+  }
+ ]
+}

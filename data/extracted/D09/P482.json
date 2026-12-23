@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P482",
+ "doi": "10.21105/jose.00033",
+ "title": "ThermoState: A state manager for thermodynamics courses",
+ "pdf_file": "data/pdfs/D09/10.21105.jose.00033.pdf",
+ "pdf_sha256": "be099be3fff31eb0db62c87195143998a06f31dc09b0118c67951f1a85b75818",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 163,
+   "doc_offset": 163,
+   "heading_end": 170,
+   "bbox": [
+    166.9,
+    270.2,
+    228.2,
+    284.5
+   ],
+   "section_end": 610
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 610,
+   "doc_offset": 610,
+   "heading_end": 627,
+   "bbox": [
+    166.9,
+    386.2,
+    293.0,
+    400.6
+   ],
+   "section_end": 2881
+  },
+  {
+   "heading": "Functionality and Usage",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2881,
+   "heading_end": 2904,
+   "bbox": [
+    166.9,
+    100.2,
+    325.0,
+    114.5
+   ],
+   "section_end": 4643
+  },
+  {
+   "heading": "Recent Uses",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1762,
+   "doc_offset": 4643,
+   "heading_end": 4654,
+   "bbox": [
+    166.9,
+    586.8,
+    248.1,
+    601.2
+   ],
+   "section_end": 6174
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 617,
+   "doc_offset": 6174,
+   "heading_end": 6184,
+   "bbox": [
+    166.9,
+    244.2,
+    237.6,
+    258.5
+   ],
+   "section_end": 7110
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2879,
+   "text": "ThermoState: A state manager for thermodynamics\ncourses\n\nBryan W. Weber1\n\n1 Department of Mechanical Engineering, University of Connecticut, Storrs, CT USA 06269\n\nSummary\n\nThermoState is a Python package that provides easy management of thermodynamic\nstates of simple compressible systems. ThermoState relies on CoolProp (Bell, Wronski,\nQuoilin, & Lemort, 2014, 2016) and Pint (Grecco & others, 2017) to provide the equations\nof state and units handling, respectively. ThermoState replaces tables that are typically\nused in engineering courses to evaluate properties when solving for the behavior of systems.\n\nStatement of Need\n\nIn traditional engineering thermodynamics courses, properties of simple compressible systems (such as the temperature, pressure, specific volume, specific enthalpy, etc.) are\nevaluated from tabulated data. This process often involves an inordinate number of\narithmetic calculations, simply to determine the appropriate properties at a given state.\nThe length of the simple calculations inhibits students’ ability to recognize patterns in\nproblems; they get lost in the calculations, and fail to see the larger point of a problem. Aside from calculations from a table, students also often get stuck performing unit\nconversions, especially in the so-called “English Engineering” (EE) units system.\nTherefore, there is a need for a software package that simplifies or reduces the number of\nrote calculations the students must accomplish and removes the burden of improper unit\nconversion. Existing software packages that solve the equation of state for a substance\nhave APIs that are confusing for students who are learning not only thermodynamics,\nbut Python as well. In addition, packages such as CoolProp (Bell et al., 2014, 2016) do\nnot have a facility to automatically manage units and require all quantities to be in base\nSI units, which is inconvenient for problems working with EE units.\nThermoState combines the CoolProp (Bell et al., 2014, 2016) and Pint (Grecco & others,\n2017) packages to enable easy evaluation of equations of state without needing tables as\nwell as automatic unit conversion. In addition, ThermoState has an easy to understand\nAPI that uses instance attributes to store the properties of interest.\nBecause of the simplicity of use and because students do not have to perform trivial\narithmetic, ThermoState also enables students to engage in higher levels of learning by\nevaluating the performance of systems for a range of input parameters. Packages such as\nNumPy (Oliphant, 2015) and Matplotlib (Hunter, 2007) can be used to generate ranges\nof input parameters and plot the output. Students can interpret the plots and understand the behavior of systems for a range of input values. This type of analysis would\nnot be possible with traditional table-based techniques because of the sheer number of\ncalculations required.",
+   "margin_text": "DOI: 10.21105/jose.00033\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 22 September 2018\nPublished: 24 October 2018\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2881,
+   "char_end": 5555,
+   "text": "Functionality and Usage\n\nThe primary interface for students to the ThermoState package is the State class. The\nState class constructor takes one mandatory argument, the name of the substance, and\ntwo optional keyword arguments, which must be a pair of independent, intensive properties. Two independent, intensive properties are required to solve the equation of state of\nthe substance. These keyword arguments must be instances of the Quantity class from\nPint (Grecco & others, 2017), and must have the appropriate dimensions for the property\nbeing set.\n\nfrom thermostate import State, Q_\nT_1 = Q_(100.0, 'degC')\np_1 = Q_(0.5, 'bar')\nst_1a = State('water', T=T_1, p=p_1)\n\nAlternatively, only the name of the substance can be specified, and the state can be\nfixed by assigning a value to an instance attribute representing the appropriate pair of\nproperties.\n\nst_1b = State('water')\nst_1b.Tp = T_1, p_1\n\nOnce the instance of the State class is created, the properties of the substance are available as attributes of the instance. These instance attributes are themselves instances of\nthe Quantity class from Pint (Grecco & others, 2017). Internally, the instance attributes\nare always in SI base units, to simplify passing arguments to the appropriate CoolProp\n(Bell et al., 2014, 2016) functions. However, the Quantity class has a to method that\nconverts the units of the quantity, allowing the students to use whatever units are natural\nfor a problem.\n\nv_1 = st_1a.v.to('m**3/kg')\nu_1 = st_1a.u.to('BTU/lb')\n\nFinally, Pint (Grecco & others, 2017) Quantity instances can be used in arithmetic statements in Python, and provided that the statement is dimensionally consistent, can be\neasily used to calculate, e.g., the work and heat transfer during a process.\n\nRecent Uses\n\nI originally wrote ThermoState to use in my Applied Thermodynamics course in the\nSpring 2016 semester at the University of Connecticut. This course covers the major\nthermodynamic cycles (Rankine, Brayton, Refrigeration, Otto, Diesel, etc.). Having the\nstudents use ThermoState to evaluate properties allowed me to assign problems that\nwould have been impossible without some software assistance. In particular, I expect\nthe students to produce 2-3 design reports of systems that implement one or more of the\npreviously mentioned cycles, and I expect students to perform some level of analysis of\nthe cycle with respect to varying the input parameters.\nSince then, I have used ThermoState in two other Applied Thermodynamics courses\n(Spring 2017 and 2018). I have also used ThermoState in my Thermodynamic Principles\ncourse, a prerequisite for Applied Thermodynamics. In all the courses, students had",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5557,
+   "char_end": 7110,
+   "text": "positive feedback about the use of ThermoState, strongly preferring using the software to\nusing tables.\nTo avoid having to have students install any software on their personal computers, I use\na JupyterHub instance hosted by the University where students can log in and work on\ntheir homework and projects. Using Jupyter Notebooks (Kluyver et al., 2016), students\ncan combine their code to solve the problem with Markdown and equations that explains\ntheir process.\nA tutorial on the basic use of the package and several examples can be found in the docs\nfolder of the repository as well as the online documentation.\n\nReferences\n\nBell, I. H., Wronski, J., Quoilin, S., & Lemort, V. (2014). Pure and pseudo-pure\nfluid thermophysical property evaluation and the open-source thermophysical property\nlibrary coolprop.\nIndustrial & Engineering Chemistry Research, 53(6), 2498-2508.\ndoi:10.1021/ie4033999\nBell, I. H., Wronski, J., Quoilin, S., & Lemort, V. (2016). CoolProp. Retrieved from\nhttp://coolprop.org\nGrecco, H. E., & others. (2017). Pint. Retrieved from https://pint.readthedocs.io\nHunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing In Science &\nEngineering, 9(3), 90-95. doi:10.1109/MCSE.2007.55\nKluyver, T., Ragan-Kelley, B., Pérez, F., Granger, B., Bussonnier, M., Frederic, J., Kelley,\nK., et al. (2016). Jupyter notebooks - a publishing format for reproducible computational\nworkflows. (F. Loizides & B. Schmidt, Eds.). IOS Press.\nOliphant, T. E. (2015). Guide to NumPy (2nd ed.). CreateSpace Independent Publishing\nPlatform.",
+   "margin_text": ""
+  }
+ ]
+}

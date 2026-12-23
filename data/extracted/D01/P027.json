@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P027",
+ "doi": "10.21105/joss.03362",
+ "title": "OSTIR: open source translation initiation rate prediction",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.03362.pdf",
+ "pdf_sha256": "4395d56c62e98b745798484457684d25edfe81a11fcabcc35363f89bc5195d46",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 322,
+   "doc_offset": 322,
+   "heading_end": 329,
+   "bbox": [
+    166.9,
+    245.1,
+    228.2,
+    259.4
+   ],
+   "section_end": 1208
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1208,
+   "doc_offset": 1208,
+   "heading_end": 1225,
+   "bbox": [
+    166.9,
+    420.4,
+    293.0,
+    434.7
+   ],
+   "section_end": 2325
+  },
+  {
+   "heading": "Implementation",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2325,
+   "doc_offset": 2325,
+   "heading_end": 2339,
+   "bbox": [
+    166.9,
+    632.0,
+    269.6,
+    646.4
+   ],
+   "section_end": 4504
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1424,
+   "doc_offset": 4504,
+   "heading_end": 4520,
+   "bbox": [
+    166.9,
+    528.4,
+    291.7,
+    542.8
+   ],
+   "section_end": 4883
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1803,
+   "doc_offset": 4883,
+   "heading_end": 4893,
+   "bbox": [
+    166.9,
+    644.9,
+    237.6,
+    659.2
+   ],
+   "section_end": 6953
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3078,
+   "text": "OSTIR: open source translation initiation rate prediction\nCameron T. Roots1, Alexandra Lukasiewicz2, and Jeffrey E. Barrick1\n\n1 Department of Molecular Biosciences, Center for Systems and Synthetic Biology, The University of\nTexas at Austin 2 McKetta Department of Chemical Engineering, The University of Texas at Austin\n\nSummary\n\nTranslation of messenger RNAs into proteins by the ribosome is a fundamental step in gene\nexpression. In bacteria, it is possible to accurately predict the rate of translation initiation\nfrom the sequence surrounding a gene’s start codon using thermodynamic models of RNA\nfolding and ribosome binding. These predictions have applications in a range of fields, from\nsystems biology studies that aim to understand and model bacterial physiology to synthetic\nbiology studies that seek to reprogram bacterial cells. For example, metabolic engineers can\ndesign ribosome binding site (RBS) sequences to tune the expression of different enzymes in a\npathway and thereby optimize the production of a desired chemical compound by cells. OSTIR\n(Open Source Translation Initiation Rates) is a Python package and command line tool for\npredicting translation initiation rates in bacteria.\n\nStatement of Need\n\nSeveral software programs exist for predicting translation initiation rates in bacteria (Reis\n& Salis, 2020), but none of these alternatives is a fully open source solution. Though the\nRBS Calculator v1.0 (Salis et al., 2009, 2015; Salis, 2011) is open source (GPLv3), it\nis not maintained and is only functional when using the NUPACK software suite for RNA\nstructure energy calculations (Zadeh et al., 2011). NUPACK is not open source and has\nlicensing restrictions. Further updates to the RBS Calculator code beyond version 1.0\n(Espah Borujeni et al., 2014; Reis & Salis, 2020) are proprietary, and this software can only\nbe used to make predictions through a web server that requires user registration (De Novo\nDNA, 2020). Thus, the RBS Calculator cannot be freely used as part of a software pipeline\nor further improved by the open source community. Other software programs for predicting\ntranslation initiation rates have similar restrictions. For example, RBSDesigner is distributed\nonly as an executable and uses another RNA folding software suite that requires a license (Na\n& Lee, 2010).\n\nImplementation\n\nOSTIR is open source software (GPLv3) derived from the RBS Calculator v1.0 codebase\n(Salis et al., 2009, 2015; Salis, 2011). OSTIR was rewritten to use the open source ViennaRNA\nsoftware suite (Lorenz et al., 2011) to perform the necessary RNA structure energy calculations\nso that its entire workflow is open source. OSTIR also features several improvements in usability\nand flexibility over the RBS Calculator v1.0 and related tools that include: (1) OSTIR and\nits ViennaRNA dependency can be easily installed through Bioconda (Grüning et al., 2018);\n(2) OSTIR supports multithreading to accelerate the analysis of large sequences and genomes;\n(3) OSTIR allows the user to specify the anti-Shine-Dalgarno sequence used for the ribosome",
+   "margin_text": "DOI: 10.21105/joss.03362\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Charlotte Soneson\nReviewers:\n• @ayush9pandey\n• @standage\n\nSubmitted: 08 June 2021\nPublished: 22 August 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3080,
+   "char_end": 5251,
+   "text": "so that predictions can be made for bacterial species other than Escherichia coli; (4) OSTIR\nsupports multi-FASTA and CSV input files for batch processing.\n\nFigure 1: Comparison of experimentally measured translation initiation rates versus predictions made\nby OSTIR v1.0.0 using ViennaRNA version 2.4.18 for RNA energy calculations. Details of the\nexperimental data, including a description of the different sets of sequences tested, are available in\nthe original publication describing the RBS Calculator v1.0 (Salis et al., 2009).\n\nUpdating OSTIR to be compatible with ViennaRNA and newer RNA folding energy parameters\nrequired refitting coefficients in the underlying thermodynamic model (Reis & Salis, 2020;\nSalis et al., 2009; Salis, 2011). After making these changes, we verified that OSTIR has\nsimilar accuracy to the original RBS Calculator v1.0 (Figure 1). OSTIR predicts translation\ninitiation rates for 53% of the test sequences within 2-fold of the experimentally measured\nvalues and for 91% of these sequences the predictions are within 10-fold of the measured\nvalues. Training data and R code for this statistical procedure are provided for users who want\nto work on further improving the model. In summary, we expect that OSTIR will be useful to\nresearchers who want to model and engineer bacterial gene expression and incorporate these\npredictions into other software packages and computational pipelines.\n\nAcknowledgements\n\nDevelopment of OSTIR was supported by the National Institutes of Health (R01GM088344).\nWe acknowledge the Texas Advanced Computing Center (TACC) at the University of Texas\nat Austin for providing high performance computing resources. A. Lukasiewicz acknowledges\nsupport from the National Science Foundation Graduate Research Fellowship Program (DGE-\n1610403).\n\nReferences\n\nDe Novo DNA. (2020). RBS calculator v2.1. https://salislab.net/software/\nEspah Borujeni, A., Channarasappa, AS., & Salis, HM. (2014). Translation rate is controlled\nby coupled trade-offs between site accessibility, selective RNA unfolding and sliding at\nupstream standby sites. Nucleic Acids Research, 42(4), 2646-2659. https://doi.org/10.\n1093/nar/gkt1139",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5253,
+   "char_end": 6953,
+   "text": "Grüning, B., Dale, R., Sjödin, A., Chapman, B., Rowe, J., Tomkins-Tinch, CH., Valieris, R.,\nKöster, J., & The Bioconda Team. (2018). Bioconda: sustainable and comprehensive\nsoftware distribution for the life sciences. Nature Methods, 15(7), 475-476. https://doi.\norg/10.1038/s41592-018-0046-7\nLorenz, R., Bernhart, SH., Höner zu Siederdissen, C., Tafer, H., Flamm, C., Stadler, PF., &\nHofacker, IL. (2011). ViennaRNA Package 2.0. Algorithms for Molecular Biology, 6, 26.\nhttps://doi.org/10.1186/1748-7188-6-26\nNa, D., & Lee, D. (2010). RBSDesigner: software for designing synthetic ribosome binding\nsites that yields a desired level of protein expression. Bioinformatics, 26(20), 2633-2634.\nhttps://doi.org/10.1093/bioinformatics/btq458\nReis, AC., & Salis, HM. (2020). An automated model test system for systematic development\nand improvement of gene expression models. ACS Synthetic Biology, 9(11), 3145-3156.\nhttps://doi.org/10.1021/acssynbio.0c00394\nSalis, HM. (2011). The ribosome binding site calculator. Methods in Enzymology, 498,\n19-42. https://doi.org/10.1016/B978-0-12-385120-8.00002-4\nSalis, HM., Mirsky, EA., & Voigt, CA. (2009). Automated design of synthetic ribosome\nbinding sites to control protein expression. Nature Biotechnology, 27(10), 946-950. https:\n//doi.org/10.1038/nbt.1568\nSalis, HM., Mirsky, EA., & Voigt, CA. (2015). Ribosome binding site (RBS) calculator v1.0.\nhttps://github.com/hsalis/Ribosome-Binding-Site-Calculator-v1.0\nZadeh, JN., Steenberg, CD., Bois, J., Wolfe, BR., Pierce, MB., Khan, AR., Dirks, RM., &\nPierce, NA. (2011). NUPACK: Analysis and design of nucleic acid systems. Journal of\nComputational Chemistry, 32(1), 170-173. https://doi.org/10.1002/jcc.21596",
+   "margin_text": ""
+  }
+ ]
+}

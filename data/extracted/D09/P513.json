@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P513",
+ "doi": "10.21105/joss.02814",
+ "title": "Thermosteam: BioSTEAM's Premier Thermodynamic Engine",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.02814.pdf",
+ "pdf_sha256": "a33ed530c3ed82982c3ac281e791b3814bc22248b3a89445a2908d5aea9348ce",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 244,
+   "doc_offset": 244,
+   "heading_end": 251,
+   "bbox": [
+    166.9,
+    269.8,
+    228.2,
+    284.1
+   ],
+   "section_end": 1493
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1493,
+   "doc_offset": 1493,
+   "heading_end": 1510,
+   "bbox": [
+    166.9,
+    493.4,
+    293.0,
+    507.7
+   ],
+   "section_end": 3562
+  },
+  {
+   "heading": "Roadmap",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 339,
+   "doc_offset": 3562,
+   "heading_end": 3569,
+   "bbox": [
+    166.9,
+    172.4,
+    228.4,
+    186.8
+   ],
+   "section_end": 6064
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2841,
+   "doc_offset": 6064,
+   "heading_end": 6080,
+   "bbox": [
+    166.9,
+    593.3,
+    291.7,
+    607.6
+   ],
+   "section_end": 6997
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6997,
+   "heading_end": 7007,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 9326
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 160.0,
+   "char_start": 0,
+   "char_end": 3221,
+   "text": "Thermosteam: BioSTEAM’s Premier Thermodynamic\nEngine\n\nYoel Cortés-Peña1, 2\n\n1 Department of Civil and Environmental Engineering, University of Illinois at Urbana-Champaign 2\nDOE Center for Advanced Bioenergy and Bioproducts Innovation (CABBI)\n\nSummary\n\nThermosteam is a thermodynamic engine capable of solving mass and energy balances, estimating mixture properties, solving thermodynamic phase equilibria, and modeling stoichiometric reactions. All chemical data in Thermosteam is imported from the chemicals library\n(C. Bell & contributors, 2020), an open-source compilation of data and functions for the\nestimation of pure component chemical and mixture properties. Thermosteam’s fast and flexible platform has enabled the evaluation of conceptual and emerging biochemical production\nprocesses. The Biorefinery Simulation and Techno-Economic Analysis Modules (BioSTEAM)\n- capable of modeling reactors, distillation columns, heat exchangers, and other unit operations - has adopted Thermosteam as its premier thermodynamic engine (Cortés-Peña et al.,\n2020). Published biorefinery designs modeled in BioSTEAM implement thermodynamic property packages created with Thermosteam (BioSTEAM Development Group, 2020), including\na cornstover biorefinery for the production of cellulosic ethanol, a lipid-cane biorefinery for\nthe co-production of ethanol and biodiesel, and a wheatstraw biorefinery for the production\nof cellulosic ethanol (Cortés-Peña et al., 2020; Sanchis-Sebastiá et al., 2020).\n\nStatement of Need\n\nThe overarching goal of Thermosteam is to aid the rigorous design and simulation of chemical\nproduction processes, whereby low value feedstocks are converted to high value products\nvia chemical reactions and thermodynamic-driven separations. For example, modeling the\nseparation of volatile chemicals from heavier ones in a distillation column (e.g., distilling\nethanol from water), requires vapor-liquid phase equilibrium calculations to predict how well\nvolatile chemicals selectively partition into the vapor phase. Additionally, fluid viscosities,\ndensities, and surface tensions are required to appropriately design a distillation column that\ncan achieve a specified recovery of chemicals (Green, 2018).\nSeveral open-source libraries in Python have comparable capabilities to Thermosteam in the\nestimation of fluid properties and phase equilibria: most notably Cantera and CoolProp.\nCantera is a collection of software tools capable of modeling kinetic reactions, thermodynamic\nequilibrium, and mixture properties (Goodwin et al., 2018). Cantera’s built-in chemicals are\nlimited to 8, but new chemicals can be defined by users with flexibility on the amount of detail.\nThermosteam has yet to implement any features on kinetic reaction networks, but exposes\na larger set of roughly 20,000 built-in chemicals from the chemicals library. Users may\nalso define new models and pseudo-chemicals that are compatible with all of Thermosteam’s\nfeatures. CoolProp offers fast and accurate thermodynamic and transport properties for 122\nchemical components, and can estimate phase equilibrium and mixture properties (I. H. Bell\net al., 2014). CoolProp also offers an interface to the NIST REFPROP software, which is",
+   "margin_text": "DOI: 10.21105/joss.02814\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kyle Niemeyer\nReviewers:\n• @decaluwe\n• @fwitte\n\nSubmitted: 14 September 2020\nPublished: 02 December 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3223,
+   "char_end": 6995,
+   "text": "considered the gold standard in thermophysical properties (Lemmon et al., 2018). It is within\nThermosteam’s roadmap to use CoolProp as part of its built-in models. While CoolProp\nfocuses on thermophysical chemical properties, Thermosteam also includes mass and energy\nbalances and stoichiometric reactions as one of its central features.\n\nRoadmap\n\nThe main development items in Thermosteam’s roadmap concerns the implementation of fast,\nrobust, and accurate algorithms for estimating mixture properties and solving thermodynamic\nphase equilibria. Through Thermosteam, BioSTEAM is able to evaluate a range of biofuels\nand bioproducts, but further efforts on these development items would enable the evaluation\nof a broader portfolio of potential bioproducts.\nIn Thermosteam, Peng Robinson is the default equation of state for all pure components.\nHowever, the estimation of pure component chemical properties is not limited to solving the\nequation of state. Several models of thermodynamic properties (e.g., density, heat capacity,\nvapor pressure, heat of vaporization) are correlations that rely on fitted coefficients and key\nchemical properties (e.g., critical temperature and pressure). To facilitate the calculation\nof mixture properties, Thermosteam’s mixing rule estimates mixture properties by assuming\na molar weighted average of the pure chemical properties. However, Thermosteam aims\nto implement rigorous equation of state (EOS) mixing rules for the estimation of mixture\nproperties.\nThermosteam allows for fast estimation of thermodynamic equilibrium within hundreds of microseconds through the smart use of cache and Numba just-in-time (JIT) compiled functions\n(Lam et al., 2015). The main vapor-liquid equilibrium (VLE) algorithm solves the modified\nRaoult’s law equation with activity coefficients estimated through UNIQUAC Functional-group\nActivity Coefficients (UNIFAC) interaction parameters (Jürgen Gmehling et al., 2019). Modified Raoult’s law is suitable to estimate VLE of nonideal mixtures under low to moderate\npressures. At high to near-critical pressures, gaseous nonidealities become more significant.\nIn a near future, Thermosteam may also implement the Predictive Soave-Redlich-Kwong\n(PSRK) functional group model for estimating phase equilibrium of critical mixtures.\nAll of Thermosteam’s application program interface (API) is documented with examples.\nThese examples also serve as preliminary tests that must pass before accepting any changes\nto the software via continuous integration on Github. Additionally, the online documentation\nincludes a full tutorial that concludes with the creation of a property package. Thermostea\nm’s powerful features and extensive documentation encourage users to become a part of its\ncommunity-driven platform and help it become more industrially and academically relevant.\n\nAcknowledgements\n\nI would like to thank Caleb Bell for developing the open-source chemicals library in Python,\nwhich has served as both groundwork and inspiration for developing Thermosteam. This material is based upon work supported by the National Science Foundation Graduate Research\nFellowship Program under Grant No. DGE-1746047. Any opinions, findings, and conclusions or recommendations expressed in this publication are those of the authors and do not\nnecessarily reflect the views of the National Science Foundation. This work was funded by the\nDOE Center for Advanced Bioenergy and Bioproducts Innovation (U.S. Department of Energy, Office of Science, Office of Biological and Environmental Research under Award Number\nDE-SC0018420). Any opinions, findings, and conclusions or recommendations expressed in\nthis publication are those of the author and do not necessarily reflect the views of the U.S.\nDepartment of Energy.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6997,
+   "char_end": 9326,
+   "text": "References\n\nBell, C., & contributors. (2020). Chemicals: Chemical properties component of chemical\nengineering design library (ChEDL). In GitHub repository. GitHub. https://github.com/\nCalebBell/chemicals\nBell, I. H., Wronski, J., Quoilin, S., & Lemort, V. (2014). Pure and pseudo-pure fluid\nthermophysical property evaluation and the open-source thermophysical property library\nCoolProp. Industrial & Engineering Chemistry Research, 53(6), 2498-2508. https://doi.\norg/10.1021/ie4033999\nCortés-Peña, Y., Kumar, D., Singh, V., & Guest, J. S. (2020). BioSTEAM: A fast and\nflexible platform for the design, simulation, and techno-economic analysis of biorefineries\nunder uncertainty. ACS Sustainable Chemistry & Engineering, 8(8), 3302-3310. https:\n//doi.org/10.1021/acssuschemeng.9b07040\nGoodwin, D. G., Speth, R. L., Moffat, H. K., & Weber, B. W. (2018). Cantera: An Objectoriented Software Toolkit for Chemical Kinetics, Thermodynamics, and Transport Processes (Version 2.4.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.\n1174508\nGreen, D. W. (2018). Distillation. In Perry’s chemical engineers’ handbook 9th edition (9th\ned.). McGraw-Hill Education. ISBN: 978-0-07-183408-7 978-0-07-183409-4\nJürgen Gmehling, Michael Kleiber, Bärbel Kolbe, & Jürgen Rarey. (2019). Chemical thermodynamics for process simulation (pp. 173-321). Wiley. ISBN: 978-3-527-34325-6\nLam, S. K., Pitrou, A., & Seibert, S. (2015). Numba: A LLVM-Based Python JIT Compiler.\nProceedings of the Second Workshop on the LLVM Compiler Infrastructure in HPC. https:\n//doi.org/10.1145/2833157.2833162\nLemmon, E. W., Bell, I. H., Huber, M. L., & McLinden, M. O. (2018). NIST Standard Reference Database 23: Reference Fluid Thermodynamic and Transport Properties-REFPROP,\nVersion 10.0, National Institute of Standards and Technology. https://doi.org/10.18434/\nT4/1502528\nSanchis-Sebastiá, M., Gomis-Fons, J., Galbe, M., & Wallberg, O. (2020). Techno-Economic\nEvaluation of Biorefineries Based on Low-Value Feedstocks Using the BioSTEAM Software: A Case Study for Animal Bedding. Processes, 8(8), 904. https://doi.org/10.3390/\npr8080904\nBioSTEAM Development Group. (2020). Bioindustrial-park: BioSTEAM’s premier repository\nfor biorefinery models and results. In GitHub repository. GitHub. https://github.com/\nBioSTEAMDevelopmentGroup/Bioindustrial-Park",
+   "margin_text": ""
+  }
+ ]
+}

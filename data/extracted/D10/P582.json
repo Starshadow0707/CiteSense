@@ -1,0 +1,183 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P582",
+ "doi": "10.21105/joss.06093",
+ "title": "jointVIP: Prioritizing variables in observational study design with joint variable importance plot in R",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.06093.pdf",
+ "pdf_sha256": "58b77cb2aeb77a3101864a701af40ae8a358a6ba26e636d8ceac1871fa170d90",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 309,
+   "doc_offset": 309,
+   "heading_end": 316,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 1150
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1150,
+   "doc_offset": 1150,
+   "heading_end": 1167,
+   "bbox": [
+    166.9,
+    420.4,
+    279.9,
+    434.3
+   ],
+   "section_end": 3825
+  },
+  {
+   "heading": "Development",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 413,
+   "doc_offset": 3825,
+   "heading_end": 3836,
+   "bbox": [
+    166.9,
+    180.2,
+    246.3,
+    194.1
+   ],
+   "section_end": 4224
+  },
+  {
+   "heading": "Usage",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 812,
+   "doc_offset": 4224,
+   "heading_end": 4229,
+   "bbox": [
+    166.9,
+    284.7,
+    203.9,
+    298.6
+   ],
+   "section_end": 8748
+  },
+  {
+   "heading": "Discussion",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1027,
+   "doc_offset": 8748,
+   "heading_end": 8758,
+   "bbox": [
+    166.9,
+    596.0,
+    229.3,
+    609.9
+   ],
+   "section_end": 9179
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1458,
+   "doc_offset": 9179,
+   "heading_end": 9195,
+   "bbox": [
+    166.9,
+    699.8,
+    281.3,
+    713.7
+   ],
+   "section_end": 9469
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 9469,
+   "heading_end": 9479,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 11762
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3410,
+   "text": "jointVIP: Prioritizing variables in observational study\ndesign with joint variable importance plot in R\nLauren D. Liao 1¶ and Samuel D. Pimentel 2\n\n1 Division of Biostatistics, University of California, Berkeley, USA 2 Department of Statistics, University\nof California, Berkeley, USA ¶ Corresponding author\n\nSummary\nCredible causal effect estimation requires treated subjects and controls to be otherwise similar.\nIn observational settings, such as analysis of electronic health records, this is not guaranteed.\nInvestigators must balance background variables so they are similar in treated and control groups.\nCommon approaches include matching (grouping individuals into small homogeneous sets)\nor weighting (upweighting or downweighting individuals) to create similar profiles. However,\ncreating identical distributions may be impossible if many variables are measured, and not\nall variables are of equal importance to the outcome. The joint variable importance plot\n(jointVIP) package guides decisions about which variables to prioritize for adjustment by\nquantifying and visualizing each variable’s relationship to both treatment and outcome.\n\nStatement of need\nConsider an observational study to measure the effect of a binary treatment variable\n(treated/control) on an outcome, in which additional covariates (background variables) are\nmeasured. A covariate may be associated with outcomes, and it may also differ in distribution\nbetween treated and controls; if the covariate is associated with treatment and outcome, the\ncovariate in question is a confounder. Ignored confounders introduce bias into treatment effect\nestimates. For instance, when testing a blood pressure drug, if older patients both take the\ndrug more and have worse initial blood pressure, a simple difference in mean blood pressure\nbetween treated and control subjects will understate the drug’s benefits. Confounding can be\naddressed by matching, under which blood pressure is compared only within pairs of patients\nwith similar ages, or by weighting, in which older control subjects receive larger weights than\nyounger control subjects when averaging blood pressure. When many potential confounders\nare measured, however, neither matching nor weighting can perfectly adjust for all differences,\nand researchers must select which variables to focus on balancing.\nCurrent practice for selecting variables for adjustment focuses primarily on understanding the\ntreatment relationship, via tools such as balance tables and the Love plot (Ahmed et al., 2006;\nGreifer & Stuart, 2021; Ben B. Hansen & Bowers, 2008; Rosenbaum & Rubin, 1985; Stuart et\nal., 2011). A key metric is the standardized mean difference (SMD), or the difference in treated\nand control means over a covariate measure in standard deviations. Researchers commonly try\nto adjust so that all SMD values are moderately small, or focus on adjustments for variables\nwith the largest initial SMD. However, these approaches neglect important information about\nthe relationship of each covariate with the outcome variable, which substantially influences the\ndegree of bias incurred by ignoring it.\nTo improve observational study design, we propose the joint variable importance plot (jointVIP)\n(Liao et al., 2024), implemented in the jointVIP package. The jointVIP represents both\ntreatment and outcome relationships for each variable in a single image: each variable’s SMD",
+   "margin_text": "DOI: 10.21105/joss.06093\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Andrew Stewart\nReviewers:\n• @nhejazi\n• @jackmwolf\n• @JerryChiaRuiChang\n\nSubmitted: 11 August 2023\nPublished: 12 November 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3412,
+   "char_end": 5988,
+   "text": "is plotted against an outcome correlation measure (computed in a pilot control sample to avoid\nbias from multiple use of outcome data). Bias curves based on unadjusted, simple one-variable\nomitted variable bias models are plotted to improve variable comparison. The jointVIP provides\nvaluable insight into variable importance and can be used to specify key parameters in existing\nmatching and weighting methods.\n\nDevelopment\n\nThe jointVIP package was created in the R programming language (R Core Team, 2020).\nThe package creates a new S3 class called “jointvip” and uses S3 generic to dispatch print(),\nsummary(), and plot(). Plotting the jointVIP object outputs a plot of the ggplot2 class.\nAn interactive R Shiny application, available online at https://ldliao.shinyapps.io/jointVIP/,\nshowcases the package.\n\nUsage\nThe jointVIP package is available from the Comprehensive R Archive Network CRAN and\nGitHub.\n# installation using CRAN:\n# install.packages(\"jointVIP\")\n\n# installation using GitHub\n# remotes::install_github('ldliao/jointVIP')\n\nlibrary(jointVIP)\n\nTo create an object of the jointVIP class, the user needs to supply two datasets and specify\nthe treatment, outcome, and background variable names. Two processed datasets,“pilot” and\n“analysis” samples, are in the form of data.frames. The analysis sample contains both treated\nand control groups. The pilot sample contains only control individuals, and they are excluded\nfrom the subsequent analysis stage. The treatment variable must be binary: 0 specified for the\ncontrol group and 1 specified for the treated group. Background variables are measured before\nboth treatment and outcome. The outcome of interest can be either binary or continuous.\nWe demonstrate the utility of this package to investigate the effect of a job training program\non earnings (Dehejia & Wahba, 1999; Huntington-Klein & Barrett, 2021; LaLonde, 1986).\nThe treatment is whether the individual is selected for the job training program. The outcome\nis earnings in 1978. Covariates are age, education, race/ethnicity, and previous earnings in\n1974 and 1975. After preprocessing both dataset and log-transforming the earnings,, we use\nthe create_jointVIP() function to create a jointVIP object stored as new_jointVIP.\n\n# first define and get pilot_df and analysis_df\n# they should both be data.frame objects\n\ntreatment <- \"treat\"\noutcome <- \"log_re78\"\ncovariates <- c(\"age\", \"educ\", \"black\",\n\"hisp\", \"marr\", \"nodegree\",\n\"log_re74\", \"log_re75\")\n\nnew_jointVIP = create_jointVIP(treatment = treatment,\noutcome = outcome,\ncovariates = covariates,",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5990,
+   "char_end": 7719,
+   "text": "pilot_df = pilot_df,\nanalysis_df = analysis_df)\n\nThe plot() function displays a jointVIP (Figure 1). The x-axis describes treatment imbalance\nin SMD (computed with a denominator based on the pilot sample as in (Liao et al., 2024)).\nThe y-axis describes outcome correlations in the pilot sample. The summary() function outputs\nthe maximum absolute bias and the number of variables required for adjustment above the\nabsolute bias tolerance, bias_tol. The bias_tol parameter can be used in the print() function\nto see which variables are above the desired tolerance. Additional tuning parameters can be\nspecified in these functions, for details and examples, see the additional options vignette.\nplot(new_jointVIP)\n\nFigure 1: Joint variable importance plot example.\n\nsummary(new_jointVIP,\nsmd = \"cross-sample\",\nuse_abs = TRUE,\nbias_tol = 0.01)\n# > Max absolute bias is 0.113\n# > 2 variables are above the desired 0.01 absolute bias tolerance\n# > 8 variables can be plotted\n\nprint(new_jointVIP,\nsmd = \"cross-sample\",\nuse_abs = TRUE,\nbias_tol = 0.01)\n\n# >\nbias\n# > log_re75 0.113\n# > log_re74 0.045\n\nTo interpret our working example, the most important variables are the previous earning\nvariables in 1975 and 1974, log_re75 and log_re74 variables, respectively. Using the traditional\nvisualization method, the Love plot, would only identify variables based on the SMD. The same\ninformation can be interpreted from the x-axis of the jointVIP. For example, the Love plot would\nindicate variables, nodegree and hisp, to be more important for adjustment than log_re74.\nIn comparison, those variables, nodegree and hisp, show low bias using the jointVIP.\nAfter adjusting for variables, for example, using optimal matching (Ben B. Hansen &",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7721,
+   "char_end": 9467,
+   "text": "Klopfer, 2006; Stuart et al., 2011) to select pairs for analysis, a post-adjustment dataset,\npost_analysis_df, can be used to create a post adjustment object of class post_jointVIP. The\ncreate_post_jointVIP() function can be used to visualize and summarize the post adjustment\nresults, as seen in Figure 2. The functions: summary(), print(), and plot() all can take in\nthe post_jointVIP object and provide comparison between original and post adjusted jointVIPs.\npost_optmatch_jointVIP <- create_post_jointVIP(new_jointVIP,\npost_analysis_df = optmatch_df)\n\nFigure 2: Post match example showing balanced sample based on new mean differences.\n\nsummary(post_optmatch_jointVIP)\n# > Max absolute bias is 0.113\n# > 2 variables are above the desired 0.01 absolute bias tolerance\n# > 8 variables can be plotted\n# >\n# > Max absolute post-bias is 0.005\n# > Post-measure has 0 variable(s) above the desired 0.005 absolute bias tolerance\n\nprint(post_optmatch_jointVIP)\n# >\nbias post_bias\n# > log_re75 0.113\n0.005\n# > log_re74 0.045\n0.003\n\nDiscussion\nWe have developed user-friendly software to prioritize variables for adjustment in observational\nstudies. This package can help identify important variables related to both treatment and\noutcome. One limitation is that each background variable is individually evaluated for bias.\nThus, conditional relationships, interactions, or higher moments of variables need to be carefully\nconsidered or preprocessed by the user.\n\nAcknowledgements\nThe authors thank Emily Z. Wang and all reviewers for helpful comments. SDP is supported by\nHellman Family Fellowship and by the National Science Foundation (grant 2142146). LDL is\nsupported by National Science Foundation Graduate Research Fellowship (grant DGE 2146752).",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9469,
+   "char_end": 11762,
+   "text": "References\nAhmed, A., Husain, A., Love, T. E., Gambassi, G., Dell’Italia, L. J., Francis, G. S., Gheorghiade,\nM., Allman, R. M., Meleth, S., & Bourge, R. C. (2006). Heart failure, chronic diuretic\nuse, and increase in mortality and hospitalization: An observational study using propensity\nscore methods. European Heart Journal, 27(12), 1431-1439. https://doi.org/10.1093/\neurheartj/ehi890\nDehejia, R. H., & Wahba, S. (1999). Causal effects in nonexperimental studies: Reevaluating\nthe evaluation of training programs. Journal of the American Statistical Association,\n94(448), 1053-1062. https://doi.org/10.1080/01621459.1999.10473858\nGreifer, N., & Stuart, E. A. (2021). Choosing the estimand when matching or weighting in\nobservational studies. arXiv Preprint arXiv:2106.10577.\nHansen, Ben B., & Bowers, J. (2008). Covariate balance in simple, stratified and clustered\ncomparative studies. Statistical Science, 219-236. https://doi.org/10.1214/08-sts254\nHansen, Ben B., & Klopfer, S. O. (2006). Optimal full matching and related designs via\nnetwork flows. Journal of Computational and Graphical Statistics, 15(3), 609-627. https:\n//doi.org/10.1198/106186006x137047\nHuntington-Klein, N., & Barrett, M. (2021). Causaldata: Example data sets for causal\ninference textbooks. https://doi.org/10.32614/cran.package.causaldata\nLaLonde, R. J. (1986). Evaluating the econometric evaluations of training programs with\nexperimental data. The American Economic Review, 604-620.\nLiao, L. D., Zhu, Y., Ngo, A. L., Chehab, R. F., & Pimentel, S. D. (2024). Prioritizing variables\nfor observational study design using the joint variable importance plot. The American\nStatistician, 1-9. https://doi.org/10.1080/00031305.2024.2303419\nR Core Team. (2020). R: A language and environment for statistical computing. R Foundation\nfor Statistical Computing. https://www.R-project.org/\nRosenbaum, P. R., & Rubin, D. B. (1985). Constructing a control group using multivariate\nmatched sampling methods that incorporate the propensity score. The American Statistician,\n39(1), 33-38. https://doi.org/10.1017/cbo9780511810725.019\nStuart, E. A., King, G., Imai, K., & Ho, D. (2011). MatchIt: Nonparametric preprocessing for\nparametric causal inference. Journal of Statistical Software. https://doi.org/10.18637/jss.\nv042.i08",
+   "margin_text": ""
+  }
+ ]
+}

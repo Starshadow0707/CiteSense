@@ -1,0 +1,199 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P637",
+ "doi": "10.21105/joss.04015",
+ "title": "rmap: An R package to plot and compare tabular data on customizable maps across scenarios and time",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.04015.pdf",
+ "pdf_sha256": "d222dfcb5ab04c073620ec61f1119b096fe193afb32ce4d906f05cece4864142",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 397,
+   "doc_offset": 397,
+   "heading_end": 404,
+   "bbox": [
+    166.9,
+    293.4,
+    223.2,
+    307.3
+   ],
+   "section_end": 2030
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2030,
+   "doc_offset": 2030,
+   "heading_end": 2047,
+   "bbox": [
+    166.9,
+    553.4,
+    279.9,
+    567.3
+   ],
+   "section_end": 4428
+  },
+  {
+   "heading": "Functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1125,
+   "doc_offset": 4428,
+   "heading_end": 4441,
+   "bbox": [
+    166.9,
+    287.8,
+    244.1,
+    301.7
+   ],
+   "section_end": 4718
+  },
+  {
+   "heading": "Basic map",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1415,
+   "doc_offset": 4718,
+   "heading_end": 4727,
+   "bbox": [
+    166.9,
+    364.5,
+    219.3,
+    376.1
+   ],
+   "section_end": 5013
+  },
+  {
+   "heading": "Map with labels and underlayer",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1710,
+   "doc_offset": 5013,
+   "heading_end": 5043,
+   "bbox": [
+    166.9,
+    716.8,
+    325.0,
+    728.4
+   ],
+   "section_end": 5405
+  },
+  {
+   "heading": "Compare Scenarios",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 345,
+   "doc_offset": 5405,
+   "heading_end": 5422,
+   "bbox": [
+    166.9,
+    437.5,
+    262.6,
+    449.1
+   ],
+   "section_end": 6107
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 149,
+   "doc_offset": 6107,
+   "heading_end": 6123,
+   "bbox": [
+    166.9,
+    290.6,
+    281.3,
+    304.5
+   ],
+   "section_end": 6504
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 546,
+   "doc_offset": 6504,
+   "heading_end": 6514,
+   "bbox": [
+    166.9,
+    394.8,
+    231.8,
+    408.7
+   ],
+   "section_end": 9300
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3301,
+   "text": "rmap: An R package to plot and compare tabular data\non customizable maps across scenarios and time\nZarrar Khan 1, Mengqi Zhao 2, Chris R. Vernon 1, Thomas Wild 1,2,\nand Brinda Yarlagadda 1\n\n1 Joint Global Change Research Institute, Pacific Northwest National Laboratory, College Park, MD,\nUSA 2 Earth System Science Interdisciplinary Center (ESSIC), University of Maryland, College Park,\nMD, USA\n\nSummary\n\nrmap is an R package that allows users to easily plot tabular data (CSV or R data frames)\non maps without any Geographic Information Systems (GIS) knowledge. Maps produced\nby rmap are ggplot objects and thus capitalize on the flexibility and advancements of the\nggplot2 package (Wickham, 2011) and all elements of each map are thus fully customizable.\nAdditionally, rmap automatically detects and produces comparison maps if the data has multiple\nscenarios or time periods as well as animations for time series data. Advanced users can load\ntheir own shapefiles if desired. rmap comes with a range of pre-built color palettes but users\ncan also provide any R color palette or create their own as needed. Four different legend types\nare available to highlight different kinds of data distributions. The input spatial data can be\neither gridded or polygon data. rmap comes preloaded with standard country, state, and basin\nmaps as well as custom maps compatible with the Global Change Analysis Model (GCAM)\nspatial boundaries (Calvin et al., 2019). rmap has a growing number of users and its products\nhave been used in multiple multisector dynamics publications (Khan et al., 2021; Wild, Khan,\nClarke, et al., 2021; Wild, Khan, Zhao, et al., 2021). rmap is also a required dependency in\nother R packages such as rfasst (Sampedro, 2021). rmap's automatic processing of tabular\ndata using pre-built map selection, difference map calculations, faceting, and animations offers\nunique functionality that makes it a powerful and yet simple tool for users looking to explore\nmulti-sector, multi-scenario data across space and time.\n\nStatement of need\nrmap is meant to help users having limited to no GIS knowledge use R for spatial visualization\nof tabular spatial data. rmap is not meant to be a replacement for spatial manipulation or\ncartographic software but focuses on the simple plotting of polygon and gridded data for\nspatio-temporal visualization of tabular data with a focus on comparing across scenarios and\ntime periods. Several existing R packages such as tmap (Tennekes, 2018), cartography (Giraud\n& Lambert, 2016), rworldmap (South, 2011), choroplethr (Lamstein & Johnson, 2020), sp\n(Pebesma & Bivand, 2005), and sf (Pebesma, 2018), have been developed to conduct spatial\nvisualization and analytics in R without depending on external software such as ArcGIS (ESRI,\n2020), GRASS (GRASS Development Team, 2020), or QGIS (QGIS Development Team, 2021).\nrmap enhances the following key capabilities which are limited in these existing packages:\n1. Pre-built maps: Existing packages come with only a few examples of built-in maps as\npackage data. rmap comes with a growing collection of country, state, river basin, as\nwell as other customized maps that are added into the package data based on user needs\nand requests. While built-in maps increase the size of the package, having direct access",
+   "margin_text": "DOI: 10.21105/joss.04015\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Hugo Ledoux\nReviewers:\n• @CamilleMorlighem\n• @maczokni\n\nSubmitted: 30 November 2021\nPublished: 16 September 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3303,
+   "char_end": 5058,
+   "text": "to these allows for automated searching and quick deployment of relevant shapefiles\nwithout the need to download any data. A list of pre-built maps in rmap can be found in\nthe Built-in Maps section of the user guide.\n2. Difference maps: Existing packages do not produce difference maps to compare across\nscenarios or time periods. rmap provides this functionality by automatically recognizing\nmultiple scenarios and time periods to produce difference maps across these dimensions.\nAn important aspect of spatial data is exploring the difference between two scenarios or\ntime periods and rmap makes this a seamless process.\n3. Post-process customization: Existing packages do not produce output objects that can\nbe saved and then customized. Customization of the maps in existing packages is limited\nto package specific functionality and arguments. rmap produces ggplot chart objects in\nwhich every element (axis, grids, titles, colors, line widths, facets) can all be customized\nafter the map has been produced. This allows users to capitalize on existing knowledge\nof the widely-used ggplot2 package and its functionality.\n\nFunctionality\nA detailed User Guide walks users step-by-step through all the available functionality of rmap.\nA simpler Cheatsheet is also provided to help users remember some of the key functionality in\na single sheet. The following few examples demonstrate the simplicity of using rmap.\n\nBasic map\nlibrary(rmap)\n\ndata = data.frame(subRegion = c(”China”,”India”,”Pakistan”,”Iran”,”Afghanistan”),\nvalue = c(5,10,15,34,2))\nmap(data)\n\nFigure 1: Basic map plotted on data provided. rmap automatically chooses a country map based on the\nnames in the ‘subRegion’ column in the data table.\n\nMap with labels and underlayer\n\nlibrary(rmap)",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "two_column",
+   "gutter": 299.0,
+   "char_start": 5060,
+   "char_end": 5956,
+   "text": "data = data.frame(subRegion\n= c(”CA”,”FL”,”ID”,”MO”,”TX”,”WY”),\nvalue = c(5,10,15,34,2,7))\nmap(data,\nunderLayer = mapUS52Compact,\ncrop_to_underLayer = T,\nlabels = T)\n\nFigure 2: Map with chosen underLayer and labels for data provided. rmap automatically chooses the\nU.S. state map based on the names in the ‘subRegion’ column in the data table.\n\nCompare Scenarios\nlibrary(rmap)\n\ndata = data.frame(subRegion\n= c(”Spain”,”Germany”,”Austria”,”Greece”,”Italy”,\n”Spain”,”Germany”,”Austria”,”Greece”,”Italy”,\n\nvalue = c(5,10,15,34,2,\n\nFigure 3: Maps showing absolute values for all three scenarios in data table.\n\nscenario\n\nmap(data,\nunderLayer = ”mapCountries”,\nscenRef = ”scen1”,\nbackground = T)\n\n”Spain”,”Germany”,”Austria”,”Greece”,”Italy”),\n\n15,50,34,50,20,\n1,2,7,13,5),\n= c(”scen1”,”scen1”,”scen1”,”scen1”,”scen1”,\n”scen2”,”scen2”,”scen2”,”scen2”,”scen2”,\n”scen3”,”scen3”,”scen3”,”scen3”,”scen3”))",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5958,
+   "char_end": 8168,
+   "text": "Figure 4: Maps showing absolute difference between chosen reference scenario (“scen1”) and remaining\nscenarios (“scen2” and “scen3”) in data table.\n\nAcknowledgements\nThis research was supported by the US Department of Energy, Office of Science, as part of\nresearch in MultiSector Dynamics, Earth and Environmental System Modeling Program. The\nPacific Northwest National Laboratory is operated for DOE by Battelle Memorial Institute\nunder contract DE-AC05-76RL01830. The views and opinions expressed in this paper are those\nof the authors alone.\n\nReferences\nCalvin, K., Patel, P., Clarke, L., Asrar, G., Bond-Lamberty, B., Cui, R. Y., Vittorio, A.\nD., Dorheim, K., Edmonds, J., Hartin, C., Hejazi, M., Horowitz, R., Iyer, G., Kyle, P.,\nKim, S., Link, R., McJeon, H., Smith, S. J., Snyder, A., … Wise, M. (2019). GCAM\nv5.1: Representing the linkages between energy, water, land, climate, and economic\nsystems. Geoscientific Model Development, 12(2), 677-698. https://doi.org/10.5194/\ngmd-12-677-2019\nESRI. (2020). ArcGIS. http://www.esri.com/software/arcgis\nGiraud, T., & Lambert, N. (2016). Cartography: Create and Integrate Maps in your R Workflow.\nJournal of Open Source Software, 1(4), 54. https://doi.org/10.21105/joss.00054\nGRASS Development Team. (2020). GRASS GIS graphical user interface. grass.osgeo.org\nKhan, Z., Wild, T. B., Iyer, G., Hejazi, M., & Vernon, C. R. (2021). The future evolution of\nenergy-water-agriculture interconnectivity across the US. Environmental Research Letters,\n16(6), 065010. https://doi.org/10.1088/1748-9326/ac046c\nLamstein, A., & Johnson, B. (2020). Choroplethr: Simplify the Creation of Choropleth Maps\nin R. https://cran.r-project.org/web/packages/choroplethr/index.html\nPebesma, E. (2018). Simple features for R: Standardized support for spatial vector data. The\nR Journal, 10(1), 439. https://doi.org/10.32614/RJ-2018-009\nPebesma, E., & Bivand, R. S. (2005). S classes and methods for spatial data: The sp package.\nR News, 5(2), 9-13. https://github.com/edzer/sp\nQGIS Development Team. (2021). QGIS. qgis.org/en/site/\nSampedro, J. (2021). Rfasst: An R tool to estimate air pollution impacts on health and\nagriculture. Version 1.1. https://doi.org/10.5281/zenodo.4960636",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8170,
+   "char_end": 9300,
+   "text": "South, A. (2011). Rworldmap: A new R package for mapping global data. R Journal, 3(1).\nhttps://doi.org/10.32614/RJ-2011-006\nTennekes, M. (2018). Tmap: Thematic Maps in R. Journal of Statistical Software, 84(1),\n1-39. https://doi.org/10.18637/jss.v084.i06\nWickham, H. (2011). ggplot2. Wiley Interdisciplinary Reviews: Computational Statistics, 3(2),\n180-185. https://doi.org/10.1002/wics.147\nWild, T. B., Khan, Z., Clarke, L., Hejazi, M., Bereslawski, J. L., Suriano, M., Roberts, P.,\nCasado, J., Miralles-Wilhelm, F., Gavino-Novillo, M., Muñoz-Castillo, R., Moreda, F., Zhao,\nM., Yarlagadda, B., Lamontagne, J., & Birnbaum, A. (2021). Integrated energy-water-land\nnexus planning in the Colorado River Basin (Argentina). Regional Environmental Change,\n21(3), 62. https://doi.org/10.1007/s10113-021-01775-1\nWild, T. B., Khan, Z., Zhao, M., Suriano, M., Bereslawski, J. L., Roberts, P., Casado, J.,\nGaviño-Novillo, M., Clarke, L., & Hejazi, M. (2021). The Implications of Global Change for\nthe Co-Evolution of Argentina’s Integrated Energy-Water-Land Systems. Earth’s Future,\n9(8), e2020EF001970. https://doi.org/10.1029/2020EF001970",
+   "margin_text": ""
+  }
+ ]
+}

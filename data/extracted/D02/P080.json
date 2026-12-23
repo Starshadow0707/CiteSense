@@ -1,0 +1,135 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P080",
+ "doi": "10.21105/joss.01159",
+ "title": "pytransform3d: 3D Transformations for Python",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.01159.pdf",
+ "pdf_sha256": "59ef88864f428c7f1cdc9fae90091c14901ca31c7028ac81d0047d754960f5c9",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 107,
+   "doc_offset": 107,
+   "heading_end": 114,
+   "bbox": [
+    166.9,
+    248.0,
+    228.2,
+    262.4
+   ],
+   "section_end": 4971
+  },
+  {
+   "heading": "Research",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 85,
+   "doc_offset": 4971,
+   "heading_end": 4979,
+   "bbox": [
+    166.9,
+    429.8,
+    215.4,
+    441.8
+   ],
+   "section_end": 5280
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 394,
+   "doc_offset": 5280,
+   "heading_end": 5296,
+   "bbox": [
+    166.9,
+    527.1,
+    291.7,
+    541.4
+   ],
+   "section_end": 5672
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 786,
+   "doc_offset": 5672,
+   "heading_end": 5682,
+   "bbox": [
+    166.9,
+    643.1,
+    237.6,
+    657.4
+   ],
+   "section_end": 7188
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2867,
+   "text": "pytransform3d: 3D Transformations for Python\n\nAlexander Fabisch1\n\n1 Robotics Innovation Center, DFKI GmbH\n\nSummary\n\npytransform3d is a Python library for transformations in three dimensions. Heterogenous\nsoftware systems that consist of proprietary and open source software are often combined\nwhen we work with transformations. For example, suppose you want to transfer a trajectory demonstrated by a human to a robot. The human trajectory could be measured from\nan RGB-D camera, fused with inertial measurement units that are attached to the human,\nand then translated to joint angles by inverse kinematics. That involves at least three\ndifferent software systems that might all use different conventions for transformations.\nSometimes even one software uses more than one convention. The following aspects are\nof crucial importance to glue and debug transformations in systems with heterogenous\nand often incompatible software:\n\n• Compatibility: Compatibility between heterogenous softwares is a difficult topic. It\nmight involve, for example, communicating between proprietary and open source\nsoftware or different languages.\n• Conventions: Lots of different conventions are used for transformations in three\ndimensions. These have to be determined or specified.\n• Conversions: We need conversions between these conventions to communicate transformations between different systems.\n• Visualization: Finally, transformations should be visually verified and that should\nbe as easy as possible.\n\npytransform3d assists in solving these issues. Its documentation clearly states all of the\nused conventions, it makes conversions between rotation and transformation conventions\nas easy as possible, it is tightly coupled with Matplotlib to quickly visualize (or animate) transformations and it is written in Python with few dependencies. Python is a\nwidely adopted language. It is used in many domains and supports a wide spectrum of\ncommunication to other software.\nThe library focuses on readability and debugging, not on computational efficiency. If you\nwant to have an efficient implementation of some function from the library you can easily\nextract the relevant code and implement it more efficiently in a language of your choice.\nThe library integrates well with the scientific Python ecosystem (G. Varoquaux, Gouillart,\n& Vahtras, 2018) with its core libraries Numpy, Scipy and Matplotlib. We rely on Numpy\n(Walt, Colbert, & Varoquaux, 2011) for linear algebra and on Matplotlib (Hunter, 2007)\nto offer plotting functionalities. Scipy (Jones, Oliphant, Peterson, & others, 2001-2001--)\nis used if you want to automatically compute new transformations from a graph of existing\ntransformations.\nMore advanced features of the library are the TransformManager which manages complex\nchains of transformations, the TransformEditor which allows to modify transformations",
+   "margin_text": "DOI: 10.21105/joss.01159\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 07 December 2018\nPublished: 31 January 2019\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2869,
+   "char_end": 4731,
+   "text": "Figure 1: Transformation Manager: The TransformManager builds a graph of transformations that\ncan be used to automatically infer previously unknown transformations.\n\ngraphically (additionally requires PyQt4), and the UrdfTransformManager which is able\nto load transformations from the Unified Robot Description Format (URDF) (additionally\nrequires beautifulsoup4).\nOne of the strengths of pytransform3d in comparison to most other libraries is its rigorous\napproach to testing. Unit tests have 100% branch coverage for code that is not related to\nvisualization, there is more test code than library code, there are additional examples, and\ncontinuous integration runs with Python 2.7, 3.4, 3.5, and 3.6. The maintainer ensures\nthat this level of quality will not be sacrificed for new features.\nThere are several similar software packages. ROS tf2 (Foote, Marder-Eppstein, Meeussen,\n& others, 2009-2009--) is probably the most widely used of them. It offers functionality\nthat is similar to the TransformManager of pytransform3d, but also considers temporal\naspects of transformations. It also provides conversions between various conventions and\nvisualization can be done with ROS’ rviz package. EnviRe (Carrió et al., 2016) provides\nsimilar functionality. However, both libraries come with a number of dependencies and\nrequire complex build tools. Hence, it is not easy to set them up quickly in a new\nenvironment with minimum impact to the system, while pytransform3d is a lightweight\nlibrary that only requires the basic scientific Python software stack that runs on any\nmachine that supports CPython. There are other lightweight Python libraries that offer\ntransformations and conversions between conventions, for example, transforms3d (Brett\n& Gohlke, 2009-2009--) and rowan (Ramasubramani & Glotzer, 2018), but these do not\ndirectly support visualization.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4733,
+   "char_end": 4884,
+   "text": "Figure 2: Transformation Editor: The TransformEditor based on PyQt4 can be used to visually\n\nmodify transformations with a minimal number dependencies.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4886,
+   "char_end": 6071,
+   "text": "Figure 3: A simple URDF file loaded with pytransform3d and displayed in Matplotlib.\n\nResearch\n\npytransform3d is used in various domains, for example, specifying motions of a robot,\nlearning robot movements from human demonstration, and sensor fusion for human pose\nestimation. pytransform3d has been used by Gutzeit et al. (2018) in the context of\nlearning robot behaviors from demonstration.\n\nAcknowledgements\n\nWe would like to thank Manuel Meder and Hendrik Wiese who have given valuable feedback as users to improve pytransform3d. This work was supported through two grants\nof the German Federal Ministry of Economics and Technology (BMWi, FKZ 50 RA 1216\nand FKZ 50 RA 1217) and two grants from the European Union’s Horizon 2020 research\nand innovation program (723853 and 730014).\n\nReferences\n\nBrett, M., & Gohlke, C. (2009-2009--). Transforms3d. Retrieved from https://github.\ncom/matthew-brett/transforms3d\nCarrió, J. H., Arnold, S., Böckmann, A., Born, A., Domínguez, R., Hennes, D., Hertzberg,\nC., et al. (2016). EnviRe - environment representation for long-term autonomy. In AI for\nlong-term autonomy workshop on the international conference on robotics and automation\n(icra).",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6073,
+   "char_end": 7188,
+   "text": "Foote, T., Marder-Eppstein, E., Meeussen, W., & others. (2009-2009--). ROS tf2. Retrieved from http://wiki.ros.org/tf2\nGutzeit, L., Fabisch, A., Otto, M., Metzen, J. H., Hansen, J., Kirchner, F., & Kirchner,\nE. A. (2018). The besman learning platform for automated robot skill learning. Frontiers\nin Robotics and AI, 5, 43. doi:10.3389/frobt.2018.00043\nHunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing In Science &\nEngineering, 9(3), 90-95. doi:10.1109/MCSE.2007.55\nJones, E., Oliphant, T., Peterson, P., & others. (2001-2001--). SciPy: Open source\nscientific tools for Python. Retrieved from http://www.scipy.org/\nRamasubramani, V., & Glotzer, S. C. (2018). Rowan: A python package for working\nwith quaternions. Journal of Open Source Software, 3(27). doi:10.21105/joss.00787\nVaroquaux, G., Gouillart, E., & Vahtras, O. (2018). Scipy lecture notes. Retrieved from\nhttps://www.scipy-lectures.org/\nWalt, S. van der, Colbert, S. C., & Varoquaux, G. (2011). The numpy array: A structure\nfor efficient numerical computation. Computing in Science Engineering, 13(2), 22-30.\ndoi:10.1109/MCSE.2011.37",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P570",
+ "doi": "10.21105/joss.03495",
+ "title": "lhorizon: geometry and targeting via JPL Horizons",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.03495.pdf",
+ "pdf_sha256": "8b78d09f3918de37ee7d4f988a8eb6bf703853a539aa38d5969cb4d80ac8b9ea",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 186,
+   "doc_offset": 186,
+   "heading_end": 193,
+   "bbox": [
+    166.9,
+    232.7,
+    228.2,
+    247.0
+   ],
+   "section_end": 4285
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 484,
+   "doc_offset": 4285,
+   "heading_end": 4302,
+   "bbox": [
+    166.9,
+    202.3,
+    293.0,
+    216.7
+   ],
+   "section_end": 7031
+  },
+  {
+   "heading": "Other Related Work",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3230,
+   "doc_offset": 7031,
+   "heading_end": 7049,
+   "bbox": [
+    166.9,
+    659.0,
+    300.0,
+    673.4
+   ],
+   "section_end": 8146
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 808,
+   "doc_offset": 8146,
+   "heading_end": 8162,
+   "bbox": [
+    166.9,
+    274.9,
+    291.7,
+    289.2
+   ],
+   "section_end": 8298
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 960,
+   "doc_offset": 8298,
+   "heading_end": 8308,
+   "bbox": [
+    166.9,
+    354.1,
+    237.6,
+    368.5
+   ],
+   "section_end": 11104
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 3799,
+   "text": "lhorizon: geometry and targeting via JPL Horizons\nMichael St. Clair1 and Matthew Siegler2\n\n1 Chief Technical Officer, Million Concepts 2 Research Scientist, Planetary Science Institute\n\nSummary\n\nlhorizon helps you locate natural and artificial bodies and features in the Solar System.\nIt is built around a thick Python wrapper for the Jet Propulsion Laboratory (JPL) Solar\nSystem Dynamics Group Horizons service (Jon D. Giorgini, 2015). Horizons is one of the only\nproviders of ready-to-go, no-assembly-required geometry data for almost every object in the\nSolar System. Other interfaces to Horizons exist (see ‘Other Related Work’ below for several\nexamples), but lhorizon is particularly optimized for stability and time-to-value for large\nqueries and for processing results with reference to arbitrary topocentric coordinate systems.\nlhorizon offers a flexible, idiomatic, highly performant pseudo-API to Horizons that returns\ndata as standard scientific Python objects (NumPy, Harris et al. (2020) ndarrays and\npandas DataFrames, The pandas development team (2020)). It provides special handling\nfunctions for bulk, chunked, and body-listing queries; it also includes an ancillary module,\nlhorizon.targeter, for finding the footprint of an observer’s boresight or field of view in\ntopocentric coordinates on target bodies.\nWe wrote lhorizon in support of a research effort to use Earth-based radio telescopes,\nincluding Arecibo and the Very Large Array (VLA), to perform heat flow mapping of the\nMoon. We needed to coregister these data with existing models, so we were specifically\ninterested in answering questions like: “in lunar latitude and longitude, where is Arecibo\npointing?” As Earth-based radio telescopes are not primarily designed to answer questions\nabout nearby bodies, their processing pipelines aren’t readily suited for goals like producing\nlunar maps. Using these instruments in unusual ways also resulted in additional measurement\nuncertainties (e.g., geometric uncertainty) that we wanted to minimize. Horizons was an\nappealing data source due to its high precision (up to microarcseconds for Moon positions\nrelative to Earth in the relevant time frame, well above the limits of precision introduced by our\nother constraints) and its ability to deliver tables of positions relative to arbitrary topocentric\npoints, natively referenced to the geodetic datums of their host bodies (e.g., WGS84 for\nEarth), with robust corrections for light-time, gravitational delays, and aberration.\nHowever, with millions of data points widely dispersed across times and observing locations,\nwe needed a highly performant programmatic interface to achieve our task. We were pleased\nto discover that the astroquery (Ginsburg et al., 2019) project included a module for querying\nHorizons called jplhorizons. This module, written primarily by Michael Mommert around\n2016, is tightly integrated with astroquery. It uses astroquery’s session handlers and parsing\nsystem, and returns results in astropy tables. Unfortunately, we discovered that due to changes\nin the behavior of the Horizons CGI endpoint, parts of jplhorizons that probably worked\nvery well in 2016 no longer worked in 2019. We implemented workarounds, but discovered that\nthe performance of jplhorizons was inadequate for our use case. astroquery’s parsers and\nastropy tables are powerful, but this power comes at a performance cost. The cost is irrelevant\nfor many applications but quite relevant for use cases with tens to hundreds of thousands of\ndata points per analysis. We wrote an entirely new response parser using only builtins, NumPy,\nand pandas, resulting in performance improvements of a factor of 10-100x. (Since then, there\nhave been significant backend improvements in astropy tables, and lhorizon typically offers",
+   "margin_text": "DOI: 10.21105/joss.03495\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @malmans2\n• @steo85it\n\nSubmitted: 06 July 2021\nPublished: 13 September 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3801,
+   "char_end": 7336,
+   "text": "only about 10x speed and 50% memory reduction over the latest version of jplhorizons.\nBenchmark notebooks are available in our GitHub repository.)\nWe submitted minimal workarounds for the API issues to astroquery, but the changes we\nmade in our fork were too extensive to be folded into astroquery via a PR - especially because\nremoving astropy objects and idioms was one of our major design goals. We named this fork\nlhorizon and have continued developing it as a distinct project.\n\nStatement of Need\n\nJPL’s geometry products are essential elements of academic and industrial projects related\nto planetary science, astronomy, geosciences, and many other fields. They are useful for any\napplication involving artificial satellites (from data analysis to mission design) or the position\nof Solar System bodies (even “simple” quantities like solar angles at arbitrary Earth locations).\nThey are thus invaluable public resources. Unfortunately, they are not always easy to use.\nJPL offers two automated interfaces to its geometry products: the SPICE toolkit (NASA\nNAIF, 2021), developed by NAIF, NASA’s Navigation and Ancillary Information Facility, and\nHorizons. SPICE is very powerful but presents a high barrier to entry. Using SPICE requires\nnot only acquiring and configuring software, but also collecting the appropriate data files,\ncalled “kernels.” There is no central repository for kernels - NAIF’s website comes closest, but\ncrucial kernels are scattered across hundreds of other Planetary Data System (PDS) archives.\nLoading a consistent kernel pool is challenging and requires scripting in a domain-specific\nmarkup language. Learning the SPICE toolkit can be challenging for both specialists and for\ngeneral users who need quick access to geometry data. SPICE implementations exist in several\nlanguages, and excellent wrappers exist (notably the idiomatic Python wrapper SpiceyPy\n(Annex et al., 2020)), but they do not solve the conceptual and data access difficulties of\nSPICE.\nHorizons is, by comparison, user-friendly. While it does not implement all of the utilities of\nthe SPICE toolkit, it offers flexibility SPICE does not and contains state information for many\nsites and bodies for which no SPICE kernels exist. Horizons offers several interface methods:\ninteractive web, telnet, email, and web CGI. Because bulk queries to the CGI endpoint are\nnot easy to compose and parsing its responses is not straightforward, simply building URLs\nfor this interface and\nparsing the returned text significantly improves access to Solar System geometry data - lho\nrizon does that and more. Some likely use cases include calculating solar angles on Mars,\ndetermining the precise distance from the Solar System barycenter to an artificial satellite,\nand finding selenodetic coordinates for pixels within the field of view of a terrestrial telescope\npointed at the Moon. We include Jupyter Notebooks in our repository that illustrate these\nuses.\nAn official REST API to Horizons is forthcoming but not yet available, and the details of its\ncapabilities have not been publicly released (J. D. Giorgini, 2020). It is likely that high-level\nwrappers for this API will be useful, and we plan to update lhorizon to fill this role.\n\nOther Related Work\n\nMany wrappers, helpers, and interfaces for Horizons have been developed, though most are\nincomplete, defunct, or encapsulated in other applications. They include:\n\n• py-NASA-horizons, a vectors query wrapper; abandoned since 2013 and no longer functional (tpltnt (pseudonymous), 2013).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7338,
+   "char_end": 10498,
+   "text": "• Mihok’s HORIZON-JPL, a REST API; abandoned since 2014 and no longer functional\n(Mihok, 2014).\n• Fejes’ JS-HORIZONS, a JavaScript library focused on physical rather than geometry\ndata (Fejes, 2020).\n\nMore broadly, libraries like astropy.coordinates (A. M. Price-Whelan et al., 2018) and\nSkyfield (Rhodes, 2019) that perform calculations based on JPL ephemerides are similar in\napplication to lhorizon and should be considered by potential users.\nThis application space also includes lower-level ephemeris toolkits other than SPICE that may\nbe preferable for some applications. For instance, the CALCEPH (M. Gastineau, 2021) library,\ndeveloped by the IMCCE of the Observatoire de Paris, offers interfaces to many programming\nlanguages and is compatible with a wider variety of ephemeris formats than SPICE.\n\nAcknowledgements\n\nThis work was supported by a NASA Solar System Workings grant, #NNX16AQ10G, and a\nNASA Solar System Observations grant, #NNX17AF12G.\n\nReferences\n\nA. M. Price-Whelan, and, Sipőcz, B. M., Günther, H. M., Lim, P. L., Crawford, S. M., Conseil,\nS., Shupe, D. L., Craig, M. W., Dencheva, N., Ginsburg, A., VanderPlas, J. T., Bradley,\nL. D., Pérez-Suárez, D., Val-Borro, M. de, Aldcroft, T. L., Cruz, K. L., Robitaille, T. P.,\nTollerud, E. J., Ardelean, C., … and, and. (2018). The astropy project: Building an openscience project and status of the v2.0 core package. The Astronomical Journal, 156(3),\n123. https://doi.org/10.3847/1538-3881/aabc4f\nAnnex, A., Pearson, B., Seignovert, B., Carcich, B., Eichhorn, H., Mapel, J., Forstner, J. von,\nMcAuliffe, J., Rio, J. del, Berry, K., Aye, K.-M., Stefko, M., Val-Borro, M. de, Kulumani,\nS., & Murakami, S. (2020). SpiceyPy: A pythonic wrapper for the SPICE toolkit. Journal\nof Open Source Software, 5(46), 2050. https://doi.org/10.21105/joss.02050\nFejes, Z. (2020). JS-HORIZONS. GitHub. https://github.com/zachfejes/js-horizons\nGinsburg, A., Sipőcz, B. M., Brasseur, C. E., Cowperthwaite, P. S., Craig, M. W., Deil, C.,\nGuillochon, J., Guzman, G., Liedtke, S., Lim, P. L., Lockhart, K. E., Mommert, M., Morris,\nB. M., Norman, H., Parikh, M., Persson, M. V., Robitaille, T. P., Segovia, J.-C., Singer,\nL. P., … and, J. W. (2019). Astroquery: An astronomical web-querying package in python.\nThe Astronomical Journal, 157(3), 98. https://doi.org/10.3847/1538-3881/aafc33\nGiorgini, Jon D. (2015). Status of the JPL Horizons Ephemeris System. IAU General Assembly, 29, 2256293.\nGiorgini, J. D. (2020). JPL horizons overview and future plans. https://lsst-sssc.github.io/\nSprint2020/talks/Day-2_Giorgini_Horizons_LSST20200617.pdf\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau,\nD., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Río, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nM. Gastineau, A. F., J. Laskar. (2021). CALCEPH (Version 3.5.0) [Computer software].\nInstitut de mécanique céleste et de calcul des éphémérides. https://www.imcce.fr/inpop/\ncalceph/",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10500,
+   "char_end": 11104,
+   "text": "Mihok, M. (2014). Horizon-jpl. GitHub. https://github.com/mihok/horizon-jpl\nNASA NAIF. (2021). NAIF spice data. https://naif.jpl.nasa.gov/naif/data.html\nRhodes, B. (2019). Skyfield: High precision research-grade positions for planets and earth\nsatellites generator. Astrophysics Source Code Library. https://ui.adsabs.harvard.edu/\nabs/2019ascl.soft07024R/abstract\nThe pandas development team. (2020). Pandas-dev/pandas: pandas (latest) [Computer\nsoftware]. Zenodo. https://doi.org/10.5281/zenodo.3509134\ntpltnt (pseudonymous). (2013). Py-NASA-horizons. GitHub. https://github.com/tpltnt/\npy-NASA-horizons",
+   "margin_text": ""
+  }
+ ]
+}

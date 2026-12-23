@@ -1,0 +1,92 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P304",
+ "doi": "10.21105/joss.00300",
+ "title": "opty: Software for trajectory optimization and parameter identification using direct collocation",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.00300.pdf",
+ "pdf_sha256": "840359fe3bbed6bb47c7105168e8ec4626017550196a6a067823448478a9130a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 206,
+   "doc_offset": 206,
+   "heading_end": 213,
+   "bbox": [
+    166.9,
+    248.3,
+    228.2,
+    262.6
+   ],
+   "section_end": 6522
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3098,
+   "doc_offset": 6522,
+   "heading_end": 6532,
+   "bbox": [
+    166.9,
+    650.2,
+    237.5,
+    664.6
+   ],
+   "section_end": 11313
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3422,
+   "text": "opty: Software for trajectory optimization and parameter\nidentification using direct collocation\nJason K. Moore1 and Antonie van den Bogert2\n\n1 University of California, Davis 2 Cleveland State University\n\nSummary\n\nopty is a tool for describing and solving trajectory optimization and parameter identification problems based on symbolic descriptions of ordinary differential equations and\ndifferential algebriac equations that describe a dynamical system. The motivation for\nits development resides in the need to solve optimal control problems of biomechanical\nsystems. The target audience is engineers and scientists interested in solving nonlinear\noptimal control and parameter identification problems with minimal computational overhead.\nA user of opty is responsible for specifying the system’s dynamics (the ODE/DAEs), the\ncost or fitness function, bounds on the solution, and the initial guess for the solution. opty\nuses this problem specification to derive the constraints needed to solve the optimization\nproblem using the direct collocation method (Betts 2010). This method maps the problem\nto a non-linear programming problem and the result is then solved numerically with an\ninterior point optimizer IPOPT (Wächter and Biegler 2006) which is wrapped by cyipopt\n(cyipopt Developers 2017) for use in Python. The software allows the user to describe the\ndynamical system of interest at a high level in symbolic form without needing to concern\nthemselves with the numerical computation details. This is made possible by utilizing\nSymPy (Meurer et al. 2017) and Cython (Behnel et al. 2011) for code generation and justin-time compilation to obtain wrap optimized C functions that are accessible in Python.\nDirect collocation methods have been especially successful in the field of human movement\n(Ackermann and Bogert 2010, A. J. van den Bogert et al. (2012)) because those systems\nare highly nonlinear, dynamically stiff, and unstable with open loop control. Typically,\nclosed-source tools were used for multibody dynamics (e.g. SD/Fast, Autolev), for optimization (SNOPT), and for the programming environment (Matlab). Recently, promising work has been done with the Opensim/Simbody dynamics engine (Lee and Umberger\n2016, Lin and Pandy (2017)), but this requires that Jacobian matrices are approximated\nby finite differences. In contrast, opty provides symbolic differentiation which makes the\ncode faster and prevents poor convergence when the severe nonlinearity causes finite differences to be inaccurate. Furthermore, opty allows the system to be formulated using\nan implicit differential equation, which often results in far simpler equations and better\nnumerical conditioning. The first application of opty was in the identification of feedback\ncontrol parameters for human standing (Moore and Bogert 2015). It should be noted that\nopty can use any dynamic system model and is not limited to human movement.\nPresently, opty only implements first order (backward Euler) and second order (midpoint\nEuler) approximations of the dynamics. Higher accuracy and/or larger time steps can\nbe achieved with higher order polynomials (Patterson and Rao 2014), and opty could be\nextended towards such capabilities. In our experience, however, the low order discretizations provide more robust convergence to the globally optimal trajectory in a nonlinear\nsystem when a good initial guess is not available (Zarei 2016).",
+   "margin_text": "DOI: 10.21105/joss.00300\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 04 June 2017\nPublished: 30 January 2018\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3424,
+   "char_end": 6895,
+   "text": "There are existing software packages that can solve optimal control problems and have\nhave similarities to opty. Below, is a feature comparison of those we are aware of:\n\nImplicit\nProject\nName\nCitation\nLanguage License\nDerivatives\nDiscretization\nDynamics\nSolvers\nWebsite\n\nCasadi1\n(Andersson\nC++,\nLGPL\nAutomatic\nNone\nYes\nIPOPT,\nCasadi\n2013)\nPython,\ndifferentiation\nWORHP,\nWebsite\nOctave,\nSNOPT,\nKNITRO\nDIDO\n(Ross and\nMatlab\nCommercial Analytic\nPseudospectral Yes\nbuilt-in\nDIDO\nFahroo\nWebsite\n2002)\nDIRCOL\n(Stryk and\nFortran\nNon-\nFinite\nPiecewise\nYes\nNPSOL,\nDIRCOL\nBulirsch\ncommercial differences\nlinear/cubic\nSNOPT\nWebsite\n1992)\nDYNOPT (“DYNOPT\nMatlab\nCustom\nMust be\nPseudospectral Mass\nfmincon\nDYNOPT\n- Dynamic\nOpen\nsupplied by\nmatrix\nCode\nOptimisa-\nSource,\nuser\ntion Code\nNonfor Matlab”\ncommercial\n2005)\nFROST\n(Hereid\nMatlab,\nBSD\nAnalytic\n?\n?\nIPOPT,\nFROST\nand Ames\nMathematic3a-Clause\nfmincon\nDocumenta-\n2017)\ntion\nGESOP\n(Gath and\nMatlab,\nCommercial ?\nPseudospectral No\nSLLSQP,\nAstos\nWell 2001)\nC,\nSNOPT,\nSolutions\nFortan,\nSOCS\nGmbh\nAda\nGPOPS\n(Patterson\nMatlab\nCommercial Automatic\nPseudospectral No\nSNOPT,\nGPOPS\nand Rao\ndifferentiation\nIPOPT\nWebsite\n2014)\nopty\nNA\nPython\nBSD\nAnalytic\nEuler,\nYes\nIPOPT\nopty Docu-\n2-Clause\nMidpoint\nmentation\nOTIS\n(Hargraves\nFortran\nUS\n?\nGauss-\nYes\nSNOPT\nOTIS\nand Paris\nExport\nLabatto,\nWebsite\n1987)\nControlled\nPseudospectral\nPROPT\n(Rutquist\nMatlab\nCommercial Analytic\nPseudospectral Yes\nSNOPT,\nTOMDYN\nand Edvall\nKNITRO\nWebsite\n2010)\nPSOPT\n(“Solving\nC++\nGPL\nAutomatic\nPseudospectral, Yes\nIPOPT,\nPSOPT\nComplex\ndifferentiation,\nRK\nSNOPT\nWebsite\nOptimal\nSparse finite\nControl\ndifferences\nProblems\nat No Cost\nwith\nPSOPT”\n2010)\nSOCS\n(Betts\nFortran\nCommercial Finite\nEuler, RK,\nYes\nbuilt-in\nSOCS Docu-\n2010)\ndifferences\n& others\nmentation\n\nEach of these software packages offer a different combination of attributes and features\nthat make it useful for different problems. opty is the only package that has a liberal\nopen source license for itself and its dependencies, following precedent set by other core\nscientific Python packages. This allows anyone to use and modify the code without having\nto share the source of their application. opty also is the only package, open source or not,\nthat allows (in fact forces) the user to describe their problem via a high level symbolic\nmathematical description using the API of a widely used computer algebra system instead\nof a domain specific language. This relieves the user from having to translate the much\nsimpler continuous problem definition into a discretize NLP problem. opty leverages the\npopular Scientific Python core tools like NumPy, SymPy, Cython, and matplotlib allowing\nusers to include opty code into Python programs. Lastly, the numeric code generated by\nopty to evaluate the NLP constraints is optimized providing extremely efficient parallel\nevaluation of the contraints. This becomes very valuable for high dimensional dynamics.\nopty currently does not offer a wide range of discretization methods nor support for solvers\nother than IPOPT, but those could relatively easily be added based on user need.\n\nReferences\n\nAckermann, Marko, and Antonie J. van den Bogert. 2010. “Optimality Principles for\nModel-Based Prediction of Human Gait.” Journal of Biomechanics 43 (6):1055-60. https:\n//doi.org/https://doi.org/10.1016/j.jbiomech.2009.12.012.\n\n1Casadi does not have a built in direct collocation transcription but includes examples which show\nhow to do so for specific problems.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6897,
+   "char_end": 10226,
+   "text": "Andersson, Joel. 2013. “A General-Purpose Software Framework for Dynamic Optimization.” PhD thesis, Department of Electrical Engineering (ESAT/SCD); Optimization in\nEngineering Center, Kasteelpark Arenberg 10, 3001-Heverlee, Belgium: Arenberg Doctoral School, KU Leuven.\nBehnel, S., R. Bradshaw, C. Citro, L. Dalcin, D.S. Seljebotn, and K. Smith. 2011.\n“Cython: The Best of Both Worlds.” Computing in Science Engineering 13 (2):31-39.\nhttps://doi.org/10.1109/MCSE.2010.118.\nBetts, J. 2010. Practical Methods for Optimal Control and Estimation Using Nonlinear\nProgramming. Advances in Design and Control. Society for Industrial; Applied Mathematics. https://doi.org/10.1137/1.9780898718577.\nBogert, Antonie J van den, Maarten Hupperets, Heiko Schlarb, and Berthold Krabbe.\n2012. “Predictive Musculoskeletal Simulation Using Optimal Control: Effects of Added\nLimb Mass on Energy Cost and Kinematics of Walking and Running.” Proceedings of the\nInstitution of Mechanical Engineers, Part P: Journal of Sports Engineering and Technology\n226 (2):123-33. https://doi.org/10.1177/1754337112440644.\ncyipopt Developers. 2017. “Cyipopt: Cython Interface for the Interior Point Optimzer\nIPOPT.”\n“DYNOPT - Dynamic Optimisation Code for Matlab.” 2005. In 13th Annual Conference\nProceedings of Technical Computing Prague 2005. Praha: Humusoft. http://www.kirp.\nchtf.stuba.sk/publication_info.php?id_pub=255.\nGath, Peter, and Klaus Well. 2001. “Trajectory Optimization Using a Combination of\nDirect Multiple Shooting and Collocation.” In AIAA Guidance, Navigation, and Control\nConference and Exhibit. American Institute of Aeronautics; Astronautics. https://doi.\norg/10.2514/6.2001-4047.\nHargraves, C. R., and S. W. Paris. 1987. “Direct Trajectory Optimization Using Nonlinear Programming and Collocation.” AIAA Journal of Guidance, Control, and Dynamics\n10 (4):338-42.\nHereid, Ayonga, and Aaron D. Ames. 2017. “FROST: Fast Robot Optimization and\nSimulation Toolkit.” In IEEE/Rsj International Conference on Intelligent Robots and\nSystems (Iros). Vancouver, BC, Canada: IEEE/RSJ.\nLee, Leng-Feng, and Brian R. Umberger. 2016. “Generating Optimal Control Simulations\nof Musculoskeletal Movement Using OpenSim and MATLAB.” PeerJ 4 (January):e1638.\nhttps://doi.org/10.7717/peerj.1638.\nLin, Yi-Chung, and Marcus G. Pandy. 2017. “Three-Dimensional Data-Tracking Dynamic Optimization Simulations of Human Locomotion Generated by Direct Collocation.” Journal of Biomechanics 59 (Supplement C):1-8. https://doi.org/https://doi.org/\n10.1016/j.jbiomech.2017.04.038.\nMeurer, Aaron, Christopher P. Smith, Mateusz Paprocki, Ondřej Čertík, Sergey B. Kirpichev, Matthew Rocklin, AMiT Kumar, et al. 2017. “SymPy: symbolic Computing in\nPython.” PeerJ Computer Science 3 (January):e103. https://doi.org/10.7717/peerj-cs.\n103.\nMoore, Jason K., and Antonie J. van den Bogert. 2015. “Quiet Standing Control Parameter Identification with Direct Collocation.” In 15th International Symposium on Computer\nSimulation in Biomechanics, 21-22. Glasgow, U.K.\nPatterson, Michael A., and Anil V. Rao. 2014. “GPOPS-Ii: A MATLAB Software for\nSolving Multiple-Phase Optimal Control Problems Using Hp-Adaptive Gaussian Quadrature Collocation Methods and Sparse Nonlinear Programming.” ACM Trans. Math.\nSoftw. 41 (1). New York, NY, USA: ACM:1:1-1:37. https://doi.org/10.1145/2558904.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10228,
+   "char_end": 11313,
+   "text": "Ross, I. Michael, and Fariba Fahroo. 2002. “A Direct Method for Solving Nonsmooth\nOptimal Control Problems.” IFAC Proceedings Volumes 35 (1):479-84. https://doi.org/\nhttps://doi.org/10.3182/20020721-6-ES-1901.00329.\nRutquist, Per E, and Marcus M Edvall. 2010. “Propt-Matlab Optimal Control Software.”\n1. Vol. 260. Tomlab Optimization Inc.\n“Solving Complex Optimal Control Problems at No Cost with PSOPT.” 2010. In, 1391-6.\nhttps://doi.org/10.1109/CACSD.2010.5612676.\nStryk, O. von, and R. Bulirsch. 1992. “Direct and Indirect Methods for Trajectory\nOptimization.” Annals of Operations Research 37 (1):357-73. https://doi.org/10.1007/\nBF02071065.\nWächter, Andreas, and Lorenz T. Biegler. 2006. “On the Implementation of an Interior-\nPoint Filter Line-Search Algorithm for Large-Scale Nonlinear Programming.” Mathematical Programming 106 (1):25-57. https://doi.org/10.1007/s10107-004-0559-y.\nZarei, Milad. 2016. “Predictive Simulation of Rowing Exercise.” Master’s thesis, Cleveland State University; Cleveland State University. http://rave.ohiolink.edu/etdc/view?\nacc_num=csu1472557492.",
+   "margin_text": ""
+  }
+ ]
+}

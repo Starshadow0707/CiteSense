@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P158",
+ "doi": "10.21105/joss.04532",
+ "title": "FastGeodis: Fast Generalised Geodesic Distance Transform",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.04532.pdf",
+ "pdf_sha256": "c9ebb9e0b7dc3a8c03ce11d52bf6163786758a29044db8f8764b6b15099a98ac",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 219,
+   "doc_offset": 219,
+   "heading_end": 226,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 2321
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2321,
+   "doc_offset": 2321,
+   "heading_end": 2338,
+   "bbox": [
+    166.9,
+    605.7,
+    279.9,
+    619.6
+   ],
+   "section_end": 4410
+  },
+  {
+   "heading": "Implementation",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1152,
+   "doc_offset": 4410,
+   "heading_end": 4424,
+   "bbox": [
+    166.9,
+    281.8,
+    260.8,
+    295.7
+   ],
+   "section_end": 6472
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6472,
+   "heading_end": 6488,
+   "bbox": [
+    166.9,
+    102.0,
+    281.3,
+    115.9
+   ],
+   "section_end": 6625
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 153,
+   "doc_offset": 6625,
+   "heading_end": 6635,
+   "bbox": [
+    166.9,
+    170.1,
+    231.8,
+    184.0
+   ],
+   "section_end": 9925
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3256,
+   "text": "FastGeodis: Fast Generalised Geodesic Distance\nTransform\nMuhammad Asad 1¶, Reuben Dorent 1, and Tom Vercauteren 1\n1 School of Biomedical Engineering & Imaging Sciences, King’s College London, UK ¶ Corresponding\nauthor\n\nSummary\nGeodesic and Euclidean distance transforms have been widely used in a number of applications\nwhere distance from a set of reference points is computed. Methods from recent years have\nshown effectiveness in applying the Geodesic distance transform to interactively annotate 3D\nmedical imaging data (Criminisi et al., 2008; Wang et al., 2018). The Geodesic distance\ntransform enables providing segmentation labels, i.e., voxel-wise labels, for different objects\nof interests. Despite existing methods for efficient computation of the Geodesic distance\ntransform on GPU and CPU devices (Criminisi et al., 2008, 2009; Toivanen, 1996; Weber\net al., 2008), an open-source implementation of such methods on the GPU does not exist.\nOn the contrary, efficient methods for the computation of the Euclidean distance transform\n(Felzenszwalb & Huttenlocher, 2012) have open-source implementations (Abadi et al., 2015;\nSeung-Lab, 2018). Existing libraries, e.g., Wang (2020), provide C++ implementations of the\nGeodesic distance transform; however, they lack efficient utilisation of the underlying hardware\nand hence result in significant computation time, especially when applying them on 3D medical\nimaging volumes.\nThe FastGeodis package provides an efficient implementation for computing Geodesic and\nEuclidean distance transforms (or a mixture of both), targeting efficient utilisation of CPU and\nGPU hardware. In particular, it implements the paralellisable raster scan method from Criminisi\net al. (2009), where elements in a row (2D) or plane (3D) can be computed with parallel\nthreads. This package is able to handle 2D as well as 3D data, where it achieves up to a 20x\nspeedup on a CPU and up to a 74x speedup on a GPU as compared to an existing open-source\nlibrary (Wang, 2020) that uses a non-parallelisable single-thread CPU implementation. The\nperformance speedups reported here were evaluated using 3D volume data on an Nvidia\nGeForce Titan X (12 GB) with a 6-Core Intel Xeon E5-1650 CPU. Further in-depth comparison\nof performance improvements is discussed in the FastGeodis documentation.\n\nStatement of need\n\nDespite existing open-source implementation of distance transforms (Abadi et al., 2015; Seung-\nLab, 2018; Wang, 2020), open-source implementations of efficient Geodesic distance transform\nalgorithms (Criminisi et al., 2009; Weber et al., 2008) on CPUs and GPUs do not exist.\nHowever, efficient CPU (Seung-Lab, 2018) and GPU (Abadi et al., 2015) implementations\nexist for Euclidean distance transform. To the best of our knowledge, FastGeodis is the first\nopen-source implementation of efficient the Geodesic distance transform (Criminisi et al., 2009),\nachieving up to a 20x speedup on a CPU and up to a 74x speedup on a GPU as compared to\nexisting open-source libraries (Wang, 2020). It also provides an efficient implementation of\nthe Euclidean distance transform. In addition, it is the first open-source implementation of\ngeneralised Geodesic distance transform and Geodesic Symmetric Filtering (GSF) as proposed",
+   "margin_text": "DOI: 10.21105/joss.04532\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Vissarion Fisikopoulos\nReviewers:\n• @jacobmerson\n• @dataplayer12\n\nSubmitted: 27 June 2022\nPublished: 23 November 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3258,
+   "char_end": 6470,
+   "text": "in Criminisi et al. (2008). Apart from a method from Criminisi et al. (2009), Weber et al.\n(2008) present a further optimised approach for computing Geodesic distance transforms on\nGPUs. However, this method is protected by multiple patents (Bronstein et al., 2013, 2015,\n2016) and hence is not suitable for open-source implementation in the FastGeodis package.\nThe ability to efficiently compute Geodesic and Euclidean distance transforms can significantly\nenhance distance transform applications, especially for training deep learning models that\nutilise distance transforms (Wang et al., 2018). It will improve prototyping, experimentation,\nand deployment of such methods, where efficient computation of distance transforms has\nbeen a limiting factor. In 3D medical imaging problems, efficient computation of distance\ntransforms will lead to significant speed-ups, enabling online learning applications for better\nprocessing/labelling/inference from volumetric datasets (Asad et al., 2022). In addition,\nFastGeodis provides an efficient implementation for both CPUs and GPUs and hence will\nenable efficient use of a wide range of hardware devices.\n\nImplementation\n\nFastGeodis implements an efficient distance transform algorithm from Criminisi et al. (2009),\nwhich provides parallelisable raster scans to compute distance transform. The implementation\nconsists of data propagation passes that are parallelised using threads for elements across\na line (2D) or plane (3D). Figure 1 shows these data propagation passes, where each pass\nconsists of computing distance values for the next row (2D) or plane (3D) by utilising parallel\nthreads and data from the previous row/plane, hence resulting in propagating distance values\nalong the direction of the pass. For 2D data, four distance propagation passes are required,\ntop-bottom, bottom-top, left-right and right-left, whereas for 3D data six passes are required,\nfront-back, back-front, top-bottom, bottom-top, left-right and right-left. The algorithm can\nbe applied to efficiently compute both Geodesic and Euclidean distance transforms. In addition\nto this, FastGeodis also provides the non-parallelisable raster scan based distance transform\nmethod from Toivanen (1996), which is implemented using a single CPU thread and used for\ncomparison.\nThe FastGeodis package is implemented using PyTorch (Paszke et al., 2019), utilising OpenMP\nfor CPU- and CUDA for GPU-parallelisation of the algorithm. It is accessible as a Python\npackage that can be installed across different operating systems and devices. Comprehensive\ndocumentation and a range of examples are provided for understanding the usage of the\npackage on 2D and 3D data using CPUs or GPUs. Two- and three-dimensional examples\nare provided for Geodesic, Euclidean, and Signed Geodesic distance transforms as well as for\ncomputing Geodesic Symmetric Filtering (GSF), the essential first step in implementing the\ninteractive segmentation method described in Criminisi et al. (2008). A further in-depth\noverview of the implemented algorithm, along with evaluation on common 2D/3D data input\nsizes, is provided in the FastGeodis documentation.\n\nFigure 1: Raster scan data propagation passes in FastGeodis.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6472,
+   "char_end": 9925,
+   "text": "Acknowledgements\nThis research was supported by the European Union’s Horizon 2020 research and innovation\nprogramme under grant agreement No 101016131.\n\nReferences\nAbadi, M., Agarwal, A., Barham, P., Brevdo, E., Chen, Z., Citro, C., Corrado, G. S., Davis,\nA., Dean, J., Devin, M., Ghemawat, S., Goodfellow, I., Harp, A., Irving, G., Isard, M., Jia,\nY., Jozefowicz, R., Kaiser, L., Kudlur, M., … Zheng, X. (2015). TensorFlow: Large-scale\nmachine learning on heterogeneous systems. https://www.tensorflow.org/\nAsad, M., Fidon, L., & Vercauteren, T. (2022). ECONet: Efficient convolutional online likelihood network for scribble-based interactive segmentation. arXiv Preprint arXiv:2201.04584.\nBronstein, A., Bronstein, M., Devir, Y., Weber, O., & Kimmel, R. (2013). Parallel approximation of distance maps (US patent 8,373,716). Google Patents.\nBronstein, A., Bronstein, M., Kimmel, R., Devir, Y., & Weber, O. (2015). Parallel approximation of distance maps (US patent 8,982,142). Google Patents.\nBronstein, A., Bronstein, M., Kimmel, R., Devir, Y., & Weber, O. (2016). Parallel approximation of distance maps (US patent 9,489,708). Google Patents.\nCriminisi, A., Sharp, T., & Blake, A. (2008). Geos: Geodesic image segmentation. European\nConference on Computer Vision, 99-112. https://doi.org/10.1007/978-3-540-88682-2_9\nCriminisi, A., Sharp, T., & Siddiqui, K. (2009).\nInteractive Geodesic segmentation\nof n-dimensional medical images on the graphics processor.\nRadiological Society\nof North America (RSNA). https://www.microsoft.com/en-us/research/publication/\ninteractive-geodesic-segmentation-of-n-dimensional-medical-images-on-the-graphics-processor/\nFelzenszwalb, P. F., & Huttenlocher, D. P. (2012). Distance transforms of sampled functions.\nTheory of Computing, 8(1), 415-428.\nPaszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin, Z.,\nGimelshein, N., Antiga, L., Desmaison, A., Kopf, A., Yang, E., DeVito, Z., Raison, M.,\nTejani, A., Chilamkurthy, S., Steiner, B., Fang, L., … Chintala, S. (2019). PyTorch: An\nimperative style, high-performance deep learning library. In H. Wallach, H. Larochelle, A.\nBeygelzimer, F. dAlché-Buc, E. Fox, & R. Garnett (Eds.), Advances in neural information\nprocessing systems 32 (pp. 8024-8035). Curran Associates, Inc. http://papers.neurips.cc/\npaper/9015-pytorch-an-imperative-style-high-performance-deep-learning-library.pdf\nSeung-Lab. (2018). Multi-label anisotropic 3D Euclidean distance transform (MLAEDT-3D). In\nGitHub repository. GitHub. https://github.com/seung-lab/euclidean-distance-transform-3d\nToivanen, P. J. (1996). New geodosic distance transforms for gray-scale images. Pattern\nRecognition Letters, 17(5), 437-450. https://doi.org/10.1016/0167-8655(96)00010-4\nWang, G. (2020). GeodisTK: Geodesic distance transform toolkit for 2D and 3D images. In\nGitHub repository. GitHub. https://github.com/taigw/GeodisTK\nWang, G., Zuluaga, M. A., Li, W., Pratt, R., Patel, P. A., Aertsen, M., Doel, T., David, A.\nL., Deprest, J., Ourselin, S., & others. (2018). DeepIGeoS: A deep interactive geodesic\nframework for medical image segmentation. IEEE Transactions on Pattern Analysis and\nMachine Intelligence, 41(7), 1559-1572.\nWeber, O., Devir, Y. S., Bronstein, A. M., Bronstein, M. M., & Kimmel, R. (2008). Parallel\nalgorithms for approximation of distance maps on parametric surfaces. ACM Transactions\non Graphics (TOG), 27(4), 1-16. https://doi.org/10.1145/1409625.1409626",
+   "margin_text": ""
+  }
+ ]
+}

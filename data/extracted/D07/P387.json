@@ -1,0 +1,275 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P387",
+ "doi": "10.21105/joss.02170",
+ "title": "LTRpred: de novo annotation of intact retrotransposons",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.02170.pdf",
+ "pdf_sha256": "4e24eb4c46dad618d1cdd3ad56958873dc16a3a880df7b41734df93e338fda01",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 9,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 277,
+   "doc_offset": 277,
+   "heading_end": 284,
+   "bbox": [
+    166.9,
+    245.9,
+    228.2,
+    260.2
+   ],
+   "section_end": 2933
+  },
+  {
+   "heading": "LTRpred emerged as valuable tool for diverse TE mobilization studies",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2933,
+   "doc_offset": 2933,
+   "heading_end": 3001,
+   "bbox": [
+    166.9,
+    686.9,
+    552.8,
+    719.1
+   ],
+   "section_end": 4482
+  },
+  {
+   "heading": "Pipeline dependencies",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1295,
+   "doc_offset": 4482,
+   "heading_end": 4503,
+   "bbox": [
+    166.9,
+    309.9,
+    311.2,
+    324.2
+   ],
+   "section_end": 6926
+  },
+  {
+   "heading": "Example workflow",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3739,
+   "doc_offset": 6926,
+   "heading_end": 6942,
+   "bbox": [
+    166.9,
+    695.4,
+    284.7,
+    709.7
+   ],
+   "section_end": 7362
+  },
+  {
+   "heading": "LTRpred(",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 242,
+   "doc_offset": 7362,
+   "heading_end": 7370,
+   "bbox": [
+    166.9,
+    176.6,
+    208.7,
+    186.6
+   ],
+   "section_end": 12318
+  },
+  {
+   "heading": "LTRpred output",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 288,
+   "doc_offset": 12318,
+   "heading_end": 12332,
+   "bbox": [
+    166.9,
+    192.8,
+    239.7,
+    202.8
+   ],
+   "section_end": 15355
+  },
+  {
+   "heading": "Visualising functional retrotransposons annotated with LTRpred",
+   "number": "",
+   "level": 2,
+   "page": 6,
+   "page_offset": 885,
+   "doc_offset": 15355,
+   "heading_end": 15417,
+   "bbox": [
+    166.9,
+    294.4,
+    455.4,
+    304.6
+   ],
+   "section_end": 16518
+  },
+  {
+   "heading": "Metagenome scale annotations",
+   "number": "",
+   "level": 2,
+   "page": 7,
+   "page_offset": 102,
+   "doc_offset": 16518,
+   "heading_end": 16546,
+   "bbox": [
+    166.9,
+    346.0,
+    308.6,
+    355.9
+   ],
+   "section_end": 17426
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 7,
+   "page_offset": 1010,
+   "doc_offset": 17426,
+   "heading_end": 17442,
+   "bbox": [
+    166.9,
+    619.0,
+    291.7,
+    633.3
+   ],
+   "section_end": 17758
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 8,
+   "page_offset": 0,
+   "doc_offset": 17758,
+   "heading_end": 17768,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 21252
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3185,
+   "text": "LTRpred: de novo annotation of intact retrotransposons\nHajk-Georg Drost1, 2\n\n1 The Sainsbury Laboratory, University of Cambridge, Bateman Street, Cambridge CB2 1LR, UK 2\nDepartment of Molecular Biology, Max Planck Institute for Developmental Biology, 72076\nTuebingen, Germany\n\nSummary\n\nTransposable elements (TEs) play a crucial role in altering the genomic landscape of all\norganisms and thereby massively influence the genetic information passed on to succeeding\ngenerations (Sundaram & Wysocka, 2020). In the past, TEs were seen as selfish mobile\nelements populating host genomes to increase their chances for transgenerational transmission\nover long evolutionary time scales. This notion of selfish elements is slowly changing (Drost &\nSanchez, 2019) and a new picture drawing a complex genetic landscape benefitting both, host\nand TE, emerges whereby novel forms can arise through random shuffling of genetic material.\nFor example, the tomato fruit shape (Benoit et al., 2019), moth adaptive cryptic coloration\nthat occurred during the industrial revolution (Chuong, Elde, & Feschotte, 2017), and inner\ncell mass development in human embryonic stem cells (Chuong et al., 2017) were all shown\nto be driven by TE activity. Thus, the impact of these elements on altering morphological\ntraits is imminent and requires new attention in the light of evolvability. However, TEs tend\nto degenerate their sequence leaving their fragmented copies considered as junk DNA in host\ngenomes, which hamper assembly and annotation of new genomes.\nNowadays, the de novo detection of transposable elements is performed by annotation tools\nspecifically designed to capture any type of repeated sequence, TE family, or remnant DNA\nloci that can be associated with known transposable elements within a genome assembly. The\nmain goal of such efforts is to retrieve a maximum number of loci that can be associated\nwith known TEs. If successful, such annotation can then be used to mask host genomes\nfrom TE remnants to simplify genomics studies focusing on host genes. Therefore, there is\nno automatically performed distinction between complete and potentially active TE and their\nmutated copies.\nHere, we introduce the LTRpred pipeline which allows to de novo annotate functional and\nthus potentially mobile retrotransposons in any given genome assembly. Different from other\nannotation tools, LTRpred focuses on retrieving structurally intact elements within sequences\nof genomes rather than characterizing all traces of historic TE activity.\nSuch functional annotation is most useful when trying to spot retrotransposons responsible for\nrecent reshuffling of genetic material in the tree of life. Detecting and further characterization\nof those active retrotransposons yields the potential to harness them as mutagenesis agents by\ninducing transposition bursts in a controlled fashion to stimulate genomic reshaping processes\ntowards novel traits.\n\nLTRpred emerged as valuable tool for diverse TE mobilization studies\n\nLTRpred was successfully used in previous studies to annotate functional retrotransposons\nfor various applications. In detail, LTRpred was used to annotate the retrotransposon family",
+   "margin_text": "DOI: 10.21105/joss.02170\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Lorena Pantano\nReviewers:\n• @dcassol\n• @mdozmorov\n\nSubmitted: 28 February 2020\nPublished: 19 June 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3187,
+   "char_end": 7118,
+   "text": "RIDER within the plant kingdom, shown to be involved in tomato fruit shape elongation.\nTogether with experimental evidence, our analyses revealed that RIDER elements can be\nactivated via drought stress and may help plants rich in RIDER activity to better adapt\nto drought stress conditions (Benoit et al., 2019). In a complementary study, LTRpred\nwas used to generate a candidate list of potentially mobile retrotransposon families in rice\nand tomato, which were then confirmed to produce extrachromosomal DNA using the ALE-\nSeq methodology (Cho et al., 2019). Finally, LTRpred supported efforts to annotate and\ndate functional retrotransposons in tomato and Arabidopsis which led to the finding that\nchromodomain DNA methyltransferases (CMTs) silence young and intact retrotransposons in\ndistal chromatin whereas older non-functional retrotransposons are affected by small RNAdirected DNA methylation (Wang & Baulcombe, 2020).\nTogether, potentially functional retrotransposons annotated de novo with LTRpred were subsequently shown to be active and mobile in diverse molecular studies. This approach may\nstimulate a new wave of research towards understanding the physiological role of functional\nretrotransposons and to reveal the mechanistic principles of transposon associated evolvability.\n\nPipeline dependencies\n\nThe LTRpred pipeline depends on the R packages biomartr (Drost & Paszkowski, 2017), dplyr\n(Wickham et al., 2019), Biostrings, stringr (Wickham et al., 2019), IRanges (Lawrence et al.,\n2013), RColorBrewer, ggplot2 (Wickham, 2016), readr (Wickham et al., 2019), magrittr,\ndownloader, BSDA, ggrepel, ggbio (Yin, Cook, & Lawrence, 2012), and gridExtra.\nIn detail, the LTRpred pipeline calls the command line tools suffixerator, LTRharvest (Ellinghaus, Kurtz, & Willhoeft, 2008), and LTRdigest (Steinbiss, Willhoeft, Gremme, & Kurtz,\n2009), which are part of the GenomeTools library (Gremme, Steinbiss, & Kurtz, 2013) using\ncustomized parameter settings to screen for repeated LTRs, specific sequence motifs such as\nprimer binding sites (PBS), polypurine tract motifs (PPT), and target site duplications (TSD)\nand for conserved protein domains such as reverse transcriptase (gag), integrase DNA binding domain, integrase Zinc binding domain, RNase H, and the integrase core domain. The\nLTRharvest and LTRdigest outputs are efficiently parsed by LTRpred and transformed into\na tidy data format (Wickham et al., 2019) which subsequently enables automation of false\npositive curation. Next, open reading frame (ORF) prediction is performed by a customized\nwrapper function that runs the command line tool usearch (Edgar, 2010). This step allows to\nautomatically filter out retrotransposons that might have conserved protein domains such as an\nintegrase or reverse transcriptase, but fail to have any ORFs and thus might not be expressed.\nIn a third step, retrotransposon family clustering is performed using sequence clustering with\nvsearch (Rognes, Flouri, Nichols, Quince, & Mahé, 2016) which defines family members by\n>90% sequence homology of the full element to each other. In a fourth step, an automated\nhmmer search (Finn, Clements, & Eddy, 2011) against the Dfam database (Hubley et al.,\n2016) is performed to assign super-family associations such as Copia or Gypsy by comparing\nthe protein domains of de novo predicted retrotransposons with already annotated TEs in the\nDfam (https://dfam.org/home) database. In the last step, the de novo annotated 5 prime\nand 3 prime LTR sequences are used to estimate the evolutionary age of the retrotransposon\nwhich should be treated with caution since retrotransposons can undergo reverse-transcriptase\nmediated recombination (Sanchez, Gaubert, Drost, Zabet, & Paszkowski, 2017).\n\nExample workflow\n\nAfter installing all prerequisite command line tools (https://hajkd.github.io/LTRpred/\narticles/Introduction.html#installation) users can run the LTRpred() pipeline using the",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7120,
+   "char_end": 9327,
+   "text": "default parameter configuration. In the following example, an LTR transposon prediction is\nperformed for parts of the Human Y chromosome.\n\n# load LTRpred package\nlibrary(LTRpred)\n# de novo LTR transposon prediction for the Human Y chromosome\nLTRpred(\ngenome.file = system.file(\"Hsapiens_ChrY.fa\", package = \"LTRpred\"),\ncores = 4\n)\n\nThe LTRpred() output table *_LTRpred_DataSheet.tsv is in tidy format and can then be\nimported using read.ltrpred(). The tidy output format is designed to work seamlessly with\nthe tidyverse and R data science framework.\n\n# import LTRpred prediction output\nHsapiens_chrY <- read.ltrpred(\"Hsapiens_ChrY_ltrpred/\nHsapiens_ChrY_LTRpred_DataSheet.tsv\")\n# look at some results\ndplyr::glimpse(Hsapiens_chrY)\n\nObservations: 21\nVariables: 92\n$ species\n<chr> \"Hsapiens_ChrY\", \"Hsapien...\n$ ID\n<chr> \"Hsapiens_ChrY_LTR_retrot...\n$ dfam_target_name\n<chr> NA, NA, NA, NA, NA, NA, N...\n$ ltr_similarity\n<dbl> 80.73, 89.85, 79.71, 83.2...\n$ ltr_age_mya\n<dbl> 0.7936246, 0.2831139, 0.7...\n$ similarity\n<chr> \"(80,82]\", \"(88,90]\", \"(7...\n$ protein_domain\n<chr> \"RVT_1\", \"RVT_1\", NA, NA,...\n$ orfs\n<int> 1, 1, 0, 0, 0, 0, 0, 1, 0...\n$ chromosome\n<chr> \"NC000024.10Homosa\", \"NC0...\n$ start\n<int> 3143582, 3275798, 3313536...\n$ end\n<int> 3162877, 3299928, 3318551...\n$ strand\n<chr> \"-\", \"-\", \"+\", \"+\", \"-\", ...\n$ width\n<int> 19296, 24131, 5016, 12952...\n$ annotation\n<chr> \"LTR_retrotransposon\", \"L...\n$ pred_tool\n<chr> \"LTRpred\", \"LTRpred\", \"LT...\n$ frame\n<chr> \".\", \".\", \".\", \".\", \".\", ...\n$ score\n<chr> \".\", \".\", \".\", \".\", \".\", ...\n$ lLTR_start\n<int> 3143582, 3275798, 3313536...\n$ lLTR_end\n<int> 3143687, 3276408, 3313665...\n$ lLTR_length\n<int> 106, 611, 130, 126, 218, ...\n$ rLTR_start\n<int> 3162769, 3299338, 3318414...\n$ rLTR_end\n<int> 3162877, 3299928, 3318551...\n$ rLTR_length\n<int> 109, 591, 138, 137, 219, ...\n$ lTSD_start\n<int> 3143578, 3275794, 3313532...\n$ lTSD_end\n<int> 3143581, 3275797, 3313535...\n$ lTSD_motif\n<chr> \"acag\", \"ttgt\", \"ttag\", \"...\n$ rTSD_start\n<int> 3162878, 3299929, 3318552...\n$ rTSD_end\n<int> 3162881, 3299932, 3318555...\n$ rTSD_motif\n<chr> \"acag\", \"ttgt\", \"ttag\", \"...\n$ PPT_start\n<int> NA, NA, NA, NA, NA, 34660...\n$ PPT_end\n<int> NA, NA, NA, NA, NA, 34660...",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9329,
+   "char_end": 12028,
+   "text": "$ PPT_motif\n<chr> NA, NA, NA, NA, NA, \"agag...\n$ PPT_strand\n<chr> NA, NA, NA, NA, NA, \"+\", ...\n$ PPT_offset\n<int> NA, NA, NA, NA, NA, 23, N...\n$ PBS_start\n<int> NA, NA, 3313667, 3372512,...\n$ PBS_end\n<int> NA, NA, 3313677, 3372522,...\n$ PBS_strand\n<chr> NA, NA, \"+\", \"+\", \"-\", \"+...\n$ tRNA\n<chr> NA, NA, \"Homo_sapiens_tRN...\n$ tRNA_motif\n<chr> NA, NA, \"aattagctgga\", \"c...\n$ PBS_offset\n<int> NA, NA, 1, 3, 0, 5, 2, 5,...\n$ tRNA_offset\n<int> NA, NA, 1, 0, 2, 5, 1, 5,...\n$ `PBS/tRNA_edist`\n<int> NA, NA, 1, 1, 1, 1, 1, 1,...\n$ orf.id\n<chr> \"NC000024.10Homosa_314358...\n$ repeat_region_length\n<int> 19304, 24139, 5024, 12960...\n$ PPT_length\n<int> NA, NA, NA, NA, NA, 27, N...\n$ PBS_length\n<int> NA, NA, 11, 11, 11, 11, 1...\n$ dfam_acc\n<chr> NA, NA, NA, NA, NA, NA, N...\n$ dfam_bits\n<dbl> NA, NA, NA, NA, NA, NA, N...\n$ dfam_e_value\n<dbl> NA, NA, NA, NA, NA, NA, N...\n$ dfam_bias\n<dbl> NA, NA, NA, NA, NA, NA, N...\n$ `dfam_hmm-st`\n<dbl> NA, NA, NA, NA, NA, NA, N...\n$ `dfam_hmm-en`\n<dbl> NA, NA, NA, NA, NA, NA, N...\n$ dfam_strand\n<chr> NA, NA, NA, NA, NA, NA, N...\n$ `dfam_ali-st`\n<dbl> NA, NA, NA, NA, NA, NA, N...\n$ `dfam_ali-en`\n<dbl> NA, NA, NA, NA, NA, NA, N...\n$ `dfam_env-st`\n<dbl> NA, NA, NA, NA, NA, NA, N...\n$ `dfam_env-en`\n<dbl> NA, NA, NA, NA, NA, NA, N...\n$ dfam_modlen\n<dbl> NA, NA, NA, NA, NA, NA, N...\n$ dfam_target_description <chr> NA, NA, NA, NA, NA, NA, N...\n$ Clust_Cluster\n<chr> NA, NA, NA, NA, NA, NA, N...\n$ Clust_Target\n<chr> NA, NA, NA, NA, NA, NA, N...\n$ Clust_Perc_Ident\n<dbl> NA, NA, NA, NA, NA, NA, N...\n$ Clust_cn\n<int> NA, NA, NA, NA, NA, NA, N...\n$ TE_CG_abs\n<dbl> 62, 125, 35, 70, 139, 83,...\n$ TE_CG_rel\n<dbl> 0.003213101, 0.005180059,...\n$ TE_CHG_abs\n<dbl> 659, 830, 150, 396, 742, ...\n$ TE_CHG_rel\n<dbl> 0.03415216, 0.03439559, 0...\n$ TE_CHH_abs\n<dbl> 2571, 3454, 748, 1743, 31...\n$ TE_CHH_rel\n<dbl> 0.1332400, 0.1431354, 0.1...\n$ TE_CCG_abs\n<dbl> 13, 24, 6, 15, 33, 16, 4,...\n$ TE_CCG_rel\n<dbl> 0.0006737148, 0.000994571...\n$ TE_N_abs\n<dbl> 0, 0, 0, 0, 0, 0, 0, 0, 0...\n$ CG_3ltr_abs\n<dbl> 1, 0, 1, 4, 8, 3, 1, 11, ...\n$ CG_3ltr_rel\n<dbl> 0.009433962, 0.000000000,...\n$ CHG_3ltr_abs\n<dbl> 2, 24, 9, 8, 14, 14, 9, 9...\n$ CHG_3ltr_rel\n<dbl> 0.01886792, 0.03927987, 0...\n$ CHH_3ltr_abs\n<dbl> 18, 69, 18, 26, 43, 70, 2...\n$ CHH_3ltr_rel\n<dbl> 0.16981132, 0.11292962, 0...\n$ CCG_3ltr_abs\n<dbl> 0, 0, 0, 2, 2, 0, 1, 4, 5...\n$ CCG_3ltr_rel\n<dbl> 0.000000000, 0.000000000,...\n$ N_3ltr_abs\n<dbl> 0, 0, 0, 0, 0, 0, 0, 0, 0...\n$ CG_5ltr_abs\n<dbl> 1, 0, 1, 4, 8, 3, 1, 11, ...\n$ CG_5ltr_rel\n<dbl> 0.009433962, 0.000000000,...\n$ CHG_5ltr_abs\n<dbl> 2, 24, 9, 8, 14, 14, 9, 9...\n$ CHG_5ltr_rel\n<dbl> 0.01886792, 0.03927987, 0...\n$ CHH_5ltr_abs\n<dbl> 18, 69, 18, 26, 43, 70, 2...",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12030,
+   "char_end": 14468,
+   "text": "$ CHH_5ltr_rel\n<dbl> 0.16981132, 0.11292962, 0...\n$ CCG_5ltr_abs\n<dbl> 0, 0, 0, 2, 2, 0, 1, 4, 5...\n$ CCG_5ltr_rel\n<dbl> 0.000000000, 0.000000000,...\n$ N_5ltr_abs\n<dbl> 0, 0, 0, 0, 0, 0, 0, 0, 0...\n$ cn_3ltr\n<dbl> NA, NA, NA, NA, NA, NA, N...\n$ cn_5ltr\n<dbl> NA, NA, NA, NA, NA, NA, N..\n\nLTRpred output\n\nThe LTRpred() function internally generates a folder named *_ltrpred which stores all\noutput annotation and sequence files.\nIn detail, the following files and folders are generated by the LTRpred() function:\n\n• Folder *_ltrpred\n- *_ORF_prediction_nt.fsa : Stores the predicted open reading frames within\nthe predicted LTR transposons as DNA sequence.\n- *_ORF_prediction_aa.fsa : Stores the predicted open reading frames within\nthe predicted LTR transposons as protein sequence.\n- *_LTRpred.gff : Stores the LTRpred predicted LTR transposons in GFF format.\n- *_LTRpred.bed : Stores the LTRpred predicted LTR transposons in BED format.\n- *_LTRpred_DataSheet.tsv : Stores the output table as data sheet.\n- Folder *_ltrharvest\n∗ *_ltrharvest/*_BetweenLTRSeqs.fsa : DNA sequences of the region\nbetween the LTRs in fasta format.\n∗ *_ltrharvest/*_Details.tsv : A spread sheet containing detailed information about the predicted LTRs.\n∗ *_ltrharvest/*_FullLTRRetrotransposonSeqs.fsa : DNA sequences of\nthe entire predicted LTR retrotransposon.\n∗ *_ltrharvest/*_index.fsa : The suffixarray index file used to predict\nputative LTR retrotransposons.\n∗ *_ltrharvest/*_Prediction.gff : A spread sheet containing detailed\nadditional information about the predicted LTRs (partially redundant with the\n*_Details.tsv file).\n- Folder *_ltrdigest\n∗ *_ltrdigest/*_LTRdigestPrediction.gff : A spread sheet containing\ndetailed information about the predicted LTRs.\n∗ *_ltrdigest/*_index_ltrdigest.fsa : The suffixarray index file used to\npredict putative LTR retrotransposons with LTRdigest.\n∗ *_ltrdigest/*-ltrdigest_tabout.csv : A spread sheet containing additional detailed information about the predicted LTRs.\n∗ *_ltrdigest/*-ltrdigest_complete.fas : The full length DNA sequences of all predicted LTR transposons.\n∗ *_ltrdigest/*-ltrdigest_conditions.csv : Contains information about\nthe parameters used for a given LTRdigest run.\n∗ *_ltrdigest/*-ltrdigest_pbs.fas : Stores the predicted PBS sequences\nfor the putative LTR retrotransposons.\n∗ *_ltrdigest/*-ltrdigest_ppt.fas : Stores the predicted PPT sequences\nfor the putative LTR retrotransposons.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14470,
+   "char_end": 16414,
+   "text": "∗ *_ltrdigest/*-ltrdigest_5ltr.fas and *-ltrdigest_3ltr.fas:\nStores the predicted 5’ and 3’ LTR sequences. Note: If the direction of\nthe putative retrotransposon could be predicted, these files will contain the\ncorresponding 3’ and 5’ LTR sequences. If no direction could be predicted,\nforward direction with regard to the original sequence will be assumed by\nLTRdigest, i.e. the ‘left’ LTR will be considered the 5’ LTR.\n∗ *_ltrdigest/*-ltrdigest_pdom_<domainname>.fas : Stores the DNA\nsequences of the HMM matches to the LTR retrotransposon candidates.\n∗ *_ltrdigest/*-ltrdigest_pdom_<domainname>_aa.fas : Stores the\nconcatenated protein sequences of the HMM matches to the LTR retrotransposon candidates.\n∗ *_ltrdigest/*-ltrdigest_pdom_<domainname>_ali.fas : Stores the\nalignment information for all matches of the given protein domain model to\nthe translations of all candidates.\n\nVisualising functional retrotransposons annotated with LTRpred\n\nFinally, users can visualise the positioning of de novo annotated retrotransposons along the\nchromosomes. Here, we choose an example based on the yeast genome.\n\n# install.packages(\"biomartr\")\n# download the yeast genome from ENSEMBL\nsc_genome_path <- biomartr::getGenome(db = \"ensembl\",\norganism = \"Saccharomyces cerevisiae\",\npath = \"yeast_genome\",\ngunzip = TRUE)\n# run LTRpred on the yeast genome (-> this may take a few minutes)\nLTRpred::LTRpred(\ngenome.file = sc_genome_path,\ncores = 4\n)\n# import functional retrotransposon annotation\nsc_ltrpred <- LTRpred::read.ltrpred(\nfile.path(\"Saccharomyces_cerevisiae_ltrpred\",\n\"Saccharomyces_cerevisiae_LTRpred_DataSheet.tsv\"))\n# filter for potentially active candidates\nsc_ltrpred_filtered <- LTRpred::quality.filter(sc_ltrpred,\nsim = 95,\nstrategy = \"stringent\",\nn.orfs = 1)\n# visualise the position of potentially active retrotransposons\n# along the yeast chromosomes\nLTRpred::plot_element_distr_along_chromosome(sc_ltrpred_filtered,\nsc_genome_path)",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 16416,
+   "char_end": 17756,
+   "text": "Figure 1: Positions of functional retrotransposons annotated by LTRpred along the yeast chromosomes.\n\nMetagenome scale annotations\n\nLTRpred allows users to generate annotations not only for single genomes but for multiple\ngenomes (metagenomes) using only one pipeline function named LTRpred.meta().\nUsers can download the biomartr package (Drost & Paszkowski, 2017) to automatically\nretrieve genome assembly files for the species of interest.\n\n# specify the scientific names of the species of interest\n# that shall first be downloaded and then be used\n# to generate LTRpred annotations\nspecies <- c(\"Arabidopsis thaliana\", \"Arabidopsis lyrata\", \"Capsella rubella\")\n# download the genome assembly files for the species of interest\n#\n# install.packages(\"biomartr\")\nbiomartr::getGenomeSet(db = \"refseq\", organisms = species,\npath = \"store_genome_set\")\n# run LTRpred.meta() on the 3 species with 3 cores\nLTRpred::LTRpred.meta(genome.folder = \"store_genome_set\",\noutput.folder = \"LTRpred_meta_results\",\ncores = 3)\n\nAcknowledgements\n\nThis work was supported by a European Research Council grant named EVOBREED [grant\nnumber 322621] and a Gatsby Fellowship [grant number AT3273/GLE]. The author also\nthanks Jerzy Paszkowski for supporting the development and application of LTRpred and for\nproviding valuable suggestions to improve the manuscript.",
+   "margin_text": ""
+  },
+  {
+   "page": 8,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 17758,
+   "char_end": 20877,
+   "text": "References\n\nBenoit, M., Drost, H.-G., Catoni, M., Gouil, Q., Lopez-Gomollon, S., Baulcombe, D., &\nPaszkowski, J. (2019). Environmental and epigenetic regulation of rider retrotransposons\nin tomato. PLoS Genet., 15(9), e1008370. doi:10.1371/journal.pgen.1008370\nCho, J., Benoit, M., Catoni, M., Drost, H.-G., Brestovitsky, A., Oosterbeek, M.,\n& Paszkowski, J. (2019).\nSensitive detection of pre-integration intermediates of\nlong terminal repeat retrotransposons in crop plants.\nNature Plants, 5(1), 26-33.\ndoi:10.1038/s41477-018-0320-9\nChuong, E. B., Elde, N. C., & Feschotte, C. (2017). Regulatory activities of transposable\nelements: From conflicts to benefits. Nat. Rev. Genet., 18(2), 71-86. doi:10.1038/nrg.\n2016.139\nDrost, H.-G., & Paszkowski, J. (2017). Biomartr: Genomic data retrieval with R. Bioinformatics, 33(8), 1216-1217. doi:10.1093/bioinformatics/btw821\nDrost, H.-G., & Sanchez, D. H. (2019). Becoming a selfish clan: Recombination associated to\nReverse-Transcription in LTR retrotransposons. Genome Biol. Evol., 11(12), 3382-3392.\ndoi:10.1093/gbe/evz255\nEdgar, R. C. (2010). Search and clustering orders of magnitude faster than BLAST. Bioinformatics, 26(19), 2460-2461. doi:10.1093/bioinformatics/btq461\nEllinghaus, D., Kurtz, S., & Willhoeft, U. (2008). LTRharvest, an efficient and flexible\nsoftware for de novo detection of LTR retrotransposons. BMC Bioinformatics, 9, 18.\ndoi:10.1186/1471-2105-9-18\nFinn, R. D., Clements, J., & Eddy, S. R. (2011). HMMER web server: Interactive sequence\nsimilarity searching. Nucleic Acids Res., 39, W29-37. doi:10.1093/nar/gkr367\nGremme, G., Steinbiss, S., & Kurtz, S. (2013). GenomeTools: A comprehensive software\nlibrary for efficient processing of structured genome annotations. IEEE/ACM Trans. Comput. Biol. Bioinform., 10(3), 645-656. doi:10.1109/tcbb.2013.68\nLawrence, M., Huber, W., Pagès, H., Aboyoun, P., Carlson, M., Gentleman, R., Morgan, M.\nT., et al. (2013). Software for computing and annotating genomic ranges. PLoS Comput.\nBiol., 9(8), e1003118. doi:10.1371/journal.pcbi.1003118\nRognes, T., Flouri, T., Nichols, B., Quince, C., & Mahé, F. (2016). VSEARCH: A versatile\nopen source tool for metagenomics. PeerJ, 4, e2584. doi:10.7717/peerj.2584\nSanchez, D. H., Gaubert, H., Drost, H.-G., Zabet, N. R., & Paszkowski, J. (2017). Highfrequency recombination between members of an LTR retrotransposon family during transposition bursts. Nature Communications, 8(1), 1283. doi:10.1038/s41467-017-01374-x\nSteinbiss, S., Willhoeft, U., Gremme, G., & Kurtz, S. (2009). Fine-grained annotation and\nclassification of de novo predicted LTR retrotransposons. Nucleic Acids Res., 37(21),\n7002-7013. doi:10.1093/nar/gkp759\nSundaram, V., & Wysocka, J. (2020). Transposable elements as a potent source of diverse\ncis-regulatory sequences in mammalian genomes. Philos. Trans. R. Soc. Lond. B Biol.\nSci., 375(1795), 20190347.\nWang, Z., & Baulcombe, D. (2020). Transposon age and non-cg methylation. Nature Communications, 11(1221). doi:10.1038/s41467-020-14995-6\nWickham, H. (2016). Ggplot2: Elegant graphics for data analysis. Springer. doi:10.1007/\n978-3-319-24277-4",
+   "margin_text": ""
+  },
+  {
+   "page": 9,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 20879,
+   "char_end": 21252,
+   "text": "Wickham, H., Averick, M., Bryan, J., Chang, W., McGowan, L., François, R., Grolemund, G.,\net al. (2019). Welcome to the tidyverse. Journal of Open Source Software, 4(43), 1686.\ndoi:10.21105/joss.01686\nYin, T., Cook, D., & Lawrence, M. (2012). Ggbio: An R package for extending the grammar\nof graphics for genomic data. Genome Biol., 13(8), R77. doi:10.1186/gb-2012-13-8-r77",
+   "margin_text": ""
+  }
+ ]
+}

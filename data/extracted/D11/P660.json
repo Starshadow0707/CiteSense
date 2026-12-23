@@ -1,0 +1,204 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P660",
+ "doi": "10.21105/joss.09241",
+ "title": "The Agda standard library: version 2.0",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.09241.pdf",
+ "pdf_sha256": "96e9bc0c9bdffe5ba320dc885823b93d2615147b1b543b1d018efb42b2658efc",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 884,
+   "doc_offset": 884,
+   "heading_end": 891,
+   "bbox": [
+    166.9,
+    346.2,
+    223.2,
+    360.1
+   ],
+   "section_end": 1479
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1479,
+   "doc_offset": 1479,
+   "heading_end": 1496,
+   "bbox": [
+    166.9,
+    474.6,
+    279.9,
+    488.6
+   ],
+   "section_end": 1982
+  },
+  {
+   "heading": "Impact",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1982,
+   "doc_offset": 1982,
+   "heading_end": 1988,
+   "bbox": [
+    166.9,
+    614.5,
+    208.7,
+    628.4
+   ],
+   "section_end": 3003
+  },
+  {
+   "heading": "Design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 634,
+   "doc_offset": 3003,
+   "heading_end": 3009,
+   "bbox": [
+    166.9,
+    204.1,
+    208.1,
+    218.0
+   ],
+   "section_end": 4990
+  },
+  {
+   "heading": "Testing",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2621,
+   "doc_offset": 4990,
+   "heading_end": 4997,
+   "bbox": [
+    166.9,
+    541.4,
+    211.2,
+    555.3
+   ],
+   "section_end": 5235
+  },
+  {
+   "heading": "Version 2.0",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2866,
+   "doc_offset": 5235,
+   "heading_end": 5246,
+   "bbox": [
+    166.9,
+    621.5,
+    236.2,
+    635.5
+   ],
+   "section_end": 5884
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 102,
+   "doc_offset": 5884,
+   "heading_end": 5900,
+   "bbox": [
+    166.9,
+    144.3,
+    281.3,
+    158.2
+   ],
+   "section_end": 6130
+  },
+  {
+   "heading": "Funding and conflicts of interest",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 348,
+   "doc_offset": 6130,
+   "heading_end": 6163,
+   "bbox": [
+    166.9,
+    230.4,
+    362.9,
+    244.3
+   ],
+   "section_end": 6573
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 791,
+   "doc_offset": 6573,
+   "heading_end": 6583,
+   "bbox": [
+    166.9,
+    358.5,
+    231.8,
+    372.4
+   ],
+   "section_end": 9602
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2367,
+   "text": "The Agda standard library: version 2.0\nMatthew L. Daggitt 1¶, Guillaume Allais 2, James McKinna 3, Andreas\nAbel 4, Nathan van Doorn 5, James Wood 6, Ulf Norell 4, Donnacha\nOisín Kidney 7, Sergei Meshveliani 8, Sandro Stucki 4, Jacques\nCarette 9, Alex Rice 10, Jason Z. S. Hu 11, Li-yao Xia 12, Shu-Hung\nYou 13, Reed Mullanix 9, and Wen Kokke 10\n\n1 University of Western Australia, Australia 2 University of Strathclyde, United Kingdom 3 Heriot-Watt\nUniversity, United Kingdom 4 University of Gothenburg and Chalmers University of Technology, Sweden\n5 Independent Software Developer 6 Huawei Technologies Research & Development, United Kingdom 7\nImperial College London, United Kingdom 8 Russian Academy of Sciences, Russia 9 McMaster\nUniversity, Canada 10 University of Edinburgh, United Kingdom 11 Amazon, USA 12 INRIA, France 13\nNorthwestern University, USA ¶ Corresponding author\n\nSummary\n\nAgda (The Agda Development Team, 2024) is a dependently-typed functional language that\nserves as both a programming language and an interactive theorem prover (ITP). In Agda,\none can formulate requirements on programs as types and build programs satisfying these\nrequirements interactively. The Curry-Howard correspondance (Wadler, 2015) allows types\nand programs to be seen as theorems and proofs. We present the Agda standard library (The\nAgda community, 2023) (agda-stdlib), which provides functions and mathematical concepts\nhelpful in the development of both programs and proofs.\n\nStatement of need\nBesides providing common utilities and data structures, agda-stdlib is especially necessary\ncompared to standard libraries for traditional languages for two reasons.\nFirst, Agda is a small, powerful language that omits concepts usually built-in to a language\n(e.g., numbers, strings). This reduces compiler complexity, but leaves agda-stdlib to define\nthem.\nSecond, functions in agda-stdlib come with correctness proofs - these require substantial\nwork that should not fall to users.\n\nImpact\nA diverse set of verification projects use agda-stdlib, including:\n• Programming Language Foundations in Agda (Wadler et al., 2022)\n• Category theory (Hu & Carette, 2021)\n• Scala’s type system (Stucki & Giarrusso, 2021)\n• Calculus for the Esterel language (Florence et al., 2019)\n• Hardware circuit design (Pizani Flor et al., 2018)\n• Routing protocols (Daggitt & Griffin, 2023)",
+   "margin_text": "DOI: 10.21105/joss.09241\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Daniel S. Katz\nReviewers:\n• @dorchard\n• @vidsinghal\n• @benmandrew\n\nSubmitted: 23 September 2025\nPublished: 20 December 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2369,
+   "char_end": 5780,
+   "text": "The library has had a synergistic relationship with Agda itself, both testing and motivating new\nlanguage features. For example, since Agda supports many incompatible language extensions,\nagda-stdlib is structured modularly to remain compatible with different combinations of\nextensions. Each module requests only the minimal expressive power it needs and to facilitate\nthis Agda now categorises extensions as “infective” (affecting all importing modules), “coinfective” (affecting all imported modules), or “neither”. The library has also served as a test bed\nfor alternative approaches to defining co-inductive data types in Agda.\n\nDesign\nOrganising libraries of discrete mathematics and algebra coherently is notoriously difficult\n(Carette et al., 2020; Cohen et al., 2020). There is a tension between maximising generality and\nproviding direct, intuitive definitions. Mathematical objects often admit multiple representations\nwith different benefits, but this leads to redundancy. Some ITPs ((Paulson, 1994; The Rocq\nDevelopment Team, 2025)) have a rich ecosystem of external libraries, avoiding canonical\ndefinitions at the cost of incompatibilities. We have chosen, like Lean’s mathlib (van Doorn\net al., 2020), to provide a repository of canonical definitions.\nagda-stdlib adopts the “intrinsic style” of dependent types, where data structures themselves\ncontain correctness invariants. For examples, rational numbers carry a proof that the numerator\nand denominator are coprime and decision procedures return proofs rather than booleans.\nTo our knowledge, agda-stdlib is among the first ITP standard libraries to whole-heartedly\nembrace this style of programming.\nIn contrast to the type-class mechanisms often used by other functional languages, agda-stdlib\nprimarily supports polymorphism (de Bruin, 2023) via extensive use of parametrised modules.\nThis allows users to specify instantiations of abstract parameters for whole modules in a single\nlocation, reducing the need for instance search. A drawback is that imports must be qualified\nwhen code is instantiated multiple times in the same scope. Parameterised modules are also\nused to safely and scalably embed non-constructive mathematics into a constructive setting.\nThe README directory within the library contains both documentation on the general design\ndecisions and examples of how to use the most common modules in the library to prove\nbasic concepts. There are many excellent tutorials online that introduce both Agda and\nagda-stdlib together, with “Programming Language Foundations in Agda’’ (Wadler, 2018)\nbeing an example of one such tutorial.\n\nTesting\nCorrectness proofs do not remove the need for testing performance and features that cannot\nbe reasoned about internally (such as the FFI and macros). However, the test suite’s coverage\nis incomplete as this is not a community priority.\n\nVersion 2.0\n\nVersion 2.0 of agda-stdlib (The Agda community, 2023) has attempted to address some of\nthe design flaws and missing functionality of previous versions, including:\n• Minimised Dependency Graphs: core modules rely on fewer parts of the library, resulting\nin faster load times.\n• Standardisation: mathematical objects and their morphisms (e.g., groups, rings) are now\nconstructed more uniformly, enhancing consistency and usability.\n• Tactics Library: expanded the set of available tactics (although performance can still be\nimproved).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5782,
+   "char_end": 8554,
+   "text": "• Testing Framework: introduced a golden testing framework to let users write their own\ntest suites.\n\nAcknowledgements\nNils Anders Danielsson provided substantial feedback.\nAuthors are listed approximately in order of contribution. Manuscript by Daggitt, Allais,\nMcKinna, Carette, and van Doorn. A list of all contributors is available on GitHub.\n\nFunding and conflicts of interest\nThe authors have no conflicts of interest. Some contributions were enabled by funding for\nrelated projects:\n• Shu-Hung You: U.S. National Science Foundation Awards 2237984 and 2421308.\n• Jason Z. S. Hu: Postgraduate Scholarship (Doctoral) from the Natural Sciences and\nEngineering Research Council of Canada and Doctoral (B2X) Research Scholarship from\nFonds de recherche du Québec (Nature et technologies).\n\nReferences\n\nCarette, J., Farmer, W. M., & Sharoda, Y. (2020). Leveraging the information contained in\ntheory presentations. Intelligent Computer Mathematics: 13th International Conference,\nCICM 2020, Bertinoro, Italy, July 26-31, 2020, Proceedings, 55-70. https://doi.org/10.\n1007/978-3-030-53518-6_4\nCohen, C., Sakaguchi, K., & Tassi, E. (2020). Hierarchy Builder: Algebraic Hierarchies made\neasy in Coq with Elpi. FSCD 2020-5th International Conference on Formal Structures for\nComputation and Deduction, 34-31. https://doi.org/10.4230/LIPIcs.FSCD.2020.34\nDaggitt, M. L., & Griffin, T. G. (2023). Formally verified convergence of policy-rich DBF\nrouting protocols. IEEE/ACM Transactions on Networking, 32(2), 1645-1660. https:\n//doi.org/10.1109/TNET.2023.3326336\nde Bruin, I. C. (2023). Improving Agda’s module system [Master’s thesis, Delft University of\nTechnology]. https://resolver.tudelft.nl/uuid:98b8fbf5-33f0-4470-88b0-39a9d526b115\nFlorence, S. P., You, S.-H., Tov, J. A., & Findler, R. B. (2019). A calculus for Esterel: If can,\ncan. If no can, no can. Proc. ACM Program. Lang., 3(POPL). https://doi.org/10.1145/\n3290374\nHu, J. Z. S., & Carette, J. (2021). Formalizing category theory in Agda. Proceedings of the\n10th ACM SIGPLAN International Conference on Certified Programs and Proofs, 327-342.\nhttps://doi.org/10.1145/3437992.3439922\nPaulson, L. C. (1994). Isabelle: A generic theorem prover. Springer. https://doi.org/10.1007/\nBFb0030541\nPizani Flor, J. P., Swierstra, W., & Sijsling, Y. (2018). Pi-Ware: Hardware description and\nverification in Agda. In T. Uustalu (Ed.), 21st international conference on types for proofs\nand programs (TYPES 2015) (Vol. 69, pp. 9:1-9:27). Schloss Dagstuhl - Leibniz-Zentrum\nfür Informatik. https://doi.org/10.4230/LIPIcs.TYPES.2015.9\nStucki, S., & Giarrusso, P. G. (2021). A theory of higher-order subtyping with type intervals.\nProceedings of the ACM on Programming Languages, 5(ICFP), 69:1-69:30. https://doi.\norg/10.1145/3473574",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8556,
+   "char_end": 9602,
+   "text": "The Agda community (Ed.). (2023). The Agda standard library, version 2.0. HTML-indexed\nsources also at: https://agda.github.io/agda-stdlib/v2.0/. https://github.com/agda/\nagda-stdlib/tree/v2.0-release\nThe Agda Development Team. (2024). The Agda manual - release 2.7.0.1. https://agda.\nreadthedocs.io/en/v2.7.0.1/.\nThe Rocq Development Team. (2025). The Rocq reference manual - release 9.0.0. https:\n//rocq-prover.org/doc/V9.0.0/refman/index.html.\nvan Doorn, F., Ebner, G., & Lewis, R. Y. (2020). Maintaining a library of formal mathematics.\nIn C. Benzmüller & B. Miller (Eds.), Intelligent computer mathematics (pp. 251-267).\nSpringer International Publishing. https://doi.org/10.1007/978-3-030-53518-6_16\nWadler, P. (2018). Programming language foundations in Agda. Brazilian Symposium on\nFormal Methods, 56-73.\nWadler, P. (2015). Propositions as types. Commun. ACM, 58(12), 75-84. https://doi.org/\n10.1145/2699407\nWadler, P., Kokke, W., & Siek, J. G. (2022). Programming language foundations in Agda.\nhttps://doi.org/10.1016/j.scico.2020.102440",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P103",
+ "doi": "10.21105/joss.05206",
+ "title": "DL_Track_US: a python package to analyse muscle ultrasonography images",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.05206.pdf",
+ "pdf_sha256": "b481c3899d212f265d99aacd2216761c506dac9064e8118cf352189ee42dcf21",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 477,
+   "doc_offset": 477,
+   "heading_end": 484,
+   "bbox": [
+    166.9,
+    290.4,
+    223.2,
+    304.4
+   ],
+   "section_end": 1225
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1225,
+   "doc_offset": 1225,
+   "heading_end": 1242,
+   "bbox": [
+    166.9,
+    430.3,
+    279.9,
+    444.2
+   ],
+   "section_end": 6398
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1062,
+   "doc_offset": 6398,
+   "heading_end": 6408,
+   "bbox": [
+    166.9,
+    263.9,
+    231.8,
+    277.8
+   ],
+   "section_end": 9337
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3502,
+   "text": "DL_Track_US: a python package to analyse muscle\nultrasonography images\nPaul Ritsche 1¶, Olivier Seynnes 2, and Neil Cronin 3,4\n\n1 Department of Sport, Exercise and Health, University of Basel, Switzerland 2 Department for Physical\nPerformance, Norwegian School of Sport Sciences, Oslo, Norway 3 University of Jyvaskyla, Faculty of\nSport and Health Sciences, Jyvaskyla, Finland 4 School of Sport & Exercise, University of\nGloucestershire, United Kingdom ¶ Corresponding author\n\nSummary\nUltrasonography can be used to assess muscle architectural parameters during static and\ndynamic conditions. Nevertheless, the analysis of the acquired ultrasonography images presents\na major difficulty. Muscle architectural parameters such as muscle thickness, fascicle length and\npennation angle are mainly segmented manually. Manual analysis is time expensive, subjective\nand requires thorough expertise. Within recent years, several algorithms were developed to\nsolve these issues. Yet, these are only partly automated, are not openly available, or lack in\nuser friendliness. The DL_Track_US python package is designed to allow fully automated and\nrapid analysis of muscle architectural parameters in lower limb ultrasonography images.\n\nStatement of need\nDL_Track_US is a python package to automatically segment and analyse muscle architectural\nparameters in longitudinal ultrasonography images and videos of human lower limb muscles.\nThe use of ultrasonography to assess muscle morphological and architectural parameters is\nincreasing in different scientific fields (Naruse et al., 2022). This is due to the high portability,\ncost-effectiveness and patient-friendlyness compared to other imaging modalities such as MRI.\nMuscle architectural parameters such as muscle thickness, fascicle length and pennation angle\nare used to assess muscular adaptations to training, disuse and ageing, especially in the lower\nlimbs (Sarto et al., 2021). Albeit many disadvantages such as subjectivity, time expensiveness\nand required expertise, muscle architectural parameters in ultrasonography images are most\noften analyzed manually. A potential reason is the lack of versatile, accessible and easy to\nuse analysis tools. Several algorithms to analyze muscle architectural parameters have been\ndeveloped within the last years (Cronin et al., 2011; Drazan et al., 2019; Farris & Lichtwark,\n2016; Marzilger et al., 2018; Rana et al., 2009; Seynnes & Cronin, 2020). Nonetheless, most\nalgorithms only partly automate the analysis, introducing some subjectivity in the analysis\nprocess. Moreover, many analyse only single architectural parameters and can be exclusively\nused for image or video analysis. Most existing methods further rely on hardcoded image\nfiltering processes developed on few example images. Given that image parameters do no\nsuit the designed filters of the if the filters are improperly adjusted, these filtering processes\nlikely fail. On top of that, most previously proposed algorithms lack in user friendliness as the\nprovided code and usage documentation is limited.\nDL_Track_US incorporates analysis modalities for fully automated analysis of ultrasonography\nimages. DL_Track_US employs convolutional neural networks (CNNs) for the semantic segmentation of muscle fascicle fragments and aponeuroses. The employed CNNs consist of a\nVGG16 encoder path pre-trained on ImageNet (Deng et al., 2009; Simonyan & Zisserman,\n2015) and a U-net decoder (Ronneberger et al., 2015). Based on the semantic segmentation,",
+   "margin_text": "DOI: 10.21105/joss.05206\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kevin M. Moerman\nReviewers:\n• @deepakri201\n• @GiacomoValliPhD\n\nSubmitted: 18 November 2022\nPublished: 02 May 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3504,
+   "char_end": 5334,
+   "text": "muscle thickness, fascicle length and pennation angle are calculated as the distance between\nthe detected aponeuroses, the intersection between extrapolated fascicle trajectories and\naponeuroses and the intersection angle between extrapolated fascicle trajectories and detected\ndeep aponeuroses, respectively. An example of the analysis process of two muscles included in\nour dataset (vastus lateralis and gastrocnemius medialis) is demonstrated in Figure 1.\n\nFigure 1: Process from original input image to output result for images of two muscles, gastrocnemius\nmedialis (GM) and vastus lateralis (VL). Subsequent to inputting the original images into the models,\npredictions are generated by the models for the aponeuroses (apo) and fascicles as displayed in the binary\nimages. Based on the binary image, the output result is calculated by post-processing operations, fascicles\nand aponeuroses are drawn and the values for fascicle length, pennation angle and muscle thickness are\ndisplayed.\n\nAll DL_Track_US functionalities are embedded in a graphical user interface (GUI) to allow easy\nand intuitive usage. Apart from automated analysis, a manual analysis option is included in\nthe GUI as well. This is provided in case the pre-trained CNNs perform badly on input images\nor videos and subsequently to avoid switching between software. The start window of the GUI\nis presented in Figure 2 and more information on usage can be found in our repository.\n\nFigure 2: Start window of the DL_Track_US graphical user interface. Here, the input and model\n\ndirectories can be specified, the analysis type (image, video, image manual, video manual) selected and\nthe analysis parameters specified. Moreover, users can choose to train their own models based on their\nown input images using the “Train Model” button to open a separate window.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5336,
+   "char_end": 9115,
+   "text": "Although we included images of the human gastrocnemius medialis, tibialis anterior, soleus\nand vastus lateralis from four different devices, it is likely the provided pre-trained CNNs fail\nwhen images from different muscles or devices are analyzed. However, an option to train\nCNNs bases on user data is also included in the GUI. Users are thereby enabled to train own\nCNNs based on own image or video data. The training ultrasonography image data, the\npre-trained CNNs, example usage files as well as usage and testing instructions are provided.\nDL_Track_US was developed to automatically segment muscle architectural parameters in\nlongitudinal ultrasonography images or videos. Nevertheless, ultrasonography can be used\nto assess muscle anatomical cross-sectional area (ACSA) as well. We recently published\nDeepACSA (Ritsche et al., 2022), the counterpart of DL_Track_US. DeepACSA was developed\nfor automatic segmentation of muscle ACSA in transversal, panoramic ultrasonography images\nof the human rectus femoris, vastus lateralis and gastrocnemius muscles.\n\nReferences\n\nCronin, N. J., Carty, C. P., Barrett, R. S., & Lichtwark, G. (2011). Automatic tracking\nof medial gastrocnemius fascicle length during human locomotion. Journal of Applied\nPhysiology, 111(5), 1491-1496. https://doi.org/10.1152/japplphysiol.00530.2011\nDeng, J., Dong, W., Socher, R., Li, L.-J., Kai Li, & Li Fei-Fei. (2009). ImageNet: A large-scale\nhierarchical image database. 2009 IEEE Conference on Computer Vision and Pattern\nRecognition, 248-255. https://doi.org/10.1109/CVPR.2009.5206848\nDrazan, J. F., Hullfish, T. J., & Baxter, J. R. (2019). An automatic fascicle tracking algorithm\nquantifying gastrocnemius architecture during maximal effort contractions. PeerJ, 7, e7120.\nhttps://doi.org/10.7717/peerj.7120\nFarris, D. J., & Lichtwark, G. A. (2016). UltraTrack: Software for semi-automated tracking\nof muscle fascicles in sequences of B-mode ultrasound images. Computer Methods and\nPrograms in Biomedicine, 128, 111-118. https://doi.org/10.1016/j.cmpb.2016.02.016\nMarzilger, R., Legerlotz, K., Panteli, C., Bohm, S., & Arampatzis, A. (2018). Reliability of a\nsemi-automated algorithm for the vastus lateralis muscle architecture measurement based\non ultrasound images. Eur J Appl Physiol, 118(2), 291-301. https://doi.org/10.1007/\ns00421-017-3769-8\nNaruse, M., Trappe, S., & Trappe, T. A. (2022). Human skeletal muscle size with ultrasound\nimaging: A comprehensive review. Journal of Applied Physiology, 132(5), 1267-1279.\nhttps://doi.org/10.1152/japplphysiol.00041.2022\nRana, M., Hamarneh, G., & Wakeling, J. M. (2009). Automated tracking of muscle fascicle\norientation in B-mode ultrasound images. Journal of Biomechanics, 42(13), 2068-2073.\nhttps://doi.org/10.1016/j.jbiomech.2009.06.003\nRitsche, P., Wirth, P., Cronin, N. J., Sarto, F., Narici, M. V., Faude, O., & Franchi, M. V.\n(2022). DeepACSA: Automatic segmentation of cross-sectional area in ultrasound images\nof lower limb muscles using deep learning. Medicine & Science in Sports & Exercise,\nPublish Ahead of Print. https://doi.org/10.1249/MSS.0000000000003010\nRonneberger, O., Fischer, P., & Brox, T. (2015). U-Net: Convolutional Networks for Biomedical\nImage Segmentation. arXiv:1505.04597 [Cs]. http://arxiv.org/abs/1505.04597\nSarto, F., Spörri, J., Fitze, D. P., Quinlan, J. I., Narici, M. V., & Franchi, M. V. (2021).\nImplementing Ultrasound Imaging for the Assessment of Muscle and Tendon Properties\nin Elite Sports: Practical Aspects, Methodological Considerations and Future Directions.\nSports Med, 51(6), 1151-1170. https://doi.org/10.1007/s40279-021-01436-7\nSeynnes, O. R., & Cronin, N. J. (2020). Simple Muscle Architecture Analysis (SMA): An\nImageJ macro tool to automate measurements in B-mode ultrasound scans. PLoS ONE,",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9117,
+   "char_end": 9337,
+   "text": "15(2), e0229034. https://doi.org/10.1371/journal.pone.0229034\nSimonyan, K., & Zisserman, A. (2015). Very Deep Convolutional Networks for Large-Scale\nImage Recognition. arXiv:1409.1556 [Cs]. http://arxiv.org/abs/1409.1556",
+   "margin_text": ""
+  }
+ ]
+}

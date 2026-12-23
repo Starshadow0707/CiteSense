@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P631",
+ "doi": "10.21105/joss.02749",
+ "title": "POMDPStressTesting.jl: Adaptive Stress Testing for Black-Box Systems",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.02749.pdf",
+ "pdf_sha256": "a50c3eb059195bffde48770570e516fd8a01cd3fea6d2f36e364f081a2954682",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 110,
+   "doc_offset": 110,
+   "heading_end": 117,
+   "bbox": [
+    166.9,
+    258.8,
+    228.2,
+    273.1
+   ],
+   "section_end": 3712
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 747,
+   "doc_offset": 3712,
+   "heading_end": 3729,
+   "bbox": [
+    166.9,
+    232.2,
+    293.0,
+    246.5
+   ],
+   "section_end": 4863
+  },
+  {
+   "heading": "Research and Industrial Usage",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1898,
+   "doc_offset": 4863,
+   "heading_end": 4892,
+   "bbox": [
+    166.9,
+    443.9,
+    365.3,
+    458.2
+   ],
+   "section_end": 5602
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2637,
+   "doc_offset": 5602,
+   "heading_end": 5617,
+   "bbox": [
+    166.9,
+    595.8,
+    284.4,
+    610.2
+   ],
+   "section_end": 6283
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6283,
+   "heading_end": 6293,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 9303
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 160.0,
+   "char_start": 0,
+   "char_end": 2963,
+   "text": "POMDPStressTesting.jl: Adaptive Stress Testing for\nBlack-Box Systems\n\nRobert J. Moss1\n\n1 Stanford University\n\nSummary\n\nPOMDPStressTesting.jl is a package that uses reinforcement learning and stochastic optimization to find likely failures in black-box systems through a technique called adaptive stress\ntesting (Lee et al., 2019). Adaptive stress testing (AST) has been used to find failures in\nsafety-critical systems such as aircraft collision avoidance systems (Lee et al., 2015), flight\nmanagement systems (Moss et al., 2020), and autonomous vehicles (Koren et al., 2018). The\nPOMDPStressTesting.jl package is written in Julia (Bezanson et al., 2017) and is part of\nthe wider POMDPs.jl ecosystem (Egorov et al., 2017), which provides access to simulation\ntools, policies, visualizations, and-most importantly-solvers. We provide different solver\nvariants including online planning algorithms such as Monte Carlo tree search (Coulom, 2006)\nand deep reinforcement learning algorithms such as trust region policy optimization (TRPO)\n(Schulman et al., 2015) and proximal policy optimization (PPO) (Schulman et al., 2017).\nStochastic optimization solvers such as the cross-entropy method (Rubinstein, 1999) are also\navailable and random search is provided as a baseline. Additional solvers can easily be added\nby adhering to the POMDPs.jl interface.\nThe AST formulation treats the falsification problem (i.e., finding failures) as a Markov decision process (MDP) with a reward function that uses a measure of distance to a failure\nevent to guide the search towards failure. The reward function also uses the state transition\nprobabilities to guide towards likely failures. Reinforcement learning aims to maximize the\ndiscounted sum of expected rewards, therefore maximizing the sum of log-likelihoods is equivalent to maximizing the likelihood of a trajectory. A gray-box simulation environment steps\nthe simulation and outputs the state transition probabilities, and the black-box system under\ntest is evaluated in the simulator and outputs an event indication and the real-valued distance\nmetric (i.e., how close we are to failure). To apply AST to a general black-box system, a user\nhas to implement the following Julia interface:\n\n# GrayBox simulator and environment\nabstract type GrayBox.Simulation end\nfunction GrayBox.environment(sim::Simulation)::GrayBox.Environment end\nfunction GrayBox.transition!(sim::Simulation)::Real end\n\n# BlackBox.interface(input::InputType)::OutputType\nfunction BlackBox.initialize!(sim::Simulation)::Nothing end\nfunction BlackBox.evaluate!(sim::Simulation)::Tuple{Real, Real, Bool} end\nfunction BlackBox.distance(sim::Simulation)::Real end\nfunction BlackBox.isevent(sim::Simulation)::Bool end\nfunction BlackBox.isterminal(sim::Simulation)::Bool end\n\nOur package builds off work originally done in the AdaptiveStressTesting.jl package (Lee et\nal., 2019), but POMDPStressTesting.jl adheres to the interface defined by POMDPs.jl and",
+   "margin_text": "DOI: 10.21105/joss.02749\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Sebastian Benthall\nReviewers:\n• @jarvist\n• @sambitdash\n\nSubmitted: 10 September 2020\nPublished: 08 April 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2965,
+   "char_end": 6281,
+   "text": "provides different action modes and solver types. Related falsification tools (i.e. tools that do\nnot include most-likely failure analysis) are S-TaLiRo (Annapureddy et al., 2011), Breach\n(Donzé, 2010), and FalStar (Zhang et al., 2018). These packages use a combination of\noptimization, path planning, and reinforcement learning techniques to solve the falsification\nproblem. The tool most closely related to POMDPStressTesting.jl is the AST Toolbox in\nPython (Koren et al., 2018), which wraps around the gym reinforcement learning environment\n(Brockman et al., 2016). The author has contributed to the AST Toolbox and found the\nneed to create a similar package in pure Julia for better performance and to interface with\nthe POMDPs.jl ecosystem.\n\nStatement of Need\n\nValidating autonomous systems is a crucial requirement before their deployment into realworld environments. Searching for likely failures using automated tools enable engineers to\naddress potential problems during development. Because many autonomous systems are in\nenvironments with rare failure events, it is especially important to incorporate likelihood of\nfailure within the search to help inform the potential problem mitigation. This tool provides a\nsimple interface for general black-box systems to fit into the adaptive stress testing problem\nformulation and gain access to solvers. Due to varying simulation environment complexities,\nrandom seeds can be used as the AST action when the user does not have direct access to\nthe environmental probability distributions or when the environment is complex. Alternatively,\ndirectly sampling from the distributions allows for finer control over the search. The interface\nis designed to easily extend to other autonomous system applications and explicitly separating\nthe simulation environment from the system under test allows for wider validation of complex\nblack-box systems.\n\nResearch and Industrial Usage\n\nPOMDPStressTesting.jl has been used to find likely failures in aircraft trajectory prediction\nsystems (Moss et al., 2020), which are flight-critical subsystems used to aid in-flight automation. A developmental commercial flight management system was stress tested so the system\nengineers could mitigate potential issues before system deployment (Moss et al., 2020). In\naddition to traditional requirements-based testing for avionics certification (RTCA, 2011),\nthis work is being used to find potential problems during development. There is also ongoing\nresearch on the use of POMDPStressTesting.jl for assessing the risk of autonomous vehicles\nand determining failure scenarios of autonomous lunar rovers.\n\nAcknowledgments\n\nWe acknowledge Ritchie Lee for his guidance and original work on adaptive stress testing\nand the AdaptiveStressTesting.jl package and Mark Koren, Xiaobai Ma, and Anthony Corso\nfor their work on the AST Toolbox Python package and the CrossEntropyMethod.jl package.\nWe also acknowledge Shreyas Kowshik for his initial implementation of the TRPO and PPO\nalgorithms in Julia. We want to thank the Stanford Intelligent Systems Laboratory for their\ndevelopment of the POMDPs.jl ecosystem and the MCTS.jl package; particular thanks to\nZachary Sunberg. We also want to thank Mykel J. Kochenderfer for his support and research\ninput and for advancing the Julia community.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6283,
+   "char_end": 9303,
+   "text": "References\n\nAnnapureddy, Y., Liu, C., Fainekos, G., & Sankaranarayanan, S. (2011). S-TaLiRo: A\nTool for Temporal Logic Falsification for Hybrid Systems. Tools and Algorithms for\nthe Construction and Analysis of Systems (TACAS), 254-257. https://doi.org/10.1007/\n978-3-642-19835-9_21\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A fresh approach to\nnumerical computing. SIAM Review, 59(1), 65-98. https://doi.org/10.1137/141000671\nBrockman, G., Cheung, V., Pettersson, L., Schneider, J., Schulman, J., Tang, J., & Zaremba,\nW. (2016). OpenAI gym. arXiv:1606.01540.\nCoulom, R. (2006). Efficient Selectivity and Backup Operators in Monte-Carlo Tree Search.\nInternational Conference on Computers and Games, 72-83. https://doi.org/10.1007/\n978-3-540-75538-8_7\nDonzé, A. (2010).\nBreach, A Toolbox for Verification and Parameter Synthesis of\nHybrid Systems.\nComputer Aided Verification, 167-170.\nhttps://doi.org/10.1007/\n978-3-642-14295-6_17\nEgorov, M., Sunberg, Z. N., Balaban, E., Wheeler, T. A., Gupta, J. K., & Kochenderfer, M.\nJ. (2017). POMDPs.jl: A Framework for Sequential Decision Making under Uncertainty.\nJournal of Machine Learning Research, 18(26), 1-5.\nKoren, M., Alsaif, S., Lee, R., & Kochenderfer, M. J. (2018). Adaptive Stress Testing for\nAutonomous Vehicles. IEEE Intelligent Vehicles Symposium (IV), 1-7. https://doi.org/\n10.1109/IVS.2018.8500400\nLee, R., Kochenderfer, M. J., Mengshoel, O. J., Brat, G. P., & Owen, M. P. (2015, September). Adaptive stress testing of airborne collision avoidance systems. IEEE/AIAA Digital\nAvionics Systems Conference (DASC). https://doi.org/10.1109/DASC.2015.7311450\nLee, R., Mengshoel, O. J., & Kochenderfer, M. J. (2019). Adaptive Stress Testing of Safety-\nCritical Systems. In Safe, Autonomous and Intelligent Vehicles (pp. 77-95). Springer.\nhttps://doi.org/10.1007/978-3-319-97301-2_5\nMoss, R. J., Lee, R., Visser, N., Hochwarth, J., Lopez, J. G., & Kochenderfer, M. J. (2020).\nAdaptive Stress Testing of Trajectory Predictions in Flight Management Systems. IEEE/A-\nIAA Digital Avionics Systems Conference (DASC). https://doi.org/10.1109/DASC50938.\n2020.9256730\nRTCA. (2011). Software Considerations in Airborne Systems and Equipment Certification.\nDO-178C.\nRubinstein, R. (1999). The Cross-Entropy Method for Combinatorial and Continuous Optimization. Methodology and Computing in Applied Probability, 1(2), 127-190. https:\n//doi.org/10.1023/A:1010091220143\nSchulman, J., Levine, S., Abbeel, P., Jordan, M., & Moritz, P. (2015). Trust Region Policy\nOptimization. International Conference on Machine Learning, 1889-1897.\nSchulman, J., Wolski, F., Dhariwal, P., Radford, A., & Klimov, O. (2017). Proximal Policy\nOptimization Algorithms. arXiv:1707.06347.\nZhang, Z., Ernst, G., Sedwards, S., Arcaini, P., & Hasuo, I. (2018). Two-Layered Falsification\nof Hybrid Systems Guided by Monte Carlo Tree Search. IEEE Transactions on Computer-\nAided Design of Integrated Circuits and Systems, 37(11), 2894-2905. https://doi.org/\n10.1109/TCAD.2018.2858463",
+   "margin_text": ""
+  }
+ ]
+}

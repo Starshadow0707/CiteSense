@@ -1,0 +1,210 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P111",
+ "doi": "10.21105/joss.07698",
+ "title": "funkyheatmap: Visualising data frames with mixed data types",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.07698.pdf",
+ "pdf_sha256": "e7fae788db24f0bc7a0fb5d05b25d9c821ea27d997d50956da8ab6043fff3d5a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1318,
+   "doc_offset": 1318,
+   "heading_end": 1325,
+   "bbox": [
+    166.9,
+    413.0,
+    223.2,
+    426.9
+   ],
+   "section_end": 1975
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1975,
+   "doc_offset": 1975,
+   "heading_end": 1992,
+   "bbox": [
+    166.9,
+    546.9,
+    279.9,
+    560.8
+   ],
+   "section_end": 3632
+  },
+  {
+   "heading": "Functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 528,
+   "doc_offset": 3632,
+   "heading_end": 3645,
+   "bbox": [
+    166.9,
+    222.0,
+    244.1,
+    235.9
+   ],
+   "section_end": 4844
+  },
+  {
+   "heading": "Example usage",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 502,
+   "doc_offset": 4844,
+   "heading_end": 4857,
+   "bbox": [
+    166.9,
+    255.9,
+    241.7,
+    267.5
+   ],
+   "section_end": 6681
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 6681,
+   "heading_end": 6691,
+   "bbox": [
+    166.9,
+    102.0,
+    231.6,
+    115.9
+   ],
+   "section_end": 7177
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 496,
+   "doc_offset": 7177,
+   "heading_end": 7193,
+   "bbox": [
+    166.9,
+    218.0,
+    281.3,
+    231.9
+   ],
+   "section_end": 7814
+  },
+  {
+   "heading": "Author Contributions",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1133,
+   "doc_offset": 7814,
+   "heading_end": 7834,
+   "bbox": [
+    166.9,
+    346.1,
+    294.4,
+    360.0
+   ],
+   "section_end": 8473
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1792,
+   "doc_offset": 8473,
+   "heading_end": 8483,
+   "bbox": [
+    166.9,
+    474.2,
+    231.8,
+    488.1
+   ],
+   "section_end": 11138
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3102,
+   "text": "funkyheatmap: Visualising data frames with mixed\ndata types\nRobrecht Cannoodt* 1,2,3, Louise Deconinck* 1,2, Artuur Couckuyt* 1,2,\nNikolay S. Markov* 4, Luke Zappia 3,5,6, Malte D. Luecken 5,7, Marta\nInterlandi 8, Yvan Saeys† 1,2, and Wouter Saelens† 9,10\n\n1 Data Mining and Modelling for Biomedicine group, VIB Center for Inflammation Research, Ghent,\nBelgium 2 Department of Applied Mathematics, Computer Science, and Statistics, Ghent University,\nBelgium 3 Data Intuitive, Lebbeke, Belgium 4 Division of Pulmonary and Critical Care Medicine,\nNorthwestern University, Chicago, USA 5 Institute of Computational Biology, Computational Health\nCenter, Helmholtz Munich, Munich, Germany 6 Department of Mathematics, School of Computation,\nInformation and Technology, Technical University of Munich, Munich, Germany 7 Institute of Lung\nHealth and Immunity (LHI), Helmholtz Munich, Comprehensive Pneumology Center (CPC-M), Germany;\nMember of the German Center for Lung Research (DZL) 8 Institute of Medical Informatics, University of\nMuenster, Muenster, Germany 9 Laboratory of Myeloid Cell Biology in tissue homeostasis and\nregeneration, VIB Center for Inflammation Research, Ghent, Belgium 10 Department of Biomedical\nMolecular Biology, Ghent University, Ghent, Belgium\n\n*: Shared first authors, †: Shared last authors.\n\nSummary\nThe {funkyheatmap} package offers a flexible and user-friendly solution for visualising data\nframes containing a mixture of categorical, proportional, and text-based data. It simplifies the\ncreation of informative and visually appealing heatmaps while providing extensive customization\noptions to tailor the output. This tool is especially valuable in research settings for summarising\nand communicating complex results, such as those encountered in benchmarking studies.\nThe package is available on CRAN, PyPI, and npm. For a showcase of examples and an\noverview of the different implementations, visit the project website funkyheatmap.github.io.\n\nStatement of need\nData visualisation is fundamental to exploratory data analysis and communicating findings.\nTable-creating packages, such as gt (Iannone et al., 2024), allow the user to create beautiful\nhierarchical tables, but these packages are limited to showing textual data. Heatmap-creating\npackages such as pheatmap (Kolde, 2019), superheat (Barter & Yu, 2017), and Complex-\nHeatmap (Gu et al., 2016; Gu, 2022) require the central visualisation to remain a traditional\nheatmap and allow additional annotations on the sides of this heatmap. Incorporating multiple\ndata types is possible, but far from seamless. While more powerful tools exist, e.g., ggplot2\n(Wickham, 2009), Matplotlib (Hunter, 2007), and D3.js (Bostock et al., 2011), they often\nrequire complex scripting to generate comprehensive visualisations for data frames containing\na mix of data types.\n{funkyheatmap} addresses this challenge by:\n• Seamless Handling of Mixed Data: Automates the selection of appropriate visualisations\n(rectangles, bars, pie charts, text) based on data type and allows inclusion of various\ndata types in the same visualisation.",
+   "margin_text": "DOI: 10.21105/joss.07698\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Julia Romanowska\nReviewers:\n• @rhenkin\n• @meenakshi-kushwaha\n\nSubmitted: 14 December 2024\nPublished: 11 April 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3104,
+   "char_end": 4340,
+   "text": "• Customization: Provides granular control over colours, groupings, geometries, and\nannotations for tailored results.\n• Accessibility: Offers a simplified interface for basic use and detailed documentation for\nadvanced customization.\n{funkyheatmap} has proven its utility in benchmarking studies within single-cell omics (Li et\nal., 2023; Luecken et al., 2022, 2024; Saelens et al., 2019; Sang-Aram et al., 2024; Yan &\nSun, 2023) and its applications extend to diverse fields where visualisation of mixed data types\nis needed.\n\nFunctionality\nFigure 1 showcases the functionality of {funkyheatmap}, namely:\n• Diverse Geometries: Supports a range of geometries (rectangles, bars, pie charts, text,\nimages) to effectively represent different data types.\n• Hierarchical Categorical Grouping: Facilitates the organisation of rows and columns into\nsemantic groups with distinct colour palettes.\nBesides this, the package includes comprehensive documentation, vignettes, and a test suite.\n\nFigure 1: An example of a {funkyheatmap} visualisation using data from a benchmarking study of\ntrajectory inference methods (Saelens et al., 2019).\n\nSee the following Table for more information regarding the recommended geom for different\ntypes of data.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4342,
+   "char_end": 5586,
+   "text": "Data type\nExample\nRecommended geom\nNumerical data\nScores from 0 to 1\nfunkyrect\nAggregated data\nThe mean of scores\nbar\nMeasurement data\n3MB or 4h\nrect + text overlay\nCategorical data\nR or Python\ntext or image\nProportional data\n80% success, 10% OOM, 10% failed\npie\n\nThe table presents the suggested visualisation methods (geoms) based on the data type of\nthe columns. These recommendations provide a starting point for users to select the most\nappropriate visual representation for their specific data.\n\nExample usage\nIn order to produce a {funkyheatmap} visualisation, you need to provide the data in the form\nof a dataframe, which must contain a column named id. If you provide no other information,\na basic visualisation will be provided, but customization is possible by provinding additional\ninformation, such as a column_info dataframe which details how the columns in the dataframe\nget translated into different geoms, or a row_groups dataframe which allows you to group\nrows in the visualisation.\nAs an example, Figure 2 shows a visualisation of the mtcars dataset. For an in-depth explanation\non how to fine-tune this figure and the different data structures involved, please see the Getting\nstarted article in the package documentation.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5588,
+   "char_end": 6679,
+   "text": "a) Performance\nb)\nOverall\nc)\nEngine\ndT)ransmission\n\ntime\n\nof cylinders\n\n(1000 lbs)\n\nf c y li n d r e s rs m e n t w e r p e\n\nr a t io s io n gears\nmile\nNumber\n\nWeight\n\nNumbe r o r e t o la c e p o e ty a x l e m i s rw ard\nMercedes\n\nModel\n1/4\nC a r b u D i s p H o rs e E n g in R e ar T r a n s # F o\n\nMerc 240D\n4 2\n4\n\nMerc 230\n4 2\n4\n\nMerc 280\n6 4\n4\n\nMerc 280C\n6 4\n4\n\nMerc 450SL\n8 3\n3\n\nMerc 450SE\n8 3\n3\n\nMerc 450SLC\n8 3\n3\n\nOther cars\n\nToyota Corolla\n4 1\n4\n\nFiat 128\n4 1\n4\n\nHonda Civic\n4 2\n4\n\nLotus Europa\n4 2\n5\n\nFiat X1-9\n4 1\n4\n\nPorsche 914-2\n4 2\n5\n\nDatsun 710\n4 1\n4\n\nToyota Corona\n4 1\n3\n\nHornet 4 Drive\n6 1\n3\n\nVolvo 142E\n4 2\n4\n\nMazda RX4\n6 4\n4\n\nMazda RX4 Wag\n6 4\n4\n\nFerrari Dino\n6 6\n5\n\nPontiac Firebird\n8 2\n3\n\nHornet Sportabout\n8 2\n3\n\nValiant\n6 1\n3\n\nFord Pantera L\n8 4\n5\n\nDodge Challenger\n8 2\n3\n\nAMC Javelin\n8 2\n3\n\nMaserati Bora\n8 8\n5\n\nChrysler Imperial\n8 4\n3\n\nDuster 360\n8 4\n3\n\nCamaro Z28\n8 4\n3\n\n1/4 mile time\nMiles per gallon\nWeight\nOverall\n\n14.5s\n22.9s\n13.3mpg\n33.9mpg\n1.513lbs\n5.345lbs\n00.20.4 0.6\n0.8\n1\n\nFigure 2: An example of a {funkyheatmap} visualisation using the mtcars dataset.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6681,
+   "char_end": 9640,
+   "text": "Conclusion\n{funkyheatmap} streamlines the creation of publication-quality visualisation for mixed data\ntypes, empowering researchers and data scientists to communicate their results effectively.\nThe package has been ported to other programming languages, as funkyheatmappy (Python)\nand funkyheatmapjs (JavaScript). This expands the accessibility of this type of visualisation\nto non-R users. The JavaScript port incorporates interactive elements, expanding on the\nvisualization’s functionality.\n\nAcknowledgements\nL.Z. acknowledges support from the Bavarian Ministry of Science and the Arts in the framework of the Bavarian Research Association “ForInter” (Interaction of human brain cells). L.D.\nacknowledges support from the Research Foundation - Flanders (FWO) (1SF3822N). Y.S.\nacknowledges support from the Flemish Government under the “Onderzoeksprogramma Artificiële Intelligentie (AI) Vlaanderen” program. A.C. and Y.S. are funded by an FWO TBM grant\n(Research Foundation - Flanders, T000119N), and Ghent University Special Research Fund\n(BOF18-GOA-024). W.S. was supported by a Marie Skłodowska-Curie fellowship (101028476).\n\nAuthor Contributions\nR.C. and W.S. conceived the visualisation method and added the dynbenchmark example. R.C.,\nW.S. and L.D. authored the R version of the package. L.D. and A.C. authored the Python\nversion of the package. N.M. authored the Javascript version of the package. R.C., L.D., L.Z.,\nA.C. and N.M. participated in design meetings and discussions that shaped the software design\nand functionality of all packages. L.Z., M.I. and M.L. added the scIB example and made\nindirect code contributions by creating a derived version of the original scripts. Y.S. supervised\nthe original dynbenchmark work and encouraged the creation of the software package.\n\nReferences\n\nBarter, R., & Yu, B. (2017). Superheat: A graphical tool for exploring complex datasets using\nheatmaps. https://doi.org/10.32614/cran.package.superheat\nBostock, M., Ogievetsky, V., & Heer, J. (2011). D3 data-driven documents. IEEE Transactions\non Visualization and Computer Graphics, 17(12), 2301-2309. https://doi.org/10.1109/\nTVCG.2011.185\nGu, Z. (2022). Complex heatmap visualization. iMeta, 1(3), e43. https://doi.org/10.1002/\nimt2.43\nGu, Z., Eils, R., & Schlesner, M. (2016). Complex heatmaps reveal patterns and correlations in\nmultidimensional genomic data. Bioinformatics. https://doi.org/10.1093/bioinformatics/\nbtw313\nHunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing in Science &\nEngineering, 9(03), 90-95. https://doi.org/10.1109/MCSE.2007.55\nIannone, R., Cheng, J., Schloerke, B., Hughes, E., Lauer, A., Seo, J., Brevoort, K., & Roy,\nO. (2024). Gt: Easily create presentation-ready display tables. https://doi.org/10.32614/\nCRAN.package.gt\nKolde, R. (2019). Pheatmap: Pretty heatmaps. https://doi.org/10.32614/cran.package.\npheatmap\nLi, H., Zhou, J., Li, Z., Chen, S., Liao, X., Zhang, B., Zhang, R., Wang, Y., Sun, S., &",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9642,
+   "char_end": 11138,
+   "text": "Gao, X. (2023). A comprehensive benchmarking with practical guidelines for cellular\ndeconvolution of spatial transcriptomics. Nature Communications, 14(1), 1548. https:\n//doi.org/10.1038/s41467-023-37168-7\nLuecken, M. D., Büttner, M., Chaichoompu, K., Danese, A., Interlandi, M., Müller, M. F.,\nStrobl, D. C., Zappia, L., Dugas, M., Colomé-Tatché, M., & others. (2022). Benchmarking\natlas-level data integration in single-cell genomics. Nature Methods, 19(1), 41-50. https:\n//doi.org/10.1038/s41592-021-01336-8\nLuecken, M. D., Gigante, S., Burkhardt, D. B., Cannoodt, R., Strobl, D. C., Markov, N.\nS., Zappia, L., Palla, G., Lewis, W., Dimitrov, D., & others. (2024). Defining and\nbenchmarking open problems in single-cell analysis. Research Square. https://doi.org/10.\n21203/rs.3.rs-4181617/v1\nSaelens, W., Cannoodt, R., Todorov, H., & Saeys, Y. (2019). A comparison of single-cell\ntrajectory inference methods. Nature Biotechnology, 37(5), 547-554. https://doi.org/10.\n1038/s41587-019-0071-9\nSang-Aram, C., Browaeys, R., Seurinck, R., & Saeys, Y. (2024). Spotless, a reproducible\npipeline for benchmarking cell type deconvolution in spatial transcriptomics. Elife, 12,\nRP88431. https://doi.org/10.1101/2023.03.22.533802\nWickham, H. (2009). ggplot2. Springer. https://doi.org/10.1007/978-0-387-98141-3\nYan, L., & Sun, X. (2023). Benchmarking and integration of methods for deconvoluting\nspatial transcriptomic data. Bioinformatics, 39(1), btac805. https://doi.org/10.1093/\nbioinformatics/btac805",
+   "margin_text": ""
+  }
+ ]
+}

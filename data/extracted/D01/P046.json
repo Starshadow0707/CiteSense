@@ -1,0 +1,237 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P046",
+ "doi": "10.21105/joss.06201",
+ "title": "LinguiPhyR: A Package for Linguistic Phylogenetic Analysis in R",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.06201.pdf",
+ "pdf_sha256": "14902bbe8bea9fe611309d2fe62a4b7c03ce84b5a671404df08fd46763d38f19",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 7,
+ "sections": [
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 132,
+   "doc_offset": 132,
+   "heading_end": 144,
+   "bbox": [
+    166.9,
+    257.6,
+    240.7,
+    271.5
+   ],
+   "section_end": 1887
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1887,
+   "doc_offset": 1887,
+   "heading_end": 1904,
+   "bbox": [
+    166.9,
+    534.9,
+    279.9,
+    548.8
+   ],
+   "section_end": 4500
+  },
+  {
+   "heading": "LinguiPhyR: Linguistic Phylogenetic Analysis in R",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1306,
+   "doc_offset": 4500,
+   "heading_end": 4549,
+   "bbox": [
+    166.9,
+    562.2,
+    470.3,
+    576.1
+   ],
+   "section_end": 4973
+  },
+  {
+   "heading": "Data Upload",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1779,
+   "doc_offset": 4973,
+   "heading_end": 4984,
+   "bbox": [
+    166.9,
+    663.0,
+    231.7,
+    674.5
+   ],
+   "section_end": 9833
+  },
+  {
+   "heading": "Tree Search",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 455,
+   "doc_offset": 9833,
+   "heading_end": 9844,
+   "bbox": [
+    166.9,
+    427.5,
+    227.2,
+    439.1
+   ],
+   "section_end": 10388
+  },
+  {
+   "heading": "Analysis",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 1010,
+   "doc_offset": 10388,
+   "heading_end": 10396,
+   "bbox": [
+    166.9,
+    533.6,
+    207.4,
+    545.2
+   ],
+   "section_end": 13220
+  },
+  {
+   "heading": "Conclusions",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1250,
+   "doc_offset": 13220,
+   "heading_end": 13231,
+   "bbox": [
+    166.9,
+    554.4,
+    237.1,
+    568.3
+   ],
+   "section_end": 13698
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1728,
+   "doc_offset": 13698,
+   "heading_end": 13714,
+   "bbox": [
+    166.9,
+    657.9,
+    281.3,
+    671.8
+   ],
+   "section_end": 14136
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 0,
+   "doc_offset": 14136,
+   "heading_end": 14146,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 17628
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3192,
+   "text": "LinguiPhyR: A Package for Linguistic Phylogenetic\nAnalysis in R\nMarc E. Canby 1\n\n1 University of Illinois at Urbana-Champaign, USA\n\nIntroduction\nPhylogenetic methods have become commonplace in historical linguistics research. However,\nmuch of the work is highly technical and not easily accessible to the typical classically-trained\nhistorical linguist. This paper aims to bridge the gap between linguistic and statistical research\nby introducing LinguiPhyR, an R package that provides a graphical user interface (GUI) to aid\nin the phylogenetic analysis of linguistic data. As such, very little computational background is\nrequired by the user. A linguist may simply upload a dataset, select optimization criteria, and\nvisualize the phylogenies found by the search algorithm. Alternatively, one may upload trees of\ninterest to be analyzed based on the dataset. Several tools for tree analysis are provided: users\nmay examine what characters are responsible for particular splits in the tree, see the characters\nthat are incompatible on the tree, annotate internal nodes of the tree with reconstructed states,\nand even see a relative chronology of state changes.\nWe note that, at present, our software focuses on parsimony-based tree estimation and analyses.\nWe make this choice because such an approach is easily interpretable: the best tree is simply\nthe tree that minimizes the number of state changes. This makes it easy for linguists to\nsee the effect of each character in the dataset on tree search. However, one limitation of\nparsimony-based methods is that they are limited to searching for and analyzing tree topology:\nstudies seeking to explore ancestral node dating (glottochronology) or branch lengths are better\nsuited to using likelihood or Bayesian approaches. Future work will include the incorporation\nof other search algorithms and analytical methods into LinguiPhyR.\n\nStatement of need\n\nGiven the recent explosion of linguistic phylogenetic datasets (Heggarty et al., 2023; Herce &\nCathcart, 2024; Jäger, 2018; Tresoldi, 2023), new tools for their analyses are called for. Many\nlinguists want to perform parsimony analyses of their dataset, and our software makes it easy\nto do so with little effort. In this work, we provide an easy-to-use tool for phylogenetic analysis\nthat emphasizes interpretability, allowing linguists to understand why trees are returned for\na particular dataset or what evidence a new dataset has for existing trees suggested by the\ncommunity. Currently, our software only allows parsimony-based analyses, a decision made\nbecause the go-to methods for phylogenetic analysis (Bayesian inference) requires reasonable\nmathematical maturity to underestand, despite efforts to reduce barrier to entry. Nonetheless,\nfuture work will aim to bring other methods (such as distance-based, quartet-based, and\nBayesian approaches) into the package.\nThe primary goals of LinguiPhyR are to\n1. Make phylogenetics accessible by requiring no coding or writing of configuration files.\nWhile these are useful skills, giving linguists the option to spend their time analyzing\ntrees in a GUI rather than writing code will facilitate analyses of phylogenetic inferences.",
+   "margin_text": "DOI: 10.21105/joss.06201\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Andrew Stewart\nReviewers:\n• @fauxneticien\n• @SimonGreenhill\n• @SietzeN\n\nSubmitted: 29 November 2023\nPublished: 22 October 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3194,
+   "char_end": 5506,
+   "text": "Figure 1: “Data Upload” page of LinguiPhyR.\n\n2. Make it easy to find and visualize trees for a new linguistic dataset. One simply has to\nupload the dataset and select optimization criteria (or use the default settings). Trees\nare then displayed in the app and can be downloaded (either as images or as Nexus files)\nfor inclusion in other work.\n3. Provide a comprehensive set of (parsimony-based) analysis tools. These focus on the\nfollowing questions: why are particular trees being suggested for the dataset? What\nevidence does a dataset contain for other trees of interest? What is the effect of particular\ncoding decisions in the dataset on the understanding of a tree?\nOur work is not the only attempt to make phylogenetic methods accessible and interpretable\nto linguists, nor is it the only GUI for this purpose. For example, PAUP* (Swofford, 2002)\nprovides a GUI containing a comprehensive set of parsimony-based tools for phylogenetics,\nalthough it does require writing Nexus configuration files and is not specifically aimed at\nlinguists. Tools specific to Bayesian linguistic phylogenetics include BEASTling (Maurits et\nal., 2017), which is a wrapper for BEAST (Bouckaert et al., 2014), and Traitlab (Kelly et al.,\n2023). A useful tutorial in R for linguistic phylogenetics is Goldstein (2020).\n\nLinguiPhyR: Linguistic Phylogenetic Analysis in R\nThe following sections describe each page of the app: Data Upload, Tree Search, and Analysis.\nThroughout the subsequent discussion, many terms familiar to historical linguists are used\n(e.g. clade, cognate, and regular sound change); we suggest Ringe & Eska (2013) for further\nreading. Similarly, we recommend Warnow (2017) for terms common in the phylogenetics\nliterature, such as character, polymorphism, and parsimony.\n\nData Upload\nThe first page of the app is shown in Figure 1. The user first uploads a dataset of linguistic\ncharacters, which encode certain properties about languages that are likely to be relevant to\nthe branching structure of the underlying tree. The characters should be uploaded as a CSV\nfile. An example of the data format is shown below1:\n\n1We provide the screened version of the Indo-European dataset of Ringe et al. (2002) in the correct format\nat the path data/ringe_screened_dataset.csv in the LinguiPhyR Github repository.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5508,
+   "char_end": 9376,
+   "text": "Table 1: Example dataset specification, excerpted from the Indo-European dataset of Ringe et al. (2002).\n\nfeacharid\nture\nweight type HI\nAR\nGK\nAL\nTB\nVE\nAV\nOC\nLI\n⋯\nc1\nP1\n50 stan- 4\n1 1\n1 1\n1 1\n1 1\n⋯\ndard\nc26\nM3\n50 stan- 1\n2 2\n3 2\n2 2\n2 4\n⋯\ndard\nc50\nbird\n1 stan- 1\n2 3\n4 5\n6 6\n7 8\n⋯\ndard\n\nEach row represents a character. The first four columns specify special character information:\na unique character ID, the character name (“feature”), the weight of the character (optional,\nto be used in parsimony analyses), and the character type (which can be standard, irreversible,\nor custom, explained below). The remaining columns contain the character states for each\nattested language (i.e. the leaves of the tree).\nTwo languages should be given the same state for a character if and only if the languages’\nrealization of that character could be from a common genetic source (and not, for example,\nfrom borrowing). For lexical data, characters typically represent particular semantic slots\n(such as “bird” in the table above), and languages should share a state if their words for that\nmeaning are cognate − that is, the words are derived from a common ancestor via regular\nsound change. However, if two languages share the same cognate due to detected borrowing or\nsome other known non-genetic source, then the languages should be given different states for\nthat character. Such cognate judgements are thus critically important to phylogenetic analysis;\nan abundance of phylogenetics literature discusses good methodology for doing designing\ncharacters (Heggarty, 2021; Nichols & Warnow, 2008; Ringe et al., 2002). Classical historical\nlinguistics references are also helpful (Campbell, 2020; Ringe & Eska, 2013). Finally, our coding\nscheme is applicable to phonological, morphological, and structural/typological characters.\nEach character may be declared “standard”, “irreversible”, or “custom”. Standard characters\npermit any change of state (e.g. from 0 to 1 or from 1 to 2) with uniform cost, and is\ngenerally appropriate for lexical characters. Irreversible characters are binary characters that\nmay transition from 0 to 1 but not from 1 to 0; this is useful for representing phonological\nmergers, which are generally considered irreverisble. Finally, custom characters allow the user\nto declare which state transitions are allowed and the cost of each.\nFinally, our data format supports multi-state and polymorphic characters. Multi-state characters\ncan take more than 2 states. While it is common to convert multi-state characters into a set of\nindependent binary traits, we recommend leaving such characters in their underlying multi-state\nform unless the estimation algorithm explicitly requires binary characters; for further discussion,\nsee Rexová et al. (2003), Nichols & Warnow (2008), and Heggarty (2021). Datasets may also\ncontain polymorphic characters, which are those for which a language exhibits more than one\nstate; for example, a language may manifest two cognate classes for the same semantic slot\n(Canby et al., 2024). Such examples are denoted by separating the states with a / (e.g. 1/2).\nAfter uploading the data, the app presents some statistics:\n• Parsimony Uninformative Characters: The characters that are not parsimony informative\nare displayed. These characters will have no effect on parsimony-based tree estimation\nbecause they can be fit equally well to any tree (see Warnow (2017) for a discussion).\nThis is especially helpful to a linguist, who may not be thinking about the consequences\nof character codings to the parsimony algorithm when coding individual characters.\n• Character-level Statistics: Various information about each character is displayed, such\nas the number of languages having polymorphic states for that character and whether or\nnot the character is parsimony-informative. The dataset may be sorted by these metrics.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9378,
+   "char_end": 11968,
+   "text": "Figure 2: “Tree Search” page of LinguiPhyR.\n\n• Clade Analysis: The user may select a subset of languages and analyze what characters\nprovide support for such a clade (a clade is a subset of languages separated from all\nother languages by an edge in the tree). This is computed in the strictest sense: a\ncharacter only supports a hypothetical clade if the languages in the clade all share the\nsame state, and all other languages share a different state.2\n\nTree Search\nOn the second page of the app (shown in Figure 2), the user can conduct a search for the\noptimal tree(s) for the dataset. We use PAUP* (Swofford, 2002) to perform tree search, a wellestablished package in the biological community for running parsimony and other phylogenetic\nanalyses. The user may specify various optimization criteria in the app without writing\nconfiguration files by hand, which is a big barrier to entry for many linguists. Nonetheless,\nusers may download these configuration files from the app and modify them as needed.\n\nAnalysis\nFinally, one may use the dataset to analyze trees, depicted in Figure 3. These trees can be\neither the result of a PAUP* tree search, or specific trees may be uploaded by the user. This\nlatter option is especially helpful for determining the support that a dataset exhibits for various\ntrees accepted by the community. Strict and majority consensus trees for the trees returned by\nPAUP* are displayed as well. The following analyses may be performed on each tree:\n1. Tree Score: Each tree is scored using various metrics, including parsimony, compatibility,\ntotal edge support, and minimum edge support3. Hence, the trees can be ranked\naccording to these options.\n\n2Note that a clade on a particular tree may be supported by more than the characters that meet this condition.\nFor example, if the dominant cognate class in a clade is lost by just one language in the clade, the character\nwill still support the grouping if the removal of the edge separating the clade from all other languages would\nproduce a less parsimonious tree. This can be examined in the “Analysis” page.\n3The compatibility score is the total number of characters that evolve on the tree without homoplasy (see\nWarnow (2017) for further detail). To calculate total edge support and minimum edge support, we first calculate\nthe number of characters that enforce, or support, each edge, based on whether or not the collapse of that edge\nwould increase the parsimony score. Total edge support is the sum of these support values across all edges, and\nminimum edge support is the minimum of these values.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11970,
+   "char_end": 14134,
+   "text": "Figure 3: Analysis page of LinguiPhyR.\n\n2. Character annotations: The most parsimonious annotation(s) of a character’s states are\ndisplayed on the tree (including inferred states at internal nodes). This is convenient for\nstudying a character’s behavior and interpreting the consequences of particular character\ncodings on phylogeny estimation.\n3. Incompatible characters: The characters not compatible on the tree are displayed. This is\nuseful for considering the plausiblity of various trees: if the set of incompatible characters\nseems unrealistic, a linguist may wish to discard the tree in favor of other options.\n4. Enforcing characters: This reports the characters that enforce, or support, each edge. A\ncharacter is deemed to support an edge if and only if the edge’s collapse increases the\ntree’s parsimony score. One can thus analyze evidence for and against various clades.\n5. Relative chronology: This displays a relative chronology of state changes across characters,\nbased on the ordering of the most parsimonious state transitions for each character on\nthe edges from the root of the tree to a specified clade. This type of relative chronology\nmay seem unusual to the typical historical linguist, but its results can be illuminating.\n\nConclusions\nWe present LinguiPhyR, a tool for analyzing phylogenetic datasets and trees via a graphical\nuser interface. Even for experienced programmers, LinguiPhyR can quickly enable analysis on a\nnew linguistic dataset. We especially emphasize (parsimony-based) interpretability by providing\nvisualizations and tools to see the impact of certain coding decisions on tree estimation. Future\nwork will incorporate other methods, such as likelihood-based or quartet approaches.\n\nAcknowledgements\nThe author would like to acknowledge Thomas Olander, Matthew Scarborough, Simon Poulsen,\nAnders Jørgensen, Stefanos Baziotis, and Tandy Warnow, who have all provided invaluable\nfeedback throughout the project.\nThis research was supported by the research project Connecting the Dots: Reconfiguring the\nIndo-European Family Tree (2019-2024), financed by the Independent Research Fund Denmark\n(project number 9037-00086B).",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14136,
+   "char_end": 17530,
+   "text": "References\nBouckaert, R., Heled, J., Kühnert, D., Vaughan, T., Wu, C.-H., Xie, D., Suchard, M.\nA., Rambaut, A., & Drummond, A. J. (2014). BEAST 2: A software platform for\nbayesian evolutionary analysis. PLoS Computational Biology, 10(4), e1003537. https:\n//doi.org/10.1371/journal.pcbi.1003537\nCampbell, L. (2020). Historical linguistics: An introduction. Edinburgh University Press.\nhttps://doi.org/10.1515/9781474463133\nCanby, M. E., Evans, S. N., Ringe, D., & Warnow, T. (2024). Addressing polymorphism\nin linguistic phylogenetics. Transactions of the Philological Society, 122(2), 191-222.\nhttps://doi.org/10.1111/1467-968X.12289\nGoldstein, D. (2020). Indo-European phylogenetics with R: A tutorial introduction. Indo-\nEuropean Linguistics, 8(1), 110-180. https://doi.org/10.1163/22125892-20201000\nHeggarty, P. (2021). Cognacy databases and phylogenetic research on Indo-European. Annual\nReview of Linguistics, 7, 371-394. https://doi.org/10.1146/annurev-linguistics-011619-030507\nHeggarty, P., Anderson, C., Scarborough, M., King, B., Bouckaert, R., Jocz, L., Kümmel, M. J.,\nJügel, T., Irslinger, B., Pooth, R., Liljegren, H., Strand, R. F., Haig, G., Macák, M., Kim, R.\nI., Anonby, E., Pronk, T., Belyaev, O., Dewey-Findell, T. K., … Gray, R. D. (2023). Language\ntrees with sampled ancestors support a hybrid model for the origin of Indo-European\nlanguages. Science, 381(6656), eabg0818. https://doi.org/10.1126/science.abg0818\nHerce, B., & Cathcart, C. A. (2024). Short vs long stem alternations in romance verbal\ninflection: The s-morphome. Transactions of the Philological Society, n/a(n/a). https:\n//doi.org/10.1111/1467-968X.12271\nJäger, G. (2018). Global-scale phylogenetic linguistic inference from lexical resources. Scientific\nData, 5(1), 1-16. https://doi.org/10.1038/sdata.2018.189\nKelly, L. J., Nicholls, G. K., Ryder, R. J., & Welch, D. (2023). TraitLab: a Matlab package\nfor fitting and simulating binary tree-like data. arXiv Preprint arXiv:2308.09060. https:\n//doi.org/10.48550/arXiv.2308.09060\nMaurits, L., Forkel, R., Kaiping, G. A., & Atkinson, Q. D. (2017). BEASTling: A software\ntool for linguistic phylogenetics using BEAST 2. PLoS One, 12(8), e0180908. https:\n//doi.org/10.1371/journal.pone.0180908\nNichols, J., & Warnow, T. (2008). Tutorial on computational linguistic phylogeny. Language\nand Linguistics Compass, 2(5), 760-820. https://doi.org/10.1111/j.1749-818X.2008.\n00082.x\nRexová, K., Frynta, D., & Zrzavỳ, J. (2003). Cladistic analysis of languages: Indo-European\nclassification based on lexicostatistical data. Cladistics, 19(2), 120-127. https://doi.org/\n10.1111/j.1096-0031.2003.tb00299.x\nRinge, D., & Eska, J. (2013). Historical Linguistics: Toward a Twenty-First Century Reintegration. Cambridge University Press. https://doi.org/10.1017/CBO9780511980183\nRinge, D., Warnow, T., & Taylor, A. (2002). Indo-European and computational cladistics. Transactions of the Philological Society, 100(1), 59-129. https://doi.org/10.1111/\n1467-968X.00091\nSwofford, D. L. (2002). Phylogenetic analysis using parsimony (PAUP*) 4.0. Sinauer Associates:\nSunderland, MA, USA. https://doi.org/10.1111/j.0014-3820.2002.tb00191.x\nTresoldi, T. (2023). A Global Lexical Database (GLED) for Computational Historical Linguistics.\nJournal of Open Humanities Data. https://doi.org/10.5334/johd.96\nWarnow, T. (2017). Computational phylogenetics: An introduction to designing meth-",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 17532,
+   "char_end": 17628,
+   "text": "ods for phylogeny estimation. Cambridge University Press. https://doi.org/10.1017/\n9781316882313",
+   "margin_text": ""
+  }
+ ]
+}

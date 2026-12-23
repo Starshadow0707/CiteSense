@@ -1,0 +1,188 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P542",
+ "doi": "10.21105/jose.00089",
+ "title": "An open source crash course on parameter estimation of computational models using a Bayesian optimization approach",
+ "pdf_file": "data/pdfs/D10/10.21105.jose.00089.pdf",
+ "pdf_sha256": "570c0ddc6af4a531ec50329f15793836e4f860a9fbce472581f2b05c3cc0a074",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 324,
+   "doc_offset": 324,
+   "heading_end": 331,
+   "bbox": [
+    166.9,
+    303.0,
+    228.2,
+    317.3
+   ],
+   "section_end": 3673
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 797,
+   "doc_offset": 3673,
+   "heading_end": 3690,
+   "bbox": [
+    166.9,
+    249.6,
+    293.0,
+    263.9
+   ],
+   "section_end": 4872
+  },
+  {
+   "heading": "Learning objectives",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1996,
+   "doc_offset": 4872,
+   "heading_end": 4891,
+   "bbox": [
+    166.9,
+    478.5,
+    292.3,
+    492.8
+   ],
+   "section_end": 5405
+  },
+  {
+   "heading": "Prerequisites",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2529,
+   "doc_offset": 5405,
+   "heading_end": 5418,
+   "bbox": [
+    166.9,
+    668.5,
+    251.0,
+    682.9
+   ],
+   "section_end": 5976
+  },
+  {
+   "heading": "Pedagogy and instructional design",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 131,
+   "doc_offset": 5976,
+   "heading_end": 6009,
+   "bbox": [
+    166.9,
+    148.5,
+    391.3,
+    162.8
+   ],
+   "section_end": 7070
+  },
+  {
+   "heading": "Getting started",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1225,
+   "doc_offset": 7070,
+   "heading_end": 7085,
+   "bbox": [
+    166.9,
+    366.1,
+    266.6,
+    380.5
+   ],
+   "section_end": 8031
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2186,
+   "doc_offset": 8031,
+   "heading_end": 8047,
+   "bbox": [
+    166.9,
+    559.8,
+    291.7,
+    574.1
+   ],
+   "section_end": 8429
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2584,
+   "doc_offset": 8429,
+   "heading_end": 8439,
+   "bbox": [
+    166.9,
+    675.8,
+    237.6,
+    690.1
+   ],
+   "section_end": 9777
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2874,
+   "text": "An open source crash course on parameter estimation of\ncomputational models using a Bayesian optimization\napproach\n\nMojtaba Barzegari1 and Liesbet Geris1, 2\n\n1 Biomechanics Section, Department of Mechanical Engineering, KU Leuven, Belgium 2\nBiomechanics Research Unit, GIGA in Silico Medicine, University of Liège, Belgium\n\nSummary\n\nParameter estimation is a crucial aspect of computational modeling projects, especially\nthe ones that deal with ordinary differential equations (ODE) or partial differential equation (PDE) models. Well-known examples in this regard are models derived from a\nbasic balance or conservation law, such as mass balance or heat transfer problems. For\nreal-world applications, these equations contain some coefficients that cannot be obtained\ndirectly from published scientific materials or experimental studies (Dehghan, 2001). One\nof the best solutions to this challenge is constructing an inverse problem.\nAccording to Tarantola (1987), inverse modeling is the use of the results of some measurements of observable parameters to infer the values of the model parameters. Put\ndifferently, what we want to do is estimate parameters that cannot be directly measured\nfor our computational model. This is also called parameter estimation or model calibration (Magni & Sparacino, 2014). Indeed, we calibrate our model to act similarly to\navailable experimental data, and then this calibrated model can be used to simulate other\nscenarios that haven’t been tested yet in the experiments. This is a common process in a\nlot of modeling problems in science and engineering.\nTake a simple reaction-diffusion equation as an example, in which the change of the\nconcentration of a sample chemical component C is studied over time. By assuming that\nthe correlated chemical reaction is A + 2B ⇌ C, occurring in a diffusible medium (such\nas a chemical solution), the PDE to describe the mass transfer phenomenon over time\ncan be written as (Grindrod, 1996):\n\n@[C]\n∇:\n∇[C])\n−\n=\n(D C\n+ k 1 [A][B]2\nk 2 [C]\n@t\n\nin which [X] denotes the concentration of the chemical component X, the D C is the\ndiffusion coefficient of C in the medium, and k 1 and k 2 are the rates of the forward and\nbackward reactions, respectively. To solve this PDE numerically and get quantitative\ndata (the goal of most of the scientific computing projects), we need to know the value of\nD C , k 1 , and k 2 , which is usually hard-to-find in the literature.\nAs mentioned above, one solution is to to solve the inverse problem, in which we can\nuse optimization techniques to minimize the difference between the model output and\nexperimental data. Bayesian optimization is one of the most efficient approaches in this\nregard (Mockus, 1989). HyperOpt (Bergstra et al., 2013) is a Python package that provides\neasy-to-use interfaces to implement a Bayesian optimization problem, making it a good",
+   "margin_text": "DOI: 10.21105/jose.00089\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 07 April 2020\nPublished: 27 June 2021\nLicense\nAuthors of papers retain copyright and release the work under\na Creative Commons Attribution\n4.0 International License (CC BY\n4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2876,
+   "char_end": 5843,
+   "text": "choice for both educational and practical purposes. In our educational module, we used\nthis package to teach the principles of an efficient parameter estimation pipeline.\nFor demonstration purposes, an interpolation problem is solved by using the parameter\nestimation techniques that a computational modeling researcher employs for model calibration. Indeed, the computationally intensive code is replaced with a simple function\nevaluator, which helps students to learn the core concepts without waiting too much for\nthe process to finish. Students will be guided through several steps of refining the results\ninside the notebook, where the interactive computing environment of Jupyter facilitates\nexploring the implementation more efficiently in comparison to traditional educational\nmaterials.\n\nStatement of Need\n\nDespite its simplicity, building an inverse problem is hard for many students. The problem\nis that, although it is relatively simple to describe the process visually, implementing it for\na practical application becomes challenging in its early stages. In this educational module,\na simple optimization problem is implemented in a Jupyter notebook to teach students\nhow to construct an inverse problem and tune it to get better results in such a problem.\nIn this way, students can work on a real-world optimization problem in an interactive\nenvironment and learn the concepts behind taking advantage of a modern optimization\nmethod (Bayesian approach) for parameter estimation of a computational model.\nOur notebook is a modern learning module for relatively old and frequently-used concepts (global optimization, Bayesian techniques, inverse problems). It has been designed\nto be useful for both teachers and students. Students can use it as a self-study guide\nfor parameter estimation and inverse problem construction, while teachers can change\nthe underlying problem to any other desired one easily and make the learning module\ncompatible with their own teaching requirements.\n\nLearning objectives\n\nUpon completion, students will be able to:\n\n• Understand the concept and necessity of parameter estimation in science and engineering\n• Describe what the whole process of Bayesian optimization is all about\n• Define and implement a Bayesian optimization workflow for parameter estimation\nof common use-cases\n• Critically evaluate the output of the process and fine-tune the setup of the Bayesian\noptimization\n• Apply the obtained knowledge to any kind of models that are commonly used in\nscience and engineering\n\nPrerequisites\n\nIn order to go through the learning module, the students should have a working knowledge of programming in Python. Additionally, a basic understanding of mathematics is\nrequired to get the concept of models in science and engineering. The given example\nis a mathematical model derived from differential equations, so knowledge of differential equations can help to understand the importance of parameter estimation in these",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5845,
+   "char_end": 8696,
+   "text": "widely-used models. However, in case of necessity, the example can be replaced by any\nother relevant one for the target learners.\n\nPedagogy and instructional design\n\nThe provided material is in the format of a crash course, which is suitable for being taught\nin one session of undergraduate or graduate courses for science and engineering students.\nCourses to which this material is relevant can be “optimization,” “scientific computing,”\nor “parametric design.” The material may also be useful for relevant educational projects\nfor the target students, in which they can employ the learned techniques to construct\nefficient inverse problems for parameter estimation.\nThe teaching strategy is based on the worked-example effect (Chen et al., 2015), in which\nan example of parameter estimation is fully implemented to allow students to play with\nand modify the code to have their own reflection in class discussions. Basic prior knowledge of Python suffices as the problem doesn’t involve students with complicated programming stuff. The student-centric characteristic of this crash course helps teachers to\nadopt the material easily and integrate it into an existing syllabus of relevant courses in\nscience and engineering.\n\nGetting started\n\nThe learning material is provided as a single Jupyter notebook, in which all the steps\nof constructing an inverse problem are described in detail with accompanying Python\ncodes. A very simple simulation code (in the context of an interpolation problem) is also\nprovided and can be found in the repository. The code inside the notebook calls this\nexternal program at certain points to mimic the interaction of the parameter estimation\nroutine and the main computational code that contains the unknown parameters.\nTo get started with the module, the user should set up the environment first. The setup\ninstructions are provided in the README.md file of the repository. After setting up the\nJupyter notebook and installing the required packages, the user can navigate to the src\nfolder and run the CrashCourseOnParameterEstimation.ipynb notebook. No further\naction is needed as the content of the notebook is self-explanatory and easy-to-follow.\n\nAcknowledgements\n\nThis research is financially supported by the Prosperos project, funded by the Interreg\nVA Flanders - The Netherlands program, CCI grant no. 2014TC16RFCB046 and by the\nFund for Scientific Research Flanders (FWO), grant G085018N. We acknowledge support\nfrom the European Research Council under the European Union’s Horizon 2020 research\nand innovation programmen, ERC CoG 772418.\n\nReferences\n\nBergstra, J., Yamins, D., & Cox, D. D. (2013). Making a science of model search: Hyperparameter optimization in hundreds of dimensions for vision architectures. Proceedings\nof the 30th International Conference on Machine Learning - Volume 28, I-115-I-123.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8698,
+   "char_end": 9777,
+   "text": "Chen, O., Kalyuga, S., & Sweller, J. (2015). The worked example effect, the generation\neffect, and element interactivity. Journal of Educational Psychology, 107(3), 689-704.\nhttps://doi.org/10.1037/edu0000018\nDehghan, M. (2001). An inverse problem of finding a source parameter in a semilinear\nparabolic equation. Applied Mathematical Modelling, 25(9), 743-754. https://doi.\norg/10.1016/S0307-904X(01)00010-5\nGrindrod, P. (1996). The theory and applications of reaction-diffusion equations : Patterns and waves. Oxford University Press.\nMagni, P., & Sparacino, G. (2014). 5 - parameter estimation. In E. Carson & C. Cobelli\n(Eds.), Modelling methodology for physiology and medicine (second edition) (Second\nEdition, pp. 83-110). Elsevier. https://doi.org/10.1016/B978-0-12-411557-6.00005-7\nMockus, J. (1989). Bayesian approach to global optimization. Springer Netherlands.\nhttps://doi.org/10.1007/978-94-009-0909-0\nTarantola, A. (1987). Inverse problem theory: Methods for data fitting and model parameter estimation. Elsevier Science Ltd. https://doi.org/10.1137/1.9780898717921",
+   "margin_text": ""
+  }
+ ]
+}

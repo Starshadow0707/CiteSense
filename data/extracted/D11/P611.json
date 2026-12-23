@@ -1,0 +1,70 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P611",
+ "doi": "10.21105/joss.00135",
+ "title": "batchtools: Tools for R to work on batch systems",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.00135.pdf",
+ "pdf_sha256": "a73f128562f6dadd36453488abb861ef873652677925ee5888f8fbd2324ab5a9",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 136,
+   "doc_offset": 136,
+   "heading_end": 143,
+   "bbox": [
+    166.9,
+    226.3,
+    228.2,
+    240.7
+   ],
+   "section_end": 3030
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 188,
+   "doc_offset": 3030,
+   "heading_end": 3040,
+   "bbox": [
+    166.9,
+    159.4,
+    237.5,
+    173.8
+   ],
+   "section_end": 3780
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2840,
+   "text": "batchtools: Tools for R to work on batch systems\nMichel Lang1, Bernd Bischl2, and Dirk Surmann1\n\n1 TU Dortmund University 2 LMU Munich\n\nSummary\n\nThe R (R Core Team 2016) package batchtools is the successor of the BatchJobs package\n(Bischl et al. 2015). It provides an implementation of a Map-like operation to define and\nasynchronously execute jobs on a variety of parallel backends:\n• Local (blocking) execution in the current R session or in an externally spawned R\nprocess (intended for debugging and prototyping)\n• Local (non-blocking) parallel execution using parallel’s multicore backend (R Core\nTeam 2016) or snow’s socket mode (Tierney et al. 2016).\n• Execution on loosely connected machines using SSH (including basic resource usage\ncontrol).\n• Docker Swarm\n• IBM Spectrum LSF\n• OpenLava\n• Univa Grid Engine (formerly Oracle Grind Engine and Sun Grid Engine)\n• Slurm Workload Manager\n• TORQUE/PBS Resource Manager\nExtensibility and user customization are important features as configuration on highperformance computing clusters is often heavily tailored towards very specific requirements or special hardware. Hence, the interaction with the schedulers uses a template\nengine for improved flexibility. Furthermore, custom functions can be hooked into the\npackage to be called at certain events. As a last resort, many utility functions simplify\nthe implementation of a custom cluster backend from scratch.\nThe communication between the master R session and the computational nodes is kept\nas simple as possible and runs completely on the file system which greatly simplifies\nthe extension to additional parallel platforms. The data.table package (Dowle et al.\n2015) acts as an in-memory database to keep track of the computational status of all\njobs. Unique job seeds ensure reproducibility across systems, log files can conveniently be\nsearched using regular expressions and jobs can be annotated with arbitrary tags. Jobs\ncan be chunked (i.e., merged into one technical cluster job) to be executed as one virtual\njob on a node (executed sequentially or using multiple local CPUs) in order to reduce the\noverhead induced by job management and starting/stopping R. All in all, the provided\ntools allow users to work with many thousands or even millions of jobs in an organized\nand efficient manner.\nThe batchtools package also comes with an abstraction mechanism to assist in conducting large-scale computer experiments, especially suited for (but not restricted to)\nbenchmarking and exploration of algorithm performance. The mechanism is similar to\nBatchExperiments (Bischl et al. 2015) which batchtools now also supersedes: After\ndefining the building blocks of most computer experiments, problems and algorithms,\nboth can be parametrized to define jobs which are then in a second step submitted to one\nof the parallel backends.",
+   "margin_text": "DOI: 10.21105/joss.00135\nSoftware\n• Review\n• Repository\n• Archive\n\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2842,
+   "char_end": 3780,
+   "text": "Important changes to its predecessors are summarized in a vignette to help users of\nBatchJobs/BatchExperiments migrating their cluster configuration and aid the transition to batchtools.\n\nReferences\n\nBischl, Bernd, Michel Lang, Olaf Mersmann, Jörg Rahnenführer, and Claus Weihs. 2015.\n“BatchJobs and BatchExperiments: Abstraction Mechanisms for Using R in Batch Environments.” Journal of Statistical Software 64 (11): 1-25. doi:10.18637/jss.v064.i11.\nDowle, M, A Srinivasan, T Short, S Lianoglou with contributions from R Saporta, and\nE Antonyan. 2015. Data.table: Extension of Data.frame. https://CRAN.R-project.org/\npackage=data.table.\nR Core Team. 2016. R: A Language and Environment for Statistical Computing. Vienna,\nAustria: R Foundation for Statistical Computing. https://www.R-project.org/.\nTierney, Luke, A. J. Rossini, Na Li, and H. Sevcikova. 2016. Snow: Simple Network of\nWorkstations. https://CRAN.R-project.org/package=snow.",
+   "margin_text": ""
+  }
+ ]
+}

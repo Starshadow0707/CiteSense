@@ -1,0 +1,194 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P031",
+ "doi": "10.21105/joss.03652",
+ "title": "TX$^2$: Transformer eXplainability and eXploration",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.03652.pdf",
+ "pdf_sha256": "eff9236d7b8f7f261dc313177ab7c7e7bbb5a75cb7bbf743e3c344bcbd635bae",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 125,
+   "doc_offset": 125,
+   "heading_end": 132,
+   "bbox": [
+    166.9,
+    210.0,
+    228.2,
+    224.3
+   ],
+   "section_end": 1438
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1438,
+   "doc_offset": 1438,
+   "heading_end": 1455,
+   "bbox": [
+    166.9,
+    434.7,
+    293.0,
+    449.0
+   ],
+   "section_end": 3659
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 252,
+   "doc_offset": 3659,
+   "heading_end": 3667,
+   "bbox": [
+    166.9,
+    155.4,
+    222.6,
+    169.8
+   ],
+   "section_end": 5833
+  },
+  {
+   "heading": "Integration",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2426,
+   "doc_offset": 5833,
+   "heading_end": 5844,
+   "bbox": [
+    166.9,
+    492.6,
+    238.9,
+    507.0
+   ],
+   "section_end": 7345
+  },
+  {
+   "heading": "Audience",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 425,
+   "doc_offset": 7345,
+   "heading_end": 7353,
+   "bbox": [
+    166.9,
+    540.3,
+    226.4,
+    554.6
+   ],
+   "section_end": 7934
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1014,
+   "doc_offset": 7934,
+   "heading_end": 7950,
+   "bbox": [
+    166.9,
+    669.0,
+    291.7,
+    683.4
+   ],
+   "section_end": 8777
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 440,
+   "doc_offset": 8777,
+   "heading_end": 8787,
+   "bbox": [
+    166.9,
+    179.3,
+    237.6,
+    193.7
+   ],
+   "section_end": 12399
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 157.0,
+   "char_start": 0,
+   "char_end": 3405,
+   "text": "TX2: Transformer eXplainability and eXploration\nNathan Martindale∗†1 and Scott L. Stewart‡1\n\n1 Oak Ridge National Laboratory\nSummary\nThe Transformer eXplainability and eXploration (Martindale & Stewart, 2021), or TX2 software package, is a library designed for artificial intelligence researchers to better understand\nthe performance of transformer models (Vaswani et al., 2017) used for sequence classification.\nThe tool is capable of integrating with a trained transformer model and a dataset split into\ntraining and testing populations to produce an ipywidget (Project Jupyter Contributors, 2021)\ndashboard with a number of visualizations to understand model performance with an emphasis\non explainability and interpretability. The TX2 package is primarily intended to integrate into\na workflow centered around Jupyter Notebooks (Kluyver et al., 2016), and currently assumes\nthe use of PyTorch (Paszke et al., 2019) and Hugging Face transformers library (Wolf et al.,\n2020). The dashboard includes visualization and data exploration features to aid researchers,\nincluding an interactive UMAP embedding graph (McInnes et al., 2018) to understand classification clusters, a word salience map that can be updated as researchers alter textual entries\nin near real time, a set of tools to understand word frequency and importance based on the\nclusters in the UMAP embedding graph, and a set of traditional confusion matrix analysis\ntools.\n\nStatement of Need\nTransformers, although particularly effective on a wide variety of natural language processing\ntasks, have the same challenge of many deep network approaches in that it is difficult to glean\ninsight into why certain classification decisions are made (Aken et al., 2020). Various works\nhave explored the value of analyzing the attention layers in order to provide explainability in\nthe output of a transformer network (Vig, 2019). However, analyzing attention alone can\nbe insufficient when attempting to gain broader insight into why a transformer is performing\na certain way with a specific dataset (Jain & Wallace, 2019). TX2 aims to address this\nchallenge by providing a model developer with a number of tools to explore why a certain\ntransformer performs in a certain way for a specific dataset. This tool can help a developer\ndetermine, among other things, whether or not a specific transformer has gained a generalized\nunderstanding of the semantic meaning behind textual entries in a specific dataset. It can\nalso help with studying the impact of language distribution shifts over time on transformer\nsequence classification performance.\nExisting tools, such as Google PAIR’s Language Interpretability Tool (Tenney et al., 2020), also\nprovide a platform to use multiple visualizations to study transformer model performance. TX2\ndiffers from these tools with its emphasis on cluster analysis and easier customization of both\nthe model interaction and dashboard itself within a Jupyter Notebook. The close integration\nwith Jupyter Notebook is advantageous for those researchers who already rely heavily on\nthe tools within the Jupyter ecosystem. Like the Language Interpretability Tool, TX2 offers\na projection map with all of the data points; however it goes further in breaking down the\nvisual clusters and providing separate visualizations for understanding the language per cluster.\n\n∗co-first author\n†corresponding author\n‡co-first author",
+   "margin_text": "DOI: 10.21105/joss.03652\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Fabian Scheipl\nReviewers:\n• @assenmacher-mat\n• @deniederhut\n\nSubmitted: 17 August 2021\nPublished: 21 December 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3407,
+   "char_end": 6374,
+   "text": "Additionally, the TX2 design promotes easy modification or customization depending on the\nresearcher’s needs, as researchers can completely change the presentation order of plots within\nthe ipywidget and even add additional visualizations if desired.\n\nFeatures\nThe primary visualization for the widget is a UMAP embedding graph that projects the multidimensional sequence embedding space into 2D clusters. This plots multiple controls that\ncan be used to understand how the sequence classifier is working, including the ability to show\nor hide training data, highlight certain keywords, and focus on misclassifications. Below the\nUMAP plot, the dashboard includes a set of tools for exploring textual data including a word\nsalience map that shows information on specific train or test data entries. The salience map\nserves as a proxy for word importance and is computed by recalculating the soft classifications\nof a particular entry in the corpus multiple times with each word individually removed. The\nbackground coloring in the map indicates the degree of impact word removal has on the classification result, with a darker background highlight corresponding to greater importance. The\ndashboard also includes a text entry box that is prepopulated with the text from the entry\nshown in the salience map. The user can use this text box to explore the impact of word\naddition or removal by modifying the entry. The change is reflected both in the salience map\nplot as well as with a change in the data point in the UMAP embedding graph.\nThe dashboard also includes a set of visual clustering analysis tools. Any clustering algorithm\nfrom sklearn’s (Pedregosa et al., 2011) clustering module can be used to assign clusters to the\ndata once it is projected into the UMAP embedding. The dashboard displays cluster labels,\nalong with inter-cluster word frequency, and each words’ importance on the classification\nresult. The salience scores for each word are calculated in aggregate for each cluster, again by\niterating with the classifier while individual words are removed. There are also some sampling\nbuttons that allow for a data example to be randomly pulled from a specific cluster so that it\ncan be examined by the entry-specific salience map tool. Finally, it is also possible to output\ntraditional confusion matrices as well as various evaluation scores (e.g., f1-score, accuracy,\nprecision) as part of the dashboard.\n\nIntegration\nTX2 includes two main classes: a wrapper class and a dashboard class. The wrapper class\nwraps around the transformer/classification model and acts as an interface between the dashboard and the transformer. The wrapper is in charge of computing and caching all the\nnecessary data for the dashboard visualizations. The dashboard class is responsible for setting up and rendering the widget layout and handling dashboard interactivity. The flow of\ninteractions between the TX2 library and a Jupyter Notebook can be seen in Figure 1.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6376,
+   "char_end": 6918,
+   "text": "Figure 1: Flow of interactions between a Jupyter Notebook and the TX2 library.\n\nThe wrapper communicates with the transformer through a set of four functions as seen in\nFigure 2. These functions include an embedding function that returns a single sequence of\nembeddings for each input text, a classification function that returns the predicted output\nclass for each input text, a soft classification function that returns some output value for each\nclass for each input text, and an encoding function that converts the text into model inputs.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6920,
+   "char_end": 8335,
+   "text": "Figure 2: Example of integrating a transformer with the TX2 wrapper.\n\nThe default implementation for TX2 assumes a huggingface pretrained model. If this use case\nfits the purposes of the user, they can use the default implementations for these functions.\nOtherwise, the user will need to redefine the functions to handle their use case while ensuring\nthat the new functions return the necessary data and the correct format.\n\nAudience\nThe target audience for the TX2 tool are machine learning or artificial intelligence researchers\nfocused on natural language processing with transformers, and who are comfortable operating\nwithin the Jupyter ecosystem for demonstration or exploration. This open-source software is\nlicensed under a BSD-3 clause license, is registered on DOECode, and is available on GitHub.\nThe package is also pip installable with pip install tx2 with Sphinx (Sphinx Team, 2021)\nbuilt documentation. Finally, linting for this project is performed using black (Python Software\nFoundation, 2021).\n\nAcknowledgements\nThe authors would like to acknowledge the US Department of Energy, National Nuclear Security Administration’s Office of Defense Nuclear Nonproliferation Research and Development\n(NA-22) for supporting this work.\nThis manuscript has been authored by UT-Battelle, LLC, under contract DE-AC05-00OR22725\nwith the US Department of Energy (DOE). The US government retains and the publisher,",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8337,
+   "char_end": 11685,
+   "text": "by accepting the article for publication, acknowledges that the US government retains a\nnonexclusive, paid-up, irrevocable, worldwide license to publish or reproduce the published\nform of this manuscript, or allow others to do so, for US government purposes. DOE will\nprovide public access to these results of federally sponsored research in accordance with the\nDOE Public Access Plan (http://energy.gov/downloads/doe-public-access-plan).\n\nReferences\n\nAken, B. van, Winter, B., Löser, A., & Gers, F. A. (2020). VisBERT: Hidden-state visualizations for transformers. Companion Proceedings of the Web Conference 2020, 207-211.\nhttps://doi.org/10.1145/3366424.3383542\nJain, S., & Wallace, B. C. (2019).\nAttention is not explanation.\narXiv Preprint\narXiv:1902.10186.\nKluyver, T., Ragan-Kelley, B., Pérez, F., Granger, B., Bussonnier, M., Frederic, J., Kelley,\nK., Hamrick, J., Grout, J., Corlay, S., Ivanov, P., Avila, D., Abdalla, S., Willing, C., &\nteam, J. development. (2016). Jupyter notebooks - a publishing format for reproducible\ncomputational workflows. In F. Loizides & B. Scmidt (Eds.), Positioning and power in\nacademic publishing: Players, agents and agendas (pp. 87-90). IOS Press. https://\neprints.soton.ac.uk/403913/\nMartindale, N., & Stewart, S. L. (2021). Transformer eXplainability and eXploration. [Computer Software] https://doi.org/10.11578/dc.20210129.1.\nMcInnes, L., Healy, J., Saul, N., & Grossberger, L. (2018). UMAP: Uniform manifold approximation and projection. The Journal of Open Source Software, 3(29), 861. https:\n//doi.org/10.21105/joss.00861\nPaszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin, Z.,\nGimelshein, N., Antiga, L., Desmaison, A., Kopf, A., Yang, E., DeVito, Z., Raison, M.,\nTejani, A., Chilamkurthy, S., Steiner, B., Fang, L., … Chintala, S. (2019). PyTorch: An\nimperative style, high-performance deep learning library. In H. Wallach, H. Larochelle, A.\nBeygelzimer, F. dAlché-Buc, E. Fox, & R. Garnett (Eds.), Advances in neural information\nprocessing systems 32 (pp. 8024-8035). Curran Associates Inc. http://papers.neurips.\ncc/paper/9015-pytorch-an-imperative-style-high-performance-deep-learning-library.pdf\nPedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel,\nM., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau,\nD., Brucher, M., Perrot, M., & Duchesnay, E. (2011). Scikit-learn: Machine learning in\nPython. Journal of Machine Learning Research, 12, 2825-2830.\nProject Jupyter Contributors. (2021). Ipywidgets: Interactive HTML widgets. https://github.\ncom/jupyter-widgets/ipywidgets.\nPython Software Foundation. (2021). Black - the uncompromising code formatter. https:\n//github.com/psf/black.\nSphinx Team. (2021). Sphinx. https://github.com/sphinx-doc/sphinx.\nTenney, I., Wexler, J., Bastings, J., Bolukbasi, T., Coenen, A., Gehrmann, S., Jiang, E.,\nPushkarna, M., Radebaugh, C., Reif, E., & Yuan, A. (2020). The language interpretability\ntool: Extensible, interactive visualizations and analysis for NLP models (pp. 107-118). Association for Computational Linguistics. https://doi.org/10.18653/v1/2020.emnlp-demos.\n15\nVaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., &\nPolosukhin, I. (2017). Attention is all you need. arXiv Preprint arXiv:1706.03762.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11687,
+   "char_end": 12399,
+   "text": "Vig, J. (2019). A multiscale visualization of attention in the transformer model. Proceedings\nof the 57th Annual Meeting of the Association for Computational Linguistics: System\nDemonstrations, 37-42. https://doi.org/10.18653/v1/P19-3007\nWolf, T., Debut, L., Sanh, V., Chaumond, J., Delangue, C., Moi, A., Cistac, P., Rault, T.,\nLouf, R., Funtowicz, M., Davison, J., Shleifer, S., Platen, P. von, Ma, C., Jernite, Y., Plu,\nJ., Xu, C., Scao, T. L., Gugger, S., … Rush, A. M. (2020). Transformers: State-of-the-art\nnatural language processing. Proceedings of the 2020 Conference on Empirical Methods\nin Natural Language Processing: System Demonstrations, 38-45. https://www.aclweb.\norg/anthology/2020.emnlp-demos.6",
+   "margin_text": ""
+  }
+ ]
+}

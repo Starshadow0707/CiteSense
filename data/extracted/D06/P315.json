@@ -1,0 +1,97 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P315",
+ "doi": "10.21105/joss.01326",
+ "title": "Phobos: A tool for creating complex robot models",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.01326.pdf",
+ "pdf_sha256": "e1414872117905071f7f5e53bd54246f4581c8319b4584a8a260915fc9417c26",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 185,
+   "doc_offset": 185,
+   "heading_end": 192,
+   "bbox": [
+    166.9,
+    232.6,
+    228.2,
+    246.9
+   ],
+   "section_end": 4294
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2534,
+   "doc_offset": 4294,
+   "heading_end": 4310,
+   "bbox": [
+    166.9,
+    634.4,
+    291.7,
+    648.7
+   ],
+   "section_end": 5112
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 348,
+   "doc_offset": 5112,
+   "heading_end": 5122,
+   "bbox": [
+    166.9,
+    184.4,
+    237.6,
+    198.7
+   ],
+   "section_end": 5383
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 1758,
+   "text": "Phobos: A tool for creating complex robot models\nKai von Szadkowski1 and Simon Reichel1\n\n1 German Research Center for Artificial Intelligence GmbH - Robotics Innovation Center, Bremen\n\nSummary\n\nThe rise of task specific requirements for robots leads to an increasing complexity of the\naffiliated system. To ensure a seamless, simulation based development of both hard- and software a virtual twin is necessary, which is able to reflect different aspects of the mechatronic\nsystem. Most description formats for these systems are based on XML (eXtensible Markup\nLanguage), which encodes the necessary data for simulation, e.g. mechanical structure, inertial data, visual and collision representations. However, the initial modeling or continuous\nrefinement of the model based on design iterations, sensor and actor integration can be a time\nconsuming, challenging task for the modeler. Also, tiny mistakes in the model description can\nlead to huge differences in the modeled system. With increasing model complexity the model\nfiles become even more difficult to debug.\n\nFigure 1: Universal Robots UR5 (https://www.universal-robots.com/products/ur5-robot/) within\nPhobos\n\nPhobos is an add-on for the open-source 3D modeling software Blender that allows users to\nedit models of robots and their environments for robotics research and applications.\nIt integrates seamlessly in Blender’s GUI and adds functionality for creating accurate representations of robotic systems with clearly defined kinematic chains, actuators and sensors in\na WYSIWYG (What You See Is What You Get) environment.\nTo simplify common workflows further, all components of Phobos models in Blender can be\nannotated with custom data fields both individually or in groups. Such data can become",
+   "margin_text": "DOI: 10.21105/joss.01326\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: George K. Thiruvathukal\n\nReviewers:\n• @CameronDevine\n• @trallard\n\nSubmitted: 15 February 2019\nPublished: 07 January 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 1760,
+   "char_end": 4762,
+   "text": "part of exported model formats that support them (e.g. to define new types of sensors and\nother hardware devices) or kept for internal use, enabling the user to manipulate multiple\ncomponents of a model using custom Python scripts. As Phobos is built on Blender’s internal\nPython scripting API, it is easy to create scripts that work with both Blender- and Phobosspecific data.\nCurrent features of Phobos include:\n\n• support for a number of common description formats for robotic devices, such as:\n- URDF (Unified Robot Description Format)\n- SDF (Simulation Description Format)\n- SMURF (Supplementable Mostly Universal Robot Format).\n• visual representation of many different components, such as model links and joints,\ninertias, motors etc.\n• hierarchical overview over the model\n• useful batch tools, like renaming, reorientation of the model tree etc.\n• automated mass and inertia calculation\n• saving and loading of different model poses\n• tools for maintaining your own model database\n• creation of submodels which can be incorporated into other models\n• definition of export configurations, where the high fidelity model is either used as a\ntemplate or can be simplified\n• internal checking of associated data for integrity\n• an additional library containing Python examples for automatic model adaption\n\nFurthermore, the user can tap into Blenders capabilities to visualize joint limits via the Pose\nEditing Mode, simplify associated visual and collision meshes or write Python scripts to modifiy\nthe model objects. Since import and export are plugin-based, adding another format is as\nsimple as adding a Python script to the respective subfolder. Phobos uses a Python dictionary\nin which all model information is stored for I/O purposes, thus new developers do not have\nto program against Blender’s representations of model elements.\nPhobos was developed at the German Research Center for Artificial Intelligence’s Robotics\nInnovation Center (DFKI-RIC in Bremen in collaboration with the University of Bremen’s\nRobotics Group. The goal behind its development is to simplify the task of creating accurate\ndescriptions of robotic systems in an intuitive and less error-prone way than editing them by\nhand in a text editor, and to provide an open-source alternative to exporting such models\nfrom proprietary CAD systems.\nIt has been used recently to provide the models for seriell-parallel hybrid robots modelling\n(Kumar, Szadkowski, Mueller, & Kirchner, 2018).\nPhobos can be found at Github (“Phobos GitHub Repository,” 2019).\n\nAcknowledgements\n\nWe acknowledge contributions from Stefan Rahms, Ole Schwiegert und Malte Langosz.\nPhobos was carried out in the projects:\n\n• LIMES, a collaboration between the DFKI Robotics Inno- vation Center and the University of Bremen, funded by the German Space Agency (DLR, Grant numbers: 50RA1218,\n50RA1219) with federal funds of the Federal Ministry of Economics and Technology\n(BMWi) in accordance with the parliamentary resolution of the German Parliament.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4764,
+   "char_end": 5383,
+   "text": "• D-RoCK, funded by the German Aerospace Center (DLR) with federal funds from the\nFederal Ministry of Education and Research (BMBF) (Grant Numbers: 01IW15001)\n• TransFit, which is funded by the German Federal Ministry of Economics and Technology\n(BMWi) according to a resolution of the German Bundestag, grant no. 50RA1701,\n50RA1702 and 50RA1703.\n\nReferences\n\nKumar, S., Szadkowski, K. von, Mueller, A., & Kirchner, F. (2018). HyRoDyn: A modular\nsoftware framework for solving analytical kinematics and dynamics of series-parallel hybrid\nrobots. In.\nPhobos GitHub Repository. (2019). https://github.com/dfki-ric/phobos.",
+   "margin_text": ""
+  }
+ ]
+}

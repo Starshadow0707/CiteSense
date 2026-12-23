@@ -1,0 +1,199 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P133",
+ "doi": "10.21105/joss.00772",
+ "title": "ggeffects: Tidy Data Frames of Marginal Effects from Regression Models",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.00772.pdf",
+ "pdf_sha256": "edf72d658840ee5d7a29475b44179d541d46dd5941d21e994670ea9b1cafcf02",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 135,
+   "doc_offset": 135,
+   "heading_end": 142,
+   "bbox": [
+    166.9,
+    248.3,
+    228.2,
+    262.6
+   ],
+   "section_end": 789
+  },
+  {
+   "heading": "Aim of the Package",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 789,
+   "doc_offset": 789,
+   "heading_end": 807,
+   "bbox": [
+    166.9,
+    395.0,
+    275.9,
+    406.9
+   ],
+   "section_end": 1440
+  },
+  {
+   "heading": "Consistent Output Structure",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 1440,
+   "doc_offset": 1440,
+   "heading_end": 1467,
+   "bbox": [
+    166.9,
+    580.7,
+    323.4,
+    592.7
+   ],
+   "section_end": 2183
+  },
+  {
+   "heading": "Support for many different Models",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2183,
+   "heading_end": 2216,
+   "bbox": [
+    166.9,
+    99.5,
+    356.9,
+    111.5
+   ],
+   "section_end": 2728
+  },
+  {
+   "heading": "Support for Labelled Data",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 545,
+   "doc_offset": 2728,
+   "heading_end": 2753,
+   "bbox": [
+    166.9,
+    215.6,
+    310.2,
+    227.5
+   ],
+   "section_end": 3172
+  },
+  {
+   "heading": "Examples",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 989,
+   "doc_offset": 3172,
+   "heading_end": 3180,
+   "bbox": [
+    166.9,
+    319.6,
+    218.1,
+    331.6
+   ],
+   "section_end": 4552
+  },
+  {
+   "heading": "Examples of real-word analysis",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 4552,
+   "heading_end": 4582,
+   "bbox": [
+    166.9,
+    99.5,
+    333.4,
+    111.5
+   ],
+   "section_end": 4910
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 358,
+   "doc_offset": 4910,
+   "heading_end": 4920,
+   "bbox": [
+    166.9,
+    194.8,
+    237.5,
+    209.1
+   ],
+   "section_end": 5769
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2181,
+   "text": "ggeffects: Tidy Data Frames of Marginal Effects from\nRegression Models\nDaniel Lüdecke1\n\n1 University Medical Center Hamburg-Eppendorf\n\nSummary\n\nResults of regression models, like estimates, are typically presented as tables that are easy\nto understand. Sometimes pure estimates are not helpful and difficult to interpret. This is\nespecially true for interaction terms in logistic regression or even more complex models, or\ntransformed terms (quadratic or cubic terms, polynomials, splines), where the estimates\nare no longer interpretable in a direct way. In such cases, marginal effects are far easier\nto understand. In particular, the visualization of marginal effects makes it possible to\nintuitively get the idea of how predictors and outcome are associated, even for complex\nmodels.\n\nAim of the Package\n\nggeffects is an R-package that aims at easily calculating marginal effects for a broad\nrange of different regression models. This is achieved by three core ideas that describe\nthe philosophy of the function design:\n1) Functions are type-safe and always return a data frame with the same, consistent\nstructure;\n2) there is a simple, unique approach to calculate marginal effects for many different\nmodels;\n3) the package supports “labelled data” (Lüdecke 2018), which allows human readable\nannotations for graphical outputs.\nThis means, users do not need to care about any expensive steps after modelling to\nvisualize the results.\n\nConsistent Output Structure\n\nThe package’s functions follow a “tidy data frame” philosophy that return data frames,\nwhich are, for instance, ready to use with the ggplot2-package (Wickham 2009): x and\npredicted are the values for the x- and y-axis. conf.low and conf.high could be used\nas ymin and ymax aesthetics for ribbons to add confidence bands to the plot. group can\nbe used as grouping-aesthetics, or for faceting.\nThe consistent structure of the returned data frames is always the same, no matter for\nwhich type of regression model or for which model predictor the marginal effects are\ncalculated. For users, this means less work to adapt code and makes it easy to integrate\nggeffects into personal workflows or even own R functions.",
+   "margin_text": "DOI: 10.21105/joss.00772\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 09 June 2018\nPublished: 29 June 2018\nLicense\nAuthors of papers retain copyright\nand release the work under a Creative Commons Attribution 4.0 International License (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2183,
+   "char_end": 4024,
+   "text": "Support for many different Models\n\nMarginal effects can be calculated for many different models. Currently supported modelobjects are: lm, glm, glm.nb, lme, lmer, glmer, glmer.nb, nlmer, glmmTMB, gam (package\nmgcv), vgam, gamm, gamm4, multinom, betareg, truncreg, coxph, gls, gee, plm, lrm,\npolr, clm, zeroinfl, hurdle, stanreg, brmsfit, lmRob, glmRob, brglm, svyglm and\nsvyglm.nb. Other models not listed here are passed to a generic predict-function and\nmight work as well. Interaction terms, splines and polynomial terms are also supported.\n\nSupport for Labelled Data\n\nggeffects supports labbeled data, which is especially useful for users who work with\ndatafiles in Stata or SPSS format. Value and variable labels from model predictors are\nstored as attributes of the returned data frame. There are convenient methods to extract\nthese labels (like get_x_labels()) in order to use them as axis or legend labels. However,\nthe plot()-method does this automatically (see examples below).\n\nExamples\n\nThe main function is ggpredict(). ggpredict() requires at least one, but not more than\nthree terms specified in the terms-argument. Predicted values of the response, along the\nvalues of the first term are calucalted, optionally grouped by the other terms specified in\nterms.\nlibrary(ggeffects)\nlibrary(sjlabelled)\ndata(efc)\nefc$c172code <- as_factor(efc$c172code)\nfit <- lm(barthtot ~ c12hour + neg_c_7 + c161sex + c172code, data = efc)\n\nggpredict(fit, terms = \"c12hour\")\n#> # A tibble: 18 x 5\n#>\nx predicted conf.low conf.high group\n#>\n<dbl>\n<dbl>\n<dbl>\n<dbl> <fct>\n#> 1\n0\n75.4 73.3\n77.6 1\n#> 2\n10\n72.9 70.9\n74.9 1\n#> 3\n20\n70.4 68.6\n72.2 1\n#> 4\n30\n67.8 66.1\n69.5 1\n#> 5\n40\n65.3 63.7\n67.0 1\n#> 6\n50\n62.8 61.1\n64.4 1\n#> 7\n60\n60.2 58.5\n62.0 1\n#> 8\n70\n57.7 55.8\n59.6 1\n#> 9\n80\n55.2 53.1\n57.3 1\n#> 10\n90\n52.6 50.3\n55.0 1\n#> # ... with 8 more rows",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4026,
+   "char_end": 4292,
+   "text": "Figure 1: Marginal Effects Plot\n\nA possible call to ggplot could look like this (see Figure 1):\nlibrary(ggplot2)\nmydf <- ggpredict(fit, terms = \"c12hour\")\nggplot(mydf, aes(x, predicted)) +\ngeom_line() +\ngeom_ribbon(aes(ymin = conf.low, ymax = conf.high), alpha = .1)",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4294,
+   "char_end": 4550,
+   "text": "Figure 2: Marginal Effects Plot, with labels and dodged geoms\n\nHowever, there is also a plot()-method, which takes care of common plot-characteristics\nand returns a ggplot-object (see Figure 2).\np <- ggpredict(fit, terms = c(\"c172code\", \"c161sex\"))\nplot(p)",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4552,
+   "char_end": 5769,
+   "text": "Examples of real-word analysis\n\nggeffects was already used in different publications for creating marginal effects plots\n(e.g. Bremer et al. 2018, Lüdecke et al. (2018)). Figures were preferred over tables by\nauthors and reviewers, since specifically interaction terms in logistic or negative binomial\nmodels are much easier to understand by visualization.\n\nReferences\n\nBremer, Daniel, Daniel Lüdecke, Nico Vonneilich, and Olaf von dem Knesebeck. 2018.\n“Social Relationships and Gp Use of Middle-Aged and Older Adults in Europe: A Moderator Analysis.” BMJ Open 8 (4):e018854. https://doi.org/10.1136/bmjopen-2017-018854.\nLüdecke, Daniel. 2018. “Sjlabelled: Labelled Data Utility Functions,” May. Zenodo.\nhttps://doi.org/10.5281/zenodo.1249215.\nLüdecke, Daniel, Barbara Bien, Kevin McKee, Barbro Krevers, Elizabeth Mestheneos,\nMirko Di Rosa, Olaf von dem Knesebeck, and Christopher Kofahl. 2018. “For Better\nor Worse: Factors Predicting Outcomes of Family Care of Older People over a One-Year\nPeriod. A Six-Country European Study.” PloS One 13 (4):e0195294. https://doi.org/10.\n1371/journal.pone.0195294.\nWickham, Hadley. 2009. Ggplot2: Elegant Graphics for Data Analysis. Springer-Verlag\nNew York. http://ggplot2.org.",
+   "margin_text": ""
+  }
+ ]
+}

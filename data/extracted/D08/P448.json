@@ -1,0 +1,167 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P448",
+ "doi": "10.21105/joss.02419",
+ "title": "chirps: API Client for the CHIRPS Precipitation Data in R",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.02419.pdf",
+ "pdf_sha256": "7c82df46b061e3f97d746f7d01a4268ebcabdd08b3f7050bd180c62314a6f29b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 488,
+   "doc_offset": 488,
+   "heading_end": 495,
+   "bbox": [
+    166.9,
+    301.6,
+    228.2,
+    315.9
+   ],
+   "section_end": 2269
+  },
+  {
+   "heading": "Implementation",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2269,
+   "doc_offset": 2269,
+   "heading_end": 2283,
+   "bbox": [
+    166.9,
+    596.7,
+    269.6,
+    611.1
+   ],
+   "section_end": 4376
+  },
+  {
+   "heading": "Application: a case study in the Tapajós National Forest",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1106,
+   "doc_offset": 4376,
+   "heading_end": 4432,
+   "bbox": [
+    166.9,
+    280.0,
+    538.7,
+    294.4
+   ],
+   "section_end": 6455
+  },
+  {
+   "heading": "Other applications and conclusion",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 518,
+   "doc_offset": 6455,
+   "heading_end": 6488,
+   "bbox": [
+    166.9,
+    549.6,
+    388.5,
+    564.0
+   ],
+   "section_end": 7771
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 16,
+   "doc_offset": 7771,
+   "heading_end": 7787,
+   "bbox": [
+    166.9,
+    136.6,
+    291.7,
+    150.9
+   ],
+   "section_end": 8082
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 327,
+   "doc_offset": 8082,
+   "heading_end": 8092,
+   "bbox": [
+    166.9,
+    240.6,
+    237.6,
+    255.0
+   ],
+   "section_end": 12058
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3268,
+   "text": "chirps: API Client for the CHIRPS Precipitation Data in\nR\nKauê de Sousa1, 2, Adam H. Sparks3, William Ashmall4, Jacob van\nEtten2, and Svein Ø. Solberg1\n\n1 Department of Agricultural Sciences, Inland Norway University of Applied Sciences, Hamar,\nNorway 2 Bioversity International, Rome, Italy 3 Centre for Crop Health, University of Southern\nQueensland, Toowoomba, Australia 4 Universities Space Research Association, National Aeronautics\nand Space Administration (NASA), Huntsville, USA\n\nSummary\n\nThe chirps package provides functionalities for reproducible analysis in R (R Core Team,\n2020) using the CHIRPS (Funk et al., 2015) data. CHIRPS is daily precipitation data set\ndeveloped by the Climate Hazards Group (Funk et al., 2015) for high resolution precipitation\n50◦\n50◦\ngridded data. Spanning\nS to\nN (and all longitudes) and ranging from 1981 to nearpresent (normally with a 45 day lag), CHIRPS incorporates 0.05 arc-degree resolution satellite\nimagery, and in-situ station data to create gridded precipitation time series for trend analysis\nand seasonal drought monitoring (Funk et al., 2015). Additionally, the package provides the\nAPI client for the IMERG (Huffman et al., 2014) and ESI (SERVIR Global, 2019a) data. The\nIntegrated Multi-satelliE Retrievals for GPM (IMERG) data provides near-real time global\nobservations of rainfall at 0.5 arc-degree resolution, which can be used to estimate total\nrainfall accumulation from storm systems and quantify the intensity of rainfall and flood\nimpacts from tropical cyclones and other storm systems. IMERG is a daily precipitation\ndataset available from 2015 to near-present. The evaporative stress index (ESI) data describes\ntemporal anomalies in evapotranspiration produced weekly at 0.25 arc-degree resolution for\nthe entire globe (Anderson et al., 2011). The ESI data is based on satellite observations of\nland surface temperature, which are used to estimate water loss due to evapotranspiration\n(the sum of evaporation and plant transpiration from the Earth’s land and ocean surface to\nthe atmosphere). The ESI data is available from 2001 to near-present. When using these\ndata sets in publications please cite Funk et al. (2015) for CHIRPS, Huffman et al. (2014)\nfor IMERG and SERVIR Global (2019a) for ESI.\n\nImplementation\n\nFour main functions are provided, get_chirps(), get_imerg(), get_esi() and precip_in\ndices(). The get_chirps() function provides access to CHIRPS data via the ClimateSERV\nAPI Client (SERVIR Global, 2019b) with methods to handle objects of class ‘data.frame’,\n‘geojson’ and ‘sf’ via the package methods (R Core Team, 2020). To accept the query,\nClimateSERV requires a geojson object of type ‘Polygon’ (one single polygon per request).\nUsing the package sf (Pebesma, 2018) internally, the input provided in get_chirps() is\ntransformed into a list of polygons with a small buffer area (0.0001 arc-sec by default) around\nthe point and transformed into a list of geojson strings. chirps uses crul (Chamberlain, 2019)\nto interface with ClimateSERV API. The query returns a JSON object parsed to jsonlite\n(Ooms, 2014) to obtain the data frame for the time series required. get_chirps() returns a\ndata.frame, which also inherits the classes ‘chirps’ and ‘chirps_df’, where each id represents",
+   "margin_text": "DOI: 10.21105/joss.02419\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Daniel S. Katz\nReviewers:\n• @danielskatz\n\nSubmitted: 01 July 2020\nPublished: 01 July 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3270,
+   "char_end": 5935,
+   "text": "the index for the rows in the in-putted ‘object’. The function get_imerg() returns the\nprecipitation data from the IMERG data set. The function works with the same parameters\ndescribed for get_chirps() and also inherits the classes ‘chirps’ and ‘chirps_df’. The function\nget_esi() returns the evaporative stress index (ESI) data (Anderson et al., 2011), and works\nsimilarly to get_chirps() returning a data.frame which inherit the class ‘chirps_df’. Users\nproviding objects of class ‘sf’ and ‘geojson’ in get_chirps(), get_imerg() and get_esi()\ncan also choose to return an object with the same class as the object provided using the\narguments ‘as.sf = TRUE’ or ‘as.geojson = TRUE’. With the function precip_indices\n() users can assess how the precipitation changes across the requested time series using\nprecipitation variability indices (Aguilar et al., 2005), computed using stats (R Core Team,\n2020), the main input is an object of class ‘chirps’. Extended documentation is provided with\nexamples on how to increase the buffer area and draw quadrants for the geojson polygon using\nsf (Pebesma, 2018).\n\nApplication: a case study in the Tapajós National Forest\n\nThe Tapajós National Forest is a protected area in the Brazilian Amazon. Located within\nthe coordinates -55.4◦ and -54.8◦ E and -4.1◦ and -2.7◦ S with ~ 527,400 ha of multiple\nAmazonian ecosystems. We take twenty random points across its area to get the precipitation\nfrom Jan-2008 to Dec-2018 using get_chirps(). We use an object of class ‘sf’ which is\npassed to the method get_chirps.sf(). Then, we compute the precipitation indices for the\ntime series with intervals of 30 days using precip_indices().\n\nlibrary(\"chirps\")\nlibrary(\"sf\")\n\ndata(\"tapajos\", package = \"chirps\")\nset.seed(1234)\ntp <- st_sample(tapajos, 20)\ntp <- st_as_sf(tp)\n\ndt <- get_chirps(tp, dates = c(\"2008-01-01\",\"2018-01-31\"))\n\np_ind <- precip_indices(dt, timeseries = TRUE, intervals = 30)\n\nWe selected four indices for the visualization using tidyverse (Wickham et al., 2019). Plots\nwere ensembled together using gridExtra (Auguie, 2017). Here we see how these indices are\nchanging across the time series (Figure 1). In this quick assessment, we note an increasing\nextent of consecutive dry days (MLDS) across the time series, with also a decrease in the\nnumber of consecutive rainy days (MLWS), which stays above the historical average for MLDS\nand bellow the historical average for MLWS. The trends also show a decrease in the total\nrainfall in the 30-days intervals, staying below the average after 2014. Finally, we note a\ndecrease in maximum consecutive 5-days precipitation, which also stays bellow the historical\naverage.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5937,
+   "char_end": 7753,
+   "text": "Figure 1: Trends in precipitation variability across the Tapajós National Forest, Brazil, for the period\nof 01-Jan-2010 to 31-Dec-2018 with four precipitation indices. MLDS, maximum length of consecutive\ndry days (days), MLWS, maximum length of consecutive wet days (days), Rtotal, total precipitation\n(mm), Rx5day, maximum consecutive 5-days precipitation (mm). Red lines indicates the historical\nmean of each index in the time series. Blue line indicates the smoothed trends in each index using\nthe ’loess’ method.\n\nOther applications and conclusion\n\nDeriving precipitation indices that can be obtained from CHIRPS proved to be an excellent\napproach to evaluate the climate variability using precipitation data (de Sousa et al., 2018) and\nthe effects of climate change on a continental analysis (Aguilar et al., 2005). Additionally,\nthese indices can be used to register specific effects of climate variability on crop varietal\nperformance. In crop modelling, Kehel, Crossa, & Reynolds (2016) applied this to assess the\ninteractions of wheat varieties with the environment, showing how severe drought, assessed\nwith the maximum length of dry spell (MLDS), can affect the plant development and the yield.\nThese indices can also be useful to improve variety recommendation for climate adaptation in\nmarginal production environments (van Etten et al., 2019).\nOverall, CHIRPS data can be used in many applications and currently has over 800 citations\nfrom studies using this tool. Many applications are the field of agriculture, hydrologic modelling and drought monitoring, but also some studies using this in disease control programs\n(e.g. Thomson et al. (2017), Horn et al. (2018)). The chirps package aims to make it\npossible for researchers in these fields to implement this tool into a replicable and reproducible",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7755,
+   "char_end": 10670,
+   "text": "workflow in R.\n\nAcknowledgements\n\nThis work was supported by The Nordic Joint Committee for Agricultural and Food Research\n(grant num. 202100-2817). The idea for this package was conceived during the course\n“Analysing Spatial Data” at the Norwegian School of Economics (NHH), we thank Professor\nRoger Bivand for his insights.\n\nReferences\n\nAguilar, E., Peterson, T. C., Obando, P. R., Frutos, R., Retana, J. A., Solera, M., Soley,\nJ., et al. (2005). Changes in precipitation and temperature extremes in Central America\nand northern South America, 1961-2003. Journal of Geophysical Research, 110(D23),\nD23107. doi:10.1029/2005JD006119\nAnderson, M. C., Hain, C., Wardlow, B., Pimstein, A., Mecikalski, J. R., & Kustas, W.\nP. (2011). Evaluation of Drought Indices Based on Thermal Remote Sensing of Evapotranspiration over the Continental United States. Journal of Climate, 24(8), 2025-2044.\ndoi:10.1175/2010JCLI3812.1\nAuguie, B. (2017). gridExtra: Miscellaneous Functions for ”Grid” Graphics. Retrieved from\nhttps://CRAN.R-project.org/package=gridExtra\nChamberlain, S. (2019). crul: HTTP Client. Retrieved from https://CRAN.R-project.org/\npackage=crul\nde Sousa, K., Casanoves, F., Sellare, J., Ospina, A., Suchini, J. G., Aguilar, A., & Mercado,\nL. (2018). How climate awareness influences farmers’ adaptation decisions in Central\nAmerica? Journal of Rural Studies, 64, 11-19. doi:10.1016/j.jrurstud.2018.09.018\nFunk, C., Peterson, P., Landsfeld, M., Pedreros, D., Verdin, J., Shukla, S., Husak, G., et al.\n(2015). The climate hazards infrared precipitation with stations-a new environmental\nrecord for monitoring extremes. Scientific Data, 2, 150066. doi:10.1038/sdata.2015.66\nHorn, L. M., Hajat, A., Sheppard, L., Quinn, C., Colborn, J., Zermoglio, M. F., Gudo, E.\nS., et al. (2018). Association between precipitation and diarrheal disease in Mozambique.\nInternational Journal of Environmental Research and Public Health, 15(4). doi:10.3390/\nijerph15040709\nHuffman, G., Bolvin, D., Braithwaite, D., Hsu, K., Joyce, R., & Xie, P. (2014). Integrated\nMulti-satellitE Retrievals for GPM (IMERG), version 4.4. NASA’s Precipitation Processing\nCenter. Retrieved from ftp://arthurhou.pps.eosdis.nasa.gov/gpmdata/\nKehel, Z., Crossa, J., & Reynolds, M. (2016). Identifying Climate Patterns during the Crop-\nGrowing Cycle from 30 Years of CIMMYT Elite Spring Wheat International Yield Trials.\nIn A. Bari, A. B. Damania, M. Mackay, & S. Dayanandan (Eds.), Applied Mathematics\nand Omics to Assess Crop Genetic Resources for Climate Change Adaptive Traits (pp.\n151-174). CRC Press. doi:10.1201/b19518-17\nOoms, J. (2014). The jsonlite Package: A Practical and Consistent Mapping Between JSON\nData and R Objects. arXiv:1403.2805 [stat.CO]. Retrieved from https://arxiv.org/abs/\n1403.2805\nPebesma, E. (2018). Simple Features for R: Standardized Support for Spatial Vector Data.\nThe R Journal, 10(1), 439-446. doi:10.32614/RJ-2018-009",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10672,
+   "char_end": 12058,
+   "text": "R Core Team. (2020). R: A language and environment for statistical computing. Version\n4.0.0. Vienna, Austria: R Foundation for Statistical Computing. Retrieved from https:\n//www.R-project.org/\nSERVIR Global. (2019a). Evaporative stress index (ESI). National Aeronautics and Space\nAdministration (NASA); United States Agency for International Development (USAID).\nRetrieved from https://climateserv.servirglobal.net/\nSERVIR Global. (2019b). ClimateSERV. National Aeronautics and Space Administration\n(NASA); United States Agency for International Development (USAID). Retrieved from\nhttps://climateserv.servirglobal.net/\nThomson, M. C., Ukawuba, I., Hershey, C. L., Bennett, A., Ceccato, P., Lyon, B., & Dinku, T.\n(2017). Using rainfall and temperature data in the evaluation of national malaria control\nprograms in Africa. American Journal of Tropical Medicine and Hygiene, 97, 32-45.\ndoi:10.4269/ajtmh.16-0696\nvan Etten, J., de Sousa, K., Aguilar, A., Barrios, M., Coto, A., Dell’Acqua, M., Fadda, C., et\nal. (2019). Crop variety management for climate adaptation supported by citizen science.\nProceedings of the National Academy of Sciences, 116(10), 4194-4199. doi:10.1073/\npnas.1813720116\nWickham, H., Averick, M., Bryan, J., Chang, W., D’, L., Mcgowan, A., François, R., et\nal. (2019). Welcome to the Tidyverse. Journal of Open Source Software, 4(43), 1686.\ndoi:10.21105/joss.01686",
+   "margin_text": ""
+  }
+ ]
+}

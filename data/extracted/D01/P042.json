@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P042",
+ "doi": "10.21105/joss.05195",
+ "title": "ms3: A parser for MuseScore files, serving as data factory for annotated music corpora",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.05195.pdf",
+ "pdf_sha256": "afa824ef49aa52a3955a318359039fa00f3a08e04be772b1a7121a7d8d67ba29",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 212,
+   "doc_offset": 212,
+   "heading_end": 219,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 1154
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1154,
+   "doc_offset": 1154,
+   "heading_end": 1171,
+   "bbox": [
+    166.9,
+    421.3,
+    279.9,
+    435.2
+   ],
+   "section_end": 4406
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 959,
+   "doc_offset": 4406,
+   "heading_end": 4422,
+   "bbox": [
+    166.9,
+    257.9,
+    281.3,
+    271.8
+   ],
+   "section_end": 4762
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1315,
+   "doc_offset": 4762,
+   "heading_end": 4772,
+   "bbox": [
+    166.9,
+    350.1,
+    231.8,
+    364.0
+   ],
+   "section_end": 8760
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3445,
+   "text": "ms3: A parser for MuseScore files, serving as data\nfactory for annotated music corpora\nJohannes Hentschel 1¶ and Martin Rohrmeier 1\n1 École Polytechnique Fédérale de Lausanne, Switzerland ¶ Corresponding author\n\nSummary\nDigital Musicology is a vibrant and quickly growing discipline that addresses traditional and novel\nmusic-related research questions with digital and computational means (Honing, 2006; Huron,\n1999; Urberg, 2017). Research questions and methods often overlap with or draw on those\nfrom diverse disciplines such as music theory and analysis, composition history, mathematics,\ncognitive psychology, linguistics, anthropology, or computer science (Volk & Honingh, 2012;\nWiggins, 2012). Corpus research, i.e., the computational study of representative collections\nof texts (in the case of linguistics) or notated music (in musicology), plays a prominent role\nin this trans-disciplinary quest to “make sense of music” through scientific models (London,\n2013; Moss, 2019; Shanahan, 2022). ms3 makes scores (symbolic representations of music)\noperational for computational approaches by representing their contents as sets of tabular files.\n\nStatement of need\nMusic scores represent relations between sounding events by graphical means. Music notation\nsoftware therefore is often concerned with problems of layout and easy-to-read rendering of\nsymbols in line with the multitude of notational conventions (Read, 1979; Ross, 2001); rather\nthan with the explicit encoding of the musical relations themselves. For example, the Free and\nOpen Source Software MuseScore provides a full-featured yet intuitive interface for engraving\nmusic, but its native XML format does not explicitly encode the temporal positions of events\nsuch as notes and rests. Hence the need for a parser that extracts the implicit information and\nstores it in an interoperable format.\nDespite being one of the most widespread score encoding formats, current score parsers (e.g.,\nCancino-Chacón et al., 2022; Cuthbert, 2010; Pugin et al., 2014), do not handle it without\nfirst performing a lossy conversion to the musicXML format1. The Python library ms3 fills this\ngap. It loads the XML tree of a MuseScore file into working memory, computes the temporal\npositions of all encoded elements, and transforms those requested by the user into DataFrames\n(Petersohn, 2021). The DataFrames can be used by other Python programs and scripts, or\nwritten to Tab-Separated Values (TSV) to enable processing with other software and facilitate\nversion control2. The most typical aspects that users extract from a score are tables containing\nnotes, measures (bars), metadata, and text labels, in particular those representing analytical\nannotations. Moreover, ms3 allows the user to transform scores by removing analytical labels\nafter their extraction or by (re-)inserting annotations from TSV files (whether previously\nextracted or generated from scratch). This functionality turns MuseScore into a convenient\nscore annotation tool enabling users to graphically insert into a score arbitrary textual labels,\n\n1For example, musicXML’s implicit encoding of temporal positions is limited to those where a note or rest\nevent occurs. When converting MuseScore XML to musicXML, all score elements occurring between two such\nevents are misplaced.\n2Version control is facilitated by the TSV files because, unlike the original XML source, they present score\ninformation with timestamps.",
+   "margin_text": "DOI: 10.21105/joss.05195\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Fabian-Robert Stöter\nReviewers:\n• @TGabor\n• @allorens\n\nSubmitted: 17 January 2023\nPublished: 14 August 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3447,
+   "char_end": 6697,
+   "text": "to then have ms3 extract them with their temporal positions for further analysis. It comes\nwith a command line interface that makes its data extraction, transformation, and validation\nfunctionalities accessible for productive everyday workflows.\nms3 has already been used for creating several datasets, namely version 2 of the Annotated\nBeethoven Corpus (Neuwirth et al., 2018), the Annotated Mozart Sonatas (Hentschel, Neuwirth,\net al., 2021), and an annotated corpus of 19th century piano music (Hentschel, Rammos, et\nal., in press). It has been successful in formatting training and validation data for a chord\ninference algorithm and for inserting its analytical outputs into the respective scores (Mcleod\n& Rohrmeier, 2021). Moreover, the library is at the heart of a semi-automated annotation\nworkflow running on GitHub (Hentschel, Moss, et al., 2021) and a dependency on the music\ncorpus analysis library DiMCAT (Hentschel, McLeod, et al., in press).\n\nAcknowledgements\nDevelopment of this software tool was supported by the Swiss National Science Foundation\nwithin the project “Distant Listening - The Development of Harmony over Three Centuries\n(1700-2000)” (Grant no. 182811). This project is being conducted at the Latour Chair in\nDigital and Cognitive Musicology, generously funded by Mr Claude Latour.\n\nReferences\nCancino-Chacón, C. E., Peter, S. D., Karystinaios, E., Foscarin, F., Grachten, M., & Widmer,\nG. (2022). Partitura: A python package for symbolic music processing. Proceedings of the\nMusic Encoding Conference (MEC2022).\nCuthbert, M. S. (2010). Music21: A Toolkit for Computer-Aided Musicology and Symbolic\nMusic Data. Proceedings of the 11th International Society for Music Information Retrieval\nConference, ISMIR, 637-642. ISBN: 978-90-393-5381-3\nHentschel, J., McLeod, A., Rammos, Y., & Rohrmeier, M. (in press). Introducing DiMCAT\nfor processing and analyzing notated music on a very large scale. Proceedings of the 24th\nInternational Society for Music Information Retrieval Conference, ISMIR.\nHentschel, J., Moss, F. C., Neuwirth, M., & Rohrmeier, M. A. (2021). A semi-automated\nworkflow paradigm for the distributed creation and curation of expert annotations. Proceedings of the 22nd International Society for Music Information Retrieval Conference,\nISMIR, 262-269. https://doi.org/10.5281/ZENODO.5624417\nHentschel, J., Neuwirth, M., & Rohrmeier, M. (2021). The Annotated Mozart Sonatas: Score,\nHarmony, and Cadence. Transactions of the International Society for Music Information\nRetrieval, 4(1), 67-80. https://doi.org/10.5334/tismir.63\nHentschel, J., Rammos, Y., Neuwirth, M., Moss, F. C., & Rohrmeier, M. (in press). An\nannotated corpus of tonal piano music from the long 19th century. Empirical Musicology\nReview.\nHoning, H. (2006). On the Growing Role of Observation, Formalization and Experimental\nMethod in Musicology. Empirical Musicology Review, 1(1), 2-6. https://doi.org/10.18061/\n1811/21901\nHuron, D. (1999). The New Empiricism: Systematic Musicology in a Postmodern Age (Music\nand Mind: Foundations of Cognitive Musicology No. 3). The 1999 Ernest Bloch Lecture.\nLondon, J. (2013). Building a Representative Corpus of Classical Music. Music Perception,\n31(1), 68-90. https://doi.org/10.1525/mp.2013.31.1.68",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6699,
+   "char_end": 8760,
+   "text": "Mcleod, A., & Rohrmeier, M. A. (2021). A modular system for the harmonic analysis of\nmusical scores using a large vocabulary. Proceedings of the 22nd International Society\nfor Music Information Retrieval Conference, ISMIR, 435-442. https://doi.org/10.5281/\nzenodo.5624433\nMoss, F. C. (2019). Transitions of Tonality: A Model-Based Corpus Study [PhD thesis, École\nPolytechnique Fédérale de Lausanne]. https://doi.org/10.5075/epfl-thesis-9808\nNeuwirth, M., Harasim, D., Moss, F. C., & Rohrmeier, M. (2018). The Annotated Beethoven\nCorpus (ABC): A Dataset of Harmonic Analyses of All Beethoven String Quartets. Frontiers\nin Digital Humanities, 5(July), 1-5. https://doi.org/10.3389/fdigh.2018.00016\nPetersohn, D. (2021). Dataframe Systems: Theory, Architecture, and Implementation [PhD\nthesis]. University of California.\nPugin, L., Zitellini, R., & Roland, P. (2014). Verovio: A Library for Engraving MEI Music\nNotation into SVG. Proceedings of the 15th International Society for Music Information\nRetrieval Conference, ISMIR, 107-112.\nRead, G. (1979). Music notation: A manual of modern practice (2d ed). Taplinger Pub. Co.\nISBN: 978-0-8008-5453-9\nRoss, T. (2001). The art of music engraving & processing. npc Imaging. ISBN: 978-0-9706231-\n1-9\nShanahan, D. (2022). What the history of computational musicology can tell us about the\nfuture of corpus studies. Future Directions of Music Cognition Virtual Speaker Series.\nhttps://doi.org/10.17605/OSF.IO/CB26R\nUrberg, M. (2017). Pasts and Futures of Digital Humanities in Musicology: Moving Towards\na “Bigger Tent.” Music Reference Services Quarterly, 20(3-4), 134-150. https://doi.org/\n10.1080/10588167.2017.1404301\nVolk, A., & Honingh, A. (2012). Mathematical and computational approaches to music:\nChallenges in an interdisciplinary enterprise. Journal of Mathematics and Music, 6(2),\n73-81. https://doi.org/10.1080/17459737.2012.704154\nWiggins, G. A. (2012). Music, mind and mathematics: Theory, reality and formality. Journal of\nMathematics and Music, 6(2), 111-123. https://doi.org/10.1080/17459737.2012.694710",
+   "margin_text": ""
+  }
+ ]
+}

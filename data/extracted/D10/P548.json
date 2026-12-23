@@ -1,0 +1,242 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P548",
+ "doi": "10.21105/jose.00372",
+ "title": "Statistics 101, 201, and 202: Three Shiny Apps for Teaching Probability Distributions, Inferential Statistics, and Simple Linear Regression",
+ "pdf_file": "data/pdfs/D10/10.21105.jose.00372.pdf",
+ "pdf_sha256": "47671ff8c3eb0ac7d689def421f18af5997d96c5f6fad4d7d05a13cd986141ba",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 335,
+   "doc_offset": 335,
+   "heading_end": 342,
+   "bbox": [
+    166.9,
+    291.1,
+    221.6,
+    304.6
+   ],
+   "section_end": 1753
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1753,
+   "doc_offset": 1753,
+   "heading_end": 1770,
+   "bbox": [
+    166.9,
+    532.7,
+    280.2,
+    546.2
+   ],
+   "section_end": 4444
+  },
+  {
+   "heading": "Description of the Apps",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1269,
+   "doc_offset": 4444,
+   "heading_end": 4467,
+   "bbox": [
+    166.9,
+    306.0,
+    307.4,
+    319.5
+   ],
+   "section_end": 4469
+  },
+  {
+   "heading": "Statistics 101: Probability Distributions",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1294,
+   "doc_offset": 4469,
+   "heading_end": 4510,
+   "bbox": [
+    166.9,
+    333.6,
+    361.8,
+    344.8
+   ],
+   "section_end": 6217
+  },
+  {
+   "heading": "Statistics 201: Confidence Intervals and Hypothesis Tests",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 3042,
+   "doc_offset": 6217,
+   "heading_end": 6274,
+   "bbox": [
+    166.9,
+    702.7,
+    451.8,
+    713.9
+   ],
+   "section_end": 8466
+  },
+  {
+   "heading": "Statistics 202: Simple Linear Regression",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1983,
+   "doc_offset": 8466,
+   "heading_end": 8506,
+   "bbox": [
+    166.9,
+    475.9,
+    365.9,
+    487.1
+   ],
+   "section_end": 10488
+  },
+  {
+   "heading": "Pedagogical Design",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 736,
+   "doc_offset": 10488,
+   "heading_end": 10506,
+   "bbox": [
+    166.9,
+    240.2,
+    281.7,
+    253.7
+   ],
+   "section_end": 12942
+  },
+  {
+   "heading": "Availability and Reproducibility",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 3190,
+   "doc_offset": 12942,
+   "heading_end": 12974,
+   "bbox": [
+    166.9,
+    649.2,
+    347.6,
+    662.7
+   ],
+   "section_end": 13494
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 179,
+   "doc_offset": 13494,
+   "heading_end": 13510,
+   "bbox": [
+    166.9,
+    144.6,
+    277.9,
+    158.1
+   ],
+   "section_end": 14285
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 970,
+   "doc_offset": 14285,
+   "heading_end": 14295,
+   "bbox": [
+    166.9,
+    314.4,
+    229.9,
+    327.9
+   ],
+   "section_end": 18103
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 3173,
+   "text": "Statistics 101, 201, and 202: Three Shiny Apps for\nTeaching Probability Distributions, Inferential Statistics,\nand Simple Linear Regression\nAntoine Soetewey 1\n\n1 Institute of Statistics, Biostatistics and Actuarial Sciences (ISBA) - Louvain Institute of Data Analysis and\nModeling (LIDAM), UCLouvain, B-1348 Louvain-la-Neuve, Belgium\n\nSummary\n\nStatistics 101, 201, and 202 are three open-source interactive web applications built with R\n(R Core Team, 2025) and Shiny (Chang et al., 2025) to support the teaching of introductory\nstatistics and probability. The apps are intended to help students carry out common\nstatistical computations (computing probabilities from standard probability distributions,\nconstructing confidence intervals, conducting hypothesis tests, and fitting simple linear\nregression models) without requiring prior knowledge of R or any other programming\nlanguage. Each app provides numerical results, plots rendered with ggplot2 (Wickham,\n2009), and inline mathematical derivations typeset with MathJax (Cervone, 2012), so that\ncomputation and statistical reasoning appear side by side in a single interface.\nThe suite was developed during the author’s doctoral research and teaching assistantship\nat UCLouvain, and the author continues to use it as an invited lecturer at UCLouvain\nand UNamur in courses on probability, inferential statistics, and linear regression. The\nthree apps are organised around a broad pedagogical progression: Statistics 101 introduces\nprobability distributions and their properties; Statistics 201 addresses confidence intervals\nand hypothesis tests; and Statistics 202 covers the simple linear model. All three apps are\nfreely accessible online and their source code is released under an MIT license.\n\nStatement of Need\nIntroductory statistics courses in economics, biostatistics, social sciences, and related\ndisciplines commonly ask students to evaluate probabilities, construct confidence intervals,\nperform hypothesis tests, and fit linear regression models. Working through these\ncomputations by hand can be time-consuming and error-prone, while doing so in R\npresupposes a level of programming familiarity that beginners may not yet have. Printed\nor online statistical tables can help with probability computations, but typically cover\nonly a limited number of distributions and offer no graphical feedback.\nSeveral existing tools partially address this gap. Calculators bundled with commercial\ntextbooks are often proprietary. General-purpose environments such as R, Python, or SPSS\nrequire students to write or adapt code. Dedicated interactive tools have been developed\nspecifically for statistics education: Cunningham’s Probability Playground (Cunningham,\n2023) provides a consistent interface for exploring 29 probability distributions and their\nrelationships; Seeing Theory (Devlin et al., 2018; Kunin et al., 2016) is a visual introduction\nspanning basic probability, inference, and regression; StatKey (Lock et al., 2014, 2025)\nsupports bootstrap and randomisation-based inference alongside theoretical distributions;\nand the Rossman/Chance Applet Collection (Chance et al., 2021) offers 28 applets covering",
+   "margin_text": "DOI: 10.21105/jose.00372\n\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 29 March 2026\nPublished: 15 December 2026\n\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3175,
+   "char_end": 6481,
+   "text": "data analysis, probability, and inference. General-purpose web calculators (for instance\nthose offered by Wolfram Alpha) tend to cover a more limited range of distributions and\ntypically do not display the underlying mathematical expressions alongside their results.\nShiny-based tools for teaching statistics have been explored in the literature (Doi et al.,\n2016; Soetewey et al., 2026), though these tend to focus on specific topics or workflows\nrather than covering the full introductory sequence in a single interface.\nThe Statistics 101/201/202 suite is an attempt to complement these resources in a\nfew ways. It brings together topics from a typical two-semester introductory statistics\nsequence (probability distributions, inference, and regression) within a single, consistent\ninterface. Each numerical result is shown alongside a dynamically updated plot and the\ncorresponding mathematical expression, with the aim of supporting statistical intuition\nalongside computation. The apps are fully open source, so other instructors are welcome\nto adopt, fork, or extend them. Their continued use across introductory and intermediate\nstatistics courses at UCLouvain and UNamur suggests they may be useful beyond the\ncontext in which they were originally developed.\n\nDescription of the Apps\n\nStatistics 101: Probability Distributions\nStatistics 101 (github.com/AntoineSoetewey/statistics-101) is designed to help students\ncompute probabilities from 18 probability distributions: Beta, Binomial, Cauchy, Chisquare, Exponential, Fisher, Gamma, Geometric (two parameterisations), Hypergeometric,\nLogistic, Log-Normal, Negative Binomial (two parameterisations), Normal, Poisson,\nStudent’s 𝑡, and Weibull. The app uses a single-page sidebar layout. Students select a\ndistribution from a drop-down menu, and the sidebar dynamically renders the appropriate\nparameter inputs using conditional panels.\nFor each distribution, the student specifies the type of probability to compute:\n• Lower tail: 𝑃(𝑋 ≤ 𝑥)\n• Upper tail: 𝑃(𝑋 > 𝑥)\n• Interval: 𝑃(𝑎 ≤ 𝑋 ≤ 𝑏)\nThe main panel displays three outputs:\n1. Solution: the probability statement in full mathematical notation rendered via\nMathJax, for example 𝑋 ∼ 𝒩(𝜇 = 0, 𝜎2 = 1) and 𝑃(𝑋 ≤ 1) = 0.8413, computed to\nfour decimal places using R’s built-in distribution functions (pbeta, pbinom, pnorm,\netc.).\n2. Plot: either a probability density function (PDF) or probability mass function (PMF)\nplot with the relevant region shaded, or a cumulative distribution function (CDF)\nplot with dashed reference lines and a highlighted point marking the cumulative\nprobability at the chosen value. Students can switch between the two views via a\ntoggle displayed above the plot. Both plot types are rendered using ggplot2 graphics\nand displayed with a loading spinner via shinycssloaders (Attali & Sali, 2024).\n3. Details: the PDF or PMF in display-style mathematical notation, followed by the\nexpectation 𝐸(𝑋), standard deviation 𝑆𝐷(𝑋), and variance 𝑉 𝑎𝑟(𝑋), all evaluated\nnumerically at the current parameter values.\n\nStatistics 201: Confidence Intervals and Hypothesis Tests\nStatistics 201 (github.com/AntoineSoetewey/statistics-201) is intended to support the\nteaching of confidence intervals and hypothesis tests across seven inference settings,\nselectable from a drop-down menu:",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6483,
+   "char_end": 9750,
+   "text": "• One mean: 𝑧-test (population variance 𝜎2 known) or one-sample 𝑡-test (𝜎2 unknown)\n• Two means, independent samples: 𝑧-test or two-sample 𝑡-test with either equal\n(𝜎2 1 = 𝜎2) 2 or unequal (𝜎2 1 ≠ 𝜎2) 2 variances (Welch’s correction)\n• Two means, paired samples: paired 𝑡-test or 𝑧-test on the differences 𝐷 𝑖 = 𝑋 1𝑖 − 𝑋 2𝑖\n• One proportion: one-sample 𝑧-test\n• Two proportions: two-sample 𝑧-test with an option to use a pooled standard error\n• One variance: 𝜒2 test, using EnvStats::varTest() (Millard, 2013) for raw data and\na custom helper function for summary statistics (𝑛 and 𝑠2)\n• Two variances: 𝐹-test, using var.test() from base R\nFor all mean and variance settings, students may provide either raw data (commaseparated values pasted into a text field) or summary statistics (𝑛, 𝑥,̄ 𝑠2, etc.) directly.\nThe significance level 𝛼 is controlled via a slider (range 0.01 to 0.20, default 0.05). The\nparameter value under the null hypothesis 𝐻 0 and the direction of the alternative hypothesis\n(two-sided, greater, or less) are set in the sidebar.\nFor each procedure, the main panel displays a structured four-step output:\n1. Data: the entered observations (if raw data were provided) together with the relevant\nsummary statistics (𝑛, 𝑥,̄ 𝑠, etc.), typeset in MathJax.\n2. Confidence interval: the interval √ formula with all quantities substituted numerically,\nfor example 𝑥̄ ± (𝑡 𝛼/2, 𝑛−1 × 𝑠/ 𝑛) = [ℓ; 𝑢], in the appropriate one- or two-sided\nform.\n3. Hypothesis test: a numbered four-step procedure consisting of (1) the statement\nof 𝐻 0 and 𝐻 1 , (2) the test statistic formula evaluated numerically, (3) the critical\nvalue(s), and (4) the reject or do-not-reject conclusion.\n4. Interpretation: a plain-language conclusion at the chosen significance level, including\nthe 𝑝-value.\nBelow the text output, a ggplot2 plot shows the relevant sampling distribution (𝑡, 𝒩(0, 1),\n𝜒2, or 𝐹) with the rejection region shaded and the observed test statistic marked by a\nvertical line.\n\nStatistics 202: Simple Linear Regression\nStatistics 202 (github.com/AntoineSoetewey/statistics-202) is designed to help students fit\na simple linear regression model 𝑦 = 𝛽 0 + 𝛽 1 𝑥 + 𝜀 to data entered directly in the browser.\nThe app accepts comma-separated numeric values for the predictor 𝑥 and the response 𝑦,\nand checks that the two vectors are of equal length and that 𝑥 contains more than one\ndistinct value. The fitted model is computed via lm() in R.\nThe main panel presents the following sequence of outputs:\n1. Data table: an interactive DT (Xie et al., 2025) table of the entered observations,\nwith export buttons (copy, CSV, Excel, PDF, print).\n2. Summary statistics: sample means 𝑥,̄ 𝑦,̄ and sample size 𝑛.\n3. Step-by-step derivation: the OLS estimator 𝛽̂ 1 computed via the formula\n(∑𝑛 𝑥 𝑖 𝑦 𝑖 ) − 𝑛𝑥𝑦̄ ̄\n𝛽̂ =\n𝑖=1\n1\n∑𝑛 (𝑥 𝑖 − 𝑥)̄ 2\n𝑖=1\n\nfollowed by 𝛽̂ 0 = 𝑦̄ − 𝛽̂ 1 𝑥,̄ both rendered in MathJax and evaluated numerically on\nthe student’s own data (Fox, 2015).\n4. R output: the full summary(lm(...)) output, including coefficient estimates, standard\nerrors, 𝑡-statistics, 𝑝-values, and adjusted 𝑅2.\n5. Interactive regression plot: a scatter plot with the fitted line and an optional\nconfidence band, rendered with ggplot2 and made interactive via plotly (Sievert,\n2020).",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9752,
+   "char_end": 13313,
+   "text": "6. Interpretation: a plain-language reading of 𝛽̂ 0 and 𝛽̂ 1 , adapted to the user-supplied\naxis labels and conditioned on whether each coefficient is significantly different from\nzero at the 5% level.\n7. Assumption diagnostics: a collapsible panel containing the model-checking plots\nproduced by performance::check_model() (Lüdecke, Ben-Shachar, et al., 2021) and\ndrawn with see (Lüdecke, Patil, et al., 2021), covering the posterior predictive check,\nlinearity, homoscedasticity, influential observations, and normality of residuals.\n8. Downloadable report: an HTML report of the analysis, generated from an R\nMarkdown (Allaire et al., 2014; Xie et al., 2018, 2020) template, with an option to\ninclude or hide the underlying R code.\n\nPedagogical Design\n\nThe three apps share a common design orientation. The interface is kept relatively\nminimal so that attention can remain on the statistical content rather than on navigating\nthe software. No registration, installation, or command-line interaction is required;\nstudents open a URL and begin working straight away. Results are displayed at a level\nof mathematical abstraction close to what is used in lectures, with notation, formulas,\nand numerical output appearing together, so that the apps can serve as a complement to,\nrather than a replacement for, the conceptual material covered in class.\nThe step-by-step derivation in Statistics 202 was motivated by a difficulty that often arises\nin introductory regression courses: students may be able to write down a formula from a\nslide yet find it hard to connect it to the numerical output produced by R. Showing both\nthe symbolic formula and its numerical evaluation side by side, on the student’s own data,\nis one way of trying to make that connection more concrete. A related idea underpins the\nDetails panel in Statistics 101, which displays the PDF or PMF alongside the computed\nprobability, so that students can see how the shaded area in the plot corresponds to the\nanalytical expression.\nA comparable motivation applies to Statistics 201. Introductory statistics courses typically\ncover a large number of inference procedures, each with its own test statistic formula,\ndegrees of freedom, and critical value. Students often find it difficult to locate the relevant\nformula quickly when working through an exercise, particularly when the course material\nis spread across a lengthy syllabus or a large set of slides. By displaying the appropriate\nformula for each procedure alongside its numerical evaluation, Statistics 201 is intended\nto serve as a single reference point where students can find, read, and apply the correct\nexpression without having to search through their course materials.\nThe apps were originally developed in response to a practical difficulty observed during\nteaching-assistant sessions at UCLouvain, where students were spending a considerable\nshare of class time on the mechanics of looking up or computing probabilities and test\nstatistics, leaving relatively little time for interpretation and discussion. The hope was\nthat shifting some of that computational work to a transparent, easy-to-use tool might\nfree up more time for conceptual engagement.\n\nAvailability and Reproducibility\n\nAll three apps are hosted on Posit Connect Cloud and their source code is publicly available\non GitHub under an MIT license:\n• Statistics 101: live app | github.com/AntoineSoetewey/statistics-101\n• Statistics 201: live app | github.com/AntoineSoetewey/statistics-201\n• Statistics 202: live app | github.com/AntoineSoetewey/statistics-202",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13315,
+   "char_end": 16345,
+   "text": "Each app’s GitHub repository includes a README file with instructions on how to use\nthe app, the dependencies, instructions for local deployment, and a link to the live version.\n\nAcknowledgements\n\nThe author thanks Prof. Dominique Deprins and Prof. Eugen Pircalabelu for their\ncomments on previous versions of the apps. The author is grateful to his PhD supervisors,\nProf. Catherine Legrand and Prof. Michel Denuit, for their support and for allowing him\nto work on these apps during his doctoral studies at UCLouvain. The author also thanks\nthe students at UCLouvain, without whom these apps would not exist. Finally, the author\nthanks the editor and the reviewers for comments that have been very helpful in revising\na previous version of the present work.\nThe author used Claude (Anthropic) to obtain suggestions for English phrasing and to\nimprove clarity and readability during the writing process. All content was critically\nreviewed and finalised by the author.\n\nReferences\n\nAllaire, J. J., Xie, Y., Dervieux, C., McPherson, J., Luraschi, J., Ushey, K., Atkins, A.,\nWickham, H., Cheng, J., Chang, W., & Iannone, R. (2014). rmarkdown: Dynamic\ndocuments for R. In CRAN: Contributed Packages. The R Foundation. https://doi.\norg/10.32614/cran.package.rmarkdown\nAttali, D., & Sali, A. (2024). shinycssloaders: Add loading animations to a ’shiny’ output\nwhile it’s recalculating. https://doi.org/10.32614/CRAN.package.shinycssloaders\nCervone, D. (2012). MathJax: A platform for mathematics on the web. Notices of the\nAmerican Mathematical Society, 59(2), 312-316. https://doi.org/10.1090/noti794\nChance, B., Rossman, A., Garcia, F., & Lima, C. (2021). Rossman/Chance Applet\nCollection. https://www.rossmanchance.com/applets/\nChang, W., Cheng, J., Allaire, J. J., Sievert, C., Schloerke, B., Aden-Buie, G., Xie, Y.,\nAllen, J., McPherson, J., Dipert, A., & Borges, B. (2025). shiny: Web application\nframework for R. https://doi.org/10.32614/CRAN.package.shiny\nCunningham, A. (2023). Probability Playground: Exploring probability distributions\nthrough interaction. Proc. Joint Stat. Meetings (JSM), 1-14. https://doi.org/10.5281/\nzenodo.8410950\nDevlin, T. D., Guo, J., Kunin, D., & Xiang, D. (2018). Seeing Theory. Brown University.\nhttps://seeing-theory.brown.edu/doc/seeing-theory.pdf\nDoi, J., Potter, G., Wong, J., Alcaraz, I., & Chi, P. (2016). Web application teaching\ntools for statistics using R and Shiny. Technology Innovations in Statistics Education,\n9(1). https://doi.org/10.5070/t591027492\nFox, J. (2015). Applied regression analysis and generalized linear models (3rd ed.). SAGE\nPublications.\nKunin, D., Guo, J., Devlin, T. D., & Xiang, D. (2016). Seeing Theory: A visual introduction\nto probability and statistics. https://seeing-theory.brown.edu\nLock, R. H., Lock, P. F., Morgan, K. L., Lock, E. F., & Lock, D. F. (2014). StatKey:\nOnline tools for bootstrap intervals and randomization tests. https://www.lock5stat.\ncom/StatKey/\nLock, R. H., Lock, P. F., Morgan, K. L., Lock, E. F., & Lock, D. F. (2025). Statistics:",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 16347,
+   "char_end": 18103,
+   "text": "Unlocking the power of data (4th ed.). John Wiley & Sons.\nLüdecke, D., Ben-Shachar, M. S., Patil, I., Waggoner, P., & Makowski, D. (2021).\nperformance: An R package for assessment, comparison and testing of statistical models.\nJournal of Open Source Software, 6(60), 3139. https://doi.org/10.21105/joss.03139\nLüdecke, D., Patil, I., Ben-Shachar, M. S., Wiernik, B. M., Waggoner, P., & Makowski, D.\n(2021). see: An R package for visualizing statistical models. Journal of Open Source\nSoftware, 6(64), 3393. https://doi.org/10.21105/joss.03393\nMillard, S. P. (2013). EnvStats: An R package for environmental statistics. Springer New\nYork. https://doi.org/10.1007/978-1-4614-8456-1\nR Core Team. (2025). R: A language and environment for statistical computing. R\nFoundation for Statistical Computing. https://doi.org/10.32614/r.manuals\nSievert, C. (2020). Interactive web-based data visualization with R, plotly, and shiny.\nChapman and Hall/CRC. https://doi.org/10.1201/9780429447273\nSoetewey, A., Heuchenne, C., Claes, A., & Descampe, A. (2026). AssociationExplorer: A\nuser-friendly Shiny application for exploring associations and visual patterns. SoftwareX,\n33, 102483. https://doi.org/10.1016/j.softx.2025.102483\nWickham, H. (2009). ggplot2: Elegant graphics for data analysis. Springer New York.\nhttps://doi.org/10.1007/978-0-387-98141-3\nXie, Y., Allaire, J. J., & Grolemund, G. (2018). R Markdown: The definitive guide.\nChapman and Hall/CRC. https://doi.org/10.1201/9781138359444\nXie, Y., Cheng, J., Tan, X., & Aden-Buie, G. (2025). DT: A wrapper of the JavaScript\nlibrary ’DataTables’. https://doi.org/10.32614/CRAN.package.DT\nXie, Y., Dervieux, C., & Riederer, E. (2020). R Markdown cookbook. Chapman and\nHall/CRC. https://doi.org/10.1201/9781003097471",
+   "margin_text": ""
+  }
+ ]
+}

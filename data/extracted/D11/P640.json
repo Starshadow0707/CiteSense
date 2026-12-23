@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P640",
+ "doi": "10.21105/joss.04681",
+ "title": "PyCPD: Pure NumPy Implementation of the Coherent Point Drift Algorithm",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.04681.pdf",
+ "pdf_sha256": "45ed607318e88b0c895b39d955db185023566682193e6b755abd1918b7631352",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Background",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 225,
+   "doc_offset": 225,
+   "heading_end": 235,
+   "bbox": [
+    166.9,
+    268.5,
+    238.6,
+    282.4
+   ],
+   "section_end": 3475
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3475,
+   "heading_end": 3492,
+   "bbox": [
+    166.9,
+    102.0,
+    279.9,
+    115.9
+   ],
+   "section_end": 4234
+  },
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 759,
+   "doc_offset": 4234,
+   "heading_end": 4241,
+   "bbox": [
+    166.9,
+    253.9,
+    223.2,
+    267.8
+   ],
+   "section_end": 5780
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 412,
+   "doc_offset": 5780,
+   "heading_end": 5796,
+   "bbox": [
+    166.9,
+    180.2,
+    281.3,
+    194.1
+   ],
+   "section_end": 6442
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1074,
+   "doc_offset": 6442,
+   "heading_end": 6452,
+   "bbox": [
+    166.9,
+    373.9,
+    231.8,
+    387.8
+   ],
+   "section_end": 8206
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3473,
+   "text": "PyCPD: Pure NumPy Implementation of the Coherent\nPoint Drift Algorithm\nAnthony A. Gatti 1,2 and Siavash Khallaghi3¶\n1 Stanford University, USA 2 NeuralSeg Ltd., Canada 3 Independent Researcher, Canada ¶\nCorresponding author\n\nBackground\nPoint cloud registration is a common problem in many areas of computer science, particularly\ncomputer vision. Point clouds come from many types of data such as LIDAR commonly used\nfor self-driving vehicles, and other sorts of 3D scanners (e.g., structured light) are commonly\nused to map the surface of physical objects. Point clouds are also used to represent the surface\nof an anatomical structure extracted from a medical image. Point cloud registration finds a\ntransformation from one point cloud to another. Point cloud registration has use cases in\nmany fields from self-driving vehicles to medical imaging and virtual reality. Typically, point\ncloud registration is classified into rigid (only rotations or translations), affine (rigid + shearing\nand scaling) and non-rigid also called deformable registration (non-linear deformation).\nPoint cloud registration typically requires 2 point clouds. The first point cloud is the “fixed” or\n“target” point cloud and the second is the “moving” or “source” point cloud. We try to find\nthe transformation that will best align the moving (or source) point cloud with the fixed point\ncloud. One of the most well known rigid point cloud registration algorithms is the Iterative\nClosest Point (ICP) algorithm (Besl & McKay, 1992; Chen & Medioni, 1992). ICP is an\niterative algorithm where the following steps are iterated:\n(1) for every point on the moving point cloud find the closest point on the fixed point cloud\n(2) use a least squares approach to find the optimal transformation matrix (rotation, translation, scaling, shear) to align the point correspondences found in (1)\n(3) apply the transformation from (2) to the moving point cloud\nThese steps are repeated until the root mean squared point-to-point distances from (1)\nconverge.\nThe coherent point drift (CPD) algorithm was created by Myronenko and Song (Myronenko\n& Song, 2010) to overcome many of the limitations of ICP and other previous registration\nmethods (Besl & McKay, 1992; Chen & Medioni, 1992; Fitzgibbon, 2003; Rusinkiewicz &\nLevoy, 2001). Namely, these other methods did not necessarily generalize to dimensions greater\nthan 3 and they were prone to errors such as noise, outliers, or missing points. The CPD\nalgorithm is a probabilistic multidimensional algorithm that is robust and works for both rigid\nand non-rigid registration. In CPD the moving point cloud is modelled as a Gaussian Mixture\nModel (GMM) and the fixed point cloud is treated as observations from the GMM. The optimal\ntransformation parameters maximize the Maximum Likelihood / Maximum A Posteriori (MAP)\nestimation that the observed point cloud is drawn from the GMM. A key point of the CPD\nalgorithm is that it forces the points to move coherently by preserving topological structure.\nThe CPD algorithm is also an iterative algorithm that iterates between an expectation (E)\nstep and a maximization (M) step until convergence is achieved. The E-step estimates the\nposterior probability distributions of the GMM centroids (moving points) given the data (fixed\npoints) then the M-step updates the transformation to maximize the posterior probability that\nthe data belong to the GMM distributions. The E- and M-steps are iterated until convergence.",
+   "margin_text": "DOI: 10.21105/joss.04681\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Hugo Ledoux\nReviewers:\n• @zexinyang\n• @rickie95\n\nSubmitted: 14 July 2022\nPublished: 15 December 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3475,
+   "char_end": 5366,
+   "text": "Statement of need\nDue to the robustness and the broad array of uses for the CPD algorithm the original CPD\npaper has currently (March 2022) been referenced >2000 times. The CPD algorithm is\navailable in Matlab (The MathWorks Inc., n.d.) and an open-source C++ version has been\nimplemented (Gadomski, n.d.). However, to the best of our knowledge, no open-source python\nversion previously existed. In this paper we present a pure NumPy (Harris et al., 2020) version\nof the CPD algorithm to enable general use of CPD for the Python community. Furthermore,\nthe full implementation in NumPy makes the algorithm accessible for others to learn from.\nTo help in learning, a blog post that coincides with this library has previously been published\n(Khallaghi, 2017).\n\nSummary\nThe PyCPD package implements the CPD algorithm in NumPy. The library itself includes a\nmodule to implement the Expectation Maximization (EM) algorithm. Sub-modules inherit\nthe EM functionality and implement rigid, affine, and deformable registration using EM. CPD\nregistration using affine, rigid, and deformable methods all allow for the transformation learned\nfrom CPD to be applied to any point cloud. Thus, it is possible to learn the transformation\non a subset of the points and then apply it to the whole point cloud to reduce computation\ntime. Finally, the low-rank approximation for deformable registration that was described by\nMyronenko and Song (Myronenko & Song, 2010) was implemented. A low rank approximation\nof the Gaussian kernel is used to reduce computation time and has the added benefit of\nregularizing the non-rigid deformation.\n\nFigure 1: Visualization of the 3D rigid registration from the examples included in the library. Each panel\n\nrepresents a different iteration in the registration process. The Q parameter is the objective function that\nis optimized using the EM-algorithm during registration.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5368,
+   "char_end": 8206,
+   "text": "Examples of how to use the PyCPD algorithm are included in the package, Figure 1 displays\nthe visualization corresponding with a 3D rigid registration example. Examples are available\nfor 2D and 3D versions of all registration methods (rigid, affine, deformable). Examples of how\nto use the low-rank approximation as well as how to use a sub-set of the points for registration\nare also included in the examples.\n\nAcknowledgements\nWe acknowledge contributions from:\n• Alvin Wan for testing on Python 3.x.\n• Talley Lambert for pointing out that the moving point cloud should be immutable during\nregistration.\n• Matthew DiFranco for fixing the check for target point clouds.\n• normanius for pointing out that the contribution of uniform distribution was not being\nadded in the E-step.\n• Kai Zhang for finding a bug when transforming a point cloud using rigid registration\nparameters.\n• sandyhsia for finding a bug when updating the variance during deformable registration.\n• Arthur Porto for contributions to the community, both in the issues and adding a priors\noption to cpd\n\nReferences\n\nBesl, P. J., & McKay, N. D. (1992). A method for registration of 3-d shapes. IEEE Transactions\non Pattern Analysis and Machine Intelligence, 14(2), 239-256. https://doi.org/10.1109/\n34.121791\nChen, Y., & Medioni, G. (1992). Object modelling by registration of multiple range images.\nImage and Vision Computing, 10(3), 145-155. https://doi.org/10.1016/0262-8856(92)\n90066-C\nFitzgibbon, A. W. (2003). Robust registration of 2D and 3D point sets. Image and Vision\nComputing, 21(13), 1145-1153. https://doi.org/10.1016/j.imavis.2003.09.004\nGadomski, P. (n.d.). Gadomski/CPD: C++ implementation of the coherent point drift point\nset registration algorithm. https://github.com/gadomski/cpd\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau, D.,\nWieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Río, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nKhallaghi, S. (2017). PyCPD: Tutorial on the coherent point drift algorithm. http://siavashk.\ngithub.io/2017/05/14/coherent-point-drift/\nMyronenko, A., & Song, X. (2010). Point set registration: Coherent point drift. IEEE\nTransactions on Pattern Analysis and Machine Intelligence, 32(12), 2262-2275. https:\n//doi.org/10.1109/TPAMI.2010.46\nRusinkiewicz, S., & Levoy, M. (2001). Efficient variants of the ICP algorithm. Proceedings\nThird International Conference on 3-d Digital Imaging and Modeling, 145-152. https:\n//doi.org/10.1109/IM.2001.924423\nThe MathWorks inc. (version 9.5 (R2018b)). (n.d.). [Computer software]. https://www.\nmathworks.com/help/vision/ref/pcregistercpd.html",
+   "margin_text": ""
+  }
+ ]
+}

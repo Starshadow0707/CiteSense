@@ -1,0 +1,118 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P030",
+ "doi": "10.21105/joss.03605",
+ "title": "R-Opitools - An Opinion Analytical Tool for Big Digital Text Document (DTD)",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.03605.pdf",
+ "pdf_sha256": "e5cc71f6b3df1e3f54ed7c8f01724dda7f8131fd9dc6f12d2ac358378efd6885",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 187,
+   "doc_offset": 187,
+   "heading_end": 204,
+   "bbox": [
+    166.9,
+    264.9,
+    293.0,
+    279.2
+   ],
+   "section_end": 1435
+  },
+  {
+   "heading": "Implementation",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1435,
+   "doc_offset": 1435,
+   "heading_end": 1449,
+   "bbox": [
+    166.9,
+    488.6,
+    269.6,
+    502.9
+   ],
+   "section_end": 2453
+  },
+  {
+   "heading": "Key Functionalities",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2453,
+   "doc_offset": 2453,
+   "heading_end": 2472,
+   "bbox": [
+    166.9,
+    676.3,
+    292.2,
+    690.7
+   ],
+   "section_end": 3086
+  },
+  {
+   "heading": "Acknowledgment",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 241,
+   "doc_offset": 3086,
+   "heading_end": 3100,
+   "bbox": [
+    166.9,
+    160.5,
+    278.3,
+    174.8
+   ],
+   "section_end": 3302
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 457,
+   "doc_offset": 3302,
+   "heading_end": 3312,
+   "bbox": [
+    166.9,
+    253.0,
+    237.6,
+    267.4
+   ],
+   "section_end": 5097
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2843,
+   "text": "R-Opitools - An Opinion Analytical Tool for Big Digital\nText Document (DTD)\n\nMonsuru Adepeju1\n\n1 Crime and Well-being Big Data Centre, Manchester Metropolitan University, United Kingdom\n\nStatement of Need\n\nSince the year 2000, various computational intelligence techniques have been developed for\nanalyzing sentiments of users in the field of natural language processing (NLP). To date,\nthe majority of the techniques as deployed across various fields, including social sciences\n(Ansari et al., 2020; Nikolovska & Ekblom, 2020; Somasundaran & Wiebe, 2010) and market\nresearch (Al-Otaibi et al., 2018; Feldman et al., 2011), have focused largely on detecting\nsubjectivity, and/or extracting and classifying sentiments and opinions in a text document.\nBuilding on this existing work, the current paper advances an opinion impact analytical tool,\nnamed Opitools, that not only extracts inherent themes from within a digital text document\n(DTD), but also evaluates the extent to which a specified theme may have contributed to\nthe overall opinions expressed by the document. Based on this advancement, Opitools has\nwider applications in the aforementioned application fields. For example, in law enforcement,\nthe package can be deployed to understand factors (themes) that drive public perception of\npolice services (Adepeju & Jimoh, 2021); and in product marketing, to identify factors that\nunderlie customers satisfaction in a product.\n\nImplementation\n\nHaving extracted a set of thematic keywords from a digital text document, the goal is to\ncomputationally classify the sentiments expressed in each text record into positive, negative\nor a neutral sentiment, using a lexicon-based classification approach (Adepeju & Jimoh, 2021;\nNielsen, 2011). The resulting sentiment scores are combined in order to estimate the overall\nopinion score of the document. To assess the impacts of a selected theme (or a subject)\non the estimated opinion score, we simply ask the question; If expected opinion scores were\ngenerated under the null hypothesis, how likely would we be to find a score higher than\nthe estimated score?. The question is answered by employing a non-parametric randomization\ntesting strategy (Fisher, 1935; Good, 2006) which involves random re-assignment of sentiment\nlabels of the original text document to derive the expectation distribution, which is then\ncompared with the observed score to obtain the statistical significance of the impacts.\n\nKey Functionalities\n\nThe package contains text exploratory functions for extracting themes from a digital text\ndocument. In order to conduct impact analysis, a user can draw on a number of interrelated\nfunctions to compute the required measures, such as the observed opinion score, the expectation distribution, and the statistical significance of impacts. Whilst different types of opinion",
+   "margin_text": "DOI: 10.21105/joss.03605\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Andrew Stewart\nReviewers:\n• @cjbarrie\n• @justinchuntingho\n• @jaeyk\n\nSubmitted: 29 July 2021\nPublished: 31 August 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2845,
+   "char_end": 5097,
+   "text": "score functions are embedded in the package, there is also a provision that allows a user to\nintegrate his/her own pre-defined user score function. This feature is to further facilitate the\nuptake of the package in more application fields.\n\nAcknowledgment\n\nWe gratefully acknowledge the Economic and Social Research Council (ESRC), who funded\nthe Understanding Inequalities project (Grant Reference ES/P009301/1) through which this\nresearch was conducted.\n\nReferences\n\nAdepeju, M., & Jimoh, F. (2021). An analytical framework for measuring inequality in the\npublic opinions on policing - assessing the impacts of COVID-19 pandemic using twitter\ndata. Journal of Geographical Information System, 33, 122-147. https://doi.org/10.\n4236/jgis.2021.132008\nAl-Otaibi, S., Alnassar, A., Alshahrani, A., Al-Mubarak, A., & al., et. (2018). Customer\nsatisfaction measurement using sentiment analysis. International Journal of Advanced\nComputer Science and Applications, 9.\nAnsari, MZ., Aziz, M. B., Siddiqui, M. O., Mehra, H., & Singh, K. P. (2020). Analysis of\npolitical sentiment orientations on twitter. Procedia Computer Science, 167, 1821-1828.\nhttps://doi.org/10.1016/j.procs.2020.03.201\nFeldman, R., Rosenfeld, B., Bar-Haim, R., & Fresko, M. (2011). The stock sonar - sentiment analysis of stocks based on a hybrid approach. Proceedings of the Twenty-Third\nConference on Innovative Applications of Artificial Intelligence.\nFisher, R. A. (1935). The design of experiments. New York: Hafner.\nGood, P. (2006). Resampling methods. Birkhauser, 3rd Ed.\nNielsen, F. (2011). A new ANEW: Evaluation of a word list for sentiment analysis in microblogs. In Proc. ESWC-11, arXiv Preprint arXiv:1103.2903.\nNikolovska, S., M.and Johnson, & Ekblom, P. (2020). “Show this thread”: Policing, disruption and mobilisation through twitter. An analysis of UK law enforcement tweeting\npractices during the covid-19 pandemic. Crime Science, 9, 20. https://doi.org/10.1186/\ns40163-020-00129-2\nSomasundaran, S., & Wiebe, J. (2010). Recognizing stances in ideological online debates.\nIn D. Kurlander, M. Brown, & R. Rao (Eds.), CAAGET ’10: Proceedings of the NAACL\nHLT 2010 workshop on computational approaches to analysis and generation of emotion\nin text (pp. 116-124). ACM Press.",
+   "margin_text": ""
+  }
+ ]
+}

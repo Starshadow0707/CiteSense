@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P169",
+ "doi": "10.21105/joss.06424",
+ "title": "Kirstine.jl: A Julia Package for Bayesian Optimal Design of Experiments",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.06424.pdf",
+ "pdf_sha256": "e5d21ff7e3aba3df33b359a14698872a123a310e54d87438cc1414332ed261be",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 150,
+   "doc_offset": 150,
+   "heading_end": 157,
+   "bbox": [
+    166.9,
+    257.3,
+    223.2,
+    271.2
+   ],
+   "section_end": 961
+  },
+  {
+   "heading": "Mathematical Background",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 961,
+   "doc_offset": 961,
+   "heading_end": 984,
+   "bbox": [
+    166.9,
+    409.0,
+    326.8,
+    422.9
+   ],
+   "section_end": 3218
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 566,
+   "doc_offset": 3218,
+   "heading_end": 3235,
+   "bbox": [
+    166.9,
+    204.1,
+    283.6,
+    218.0
+   ],
+   "section_end": 5961
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3309,
+   "doc_offset": 5961,
+   "heading_end": 5976,
+   "bbox": [
+    166.9,
+    613.0,
+    274.6,
+    626.9
+   ],
+   "section_end": 6233
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3581,
+   "doc_offset": 6233,
+   "heading_end": 6243,
+   "bbox": [
+    166.9,
+    693.2,
+    231.8,
+    707.1
+   ],
+   "section_end": 8465
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2650,
+   "text": "Kirstine.jl: A Julia Package for Bayesian Optimal\nDesign of Experiments\nLudger Sandig 1\n\n1 Department of Statistics, TU Dortmund University, Germany\n\nSummary\nGood design of planned experiments increases the precision of parameter estimates. In a\ndose-response study, for example, the credible intervals for the response curve’s parameters are\nshorter when the dose levels have been chosen carefully. The general mathematical framework\nthat guides the choice of values and weights for the covariates in a regression model is called\noptimal design theory. In the special case of nonlinear regression models, a researcher must\nspecify prior knowledge about the model parameters. Accounting here for a full distribution of\nparameter values produces designs that are more robust than designs for a single best guess.\nTo help compute such designs efficiently for general nonlinear regression models, we propose\nthe Julia (Bezanson et al., 2017) package Kirstine.jl.\n\nMathematical Background\nConsider a nonlinear regression model with mean function 𝜇 ∶ 𝑋 ×Θ → ℝ𝑚, known covariance\nmatrix Σ, and compact design region 𝑋 ⊂ ℝ𝑑, where we want to design an experiment for\nestimating the unknown parameter 𝜃. In nonlinear optimal design theory (Fedorov & Leonov,\n2013), we represent the design by a probability measure 𝜉 on 𝑋. For every such design measure\nwe define the normalized information matrix\n\nM(𝜉, 𝜃) = ∫(D 𝜃 𝜇(𝑥, 𝜃))′Σ−1(D 𝜃 𝜇(𝑥, 𝜃)) 𝜉(d𝑥),\n\nwhere D 𝜃 𝜇 denotes the Jacobian matrix of 𝜇 with respect to 𝜃. To obtain, on average, small\nconfidence or posterior credible intervals, we aim to construct a design 𝜉∗ that maximizes\na functional 𝜙 of the normalized information matrix, with popular choices being the D- or\nA-criterion\n𝜙 D (M(𝜉, 𝜃)) = log det(M(𝜉, 𝜃)), 𝜙 A (M(𝜉, 𝜃)) = − tr(M(𝜉, 𝜃)−1).\nSince M(𝜉, 𝜃) still depends on the unknown 𝜃, we either plug in a best guess 𝜃 0 and obtain a\nlocally optimal design problem, or we try to find a Bayesian optimal design that maximizes\nthe average of 𝜙 with respect to a prior distribution with density 𝑝 ∶ Θ → [0, ∞) (Chaloner\n& Verdinelli, 1995). Having obtained a candidate design 𝜉∗, we then apply an equivalence\ntheorem from infinite-dimensional convex analysis to verify that the design 𝜉∗ is indeed optimal.\nThe setup above can be generalized to designs that are optimal for estimating a transformed\n𝑇(𝜃), or to models where Σ also depends on 𝑥.\nTo find a candidate design in practice, we must make three simplifications. We first have to\napproximate the prior expectation, since the integral is not tractable analytically. Monte-Carlo\n(MC) integration\n1 𝑆\n∫ 𝜙(M(𝜉, 𝜃)) 𝑝(𝜃) d𝜃 ≈\n∑ 𝜙(M(𝜉, 𝜃(𝑠)))\n\n𝑆 𝑠=1",
+   "margin_text": "DOI: 10.21105/joss.06424\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Jonny Saunders\nReviewers:\n• @harisorgn\n• @roualdes\n\nSubmitted: 08 January 2024\nPublished: 20 May 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2652,
+   "char_end": 6417,
+   "text": "is a versatile method for that because we can use it with any 𝑝 from which we can draw a\nsample 𝜃(1), … , 𝜃(𝑆), 𝑆 ∈ ℕ. Next, we reduce the search space from all probability measures\non 𝑋 to the subset of those that are discrete and have 𝐾 ∈ ℕ design points. The optimal 𝐾∗\nis usually not known beforehand, but as long as we do not enforce unique design points, we\nmay guess at a 𝐾 > 𝐾∗ and will still be able to find the solution. Finally, we have to choose\none of the many proposed algorithms (Ryan et al., 2015) for maximizing the objective function\nnumerically.\n\nStatement of Need\nCurrently, most open-source experimental design software is implemented in R. There is also\na Julia package that focuses on factorial design problems but does not address nonlinear\nregression. Among the R packages on CRAN, only four deal with nonlinear regression models,\nand all of them have to make a tradeoff between speed and flexibility. With MC integration,\nthousands of information matrices, each built from 𝐾 Jacobian matrices D 𝜃 𝜇, have to be\ncomputed for one evaluation of the objective function. In R, these matrix-valued functions are\na performance bottleneck since each call has to allocate new matrix objects. To avoid the\nmemory overhead, package authors can implement internals in C and pass around pointers\nto pre-allocated matrices. However, this requires the users to be proficient in C in order to\nsupply the Jacobian matrices of their models. Consequently, packages either just accept the\nslowdown (Masoudi et al., 2020), recommend using C++ (Overstall et al., 2020), or come with\na small set of models pre-specified (Bornkamp et al., 2023; Foracchia et al., 2004; Nyberg\net al., 2012). Hence a design package is needed where knowledge of only one language is\nrequired for efficiently implementing arbitrary nonlinear regression models.\nKirstine.jl attempts to fill this gap in the design software ecosystem. The package achieves\nmodeling flexibility through Julia’s multiple dispatch mechanism, and performs matrix operations efficiently by passing object references to BLAS and LAPACK routines. It currently\nimplements the D- and A-criterion, vector-valued measurements, posterior transformations\nof 𝜃 via the Delta method, box-shaped design regions of arbitrary dimension, particle swarm\noptimization (Kennedy & Eberhart, 1995), and a variant of Fedorov’s coordinate exchange\nalgorithm (Yang et al., 2013). Plotting functions for checking the equivalence theorem are\nalso provided. Locally optimal design is supported implicitly. Since user-defined Julia code\ndoes not inherently incur performance penalties, specific regression models are not supplied.\nInstead, users should first define subtypes of NonlinearRegression, Covariate, Parameter,\nand CovariateParameterization, and then add methods for a few functions that dispatch on\nthem. Optionally, one of Julia’s automatic differentiation packages can be used. Kirstine.jl\nhas a modular and readable code base, which enables users to extend the package’s functionality with drop-in replacements for new criteria, design regions, or even custom optimization\nalgorithms. Thanks to multiple dispatch, no changes are required in the package internals.\nThis way, Kirstine.jl provides an additional level of flexibility without sacrificing efficiency.\n\nAcknowledgments\nThis work has been supported by the Research Training Group Biostatistical Methods for\nHigh-Dimensional Data in Toxicology (RTG 2624, Project P2), funded by the Deutsche\nForschungsgemeinschaft (DFG, German Research Foundation - Project Number 427806116).\n\nReferences\n\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A fresh approach to\nnumerical computing. SIAM Review, 59(1), 65-98. https://doi.org/10.1137/141000671",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6419,
+   "char_end": 8465,
+   "text": "Bornkamp, B., Pinheiro, J., Bretz, F., & Sandig, L. (2023). DoseFinding: Planning and\nanalyzing dose finding experiments. https://CRAN.R-project.org/package=DoseFinding\nChaloner, K., & Verdinelli, I. (1995). Bayesian experimental design: A review. Statistical\nScience, 10(3), 273-304. https://doi.org/10.1214/ss/1177009939\nFedorov, V. V., & Leonov, S. L. (2013). Optimal design for nonlinear response models. CRC\nPress. https://doi.org/10.1201/b15054\nForacchia, M., Hooker, A. C., Vicini, P., & Ruggeri, A. (2004). POPED, a software for optimal\nexperiment design in population kinetics. Computer Methods and Programs in Biomedicine,\n74. https://doi.org/10.1016/s0169-2607(03)00073-7\nKennedy, J., & Eberhart, R. (1995). Particle swarm optimization. Proceedings of ICNN’95\n- International Conference on Neural Networks, 4, 1942-1948. https://doi.org/10.1109/\nicnn.1995.488968\nMasoudi, E., Holling, H., & Wong, W. K. (2020). ICAOD: Optimal designs for nonlinear\nstatistical models by imperialist competitive algorithm (ICA). https://CRAN.R-project.org/\npackage=ICAOD\nNyberg, J., Ueckert, S., Stroemberg, E. A., Hennig, S., Karlsson, M. O., & Hooker, A. C.\n(2012). PopED: An extended, parallelized, nonlinear mixed effects models optimal design\ntool. Computer Methods and Programs in Biomedicine, 108. https://doi.org/10.1016/j.\ncmpb.2012.05.005\nOverstall, A. M., Woods, D. C., & Adamou, M. (2020). acebayes: An R package for Bayesian\noptimal design of experiments via approximate coordinate exchange. Journal of Statistical\nSoftware, 95(13), 1-33. https://doi.org/10.18637/jss.v095.i13\nRyan, E. G., Drovandi, C. C., McGree, J. M., & Pettitt, A. N. (2015). A review of modern\ncomputational algorithms for Bayesian optimal design. International Statistical Review,\n84(1), 128-154. https://doi.org/10.1111/insr.12107\nYang, M., Biedermann, S., & Tang, E. (2013). On optimal designs for nonlinear models: A\ngeneral and efficient algorithm. Journal of the American Statistical Association, 108(504),\n1411-1420. https://doi.org/10.1080/01621459.2013.806268",
+   "margin_text": ""
+  }
+ ]
+}

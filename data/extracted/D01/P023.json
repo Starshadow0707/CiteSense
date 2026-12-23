@@ -1,0 +1,231 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P023",
+ "doi": "10.21105/joss.02439",
+ "title": "htmldate: A Python package to extract publication dates from web pages",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.02439.pdf",
+ "pdf_sha256": "3202a886677d95d07f3221502f09071845c2c7bae2553aec616f1b55bc865ddb",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 133,
+   "doc_offset": 133,
+   "heading_end": 145,
+   "bbox": [
+    166.9,
+    258.8,
+    247.7,
+    273.1
+   ],
+   "section_end": 147
+  },
+  {
+   "heading": "Rationale",
+   "number": "",
+   "level": 3,
+   "page": 1,
+   "page_offset": 147,
+   "doc_offset": 147,
+   "heading_end": 156,
+   "bbox": [
+    166.9,
+    292.9,
+    209.6,
+    302.9
+   ],
+   "section_end": 1907
+  },
+  {
+   "heading": "Research context",
+   "number": "",
+   "level": 3,
+   "page": 1,
+   "page_offset": 1907,
+   "doc_offset": 1907,
+   "heading_end": 1923,
+   "bbox": [
+    166.9,
+    582.3,
+    245.1,
+    592.3
+   ],
+   "section_end": 3525
+  },
+  {
+   "heading": "Functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 511,
+   "doc_offset": 3525,
+   "heading_end": 3538,
+   "bbox": [
+    166.9,
+    196.3,
+    251.1,
+    210.7
+   ],
+   "section_end": 5479
+  },
+  {
+   "heading": "State of the art",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2465,
+   "doc_offset": 5479,
+   "heading_end": 5495,
+   "bbox": [
+    166.9,
+    633.1,
+    270.0,
+    647.5
+   ],
+   "section_end": 5993
+  },
+  {
+   "heading": "Alternatives",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5993,
+   "heading_end": 6005,
+   "bbox": [
+    166.9,
+    99.5,
+    232.1,
+    111.5
+   ],
+   "section_end": 7197
+  },
+  {
+   "heading": "Benchmark",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1204,
+   "doc_offset": 7197,
+   "heading_end": 7206,
+   "bbox": [
+    166.9,
+    407.0,
+    228.1,
+    419.0
+   ],
+   "section_end": 8515
+  },
+  {
+   "heading": "Results",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 8515,
+   "heading_end": 8522,
+   "bbox": [
+    166.9,
+    99.5,
+    206.1,
+    111.5
+   ],
+   "section_end": 10578
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 2063,
+   "doc_offset": 10578,
+   "heading_end": 10594,
+   "bbox": [
+    166.9,
+    601.4,
+    291.7,
+    615.7
+   ],
+   "section_end": 11223
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 11223,
+   "heading_end": 11233,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 14224
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3012,
+   "text": "htmldate: A Python package to extract publication dates\nfrom web pages\n\nAdrien Barbaresi1\n\n1 Berlin-Brandenburg Academy of Sciences\n\nIntroduction\n\nRationale\n\nMetadata extraction is part of data mining and knowledge extraction. Being able to better\nqualify content allows for insights based on descriptive or typological information (e.g., content type, authors, categories), better bandwidth control (e.g., by knowing when webpages\nhave been updated), or optimization of indexing (e.g., caches, language-based heuristics). It\nis useful for applications including database management, business intelligence, or data visualization. This particular effort is part of a methodological approach to derive information\nfrom web documents in order to build text databases for research, chiefly linguistics and natural language processing. Dates are critical components since they are relevant both from a\nphilological standpoint and in the context of information technology.\nAlthough text is ubiquitous on the Web, extracting information from web pages can prove\nto be difficult. Web documents come in different shapes and sizes mostly because of the\nwide variety of genres, platforms, and content management systems, and not least because\nof greatly diverse publication goals. In most cases, immediately accessible data on retrieved\nwebpages do not carry substantial or accurate information: neither the URL nor the server\nresponse provide a reliable way to date a web document, that is to find out when it has been\npublished or possibly modified. In that case it is necessary to fully parse the document or\napply robust scraping patterns on it. Improving extraction methods for web collections can\nhopefully allow for combining both the quantity resulting from broad web crawling and the\nquality obtained by accurately extracting text and metadata and by rejecting documents which\ndo not match certain criteria.\n\nResearch context\n\nFellow colleagues are working on a lexicographic information platform (Geyken et al., 2017) at\nthe language center of the Berlin-Brandenburg Academy of Sciences (dwds.de). The platform\nhosts and provides access to a series of metadata-enhanced web corpora (Barbaresi, 2016).\nInformation on publication and modification dates is crucial to be able to make sense of\nlinguistic data, that is, in the case of lexicography to determine precisely when a given word\nwas used for the first time and how its use evolves through time.\nLarge “offline” web text collections are now standard among the research community in linguistics and natural language processing. The construction of such text corpora notably involves\n“crawling, downloading, ‘cleaning’ and de-duplicating the data, then linguistically annotating\nit and loading it into a corpus query tool” (Kilgarriff, 2007). Web crawling (Olston & Najork,\n2010) involves a significant number of design decisions and turning points in data processing,\nwithout which data and applications turn into a “Wild West” (Jo & Gebru, 2020). Researchers",
+   "margin_text": "DOI: 10.21105/joss.02439\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Daniel S. Katz\nReviewers:\n• @geoffbacon\n• @proycon\n\nSubmitted: 17 June 2020\nPublished: 30 July 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3014,
+   "char_end": 5991,
+   "text": "face a lack of information regarding the content, whose adequacy, focus, and quality are the\nobject of a post hoc evaluation (Baroni, Bernardini, Ferraresi, & Zanchetta, 2009). Comparably, web corpora (i.e., document collections) usually lack metadata gathered with or obtained\nfrom documents. Between opportunistic and restrained data collection (Barbaresi, 2015), a\nsignificant challenge lies in the ability to extract and pre-process web data to meet scientific\nexpectations with respect to corpus quality.\n\nFunctionality\n\nhtmldate finds original and updated publication dates of web pages using heuristics on HTML\ncode and linguistic patterns. It operates both within Python and from the command-line.\nURLs, HTML files, or HTML trees are given as input, and the library outputs a date string in\nthe desired format or None as the output is thouroughly verified in terms of plausibility and\nadequateness.\nThe package features a combination of tree traversal and text-based extraction, and the\nfollowing methods are used to date HTML documents:\n\n1. Markup in header: common patterns are used to identify relevant elements (e.g., link\nand meta elements) including Open Graph protocol attributes and a large number of\ncontent management systems idiosyncrasies\n\n2. HTML code: The whole document is then searched for structural markers: abbr and\ntime elements as well as a series of attributes (e.g. postmetadata)\n\n3. Bare HTML content: A series of heuristics is run on text and markup:\n\n• in fast mode the HTML page is cleaned and precise patterns are targeted\n• in extensive mode all potential dates are collected and a disambiguation algorithm determines the best one\n\nFinally, a date is returned if a valid cue could be found in the document, corresponding to\neither the last update or the original publishing statement (the default), which allows for\nswitching between original and updated dates. The output string defaults to ISO 8601 YMD\nformat.\nhtmldate is compatible with all recent versions of Python (currently 3.4 to 3.9). It is designed\nto be computationally efficient and used in production on millions of documents. All the\nsteps needed from web page download to HTML parsing, scraping, and text analysis are\nhandled, including batch processing. It is distributed under the GNU General Public License\nv3.0. Markup-based extraction is multilingual by nature, and text-based refinements for better\ncoverage currently support German, English and Turkish.\n\nState of the art\n\nDiverse extraction and scraping techniques are routinely used on web document collections\nby companies and research institutions alike. Content extraction mostly draws on Document\nObject Model (DOM) examination, that is, on considering a given HTML document as a tree\nstructure whose nodes represent parts of the document to be operated on. Less thorough and\nnot necessarily faster alternatives use superficial search patterns such as regular expressions in\norder to capture desirable excerpts.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5993,
+   "char_end": 8513,
+   "text": "Alternatives\n\nThere are comparable software solutions in Python. The following date extraction packages\nare open-source and work out-of-the-box:\n\n• articleDateExtractor detects, extracts, and normalizes the publication date of an\nonline article or blog post (Geva, 2018),\n• date_guesser extracts publication dates from a web pages along with an accuracy\nmeasure which is not tested here (Carroll & Valiukas, 2019),\n• goose3 can extract information for embedded content (Grangier, Barrus, & Sidorov,\n2019),\n• htmldate is the software package described here; it is designed to extract original and\nupdated publication dates of web pages (Barbaresi, 2019),\n• newspaper is mostly geared towards newspaper texts (Ou-Yang & Prezument, 2019),\n• news-please is a news crawler that extracts structured information (Hamborg,\nMeuschke, Breitinger, & Gipp, 2017),\n\nTwo alternative packages are not tested here but that also could be used:\n\n• datefinder (Koumjian, sudobangbang, & Senecal, 2020) features pattern-based date\nextraction for texts written in English,\n• if dates are nowhere to be found, using CarbonDate (Atkins, DarkAngelZT, & Nwala,\n2018) can be an option, however this is computationally expensive.\n\nBenchmark\n\nTest set\nThe experiments below are run on a collection of documents that are either typical for Internet\narticles (news outlets, blogs, including smaller ones) or non-standard and thus harder to\nprocess. They were selected from large collections of web pages in German. For the sake of\ncompleteness, a few documents in other languages were added (English, European languages,\nChinese, and Arabic).\n\nEvaluation\nThe evaluation script is available in the project repository: tests/comparison.py. The tests\ncan be reproduced by cloning the repository, installing all necessary packages and running the\nevaluation script with the data provided in the tests directory.\nOnly documents with dates that are clearly able to be determined are considered for this\nbenchmark. A given day is taken as unit of reference, meaning that results are converted to\n%Y-%m-%d format if necessary in order to make them comparable.\n\nTime\nThe execution time (best of 3 tests) cannot be easily compared in all cases as some solutions\nperform a whole series of operations which are irrelevant to this task.\n\nErrors\ngoose3’s output is not always meaningful and/or in a standardized format, so these cases\nwere discarded. news-please seems to have trouble with some encodings (e.g., in Chinese), in\nwhich case it leads to an exception.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8515,
+   "char_end": 11221,
+   "text": "Results\n\nThe results in Table 1 show that date extraction is not a completely solved task but one for\nwhich extractors have to resort to heuristics and guesses. The figures documenting recall and\naccuracy capture the real-world performance of the tools as the absence of a date output\nimpacts the result.\n\nTable 1: 225 web pages containing identifiable dates (as of 2020-07-29)\n\nPython Package\nPrecision\nRecall\nAccuracy\nF-Score\nTime\nnewspaper 0.2.8\n0.888\n0.407\n0.387\n0.558\n81.6\ngoose3 3.1.6\n0.887\n0.441\n0.418\n0.589\n15.5\ndate_guesser 2.1.4\n0.809\n0.553\n0.489\n0.657\n40.0\nnews-please 1.5.3\n0.823\n0.660\n0.578\n0.732\n69.6\narticleDateExtractor 0.20\n0.817\n0.635\n0.556\n0.714\n6.8\nhtmldate 0.7.0 (fast)\n0.903\n0.907\n0.827\n0.905\n2.4\nhtmldate[all] 0.7.0 (extensive)\n0.889\n1.000\n0.889\n0.941\n3.8\n\nPrecision describes if the dates given as output are correct: newspaper and goose3 fare\nwell precision-wise but they fail to extract dates in a large majority of cases (poor recall).\nThe difference in accuracy between date_guesser and newspaper is consistent with tests\ndescribed on the website of the former.\nIt turns out that htmldate performs better than the other solutions overall. It is also noticeably faster than the strictly comparable packages (articleDateExtractor and date_guess\ner). Despite being measured on a sample, the higher accuracy and faster processing time are\nhighly significant. Especially for smaller news outlets, websites, and blogs, as well as pages\nwritten in languages other than English (in this case mostly but not exclusively German),\nhtmldate greatly extends date extraction coverage without sacrificing precision.\n\nNote on the different versions:\n\n• htmldate[all] means that additional components are added for performance and\ncoverage. They can be installed with pip/pip3/pipenv htmldate[all] and result in\ndifferences with respect to accuracy (due to further linguistic analysis) and potentially\nspeed (faster date parsing).\n• The fast mode does not output as many dates (lower recall) but its guesses are more\noften correct (better precision).\n\nAcknowledgements\n\nThis work has been supported by the ZDL research project (Zentrum für digitale Lexikographie der deutschen Sprache, zdl.org). Thanks to Yannick Kozmus (evaluation), user evolutionoftheuniverse (patterns for Turkish) and further contributors for testing and working on\nthe package. Thanks to Daniel S. Katz, Geoff Bacon and Maarten van Gompel for reviewing\nthis JOSS submission.\nThe following Python modules have been of great help: lxml, ciso8601, and dateparser.\nA few patterns are derived from python-goose, metascraper, newspaper and articleDa\nteExtractor; this package extends their coverage and robustness significantly.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11223,
+   "char_end": 14224,
+   "text": "References\n\nAtkins, G., DarkAngelZT, & Nwala, A. et a. (2018). CarbonDate: Estimating the age of\nweb resources. GitHub repository. GitHub. Retrieved from https://github.com/oduwsdl/\nCarbonDate\nBarbaresi, A. (2015). Ad hoc and general-purpose corpus construction from web sources (PhD\nthesis). École Normale Supérieure de Lyon.\nBarbaresi, A. (2016). Efficient construction of metadata-enhanced web corpora. In P. Cook, S.\nEvert, R. Schäfer, & E. Stemle (Eds.), Proceedings of the 10th Web as Corpus Workshop\n(pp. 7-16). Association for Computational Linguistics. doi:10.18653/v1/w16-2602\nBarbaresi, A. (2019). Generic Web Content Extraction with Open-Source Software. In Proceedings of KONVENS 2019, Kaleidoscope Abstracts (pp. 267-268). GSCL.\nBaroni, M., Bernardini, S., Ferraresi, A., & Zanchetta, E. (2009). The WaCky Wide Web: a\ncollection of very large linguistically processed web-crawled corpora. Language Resources\nand Evaluation, 43(3), 209-226. doi:10.1007/s10579-009-9081-4\nCarroll, C. D., & Valiukas, L. et a. (2019). Date Guesser: A library to extract a publication\ndate from a web page, along with a measure of the accuracy. GitHub repository. GitHub.\nRetrieved from https://github.com/mitmedialab/date_guesser\nGeva, R. et a. (2018). articleDateExtractor: Automatically extracts and normalizes an online\narticle or blog post publication date. GitHub repository. GitHub. Retrieved from https:\n//github.com/Webhose/article-date-extractor\nGeyken, A., Barbaresi, A., Didakowski, J., Jurish, B., Wiegand, F., & Lemnitzer, L. (2017).\nDie Korpusplattform des ”Digitalen Wörterbuchs der deutschen Sprache” (DWDS).\nZeitschrift für germanistische Linguistik, 45(2), 327-344. doi:10.1515/zgl-2017-0017\nGrangier, X., Barrus, T., & Sidorov, I. et a. (2019). Goose3: A Python 3 compatible version\nof goose. GitHub repository. GitHub. Retrieved from https://github.com/goose3/goose3\nHamborg, F., Meuschke, N., Breitinger, C., & Gipp, B. (2017). news-please: A Generic News\nCrawler and Extractor. In M. Gaede, V. Trkulja, & V. Petra (Eds.), Proceedings of the\n15th International Symposium of Information Science (pp. 218-223). Berlin.\nJo, E. S., & Gebru, T. (2020). Lessons from Archives: Strategies for Collecting Sociocultural Data in Machine Learning. In Proceedings of the 2020 Conference on Fairness,\nAccountability, and Transparency (pp. 306-316).\nKilgarriff, A. (2007). Googleology is bad science. Computational Linguistics, 33(1), 147-151.\ndoi:10.1162/coli.2007.33.1.147\nKoumjian, A., sudobangbang, & Senecal, J. et a. (2020). datefinder: Find dates inside text\nusing Python and get back datetime objects. GitHub repository. GitHub. Retrieved from\nhttps://github.com/akoumjian/datefinder\nOlston, C., & Najork, M. (2010). Web Crawling. Foundations and Trends in Information\nRetrieval, 4(3), 175-246.\nOu-Yang, L., & Prezument, Y. et a. (2019). Newspaper: News, full-text, and article metadata\nextraction in Python 3. GitHub repository. GitHub. Retrieved from https://github.com/\ncodelucas/newspaper",
+   "margin_text": ""
+  }
+ ]
+}

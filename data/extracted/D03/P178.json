@@ -1,0 +1,151 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P178",
+ "doi": "10.21105/joss.09415",
+ "title": "torch_blue: A Flexible Python Package for Bayesian Neural Networks in PyTorch",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.09415.pdf",
+ "pdf_sha256": "7c0857332164a7a2df9e4f6bd4eb4acc19d74d0d0eb951bfac2b4fd84eed6dd4",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 317,
+   "doc_offset": 317,
+   "heading_end": 324,
+   "bbox": [
+    166.9,
+    285.3,
+    223.2,
+    299.2
+   ],
+   "section_end": 1701
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1701,
+   "doc_offset": 1701,
+   "heading_end": 1718,
+   "bbox": [
+    166.9,
+    533.0,
+    279.9,
+    547.0
+   ],
+   "section_end": 4127
+  },
+  {
+   "heading": "Core design and features",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 268,
+   "doc_offset": 4127,
+   "heading_end": 4151,
+   "bbox": [
+    166.9,
+    156.3,
+    316.9,
+    170.2
+   ],
+   "section_end": 7990
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1745,
+   "doc_offset": 7990,
+   "heading_end": 8006,
+   "bbox": [
+    166.9,
+    687.8,
+    281.3,
+    701.7
+   ],
+   "section_end": 8482
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 124,
+   "doc_offset": 8482,
+   "heading_end": 8492,
+   "bbox": [
+    166.9,
+    144.3,
+    231.8,
+    158.2
+   ],
+   "section_end": 10463
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2948,
+   "text": "torch_blue: A Flexible Python Package for Bayesian\nNeural Networks in PyTorch\nArvid Weyrauch 1, Lars H. Heyen 1, Juan Pedro Gutiérrez Hermosillo\nMuriedas 1, Pei-Hsuan Hsia 1, Asena Karolin Özdemir 1, Achim\nStreit 1, Markus Götz 1,2, and Charlotte Debus 1\n\n1 Karlsruhe Institute of Technology, Germany\n2 Helmholtz AI\n\nSummary\n\nBayesian Neural Networks (BNN) integrate uncertainty quantification in all steps of the training\nand prediction process, thereby enabling better-informed decisions (Arbel et al., 2023). Among\nthe different approaches to implementing BNNs, Variational Inference (VI) (Hoffman et al.,\n2013) specifically strikes a balance between the ability to consider a large variety of distributions\nwhile maintaining low enough compute requirements to allow scaling to larger models.\nHowever, setting up and training BNNs is quite complicated, and existing libraries all either\nlack flexibility, lack scalability, or tackle Bayesian computation in general, adding even more\ncomplexity and therefore a huge barrier to entry. Moreover, no existing framework directly\nsupports straightforward BNN model prototyping by offering pre-programmed Bayesian network\nlayer types, similar to PyTorch’s nn module. This forces any BNNs to be implemented from\nscratch, which can be challenging even for non-Bayesian networks.\ntorch_blue addresses this by providing an interface that is almost identical to the widely\nused PyTorch (Ansel et al., 2024) for basic use, providing a low barrier to entry, as well as\nan advanced interface designed for exploration and research. Overall, this allows users to set\nup models and even custom layers without worrying about the Bayesian intricacies under the\nhood.\n\nStatement of need\nTo represent uncertainty, BNNs do not consider their weights as point values, but random\nvariables, i.e., distributions. The optimization goal becomes adapting the weight distributions\nto minimize their distance to the true distribution. This requires two assumptions. For one, the\ndistance between distributions needs to be defined, for which the Kullback-Leibler divergence\n(Kullback & Leibler, 1951) is typically used. Secondly, optimizing an object as complex as a\ndistribution is a non-trivial task. To overcome this, VI specifies a parametrized distribution\nand optimizes its parameters. Thus, the Kullback-Leibler criterion can be simplified to the\nELBO (Evidence Lower BOund) loss (Jordan et al., 1999):\n\nELBO = 𝔼 𝑊∼𝑞 [⏟lo⏟g⏟𝑝(⏟𝑌 |𝑋⏟,⏟𝑊⏟) − (⏟lo⏟g⏟𝑞(⏟𝑊⏟|𝜆⏟) −⏟lo⏟g 𝑝⏟(⏟𝑊⏟))] ,\nData fitting\nPrior matching\n\nwhere (𝑋, 𝑌 ) are the training inputs and labels, 𝑊 the network weights, 𝑞 the variational\ndistribution and 𝜆 its current best fit parameters.\nWhile interest in uncertainty quantification and BNNs has been growing, support for users\nwith little to no experience in Bayesian statistics is still limited. Probabilistic programming\nlanguages, such as Pyro (Bingham et al., 2019) and Stan (Stan Development Team, 2025),",
+   "margin_text": "DOI: 10.21105/joss.09415\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Tristan Miller\nReviewers:\n• @Bobby-Huggins\n• @arnauqb\n• @JSchmie\n\nSubmitted: 08 September 2025\nPublished: 23 January 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2950,
+   "char_end": 3857,
+   "text": "are very powerful and versatile, allowing the implementation of many approaches beyond VI.\nHowever, their interfaces are structured around Bayesian concepts - like plate notation - which\nwill be unfamiliar to many primary machine learning users.\n\nFigure 1: Code example of a three-layer Bayesian MLP with cross-entropy loss in torch_blue. The\nhighlight colors relate user-facing components to their position in Figure 2.\n\nFigure 2: Design graph of torch_blue. Colored highlights correspond to their practical applications in\nthe code example (Figure 1).\n\ntorch_blue sacrifices this extreme flexibility to allow nearly fully automatic VI with\nreparametrization (Bayes by Backprop) (Blundell et al., 2015). The ability to use multiple\nindependent sampling dimensions is removed, which allows for fully automating a single\nsampling dimension in the outermost instance of the new base class VIModule. To control",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3859,
+   "char_end": 6243,
+   "text": "the number of samples this module also captures the optional keyword argument samples.\nThe log likelihoods typically needed for loss calculation are automatically calculated whenever\nweights are sampled, aggregated, and returned once again by the outermost VIModule.\n\nCore design and features\ntorch_blue is designed around two core aims:\n1. Ease of use, even for users with little to no experience with Bayesian statistics\n2. Flexibility and extensibility as required for research and exploration\nWhile ease of use influences all design decisions, it features most prominently in the PyTorchlike interface. While currently only the most common layer types provided by PyTorch are\nsupported, corresponding Bayesian layers follow an analogous naming pattern and accept the\nsame arguments as their PyTorch version. Additionally, while there are minor differences, the\nprocess of implementing custom layers is also very similar to PyTorch. To illustrate this Figures\n1 and 2 show an application example and internal interactions of torch_blue with the colors\nconnecting the abstract and applied components.\nThe additional arguments required to modify the Bayesian aspects of the layers are collected\non a common group of keyword arguments called VIkwargs. The default settings use mean\nfield Gaussian variational inference with a Gaussian prior, allowing beginner users to implement\nsimple, unoptimized models without worrying about Bayesian settings.\nAn overview of the currently supported user-facing components is given in Figure 3. While\nmodular priors and predictive distributions are quite common even for packages with simpler\ninterfaces, flexible variational distributions are much more challenging and are often restricted\nto mean-field Gaussian. This is likely due to the fact that a generic variational distribution\nmight require any number of different parameters, and the number and shape of weight\nmatrices can only be determined with knowledge of the specific combination of layer and\nvariational distribution. This is overcome in torch_blue by having the layer provide the names\nand shapes of the required random variables (e.g., mean and bias) and dynamically creating\nthe associated class attributes during initialization, when the variational distribution is known.\nThe modules also provide methods to sample from the variational distribution and access its\nparameters.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6245,
+   "char_end": 8356,
+   "text": "Figure 3: Overview of the major components of torch_blue and corresponding non-Bayesian components\nof PyTorch.\n\nAnother challenge is introduced by the prior term of the ELBO loss. It can only be calculated\nanalytically for a very limited set of priors and variational distributions. However, like the rest\nof the ELBO it can be estimated from the log probability of the sampled weights under these\ntwo distributions. Therefore, torch_blue provides the option to return these as part of the\nforward pass in the form of a Tensor containing an additional log_probs attribute similar to\ngradient tracking. As a result, the only requirement on custom distributions is that there needs\nto be a method to differentiably sample from a variational distribution and, for both priors and\nvariational distributions, a method to compute the log probability of a given sample.\nFinally, in the age of large neural networks, scalability and efficiency are always a concern.\nWhile BNNs are not currently scaled to very large models and this is not a primary target\nof torch_blue, it is kept in mind wherever possible. A core feature for this purpose is GPU\ncompatibility, which comes with the challenge of various backends and device types. We\naddress this by performing all core operations, in particular the layer forward passes, with\nthe methods from torch.nn.functional. This outsources backend maintenance to a large,\ncommunity-supported library.\nAnother efficiency optimization is the automatic vectorization of the sampling process.\ntorch_blue adds an additional wrapper around the forward pass, which catches the optional\nsamples argument, creates the specified number of samples (default: 10), and vectorizes the\nforward pass via PyTorchs vmap method.\n\nAcknowledgements\nThis work is supported by the German Federal Ministry of Research, Technology and Space\nunder the 01IS22068 - EQUIPE grant. The authors gratefully acknowledge the computing time\nmade available to them through the HAICORE@KIT partition and on the high-performance\ncomputer HoreKa at the NHR Center KIT. This center is jointly supported by the Federal",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8358,
+   "char_end": 10463,
+   "text": "Ministry of Education and Research and the state governments participating in the NHR\n(www.nhr-verein.de/en/our-partners).\n\nReferences\nAnsel, J., Yang, E., He, H., Gimelshein, N., Jain, A., Voznesensky, M., Bao, B., Bell, P.,\nBerard, D., Burovski, E., Chauhan, G., Chourdia, A., Constable, W., Desmaison, A., DeVito,\nZ., Ellison, E., Feng, W., Gong, J., Gschwind, M., … Chintala, S. (2024). PyTorch 2:\nFaster machine learning through dynamic Python bytecode transformation and graph\ncompilation. Proceedings of the 29th ACM International Conference on Architectural\nSupport for Programming Languages and Operating Systems, Volume 2, 929-947. https:\n//doi.org/10.1145/3620665.3640366\nArbel, J., Pitas, K., Vladimirova, M., & Fortuin, V. (2023). A primer on Bayesian neural\nnetworks: Review and debates. arXiv Preprint arXiv:2309.16314. https://doi.org/10.\n48550/arXiv.2309.16314\nBingham, E., Chen, J. P., Jankowiak, M., Obermeyer, F., Pradhan, N., Karaletsos, T.,\nSingh, R., Szerlip, P. A., Horsfall, P., & Goodman, N. D. (2019). Pyro: Deep universal\nprobabilistic programming. Journal of Machine Learning Research, 20(28), 28:1-28:6.\nhttp://jmlr.org/papers/v20/18-403.html\nBlundell, C., Cornebise, J., Kavukcuoglu, K., & Wierstra, D. (2015). Weight uncertainty\nin neural network. In F. Bach & D. Blei (Eds.), Proceedings of the 32nd international\nconference on machine learning (Vol. 37, pp. 1613-1622). PMLR. https://proceedings.\nmlr.press/v37/blundell15.html\nHoffman, M. D., Blei, D. M., Wang, C., & Paisley, J. (2013). Stochastic variational inference.\nJournal of Machine Learning Research, 14(4), 1303-1347. http://jmlr.org/papers/v14/\nhoffman13a.html\nJordan, M. I., Ghahramani, Z., Jaakkola, T. S., & Saul, L. K. (1999). An introduction to\nvariational methods for graphical models. Machine Learning, 37(2), 183-233. https:\n//doi.org/10.1023/A:1007665907178\nKullback, S., & Leibler, R. A. (1951). On information and sufficiency. The Annals of\nMathematical Statistics, 22(1), 79-86. https://doi.org/10.1214/aoms/1177729694\nStan Development Team. (2025). Stan reference manual, 2.37. https://mc-stan.org",
+   "margin_text": ""
+  }
+ ]
+}

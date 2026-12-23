@@ -1,0 +1,204 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P222",
+ "doi": "10.21105/joss.05972",
+ "title": "NBI: A library for Nystrom Boundary Integral calculations",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.05972.pdf",
+ "pdf_sha256": "58ab7ac5de4a5a9ab6f8b3da9d770f2cdd617360d42f9d7788dc83c39966809b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 143,
+   "doc_offset": 143,
+   "heading_end": 150,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 1188
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1188,
+   "doc_offset": 1188,
+   "heading_end": 1205,
+   "bbox": [
+    166.9,
+    445.2,
+    279.9,
+    459.1
+   ],
+   "section_end": 2948
+  },
+  {
+   "heading": "Mathematics",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2948,
+   "heading_end": 2959,
+   "bbox": [
+    166.9,
+    102.0,
+    245.3,
+    115.9
+   ],
+   "section_end": 3561
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 613,
+   "doc_offset": 3561,
+   "heading_end": 3569,
+   "bbox": [
+    166.9,
+    275.3,
+    218.1,
+    289.2
+   ],
+   "section_end": 4849
+  },
+  {
+   "heading": "Surface generation and representation",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1901,
+   "doc_offset": 4849,
+   "heading_end": 4886,
+   "bbox": [
+    166.9,
+    537.3,
+    358.1,
+    548.9
+   ],
+   "section_end": 5221
+  },
+  {
+   "heading": "Quadrature rules",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2273,
+   "doc_offset": 5221,
+   "heading_end": 5237,
+   "bbox": [
+    166.9,
+    619.5,
+    251.2,
+    631.1
+   ],
+   "section_end": 5902
+  },
+  {
+   "heading": "Solving problems",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5902,
+   "heading_end": 5918,
+   "bbox": [
+    166.9,
+    101.0,
+    251.7,
+    112.6
+   ],
+   "section_end": 6698
+  },
+  {
+   "heading": "Postprocessing and visualization",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 796,
+   "doc_offset": 6698,
+   "heading_end": 6730,
+   "bbox": [
+    166.9,
+    243.0,
+    327.7,
+    254.6
+   ],
+   "section_end": 7384
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 7384,
+   "heading_end": 7394,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 10224
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2946,
+   "text": "NBI: A library for Nystrom Boundary Integral\ncalculations\nMichael J. Carley 1\n\n1 Department of Mechanical Engineering, University of Bath, UK\n\nSummary\nBoundary integral methods are a popular approach to solving potential problems, in particular\nfor the Laplace and Helmholtz problems in such areas as fluid dynamics, acoustics, and\nelectromagnetism. They are a natural choice for the solution of problems in unbounded\ndomains, such as wave scattering, where the radiation boundary condition is automatically\nsatisfied by the nature of the formulation. The Nystrom method is one approach to the solution\nof boundary integral problems, which lends itself to acceleration using the Fast Multipole\nMethod (FMM). NBI is a library for the solution of boundary integral problems based on\nthe approach of Greengard et al. (2021) and the FMM methods of Gumerov & Duraiswami\n(Gumerov & Duraiswami, 2003, 2004, 2005, 2009). The code includes a number of executables\nwhich can be used to set up and solve problems on realistic geometries, with a number of\nexamples provided for testing of the solver. Results can be visualized using GMSH (Geuzaine\n& Remacle, 2009), a standard free meshing program.\n\nStatement of need\nA number of free boundary integral codes exist that can be used for problems of the type\nhandled by NBI (Betcke & Scroggs, 2021, for example; Kirkup, 2007), with different approaches\nto discretization and solution, ranging from collocation methods with direct solvers, suitable\nfor relatively small problems, to FMM-accelerated Galerkin techniques with iterative solvers,\nwhich can be used on large complex geometries. NBI implements recent work on high-order\nsolution of boundary integral problems (Greengard et al., 2021) in a form that can be used\nfor a range of engineering applications. The principal motivation is the solution of potential\nproblems in acoustics and aerodynamics. As well as the library proper, there are codes for\ndiscretization of general geometries supplied in a number of formats; matrix assembly and\nproblem solution; field evaluation; and post-processing and visualization of results. A built-in\nparser gives a flexible and intuitive means of evaluating boundary conditions, which are supplied\nas analytical expressions parsed and evaluated on the surface. This allows boundary conditions\nto be specified in a form that makes it easier to perform parametric studies by systematically\nmodifying internal variables.\nSimple geometries, such as spheres and ellipsoids, are implemented as internal functions. More\ngeneral shapes can be produced using standard GMSH inputs (Geuzaine & Remacle, 2009) or\nthe CST method of Kulfan (2010), which is implemented in an extended and more general\nform in the AGG library that is included with the NBI distribution. This allows the parametric\nspecification of forms that arise in aerodynamic applications, in a manner that is convenient\nfor optimisation and parametric studies.",
+   "margin_text": "DOI: 10.21105/joss.05972\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Vissarion Fisikopoulos\nReviewers:\n• @mscroggs\n• @bonh\n\nSubmitted: 12 September 2023\nPublished: 29 July 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2948,
+   "char_end": 5900,
+   "text": "Mathematics\nThe Laplace and Helmholtz potentials generated by a surface source distribution are given by\na boundary integral\n\n𝜕\n𝜕𝜙(y)\n𝜙(x) = ∫ 𝜙(y)\n𝐺(x, y) −\n𝐺(x, y) d𝑆(y),\n(1)\n𝑆\n𝜕𝑛\n𝜕𝑛\n\nwhere 𝐺(x, y) is the Green’s function for the problem. For points lying on the surface, the left\nhand side is replaced by 𝜙/2 and the equation is interpreted as a boundary integral equation\nto be solved subject to an appropriate boundary condition. By default, NBI implements a\nNeumann (surface normal derivative) boundary condition as that most appropriate to acoustic\nscattering and to potential problems in fluid dynamics.\n\nFeatures\nDetails of the problem setup and solution procedure are given in the code documentation, but\nthe basic steps are:\n• generation of a surface discretization;\n• assembly of the system matrices;\n• solution of the problem subject to a specified boundary condition; and\n• postprocessing, including evaluation of the potential field, and visualization.\nEach of these steps is carried out using an appropriate executable, and a full problem can be\nsolved using a Unix or Linux shell script that runs each step in turn.\nThe intention has been to develop an implementation of the main elements of Greengard et al.\n(2021) in a code that is relatively easy to use in applications. The principal differences that a\nuser will note between NBI and the reference implementation of the method of Greengard et al.\n(2021) are: the range of geometry formats supported, including the widely used GMSH standard,\nand an extension of Kulfan’s CST method for “aerodynamic’’ shapes (Kulfan, 2010); the use\nof the standard PETSc iterative solvers, with the option to select a solver at runtime; and the\nability to define boundary conditions using a built-in parser for mathematical expressions, or\npre-defined functions for the sources that arise in realistic problems, such as scattering of rotor\nnoise.\n\nSurface generation and representation\nSurfaces in NBI are represented as high-order triangular patches, interpolated using Koornwindwer orthogonal polynomials (Greengard et al., 2021). A number of surface generation\nmethods are provided (built-in basic geometries, parametric surfaces, GMSH geo files) allowing\nconsiderable flexibility in the workflow for real problems.\n\nQuadrature rules\nTwo main types of quadrature rule are used in NBI. Surface points are generated on each patch\nat the nodes of high order rules for triangles (Wandzura & Xiao, 2003; Xiao & Gimbutas, 2010).\nThese nodes are used, via the FMM, to evaluate the far-field interactions in the boundary\nintegrals. Near-field interactions are computed by subtracting the terms generated by the\nsurface sources and adding terms evaluated using adaptive quadrature and specialized rules for\nquadrature on triangles, pre-computed using methods for generalized Gaussian rules (Bremer\n& Gimbutas, 2013). These are hard-coded into the library and selected automatically during\nmatrix assembly.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5902,
+   "char_end": 7382,
+   "text": "Solving problems\nProblems in NBI are solved using iterative solvers with matrix-free evaluation of integrals. The\nevaluation uses a Fast Multipole Method (Gumerov & Duraiswami, 2003, 2004, 2005, 2009).\nA GMRES solver is built in and there is an optional interface to the PETSc library and its\nsolvers (Balay et al., 2023). Boundary conditions in NBI are specified using analytical formulae\nthat are parsed and evaluated at each surface node. This allows an intuitive definition of\nboundary conditions, where user-defined variables simplify parametric variation, and a range of\nbuilt-in functions for the most common boundary conditions are also available. These include\npoint sources for the Laplace and Helmholtz problems, and ring sources for the simulation of\nrotor acoustics in aeronautics.\n\nPostprocessing and visualization\n\nFigure 1: GMSH visualisation of output from sphere scattering example.\n\nFigure 1 shows the GMSH visualisation of the scattered field from a sphere subject to plane\nwave excitation, one of the test cases included in the package.\n\nFigure 2: GMSH visualisation of output from rotor noise example.\n\nFigure 2 shows the GMSH visualisation of the field scattered from an ellipsoid, subject to an\nincident field from a ring source, a simple model for scattering of rotor noise by a nacelle. In\nthis case, the boundary condition is defined using a built-in function in NBI, demonstrating its\napplication to realistic problems with complex boundary conditions.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7384,
+   "char_end": 10224,
+   "text": "References\nBalay, S., Abhyankar, S., Adams, M. F., Benson, S., Brown, J., Brune, P., Buschelman, K.,\nConstantinescu, E. M., Dalcin, L., Dener, A., Eijkhout, V., Faibussowitsch, J., Gropp, W.\nD., Hapla, V., Isaac, T., Jolivet, P., Karpeev, D., Kaushik, D., Knepley, M. G., … Zhang, J.\n(2023). PETSc Web page. https://petsc.org/\nBetcke, T., & Scroggs, M. W. (2021). Bempp-cl: A fast Python based just-in-time compiling\nboundary element library. Journal of Open Source Software, 6(59). https://doi.org/10.\n21105/joss.02879\nBremer, J., & Gimbutas, Z. (2013). On the numerical evaluation of the singular integrals of\nscattering theory. Journal of Computational Physics, 251, 327-343. https://doi.org/10.\n1016/j.jcp.2013.05.048\nGeuzaine, C., & Remacle, J.-F. (2009). Gmsh: A 3-D finite element mesh generator with\nbuilt-in pre- and post-processing facilities. International Journal for Numerical Methods in\nEngineering, 79(11), 1309-1331. https://doi.org/10.1002/nme.2579\nGreengard, L., O’Neil, M., Rachh, M., & Vico, F. (2021). Fast multipole methods for the\nevaluation of layer potentials with locally-corrected quadratures. Journal of Computational\nPhysics: X, 10, 100092. https://doi.org/10.1016/j.jcpx.2021.100092\nGumerov, N. A., & Duraiswami, R. (2003). Recursions for the computation of multipole\ntranslation and rotation coefficients for the 3-D Helmholtz equation. SIAM Journal on\nScientific Computing, 25(4), 1344-1381. https://doi.org/10.1137/S1064827501399705\nGumerov, N. A., & Duraiswami, R. (2004). Fast multipole methods for the Helmholtz equation\nin three dimensions. Elsevier. https://doi.org/10.1016/b978-0-08-044371-3.x5000-5\nGumerov, N. A., & Duraiswami, R. (2005). Comparison of the efficiency of translation operators\nused in the fast multipole method for the 3D Laplace equation (CSTR 4701, UMIACS\nTR-2005-09). University of Maryland.\nGumerov, N. A., & Duraiswami, R. (2009). A broadband fast multipole accelerated boundary\nelement method for the three dimensional Helmholtz equation. Journal of the Acoustical\nSociety of America, 125(1), 191-205. https://doi.org/10.1121/1.3021297\nKirkup, S. M. (2007). The boundary element method in acoustics. Integrated Sound Software.\nhttp://www.boundary-element-method.com\nKulfan, B. M. (2010). Recent extensions and applications of the “CST” universal parametric\ngeometry representation method. Aero, 114(1153), 157-176. https://doi.org/10.1017/\nS0001924000003614\nWandzura, S., & Xiao, H. (2003). Symmetric quadrature rules on a triangle. Computers and\nMathematics with Applications, 45, 1829-1840. https://doi.org/10.1016/S0898-1221(03)\n90004-6\nXiao, H., & Gimbutas, Z. (2010). A numerical algorithm for the construction of efficient quadrature rules in two and higher dimensions. Computers and Mathematics with Applications,\n59, 663-676. https://doi.org/10.1016/j.camwa.2009.10.027",
+   "margin_text": ""
+  }
+ ]
+}

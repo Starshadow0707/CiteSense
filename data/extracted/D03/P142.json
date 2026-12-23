@@ -1,0 +1,97 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P142",
+ "doi": "10.21105/joss.01820",
+ "title": "memochange: An R package for estimation procedures and tests for persistent time series",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.01820.pdf",
+ "pdf_sha256": "9bf7702b62caa653a07a885da34fc5ed448b8f1fe24fd36289f2853ee78a624e",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 175,
+   "doc_offset": 175,
+   "heading_end": 182,
+   "bbox": [
+    166.9,
+    254.4,
+    228.2,
+    268.8
+   ],
+   "section_end": 3339
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1164,
+   "doc_offset": 3339,
+   "heading_end": 3355,
+   "bbox": [
+    166.9,
+    303.0,
+    291.7,
+    317.4
+   ],
+   "section_end": 3586
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1411,
+   "doc_offset": 3586,
+   "heading_end": 3596,
+   "bbox": [
+    166.9,
+    394.9,
+    237.6,
+    409.2
+   ],
+   "section_end": 7230
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 160.0,
+   "char_start": 0,
+   "char_end": 2173,
+   "text": "memochange: An R package for estimation procedures\nand tests for persistent time series\nKai Wenger1 and Janis Becker1\n\n1 Institute of Statistics, Leibniz University Hannover\n\nSummary\n\nFor modeling and forecasting time series it is essential to know whether the series are stationary or non-stationary since many commonly applied statistical methods (such as OLS) are\ninvalid under non-stationarity. Two features that cause a time series to be non-stationary are\nconsidered here. On the one hand a time series can be subject to a change in mean, i.e. the\nexpected value of the series changes over time. On the other hand a time series can be\nsubject to a break in the autocovariance often referred to as a change in persistence, i.e. the\ndependence structure of the series changes over time. Potential examples for both a change\nin mean and a change in persistence can be found in Figure 1.\n\nFigure 1: Left: log squared returns of the NASDAQ index between 2006 and 2009, right: crude oil\nprice over time.\n\nThe left plot presents the daily log squared returns of the NASDAQ index between 2006 and\n2009. It can be seen that in the second part of the series the mean of the log squared return\nseems to be larger than in the first part of the series. This is evidence for a change in mean,\nwhich is likely to be caused by the financial crisis started in August 2007. The right plot shows\nthe monthly price of crude oil between 1986 and 2019. It can be seen that the series is more\nvariable in the second part from year 2000 onwards. This might be caused by a change in the\nautocovariance structure (i.e. a change in persistence) of the series.\nThe memochange package is an R (R Core Team, 2019) package that identifies such changes\nin mean and persistence. This helps to avoid model misspecification and improves forecasts of\nthe time series. Concerning change in persistence it implements the tests and breakpoint estimators by Leybourne, Kim, Smith, & Newbold (2003), Busetti & Taylor (2004), Leybourne\n& Taylor (2004), Harvey, Leybourne, & Taylor (2006), Leybourne, Taylor, & Kim (2007),\nSibbertsen & Kruse (2009), and Martins & Rodrigues (2014). Concerning change in mean it",
+   "margin_text": "DOI: 10.21105/joss.01820\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Monica Bobra\nReviewers:\n• @JonasMoss\n• @steffilazerte\n\nSubmitted: 24 September 2019\nPublished: 20 November 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2175,
+   "char_end": 5301,
+   "text": "implements the tests by Horváth & Kokoszka (1997), Wang (2008), Shao (2011), Dehling,\nRooch, & Taqqu (2013), Iacone, Leybourne, & Taylor (2014), Betken (2016), Wenger,\nLeschinski, & Sibbertsen (2018), and Wenger & Leschinski (2019).\nA related package is the strucchange package (Zeileis, Leisch, Hornik, & Kleiber, 2002),\nwhich also identifies changes in mean. However, the procedures the memochange package\nimplements allow for valid inference in a more general setting. More detailed information can\nbe found in the vignettes of the memochange package. Procedures that are able to identify a\nchange in persistence are not implemented in any package so far to the best of our knowledge.\nBesides the series featured in Figure 1, there is a wide range of macroeconomic and financial\ntime series where the implemented tests can respectively should be applied. This includes\nbeta, inflation rates, trading volume, and volatilities, among others. Recent scholarly publications that apply the approaches that the memochange package implements are, for example,\nSibbertsen, Wegener, & Basse (2014), Baillie, Calonaci, Cho, & Rho (2019), and Wenger &\nLeschinski (2019).\n\nAcknowledgements\n\nFinancial support of the Deutsche Forschungsgemeinschaft (DFG) is gratefully acknowledged.\nWe would like to thank Jonas Moss, Stefanie LaZerte, Christian Leschinski, and Simon Wingert\nfor their helpful comments and suggestions.\n\nReferences\n\nBaillie, R. T., Calonaci, F., Cho, D., & Rho, S. (2019). Long memory, realized volatility\nand heterogeneous autoregressive models. Journal of Time Series Analysis, 40(4), 609-628.\ndoi:10.1111/jtsa.12470\nBetken, A. (2016). Testing for change-points in long-range dependent time series by means\nof a self-normalized wilcoxon test. Journal of Time Series Analysis, 37(6), 785-809. doi:10.\n1111/jtsa.12187\nBusetti, F., & Taylor, A. R. (2004). Tests of stationarity against a change in persistence.\nJournal of Econometrics, 123(1), 33-66. doi:10.1016/j.jeconom.2003.10.028\nDehling, H., Rooch, A., & Taqqu, M. S. (2013). Non-parametric change-point tests for longrange dependent data. Scandinavian Journal of Statistics, 40(1), 153-173. doi:10.1111/j.\n1467-9469.2012.00799.x\nHarvey, D. I., Leybourne, S., & Taylor, A. R. (2006). Modified tests for a change in persistence.\nJournal of Econometrics, 134(2), 441-469. doi:10.1016/j.jeconom.2005.07.002\nHorváth, L., & Kokoszka, P. (1997). The effect of long-range dependence on changepoint estimators. Journal of Statistical Planning and Inference, 64(1), 57-81. doi:10.1016/\ns0378-3758(96)00208-x\nIacone, F., Leybourne, S., & Taylor, R. A. (2014). A fixed-b test for a break in level at an\nunknown time under fractional integration. Journal of Time Series Analysis, 35(1), 40-54.\ndoi:10.1111/jtsa.12049\nLeybourne, S., Kim, T.-H., Smith, V., & Newbold, P. (2003). Tests for a change in persistence\nagainst the null of difference-stationarity. The Econometrics Journal, 6(2), 291-311. doi:10.\n1111/1368-423X.t01-1-00110\nLeybourne, S., & Taylor, A. R. (2004). On tests for changes in persistence. Economics\nLetters, 84(1), 107-115. doi:10.1016/j.econlet.2003.12.015",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5303,
+   "char_end": 7230,
+   "text": "Leybourne, S., Taylor, R., & Kim, T.-H. (2007). CUSUM of squares-based tests for a change\nin persistence. Journal of Time Series Analysis, 28(3), 408-433. doi:10.1111/j.1467-9892.\n2006.00517.x\nMartins, L. F., & Rodrigues, P. M. (2014). Testing for persistence change in fractionally\nintegrated models: An application to world inflation rates. Computational Statistics & Data\nAnalysis, 76, 502-522. doi:10.1016/j.csda.2012.07.021\nR Core Team. (2019). R: A language and environment for statistical computing. Vienna,\nAustria: R Foundation for Statistical Computing. Retrieved from https://www.R-project.org\nShao, X. (2011). A simple test of changes in mean in the possible presence of long-range\ndependence. Journal of Time Series Analysis, 32(6), 598-606. doi:10.1111/j.1467-9892.2010.\n00717.x\nSibbertsen, P., & Kruse, R. (2009). Testing for a break in persistence under long-range\ndependencies. Journal of Time Series Analysis, 30(3), 263-285. doi:10.1111/j.1467-9892.\n2009.00611.x\nSibbertsen, P., Wegener, C., & Basse, T. (2014). Testing for a break in the persistence\nin yield spreads of emu government bonds. Journal of Banking & Finance, 41, 109-118.\ndoi:10.1016/j.jbankfin.2014.01.003\nWang, L. (2008). Change-in-mean problem for long memory time series models with applications. Journal of Statistical Computation and Simulation, 78(7), 653-668. doi:10.1080/\n00949650701216604\nWenger, K., & Leschinski, C. (2019). Fixed-bandwidth cusum tests under long memory.\nEconometrics and Statistics. doi:10.1016/j.ecosta.2019.08.001\nWenger, K., Leschinski, C., & Sibbertsen, P. (2018). A simple test on structural change in\nlong-memory time series. Economics Letters, 163, 90-94. doi:10.1016/j.econlet.2017.12.007\nZeileis, A., Leisch, F., Hornik, K., & Kleiber, C. (2002). Strucchange: An r package for\ntesting for structural change in linear regression models. Journal of Statistical Software, 7(2),\n1-38. doi:10.18637/jss.v007.i02",
+   "margin_text": ""
+  }
+ ]
+}

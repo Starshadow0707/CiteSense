@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P140",
+ "doi": "10.21105/joss.01746",
+ "title": "Larq: An Open-Source Library for Training Binarized Neural Networks",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.01746.pdf",
+ "pdf_sha256": "4a3a077b728f243890bc7a727fe54aa8a3078e4cb1f14ff5e8ca0d4ef34f958c",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 124,
+   "doc_offset": 124,
+   "heading_end": 136,
+   "bbox": [
+    166.9,
+    258.8,
+    247.7,
+    273.1
+   ],
+   "section_end": 1517
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1517,
+   "doc_offset": 1517,
+   "heading_end": 1534,
+   "bbox": [
+    166.9,
+    506.3,
+    289.7,
+    520.7
+   ],
+   "section_end": 3000
+  },
+  {
+   "heading": "Background: Neural Network Binarization",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3000,
+   "heading_end": 3039,
+   "bbox": [
+    166.9,
+    100.2,
+    442.9,
+    114.5
+   ],
+   "section_end": 4352
+  },
+  {
+   "heading": "Training extremely quantized neural networks with larq",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1352,
+   "doc_offset": 4352,
+   "heading_end": 4406,
+   "bbox": [
+    166.9,
+    358.5,
+    534.5,
+    373.2
+   ],
+   "section_end": 5435
+  },
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2435,
+   "doc_offset": 5435,
+   "heading_end": 5442,
+   "bbox": [
+    166.9,
+    644.5,
+    228.2,
+    658.9
+   ],
+   "section_end": 6028
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6028,
+   "heading_end": 6038,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 10415
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 160.0,
+   "char_start": 0,
+   "char_end": 2998,
+   "text": "Larq: An Open-Source Library for Training Binarized\nNeural Networks\n\nLukas Geiger1 and Plumerai Team1\n\n1 Plumerai Research\n\nIntroduction\n\nModern deep learning methods have been successfully applied to many different tasks and\nhave the potential to revolutionize everyday lives. However, existing neural networks that use\n32 bits to encode each weight and activation often have an energy budget that far exceeds\nthe capabilities of mobile or embedded devices. One common way to improve computational\nefficiency is to reduce the precision of the network to 16-bit or 8-bit, also known as quantization. Binarized Neural Networks (BNNs) represent an extreme case of quantized networks,\nthat cannot be viewed as approximations to real-valued networks and therefore requires special\ntools and optimization strategies (Helwegen et al., 2019). In these networks both weights and\nactivations are restricted to f−1; +1g (Hubara, Courbariaux, Soudry, El-Yaniv, & Bengio,\n2016). Compared to an equivalent 8-bit quantized network BNNs require 8 times smaller\nmemory size and 8 times fewer memory accesses, which reduces energy consumption drastically when deployed on optimized hardware (Hubara et al., 2016). However, many open\nresearch questions remain until the use of BNNs and other extremely quantized neural networks becomes widespread in industry. larq is an ecosystem of Python packages for BNNs\nand other Quantized Neural Networks (QNNs). It is intended to facilitate researchers to\nresolve these outstanding questions.\n\nStatement of need\n\nFortunately, many researchers already publish code along with their papers, though, in absence\nof a common API to define extremely quantized networks, authors end up re-implementing\na large amount of code, making it difficult to share improvements and make rapid progress.\nExisting tools for BNN research either focus on deployment or require a high learning curve\nto use and contribute to (Bethge, Bornstein, Loy, Yang, & Meinel, 2018; Zhang, Pan, Yao,\nZhao, & Mei, 2019). The API of larq is built on top of tensorflow.keras (Abadi et al.,\n2015; Chollet, 2015) and is designed to provide an easy to use, composable way to design and\ntrain BNNs. While popular libraries like TensorFlow Lite, TensorFlow Model Optimization or\nPyTorch focus on 16-bit or 8-bit quantization (Abadi et al., 2015; Paszke et al., 2017), larq\naims to extend this towards lower bit-widths.\nWe and many other researchers in the field often encounter major problems when it comes\nto reproducing existing literature, due to incomplete or even broken code of official implementations. To encourage reproducible research, larq/zoo provides tested and maintained\nimplementations and pretrained weights for a variety of popular extremely quantized models\n(Bethge, Yang, Bornstein, & Meinel, 2019; Hubara et al., 2016; Liu et al., 2018; Rastegari,\nOrdonez, Redmon, & Farhadi, 2016; Zhou et al., 2016) helping researchers focus on their\nwork instead of spending time on reproducing existing work.",
+   "margin_text": "DOI: 10.21105/joss.01746\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Yuan Tang\nReviewers:\n• @sbrugman\n• @casperdcl\n• @EduPH\n\nSubmitted: 13 September 2019\nPublished: 16 January 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3000,
+   "char_end": 6026,
+   "text": "Background: Neural Network Binarization\n\nBinarization of artificial deep neural networks poses two fundamental challenges to regular\ndeep learning strategies, which are all based on backpropagation and stochastic gradient\ndescent (Bottou, 1991; Rumelhart, Hinton, & Williams, 1986): the gradient of the binarization\nfunction vanishes almost everywhere and a weight in the set f−1; +1g cannot absorb small\nupdate steps. Therefore, binarization was long deemed unfeasible.\nA solution to both problems was suggested by Hinton, who proposed the Straight-Through\nEstimator, which ignores the binarization during the backward pass (Hinton, 2012). The\nviability of this approach was demonstrated by BinaryConnect (Courbariaux, Bengio, & David,\n2015) and BinaryNet (Hubara et al., 2016), proving that binarization of networks was possible\neven for complex tasks.\nSince then, the field of BNNs and closely related Ternary Neural Networks has become a\nprime candidate to enable efficient inference for deep neural networks. Numerous papers have\nexplored novel architectures (Liu et al., 2018; Rastegari et al., 2016; Zhu, Dong, & Su, 2019;\nZhuang, Shen, Tan, Liu, & Reid, 2019) and optimization strategies (Alizadeh, Fernández-\nMarqués, Lane, & Gal, 2019; Helwegen et al., 2019), and the accuracy gap between efficient\nBNNs and regular DNNs is rapidly closing.\n\nTraining extremely quantized neural networks with larq\n\nQuantization is the process of mapping a set of continuous values to a smaller countable set.\nBNNs are a special case of QNNs, where the quantization output x q is binary:\n\nx q = q(x);\nx q 2 f−1; +1g; x 2 R\n\nlarq is built around the concept of quantizers q(x) and quantized layers that compute\n\nσ(f(q kernel (w); q input (x)) + b)\n\nwith full precision weights w, arbitrary precision input x, layer operation f (e.g. f(w; x) =\nxT w for a densely-connected layer), activation σ and bias b. q kernel and q input are quantizers\nthat define an operation for quantizing a kernel and inputs, respectively, and a pseudo-gradient\nused for automatic differentiation so that operations of the layer can be executed in reduced\nprecision. The source code and documentation be found at github.com/larq/larq and larq.dev\nrespectively.\nWhile larq can be used to train networks with arbitrary bit-widths, it provides tools specifically\ndesigned to aid in BNN development, such as specialized optimizers, training metrics, and\nprofiling tools.\n\nSummary\n\nThe flexible yet easy to use API of larq is aimed at both researchers in the field of efficient\ndeep learning and practitioners who want to explore BNNs for their applications. Furthermore,\nlarq makes it easier for beginners and students to get started with BNNs. We are working\nto expand the audience by adding support for deploying BNNs on embedded devices, making\nlarq useful for real applications. By building a community-driven open source project, we\nhope to accelerate research in the field of BNNs and other QNNs to enable deep learning in\nresource-constrained environments.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6028,
+   "char_end": 9443,
+   "text": "References\n\nAbadi, M., Agarwal, A., Barham, P., Brevdo, E., Chen, Z., Citro, C., Corrado, G. S., et al.\n(2015). TensorFlow: Large-scale machine learning on heterogeneous systems. Retrieved\nfrom https://www.tensorflow.org/\nAlizadeh, M., Fernández-Marqués, J., Lane, N. D., & Gal, Y. (2019). An empirical study\nof binary neural networks’ optimisation. In 7th international conference on learning representations, ICLR 2019, new orleans, la, usa, may 6-9, 2019. Retrieved from https:\n//openreview.net/forum?id=rJfUCoR5KX\nBethge, J., Bornstein, M., Loy, A., Yang, H., & Meinel, C. (2018). Training competitive binary\nneural networks from scratch. CoRR, abs/1812.01965. Retrieved from http://arxiv.org/\nabs/1812.01965\nBethge, J., Yang, H., Bornstein, M., & Meinel, C. (2019). Back to simplicity: How to train\naccurate bnns from scratch? CoRR, abs/1906.08637. Retrieved from http://arxiv.org/\nabs/1906.08637\nBottou, L. (1991). Stochastic gradient learning in neural networks. Proceedings of Neuro\nNimes, 91(8), 12.\nChollet, F. (2015). Keras. https://keras.io.\nCourbariaux, M., Bengio, Y., & David, J.-P. (2015). BinaryConnect: Training deep neural\nnetworks with binary weights during propagations. In C. Cortes, N. D. Lawrence, D. D.\nLee, M. Sugiyama, & R. Garnett (Eds.), Advances in neural information processing systems\n28 (pp. 3123-3131). Curran Associates, Inc. Retrieved from http://papers.nips.cc/paper/\n5647-binaryconnect-training-deep-neural-networks-with-binary-weights-during-propagations.\npdf\nHelwegen, K., Widdicombe, J., Geiger, L., Liu, Z., Cheng, K.-T., & Nusselder, R.\n(2019).\nLatent weights do not exist: Rethinking binarized neural network optimization.\nIn H. Wallach, H. Larochelle, A. Beygelzimer, F. d'Alché-Buc, E. Fox,\n& R. Garnett (Eds.), Advances in neural information processing systems 32 (pp.\n7531-7542).\nCurran Associates, Inc.\nRetrieved from http://papers.nips.cc/paper/\n8971-latent-weights-do-not-exist-rethinking-binarized-neural-network-optimization.pdf\nHinton, G. (2012). Neural networks for machine learning. Coursera Video Lectures.\nHubara, I., Courbariaux, M., Soudry, D., El-Yaniv, R., & Bengio, Y. (2016). Binarized neural\nnetworks. In D. D. Lee, M. Sugiyama, U. V. Luxburg, I. Guyon, & R. Garnett (Eds.), Advances in neural information processing systems 29 (pp. 4107-4115). Curran Associates,\nInc. Retrieved from http://papers.nips.cc/paper/6573-binarized-neural-networks.pdf\nLiu, Z., Wu, B., Luo, W., Yang, X., Liu, W., & Cheng, K. (2018). Bi-real net: Enhancing the\nperformance of 1-bit cnns with improved representational capability and advanced training\nalgorithm. In V. Ferrari, M. Hebert, C. Sminchisescu, & Y. Weiss (Eds.), Computer vision\n- eccv 2018 (pp. 747-763). Cham: Springer International Publishing. doi:10.1007/\n978-3-030-01267-0_44\nPaszke, A., Gross, S., Chintala, S., Chanan, G., Yang, E., DeVito, Z., Lin, Z., et al. (2017).\nAutomatic differentiation in PyTorch. In NIPS autodiff workshop.\nRastegari, M., Ordonez, V., Redmon, J., & Farhadi, A. (2016). XNOR-net: ImageNet classification using binary convolutional neural networks. In B. Leibe, J. Matas, N. Sebe, & M.\nWelling (Eds.), Computer vision - eccv 2016 (pp. 525-542). Cham: Springer International\nPublishing. doi:10.1007/978-3-319-46493-0_32\nRumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986). Learning representations by\nback-propagating errors. Nature, 323(6088), 533-536. doi:10.1038/323533a0",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9445,
+   "char_end": 10415,
+   "text": "Zhang, J., Pan, Y., Yao, T., Zhao, H., & Mei, T. (2019). DaBNN: A super fast inference\nframework for binary neural networks on arm devices. Proceedings of the 27th ACM\nInternational Conference on Multimedia. doi:10.1145/3343031.3350534\nZhou, S., Ni, Z., Zhou, X., Wen, H., Wu, Y., & Zou, Y. (2016). DoReFa-net: Training low bitwidth convolutional neural networks with low bitwidth gradients. CoRR,\nabs/1606.06160. Retrieved from http://arxiv.org/abs/1606.06160\nZhu, S., Dong, X., & Su, H. (2019). Binary ensemble neural network: More bits per network\nor more networks per bit? In 2019 ieee/cvf conference on computer vision and pattern\nrecognition (cvpr) (pp. 4918-4927). doi:10.1109/CVPR.2019.00506\nZhuang, B., Shen, C., Tan, M., Liu, L., & Reid, I. (2019). Structured binary neural networks\nfor accurate image classification and semantic segmentation. In The ieee conference on\ncomputer vision and pattern recognition (cvpr) (pp. 413-422). doi:10.1109/CVPR.2019.\n00050",
+   "margin_text": ""
+  }
+ ]
+}

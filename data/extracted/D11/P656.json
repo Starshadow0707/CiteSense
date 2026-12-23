@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P656",
+ "doi": "10.21105/joss.07758",
+ "title": "Credit Default Swaps with R",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.07758.pdf",
+ "pdf_sha256": "8d82cd3d0608d76cf187720fc633ba5d5bcec155bd6a8396a8f2550b2c447352",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 251,
+   "doc_offset": 251,
+   "heading_end": 258,
+   "bbox": [
+    166.9,
+    260.6,
+    223.2,
+    274.5
+   ],
+   "section_end": 1281
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1281,
+   "doc_offset": 1281,
+   "heading_end": 1298,
+   "bbox": [
+    166.9,
+    436.4,
+    279.9,
+    450.3
+   ],
+   "section_end": 2816
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2816,
+   "heading_end": 2826,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 3164
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2814,
+   "text": "Credit Default Swaps with R\nYanrong Song 1, Zijie Zhu1, David Kane2, Heidi Chen2, Yuanchu Dang1,\nYang Lu3, Kanishka Malik3, and Skylar Smith3\n\n1 Columbia University, United States 2 Harvard University, United States 3 Williams College, United\nStates\n\nSummary\nThe creditr R package is an open-source tool for modeling and valuing credit default swaps\n(CDS). CDS are financial derivatives that allow investors to hedge or speculate on credit risk\nby providing protection against the default of a third party (Chacko et al., 2006). Widely used\nin financial markets, CDS require complex pricing models to account for variables such as\nrecovery rate, coupon, interest rate, and default probabilities. The creditr package provides\nusers with tools to calculate CDS spreads, upfront payments, and other related quantities using\nthe ISDA Standard Model (S&P Global Market Intelligence, 2022), the industry benchmark for\nCDS pricing. The package enables users to replicate outputs from proprietary platforms such\nas Bloomberg and Markit (Markit, 2013), offering a transparent and scriptable alternative for\nCDS pricing and analytics. Designed for fixed income researchers and finance practitioners,\ncreditr makes quantitative credit modeling accessible within the R programming ecosystem.\n\nStatement of need\nDespite the importance of credit derivatives in modern financial markets, most CDS pricing\ntools remain embedded in proprietary platforms such as Bloomberg or Markit and have limited\naccessibility and reproducibility outside of these platforms, imposing significant entry barrier to\nnew practitioners and academics. Existing open-source financial libraries also have very limited\nsupport for credit derivatives, especially those following the ISDA Standard Model.\nThe creditr package addresses this gap by providing a fully open-source implementation of\nkey CDS pricing routines. Suppose a researcher wishes to compute the fair upfront cost of\nbuying CDS protection on a corporate bond with a 5-year maturity and a quoted spread of 150\nbasis points. Using creditr, the user can specify the notional amount, recovery rate, interest\nrate term structure, and default probability curve, then call the calc_upfront() function to\nobtain the fair premium or cost. The results can be compared directly with Bloomberg’s CDS\nCalculator output, ensuring practical consistency with industry tools.\nOverall, creditr enables users to:\n• Compute the fair spread or upfront payment for a CDS given market inputs.\n• Perform sensitivity analysis with respect to interest rates, recovery rates, and default\ncurves.\n• Replicate the outputs of the Bloomberg CDS Calculator and Markit CDS pricers and\ndemystify the mechanics behind CDS pricing.\nPlease note that the creditr R package is a wrapper around ISDA’s standard CDS model in\nC++.",
+   "margin_text": "DOI: 10.21105/joss.07758\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Oskar Laverny\nReviewers:\n• @martinju\n• @andyyao95\n\nSubmitted: 09 January 2025\nPublished: 05 September 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2816,
+   "char_end": 3164,
+   "text": "References\n\nChacko, G., Sjoman, A., Motohashi, H., & Dessain, V. (2006). Credit Derivatives: A Primer\non Credit Risk, Modeling, and Instruments. Wharton School Publishing.\nMarkit. (2013). Markit Interest Rate Curve XML Specifications Version 1.15. Markit.\nS&P Global Market Intelligence. (2022). ISDA CDS standard model. https://www.cdsmodel.\ncom/.",
+   "margin_text": ""
+  }
+ ]
+}

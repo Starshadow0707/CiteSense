@@ -1,0 +1,178 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P171",
+ "doi": "10.21105/joss.06586",
+ "title": "PulPy: A Python Toolkit for MRI RF and Gradient Pulse Design",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.06586.pdf",
+ "pdf_sha256": "86d0abde30d10991fa2cd75570e9ff5af55966d0334460d9f6fe33a66f2554c4",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 654,
+   "doc_offset": 654,
+   "heading_end": 661,
+   "bbox": [
+    166.9,
+    315.1,
+    223.2,
+    329.0
+   ],
+   "section_end": 3797
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 780,
+   "doc_offset": 3797,
+   "heading_end": 3814,
+   "bbox": [
+    166.9,
+    228.0,
+    279.9,
+    241.9
+   ],
+   "section_end": 5666
+  },
+  {
+   "heading": "Target Audience",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5666,
+   "heading_end": 5681,
+   "bbox": [
+    166.9,
+    102.0,
+    266.3,
+    115.9
+   ],
+   "section_end": 7512
+  },
+  {
+   "heading": "Availability and Use",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1846,
+   "doc_offset": 7512,
+   "heading_end": 7532,
+   "bbox": [
+    166.9,
+    391.4,
+    286.9,
+    405.3
+   ],
+   "section_end": 7893
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2227,
+   "doc_offset": 7893,
+   "heading_end": 7909,
+   "bbox": [
+    166.9,
+    483.4,
+    281.3,
+    497.4
+   ],
+   "section_end": 9388
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 9388,
+   "heading_end": 9398,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 16804
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3015,
+   "text": "PulPy: A Python Toolkit for MRI RF and Gradient\nPulse Design\nJonathan B. Martin 1, Heng Sun2, Madison Albert3, Kevin M. Johnson4,\nand William A. Grissom 3¶\n\n1 Vanderbilt University Institute of Imaging Science, Vanderbilt University Medical Center, Nashville,\nUnited States of America 2 Department of Biomedical Engineering, Yale University, New Haven, United\nStates of America 3 Department of Biomedical Engineering, Case Western Reserve University, Cleveland,\nUnited States of America 4 Department of Medical Physics and Radiology, University of Wisconsin\nSchool of Medicine and Public Health, Madison, United States of America ¶ Corresponding author\n\nSummary\n\nWe present PulPy (Pulses in Python), an extensive set of open-source, Python-based tools\nfor magnetic resonance imaging (MRI) radiofrequency (RF) and gradient pulse design. PulPy\nis a Python package containing implementations of a wide range of commonly used RF and\ngradient pulse design tools. Our implemented functions for RF pulse design include advanced\nShinnar-LeRoux (SLR), multiband, adiabatic, optimal control, B + -selective and small-tip\n1\nparallel transmission (pTx) designers. Gradient waveform design functionality is included,\nproviding the ability to design and optimize readout or excitation k-space trajectories (John\nPauly et al., 1989). Other useful tools such as vendor-specific waveform input/output, Bloch\nequation simulators, abstracted linear operators, and pulse reshaping functions are included.\nThis toolbox builds on the RF tools introduced previously in the SigPy.RF Python software\npackage (Martin et al., 2020). The current toolbox continues to leverage SigPy’s existing\ncapabilities for GPU computation, iterative optimization, and powerful abstractions for linear\noperators and applications (Ong & Lustig, 2019). The table below shows an outline of the\nimplemented functions.\n\nTable 1: List of modules within PulPy and their basic functionality. Exemplary references are included.\n\nModule\nDescription\n.rf.adiabatic.py\nAdiabatic/frequency-swept RF pulses e.g., Garwood (2001)\n.rf.b1sel.py\nB1-selective pulses e.g., Martin et al. (2022)\n.rf.multiband.py\nPulses for simultaneous multi-slice e.g., Norris et al. (2011)\n.rf.optcont.py\nLarge tip angle optimal control design e.g., Connolly et al. (1986)\n.rf.ptx.py\nparallel transmit pulse designers e.g., Grissom et al. (2006)\n.rf.shim.py\nparallel transmit RF shimming e.g., Mao et al. (2006)\n.rf.slr.py\nConventional SLR and variations e.g., J. Pauly et al. (1991)\n.rf.util.py\nRF pulse design utilities\n.grad.waveform.py\nGradient and trajectory designers e.g., Kim et al. (2003)\n.grad.optim.py\nGradient and trajectory optimization e.g., Lustig et al. (2008)\nio.py\nVendor-specific scanner input/output\nlinop.py\nLinear operators for pulse design e.g., Grissom et al. (2006)\nsim.py\n1-D/N-D/N-coil Bloch simulation e.g., Mansfield & Morris (1982)\nverse.py\nRF pulse/gradient reshaping tools\n\nPreliminary development of this toolbox was presented in Martin et al. (2020). The pulse",
+   "margin_text": "DOI: 10.21105/joss.06586\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Elizabeth DuPre\nReviewers:\n• @bwheelz36\n• @curtcorum\n\nSubmitted: 07 March 2024\nPublished: 01 November 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3017,
+   "char_end": 5664,
+   "text": "design tools were initially implemented as a sub-package in the SigPy Python package for\nsignal processing and image reconstruction (Ong & Lustig, 2019). PulPy migrates those\ntools into a pulse design specific package, with SigPy as an external dependency. PulPy\nhas been streamlined and expanded to include a larger collection of RF and gradient pulse\ndesign methods from the literature, as well as additional utility tools for I/O, pulse reshaping,\nand experimental B + -selective pulse design algorithms. The toolbox has proved useful for\n1\nprototyping novel pulse design algorithms, enabling the publication of Martin et al. (2022) by\nthe authors and several works from other groups Wu et al. (2023). Figure 1 shows an example\nof RF and gradient waveforms produced by PulPy.\n\nStatement of need\nThe field of magnetic resonance imaging is currently experiencing rapid growth in available open\nsource imaging tools. Tools have been made freely available for MRI hardware development\n(Amrein et al., 2022; Anand, 2018), system simulation (Stöcker et al., 2010; Villena et al.,\n2014), pulse sequence programming (Layton et al., 2017), image reconstruction (Ong & Lustig,\n2019; Uecker et al., 2015), and post-processing and analysis (Avants et al., 2014; Duval et\nal., 2018; Soher et al., 2023). The great increase in open-source tools has helped enable fully\nopen-source imaging systems (Arndt et al., 2017; Artiges et al., 2024). However, one critical\naspect of the imaging pipeline which has seen limited open-source tool development is RF and\ngradient pulse design. While RF pulse and gradient designers increasingly share code online\nin independent repositories, there are few sets of common pulse design tools maintained in\na rigorous and consistent manner with easy-to-read code and tutorials. This is despite the\nreality that in many cases, carefully designed or application-specific RF and gradient pulses are\ncrucial to the success of MRI or NMR techniques. An open source pulse design code library\nwould facilitate the development and dissemination of novel techniques and the comparison of\napproaches, similar to how BART (Uecker et al., 2015) and SigPy (Ong & Lustig, 2019) have\nmade advanced parallel imaging and reconstruction methods widely accessible. To meet this\nneed, we have developed a library of MRI pulse design tools. We call this new package PulPy,\nshort for Pulses in Python.\n\nFigure 1: Example RF and gradient waveforms that PulPy can produce. Top left: 4-channel spokes RF\n\npulse. Bottom left: associated 3-axis spokes gradient waveforms. Top right: PINS excitation RF pulse.\nBottom right: associated slice-axis gradient",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5666,
+   "char_end": 9386,
+   "text": "Target Audience\nThe PulPy toolbox has been developed for use by MRI researchers who are interested in pulse\nsequence design, MRI physics, signal processing, and optimization. We believe that it will serve\nas an essential building block for more general image acquisition tools which require specialized\nRF pulses. The previous iteration of this toolbox, SigPy.RF, has already been incorporated into\nopen-source sequence development software such as Pulseq (Layton et al., 2017) and PyPulseq\n(Sravan Ravi et al., 2019) to provide RF pulses critical to the performance of various pulse\nsequences. We feel that PulPy, with its’ more specific focus on pulse design, will be able to\neven more easily integrated into other MRI acquisition software toolboxes, and we encourage\nother MRI software developers to incorporate PulPy as a component of MRI acquisition\nsoftware. Finally, end-to-end optimization of MRI pulse sequences and reconstructions is being\nincreasingly explored (Radhakrishna & Ciuciu, 2023; Wang et al., 2022); with the RF pulse and\ngradient waveform design functions provided, the PulPy package could facilitate this research.\nReproducibility and standardization are critical needs in MRI , and any method of reducing\nmethodological variability is desirable. We believe that having centralized references for RF\nand gradient pulses will help promote consistency between studies by providing common\ncode sources for the most widely used RF and gradient pulses. PulPy’s predecessor toolbox,\nSigPy.RF, also served as a hands-on teaching aid for researchers and students. An example is\nthe educational ISMRM tutorial associated with SigPy.RF (Martin et al., 2020). This is a role\nthat the PulPy toolbox will continue to fill. We have developed several tutorials, which are\naccessible to a wide audience with minimal prior MRI knowledge.\n\nAvailability and Use\nThe latest version of PulPy includes the latest stable release of the pulse design tools and is\navailable from the main repository. It can be installed through pip- see the documentation for\nmore details. Jupyter notebook based pulse design tutorials for PulPy are also available, which\ndemonstrate the toolbox being used for several classes of pulse design.\n\nAcknowledgements\nWe would like to particularly acknowledge that this toolbox is indebted to the MRI scientists\nwho created the RF and gradient pulse design innovations showcased in this software. These\nare cited as much as possible in this paper and in the PulPy source code. We are particularly\nthankful for John Pauly’s invaluable MATLAB SLR pulse design toolbox (J. Pauly et al., 1991),\nwhich helped inform the core of PulPy’s SLR pulse design module. The EPI gradient waveform\ndesigner was based on Jeff Fessler’s MIRT implementation (Fessler, n.d.). Many other useful\ncase-specific RF pulse design toolboxes not directly incorporated into this toolbox have been\ncreated, and we encourage PulPy users to investigate these toolboxes:\n• Multiband-RF (MATLAB-based) for advanced multiband RF pulse design, incorporating\n(Abo Seada et al., 2019)\n• Spectral-Spatial-RF-Pulse-Design (MATLAB-based) for designing spectral-spatial RF\npulses for MRS and MR imaging, incorporating (Larson et al., 2008)\n• FastPtx (Python-based) for designing pTx RF and gradient pulses, from (Bosch &\nScheffler, 2023)\nThe authors gratefully acknowledge the assistance provided by Frank Ong, Jonathan Tamir,\nand Michael Lustig in developing the original SigPy.RF toolbox, which was foundational to\nthis work. We thank the users of SigPy and SigPy.RF for contributing feedback, suggesting\nnew features, and reporting bugs. We acknowledge the support this study received from NIH\ngrants R01 EB 016695 and T32 EB 001628.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9388,
+   "char_end": 12724,
+   "text": "References\n\nAbo Seada, S., Price, A. N., Schneider, T., Hajnal, J. V., & Malik, S. J. (2019). Multiband\nRF pulse design for realistic gradient performance. Magnetic Resonance in Medicine, 81(1),\n362-376. https://doi.org/10.1002/mrm.27411\nAmrein, P., Jia, F., Zaitsev, M., & Littin, S. (2022). CoilGen: Open-source MR coil layout\ngenerator. Magnetic Resonance in Medicine, 88(3), 1465-1479. https://doi.org/10.1002/\nMRM.29294\nAnand, S. M. (2018). OCRA : a low-cost, open-source FPGA-based MRI console capable of\nreal-time control. https://dspace.mit.edu/handle/1721.1/121619\nArndt, F., Aussenhofer, S., Behrens, E., Blücher, C., Blümler, P., Brand, J., Ettinger, K.\nM., Fillmer, A., Grissom, W., Gruber, B., Guerin, B., Haas, S., Han, H., Hansen, M.,\nHasselwander, C. J., Hodge, R., Hoffmann, W., Ittermann, B., Jakubowski, M., … Zaitsev,\nM. (2017). Open source imaging initiative (OSI²)-update and roadmap. Proc. Intl. Soc.\nMagn. Reson. Med. https://doi.org/10.1002/mrm.26235\nArtiges, A., Martin, J., Saimbhi, A. S., Stockmann, J., Sun, H., Wiggins, R., Zi, R., Geethanath,\nS., & Block, K. (2024). Adjustment and basic imaging sequences for the open-source\nMRI4ALL console using the PyPulseq and MaRCoS libraries. Proc. Intl. Soc. Magn.\nReson. Med.\nAvants, B. B., Tustison, N., & Johnson, H. (2014). Advanced Normalization Tools (ANTS).\nBosch, D., & Scheffler, K. (2023). FastPtx: a versatile toolbox for rapid, joint design of\npTx RF and gradient pulses using Pytorch’s autodifferentiation. Magnetic Resonance\nMaterials in Physics, Biology and Medicine, 37(1), 127-138. https://doi.org/10.1007/\ns10334-023-01134-7\nConnolly, S., Nishimura, D., & Macovski, A. (1986). Selective complex pulse design by optimal\ncontrol theory. Proc. Soc. Magn. Reson. Med., 1456-1457.\nDuval, T., Leppert, I. R., Cabana, J.-F., Boudreau, M., Gagnon, I., Berestovoy, G., Cohen-Adad,\nJ., & Stikov, N. (2018). Quantitative MRI made easy with qMRLab. Proc. Intl. Soc. Mag.\nReson. Med., 2288. https://doi.org/10.13140/RG.2.2.25014.34881\nFessler, J. A. (n.d.). Michigan Image Reconstruction Toolbox. http://web.eecs.umich.edu/\n~fessler/irt/irt\nGarwood, M. (2001). The Return of the Frequency Sweep: Designing Adiabatic Pulses for\nContemporary NMR. Journal of Magnetic Resonance, 153(2), 155-177. https://doi.org/\n10.1006/JMRE.2001.2340\nGrissom, W., Yip, C. Y., Zhang, Z., Stenger, V. A., Fessler, J. A., & Noll, D. C. (2006).\nSpatial domain method for the design of RF pulses in multicoil parallel excitation. Magnetic\nResonance in Medicine, 56(3), 620-629. https://doi.org/10.1002/MRM.20978\nKim, D. H., Adalsteinsson, E., & Spielman, D. M. (2003). Simple analytic variable density\nspiral design. Magnetic Resonance in Medicine, 50(1), 214-219. https://doi.org/10.1002/\nMRM.10493\nLarson, P. E., Kerr, A. B., Chen, A. P., Lustig, M., Zierhut, M. L., Hu, S., Cunningham, C.\nH., Pauly, J. M., Kurhanewicz, J., & Vigneron, D. B. (2008). Multiband excitation pulses\nfor hyperpolarized 13C dynamic chemical shift imaging. Journal of Magnetic Resonance,\n194(1), 121-127. https://doi.org/10.1016/j.jmr.2008.06.010\nLayton, K. J., Kroboth, S., Jia, F., Littin, S., Yu, H., Leupold, J., Nielsen, J. F., Stöcker,\nT., & Zaitsev, M. (2017). Pulseq: A rapid and hardware-independent pulse sequence\nprototyping framework. Magnetic Resonance in Medicine, 77(4), 1544-1552. https:",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12726,
+   "char_end": 16074,
+   "text": "//doi.org/10.1002/MRM.26235\nLustig, M., Kim, S. J., & Pauly, J. M. (2008). A Fast Method for Designing Time-Optimal\nGradient Waveforms for Arbitrary k-Space Trajectories. IEEE Transactions on Medical\nImaging, 27(6), 866. https://doi.org/10.1109/TMI.2008.922699\nMansfield, P., & Morris, P. (1982). NMR imaging in biomedicine. Elsevier Academic Press.\nhttps://doi.org/10.1007/BF02797382\nMao, W., Smith, M. B., & Collins, C. M. (2006). Exploring the limits of RF shimming for\nhigh-field MRI of the human head. Magnetic Resonance in Medicine : Official Journal\nof the Society of Magnetic Resonance in Medicine / Society of Magnetic Resonance in\nMedicine, 56, 918. https://doi.org/10.1002/MRM.21013\nMartin, J., Abitha Srinivas, S., Vaughn, C. E., Sun, H., Griswold, M. A., Grissom, W. A., &\nJonathan Martin, C. B. (2022). Selective excitation localized by the Bloch-Siegert shift and\na B1+ gradient. Magnetic Resonance in Medicine. https://doi.org/10.1002/MRM.29271\nMartin, J., Ong, F., Ma, J., Tamir, J., Lustig, M., & Grissom, W. (2020). SigPy.RF:\nComprehensive Open-Source RF Pulse Design Tools for Reproducible Research. Proc. Intl.\nSoc. Mag. Reson. Med., 1045.\nNorris, D. G., Koopmans, P. J., Boyacioǧlu, R., & Barth, M. (2011). Power independent\nof number of slices (PINS) radiofrequency pulses for low-power simultaneous multislice\nexcitation. Magnetic Resonance in Medicine, 66(5), 1234-1240. https://doi.org/10.1002/\nMRM.23152\nOng, F., & Lustig, M. (2019). SigPy: A Python Package for High Performance Iterative\nRecon- struction. Proc. Intl. Soc. Mag. Reson. Med., 4819.\nPauly, J., Le Roux, P., Nishimura, D., & Macovski, A. (1991). Parameter relations for\nthe Shinnar-Le Roux selective excitation pulse design algorithm (NMR imaging). IEEE\nTransactions on Medical Imaging, 10(1), 53-65. https://doi.org/10.1109/42.75611\nPauly, John, Nishimura, D., & Macovski, A. (1989). A k-space analysis of small-tip-angle excitation. Journal of Magnetic Resonance, 81, 43-56. https://doi.org/10.1016/0022-2364(89)\n90265-5\nRadhakrishna, C. G., & Ciuciu, P. (2023). Jointly Learning Non-Cartesian k-Space Trajectories and Reconstruction Networks for 2D and 3D MR Imaging through Projection.\nBioengineering, 10(2). https://doi.org/10.3390/BIOENGINEERING10020158\nShin, D., Kim, Y., Oh, C., An, H., Park, J., Kim, J., & Lee, J. (2021). Deep reinforcement\nlearning-designed radiofrequency waveform in MRI. Nature Machine Intelligence 2021 3:11,\n3, 985-994. https://doi.org/10.1038/s42256-021-00411-1\nSoher, B. J., Semanchuk, P., Todd, D., Ji, X., Deelchand, D., Joers, J., Oz, G., & Young, K.\n(2023). Vespa: Integrated applications for RF pulse design, spectral simulation and MRS\ndata analysis. Magnetic Resonance in Medicine, 90, 823-838. https://doi.org/10.1002/\nMRM.29686\nSravan Ravi, K., Geethanath, S., & Thomas Vaughan Jr, J. (2019). PyPulseq: A Python\nPackage for MRI Pulse Sequence Design. Journal of Open Source Software, 4(42), 1725.\nhttps://doi.org/10.21105/JOSS.01725\nStöcker, T., Vahedipour, K., Pflugfelder, D., & Shah, N. J. (2010). High-performance\ncomputing MRI simulations. Magnetic Resonance in Medicine, 64(1), 186-193. https:\n//doi.org/10.1002/MRM.22406\nUecker, M., Ong, F., Tamir, J. I., Bahri, D., Virtue, P., Cheng, J. Y., Zhang, T., & Lustig, M.\n(2015). Berkeley Advanced Reconstruction Toolbox. Proc. Intl. Soc. Mag. Reson. Med.,\n2486.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 16076,
+   "char_end": 16804,
+   "text": "Villena, J. F., Polimeridis, A. G., Serrales, J. E. C., Wald, L. L., Adalsteinsson, E., White,\nJ., & Daniel, L. (2014). MARIE a MATLAB-based open source software for the fast\nelectromagnetic analysis of MRI systems. Proc. Intl. Soc. Mag. Reson. Med., 0709.\nWang, G., Luo, T., Nielsen, J. F., Noll, D. C., & Fessler, J. A. (2022). B-Spline Parameterized\nJoint Optimization of Reconstruction and K-Space Trajectories (BJORK) for Accelerated\n2D MRI. IEEE Transactions on Medical Imaging, 41(9), 2318. https://doi.org/10.1109/\nTMI.2022.3161875\nWu, Z., Remedios, S. W., Dewey, B. E., Carass, A., & Prince, J. L. (2023). AniRes2D:\nAnisotropic residual-enhanced diffusion for 2D MR super-resolution. https://doi.org/10.\n1117/12.3008456",
+   "margin_text": ""
+  }
+ ]
+}

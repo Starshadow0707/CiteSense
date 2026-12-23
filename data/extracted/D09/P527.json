@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P527",
+ "doi": "10.21105/joss.05556",
+ "title": "PASCal Python: A Principal Axis Strain Calculator",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.05556.pdf",
+ "pdf_sha256": "f1c80c2313932a28858b6155c50d0ba95fa1acfeb094f7bacb8f89121b653cb3",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 342,
+   "doc_offset": 342,
+   "heading_end": 349,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 2023
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2023,
+   "doc_offset": 2023,
+   "heading_end": 2040,
+   "bbox": [
+    166.9,
+    535.0,
+    283.6,
+    548.9
+   ],
+   "section_end": 3625
+  },
+  {
+   "heading": "Description of the software",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 141,
+   "doc_offset": 3625,
+   "heading_end": 3652,
+   "bbox": [
+    166.9,
+    144.3,
+    330.6,
+    158.2
+   ],
+   "section_end": 6370
+  },
+  {
+   "heading": "Comparison with other software",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2886,
+   "doc_offset": 6370,
+   "heading_end": 6400,
+   "bbox": [
+    166.9,
+    589.5,
+    358.8,
+    603.5
+   ],
+   "section_end": 7182
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 7182,
+   "heading_end": 7198,
+   "bbox": [
+    166.9,
+    102.0,
+    281.3,
+    115.9
+   ],
+   "section_end": 7686
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 504,
+   "doc_offset": 7686,
+   "heading_end": 7696,
+   "bbox": [
+    166.9,
+    218.1,
+    231.8,
+    232.0
+   ],
+   "section_end": 11009
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3482,
+   "text": "PASCal Python: A Principal Axis Strain Calculator\nMonthakan Lertkiattrakul1, Matthew L. Evans 2, and Matthew J. Cliffe 1\n\n1 School of Chemistry, University Park, Nottingham, NG7 2RD, United Kingdom 2 Institut de la Matière\nCondensée et des Nanosciences, Université catholique de Louvain, Chemin des Étoiles 8,\nLouvain-la-Neuve 1348, Belgium\n\nSummary\nThe response of crystalline materials to external stimuli: whether temperature, pressure or\nelectrochemical potential, is critical for both our understanding of materials and their use.\nThis information can be readily obtained through in-situ diffraction experiments, however if\nthe intrinsic anisotropy of crystals is not taken into account, the true behaviour of crystals\ncan be overlooked. This is particularly true for anomalous mechanical properties of great\ntopical interest, such as negative linear or area compressibility (Cairns & Goodwin, 2015;\nHodgson et al., 2014), negative thermal expansion (Chen et al., 2015) or strongly anisotropic\nelectrochemical strain (Kondrakov et al., 2017).\nWe have developed PASCal, Principal Axis Strain Calculator, a widely used web tool that\nimplements the rapid calculation of principal strains and fitting to many common models for\nequations of state. It provides a simple web form user interface designed to be able to be used\nby all levels of experience. This new version of PASCal is written in Python using the standard\nscientific Python stack (Harris et al., 2020; Virtanen et al., 2020), is released open source under\nthe MIT license, and significantly extends the feature set of the original closed-source Fortran,\nPerl and Gnuplot webtool (Cliffe & Goodwin, 2012). Significant additional attention has been\npaid to testing, documentation, modularisation and reproducibility, enabling the main app\nfunctionality to now also be accessed directly through a Python API. The web app is deployed\nonline at https://www.pascalapp.co.uk with the associated source code and documentation\navailable on GitHub at MJCliffe/PASCal.\n\nStatement of Need\nCharacterising the anisotropic strain response of a crystalline material requires calculating not\njust the deformation along unit cell axes directions, which for low symmetry crystals have an\narbitrary orientation relative to the mechanical properties, but also how changes in unit cell\nangles affect the principal (eigen-)strains and their orientations (eigenvectors). A great deal of\nadditional information can be extracted from the stimulus-dependence of these principal strains,\nand fitting this dependence to equations-of-state can produce parameters of fundamental\nimportance (e.g., compressibilities). Software capable of transforming experimental lattice\nparameters into the principal strains and the derived underlying thermodynamic properties\n(e.g. expansivities or compressibilities) is therefore of great utility to experimental scientists\nstudying the response of crystals.\nPASCal is designed to be user-friendly and so accessible for the broader materials chemistry\ncommunity: with a simple plain-text input, a limited number of options for each datatype, and easy to read and export output. It can calculate strains for any dataset containing\ncrystallographic unit cell data as a function of an external variable, but has three standard options\nfor variable temperature, pressure and electrochemical data, which selects the appropriate\nunits and equations of state. This new version of PASCal (v2.0) introduces a number of new",
+   "margin_text": "DOI: 10.21105/joss.05556\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Sophie Beck\nReviewers:\n• @MarDiehl\n• @lbluque\n• @hungpham2017\n\nSubmitted: 30 May 2023\nPublished: 23 October 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3484,
+   "char_end": 7180,
+   "text": "features including more accurate eigenvector matching, capabilities for electrochemical data,\nand more robust fitting to equation-of-state.\n\nDescription of the software\nPASCal takes unit cell parameters (in standard 𝑎, 𝑏, 𝑐, 𝛼, 𝛽, 𝛾 format), as a function of an\nexternal stimulus (temperature, pressure or electrochemical charge) as input.\nThe strain is calculated from the unit cell parameters in the conventional fashion (Giacovazzo\net al., 2011). First, the unit cell parameters for each data point are orthogonalised using the\nInstitute of Radio Engineers convention, where z is parallel to the c crystallographic axis, x\nis parallel to a∗, and y = z × x. The strain, 𝜖, is calculated from the symmetrised change\nbetween the initial data point and the each data point (Lagrangian) or between each data\npoint and the initial data point (Eulerian) with options for either finite or infinitesimal strain.\nThe strain matrix is then diagonalised, to yield the principal strains (eigenvalues), and their\ndirections (eigenvectors). In general, the ordering of the principal axes from any diagonalisation\nalgorithm will not remain constant over the data series, particularly where the underlying data\nare noisy. The axes are therefore matched such that the directions remain consistent with\nthose of the first data points.\nThese matched and sorted strain eigenvalues are then fitted to equations of state appropriate\nto the data type. All data types are first fitted linearly. Pressure datasets, which are highly\nnon-linear, are additionally fitted to the widely used empirical equation-of-state: 𝜖(𝑝) =\n𝜖 0 + 𝜆(𝑝 − 𝑝 𝑐 )𝜈 (Goodwin et al., 2008). For electrochemical datasets, where datasets are\nnon-linear but analytic equations-of-state are not widely used, the data are fitted by Chebyshev\npolynomials with an appropriate regularisation procedure.\nLinear fits are carried out on volumetric data, with additional fitting carried out for pressure\ndatasets to the Birch-Murnaghan equations of state (second order, third order, and third\norder with critical pressure correction) (Birch, 1947; Sata et al., 2002) and for electrochemical\ndatasets using Chebyshev polynomials. The errors in calculated parameters and their derivatives\nwith respect to the stimuli (i.e., compressibilities) are calculated using the residuals of the\nfits, as the propagation of the errors in the unit cell parameters through to the errors in the\ndiagonalised strain is not well-defined in general. Errors in the stimulus are used solely to\nweight the relative importance of data points.\nThe output page consists of a number of tables of physically meaningful coefficients and\ninteractive graphics (Plotly Technologies Inc, 2015) showing the stimuli dependence of the\nprincipal strains, their derivatives (for pressure and electrochemical data), and an indicatrix\nrepresention of the expansivity/compressibility.\n\nComparison with other software\nThere are a number of other software packages that can calculate principal strains and fit\nequations of state. EOSfit is a suite of programs designed to calculate thermal expansion\nand equations of state as a function of pressure and recent versions include principal strain\ncalculation also. Standalone calculation of strain is available in the no-longer maintained\nWinStrain. EOSfit is an offline, closed source package that has a GUI and command line\ninterface. STRAIN is a closed-source online tool included on the Bilbao Crystallographic Server,\nand can calculate strain calculations for a single pair of lattice parameters. ELATE is not\ndesigned for calculation of strains, but is a useful open-source tool for analysing full elastic\nconstant tensors.(Gaillac et al., 2016)",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7182,
+   "char_end": 10572,
+   "text": "Acknowledgements\nM.L. and M.J.C. acknowledge support from the Hobday bequest to the School of Chemistry,\nUniversity of Nottingham and the University of Nottingham Propulsion Futures Beacon. M.L.E.\nthanks the BEWARE scheme of the Wallonia-Brussels Federation for funding under the\nEuropean Commission’s Marie Curie-Skłodowska Action (COFUND 847587). All authors also\nthank Ross Shonfield for help deploying the app and Madeleine Geers, Iain Oswald and Emily\nMeekel for their help testing the algorithms.\n\nReferences\n\nBirch, F. (1947). Finite Elastic Strain of Cubic Crystals. Physical Review, 71(11), 809-824.\nhttps://doi.org/10.1103/PhysRev.71.809\nCairns, A. B., & Goodwin, A. L. (2015). Negative linear compressibility. Physical Chemistry\nChemical Physics, 17(32), 20449-20465. https://doi.org/10.1039/C5CP00442J\nChen, J., Hu, L., Deng, J., & Xing, X. (2015). Negative thermal expansion in functional\nmaterials: Controllable thermal expansion by chemical modifications. Chemical Society\nReviews, 44(11), 3522-3567. https://doi.org/10.1039/C4CS00461B\nCliffe, M. J., & Goodwin, A. L. (2012). PASCal: A principal axis strain calculator for thermal\nexpansion and compressibility determination. Journal of Applied Crystallography, 45(6),\n1321-1329. https://doi.org/10.1107/S0021889812043026\nGaillac, R., Pullumbi, P., & Coudert, F.-X. (2016). ELATE: An open-source online application\nfor analysis and visualization of elastic tensors. Journal of Physics: Condensed Matter,\n28(27), 275201. https://doi.org/10.1088/0953-8984/28/27/275201\nGiacovazzo, C., Monaco, H. L., Artioli, G., Viterbo, D., Milanesio, M., Ferraris, G., Gilli, G.,\nGilli, P., Zanotti, G., & Catti, M. (2011). Fundamentals of Crystallography (C. Giacovazzo,\nEd.; 3rd ed.). International Union of Crystallography. https://doi.org/10.1093/acprof:\noso/9780199573653.001.0001\nGoodwin, A. L., Keen, D. A., & Tucker, M. G. (2008). Large negative linear compressibility of\nAg 3 [Co(CN) 6 ]. Proceedings of the National Academy of Sciences of the United States of\nAmerica, 105(48), 18708-18713. https://doi.org/10.1073/pnas.0804789105\nHarris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau,\nD., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., van\nKerkwijk, M. H., Brett, M., Haldane, A., del Río, J. F., Wiebe, M., Peterson, P., …\nOliphant, T. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362.\nhttps://doi.org/10.1038/s41586-020-2649-2\nHodgson, S. A., Adamson, J., Hunt, S. J., Cliffe, M. J., Cairns, A. B., Thompson, A. L.,\nTucker, M. G., Funnell, N. P., & Goodwin, A. L. (2014). Negative area compressibility\nin silver(I) tricyanomethanide. Chemical Communications, 50(40), 5264-5266. https:\n//doi.org/10.1039/c3cc47032f\nKondrakov, A. O., Schmidt, A., Xu, J., Geßwein, H., Mönig, R., Hartmann, P., Sommer, H.,\nBrezesinski, T., & Janek, J. (2017). Anisotropic Lattice Strain and Mechanical Degradation\nof High- and Low-Nickel NCM Cathode Materials for Li-Ion Batteries. The Journal of\nPhysical Chemistry C, 121(6), 3286-3294. https://doi.org/10.1021/acs.jpcc.6b12885\nPlotly Technologies Inc. (2015). Collaborative data science. https://plot.ly\nSata, N., Shen, G., Rivers, M., & Sutton, S. (2002). Pressure-volume equation of state\nof the high-pressure B2 phase of NaCl. Physical Review B, 65(10), 104114. https:\n//doi.org/10.1103/PhysRevB.65.104114",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10574,
+   "char_end": 11009,
+   "text": "Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D.,\nBurovski, E., Peterson, P., Weckesser, W., Bright, J., van der Walt, S. J., Brett, M.,\nWilson, J., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E.,\n… van Mulbregt, P. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in\nPython. Nature Methods, 17(3), 261-272. https://doi.org/10.1038/s41592-019-0686-2",
+   "margin_text": ""
+  }
+ ]
+}

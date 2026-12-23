@@ -1,0 +1,221 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P446",
+ "doi": "10.21105/joss.02185",
+ "title": "fastSF: A parallel code for computing the structure functions of turbulence",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.02185.pdf",
+ "pdf_sha256": "9cbec00e778e6112ea0465c42b873badb8defe71db759a95980d584df236feac",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 7,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 326,
+   "doc_offset": 326,
+   "heading_end": 333,
+   "bbox": [
+    166.9,
+    283.4,
+    228.2,
+    297.7
+   ],
+   "section_end": 2818
+  },
+  {
+   "heading": "Velocity and scalar structure functions",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2818,
+   "doc_offset": 2818,
+   "heading_end": 2857,
+   "bbox": [
+    166.9,
+    704.1,
+    419.0,
+    718.5
+   ],
+   "section_end": 5473
+  },
+  {
+   "heading": "Design of the Code",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 784,
+   "doc_offset": 5473,
+   "heading_end": 5491,
+   "bbox": [
+    166.9,
+    291.9,
+    294.7,
+    306.2
+   ],
+   "section_end": 5821
+  },
+  {
+   "heading": "Pseudo-code",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1132,
+   "doc_offset": 5821,
+   "heading_end": 5832,
+   "bbox": [
+    166.9,
+    378.5,
+    224.8,
+    388.4
+   ],
+   "section_end": 9723
+  },
+  {
+   "heading": "Scaling of fastSF",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1352,
+   "doc_offset": 9723,
+   "heading_end": 9740,
+   "bbox": [
+    166.9,
+    463.4,
+    282.5,
+    478.1
+   ],
+   "section_end": 10752
+  },
+  {
+   "heading": "Conclusions",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 232,
+   "doc_offset": 10752,
+   "heading_end": 10763,
+   "bbox": [
+    166.9,
+    354.5,
+    243.3,
+    368.8
+   ],
+   "section_end": 11223
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 703,
+   "doc_offset": 11223,
+   "heading_end": 11239,
+   "bbox": [
+    166.9,
+    470.5,
+    291.7,
+    484.8
+   ],
+   "section_end": 11630
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 1110,
+   "doc_offset": 11630,
+   "heading_end": 11640,
+   "bbox": [
+    166.9,
+    614.5,
+    237.6,
+    628.9
+   ],
+   "section_end": 15444
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3042,
+   "text": "fastSF: A parallel code for computing the structure\nfunctions of turbulence\n\nShubhadeep Sadhukhan1, Shashwat Bhattacharya2, and Mahendra K.\nVerma1\n\n1 Department of Physics, Indian Institute of Technology Kanpur, Kanpur 208016, India 2\nDepartment of Mechanical Engineering, Indian Institute of Technology Kanpur 208016, India\n\nSummary\n\nTurbulence is a complex phenomenon in fluid dynamics involving nonlinear interactions between multiple scales. Structure functions are popular diagnostics in the study of statistical\nproperties properties of turbulent flows (Frisch, 1995; Kolmogorov, 1941a, 1941b). Some of\nthe earlier works comprising of such analysis are those of Gotoh et al. (2002), Ishihara et al.\n(2003), and Ishihara & Gotoh (2009) for three-dimensional (3D) hydrodynamic turbulence;\nYeung et al. (2005) and Ray et al. (2008) for passive scalar turbulence; Biferale et al. (2004)\nfor two-dimensional (2D) hydrodynamic turbulence; and Kunnen et al. (2008), Kaczorowski\n& Xia (2013), and Bhattacharya et al. (2019) for turbulent thermal convection. Structure\nfunctions are two-point statistical quantities; thus, an accurate computation of these quantities requires averaging over many points. However, incorporation of a large number of points\nmakes the computations very expensive and challenging. Therefore, we require an efficient\nparallel code for accurate computation of structure functions. In this paper, we describe\nthe design and validation of the results of fastSF, a parallel code to compute the structure\nfunctions for a given velocity or scalar field.\nfastSF is a C++ application for computing the structure functions of scalar and vector fields\non Cartesian grids of a 2D or 3D periodic box, stored as HDF5 files. The code employs MPI\n(Message Passing Interface) parallelization with equal load distribution and vectorization for\nefficiency on SIMD architectures. The user can select the range of the orders of the structure\nfunctions to be computed and the computed structure functions are written to HDF5 files\nthat can be further processed by the user.\nWe are not aware of any other open soure or commercial packages for computing structure\nfunctions; prior studies have relied on in-house software that was never publicly released. As\nan open source package, fastSF provides a standard high-performance implementation and\nthus facilitates wider use of structure functions.\nfastSF uses MPI (Pacheco, 2011) for parallelism, HDF5 (Koziol & Robinson, 2018) via H5SI\n(Chatterjee & Chatterjee, 2020) for reading gridded field data and writing structure functions,\nas well as blitz++ (Veldhuizen, 1998) for vectorized computation and yaml-cpp (Beder, 2019)\nfor reading control parameters. In the next section, we will briefly explain the velocity and\nscalar structure functions in turbulent flows.\n\nVelocity and scalar structure functions\n\nWe denote the velocity and scalar fields using u and θ respectively. The velocity difference\nbetween any two points r and r + l is δu = u(r + l) − u(r). The difference in the parallel",
+   "margin_text": "DOI: 10.21105/joss.02185\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Jed Brown\nReviewers:\n• @cpgr\n• @iljah\n\nSubmitted: 06 February 2020\nPublished: 16 January 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3044,
+   "char_end": 4687,
+   "text": "components of the velocity field along l is δu∥ = δu ·^l. The corresponding difference in the\nperpendicular component is δu? = jδu − δu∥ ^lj. Assuming statistical homogeneity, we define\nthe longitudinal velocity structure functions of order q as\nu∥\n⟨(δu∥)q⟩\n⟨[fu(r\n− u(r)g ·^l]q⟩;\nS q (l) =\n=\n+ l)\n(1)\n\nand the transverse velocity structure functions of order q as\nS q u? (l) = ⟨(δu?)q⟩ = ⟨jδu − δu∥ ^ljq⟩:\n(2)\nHere, ⟨·⟩ denotes spatial averaging. Similarly, we can define the scalar structure functions for\nthe scalar field as\nSθ(l) q\n= ⟨(δθ)q⟩ = ⟨[θ(r + l) − θ(r)]q⟩:\n(3)\n\nFor isotropic turbulence (in addition to being homogeneous), the structure functions become\njlj.\nu∥\nfunctions of l, where l =\nThe second-order velocity structure function S q (l) provides an\nestimate for the energy in the eddies of size l or less (Davidson, 2004).\n\nFigure 1: For 3D homogeneous isotropic turbulence: plots of the negative of normalized third, fifth\nand seventh-order longitudinal velocity structure functions vs. l. The negative of the normalized\nthird-order structure function is close to 4=5 (dashed line) in the inertial range.\n\nFor 3D incompressible hydrodynamic turbulence with homegeneity and isotropy, the thirdorder longitudinal velocity structure function in the inertial range (scales lying between the\nlarge-scale forcing regime and the small-scale dissipation regime) is given by (Frisch, 1995;\nKolmogorov, 1941a, 1941b)\n\nu∥\n− 4 ∼ −l;\nS 3 (l) =\nϵl\n(4)\n5\nwhere ϵ is the viscous dissipation rate. For an arbitrary order q, She & Leveque (1994)\nu∥\n∼\nproposed that the longitudinal structure functions scale as S q (l)\nζ q , where the exponent",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4689,
+   "char_end": 6706,
+   "text": "ζ q is given by\n(\n)\n( ) q=3\nq\n− 2\nζ q =\n+ 2 1\n:\n(5)\n9\n3\n\nFigure~1 exhibits the plots of the negative of the normalized 3rd, 5th, and 7th-order longitudinal velocity structure functions computed using the simulation data of 3D hydrodynamic\nturbulence (Sadhukhan et al., 2019). The structure functions are normalized by (ϵl)ζq , where\nζ q is given by Eq. (5). In the inertial range (0.2 < l < 0.7), the normalized third-order longitudinal velocity structure function is fairly close to 4=5 (represented by dashed line), consistent\nwith Kolmogorov’s theory. Moreover, the normalized fifth and seventh-order structure functions show a plateau for the same range of l, thus exhibiting consistency with She-Leveque’s\nmodel.\nIn the next section, we provide a brief description of the code.\n\nDesign of the Code\n\nIn this section, we present a sketch of the structure function computation for the velocity\nstructure functions. We employ vectorization and loops over l, thus requiring three loops for\n3D fields and two loops for 2D fields. In the following, we provide the algorithm for structure\nfunction computation for a 2D velocity field.\nPseudo-code\nData: Velocity field u in domain (L x ; L z ); number of processors P.\nProcedure:\n\n• Divide l’s among various processors. The process of data division among the processors\nhas been described later in this section.\n\n• For every processor:\n\n- for l = (l x ; l z ) assigned to the processor:\n∗ Compute δu(l x ; l z ) by taking the difference between two points with the same\nindices in pink and green subdomains as shown in Fig. 2. This feature enables\nvectorized subtraction operation.\n∗ δu∥(l x ; l z ) = δu ·^l (Vectorized).\n∗ δu?(l x ; l z ) = jδu − δu∥ ^l| (Vectorized).\n∗ for order q:\nu∥\nδuq\n· S q (l x ; l z ) = Average of\n∥ (Vectorized).\n· Su? q (l x ; l z ) = Average of δuq ? (Vectorized).\nu∥\nSu?\n· Send the values of S q (l x ; l z ), q (l x ; l z ), q, l x , and l z to the root process.\nu∥\nSu?\n• The root process stores S q (l x ; l z ) and q (l x ; l z ).\n• Stop",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6708,
+   "char_end": 8369,
+   "text": "Figure 2: The velocity difference δu(l) is computed by taking the difference between two points with\nthe same indices in the pink and the green subdomains. For example, u(l)−u(0; 0) = u B −u A , where\nB and A are the origins of the green and the pink subdomains. This feature enables vecotrization of\nthe computation.\n\nSince Su(l) q\nis important for intermediate scales (inertial range) only, we vary l upto half the\ndomain size, that is, upto (L x =2; L z =2), to save computational cost. The l’s are divided\namong MPI processors along x and z directions. Each MPI processor computes the structure\nfunctions for the points assigned to it and has access to the entire input data. After computing\nthe structure function for a given l, each processor communicates the result to the root process,\nu∥\nSu?\nwhich stores the S q (l) and q (l) arrays.\nIt is clear from Fig. 2 that the sizes of the pink or green subdomains are (L x − l x )(L z −\nl z ), which are function of l’s. This function decreases with increasing l leading to larger\ncomputational costs for small l and less cost of larger l. Hence, a straightforward division of the\ndomain among the processors along x and z directions will lead to a load imbalance. Therefore,\nwe assign both large and small l’s to each processor to achieve equal load distribution. We\nillustrate the above idea using the following example.\nConsider a one-dimensional domain of size L = 15, for which the possible l’s are\nl = f0; 1; 2; 3:::15g:\n\nWe need to compute the structure functions for l ranging from 0 to 7. We divide the task\namong four processors, with two l’s assigned to each processor. The following distribution of",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8371,
+   "char_end": 10518,
+   "text": "l’s ensures equal load distribution:\n∑\nProcessor 0:\nl = f0; 7g;\n(L − l) = (15 − 0) + (15 − 7) = 23;\n∑\nProcessor 1:\nl = f1; 6g;\n(L − l) = (15 − 1) + (15 − 6) = 23;\n∑\nProcessor 2:\nl = f2; 5g;\n(L − l) = (15 − 2) + (15 − 5) = 23;\n∑\nProcessor 3:\nl = f3; 4g;\n(L − l) = (15 − 3) + (15 − 4) = 23:\n\nSimilarly, if two processors are used, then the following distribution results in load balance.\n\nProcessor 0:\nl = f0; 7; 2; 5g;\n\nProcessor 1:\nl = f1; 6; 3; 4g:\nThis idea of load distribution has been implemented in our program and has been extended\nto higher dimensions.\nNote that for 2D, l x > 0, but l z can take both positive and negative values. However, for\nisotropic turbulence, the structure functions for +l z and −l z are statistically equal. Therefore,\nin our computations, we restrict to l x > 0, l z > 0. For anisotropic turbulence, not discussed\nhere, the structure functions will depend on (l x ; l z ) rather than l; our code will be extended\nto such systems in future.\nFor 3D turbulence, the structure functions will depend on (l x ; l y ; l z ). We divide the tasks\namong processors over l x and l y as done above for 2D turbulence. The aforementioned\nalgorithm can be easily extended to the 3D case. We employ a similar method for the\ncomputation of scalar structure functions as well.\nIn the next section, we discuss the scaling of our code.\n\nScaling of fastSF\n\nfastSF is scalable over many processors due to vectorization and equal load distribution. We\ndemonstrate the scaling of fastSF for the third-order longitudinal structure function for an\nidealized velocity field on a 1283 grid. For our computation we employ a maximum of 1024\ncores. We take the velocity field as\n2 3\nx\nu = 4 y 5 :\nz\nWe perform four runs on a Cray XC40 system (Shaheen II of KAUST) for this problem using\na total of 16, 64, 256, and 1024 cores. We used 16 cores per node for each run. In Fig. 3,\nwe plot the inverse of time taken in seconds versus the number of cores. The best fit curve\nfor these data points yields\nT −1 ∼ p0:986±0:002;\nThus, the data-points follow T−1 ∼ p curve to a good approximation. Hence, we conclude\nthat our code exhibits good scaling.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10520,
+   "char_end": 12227,
+   "text": "Figure 3: Scaling of fastSF for the computation of third-order longitudinal velocity structure function\nusing 16, 64, 256, and 1024 processors of Shaheen II. All the runs were conducted on a 1283 grid.\nWe observe a linear scaling.\n\nConclusions\n\nThis paper provides a brief description of fastSF, an efficient parallel C++ code that computes structure functions for given velocity and scalar fields. This code is shown to be scalable\nover many processors. An earlier version of the code was used by Bhattacharya et al. (2019)\nfor analyzing the structure functions of turbulent convection. We believe that fastSF will be\nuseful to turbulence community as it facilitates wider use of structure functions.\n\nAcknowledgements\n\nWe thank Roshan Samuel, Anando Chatterjee, Soumyadeep Chatterjee, and Manohar Sharma\nfor helpful discussions during the development of fastSF. We are grateful to Jed Brown, Ilja\nHonkonen, and Chris Green for a careful review of our work and their useful suggestions. Our\ncomputations were performed on Shaheen II at KAUST supercomputing laboratory, Saudi\nArabia, under the project k1416.\n\nReferences\n\nBeder, J. (2019). yaml-cpp, A YAML parser and emitter for C++. [Computer Software]\nhttps://github.com/jbeder/yaml-cpp.\nBhattacharya, S., Sadhukhan, S., Guha, A., & Verma, M. K. (2019). Similarities between\nthe structure functions of thermal convection and hydrodynamic turbulence. Physics of\nFluids, 31(11), 115107. https://doi.org/10.1063/1.5119905\nBiferale, L., Cencini, M., Lanotte, A. S., Sbragaglia, M., & Toschi, F. (2004). Anomalous\nscaling and universality in hydrodynamic systems with power-law forcing. New Journal of\nPhysics, 6, 37. https://doi.org/10.1088/1367-2630/6/1/037",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12229,
+   "char_end": 15444,
+   "text": "Chatterjee, A., & Chatterjee, S. (2020). H5SI. [Computer Software] https://https://github.\ncom/anandogc/h5si.\nDavidson, P. A. (2004). Turbulence: An Introduction for Scientists and Engineers. Oxford\nUniversity Press. https://doi.org/10.1093/acprof:oso/9780198722588.001.0001\nFrisch, U. (1995). Turbulence: The Legacy of A. N. Kolmogorov. Cambridge University Press.\nhttps://doi.org/10.1017/CBO9781139170666\nGotoh, T., Fukayama, D., & Nakano, T. (2002). Velocity field statistics in homogeneous\nsteady turbulence obtained using a high-resolution direct numerical simulation. Physics of\nFluids, 14(3), 1065-1081. https://doi.org/10.1063/1.1448296\nIshihara, T., & Gotoh, T. (2009). Study of high-Reynolds number isotropic turbulence by\ndirect numerical simulation. Annual Review of Fluid Mechanics, 41(1), 165-180. https:\n//doi.org/10.1146/annurev.fluid.010908.165203\nIshihara, T., Yokokawa, M., Itakura, K., & Uno, A. (2003). Energy dissipation rate and energy\nspectrum in high resolution direct numerical simulations of turbulence in a periodic box.\nPhysics of Fluids, 15(2), L21. https://doi.org/10.1063/1.1539855\nKaczorowski, M., & Xia, K.-Q. (2013). Turbulent flow in the bulk of Rayleigh-Bénard convection: small-scale properties in a cubic cell. Journal of Fluid Mechanics, 722, 596-617.\nhttps://doi.org/10.1017/jfm.2013.74\nKolmogorov, A. N. (1941a). Dissipation of Energy in Locally Isotropic Turbulence. Doklady\nAcademii Nauk SSSR, 32(1), 16-18. https://doi.org/10.1098/rspa.1991.0076\nKolmogorov, A. N. (1941b). The local structure of turbulence in incompressible viscous\nfluid for very large Reynolds numbers. Doklady Academii Nauk SSSR, 30(4), 301-305.\nhttps://doi.org/10.1098/rspa.1991.0075\nKoziol, Q., & Robinson, D. (2018). HDF5. [Computer Software] https://doi.org/10.11578/\ndc.20180330.1.\nKunnen, R. P. J., Clercx, H. J. H., Geurts, B. J., Bokhoven, L. J. A. van, Akkermans, R. A.\nD., & Verzicco, R. (2008). Numerical and experimental investigation of structure-function\nscaling in turbulent Rayleigh-Bénard convection. Physical Review E, 77(1), 016302. https:\n//doi.org/10.1103/PhysRevE.77.016302\nPacheco, P. S. (2011). An introduction to parallel programming. Morgan Kaufmann. https:\n//doi.org/10.1016/C2009-0-18471-4\nRay, S. S., Mitra, D., & Pandit, R. (2008). The universality of dynamic multiscaling in homogeneous, isotropic Navier-Stokes and passive-scalar turbulence. New Journal of Physics,\n10(3), 033003. https://doi.org/10.1088/1367-2630/10/3/033003\nSadhukhan, S., Samuel, R., Verma, M. K., Stepanov, R., Plunian, F., & Samtaney, R. (2019).\nEnstrophy transfers in helical turbulence. Physical Review Fluids, 4, 84607. https://doi.\norg/10.1103/PhysRevFluids.4.084607\nShe, Z.-S., & Leveque, E. (1994). Universal scaling laws in fully developed turbulence. Physical Review Letters, 72(3), 336-339. https://doi.org/10.1103/PhysRevLett.72.336\nVeldhuizen, T. L. (1998).\nArrays in blitz++.\nInternational Symposium on Computing in Object-Oriented Parallel Environments, 223-230.\nhttps://doi.org/10.1007/\n3-540-49372-7_24\nYeung, P. K., Donzis, D. A., & Sreenivasan, K. R. (2005). High-Reynolds-number simulation\nof turbulent mixing. Physics of Fluids, 17(8), 081703. https://doi.org/10.1063/1.2001690",
+   "margin_text": ""
+  }
+ ]
+}

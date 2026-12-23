@@ -1,0 +1,167 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P504",
+ "doi": "10.21105/joss.01620",
+ "title": "Eyestream: An Open WebSocket-based Middleware for Serializing and Streaming Eye Tracker Event Data from Gazepoint GP3 HD Research Hardware",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.01620.pdf",
+ "pdf_sha256": "dc876cbe2666c8e9948a9270a8f264d2fa903c8bdd42ff1656bc46b18db6b032",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 234,
+   "doc_offset": 234,
+   "heading_end": 241,
+   "bbox": [
+    166.9,
+    280.7,
+    228.2,
+    295.1
+   ],
+   "section_end": 2282
+  },
+  {
+   "heading": "Eyestream and Its Uses",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 50,
+   "doc_offset": 2282,
+   "heading_end": 2304,
+   "bbox": [
+    166.9,
+    394.4,
+    321.0,
+    408.7
+   ],
+   "section_end": 4415
+  },
+  {
+   "heading": "On-going Research Projects Using Eyestream",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 493,
+   "doc_offset": 4415,
+   "heading_end": 4457,
+   "bbox": [
+    166.9,
+    506.9,
+    464.3,
+    521.3
+   ],
+   "section_end": 4775
+  },
+  {
+   "heading": "License",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 853,
+   "doc_offset": 4775,
+   "heading_end": 4782,
+   "bbox": [
+    166.9,
+    611.4,
+    214.7,
+    625.8
+   ],
+   "section_end": 4934
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1012,
+   "doc_offset": 4934,
+   "heading_end": 4950,
+   "bbox": [
+    166.9,
+    691.6,
+    291.7,
+    705.9
+   ],
+   "section_end": 5083
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 5083,
+   "heading_end": 5093,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 7393
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 157.0,
+   "char_start": 0,
+   "char_end": 2230,
+   "text": "Eyestream: An Open WebSocket-based Middleware for\nSerializing and Streaming Eye Tracker Event Data from\nGazepoint GP3 HD Research Hardware\n\nMatthew L. Hale1\n\n1 School of Interdisciplinary Informatics, University of Nebraska at Omaha\n\nSummary\n\nEye trackers enable a wide range of research and development activities in academia, medicine,\nand industry. Researchers and developers using eye trackers are able to collect rich user interaction data such as user fixation durations, points of gaze, and 3D models of user pupils\nthat enable unique analysis and applications in areas such as user-interaction design, rehabilitative/restorative medicine, and marketing. Most eye trackers, including the two with the\nlargest market share Gazepoint GP3 HD (“GP3 HD Eye Tracker 150Hz,” 2018) and the\nTobii Pro X3-120 (Olsen, 2012), ship with proprietary desktop software packages that collect, house, and analyze captured data. This closed source delivery model makes it difficult\nfor researchers and developers to directly interact with raw eye tracker data, which prevents\ncustom analysis and hinders application development and integration efforts. Further, most\nclosed-source eye tracker analysis tools do not support streaming and real-time analysis applications.\nWhile the Gazepoint GP3 HD (“GP3 HD Eye Tracker 150Hz,” 2018) is designed to work with\nGazepoint’s proprietary analysis software, it also provides an underutilized alternative low-level\nXML-based API called OpenGaze for extracting data from the hardware. We have created a\ntool on top of OpenGaze called Eyestream. Eyestream is capable of serializing hardwarecaptured eye tracker data as JSON and streaming it in real-time, at frequencies up to 150hz,\nto desktop, web, or mobile applications. Eyestream is an open source package designed to\noperate as middleware between the Gazepoint GP3 and applications that consume eye tracker\ndata for analysis or visualization purposes. It was implemented using Python 2.7, a web\nsocket server framework called Django Channels (“Django Channels,” 2018), an in-memory\ndatabase caching tool called Redis (Carlson, 2013), and a modified version of PyOpenGaze\n(Dalmaijer, 2017). Eyestream is containerized using Docker (Boettiger, 2015).",
+   "margin_text": "DOI: 10.21105/joss.01620\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Christopher R. Madan\nReviewers:\n• @RingoHHuang\n• @adswa\n\nSubmitted: 25 May 2019\nPublished: 21 November 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2232,
+   "char_end": 3150,
+   "text": "Figure 1: System-level architecture of eyestream\n\nEyestream and Its Uses\n\nEyestream provides a real-time streaming interface to other software applications that enable\na wide-variety of applications. The streaming interface is built using websockets. Any application on any platform or written in any language can interact with Eyestream provided that\nit can establish a websocket. All major languages (C/C++/C#, Python, Java, JavaScript,\nRuby, Go, etc) have direct or library support for websockets, making Eyestream’s approach\nwidely open. Figures 2, 3, and 4 show the Eyestream platform from three perspectives: 2)\nThe Eyestream server running in the command line, 3) Eyestream’s invocation of the underlying Gazepoint eye monitoring software, and 4) a console, in Google Chrome Developer\nTools, printing streaming eye data it is receiving from the server.\n\nFigure 2: Eyestream’s websocket server running on console",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3152,
+   "char_end": 3920,
+   "text": "Figure 3: Gazepoint real-time eye monitor invoked by Eyestream\n\nFigure 4: Data streaming to a browser is printed in the console\nOne common use for real-time eyetracker data is the generation of real-time heatmaps showing\nthe temporal progression of user eye movements. An example application using Eyestream\nto build real-time heatmaps is shown in Figure 5. This application, called Cybertrust, is a\nresearch and training platform that helps users identify phishing attempts. In this example,\nas the user’s gaze travels across the screen (depicted as the black line), the heatmap overlay\ngradually changes color to reflect the amount of time spent fixating on a particular area.\nHeatmap data is rendered using a D3 plot so that users and trainers can see what they are",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3922,
+   "char_end": 5081,
+   "text": "focusing on within phishing content.\nOther possible applications for Eyestream include medical tools for restorative eye or stroke\ncare (Kasten, Bunzenthal, & Sabel, 2006), examining areas of interest within a page for UI\ndesign or marketing (Goldberg, Stimson, Lewenstein, Scott, & Wichansky, 2002), and as an\ninteraction modality for video games (Corcoran, Nanu, Petrescu, & Bigioi, 2012) or virtual\nreality systems.\n\nFigure 5:\nHeatmap of eye movements as viewed in a phishing training app\n\nOn-going Research Projects Using Eyestream\n\nEyestream is currently in use within the Cybertrust phishing research platform (M. L. Hale\net al., 2015; M. L. Hale, Gamble, et al., 2015; Hale, Walter, Lin, & Gamble, 2016; Hefley,\nWethor, & Hale, 2018). Cybertrust is a gamified experimentation platform used to identify\nfactors related to phishing victimization.\n\nLicense\n\nEyestream is licensed under the GNU General Public License and can be found on the following\nGitHub repository: https://github.com/MLHale/eyestream.\n\nAcknowledgements\n\nWe acknowledge contributions by Gabi Wethor (gewethor on GitHub) for her work in testing\nthe installation and usage instructions.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5083,
+   "char_end": 7393,
+   "text": "References\n\nBoettiger, C. (2015). An Introduction to Docker for Reproducible Research. ACM SIGOPS\nOperating Systems Review, 49(1), 71-79. doi:10.1145/2723872.2723882\nCarlson, J. L. (2013). Redis in Action. Manning Publications Co.\nCorcoran, P. M., Nanu, F., Petrescu, S., & Bigioi, P. (2012). Real-time Eye Gaze Tracking\nfor Gaming Design and Consumer Electronics Systems. IEEE Transactions on Consumer\nElectronics, 58(2), 347-355. doi:10.1109/TCE.2012.6227433\nDalmaijer, E. (2017, May). Esdalmaijer/PyOpenGaze. GitHub. Retrieved from https://\ngithub.com/esdalmaijer/PyOpenGaze\nDjango Channels. (2018).Django Channels - 2.1.7 documentation. Retrieved from https:\n//channels.readthedocs.io/en/latest/\nGoldberg, J. H., Stimson, M. J., Lewenstein, M., Scott, N., & Wichansky, A. M. (2002). Eye\nTracking in Web Search Tasks: Design Implications. In Proceedings of the 2002 symposium\non eye tracking research & applications (pp. 51-58). ACM. doi:10.1145/507079.507082\nGP3 HD Eye Tracker 150Hz. (2018).Gazepoint. Retrieved from https://www.gazept.com/\nproduct/gp3hd/\nHale, M. L., Gamble, R. F., & Gamble, P. (2015). CyberPhishing: A Game-based Platform\nfor Phishing Awareness Testing. In 2015 48th Hawaii International Conference on System\nSciences (pp. 5260-5269). IEEE. doi:10.1109/HICSS.2015.670\nHale, M. L., Gamble, R., Hale, J., Haney, M., Lin, J., & Walter, C. (2015). Measuring the\nPotential for Victimization in Malicious Content. In 2015 IEEE International Conference on\nWeb Services (pp. 305-312). IEEE. doi:10.1109/ICWS.2015.49\nHale, M. L., Walter, C., Lin, J., & Gamble, R. F. (2016). Apriori Prediction of Phishing Victimization Based on Structural Content Factors. International Journal of Services Computing,\n1-13. doi:https://doi.org/10.29268/stsc.2017.5.1.1\nHefley, M., Wethor, G., & Hale, M. L. (2018). Multimodal Data Fusion and Behavioral\nAnalysis Tooling for Exploring trust, Trust-propensity, and Phishing Victimization in Online\nEnvironments, 862-871. doi:10.24251/HICSS.2018.108\nKasten, E., Bunzenthal, U., & Sabel, B. A. (2006). Visual Field Recovery After Vision Restoration Therapy (VRT) is Independent of Eye Movements: An Eye Tracker Study. Behavioural\nbrain research, 175(1), 18-26. doi:10.1016/j.bbr.2006.07.024\nOlsen, A. (2012). The Tobii I-VT fixation filter. Tobii Technology, 1-21.",
+   "margin_text": ""
+  }
+ ]
+}

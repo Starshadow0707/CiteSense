@@ -1,0 +1,172 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P581",
+ "doi": "10.21105/joss.06031",
+ "title": "libEnsemble: A complete Python toolkit for dynamic ensembles of calculations",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.06031.pdf",
+ "pdf_sha256": "aae54eb91558ef30169727453c87d174cd9a0f7ba95048f40ba81344539223ab",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 481,
+   "doc_offset": 481,
+   "heading_end": 488,
+   "bbox": [
+    166.9,
+    304.4,
+    223.2,
+    318.3
+   ],
+   "section_end": 1071
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1071,
+   "doc_offset": 1071,
+   "heading_end": 1088,
+   "bbox": [
+    166.9,
+    432.2,
+    283.6,
+    446.2
+   ],
+   "section_end": 3379
+  },
+  {
+   "heading": "Related Work",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 779,
+   "doc_offset": 3379,
+   "heading_end": 3391,
+   "bbox": [
+    166.9,
+    224.6,
+    236.6,
+    236.2
+   ],
+   "section_end": 5029
+  },
+  {
+   "heading": "libEnsemble Functionality",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2429,
+   "doc_offset": 5029,
+   "heading_end": 5054,
+   "bbox": [
+    166.9,
+    504.0,
+    294.7,
+    515.6
+   ],
+   "section_end": 7034
+  },
+  {
+   "heading": "Representative libEnsemble Use Cases",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 374,
+   "doc_offset": 7034,
+   "heading_end": 7070,
+   "bbox": [
+    166.9,
+    186.2,
+    398.8,
+    200.1
+   ],
+   "section_end": 7855
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1195,
+   "doc_offset": 7855,
+   "heading_end": 7870,
+   "bbox": [
+    166.9,
+    391.8,
+    274.6,
+    405.7
+   ],
+   "section_end": 8258
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1598,
+   "doc_offset": 8258,
+   "heading_end": 8268,
+   "bbox": [
+    166.9,
+    495.9,
+    231.8,
+    509.8
+   ],
+   "section_end": 12543
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2598,
+   "text": "libEnsemble: A complete Python toolkit for dynamic\nensembles of calculations\nStephen Hudson 1*¶, Jeffrey Larson 1*, John-Luke Navarro 1*, and\nStefan M. Wild 2,3*\n\n1 Mathematics and Computer Science Division, Argonne National Laboratory, Lemont, IL, USA 2\nAMCR Division, Lawrence Berkeley National Laboratory, Berkeley, CA, USA 3 Industrial Engineering and\nManagement Sciences, Northwestern University, Evanston, IL, USA ¶ Corresponding author * These\nauthors contributed equally.\n\nSummary\nAlmost all science and engineering applications eventually stop scaling: their runtime no longer\ndecreases as available computational resources increase. Therefore, many applications will\nstruggle to efficiently use emerging extreme-scale high-performance, parallel, and distributed\nsystems. libEnsemble is a complete Python toolkit and workflow system for intelligently\ndriving ensembles of experiments or simulations at massive scales. It enables and encourages\nmultidisciplinary design, decision, and inference studies portably running on laptops, clusters,\nand supercomputers.\n\nStatement of Need\nWhile a growing number of packages are aimed at workflows, relatively few focus on running\ndynamic ensembles of calculations on clusters and supercomputers. Dynamic ensembles are\nworkflows of computations that are defined and steered based on intermediate results. Examples\ninclude determining simulation parameters using numerical optimization methods, machine\nlearning techniques, or statistical calibration tools. In each of these examples, the ensemble\nmembers are typically simulations that use different parameters or data. Additional examples\nof applications that have used libEnsemble are surveyed in the Representative libEnsemble Use\nCases section below.\nThe target audience for libEnsemble includes scientists, engineers, and other researchers who\nstand to benefit from such dynamic workflows.\nKey considerations for packages running dynamic ensembles include the following:\n• Ease of use - whether the software requires a complex setup\n• Portability - running on diverse machines with different schedulers, hardware, and\ncommunication modes (e.g., MPI runners) with minimal modification to user scripts\n• Scalability - working efficiently with large-scale and/or many concurrent simulations\n• Interoperability - the modularity of the package and the ability to interoperate with\nother packages\n• Adaptive resource management - the ability to adjust resources given to each simulation\nthroughout the ensemble\n• Efficient resource utilization - including the ability to cancel simulations on the fly",
+   "margin_text": "DOI: 10.21105/joss.06031\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mehmet Hakan Satman\n\nReviewers:\n• @jsoishi\n• @SergeyYakubov\n\nSubmitted: 01 November 2023\nPublished: 18 December 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2600,
+   "char_end": 6658,
+   "text": "libEnsemble seeks to satisfy the above criteria using a generator-simulator-allocator model.\nlibEnsemble’s generators, simulators, and allocators - commonly referred to as user functions -\nare simply Python functions that accept and return NumPy (Harris et al., 2020) structured\narrays. Generators produce input for simulators, simulators evaluate those inputs, and allocators\ndecide whether and when a simulator or generator should be called; any level of complexity is\nsupported. Multiple concurrent instances (an “ensemble”) of user functions are coordinated by\nlibEnsemble’s worker processes. Workers are typically assigned/reassigned compute resources;\nwithin user functions, workers can launch applications, evaluate intermediate results, and\ncommunicate via the manager.\n\nRelated Work\nOther packages for managing workflows and ensembles include Colmena (Ward et al., 2021)\nand the RADICAL-Ensemble Toolkit (Balasubramanian et al., 2016) as well as packages such\nas Parsl (Babuji et al., 2019) and Balsam (Salim et al., 2019) that provide backend dispatch\nand execution.\nlibEnsemble’s unique generator-simulator-allocator paradigm eliminates the need for users to\nexplicitly define task dependencies. Instead, it emphasizes data dependencies between these\ncustomizable Python user functions. This modular design also lends itself to exploiting the large\nlibrary of example user functions provided with libEnsemble or available from the community\n(e.g., libEnsemble Community (2023)), maximizing code reuse. For instance, users can readily\nchoose an existing generator function and tailor a simulator function to their particular needs.\nlibEnsemble takes the philosophy of minimizing required dependencies while supporting various\nbackend mechanisms when needed. In contrast to other packages that cover only a subset\nof such a workflow, libEnsemble is a complete toolkit that includes generator-in-the-loop\nand backend mechanisms. For example, Colmena uses frontend components to create and\ncoordinate tasks while using Parsl to dispatch simulations.\nFor example, the vast majority of current use cases do not require a database or special runtime\nenvironment. For use cases that have such requirements, Balsam can be used on the backend\nby substituting the regular MPI executor for the Balsam executor. This approach simplifies the\nuser experience and reduces the initial setup and adoption costs when using libEnsemble.\n\nlibEnsemble Functionality\nlibEnsemble communicates between a manager and multiple workers using either Python’s\nbuilt-in multiprocessing, MPI (via mpi4py (Dalcín et al., 2008)), or TCP.\nTo achieve portability, libEnsemble detects runtime setup information not commonly detected\nby other packages: It detects crucial system information such as scheduler details, MPI\nrunners, core counts, and GPU counts (for different types of GPUs) and uses these to produce\nrun-lines and GPU settings for these systems, without the user having to alter scripts. For\nexample, on a system that uses Slurm’s srun, libEnsemble will use srun options to assign\nGPUs, while on other systems it will assign GPUs via the appropriate environment variables\nsuch as ROCR_VISIBLE_DEVICES or CUDA_VISIBLE_DEVICES, allowing the user to simply state\nthe number of GPUs needed for each simulation. For cases where autodetection is insufficient,\nthe user can supply platform information or the name of a known system via scripts or an\nenvironment variable. This makes it simple to transfer user scripts between platforms.\nBy default, libEnsemble equally divides available compute resources among workers. When\nsimulation parameters are created, however, the number of processes and GPUs can also\nbe specified for each simulation. The close coupling between the libEnsemble generators\nand simulators enables a generator to perform tasks such as asynchronously receiving results,\nupdating models, and canceling previously initiated simulations. Simulations that are already\nrunning can be terminated and resources recovered. This approach is more flexible compared",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6660,
+   "char_end": 9438,
+   "text": "with other packages, where the generation of simulations is external to the dispatch of a batch\nof simulations.\nlibEnsemble also supports “persistent user functions” that maintain their state while running\non workers. This prevents the need to store and reload data as is done by other ensemble\npackages that support only a fire-and-forget approach to ensemble components.\n\nRepresentative libEnsemble Use Cases\nExamples of libEnsemble applications in science and engineering include the following:\n• Optimization of variational algorithms on quantum computers (Liu et al., 2022)\n• Parallelization of the ParMOO solver for multiobjective simulation optimization problems\n(Chang & Wild, 2023)\n• Design of particle accelerators (A. Ferran Pousa et al., 2022; A. Ferran Pousa et al.,\n2023; Neveu et al., 2023)\n• Sequential Bayesian experimental design (Sürer et al., 2023) and Bayesian calibration\n(Chan et al., 2023)\nA selection of community-provided libEnsemble functions and workflows that users can build\noff is maintained in libEnsemble Community (2023).\nAdditional details on the parallel features and scalability of libEnsemble can be found in Hudson\net al. (2022) and Hudson et al. (2023).\n\nAcknowledgments\nWe acknowledge contributions from David Bindel. This article was supported in part by the\nPETSc/TAO activity within the U.S. Department of Energy’s (DOE’s) Exascale Computing\nProject (17-SC-20-SC) and by the CAMPA, ComPASS, and NUCLEI SciDAC projects within\nDOE’s Office of Science, Advanced Scientific Computing Research under contract numbers\nDE-AC02-06CH11357 and DE-AC02-05CH11231.\n\nReferences\nBabuji, Y., Woodard, A., Li, Z., Katz, D. S., Clifford, B., Kumar, R., Lacinski, L., Chard, R.,\nWozniak, J., Foster, I., Wilde, M., & Chard, K. (2019). Parsl: Pervasive parallel programming in Python. Proceedings of the 28th International Symposium on High-Performance\nParallel and Distributed Computing. https://doi.org/10.1145/3307681.3325400\nBalasubramanian, V., Treikalis, A., Weidner, O., & Jha, S. (2016). Ensemble toolkit: Scalable\nand flexible execution of ensembles of tasks. International Conference on Parallel Processing,\n458-463. https://doi.org/10.1109/ICPP.2016.59\nChan, M. Y.-H., Plumlee, M., & Wild, S. M. (2023). Constructing a simulation surrogate\nwith partially observed output. Technometrics. https://doi.org/10.1080/00401706.2023.\n2210170\nChang, T. H., & Wild, S. M. (2023). Designing a framework for solving multiobjective\nsimulation optimization problems (No. 2304.06881). arXiv. https://doi.org/10.48550/\narXiv.2304.06881\nDalcín, L., Paz, R., Storti, M., & D’Elía, J. (2008). MPI for Python: Performance improvements\nand MPI-2 extensions. Journal of Parallel and Distributed Computing, 68(5), 655-662.\nhttps://doi.org/10.1016/j.jpdc.2007.09.005",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9440,
+   "char_end": 12543,
+   "text": "Ferran Pousa, A., Jalas, S., Kirchen, M., Martinez de la Ossa, A., Thévenet, M., Hudson,\nS., Larson, J., Huebl, A., Vay, J.-L., & Lehe, R. (2022). Multitask optimization of laserplasma accelerators using simulation codes with different fidelities. Proceedings of the 13th\nInternational Particle Accelerator Conference, 13, 1761-1764. https://doi.org/10.18429/\nJACoW-IPAC2022-WEPOST030\nFerran Pousa, A., Jalas, S., Kirchen, M., Martinez de la Ossa, A., Thévenet, M., Hudson, S.,\nLarson, J., Huebl, A., Vay, J.-L., & Lehe, R. (2023). Bayesian optimization of laser-plasma\naccelerators assisted by reduced physical models. Physical Review Accelerators and Beams,\n26, 084601. https://doi.org/10.1103/PhysRevAccelBeams.26.084601\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau, D.,\nWieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Río, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nHudson, S., Larson, J., Navarro, J.-L., & Wild, S. M. (2022). libEnsemble: A library\nto coordinate the concurrent evaluation of dynamic ensembles of calculations. IEEE\nTransactions on Parallel and Distributed Systems, 33(4), 977-988. https://doi.org/10.\n1109/TPDS.2021.3082815\nHudson, S., Larson, J., Wild, S. M., Bindel, D., & Navarro, J.-L. (2023). libEnsemble user\nmanual, version 1.0.0 [Tech report]. Argonne National Laboratory. https://libensemble.\nreadthedocs.io\nlibEnsemble Community. (2023). A selection of libEnsemble functions and complete workflows\nfrom the community. https://github.com/Libensemble/libe-community-examples\nLiu, X., Angone, A., Shaydulin, R., Safro, I., Alexeev, Y., & Cincio, L. (2022). Layer VQE: A\nvariational approach for combinatorial optimization on noisy quantum computers. IEEE\nTransactions on Quantum Engineering, 3, 1-20. https://doi.org/10.1109/TQE.2021.\n3140190\nNeveu, N., Chang, T. H., Franz, P., Hudson, S., & Larson, J. (2023). Comparison of\nmultiobjective optimization methods for the LCLS-II photoinjector. Computer Physics\nCommunications, 283, 108566. https://doi.org/10.1016/j.cpc.2022.108566\nSalim, M., Uram, T., Childers, J. T., Vishwanath, V., & Papka, M. (2019). Balsam: Near realtime experimental data analysis on supercomputers. 1st Annual Workshop on Large-Scale\nExperiment-in-the-Loop Computing. https://doi.org/10.1109/xloop49562.2019.00010\nSürer, Ö., Plumlee, M., & Wild, S. M. (2023). Sequential Bayesian experimental design\nfor calibration of expensive simulation models. Technometrics. https://doi.org/10.1080/\n00401706.2023.2246157\nWard, L., Sivaraman, G., Pauloski, J. G., Babuji, Y., Chard, R., Dandu, N., Redfern, P. C.,\nAssary, R. S., Chard, K., Curtiss, L. A., Thakur, R., & Foster, I. (2021). Colmena: Scalable\nmachine-learning-based steering of ensemble simulations for high performance computing.\nWorkshop on Machine Learning in High Performance Computing Environments, 9-20.\nhttps://doi.org/10.1109/MLHPC54614.2021.00007",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P288",
+ "doi": "10.21105/joss.06693",
+ "title": "DataRepExp: a R shiny Application that makes Data FAIR for Data Repositories",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.06693.pdf",
+ "pdf_sha256": "f04857ff53fd61527a6d1deadb854880fac46eac8daf3936d24d29ce5ad4c35c",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 713,
+   "doc_offset": 713,
+   "heading_end": 720,
+   "bbox": [
+    166.9,
+    343.2,
+    223.2,
+    357.2
+   ],
+   "section_end": 1583
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1583,
+   "doc_offset": 1583,
+   "heading_end": 1600,
+   "bbox": [
+    166.9,
+    507.2,
+    283.6,
+    521.1
+   ],
+   "section_end": 4881
+  },
+  {
+   "heading": "Methods",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1755,
+   "doc_offset": 4881,
+   "heading_end": 4888,
+   "bbox": [
+    166.9,
+    371.5,
+    220.2,
+    385.4
+   ],
+   "section_end": 5612
+  },
+  {
+   "heading": "Deployment",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2486,
+   "doc_offset": 5612,
+   "heading_end": 5622,
+   "bbox": [
+    166.9,
+    538.3,
+    227.1,
+    549.9
+   ],
+   "section_end": 5843
+  },
+  {
+   "heading": "Overview",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2717,
+   "doc_offset": 5843,
+   "heading_end": 5851,
+   "bbox": [
+    166.9,
+    611.9,
+    222.2,
+    625.8
+   ],
+   "section_end": 7391
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1376,
+   "doc_offset": 7391,
+   "heading_end": 7407,
+   "bbox": [
+    166.9,
+    603.5,
+    281.3,
+    617.4
+   ],
+   "section_end": 7611
+  },
+  {
+   "heading": "Funding",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1596,
+   "doc_offset": 7611,
+   "heading_end": 7618,
+   "bbox": [
+    166.9,
+    683.5,
+    214.9,
+    697.4
+   ],
+   "section_end": 7836
+  },
+  {
+   "heading": "Availability and Community Guidelines",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 7836,
+   "heading_end": 7873,
+   "bbox": [
+    166.9,
+    102.0,
+    399.2,
+    115.9
+   ],
+   "section_end": 8062
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 226,
+   "doc_offset": 8062,
+   "heading_end": 8072,
+   "bbox": [
+    166.9,
+    170.2,
+    231.8,
+    184.1
+   ],
+   "section_end": 13043
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3124,
+   "text": "DataRepExp: a R shiny Application that makes Data\nFAIR for Data Repositories\nRory Chen 1, Vibeke S Catts 1, Ashleigh Vella 1, Juan Carlo San\nJose 2, Sarah Bauermeister 3,4, Joshua Bauermeister 3,4, Emma\nSquires 3,5, Simon Thompson 3,5, John Gallacher 3,4, and Perminder S.\nSachdev 1\n\n1 Centre for Healthy Brain Ageing, Discipline of Psychiatry & Mental Health, School of Clinical\nMedicine, University of New South Wales, Sydney, Australia 2 Research Technology Services, University\nof New South Wales, Sydney, Australia 3 Dementias Platform UK, Oxford, United Kingdom 4\nDepartment of Psychiatry, University of Oxford, Oxford, United Kingdom 5 Population Data Science,\nSwansea University, Swansea, United Kingdom\n\nSummary\nThe Data Repository Explorer, DataRepExp, is an open-source R Shiny application developed\nto improve the findability, accessibility, interoperability, and reusability (FAIR) (Wilkinson et al.,\n2016) of research data held in a data repository. The application displays standardised metadata\nacross multiple studies including data availability by categories (such as demographics, medical\nhistory, imaging data and genomic data) to allow high-level comparison. It enables users to\nexplore and run preliminary analysis from participants that match certain criteria. In addition, it\nprovides features to export reports and aggregated results for data access application purposes.\nThe application was initially developed for a discipline-specific data-sharing platform, the\nDementias Platform Australia (DPAU) (CHeBA (Centre for Healthy Brain Ageing), UNSW,\n2024a).\n\nStatement of Need\nData repositories have become increasingly important in recent years as more emphasis has\nbeen placed on open science practices and data sharing. By making data publicly available\nthrough repositories, researchers can ensure data persistence and support data preservation,\nas well as facilitate the reuse of their data, thereby increasing the potential for new scientific\ndiscoveries.\nHowever, challenges exist for data findability, accessibility, interoperability, and reusability\n(FAIR). Even though most data repositories have adopted various metadata schemas to\ndescribe the dataset (Contaxis et al., 2022), it is increasingly a challenge for researchers to find\nrelevant data that meet research interests or needs (Gregory, 2018). For multi-study research,\napplying to access different datasets usually comes with diverse and complicated data-sharing\nrequirements and workflows, extensive administrative workloads and waiting periods. Upon\napproval, substantial efforts of data harmonization are usually required due to inconsistent\ndata structures and labelling conventions, and harmonised datasets are hardly reused. We\nfound that many data repositories do not provide comprehensive metadata, nor centralised\ntables for comparison. With repositories that provide data visualisation, Power BI and Tableau\nare commonly used but costs are incurred. R-shiny could provide more flexibility and functions\nat a fraction of the cost.\nDesigned to enable easier access to research data held in data repositories, DPAU seeks to",
+   "margin_text": "DOI: 10.21105/joss.06693\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Chris Vernon\nReviewers:\n• @elimillera\n• @pydemull\n• @ZekeMarshall\n\nSubmitted: 01 March 2024\nPublished: 30 September 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3126,
+   "char_end": 6013,
+   "text": "address these challenges with R-Shiny (Chang et al., 2023). The application designed for DPAU\nincludes rich metadata and a set of commonly used variables (Bauermeister, Phatak, et al.,\n2023), identified as being of broad interest to dementia research, harmonised using the C-Surv\ndata model (Bauermeister, Bauermeister, et al., 2023), which has been developed by Dementias\nPlatform UK (DPUK) (Bauermeister et al., 2020), and adopted by Alzheimer’s Disease Data\nInitiative (ADDI) (Alzheimer’s Disease Data Initiative, 2024) and DPAU. Researchers can\nidentify data points from participants that match certain criteria, using filters at study and/or\nparticipant levels, then explore and conduct preliminary analysis on the filtered dataset. The\napplication also allows users to export reports and aggregated results. The exported reports can\nthen be used when submitting a single centralised data access application form for accessing\ndata from multiple studies through the DPAU Data Portal (CHeBA (Centre for Healthy Brain\nAgeing), UNSW, 2024b).\nDataRepExp was created with simulated data and a list of generalized health-related variables.\nThis work can be modified and utilized by other data repositories by adopting the disciplinespecific metadata schema and common variables. Considering some repositories may hold\nhighly sensitive data, or individual-level data may not be not available, a metadata-only version\nDataRepExp has also been developed, and relevant code is included in the GitHub Repository.\nWith rich metadata for findability, the interactive visualization dashboard for accessibility,\nstandardization and harmonization for data interoperability and reusability, this tool can improve\nthe FAIR of research data held in a data repository.\n\nMethods\n\nDataRepExp was written using R (R Core Team, 2024) and JavaScript using the following\npackages:\n• Shiny: shiny (Chang et al., 2023), shinydashboard (Chang & Borges Ribeiro, 2021),\nshinyWidgets (Perrier et al., 2024), shinyjs (Attali, 2021), golem (Fay et al., 2024).\n• Data manipulation: dplyr (Wickham, François, et al., 2023), tidyr (Wickham et al.,\n2024), tidyverse (Wickham et al., 2019), forcats (Wickham, 2023), useful (Lander, 2023),\nmagrittr (Bache & Wickham, 2022), purrr (Wickham & Henry, 2023).\n• Data Report and Visualisation: ggplot2 (Wickham et al., 2016), plotly (Sievert, 2020),\nscales (Wickham, Pedersen, et al., 2023), DT (Xie et al., 2024), htmltools (Cheng et al.,\n2023), fontawesome (Iannone, 2023).\n\nDeployment\nThe Data Repository Explorer, DataRepExp, is hosted through easy-to-use shinyapps.io, while\nthe DPAU version is hosted on AWS environment using Shiny Server for high availability,\nscalability, security, and compliance.\n\nOverview\nThe application layout features a side menu, through which the users can navigate through\ntabs, and the main view which displays the content of the selected tab.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6015,
+   "char_end": 7834,
+   "text": "Figure 1: Screenshot of DataRepExp\n\n• First tab - Overview: includes statement and navigation instructions.\n• Second tab - Metadata: two metadata tables for high-level comparison.\n• Third tab - Filters and Filter Reports: users can adjust and apply filters to identify\nparticipants and studies that match selected criteria. They can download the Filter\nReport with the list of studies that matches the filters selected.\n• Fourth tab - Visualisation: plots are organised by different domains, generated using the\nfiltered dataset.\n• Fifth tab - Preliminary Analysis: users can select variables of interest and run the\npreliminary analysis using the filtered dataset.\nApplication features include:\n• Simulation: For demonstration purposes, we generated simulated data. Scripts and\nreference documents used to generate the data can be found in the GitHub repository.\n• Modularisation: DataRepExp was built in Shiny modules under the golem structure.\nModularity makes the app easy to test, maintain, and deploy. The features can be easily\nfurther expanded with the loose coupling module design.\n• Interactive: DataRepExp provides an interactive interface that allows users to engage with\nthe data and output. Elevated user experience with integrative charts and figures, which\ninclude functions such as sort, filter, zoom, select, adjust axis, hover for information,\nreset, etc.\n\nAcknowledgements\nThis application was inspired by the visualisation tool developed by DPUK using PowerBI, then\ndeveloped in R for the DPAU. We acknowledge the generous sharing of best practices and\nknowledge from DPUK.\n\nFunding\n\nThis work is supported by grants from the National Institute on Aging/ National Institute of\nHealth (NIA/NIH) [1RF1AG057531-01, 3RF1AG057531-01S1, 2R01AG057531-02A1] and the\nMedical Research Council [MRC/T0333771].",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7836,
+   "char_end": 10940,
+   "text": "Availability and Community Guidelines\nThe application and source code are available at the GitHub repository. Users and contributors\nare welcome to contribute, request features, and report bugs through the GitHub repository.\n\nReferences\n\nAlzheimer’s Disease Data Initiative. (2024). https://www.alzheimersdata.org/\nAttali, D. (2021). shinyjs: Easily Improve the User Experience of Your Shiny Apps in Seconds.\nhttps://doi.org/10.32614/CRAN.package.shinyjs\nBache, S. M., & Wickham, H. (2022). magrittr: A Forward-Pipe Operator for R. https:\n//doi.org/10.32614/CRAN.package.magrittr\nBauermeister, S., Bauermeister, J. R., Bridgman, R., Felici, C., Newbury, M., North, L.,\nOrton, C., Squires, E., Thompson, S., Young, S., & others. (2023). Research-ready\ndata: The C-Surv data model. European Journal of Epidemiology, 38(2), 179-187.\nhttps://doi.org/10.1007/s10654-022-00916-y\nBauermeister, S., Orton, C., Thompson, S., Barker, R. A., Bauermeister, J. R., Ben-Shlomo,\nY., Brayne, C., Burn, D., Campbell, A., Calvin, C., & others. (2020). The Dementias\nPlatform UK (DPUK) data portal. European Journal of Epidemiology, 35, 601-611.\nhttps://doi.org/10.1007/s10654-020-00633-4\nBauermeister, S., Phatak, M., Sparks, K., Sargent, L., Griswold, M., McHugh, C., Nalls, M.,\nYoung, S., Bauermeister, J., Elliott, P., & others. (2023). Evaluating the harmonisation\npotential of diverse cohort datasets. European Journal of Epidemiology, 38(6), 605-615.\nhttps://doi.org/10.1007/s10654-023-00997-3\nChang, W., & Borges Ribeiro, B. (2021). shinydashboard: Create Dashboards with Shiny.\nhttps://doi.org/10.32614/CRAN.package.shinydashboard\nChang, W., Cheng, J., Allaire, J., Sievert, C., Schloerke, B., Xie, Y., Allen, J., McPherson,\nJ., Dipert, A., & Borges, B. (2023). shiny: Web Application Framework for R. https:\n//doi.org/10.32614/CRAN.package.shiny\nCHeBA (Centre for Healthy Brain Ageing), UNSW. (2024a). Dementias Platform Australia.\nhttps://www.dementiasplatform.com.au/\nCHeBA (Centre for Healthy Brain Ageing), UNSW. (2024b). Dementias Platform Australia\nData Portal. https://portal.dementiasplatform.com.au/\nCheng, J., Sievert, C., Schloerke, B., Chang, W., Xie, Y., & Allen, J. (2023). htmltools: Tools\nfor HTML. https://doi.org/10.32614/CRAN.package.htmltools\nContaxis, N., Clark, J., Dellureficio, A., Gonzales, S., Mannheimer, S., Oxley, P. R., Ratajeski,\nM. A., Surkis, A., Yarnell, A. M., Yee, M., & others. (2022). Ten simple rules for\nimproving research data discovery. PLoS Computational Biology, 18(2), e1009768. https:\n//doi.org/10.1371/journal.pcbi.1009768\nFay, C., Guyader, V., Rochette, S., & Girard, C. (2024). golem: A Framework for Robust\nShiny Applications. https://doi.org/10.32614/CRAN.package.golem\nGregory, S. J. A. M., Kathleen AND Khalsa. (2018). Eleven quick tips for finding research data.\nPLOS Computational Biology, 14(4), 1-7. https://doi.org/10.1371/journal.pcbi.1006038\nIannone, R. (2023). fontawesome: Easily Work with Font Awesome Icons. https://doi.org/10.\n32614/CRAN.package.fontawesome\nLander, J. P. (2023). useful: A Collection of Handy, Useful Functions. https://doi.org/10.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10942,
+   "char_end": 13043,
+   "text": "32614/CRAN.package.useful\nPerrier, V., Meyer, F., & Granjon, D. (2024). shinyWidgets: Custom Inputs Widgets for Shiny.\nhttps://doi.org/10.32614/CRAN.package.shinyWidgets\nR Core Team. (2024). R: A Language and Environment for Statistical Computing. R\nFoundation for Statistical Computing. https://www.R-project.org/\nSievert, C. (2020). Interactive Web-Based Data Visualization with R, plotly, and shiny.\nChapman; Hall/CRC. https://doi.org/10.1201/9780429447273\nWickham, H. (2023). forcats: Tools for Working with Categorical Variables (Factors). https:\n//doi.org/10.32614/CRAN.package.forcats\nWickham, H., Averick, M., Bryan, J., Chang, W., McGowan, L. D., François, R., Grolemund,\nG., Hayes, A., Henry, L., Hester, J., Kuhn, M., Pedersen, T. L., Miller, E., Bache, S. M.,\nMüller, K., Ooms, J., Robinson, D., Seidel, D. P., Spinu, V., … Yutani, H. (2019). Welcome\nto the Tidyverse. https://doi.org/10.21105/joss.01686\nWickham, H., Chang, W., Henry, L., Pedersen, T. L., Takahashi, K., Wilke, C., Woo, K.,\nYutani, H., & Dunnington, D. (2016). ggplot2: Elegant Graphics for Data Analysis.\nhttps://doi.org/10.1007/978-3-319-24277-4\nWickham, H., François, R., Henry, L., Müller, K., & Vaughan, D. (2023). dplyr: A Grammar\nof Data Manipulation. https://doi.org/10.32614/CRAN.package.dplyr\nWickham, H., & Henry, L. (2023). purrr: Functional Programming Tools. https://doi.org/10.\n32614/CRAN.package.purrr\nWickham, H., Pedersen, T. L., & Seidel, D. (2023). scales: Scale Functions for Visualization.\nhttps://doi.org/10.32614/CRAN.package.scales\nWickham, H., Vaughan, D., & Girlich, M. (2024). tidyr: Tidy Messy Data. https://doi.org/\n10.32614/CRAN.package.tidyr\nWilkinson, M. D., Dumontier, M., Aalbersberg, Ij. J., Appleton, G., Axton, M., Baak, A.,\nBlomberg, N., Boiten, J.-W., Silva Santos, L. B. da, Bourne, P. E., & others. (2016). The\nFAIR guiding principles for scientific data management and stewardship. Scientific Data,\n3(1), 1-9. https://doi.org/10.1038/sdata.2016.18\nXie, Y., Cheng, J., & Tan, X. (2024). DT: A Wrapper of the JavaScript Library DataTables.\nhttps://doi.org/10.32614/CRAN.package.DT",
+   "margin_text": ""
+  }
+ ]
+}

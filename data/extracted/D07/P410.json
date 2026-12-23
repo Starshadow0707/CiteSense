@@ -1,0 +1,236 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P410",
+ "doi": "10.21105/joss.06062",
+ "title": "Acanthophis: a comprehensive plant hologenomics pipeline",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.06062.pdf",
+ "pdf_sha256": "bf246ae6aa5cc548e258c735f1c5676062066c2a2516fe46b94da85d4aa490d0",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 450,
+   "doc_offset": 450,
+   "heading_end": 457,
+   "bbox": [
+    166.9,
+    304.4,
+    223.2,
+    318.3
+   ],
+   "section_end": 1251
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1251,
+   "doc_offset": 1251,
+   "heading_end": 1268,
+   "bbox": [
+    166.9,
+    456.3,
+    283.6,
+    470.2
+   ],
+   "section_end": 2309
+  },
+  {
+   "heading": "Components and Features",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2309,
+   "doc_offset": 2309,
+   "heading_end": 2332,
+   "bbox": [
+    166.9,
+    662.0,
+    325.2,
+    675.9
+   ],
+   "section_end": 4616
+  },
+  {
+   "heading": "Stage 1: Raw reads to per-sample reads",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1730,
+   "doc_offset": 4616,
+   "heading_end": 4654,
+   "bbox": [
+    166.9,
+    362.1,
+    371.2,
+    373.6
+   ],
+   "section_end": 4999
+  },
+  {
+   "heading": "Stage 2: Alignment to reference(s)",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2113,
+   "doc_offset": 4999,
+   "heading_end": 5033,
+   "bbox": [
+    166.9,
+    444.2,
+    346.2,
+    455.8
+   ],
+   "section_end": 5410
+  },
+  {
+   "heading": "Stage 3: Variant Calling",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2524,
+   "doc_offset": 5410,
+   "heading_end": 5434,
+   "bbox": [
+    166.9,
+    538.3,
+    290.8,
+    549.9
+   ],
+   "section_end": 6161
+  },
+  {
+   "heading": "Stage 4: Taxon profiling",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 3275,
+   "doc_offset": 6161,
+   "heading_end": 6185,
+   "bbox": [
+    166.9,
+    668.3,
+    290.9,
+    679.9
+   ],
+   "section_end": 6843
+  },
+  {
+   "heading": "Stage 5: De novo Estimates of Genetic Dissimilarity",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 112,
+   "doc_offset": 6843,
+   "heading_end": 6894,
+   "bbox": [
+    166.9,
+    140.9,
+    434.5,
+    152.5
+   ],
+   "section_end": 7173
+  },
+  {
+   "heading": "Stage 6: Reporting and Statistics",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 442,
+   "doc_offset": 7173,
+   "heading_end": 7206,
+   "bbox": [
+    166.9,
+    211.1,
+    337.3,
+    222.7
+   ],
+   "section_end": 7575
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 844,
+   "doc_offset": 7575,
+   "heading_end": 7591,
+   "bbox": [
+    166.9,
+    296.7,
+    281.3,
+    310.6
+   ],
+   "section_end": 8332
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1601,
+   "doc_offset": 8332,
+   "heading_end": 8342,
+   "bbox": [
+    166.9,
+    448.6,
+    231.8,
+    462.5
+   ],
+   "section_end": 13309
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2884,
+   "text": "Acanthophis: a comprehensive plant hologenomics\npipeline\nKevin D. Murray 1¶, Justin O. Borevitz 2, Detlef Weigel 1, and Norman\nWarthmann 2,3¶\n\n1 Max Planck Institute for Biology Tübingen, 72076 Tübingen, Germany 2 Research School of Biology,\nAustralian National University, Canberra, Australia 3 FAO/IAEA Joint Centre of Nuclear Techniques in\nFood and Agriculture, Plant Breeding and Genetics Laboratory, Seibersdorf, Austria ¶ Corresponding\nauthor\n\nSummary\nAcanthophis is a comprehensive pipeline for the joint analysis of both host genetic variation\nand variation in the composition and abundance of host-associated microbiomes (together,\nthe “hologenome”). Implemented in Snakemake (Köster & Rahmann, 2012), Acanthophis\nhandles data from raw FASTQ read files through quality control, alignment of the reads to a\nplant reference, variant calling, taxonomic classification and quantification of microbes, and\nmetagenome analysis. The workflow contains numerous practical optimisations, both to reduce\ndisk space usage and maximise utilisation of computational resources. Acanthophis is available\nunder the Mozilla Public Licence v2 at https://github.com/kdm9/Acanthophis as a python\npackage installable from conda or PyPI (pip install acanthophis).\n\nStatement of Need\nUnderstanding plant biology benefits from ecosystem-scale analysis of genetic variation, and\nincreasingly demands the characterisation of not only plant genomes but also the genomes\nof their associated microbes. Such analyses are often data intensive, particularly at the scale\nrequired for quantitative analyses, i.e. hundreds to thousands of samples (Regalado et al.,\n2020). They demand computationally-efficient pipelines that perform both host genotyping\nand host-associated microbiome characterisation in a consistent, flexible, and reproducible\nfashion.\nCurrently, no such unified pipelines exist. Previous pipelines perform only a subset of these\ntasks (e.g. Snakemake’s variant calling pipeline; Köster et al. (2021)). In addition, most\nhost-aware microbiome analysis pipelines do not allow for genotyping and/or assume an animal\nhost (e.g. Taxprofiler; Yates et al. (2023)). Acanthophis has attracted many users, and has\nbeen used in peer-reviewed journal articles and preprints (e.g. Murray et al. (2019); Ahrens et\nal. (2021)).\n\nComponents and Features\nAcanthophis is a pipeline for the analysis of plant population resequencing data. It expects\nshort-read shotgun whole (meta-)genome sequencing data, typically of plants collected in\nthe field (nothing fundamentally prevents Acanthophis operating on long-read data, however\nadditional tools would need to be incorporated, which will happen given sufficient user demand).\nA typical dataset might be 10s-1000s of samples from one or multiple closely related species,\nsequenced with 2x150bp paired-end short read sequencing. In a plant-microbe interaction",
+   "margin_text": "DOI: 10.21105/joss.06062\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Marcos Vital\nReviewers:\n• @bricoletc\n• @gbouras13\n• @abhishektiwari\n\nSubmitted: 15 October 2023\nPublished: 25 March 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2886,
+   "char_end": 6729,
+   "text": "genomics study, these plants and therefore sequencing libraries can contain microbial DNA\n(a “hologenome”), but datasets focusing only on host genome variation are also possible.\nAcanthophis can be configured to do any of the following analyses: mapping reads to a\nreference, calling variants, annotating variant effects, estimating genetic distances directly\nfrom sequence reads (de novo), and profiling and/or assembling metagenomes. While we\ndeveloped Acanthophis to handle plant data, there is no reason why it cannot be applied\nto other taxa, although some parameters may need adjustment (see below). Philosophically,\nAcanthophis aims for maximum efficiency and flexibility, and therefore does not bake any\nparticular biological question into its outputs. As such, each user should for example filter the\nresulting variant files as appropriate for their biological question(s), and likewise apply other\npost-processing as needed.\nAcross the entire pipeline, Acanthophis operates on ‘sample sets’, named groups of one or more\nsamples, and each sample can be in any number of sample sets. The pipeline is configured via\na global config.yaml file, in which one can configure the pipeline per sample-set. This way,\none can configure the analyses to be run (most of the below analysis stages can be skipped if\nnot needed), as well as tool-specific settings or thresholds. We provide a documented template\nas well as a reproducible workflow to simulate test data, which can be used as a basis for\ncustomisation. While Acanthophis is cross-platform, most of the underlying tools are only\npackaged for and/or only operate on GNU/Linux operating systems. Therefore, Acanthophis\nis only actively supported for users on Linux systems.\n\nStage 1: Raw reads to per-sample reads\nInput data consists of FASTQ files per run of each library corresponding to a sample. For each\nrun of each library, Acanthophis uses AdapterRemoval (Schubert et al., 2016) to remove low\nquality and adapter sequences, and optionally to merge overlapping read pairs. It then uses\nFastQC to summarise sequence QC before and after AdapterRemoval.\n\nStage 2: Alignment to reference(s)\nTo align reads to reference genomes, Acanthophis can use any of BWA MEM (Li, 2013), NGM\n(Sedlazeck et al., 2013), and minimap2 (Li, 2018, 2021). Then, Acanthophis merges per-runlib\nBAMs to per-sample BAMs, and uses samtools markdup (Danecek et al., 2021; Li et al.,\n2009) to mark duplicate reads. Input reference genomes should be uncompressed, samtools\nfaidxed FASTA files.\n\nStage 3: Variant Calling\nAcanthophis uses bcftools mpileup and/or freebayes to call raw variants, using priors and\nthresholds configurable for each sample set. It then normalises variants with bcftools norm,\nsplits multi-allelic variants, filters each allele with per-sample set filters, and combines filterpassing bialelic sites back into single multi-allelic sites, merges region-level VCFs, indexes, and\ncalculates statistics on these final VCF files. Acanthophis provides two alternative approaches\nto parallelise variant calling: either a static list of non-overlapping genome windows (supplied in\na BED file), or genome bins with approximately equal amounts of data, which are automatically\ngenerated using mosdepth (Pedersen & Quinlan, 2018).\n\nStage 4: Taxon profiling\nAcanthophis can create taxonomic profiles of each sample with reference to either public\nsequence databases (e.g. NCBI’s nt or refseq), or user-supplied databases. Acanthophis can\nutilise any of Kraken 2 (Wood et al., 2019), Bracken (Lu et al., 2017), Kaiju (Menzel et\nal., 2016), Centrifuge (Kim et al., 2016), and Diamond (Buchfink et al., 2021) to create\ntaxonomic profiles for each sample against any number of taxon identification databases; most\ntools supply pre-computed indices for public databases. Acanthophis can then optionally use",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6731,
+   "char_end": 9843,
+   "text": "taxpasta (Beber et al., 2023) to merge multiple profiles into a single combined table for easy\ndownstream use.\n\nStage 5: De novo Estimates of Genetic Dissimilarity\nAcanthophis can use either kWIP (Murray et al., 2017) or Mash (Ondov et al., 2016) to estimate\ngenetic distances between samples without alignment to a reference genome. These features\nfirst count reads into k-mer sketches, and then calculate pairwise distances among samples.\n\nStage 6: Reporting and Statistics\nThroughout all pipeline stages, various tools output summaries of their actions and/or outputs.\nWe optionally combine these into unified reports by pipeline stage and sample set using\nMultiQC (Ewels et al., 2016), allowing plotting of raw sequence QC statistics, alignment QC\nstatistics, variant QC statistics, and summarisation of taxonomic identification analyses.\n\nAcknowledgements\nWe thank Brice Letcher, George Bouras, Abhishek Tiwari, Luisa Teasdale, Anne-Cecile Colin,\nRose Andrew, Johannes Köster, and Scott Ferguson for comments or advice on Acanthophis\nand/or on this manuscript. KDM is supported by a Marie Skłodowska-Curie Actions fellowship. This project has received funding from the European Research Council (ERC) under the\nEuropean Union’s Horizon 2020 research and innovation program (grant agreement No. 951444-\nPATHOCOM to DW). This work was supported financially by the Australian Research Council\n(CE140100008; DP150103591; DE190100326). The research was undertaken with the assistance of resources from the National Computational Infrastructure (NCI), which is supported\nby the Australian Government.\n\nReferences\nAhrens, C. W., Murray, K. D., Mazanec, R. A., Ferguson, S., Bragg, J., Jones, A., Tissue, D.\nT., Byrne, M., Borevitz, J. O., & Rymer, P. D. (2021, August 8). Genomic constraints to\ndrought adaptation. https://doi.org/10.1101/2021.08.07.455511\nBeber, M. E., Borry, M., Stamouli, S., & Yates, J. A. F. (2023). TAXPASTA: TAXonomic\nProfile Aggregation and STAndardisation. Journal of Open Source Software, 8(87), 5627.\nhttps://doi.org/10.21105/joss.05627\nBuchfink, B., Reuter, K., & Drost, H.-G. (2021). Sensitive protein alignments at tree-of-life\nscale using DIAMOND. Nature Methods, 18(4, 4), 366-368. https://doi.org/10.1038/\ns41592-021-01101-x\nDanecek, P., Bonfield, J. K., Liddle, J., Marshall, J., Ohan, V., Pollard, M. O., Whitwham, A.,\nKeane, T., McCarthy, S. A., Davies, R. M., & Li, H. (2021). Twelve years of SAMtools\nand BCFtools. GigaScience, 10(2), giab008. https://doi.org/10.1093/gigascience/giab008\nEwels, P., Magnusson, M., Lundin, S., & Käller, M. (2016). MultiQC: Summarize analysis\nresults for multiple tools and samples in a single report. Bioinformatics (Oxford, England),\n32(19), 3047-3048. https://doi.org/10.1093/bioinformatics/btw354\nKim, D., Song, L., Breitwieser, F. P., & Salzberg, S. L. (2016). Centrifuge: Rapid and sensitive\nclassification of metagenomic sequences. Genome Research. https://doi.org/10.1101/gr.\n210641.116\nKöster, J., Micwessolly, Kuthe, E., & De Coster, W. (2021). Snakemake-workflows/dna-seq-gatk-variant-calling. https://doi.org/10.5281/ZENODO.4677629",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9845,
+   "char_end": 13309,
+   "text": "Köster, J., & Rahmann, S. (2012). Snakemake - a scalable bioinformatics workflow engine.\nBioinformatics, 28(19), 2520-2522. https://doi.org/10.1093/bioinformatics/bts480\nLi, H. (2013). Aligning sequence reads, clone sequences and assembly contigs with BWA-MEM.\nhttps://doi.org/10.48550/arXiv.1303.3997\nLi, H. (2018). Minimap2: Pairwise alignment for nucleotide sequences. Bioinformatics, 34(18),\n3094-3100. https://doi.org/10.1093/bioinformatics/bty191\nLi, H. (2021). New strategies to improve Minimap2 alignment accuracy. Bioinformatics,\n37(23), 4572-4574. https://doi.org/10.1093/bioinformatics/btab705\nLi, H., Handsaker, B., Wysoker, A., Fennell, T., Ruan, J., Homer, N., Marth, G., Abecasis,\nG., Durbin, R., & 1000 Genome Project Data Processing Subgroup. (2009). The Sequence Alignment/Map format and SAMtools. Bioinformatics (Oxford, England), 25(16),\n2078-2079. https://doi.org/10.1093/bioinformatics/btp352\nLu, J., Breitwieser, F. P., Thielen, P., & Salzberg, S. L. (2017). Bracken: Estimating\nspecies abundance in metagenomics data. PeerJ Computer Science, 3, e104. https:\n//doi.org/10.7717/peerj-cs.104\nMenzel, P., Ng, K. L., & Krogh, A. (2016). Fast and sensitive taxonomic classification for\nmetagenomics with Kaiju. Nature Communications, 7, 11257. https://doi.org/10.1038/\nncomms11257\nMurray, K. D., Janes, J. K., Jones, A., Bothwell, H. M., Andrew, R. L., & Borevitz, J. O.\n(2019). Landscape drivers of genomic diversity and divergence in woodland Eucalyptus.\nMolecular Ecology, 28(24), 5232-5247. https://doi.org/10.1111/mec.15287\nMurray, K. D., Webers, C., Ong, C. S., Borevitz, J., & Warthmann, N. (2017). kWIP: The k-\nmer weighted inner product, a de novo estimator of genetic similarity. PLOS Computational\nBiology, 13(9), e1005727. https://doi.org/10.1371/journal.pcbi.1005727\nOndov, B. D., Treangen, T. J., Melsted, P., Mallonee, A. B., Bergman, N. H., Koren, S., &\nPhillippy, A. M. (2016). Mash: Fast genome and metagenome distance estimation using\nMinHash. Genome Biology, 17, 132. https://doi.org/10.1186/s13059-016-0997-x\nPedersen, B. S., & Quinlan, A. R. (2018). Mosdepth: Quick coverage calculation for genomes\nand exomes. Bioinformatics (Oxford, England), 34(5), 867-868. https://doi.org/10.1093/\nbioinformatics/btx699\nRegalado, J., Lundberg, D. S., Deusch, O., Kersten, S., Karasov, T., Poersch, K., Shirsekar,\nG., & Weigel, D. (2020). Combining whole-genome shotgun sequencing and rRNA\ngene amplicon analyses to improve detection of microbe-microbe interaction networks\nin plant leaves. The ISME Journal, 14(8, 8), 2116-2130. https://doi.org/10.1038/\ns41396-020-0665-8\nSchubert, M., Lindgreen, S., & Orlando, L. (2016). AdapterRemoval v2: Rapid adapter\ntrimming, identification, and read merging. BMC Research Notes, 9, 88. https://doi.org/\n10.1186/s13104-016-1900-2\nSedlazeck, F. J., Rescheneder, P., & Von Haeseler, A. (2013). NextGenMap: Fast and\naccurate read mapping in highly polymorphic genomes. Bioinformatics, 29(21), 2790-2791.\nhttps://doi.org/10.1093/bioinformatics/btt468\nWood, D. E., Lu, J., & Langmead, B. (2019). Improved metagenomic analysis with Kraken 2.\nGenome Biology, 20(1, 1), 1-13. https://doi.org/10.1186/s13059-019-1891-0\nYates, J. A. F., Stamouli, S., Andersson-Li, L., Beber, M. E., Mesilaakso, L., Nf-Core Bot,\nChristensen, T. A., Mahwash Jamy, JIANHONG OU, Stepien, R., Borry, M., Husen\nM. Umer, Syme, R., Hübner, A., & Zandra Fagernäs. (2023). Nf-core/taxprofiler.\nhttps://doi.org/10.5281/ZENODO.7728364",
+   "margin_text": ""
+  }
+ ]
+}

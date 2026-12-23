@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P041",
+ "doi": "10.21105/joss.05153",
+ "title": "TextDescriptives: A Python package for calculating a large variety of metrics from text",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.05153.pdf",
+ "pdf_sha256": "75e3ee056818b02fca4999c6a526f48e913e867fabc12aeccde7f2d43393f888",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 497,
+   "doc_offset": 497,
+   "heading_end": 504,
+   "bbox": [
+    166.9,
+    290.4,
+    223.2,
+    304.4
+   ],
+   "section_end": 1783
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1783,
+   "doc_offset": 1783,
+   "heading_end": 1800,
+   "bbox": [
+    166.9,
+    520.5,
+    279.9,
+    534.4
+   ],
+   "section_end": 3850
+  },
+  {
+   "heading": "Features & Functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 599,
+   "doc_offset": 3850,
+   "heading_end": 3874,
+   "bbox": [
+    166.9,
+    204.1,
+    317.1,
+    218.0
+   ],
+   "section_end": 6447
+  },
+  {
+   "heading": "Example Use Cases",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3196,
+   "doc_offset": 6447,
+   "heading_end": 6464,
+   "bbox": [
+    166.9,
+    672.8,
+    285.2,
+    686.7
+   ],
+   "section_end": 7806
+  },
+  {
+   "heading": "Target Audience",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 871,
+   "doc_offset": 7806,
+   "heading_end": 7821,
+   "bbox": [
+    166.9,
+    240.0,
+    266.3,
+    253.9
+   ],
+   "section_end": 8150
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1215,
+   "doc_offset": 8150,
+   "heading_end": 8166,
+   "bbox": [
+    166.9,
+    331.9,
+    281.3,
+    345.9
+   ],
+   "section_end": 11742
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3249,
+   "text": "TextDescriptives: A Python package for calculating a\nlarge variety of metrics from text\nLasse Hansen 1,2,3¶, Ludvig Renbo Olsen 4,2, and Kenneth Enevoldsen 2,3\n\n1 Department of Affective Disorders, Aarhus University Hospital - Psychiatry, Aarhus, Denmark 2\nDepartment of Clinical Medicine, Aarhus University, Aarhus, Denmark 3 Center for Humanities\nComputing, Aarhus University, Aarhus, Denmark 4 Department of Molecular Medicine (MOMO), Aarhus\nUniversity, Aarhus, Denmark ¶ Corresponding author\n\nSummary\n\nNatural language processing (NLP) tasks often require a thorough understanding and description\nof the corpus. Document-level metrics can be used to identify low-quality data, assess outliers,\nor understand differences between groups. Further, text metrics have long been used in fields\nsuch as the digital humanities where e.g. metrics of text complexity are commonly used to\nanalyse, understand and compare text corpora. However, extracting complex metrics can be\nan error-prone process and is rarely rigorously tested in research implementations. This can\nlead to subtle differences between implementations and reduces the reproducibility of scientific\nresults.\nTextDescriptives offers a simple and modular approach to extracting both simple and complex\nmetrics from text. It achieves this by building on the spaCy framework (Honnibal et al., 2020).\nThis means that TextDescriptives can easily be integrated into existing workflows while\nleveraging the efficiency and robustness of the spaCy library. The package has already been\nused for analysing the linguistic stability of clinical texts (Hansen et al., 2022), creating features\nfor predicting neuropsychiatric conditions (Hansen et al., 2023), and analysing linguistic goals\nof primary school students (Tannert, 2023).\n\nStatement of need\nComputational text analysis is a broad term that refers to the process of analyzing and\nunderstanding text data. This often involves calculating a set of metrics that describe relevant\nproperties of the data. Dependent on the task at hand, this can range from simple descriptive\nstatistics related to e.g. word or sentence length to complex measures of text complexity,\ncoherence, or quality. This often requires drawing on multiple libraries and frameworks or\nwriting custom code. This can be time-consuming and prone to bugs, especially with more\ncomplex metrics.\nTextDescriptives seeks to unify the extraction of document-level metrics, in a modular\nfashion. The integration with spaCy allows the user to seamlessly integrate TextDescriptives\nin existing pipelines as well as giving the TextDescriptives package access to model-based\nmetrics such as dependency graphs and part-of-speech tags. The ease of use and the variety of\navailable metrics allows researchers and practitioners to extend the granularity of their analyses\nwithin a tested and validated framework.\nImplementations of the majority of the metrics included in TextDescriptives exist, but none as\nfeature complete. The textstat library (Ward, 2022) implements the same readability metrics,\nhowever, each metric has to be extracted one at a time with no interface for multiple extractions.\nspacy-readability (Holtzscher, 2019) adds readability metrics to spaCy pipelines, but does",
+   "margin_text": "DOI: 10.21105/joss.05153\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Fabian Scheipl\nReviewers:\n• @RichardLitt\n• @linuxscout\n\nSubmitted: 06 January 2023\nPublished: 25 April 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3251,
+   "char_end": 6933,
+   "text": "not work for new versions of spaCy (>=3.0.0). The textacy (DeWilde, 2021) package\nhas some overlap with TextDescriptives, but with a different focus. TextDescriptives\nfocuses on document-level metrics, and includes a large number of metrics not included in\ntextacy (dependency distance, coherence, and quality), whereas textacy includes components\nfor preprocessing, information extraction, and visualization that are outside the scope of\nTextDescriptives. What sets TextDescriptives apart is the easy access to document-level\nmetrics through a simple user-facing API and exhaustive documentation.\n\nFeatures & Functionality\nTextDescriptives is a Python package and provides the following spaCy pipeline components:\n• textdescriptives.descriptive_stats: Calculates the total number of tokens, number\nof unique tokens, number of characters, and the proportion of unique tokens, as well\nas the mean, median, and standard deviation of token length, sentence length, and the\nnumber of syllables per token.\n• textdescriptives.readability: Calculates the Gunning-Fog index, the SMOG index,\nFlesch reading ease, Flesch-Kincaid grade, the Automated Readability Index, the Coleman-\nLiau index, the Lix score, and the Rix score. -textdescriptives.dependency_distance:\nCalculates the mean and standard deviation of the dependency distance (the average\ndistance between a word and its head word), and the mean and the standard deviation\nof the proportion adjacent dependency relations on the sentence level.\n• textdescriptives.pos_proportions: Calculates the proportions of all part-of-speech\ntags in the documents.\n• textdescriptives.coherence: Calculates the first- and second-order coherence of the\ndocument based on word embedding similarity between sentences.\n• textdescriptives.information_theory: Calculates the Shannon entropy and the perplexitiy of the documents.\n• textdescriptives.quality: Calculates the text-quality metrics proposed in Rae et al.\n(2022) and Raffel et al. (2020). These measures can be used for filtering out low-quality\ntext prior to model training or text analysis. These include heuristics such as the number\nof stop words, ratio of words containing alphabetic characters, proportion of lines ending\nwith an ellipsis, proportion of lines starting with a bullet point, ratio of symbols to\nwords, and whether the document contains a specified string (e.g. “lorem ipsum”), as\nwell as repetitious text metrics such as the proportion of lines that are duplicates, the\nproportion of paragraphs in a document that are duplicates, the proportion of n-gram\nduplicates, and the proportion of characters in a document that are contained within the\ntop n-grams.\nAll the components can be added to an existing spaCy pipeline with a single line\nof code, and jointly extracted to a dataframe or dictionary with a single call to\ntextdescriptives.extract_{df|dict}(doc).\n\nTo assist users who lack coding experience and to showcase the tool’s capabilities, the core\nfeatures of TextDescriptives are available as a web app on https://huggingface.co/spaces/\nHLasse/textdescriptives. With the web app, users can extract metrics from their own texts\nand download the results in a .csv file format.\n\nExample Use Cases\nDescriptive statistics can be used to summarize and understand data, such as by exploring\npatterns and relationships within the data, getting a better understanding of the data set, or\nidentifying any changes in the distribution of the data. Readability metrics, which assess the\nclarity and ease of understanding of written text, have a variety of applications, including the\ndesign of educational materials and the improvement of legal or technical documents (DuBay,",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6935,
+   "char_end": 10237,
+   "text": "2004). Dependency distance can be used as a measure of language comprehension difficulty or\nof sentence complexity and has been used for analysing properties of natural language or for\nsimilar purposes as readability metrics (Gibson et al., 2019; Liu, 2008). The proportions of\ndifferent parts of speech in a document have been found to be predictive of certain mental\ndisorders and can also be used to assess the quality and complexity of text (Tang et al., 2021).\nSemantic coherence, or the logical connection between sentences, has primarily been used in\nthe field of computational psychiatry to predict the onset of psychosis or schizophrenia (Bedi\net al., 2015; Parola et al., 2022), but it also has other applications in the digital humanities.\nMeasures of text quality are useful cleaning and identifying low-quality data (Rae et al., 2022;\nRaffel et al., 2020).\n\nTarget Audience\nThe package is mainly targeted at NLP researchers and practitioners. In particular, researchers\nfrom fields new to NLP such as the digital humanities and social sciences as researchers might\nbenefit from the readability metrics as well as the more complex, but highly useful, metrics\nsuch as coherence and dependency distance.\n\nAcknowledgements\nThe authors thank the contributors of the package including Martin Bernstorff for his work\non the part-of-speech component, and Frida Hæstrup and Roberta Rocca for important fixes.\nThe authors would also like to Dan Sattrup Nielsen for helpful reviews on early iterations of\nthe text quality implementations.\nBedi, G., Carrillo, F., Cecchi, G. A., Slezak, D. F., Sigman, M., Mota, N. B., Ribeiro,\nS., Javitt, D. C., Copelli, M., & Corcoran, C. M. (2015). Automated analysis of free\nspeech predicts psychosis onset in high-risk youths. Npj Schizophrenia, 1(1), 1-7. https:\n//doi.org/10.1038/npjschz.2015.30\nDeWilde, B. (2021). Textacy: NLP, before and after spaCy (Version 0.12.0). https://github.\ncom/chartbeat-labs/textacy\nDuBay, W. H. (2004). The principles of readability. Online Submission.\nGibson, E., Futrell, R., Piantadosi, S. P., Dautriche, I., Mahowald, K., Bergen, L., & Levy,\nR. (2019). How efficiency shapes human language. Trends in Cognitive Sciences, 23(5),\n389-407.\nHansen, L., Enevoldsen, K., Bernstorff, M., Perfalk, E., Danielsen, A. A., Nielbo, K. L., &\nØstergaard, S. D. (2022). Lexical stability of psychiatric clinical notes from electronic\nhealth records over a decade. medRxiv, 2022.09.05.22279610. https://doi.org/10.1101/\n2022.09.05.22279610\nHansen, L., Rocca, R., Simonsen, A., Parola, A., Bliksted, V., Ladegaard, N., Bang, D., Tylén,\nK., Weed, E., Østergaard, S. D., & Fusaroli, R. (2023). Automated speech- and text-based\nclassification of neuropsychiatric conditions in a multidiagnostic setting. arXiv:2301.06916.\nhttps://doi.org/10.48550/arXiv.2301.06916\nHoltzscher, M. (2019). Spacy-readability: spaCy pipeline component for adding text readability\nmeta data to doc objects. (Version 1.4.1).\nHonnibal, M., Montani, I., Van Landeghem, S., & Boyd, A. (2020). spaCy: Industrial-strength\nnatural language processing in python. https://doi.org/10.5281/zenodo.1212303\nLiu, H. (2008). Dependency distance as a metric of language comprehension difficulty. Journal\nof Cognitive Science, 9(2), 159-191. https://doi.org/10.17791/jcs.2008.9.2.159",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10239,
+   "char_end": 11742,
+   "text": "Parola, A., Lin, J. M., Simonsen, A., Bliksted, V., Zhou, Y., Wang, H., Inoue, L., Koelkebeck,\nK., & Fusaroli, R. (2022). Speech disturbances in schizophrenia: Assessing cross-linguistic\ngeneralizability of NLP automated measures of coherence. Schizophrenia Research. https:\n//doi.org/10.1016/j.schres.2022.07.002\nRae, J. W., Borgeaud, S., Cai, T., Millican, K., Hoffmann, J., Song, F., Aslanides, J.,\nHenderson, S., Ring, R., Young, S., Rutherford, E., Hennigan, T., Menick, J., Cassirer, A.,\nPowell, R., Driessche, G. van den, Hendricks, L. A., Rauh, M., Huang, P.-S., … Irving, G.\n(2022). Scaling language models: Methods, analysis & insights from training gopher (No.\narXiv:2112.11446). arXiv. https://doi.org/10.48550/arXiv.2112.11446\nRaffel, C., Shazeer, N., Roberts, A., Lee, K., Narang, S., Matena, M., Zhou, Y., Li, W., & Liu,\nP. J. (2020). Exploring the limits of transfer learning with a unified text-to-text transformer.\narXiv:1910.10683 [Cs, Stat]. http://arxiv.org/abs/1910.10683\nTang, S. X., Kriz, R., Cho, S., Park, S. J., Harowitz, J., Gur, R. E., Bhati, M. T., Wolf, D. H.,\nSedoc, J., & Liberman, M. Y. (2021). Natural language processing methods are sensitive\nto sub-clinical linguistic differences in schizophrenia spectrum disorders. Npj Schizophrenia,\n7(1), 1-8. https://doi.org/10.1038/s41537-021-00154-3\nTannert, M. (2023). Skriftsproglig udvikling i grundskolens danskfag [PhD thesis]. Aarhus\nUniversity.\nWard, A. (2022). Textstat. Textstat. https://github.com/textstat/textstat",
+   "margin_text": ""
+  }
+ ]
+}

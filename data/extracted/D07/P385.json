@@ -1,0 +1,177 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P385",
+ "doi": "10.21105/joss.01915",
+ "title": "alignparse: A Python package for parsing complex features from high-throughput long-read sequencing",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.01915.pdf",
+ "pdf_sha256": "f9d6a8319a4cb474971c0f2544129262d5e78c2bcd6aa8508aadb0d8a210419a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary & Purpose",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 446,
+   "doc_offset": 446,
+   "heading_end": 463,
+   "bbox": [
+    166.9,
+    291.7,
+    303.8,
+    306.0
+   ],
+   "section_end": 2393
+  },
+  {
+   "heading": "Uses & Examples",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2393,
+   "doc_offset": 2393,
+   "heading_end": 2408,
+   "bbox": [
+    166.9,
+    605.0,
+    281.2,
+    619.3
+   ],
+   "section_end": 2553
+  },
+  {
+   "heading": "Sequencing deep mutational scanning libraries",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 2553,
+   "doc_offset": 2553,
+   "heading_end": 2598,
+   "bbox": [
+    166.9,
+    682.0,
+    419.0,
+    693.9
+   ],
+   "section_end": 3685
+  },
+  {
+   "heading": "Single-cell viral sequencing",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 717,
+   "doc_offset": 3685,
+   "heading_end": 3713,
+   "bbox": [
+    166.9,
+    235.0,
+    313.3,
+    247.0
+   ],
+   "section_end": 4407
+  },
+  {
+   "heading": "How alignparse works",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1439,
+   "doc_offset": 4407,
+   "heading_end": 4427,
+   "bbox": [
+    166.9,
+    380.1,
+    308.3,
+    394.5
+   ],
+   "section_end": 6887
+  },
+  {
+   "heading": "Code Availability",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 575,
+   "doc_offset": 6887,
+   "heading_end": 6904,
+   "bbox": [
+    166.9,
+    208.3,
+    277.2,
+    222.6
+   ],
+   "section_end": 7058
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 746,
+   "doc_offset": 7058,
+   "heading_end": 7074,
+   "bbox": [
+    166.9,
+    288.9,
+    291.7,
+    303.2
+   ],
+   "section_end": 7332
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1020,
+   "doc_offset": 7332,
+   "heading_end": 7342,
+   "bbox": [
+    166.9,
+    381.0,
+    237.6,
+    395.3
+   ],
+   "section_end": 9105
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 159.0,
+   "char_start": 0,
+   "char_end": 2966,
+   "text": "alignparse: A Python package for parsing complex\nfeatures from high-throughput long-read sequencing\n\nKatharine H.D. Crawford1, 2 and Jesse D. Bloom1, 3\n\n1 Basic Sciences and Computational Biology, Fred Hutchinson Cancer Research Center, Seattle,\nWashington, USA 2 Department of Genome Sciences and Medical Scientist Training Program,\nUniversity of Washington, Seattle, Washington, USA 3 Howard Hughes Medical Institute, Seattle,\nWashington, USA\n\nSummary & Purpose\n\nAdvances in sequencing technology have made it possible to generate large numbers of long,\nhigh-accuracy sequencing reads. For instance, the new PacBio Sequel platform can generate\nhundreds of thousands of high-quality circular consensus sequences in a single run (Hebert\net al., 2018; Rhoads & Au, 2015). Good programs exist for aligning these reads for genome\nassembly (Chaisson & Tesler, 2012; Li, 2018). However, these long reads can also be used for\nother purposes, such as sequencing PCR amplicons that contain various features of interest.\nFor instance, PacBio circular consensus sequences have been used to identify the mutations\nin influenza viruses in single cells (Russell, Elshina, Kowalsky, Velthuis, & Bloom, 2019), or\nto link barcodes to gene mutants in deep mutational scanning (Matreyek et al., 2018). For\nsuch applications, the alignment of the sequences to the targets may be fairly trivial, but it\nis not trivial to then parse specific features of interest (such as mutations, unique molecular\nidentifiers, cell barcodes, and flanking sequences) from these alignments.\nHere we describe alignparse, a Python package for parsing complex sets of features from long\nsequences that map to known targets. Specifically, it allows the user to provide complex target\nsequences in Genbank Flat File format that contain an arbitrary number of user-defined subsequence features (Sayers et al., 2019). It then aligns the sequencing reads to these targets\nand filters alignments based on whether the user-specified features are present with the desired\nidentities (which can be set to different thresholds for different features). Finally, it parses out\nthe sequences, mutations, and/or accuracy (sequence quality) of these features as specified\nby the user. The flexibility of this package therefore fulfills the need for a tool to extract and\nanalyze complex sets of features in large numbers of long sequencing reads.\n\nUses & Examples\n\nBelow are two example use cases of alignparse from our research. Code, data, and example\noutput are included in the alignparse documentation.\n\nSequencing deep mutational scanning libraries\n\nIn deep mutational scanning experiments, researchers use mutant libraries to assay the effects\nof tens of thousands of individual mutations to a gene-of-interest in one experiment (Fowler\n& Fields, 2014). One way to make deep mutational scanning of long gene variants work\nefficiently with short-read Illumina sequencing is to link the mutations in each variant to a",
+   "margin_text": "DOI: 10.21105/joss.01915\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: William Rowe\nReviewers:\n• @bede\n• @afrubin\n\nSubmitted: 19 November 2019\nPublished: 11 December 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2968,
+   "char_end": 6310,
+   "text": "unique molecular barcode (Hiatt, Patwardhan, Turner, Lee, & Shendure, 2010). This barcode\nlinking can be done by long-read PacBio sequencing of the variant library (Matreyek et al.,\n2018), but it is then necessary to parse the resulting long reads to associate the barcode with\nthe mutations in the variant.\nThe alignparse package provides a standard tool for parsing barcodes and linked mutations\nfrom the long-read sequencing data. It also allows for the parsing of additional sequence\nfeatures necessary for validating the quality of deep mutational scanning libraries, such as the\npresence of terminal sequences or other identifying tags. The RecA deep mutational scanning\nlibrary example demonstrates this use.\n\nSingle-cell viral sequencing\n\nSome viral genomes are sufficiently small to be sequenced in their entirety using long-read\nsequencing technology. Recent work has shown that such long-read sequencing of viral genes\ncan be combined with standard single-cell transcriptomic technologies (such as 10x Chromium)\nto simultaneously sequence the infecting virus and characterize the transcriptome in single\ninfected cells (Russell et al., 2019). Such experiments require parsing the long-read viral\nsequences to identify viral mutations as well as cell barcodes, unique molecular identifiers, and\nother flanking sequences. The single-cell virus sequencing example shows how such parsing\ncan readily be performed using alignparse.\n\nHow alignparse works\n\nalignparse takes the following inputs:\n\n1. One or more user-defined Genbank files containing the sequence of one or more alignment targets with an arbitrary number of user-defined features. These Genbank files\ncan be readily generated using sequence editing programs, such as ApE or Benchling.\n\n2. A YAML file containing parsing specifications for each feature. These specifications\ninclude filters indicating the maximal allowed mutations in each feature, as well as\ninformation on what output should be parsed for each feature (e.g., its sequence, its\nmutations, or simply if it is present).\n\n3. A FASTQ file containing the long-read sequencing data. This file can be gzipped. There\nis no need to decompress gzipped FASTQ files first.\n\nThese inputs are used to define a Targets object. alignparse then uses this Targets object\nto create sequence alignments and parse sequence features defined in the input Genbank and\nYAML files.\nalignparse aligns sequencing reads to the targets using minimap2. The alignparse.minimap2\nsubmodule provides alignment specifications optimized for the two example use cases described\nabove. alignparse uses the cs tags generated by minimap2 to extract the relevant features\nfrom the alignments into intuitive data frames or CSV files.\nWe expect most users to align sequences and parse features in a single step using the alignparse.targets.Targets.align_and_parse function. However, these aligning and parsing steps\ncan be carried out separately, as seen in the Lassa virus glycoprotein example. Indeed, the\nalignparse.targets.Targets.parse_alignment function should be able to parse features from any\nalignment file (in SAM format) as long as the alignments have cs tags and a corresponding\nTargets object has been defined that identifies the targets to which the query sequences were\naligned and specifies the features to parse and filters to use.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6312,
+   "char_end": 9105,
+   "text": "Downstream analyses of parsed features are facilitated by the alignparse.consensus submodule.\nThis submodule provides tools for grouping reads by shared barcodes, determining consensus\nsequences for barcoded reads, and further processing mutation information for downstream\nanalyses. Since the main outputs from alignparse are in intuitive data frame formats, downstream analyses can be highly customized by the user. Thus, alignparse provides a flexible and\nuseful tool for parsing complex sets of features from high-throughput long-read sequencing of\npre-defined targets.\n\nCode Availability\n\nThe alignparse source code is on GitHub at https://github.com/jbloomlab/alignparse and the\ndocumentation is at https://jbloomlab.github.io/alignparse.\n\nAcknowledgements\n\nWe would like to thank members of the Bloom lab for helpful discussions and beta testing.\nThis work was supported by the following grants from NIAID of the NIH: R01 AI141707 and\nR01 AI140891. JDB is an Investigator of the Howard Hughes Medical Institute.\n\nReferences\n\nChaisson, M. J., & Tesler, G. (2012). Mapping single molecule sequencing reads using basic\nlocal alignment with successive refinement (blasr): Application and thory. BMC Bioinformatics, 13(238). doi:10.1186/1471-2105-13-238\nFowler, D. M., & Fields, S. (2014). Deep mutational scanning: A new style ofo protein\nscience. Nature Methods, 11(8). doi:10.1038/nmeth.3027\nHebert, P. D. N., Braukmann, T. W. A., Prosser, S. W. J., Ratnasingham, S., deWaard, J.\nR., Ivanova, N. V., Janzen, D. H., et al. (2018). A sequel to sanger: Amplicon sequencing\nthat scales. BMC Genomics, 19(219). doi:10.1186/s12864-018-4611-3\nHiatt, J. B., Patwardhan, R. P., Turner, E. H., Lee, C., & Shendure, J. (2010). Parallel,\ntag-directed assembly of locally derived short sequence reads. Nature Methods, 7(2). doi:10.\n1038/nmeth.1416\nLi, H. (2018). Minimap2: Pairwise alignment for nucleotide sequences. Bioinformatics,\n34(18), 3094-3100. doi:10.1093/bioinformatics/bty191\nMatreyek, K. A., Starita, L. M., Stephany, J. J., Martin, B., Chiasson, M. A., Gray, V. E.,\nKircher, M., et al. (2018). Multiplex assessment of protein variant abundance by massively\nparallel sequencing. Nature Genetics, 50, 874-882. doi:10.1038/s41588-018-0122-z\nRhoads, A., & Au, K. F. (2015). PacBio sequencing and its applications. Genomics, Proteomics & Bioinformatics, 13(5), 278-279. doi:10.1016/j.gpb.2015.08.002\nRussell, A. B., Elshina, E., Kowalsky, J. R., Velthuis, A. J. W. te, & Bloom, J. D. (2019).\nSingle-cell virus sequencing of influenza infections that trigger innate immunity. Journal of\nVirology, 93(14), e00500-19. doi:10.1128/JVI.00500-19\nSayers, E. W., Cavanaugh, M., Clark, K., Ostell, J., Pruitt, K. D., & Karsch-Mizrachi, I.\n(2019). GenBank. Nucleic Acids Research. doi:10.1093/nar/gkz956",
+   "margin_text": ""
+  }
+ ]
+}

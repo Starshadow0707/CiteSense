@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P555",
+ "doi": "10.21105/joss.00465",
+ "title": "mpnum: A matrix product representation library for Python",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.00465.pdf",
+ "pdf_sha256": "61d76ea98c4bec0757774ac7cccdb22f7f36fb63faa333364e08a6fb24661e22",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 136,
+   "doc_offset": 136,
+   "heading_end": 143,
+   "bbox": [
+    166.9,
+    248.3,
+    228.2,
+    262.6
+   ],
+   "section_end": 2304
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2304,
+   "doc_offset": 2304,
+   "heading_end": 2320,
+   "bbox": [
+    166.9,
+    635.2,
+    291.7,
+    649.6
+   ],
+   "section_end": 3089
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 196,
+   "doc_offset": 3089,
+   "heading_end": 3099,
+   "bbox": [
+    166.9,
+    159.4,
+    237.5,
+    173.8
+   ],
+   "section_end": 5891
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2891,
+   "text": "mpnum: A matrix product representation library for\nPython\nDaniel Suess1 and Milan Holzäpfel2\n\n1 University of Cologne 2 Ulm University\n\nSummary\n\nTensors - or high-dimensional arrays - are ubiquitous in science and provide the foundation for numerous numerical algorithms in scientific computing, machine learning, signal\nprocessing, and other fields. With their high demands in memory and computational\ntime, tensor computations constitute the bottleneck of many such algorithms. This has\nled to the development of sparse and low-rank tensor decompositions (Kolda and Bader\n2009). One such decomposition, which was first developed under the name “matrix product state” (MPS) in the study of entanglement in quantum physics (Fannes, Nachtergaele,\nand Werner 1992), is the matrix product or tensor train (TT) representation (Schollwöck\n2011; Oseledets 2011).\nThe matrix product tensor format is often used in practice (Latorre 2005; Savostyanov et\nal. 2014; Szalay et al. 2015; Zhang et al. 2015; Novikov et al. 2015; Stoudenmire and\nSchwab 2016) for two reasons: On the one hand, it captures the low-dimensional structure\nof many problems well. Therefore, it can be used model those problems computationally\nin an efficient way. On the other hand, the matrix product tensor format also allows for\nperforming crucial tensor operations - such as addition, contraction, or low-rank approximation - efficiently (Schollwöck 2011; Oseledets 2011; Orús 2014; Bridgeman and Chubb\n2017).\nThe library mpnum (Suess and Holzäpfel 2017) provides a flexible, user-friendly, and\nexpandable toolbox for prototyping algorithms based on the matrix-product tensor format.\nIts fundamental data structure is the MPArray which represents a tensor with an arbitrary\nnumber of dimensions and local structure. Based on the MPArray, mpnum implements\nbasic linear algebraic operations such as addition, contraction, approximate eigenvalue\ncomputation, etc. as well as specialized matrix-product decomposition operations such\nas compression or canonicalization. With these facilities, the user can express algorithms\nin high-level, readable code. Examples from quantum physics include matrix-product\nstate (MPS) and matrix-product operator (MPO) computations, DMRG, low-rank tensor\nrecovery, and efficient quantum state estimation.\n\nAcknowledgements\n\nThe work of DS has been supported by the Excellence Initiative of the German Federal\nand State Governments (Grants ZUK 81), the ARO under contract W911NF-14-1-0098\n(Quantum Characterization, Verification, and Validation), and the DFG projects GRO\n4334/1,2 (SPP1798 CoSIP) The work of MH has been supported by an Alexander von\nHumboldt Professorship, the ERC Synergy grant BioQ, the EU projects QUCHIP, and\nthe US Army Research Office Grant No. W911NF-14-1-0133. We furthermore acknowledge the provision of computational resources by the Regional Computing Center of the",
+   "margin_text": "DOI: 10.21105/joss.00465\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 25 October 2017\nPublished: 15 December 2017\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2893,
+   "char_end": 5891,
+   "text": "University of Cologne (RRZK) through the DFG-funded HPC system CHEOPS, the state\nof Baden-Württemberg through bwHPC, and the German Research Foundation (DFG)\nthrough grant no INST 40/467-1 FUGG.\n\nReferences\n\nBridgeman, J. C., and C. T. Chubb. 2017. “Hand-Waving and Interpretive Dance: An\nIntroductory Course on Tensor Networks.” Journal of Physics A: Mathematical and\nTheoretical 50 (22):223001. https://doi.org/10.1088/1751-8121/aa6dc3.\nFannes, M., B. Nachtergaele, and R. F. Werner. 1992. “Finitely Correlated States on\nQuantum Spin Chains.” Communications in Mathematical Physics 144 (3):443-90. https:\n//doi.org/10.1007/BF02099178.\nKolda, T., and B. Bader. 2009. “Tensor Decompositions and Applications.” SIAM Review\n51 (3):455-500. https://doi.org/10.1137/07070111X.\nLatorre, J.I. 2005. “Image Compression and Entanglement.” arXiv Preprint Quant-\nPh/0510031. https://arxiv.org/abs/quant-ph/0510031.\nNovikov, A., D. Podoprikhin, A. Osokin, and D. P. Vetrov. 2015. “Tensorizing Neural\nNetworks.” In Advances in Neural Information Processing Systems 28, edited by C. Cortes,\nN. D. Lawrence, D. D. Lee, M. Sugiyama, and R. Garnett, 442-50. Curran Associates,\nInc. http://papers.nips.cc/paper/5787-tensorizing-neural-networks.pdf.\nOrús, R. 2014. “A Practical Introduction to Tensor Networks: Matrix Product States\nand Projected Entangled Pair States.” Annals of Physics 349:117-58. https://doi.org/10.\n1016/j.aop.2014.06.013.\nOseledets, I. 2011. “Tensor-Train Decomposition.” SIAM Journal on Scientific Computing\n33 (5):2295-2317. https://doi.org/10.1137/090752286.\nSavostyanov, D.V., S. V. Dolgov, J. M. Werner, and I. Kuprov. 2014. “Exact Nmr\nSimulation of Protein-Size Spin Systems Using Tensor Train Formalism.” Phys. Rev. B 90\n(8). American Physical Society:085139. https://doi.org/10.1103/PhysRevB.90.085139.\nSchollwöck, U. 2011. “The Density-Matrix Renormalization Group in the Age of Matrix\nProduct States.” Annals of Physics, January 2011 special issue, 326 (1):96-192. https:\n//doi.org/10.1016/j.aop.2010.09.012.\nStoudenmire, E., and D. J. Schwab. 2016. “Supervised Learning with Tensor Networks.”\nIn Advances in Neural Information Processing Systems 29, 4799. Curran Associates, Inc.\nhttps://papers.nips.cc/paper/6211-supervised-learning-with-tensor-networks.\nSuess, D., and M. Holzäpfel. 2017. mpnum: Matrix Product Representation Library for\nPython. https://github.com/dseuss/mpnum.\nSzalay, S., M. Pfeffer, V. Murg, G. Barcza, F. Verstraete, R. Schneider, and Ö. Legeza.\n2015. “Tensor Product Methods and Entanglement Optimization for Ab Initio Quantum\nChemistry.” International Journal of Quantum Chemistry 115 (19):1342-91. https://doi.\norg/10.1002/qua.24898.\nZhang, Z., X. Yang, I. Oseledets, G.E. Karniadakis, and L. Daniel. 2015. “Enabling\nHigh-Dimensional Hierarchical Uncertainty Quantification by Anova and Tensor-Train\nDecomposition.” IEEE Transactions on Computer-Aided Design of Integrated Circuits\nand Systems 34 (1). IEEE:63-76. https://doi.org/10.1109/TCAD.2014.2369505.",
+   "margin_text": ""
+  }
+ ]
+}

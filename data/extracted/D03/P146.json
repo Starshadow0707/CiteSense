@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P146",
+ "doi": "10.21105/joss.02676",
+ "title": "SCALAR - A Platform for Real-time Machine Learning Competitions on Data Streams",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.02676.pdf",
+ "pdf_sha256": "73a103d66be7eefb587861e45007d5cb79203c7f857097a41d74311ba2291138",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 262,
+   "doc_offset": 262,
+   "heading_end": 269,
+   "bbox": [
+    166.9,
+    269.8,
+    228.2,
+    284.1
+   ],
+   "section_end": 816
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 816,
+   "doc_offset": 816,
+   "heading_end": 833,
+   "bbox": [
+    166.9,
+    397.7,
+    289.7,
+    412.1
+   ],
+   "section_end": 2184
+  },
+  {
+   "heading": "Streaming learning setting",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2184,
+   "doc_offset": 2184,
+   "heading_end": 2210,
+   "bbox": [
+    166.9,
+    675.1,
+    339.9,
+    689.5
+   ],
+   "section_end": 3945
+  },
+  {
+   "heading": "Architecture",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 3945,
+   "heading_end": 3957,
+   "bbox": [
+    166.9,
+    100.2,
+    248.1,
+    114.5
+   ],
+   "section_end": 6427
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 924,
+   "doc_offset": 6427,
+   "heading_end": 6443,
+   "bbox": [
+    166.9,
+    264.1,
+    291.7,
+    278.4
+   ],
+   "section_end": 6615
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1112,
+   "doc_offset": 6615,
+   "heading_end": 6625,
+   "bbox": [
+    166.9,
+    344.3,
+    237.6,
+    358.7
+   ],
+   "section_end": 8306
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 157.0,
+   "char_start": 0,
+   "char_end": 2543,
+   "text": "SCALAR - A Platform for Real-time Machine Learning\nCompetitions on Data Streams\n\nNedeljko Radulovic1, Dihia Boulegane1, 2, and Albert Bifet1, 3\n\n1 LTCI, Télécom Paris, IP-Paris, Paris, France 2 Orange Labs, Grenoble, France 3 University of\nWaikato, New Zealand\n\nSummary\n\nSCALAR is a new platform for running real-time machine learning competitions on data streams.\nFollowing the intent of Kaggle, which serves as a platform for organizing machine learning\ncompetitions adapted for batch learning, we propose SCALAR as a novel platform explicitly\ndesigned for stream learning in real-time. SCALAR supports both classification and regression\nproblems in the data streaming setting. It has been developed in Python, using state of the\nart open-source solutions: Apache Kafka, Apache Spark, gRPC, Protobuf, and Docker.\n\nStatement of need\n\nExisting machine learning platforms for research and competitions, such as Kaggle and Ali\nbaba Tianchi provide static data sets that users leverage to do batch training and scoring.\nThese popular platforms, especially Kaggle, enable users to propose better solutions for a\nwide range of machine learning problems and applications, pushing forward the whole research\ncommunity.\nWhile these platforms enable collaborative model building, they do not provide real-time\nsettings and data streaming instead of static data sets. Inspired by the great reception and\nadoption that these platforms have had, SCALAR was built for real-time environments by\nsupporting data streaming to fill this gap, helping users test and improve their methodologies\nin a real-time machine learning scenario.\nOn SCALAR, data are continuously released in batches during defined time intervals. Predictions for each current batch sent before designated deadline are evaluated in real-time, and\nthe results are shown on a live leaderboard.\nSCALAR can be applied to provide real-time machine learning support in multiple scenarios,\none of the more notable and recent ones was its role as the core organizing and coordination\nplatform for the first Real-time Machine Learning Competition on Data Streams (Boulegane\net al., 2019) as part of the IEEE Big Data 2019 Cup Challenges.\n\nStreaming learning setting\n\nMost of the existing platforms for data science competitions are tailored to offline learning\nwhere a static dataset is made available to the participants before the competition starts.\nThis dataset is divided into training and test sets. The training set is used to build and train\nthe model, which is then scored on the test set.",
+   "margin_text": "DOI: 10.21105/joss.02676\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Gabriela Alessio Robles\nReviewers:\n• @GregaVrbancic\n• @atanikan\n• @xiaohk\n\nSubmitted: 31 August 2020\nPublished: 05 December 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2545,
+   "char_end": 3943,
+   "text": "In online learning, data arrive in a stream of records (instances) and the model needs to be\ntrained incrementally as new instances are released. Since the data arrive at high speed,\npredictions have to be issued within a short time. Considering this specific setup of the data\nstream mining scenario (Figure 1), every model should use a limited amount of time and\nmemory, process one instance at a time and inspect it only once. The model must be able to\npredict at any time (Bifet et al., 2010).\n\nFigure 1: Stream data mining scenario\n\nThe model is continuosly updated using the labeled instances and then evaluated on new\nunlabeled instances. This scenario represents the prequential evaluation scenario or “testthen-train” setting, to make it possible we first assume that the records in the data stream\narrive in batches and that each batch can be of size 1 or more. Then, we define two different\nkinds of batches:\n\n• Initial batch: This batch is used to build and train the initial model. It is aimed to avoid\nthe cold start problem and as such, contains both features and targets. The initial batch\nusually has a large number of instances.\n\n• Regular batch: The regular batch contains new test instances while providing training\ninstances of previous batches that are used to evaluate the quality of the model up to\nthe current time.\n\nFigure 2: Initial and regular batches in the data stream",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3945,
+   "char_end": 5501,
+   "text": "Architecture\n\nTo support all the aforementioned requirements for stream data mining and to be able to\norganize competitions in such a scenario, a specifically dedicated platform was needed. To the\nbest of our knowledge, there doesn’t exist such a platform. Thus we propose SCALAR. Figure\nhighlights the architecture of the platform that includes a web application, and a streaming\nengine following the fundamentals of Information Flow Processing (IFP)(Cugola & Margara,\n2012).\n\nFigure 3: Architecture of the platform\n\nLayers and components’ descriptions:\n\n• Data sources: SCALAR enables competitions by providing data in the form of a CSV file,\nwhich is then used to recreate a continuous stream following predefined competition\nsettings such as the time interval between two releases, and the number of instances at\na time.\n\n• Data layer: represents the persistence node in the system where different kinds of information are stored. MongoDB is used for unstructured data (e.g., user’s predictions,\nrecords from the stream, evaluation metrics, etc.) and MySQL for structured data (competition information, user information).\n\n• Streaming Engine: this layer is responsible for handling the streams. From the CSV\nfiles, Kafka recreates multiple streams to be sent to multiple users. SCALAR provides a\nsecure and independent bi-directional streaming communication between the user and\nthe streaming engine. This allows each user to consume training and test instances and\nsubmit the respective predictions according to the competition predefined data format.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5503,
+   "char_end": 8306,
+   "text": "The resource server is the API that handles all authenticated requests from the client\napplication, whereas the authorization server is in charge of users’ identification. The\nOnline evaluation engine handles both the stream of instances, and the streams of\nparticipants’ predictions in order to compute and update the evaluation metrics online\nbefore storing them into the dedicated database.\n\n• Application layer: consists of two parts the web application, and client application. The\nweb application represents a user-friendly interface that allows participants to register,\nsubscribe to competitions, and follow leaderboard and model performance online. The\nclient application is provided to accommodate participants’ code to solve the machine\nlearning problem at hand. It delivers a secure communication channel to receive the\nstream of training and test instances and send their respective predictions to the server.\n\nAcknowledgements\n\nWe would like to thank Nenad Stojanovic for his contribution to the project and to acknowledge\nsupport for this project from the EDF (Electricité de France) and OpenML.\n\nReferences\n\nArmbrust, M., Das, T., Torres, J., Yavuz, B., Zhu, S., Xin, R., Ghodsi, A., Stoica, I., &\nZaharia, M. (2018). Structured streaming: A declarative API for real-time applications in\napache spark. Proceedings of the 2018 International Conference on Management of Data,\n601-613.\nBifet, A., Holmes, G., Kirkby, R., & Pfahringer, B. (2010). Moa: Massive online analysis.\nJournal of Machine Learning Research, 11(May), 1601-1604.\nBoulegane, D., Radulovic, N., Bifet, A., Fievet, G., Sohn, J., Nam, Y., Yu, S., & Choi,\nD.-W. (2019). Real-time machine learning competition on data streams at the IEEE big\ndata 2019. 2019 IEEE International Conference on Big Data (big Data), 3493-3497.\nhttps://doi.org/10.1109/BigData47090.2019.9006357\nCugola, G., & Margara, A. (2012). Processing flows of information: From data stream to\ncomplex event processing. ACM Comput. Surv., 44(3), 15:1-15:62. https://doi.org/10.\n1145/2187671.2187677\nGarg, N. (2013). Apache kafka. Packt Publishing Ltd.\nKreps, J., Narkhede, N., Rao, J., & others. (2011). Kafka: A distributed messaging system\nfor log processing. Proceedings of the NetDB, 11, 1-7.\nMerkel, D. (2014). Docker: Lightweight linux containers for consistent development and\ndeployment. Linux Journal, 2014(239), 2.\nMontiel, J., Read, J., Bifet, A., & Abdessalem, T. (2018). Scikit-multiflow: A multi-output\nstreaming framework. The Journal of Machine Learning Research, 19(1), 2915-2914.\nTeam, R. C., & others. (2013). R: A language and environment for statistical computing.\nVienna, Austria.\nZaharia, M., Chowdhury, M., Franklin, M. J., Shenker, S., Stoica, I., & others. (2010). Spark:\nCluster computing with working sets. HotCloud, 10(10-10), 95.",
+   "margin_text": ""
+  }
+ ]
+}

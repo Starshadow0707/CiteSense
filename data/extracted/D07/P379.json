@@ -1,0 +1,70 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P379",
+ "doi": "10.21105/joss.00684",
+ "title": "malan: MAle Lineage ANalysis",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.00684.pdf",
+ "pdf_sha256": "d19e76dc0de822017e2c916241c67b416c5dc0d2d4217771137ad2bfc99efac2",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 121,
+   "doc_offset": 121,
+   "heading_end": 128,
+   "bbox": [
+    166.9,
+    225.8,
+    228.2,
+    240.1
+   ],
+   "section_end": 3550
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 67,
+   "doc_offset": 3550,
+   "heading_end": 3560,
+   "bbox": [
+    166.9,
+    360.6,
+    237.5,
+    375.0
+   ],
+   "section_end": 4438
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3481,
+   "text": "malan: MAle Lineage ANalysis\nMikkel Meyer Andersen1\n\n1 Department of Mathematical Sciences, Aalborg University, Denmark\n\nSummary\n\nForensic DNA profiles from the Y-chromosome are valuable when there is a mixture of\nmale-source and female-source DNA, and interest centres on the identity of the male\nsource(s) of the DNA (as only males have Y-chromosomes). This happens for example\nwhen a male has been accused of assaulting a female.\nThe problem of evaluating evidential weight is even more challenging for Y-profiles than\nfor autosomal profiles that are based on the non-sex chromosomes. At the core of the\nweight of evidence for autosomal short tandem repeat (STR) profiles used in forensic\ngenetics is the match probability, which is the conditional probability that a particular\nindividual X has a matching profile, given that the queried contributor, Q, has it (Steele\nand Balding 2015). Matching at a single, autosomal STR allele is relatively common:\ntypically a few percent of individuals from the same population share a given allele. The\nprobability of matching is increased when X is a relative of Q, but for typical population\nsizes most of the individuals sharing a given allele are not closely related to Q.\nHowever, unlike for autosomal profiles, Y-profile matches are due to patrilineal relatedness\nthat is typically too remote to be recognized, but close compared with the relatedness\nof random pairs from the population (Andersen and Balding 2017). This was described\nby (Andersen and Balding 2017) that also propose a way to interpret a matching Y-\nchromosomal profile given these properties. The proposed interpretation was based on the\ndistribution of the number of males with Y-profile matching that of the queried contributor\nQ. Analyses in (Andersen and Balding 2017) were performed by a simulation model to\napproximate the distribution of the number of men in a population with matching Y-\nprofiles. Key parameters of the model include the STR locus mutation rates, the variance\nin reproductive success (Andersen and Balding 2017) (VRS), and the population growth\nrate. The simulation model was implemented and made available in the easy-to-use opensource software presented in this paper: malan (MAle Lineage ANalysis).\nThe malan software is made available as an R (R Core Team 2018) package with extensive\nuse of C++ for efficient computations via Rcpp (Eddelbuettel and Balamuta 2017). This\nsoftware was used for the analyses performed in (Andersen and Balding 2017). The\nsimulation model allows for flexible simulations by first simulating a genealogy (with\npopulation sizes at each generation specified by a vector) with different parameters as\ndescribed by (Andersen and Balding 2017). A forensic Y-chromosome profile typically\nconsists of the allele at between 15 and 30 STR loci (Butler et al. 2005) and is often\nreferred to as a Y-STR haplotype. In the simulated genealogy, the malan software makes\nit possible to impose Y-STR haplotypes in different ways.\nThe malan software makes it possible to query the population in multiple ways. For\nexample to count the number of males in the population with a certain Y-STR haplotype.\nOr obtain the distribution of number of meioses between a queried contributor and the\nindividuals in the population with a matching Y-STR haplotype.\nThe documentation of malan consists of manual pages for the various available functions,\narticles describing how to perform contiguous analyses (vignettes), and unit tests.",
+   "margin_text": "DOI: 10.21105/joss.00684\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 16 April 2018\nPublished: 07 May 2018\nLicence\nAuthors of papers retain copyright\nand release the work under a Creative Commons Attribution 4.0 International License (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3483,
+   "char_end": 4438,
+   "text": "I would like to thank David J Balding for helpful discussions.\n\n-\n\nReferences\n\nAndersen, MM, and DJ Balding. 2017. “How convincing is a matching Y-chromosome profile?” PLOS Genetics 13 (11):e1007028. https://doi.org/10.1371/journal.pgen.1007028.\nButler, JM, AE Decker, MC Kline, and PM Vallone. 2005. “Chromosomal Duplications\nAlong the Y Chromosome and Their Potential Impact on Y-STR Interpretation.” Journal\nof Forensic Sciences 50 (4):853-9. https://doi.org/10.1520/JFS2004481.\nEddelbuettel, D, and JJ Balamuta. 2017. “Extending R with C++: A Brief Introduction\nto Rcpp.” PeerJ Preprints 5 (August):e3188v1. https://doi.org/10.7287/peerj.preprints.\n3188v1.\nR Core Team. 2018. R: A Language and Environment for Statistical Computing. Vienna,\nAustria: R Foundation for Statistical Computing. https://www.R-project.org/.\nSteele, CD, and DJ Balding. 2015. Weight of Evidence for Forensic DNA Profiles. 2nd\ned. Wiley. https://doi.org/10.1002/9780470867693.",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P045",
+ "doi": "10.21105/joss.06063",
+ "title": "Tashaphyne: A Python package for Arabic Light Stemming",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.06063.pdf",
+ "pdf_sha256": "6390594255c2db5fd709896d9ad1324ae8561fbf4722cb5c0257ee50fbc4209a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 133,
+   "doc_offset": 133,
+   "heading_end": 140,
+   "bbox": [
+    166.9,
+    256.9,
+    223.2,
+    270.8
+   ],
+   "section_end": 1467
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1467,
+   "doc_offset": 1467,
+   "heading_end": 1484,
+   "bbox": [
+    166.9,
+    497.8,
+    279.9,
+    511.7
+   ],
+   "section_end": 6051
+  },
+  {
+   "heading": "Mention",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3131,
+   "doc_offset": 6051,
+   "heading_end": 6058,
+   "bbox": [
+    166.9,
+    592.4,
+    217.6,
+    606.3
+   ],
+   "section_end": 7739
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 885,
+   "doc_offset": 7739,
+   "heading_end": 7755,
+   "bbox": [
+    166.9,
+    257.9,
+    281.3,
+    271.8
+   ],
+   "section_end": 7879
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1025,
+   "doc_offset": 7879,
+   "heading_end": 7889,
+   "bbox": [
+    166.9,
+    326.1,
+    231.8,
+    340.0
+   ],
+   "section_end": 20110
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2918,
+   "text": "Tashaphyne: A Python package for Arabic Light\nStemming\nTaha Zerrouki 1¶\n1 Bouira University, Bouira, Algeria ¶ Corresponding author\n\nSummary\nStemming is an important task in natural language processing that involves reducing a word\nto its root form, or stem. In many cases, stemming can significantly improve the accuracy and\nefficiency of text analysis tasks such as information retrieval, text classification, and sentiment\nanalysis. For the Arabic language, which has a rich morphology with a large number of prefixes\nand suffixes, stemming is particularly challenging. Tashaphyne provides an effective solution to\nthis challenge, making it a valuable tool for researchers and practitioners working with Arabic\ntext data.\nTashaphyne is a Python package that provides a comprehensive light stemmer and segmentor\nfor the Arabic language. It stands out among other stemmers for its ability to perform stemming\nand root extraction simultaneously, unlike the Khoja stemmer, ISRI stemmer, Assem stemmer,\nand Farasa stemmer. Tashaphyne uses a modified finite state automaton that generates all\npossible segmentations, making it an extremely flexible tool for customizing stemmers without\nchanging the code. Furthermore, Tashaphyne comes with default prefixes and suffixes, and\nallows for the use of customized lists to handle more complex aspects of stemming. Overall,\nTashaphyne is an important contribution to the open-source community for Arabic language\nprocessing.\n\nStatement of need\nThe Arabic language has a complex morphology with a rich system of prefixes, suffixes, and\ninfixes. As a result, stemming Arabic text is a challenging task that requires specialized tools.\nWhile there are several Arabic stemmers available, they often have limitations in terms of\naccuracy and flexibility. Tashaphyne addresses these limitations by providing a comprehensive\nlight stemmer and segmentor that performs stemming and root extraction simultaneously,\ngenerating all possible segmentations.\nTashaphyne is a light stemmer and segmentor in Arabic. It mostly supports light stemming\n(the removal of prefixes and suffixes) and provides all conceivable segmentations. Tahsphyne\nis a stem-based finite state automaton that extracts affixes (prefixes and suffixes) from a\npredefined list. It extracts and provides all possible affixations and configurations that result\nfrom a given word. Unlike the Khoja stemmer (Khoja & Garside, 1999) ISRI stemmer (Taghva\net al., 2005), Assem stemmer (Chelli, 2019), and Farasa stemmer (Darwish & Mubarak, 2016),\nit can do both stemming and root extraction.\nTashaphyne also supports modifiable prefixes and suffixes, making it a highly adaptable tool\nfor building customized stemmers without altering the code in any way.\nTashaphyne can be found at PyPi.org index 1, it’s available as a demo on Mishkal, choose\nTools/Analysis and as source code on Github.\n\n1https://pypi.org/project/tashaphyne/",
+   "margin_text": "DOI: 10.21105/joss.06063\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Samuel Forbes\nReviewers:\n• @SamHames\n• @kikarimullah\n\nSubmitted: 28 April 2023\nPublished: 30 January 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2920,
+   "char_end": 6852,
+   "text": "Tashaphyne contains two important submodules: stemming and normalizing. Normalizing text\nis an important preprocessing step in natural language processing that involves transforming\ntext data into a standardized format. Normalization of Arabic text involves several sub-tasks,\nincluding removing diacritics (Zerrouki, 2023), normalizing characters, and removing ligatures.\nThese sub-tasks are essential for improving the accuracy of downstream tasks such as text\nclassification, named entity recognition, and sentiment analysis. Tashaphyne, with its ability\nto perform light stemming and segmenting, can also assist in normalizing Arabic text, further\nhighlighting its importance in Arabic language processing\nTashaphyne has been developed within “Adawat”, an open-source framework for processing\nArabic texts developed as part of a PhD research project (Zerrouki, 2020). Adawat includes\nseveral tools, including Mishkal (Zerrouki, 2022a) for restoring Arabic text diacritics and\nQalsadi (Zerrouki, 2022b) for Arabic morphology analysis, both of which rely on Tashaphyne’s\nfunctionalities. In another project, we worked on applying the stemming algorithm to tackle\nthe information retrieval problem in medical documents. (Al-Khatib et al., 2021).\nAnother framework that has incorporated Tashaphyne is the Classical Language Toolkit (CLTK\n2 (Johnson, 2014)), which provides natural language processing support for ancient, classical,\nand medieval Eurasian languages. CLTK uses Tashaphyne for several tasks, including corpus\nimporter, tokenization, text conversion, and transliteration for classical Arabic (Johnson, 2014)\n(like the orthography of the Quran).\nThe SAFAR framework, a comprehensive toolkit for Arabic natural language processing, has\nalso incorporated Tashaphyne as part of its stemmers. However, as SAFAR (Y. Jaafar &\nBouzoubaa, 2015) is written in Java, Tashaphyne was translated to the Java programming\nlanguage to enable its integration into the framework.\nTashaphyne is a powerful Python package designed to facilitate natural language processing\ntasks, with a particular focus on Arabic text preprocessing. Its numerous features make it\na valuable tool for researchers and developers alike. Tashaphyne provides support for light\nstemming of Arabic words, root extraction, and word segmentation. It also includes a default\nlist of Arabic affixes and allows users to customize their own stemmer options and data.\nFurthermore, Tashaphyne supports data-independent stemming, making it highly versatile and\nadaptable to a wide range of use cases.\nIn terms of applications, Tashaphyne is ideal for stemming Arabic text, which is a crucial\nstep in many natural language processing tasks. It is also useful for text classification and\ncategorization, sentiment analysis, and named entity recognition. Tashaphyne has already been\nused in numerous scientific publications, demonstrating its reliability and effectiveness in a\nvariety of real-world applications. With its comprehensive set of features and wide range of\npotential applications, Tashaphyne is an indispensable tool for anyone working with Arabic\ntext data.\n\nMention\nTashaphyne has been widely used as a tool in various natural language processing tasks by\nresearchers. Stemming development and evaluation have been explored by (Atoum & Nouman,\n2019; Dahab et al., 2015; ElDefrawy et al., 2015b, 2016; Younes Jaafar et al., 2017; Y. Jaafar\n& Bouzoubaa, 2015). Root extraction and evaluation were studied by (ElDefrawy et al., 2015a,\n2017).\nTashaphyne has been utilized for text categorization (Hussein et al., 2016; Sallam et al., 2016),\nclassification (Y. A. Alhaj et al., 2019; El Mahdaouy et al., 2016; Gharbat et al., 2019; Hijazi\net al., 2022; Muaad et al., 2022; Naji et al., 2017), topic segmentation (Alahmadi et al., 2022;\nNaili et al., 2018), and summarization (AlOudah et al., 2019; Etaiwi & Awajan, 2022; Tanfouri\n& Jarray, 2022).\n\n2http://cltk.org",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6854,
+   "char_end": 9967,
+   "text": "It has been applied to social media analysis (Almuqhim, 2016; Ameur et al., 2023; Bulbul et\nal., 2018; Kumar et al., 2013; Kumar, 2015), sentiment analysis (AlAyyoub et al., 2018; Saud\nSaleh Alotaibi, 2015; Saud S. Alotaibi & Anderson, 2016; Alqahtani et al., 2023; AlTwairesh\net al., 2014; AlYasiri & Al-Azawei, 2019; Mouaad et al., 2023; Oraby et al., 2013; Oussous et\nal., 2019, 2020; A. M. Shoukry, 2013; A. Shoukry & Rafea, 2012), and tweet classification (E.\nAbozinadah, 2017; E. A. Abozinadah & Jones Jr, 2016; F. Alhaj et al., 2022; Brahimi et al.,\n2016; Mourad et al., 2017).\nTashaphyne has also been utilized for building resources such as corpora (Kuppevelt et al., 2018)\nand ontologies (Albukhitan et al., 2017), question answering (Abdul Salam, 2022; Ezzeldin,\n2014; Ezzeldin et al., 2015), and information retrieval (Al-Khatib et al., 2021; Mortaja, 2017;\nS & R, 2022).\n\nAcknowledgements\nWe gratefully acknowledge the contributions of Tashaphyne light stemmer, and Arabeyes.org\nduring the project’s inception.\n\nReferences\n\nAbdul Salam, M. A. A. H., Mustafa AND El-Fatah. (2022). Automatic grading for arabic\nshort answer questions using optimized deep learning model. PLOS ONE, 17(8), 1-41.\nhttps://doi.org/10.1371/journal.pone.0272269\nAbozinadah, E. (2017). Detecting abusive arabic language twitter accounts using a multidimensional analysis model [PhD thesis]. George Mason University.\nAbozinadah, E. A., & Jones Jr, J. H. (2016). Improved microblog classification for detecting\nabusive arabic twitter accounts. International Journal of Data Mining & Knowledge\nManagement Process (IJDKP), 6(6), 17-28. https://doi.org/10.5121/ijdkp.2016.6602\nAlahmadi, D., Wali, A., & Alzahrani, S. (2022). TAAM: Topic-aware abstractive arabic text\nsummarisation using deep recurrent neural networks. Journal of King Saud University -\nComputer and Information Sciences, 34(6, Part A), 2651-2665. https://doi.org/10.1016/j.\njksuci.2022.03.026\nAlAyyoub, M., Khamaiseh, A. A., Jararweh, Y., & Al-Kabi, M. N. (2018). A comprehensive\nsurvey of arabic sentiment analysis. Information Processing & Management. https:\n//doi.org/10.1016/j.ipm.2018.07.006\nAlbukhitan, S., Helmy, T., & Alnazer, A. (2017). Arabic ontology learning using deep\nlearning. Proceedings of the International Conference on Web Intelligence, 1138-1142.\nhttps://doi.org/10.1145/3106426.3109052\nAlhaj, F., Al-Haj, A., Sharieh, A., & Jabri, R. (2022). Improving arabic cognitive distortion classification in twitter using BERTopic. International Journal of Advanced Computer Science\nand Applications, 13(1), 854-860. https://doi.org/10.14569/IJACSA.2022.0130199\nAlhaj, Y. A., Xiang, J., Zhao, D., Al-Qaness, M. A., Elaziz, M. A., & Dahou, A. (2019). A\nstudy of the effects of stemming strategies on arabic document classification. IEEE Access,\n7, 32664-32671. https://doi.org/10.1109/access.2019.2903331\nAl-Khatib, R. M., Zerrouki, T., Abu Shquier, M. M., Balla, A., & Al-Khateeb, A. (2021). A\nnew enhanced arabic light stemmer for IR in medical documents. CMC-COMPUTERS\nMATERIALS & CONTINUA, 68(1), 1255-1269. https://doi.org/10.32604/cmc.2021.\n016155",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9969,
+   "char_end": 13424,
+   "text": "Almuqhim, F. (2016). Strategies for sentiment analysis and classification of non english tweets\n[PhD thesis]. Rochester Institute of Technology.\nAlotaibi, Saud Saleh. (2015). Sentiment analysis in the arabic language using machine learning\n[PhD thesis]. Colorado State University. Libraries.\nAlotaibi, Saud S., & Anderson, C. W. (2016). Extending the knowledge of the arabic sentiment\nclassification using a foreign external lexical source. International Journal on Natural\nLanguage Computing, 5(3), 1-11. https://doi.org/10.5121/ijnlc.2016.5301\nAlOudah, A., Al Bassam, K., Kurdi, H., & Al-Megren, S. (2019). Wajeez: An extractive\nautomatic arabic text summarisation system. International Conference on Human-Computer\nInteraction, 3-14. https://doi.org/10.1007/978-3-030-21902-4_1\nAlqahtani, Y., Al-Twairesh, N., & Alsanad, A. (2023). A comparative study of effective domain\nadaptation approaches for arabic sentiment classification. Applied Sciences, 13(3), 1387.\nhttps://doi.org/10.3390/app13031387\nAlTwairesh, N., Al-Khalifa, H., & Al-Salman, A. (2014). Subjectivity and sentiment analysis\nof arabic: Trends and challenges. Computer Systems and Applications (AICCSA), 2014\nIEEE/ACS 11th International Conference on, 148-155. https://doi.org/10.1109/aiccsa.\n2014.7073192\nAlYasiri, E. K., & Al-Azawei, A. (2019). Improving arabic sentiment analysis on social media:\nA comparative study on applying different pre-processing techniques. COMPUSOFT, An\nInternational Journal of Advanced Computer Technology, 8(6).\nAmeur, H., Rekik, A., Jamoussi, S., & Hamadou, A. B. (2023). ChildProtect: A parental\ncontrol application for tracking hostile surfing content. Entertainment Computing, 44,\n100517. https://doi.org/10.1016/j.entcom.2022.100517\nAtoum, J. O., & Nouman, M. (2019). Sentiment analysis of arabic jordanian dialect tweets.\nInternational Journal of Advanced Computer Science and Applications, 10(2), 256-262.\nhttps://doi.org/10.14569/ijacsa.2019.0100234\nBrahimi, B., Touahria, M., & Tari, A. (2016). Data and text mining techniques for classifying\narabic tweet polarity. Journal of Digital Information Management, 14(1).\nBulbul, A., Kaplan, C., & Ismail, S. H. (2018). Social media based analysis of refugees in\nturkey. Proceedings of the First International Workshop on Analysis of Broad Dynamic\nTopics over Social Media: BroDyn, 18.\nChelli, A. (2019).\nAssem’s arabic stemmers based on snowball framework.\nhttps:\n//arabicstemmer.com\nDahab, M. Y., Ibrahim, A., & Al-Mutawa, R. (2015). A comparative study on arabic\nstemmers. International Journal of Computer Applications, 125(8). https://doi.org/10.\n5120/ijca2015906129\nDarwish, K., & Mubarak, H. (2016). Farasa: A new fast and accurate arabic word segmenter.\nThe International Conference on Language Resources and Evaluation LREC’10.\nEl Mahdaouy, A., Gaussier, E., & El Alaoui, S. O. (2016). Arabic text classification based\non word and document embeddings. International Conference on Advanced Intelligent\nSystems and Informatics, 32-41. https://doi.org/10.1007/978-3-319-48308-5_4\nElDefrawy, M., Belal, N. A., & El-Sonbaty, Y. (2017). An efficient rank based arabic root\nextractor. Intelligent Systems Conference (IntelliSys), 2017, 870-878. https://doi.org/10.\n1109/intellisys.2017.8324232\nElDefrawy, M., El-Sonbaty, Y., & Belal, N. (2015a). Enhancing root extractors using light\nstemmers. Proceedings of the 29th Pacific Asia Conference on Language, Information and\nComputation: Posters, 157-166.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13426,
+   "char_end": 16906,
+   "text": "ElDefrawy, M., El-Sonbaty, Y., & Belal, N. A. (2015b). Cbas: Context based arabic stemmer.\narXiv Preprint arXiv:1611.00027. https://doi.org/10.5121/ijnlc.2015.4301\nElDefrawy, M., El-Sonbaty, Y., & Belal, N. A. (2016). A rule-based subject-correlated\narabic stemmer. Arabian Journal for Science and Engineering, 41(8), 2883-2891. https:\n//doi.org/10.1007/s13369-016-2029-2\nEtaiwi, W., & Awajan, A. (2022). SemG-TS: Abstractive arabic text summarization using semantic graph embedding. Mathematics, 10(18), 3225. https://doi.org/10.3390/\nmath10183225\nEzzeldin, A. M. (2014). Answer selection and validation for arabic questions [PhD thesis].\nArab Academy for Science.\nEzzeldin, A. M., El-Sonbaty, Y., & Kholief, M. H. (2015). Exploring the effects of root expansion,\nsentence splitting and ontology on arabic answer selection. Natural Language Processing and\nCognitive Science: Proceedings, 2014, 273. https://doi.org/10.1515/9781501501289.273\nGharbat, M., Saadeh, H., & Al Fayez, R. Q. (2019). Discovering the applicability of classification\nalgorithms with arabic poetry. 2019 IEEE Jordan International Joint Conference on Electrical\nEngineering and Information Technology (JEEIT), 453-458. https://doi.org/10.1109/jeeit.\n2019.8717387\nHijazi, M. M., Zeki, A., & Ismail, A. (2022). A review study on arabic text classification.\n2022 International Arab Conference on Information Technology (ACIT), 1-13. https:\n//doi.org/10.1109/ACIT57182.2022.9994124\nHussein, M., Mousa, H. M., & Sallam, R. M. (2016). Arabic text categorization using\nmixed words. I.J. Information Technology and Computer Science, 11, 74-81. https:\n//doi.org/10.5815/ijitcs.2016.11.09\nJaafar, Y., & Bouzoubaa, K. (2015). Arabic Natural Language Processing from Software Engineering to Complex Pipeline. 2015 First International Conference on Arabic Computational\nLinguistics (ACLing), 29-36. https://doi.org/10.1109/ACLing.2015.11\nJaafar, Younes, Namly, D., Bouzoubaa, K., & Yousfi, A. (2017). Enhancing arabic stemming\nprocess using resources and benchmarking tools. Journal of King Saud University-Computer\nand Information Sciences, 29(2), 164-170. https://doi.org/10.1016/j.jksuci.2016.11.010\nJohnson, K. (2014). CLTK: The classical language toolkit. https://github.com/cltk/cltk.\nKhoja, S., & Garside, R. (1999). Stemming arabic text. Lancaster, UK, Computing Department,\nLancaster University.\nKumar, S. (2015). Social media analytics for crisis response. Arizona State University.\nKumar, S., Morstatter, F., Zafarani, R., & Liu, H. (2013). Whom should i follow?: Identifying\nrelevant users during crises. Proceedings of the 24th ACM Conference on Hypertext and\nSocial Media, 139-147. https://doi.org/10.1145/2481492.2481507\nKuppevelt, D. van, Bos, E. P., Lyklema, A. M., Ryad, U., Lange, C. R., & Zwaan, J. M. van\nder. (2018). Bridging the gap: Digital humanities and the arabic-islamic corpus. DH, 682.\nMortaja, M. M. (2017). Developing interactive cross lingual information retrieval tool [PhD\nthesis]. The Islamic University-Gaza.\nMouaad, E., Ouassil, M. A., Rachidi, R., Cherradi, B., Hamida, S., & Raihani, A. (2023).\nSentiment analysis on moroccan dialect based on ML and social media content detection.\nInternational Journal of Advanced Computer Science and Applications, 14, 315-325.\nhttps://doi.org/10.14569/IJACSA.2023.0140347\nMourad, A., Scholer, F., & Sanderson, M. (2017). Language influences on tweeter geolocation. European Conference on Information Retrieval, 331-342. https://doi.org/10.1007/",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 16908,
+   "char_end": 20110,
+   "text": "978-3-319-56608-5_26\nMuaad, A. Y., Davanagere, H. J., Guru, D., Benifa, J. B., Chola, C., AlSalman, H., Gumaei, A.\nH., & Al-antari, M. A. (2022). Arabic document classification: Performance investigation\nof preprocessing and representation techniques. Mathematical Problems in Engineering,\n2022, 1-16. https://doi.org/10.1155/2022/3720358\nNaili, M., Chaibi, A. H., & Ghezala, H. H. B. (2018). The contribution of stemming and\nsemantics in arabic topic segmentation. ACM Transactions on Asian and Low-Resource\nLanguage Information Processing (TALLIP), 17(2), 12. https://doi.org/10.1145/3152464\nNaji, H. A., Ashour, W. M., & Alhanjouri, M. A. (2017). A new model in arabic text\nclassification using BPSO/REP-tree. Journal of Engineering Research and Technology,\n4(1).\nOraby, S., El-Sonbaty, Y., & El-Nasr, M. A. (2013). Exploring the effects of word roots for\narabic sentiment analysis. Proceedings of the Sixth International Joint Conference on\nNatural Language Processing, 471-479.\nOussous, A., Benjelloun, F.-Z., Lahcen, A. A., & Belfkih, S. (2020). ASA: A framework\nfor arabic sentiment analysis. Journal of Information Science, 46(4), 544-559. https:\n//doi.org/10.1177/0165551519849516\nOussous, A., Lahcen, A. A., & Belfkih, S. (2019). Impact of text pre-processing and ensemble\nlearning on arabic sentiment analysis. Proceedings of the 2nd International Conference\non Networking, Information Systems & Security, 65. https://doi.org/10.1145/3320326.\n3320399\nS, S. V., & R, P. (2022). Text pre-processing methods on cross language information\nretrieval. 2022 International Conference on Connected Systems & Intelligence (CSI), 1-5.\nhttps://doi.org/10.1109/CSI54720.2022.9923952\nSallam, R. M., Mousa, H. M., & Hussein, M. (2016). Improving arabic text categorization using\nnormalization and stemming techniques. International Journal of Computer Applications,\n135(2), 38-43. https://doi.org/10.5120/ijca2016908328\nShoukry, A. M. (2013). ARABIC Sentence Level Sentiment Analysis [PhD thesis]. The\nAmerican University in Cairo.\nShoukry, A., & Rafea, A. (2012). Preprocessing egyptian dialect tweets for sentiment mining.\nThe Fourth Workshop on Computational Approaches to Arabic Script-Based Languages,\n47.\nTaghva, K., Elkhoury, R., & Coombs, J. (2005). Arabic stemming without a root dictionary. Information Technology: Coding and Computing, 2005. ITCC 2005. International\nConference on, 1, 152-157. https://doi.org/10.1109/itcc.2005.90\nTanfouri, I., & Jarray, F. (2022). Genetic algorithm and latent semantic analysis based documents summarization technique. 223-227. https://doi.org/10.5220/0011585700003335\nZerrouki, T. (2020). Towards an open platform for arabic language processing (p. 39) [PhD].\nEcole Nationale Supérieure d’Informatique ESI, Algiers, Algeria.\nZerrouki, T. (2022a). Mishkal arabic text vocalization software. In GitHub repository. GitHub.\nhttps://github.com/linuxscout/mishkal\nZerrouki, T. (2022b). Qalsadi arabic morphological analyzer and lemmatizer for python. In\nGitHub repository. GitHub. https://github.com/linuxscout/qalsadi\nZerrouki, T. (2023). PyArabic: A python package for arabic text. Journal of Open Source\nSoftware, 8(84), 4886. https://doi.org/10.21105/joss.04886",
+   "margin_text": ""
+  }
+ ]
+}

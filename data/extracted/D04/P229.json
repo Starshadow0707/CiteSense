@@ -1,0 +1,145 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P229",
+ "doi": "10.21105/joss.07604",
+ "title": "Taxonomy Resolver: A Python package for building and filtering taxonomy trees",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.07604.pdf",
+ "pdf_sha256": "c72674e92ae338353978a4e4565ffc41923a1e722182cd674882bc35c22e5f9c",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 381,
+   "doc_offset": 381,
+   "heading_end": 388,
+   "bbox": [
+    166.9,
+    282.5,
+    223.2,
+    296.4
+   ],
+   "section_end": 1451
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1451,
+   "doc_offset": 1451,
+   "heading_end": 1468,
+   "bbox": [
+    166.9,
+    488.1,
+    279.9,
+    502.1
+   ],
+   "section_end": 3098
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3098,
+   "heading_end": 3106,
+   "bbox": [
+    166.9,
+    102.0,
+    218.1,
+    115.9
+   ],
+   "section_end": 3942
+  },
+  {
+   "heading": "Implementation",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 844,
+   "doc_offset": 3942,
+   "heading_end": 3956,
+   "bbox": [
+    166.9,
+    319.5,
+    260.8,
+    333.4
+   ],
+   "section_end": 6254
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3156,
+   "doc_offset": 6254,
+   "heading_end": 6270,
+   "bbox": [
+    166.9,
+    668.6,
+    281.3,
+    682.6
+   ],
+   "section_end": 6415
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6415,
+   "heading_end": 6425,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 9141
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3096,
+   "text": "Taxonomy Resolver: A Python package for building\nand filtering taxonomy trees\nFábio Madeira 1¶, Nandana Madhusoodanan 1, Joonheung Lee 1,\nAlberto Eusebi 1, Ania Niewielska 1, and Sarah Butcher 1\n\n1 European Molecular Biology Laboratory, European Bioinformatics Institute (EMBL-EBI), Wellcome\nTrust Genome Campus, Hinxton, Cambridge CB10 1SD, United Kingdom ¶ Corresponding author\n\nSummary\nTaxonomy classification provides an important source of information for studying biological\nsystems. It is a key component for many areas of biological sciences research, particularly\ngenetics, evolutionary biology, biodiversity and conservation (Sandall et al., 2023). Common\nancestry, homology and conservation of sequence and structure are all central ideas in biology\nthat are directly related to the evolutionary history of any group of organisms (Ochoterena et\nal., 2019). The National Center for Biotechnology Information (NCBI) Taxonomy (Schoch\net al., 2020) provides a curated classification and nomenclature for all the organisms in the\npublic sequence databases, across the taxonomic ranks (i.e. Domain, Kingdom, Phylum, Class,\nOrder, Family, Genus and Species).\nHere we describe Taxonomy Resolver, a Python module and command-line interface (CLI)\napplication for building and filtering taxonomy trees based on the NCBI Taxonomy. Taxonomy\nResolver streamlines the process of manipulating trees, enabling fast tree traversal, searching\nand filtering.\n\nStatement of need\n\nThe NCBI Taxonomy Database (Schoch et al., 2020) provides a hierarchically arranged\nlist of organisms across all domains of life found in the sequence databases. Tree filtering,\ni.e. generation of tree subsets, referred to as subtrees, has various applications for sequence\nanalysis, particularly for reducing the search space of sequence similarity searching algorithms.\nA sequence dataset composed of sequences from diverse taxa can be more quickly searched if\nonly a subset of sequences which belong to taxonomies of interest are selected.\nThe NCBI BLAST+ suite is the most widely used toolset in bioinformatics for performing sequence similarity search (Camacho et al., 2009). The suite provides a Bash script\n(get_species_taxids.sh) to convert NCBI Taxonomy identifiers (TaxIDs) or text into TaxIDs\nsuitable for filtering sequence searches. While this is a useful utility, it only works with sequences submitted to GenBank or other NCBI-hosted databases, and more importantly, it\nrelies on making API calls via Entrez Direct (EDirect) (Kans, 2024). EDirect requires an\ninternet connection and does not scale well when working with large sequence datasets. Other\ngeneral-purpose tree libraries exist for Python (e.g. anytree (Cofe Code and contributors, 2024)\nand bigtree (Kay Jan W. and contributors, 2024)) and R (e.g. ggtree (Yu et al., 2017)), but\nthey do not support the core features provided by Taxonomy Resolver or focus mainly on tree\nvisualisation. The development of Taxonomy Resolver started in 2020 and aims to provide\nuser-friendly interfaces for working directly with the NCBI Taxonomy hierarchical dataset.",
+   "margin_text": "DOI: 10.21105/joss.07604\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Charlotte Soneson\nReviewers:\n• @ryneches\n• @tbrittoborges\n\nSubmitted: 15 October 2024\nPublished: 21 February 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3098,
+   "char_end": 6413,
+   "text": "Features\nTaxonomy Resolver has been developed with simplicity in mind and it can be used both as a\nstandard Python module or as a CLI application. The main tasks performed by Taxonomy\nResolver are:\n• downloading the NCBI Taxonomy classification hierarchy “dump” from the NCBI FTP\nserver\n• building complete taxonomy tree data structures or partial trees, i.e. subtrees\n• searching particular TaxIDs at any level of the taxonomy hierarchy, performing fast tree\ntraversal\n• validating TaxIDs against the NCBI Taxonomy or any given subtree\n• generating taxonomy lists that compose any subtree, at any level of the taxonomy\nhierarchy\n• filtering a tree based on the inclusion and/or exclusion of certain TaxIDs\n• writing and loading tree data structures using Python’s object serialisation\n• generating partial and complete tress in NEWICK format\n\nImplementation\nA taxonomy tree is a hierarchical structure that can be seen as a collection of deeply nested\ncontainers - nodes connected by edges, following the hierarchy, from the parent node - the\nroot, down to the children nodes - the leaves. An object-oriented programming (OOP) tree\nimplementation based on recursion typically scales poorly for large trees, such as the NCBI\nTaxonomy, which is composed of >2.6 million nodes. To improve performance, Taxonomy\nResolver represents the tree structure following the Nested Set Model, which is a technique\ndeveloped to represent hierarchical data in relational databases lacking recursion capabilities.\nThis allows for efficient and inexpensive querying of parent-child relationships. The full tree is\ntraversed following the Modified Preorder Tree Traversal (MPTT) strategy (Celko, 2004), in\nwhich each node in the tree is visited twice. In a preorder traversal, the root node is visited\nfirst, then recursively a preorder traversal of the left subtree, followed by a recursive preorder\ntraversal of the right subtree, in order, until every node has been visited. The modified strategy\nallows capturing the ‘left’ and ‘right’ (𝑙𝑓𝑡 and 𝑟𝑔𝑡, respectively) boundaries of each subtree,\nwhich are stored as two additional attributes. Finding a subtree is as simple as searching\nfor the nodes of interest where 𝑙𝑓𝑡 > 𝑛𝑜𝑑𝑒′𝑠 𝑙𝑓𝑡 and 𝑟𝑔𝑡 < 𝑛𝑜𝑑𝑒′𝑠 𝑟𝑔𝑡. Likewise, finding\nthe full path to a node is as simple as searching for the nodes where 𝑙𝑓𝑡 < 𝑛𝑜𝑑𝑒′𝑠 𝑙𝑓𝑡 and\n𝑟𝑔𝑡 > 𝑛𝑜𝑑𝑒′𝑠 𝑟𝑔𝑡. Traversal attributes, depth and node indexes are captured for each tree\nnode and are stored as a pandas DataFrame (The pandas development team, 2024).\nTaxonomy Resolver has been developed to take advantage of the Nested Set Model tree\nstructure, so it can perform fast validation and create lists of taxa that compose a particular\nsubtree. Inclusion and exclusion lists can also be seamlessly used to produce subset trees with\nwide applications, particularly for sequence similarity search. Taxonomy Resolver has been\nused in production since 2020, serving thousands of users every month. It enables taxonomy\nfiltering features for NCBI BLAST+ provided by the popular EMBL-EBI Job Dispatcher service,\navailable from https://www.ebi.ac.uk/jdispatcher/sss/ncbiblast (Madeira et al., 2024).\n\nAcknowledgements\nWe would like to thank current and past members of the EMBL-EBI for their continued support.\nWe would like to also thank EMBL and its funders.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6415,
+   "char_end": 9141,
+   "text": "References\nCamacho, C., Coulouris, G., Avagyan, V., Ma, N., Papadopoulos, J., Bealer, K., & Madden,\nT. L. (2009). BLAST+: Architecture and applications. BMC Bioinformatics, 10, 421.\nhttps://doi.org/10.1186/1471-2105-10-421\nCelko, J. (2004). Chapter 4 - Nested Set Model of Hierarchies. In J. Celko (Ed.), Joe\nCelko’s Trees and Hierarchies in SQL for Smarties (pp. 45-99). Morgan Kaufmann.\nhttps://doi.org/10.1016/B978-155860920-4/50005-2\nCofe Code and contributors. (2024). Anytree: Python tree data library. In GitHub repository.\nGitHub. https://github.com/c0fec0de/anytree\nKans, J. (2024). Entrez Direct: E-utilities on the Unix Command Line. In Entrez Programming\nUtilities Help [Internet]. National Center for Biotechnology Information (US). https:\n//www.ncbi.nlm.nih.gov/books/NBK179288/\nKay Jan W. and contributors. (2024). BigTree: Tree implementation and methods for python,\nintegrated with list, dictionary, pandas and polars DataFrame. In GitHub repository. GitHub.\nhttps://github.com/kayjan/bigtree\nMadeira, F., Madhusoodanan, N., Lee, J., Eusebi, A., Niewielska, A., Tivey, A. R. N., Lopez, R.,\n& Butcher, S. (2024). The EMBL-EBI Job Dispatcher sequence analysis tools framework\nin 2024. Nucleic Acids Research, 52(W1), W521-W525. https://doi.org/10.1093/nar/\ngkae241\nOchoterena, H., Vrijdaghs, A., Smets, E., & Claßen-Bockhoff, R. (2019). The Search\nfor Common Origin: Homology Revisited. Systematic Biology, 68(5), 767-780. https:\n//doi.org/10.1093/sysbio/syz013\nSandall, E. L., Maureaud, A. A., Guralnick, R., McGeoch, M. A., Sica, Y. V., Rogan, M. S.,\nBooher, D. B., Edwards, R., Franz, N., Ingenloff, K., Lucas, M., Marsh, C. J., McGowan,\nJ., Pinkert, S., Ranipeta, A., Uetz, P., Wieczorek, J., & Jetz, W. (2023). A globally\nintegrated structure of taxonomy to support biodiversity science and conservation. Trends\nin Ecology & Evolution, 38(12), 1143-1153. https://doi.org/10.1016/j.tree.2023.08.004\nSchoch, C. L., Ciufo, S., Domrachev, M., Hotton, C. L., Kannan, S., Khovanskaya, R., Leipe,\nD., Mcveigh, R., O’Neill, K., Robbertse, B., Sharma, S., Soussov, V., Sullivan, J. P., Sun,\nL., Turner, S., & Karsch-Mizrachi, I. (2020). NCBI Taxonomy: A comprehensive update\non curation, resources and tools. Database: The Journal of Biological Databases and\nCuration, 2020, baaa062. https://doi.org/10.1093/database/baaa062\nThe pandas development team. (2024). Pandas-dev/pandas: Pandas. Zenodo. https:\n//doi.org/10.5281/zenodo.13819579\nYu, G., Smith, D. K., Zhu, H., Guan, Y., & Lam, T. T.-Y. (2017). ggtree: An R package\nfor visualization and annotation of phylogenetic trees with their covariates and other\nassociated data. Methods in Ecology and Evolution, 8(1), 28-36. https://doi.org/10.\n1111/2041-210X.12628",
+   "margin_text": ""
+  }
+ ]
+}

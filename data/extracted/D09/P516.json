@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P516",
+ "doi": "10.21105/joss.03237",
+ "title": "ngsxfem: Add-on to NGSolve for geometrically unfitted finite element discretizations",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.03237.pdf",
+ "pdf_sha256": "8077a457581378816fed95ef902d66c0a9ab48bec0754ed3ac8e64057b658b60",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 328,
+   "doc_offset": 328,
+   "heading_end": 335,
+   "bbox": [
+    166.9,
+    256.8,
+    228.2,
+    271.1
+   ],
+   "section_end": 957
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 957,
+   "doc_offset": 957,
+   "heading_end": 974,
+   "bbox": [
+    166.9,
+    384.8,
+    289.7,
+    399.1
+   ],
+   "section_end": 3557
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 364,
+   "doc_offset": 3557,
+   "heading_end": 3573,
+   "bbox": [
+    166.9,
+    184.4,
+    291.7,
+    198.7
+   ],
+   "section_end": 4218
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1025,
+   "doc_offset": 4218,
+   "heading_end": 4228,
+   "bbox": [
+    166.9,
+    324.2,
+    237.6,
+    338.5
+   ],
+   "section_end": 6592
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3191,
+   "text": "ngsxfem: Add-on to NGSolve for geometrically unfitted\nfinite element discretizations\nChristoph Lehrenfeld∗1, Fabian Heimann1, Janosch Preuß1, and Henry\nvon Wahl2\n\n1 Institute of Numerical and Applied Mathematics, Georg-August Universität Göttingen 2 Institute\nfor Analysis and Numerics, Otto-von-Guericke Universität, Magdeburg\nSummary\nngsxfem is an add-on library to Netgen/NGSolve, a general purpose, high performance finite\nelement library for the numerical solution of partial differential equations. The add-on enables\nthe use of geometrically unfitted finite element technologies known under different labels,\ne.g. XFEM, CutFEM, TraceFEM, Finite Cell, fictitious domain method or Cut-Cell methods,\netc.. Both, Netgen/NGSolve and ngsxfem are written in C++ with a rich Python interface\nthrough which it is typically used. ngsxfem is an academic software. Its primary intention is\nto facilitate the development and validation of new numerical methods.\n\nStatement of need\nTypically, in the finite element method for the discretization of PDEs, the geometry under\nconsideration is parametrized by the computational mesh yielding geometrically fitted finite element methods. The generation and adaptation of geometrically fitted computational meshes\ncan be a burden on simulation methods, e.g. if the geometries are complex or especially if they\nare evolving in time. To be more flexible with regard to the geometry, geometrically unfitted\nfinite element methods can be considered which break the direct link between the geometry\nparametrization and the computational mesh. Instead, a separate description of the geometry,\ne.g. through a level set function is used. ngsxfem aims at providing the necessary tools to\nrobustly work in a geometrically unfitted setting where the geometry is described by one (or\nmultiple) level set function(s). The essential tools extending standard finite element codes for\nthe geometrically unfitted setting are:\n• formulation of geometrically unfitted geometry through level set function(s)\n• classification of elements in the computational mesh according to the unfitted geometry\n• finite element spaces that consider the cut information\n• tools to provide robust numerical integration on cut elements\n• stabilization techniques to deal with arbitrary bad cuts (e.g. “ghost penalty”)\nFirst of all ngsxfem provides these tools for Netgen/NGSolve. For other finite element\nframeworks similar libraries exists, e.g. libcutfem or multimesh for the FEniCS project,\ncf. Alnæs et al. (2015) and dune-udg, cf. Engwer & Heimann (2012), for dune, cf. Blatt et\nal. (2016) (more precisely dune-pdelab, cf. Bastian et al. (2010) ). Let us also mention the\nFEMPAR finite element package which directly handles unfitted geometries, cf. Badia et al.\n(2018). In addition, ngsxfem has three advanced features beyond these, including:\n• higher order handling of curved level set geometries using isoparametric unfitted FEM,\ncf. Lehrenfeld (2016), Lehrenfeld & Reusken (2016), Lehrenfeld (2017)\n• space-time finite elements and quadrature for unfitted space-time finite element discretizations of PDEs on moving domains, cf. Preuß (2018), Heimann (2020)\n\n∗Corresponding Author",
+   "margin_text": "DOI: 10.21105/joss.03237\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Marie E. Rognes\nReviewers:\n• @mscroggs\n• @mikaem\n\nSubmitted: 11 March 2021\nPublished: 10 August 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3193,
+   "char_end": 6395,
+   "text": "• the so-called direct version of the ghost penalty stabilization as introduced in Preuß\n(2018)\nA more detailed overview of the key features provided by ngsxfem can be found in the repository under doc/feature-details.md. Furthermore, a detailed overview of the scientific\nliterature which has utilised ngsxfem is given in the repository under doc/literature.md.\n\nAcknowledgements\nThe authors acknowledge the support by the NGSolve crew, especially Matthias Hochsteger\nand Christopher Lackner for keeping the build system compatible with NGSolve. The authors\nalso want to thank Thomas Ludescher for his developments on MultiGrid for unfitted FEM\nthat he contributed to the project. Further, part of the implementation of the numerical\nintegration routines has been developed within the project “LE 3726/1-1” funded by the\nDeutsche Forschungsgemeinschaft (DFG, German Science Foundation). Henry von Wahl has\nbeen funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) -\n314838170, GRK 2297 MathCoRe.\n\nReferences\nAlnæs, M. S., Blechta, J., Hake, J., Johansson, A., Kehlet, B., Logg, A., Richardson, C., Ring,\nJ., Rognes, M. E., & Wells, G. N. (2015). The FEniCS Project Version 1.5. Archive of\nNumerical Software, 3(100). https://doi.org/10.11588/ans.2015.100.20553\nBadia, S., Martín, A. F., & Principe, J. (2018). FEMPAR: An object-oriented parallel finite\nelement framework. Archives of Computational Methods in Engineering, 25(2), 195-271.\nhttps://doi.org/10.1007/s11831-017-9244-1\nBastian, P., Heimann, F., & Marnach, S. (2010). Generic implementation of finite element\nmethods in the Distributed and Unified Numerics Environment (DUNE). Kybernetika, 46,\n294-315.\nBlatt, M., Burchardt, A., Dedner, A., Engwer, Ch., Fahlke, J., Flemisch, B., Gersbacher, Ch.,\nGräser, C., Gruber, F., Grüninger, Ch., Kempf, D., Klöfkorn, R., Malkmus, T., Müthing, S.,\nNolte, M., Piatkowski, M., & Sander, O. (2016). The Distributed and Unified Numerics\nEnvironment, Version 2.4. Archive of Numerical Software, 4(100), 13-29. https://doi.\norg/10.11588/ans.2016.100.26526\nEngwer, C., & Heimann, F. (2012). Dune-UDG: A cut-cell framework for unfitted discontinuous Galerkin methods. In Advances in DUNE (pp. 89-100). Springer. https:\n//doi.org/10.1007/978-3-642-28589-9_7\nHeimann, F. (2020). On discontinuous- and continuous-in-time unfitted space-time methods\nfor PDEs on moving domains [Master’s thesis, Georg-August Universität Göttingen]. http:\n//cpde.math.uni-goettingen.de/data/Hei20_Ma.pdf\nLehrenfeld, C. (2016). High order unfitted finite element methods on level set domains using\nisoparametric mappings. Comput. Methods Appl. Mech. Engrg., 300, 716-733. https:\n//doi.org/10.1016/j.cma.2015.12.005\nLehrenfeld, C. (2017). A higher order isoparametric fictitious domain method for level set\ndomains. In S. Bordas, E. Burman, M. Larson, & M. Olshanskii (Eds.), Lecture notes in\ncomputational science and engineering (Vol. 121, pp. 65-92). Springer, Cham. https:\n//doi.org/10.1007/978-3-319-71431-8_3\nLehrenfeld, C., & Reusken, A. (2016). Optimal preconditioners for nitsche-XFEM discretizations of interface problems. Numer. Math., 135(2), 313-332. https://doi.org/10.1007/\ns00211-016-0801-6",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6397,
+   "char_end": 6592,
+   "text": "Preuß, J. (2018). Higher order unfitted isoparametric space-time FEM on moving domains\n[Master’s thesis, Georg-August Universität Göttingen]. http://cpde.math.uni-goettingen.\nde/data/Pre18_Ma.pdf",
+   "margin_text": ""
+  }
+ ]
+}

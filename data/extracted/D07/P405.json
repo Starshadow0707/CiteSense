@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P405",
+ "doi": "10.21105/joss.05289",
+ "title": "Pynteny: a Python package to perform synteny-aware, profile HMM-based searches in sequence databases",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.05289.pdf",
+ "pdf_sha256": "ce3aef68095e5e9c7c4c9c72a9679c646aa0a03fa0a8cea90beaaa6fb9b963c8",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 214,
+   "doc_offset": 214,
+   "heading_end": 221,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 2608
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2608,
+   "doc_offset": 2608,
+   "heading_end": 2625,
+   "bbox": [
+    166.9,
+    630.6,
+    279.9,
+    644.5
+   ],
+   "section_end": 4971
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1880,
+   "doc_offset": 4971,
+   "heading_end": 4989,
+   "bbox": [
+    166.9,
+    491.5,
+    271.1,
+    505.4
+   ],
+   "section_end": 6176
+  },
+  {
+   "heading": "Availability",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3085,
+   "doc_offset": 6176,
+   "heading_end": 6188,
+   "bbox": [
+    166.9,
+    691.3,
+    232.3,
+    705.2
+   ],
+   "section_end": 6569
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 113,
+   "doc_offset": 6569,
+   "heading_end": 6585,
+   "bbox": [
+    166.9,
+    144.3,
+    281.3,
+    158.2
+   ],
+   "section_end": 6973
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 517,
+   "doc_offset": 6973,
+   "heading_end": 6983,
+   "bbox": [
+    166.9,
+    248.4,
+    231.8,
+    262.3
+   ],
+   "section_end": 10125
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3089,
+   "text": "Pynteny: a Python package to perform synteny-aware,\nprofile HMM-based searches in sequence databases\nSemidán Robaina-Estévez 1 and José M. González 1\n\n1 Department of Microbiology. University of La Laguna. Spain.\n\nSummary\nWith a growing number of available sequence data, automated function annotation of sequences\nhas become a key subfield of Bioinformatics. In most cases, annotation methods rely on\nsequence similarity to peptides with known functions to assign functional labels. This approach\nassumes that similarity implies homology, i.e., shared ancestry. Sequence similarity is most\ncommonly assessed by either alignment-based methods, such as BLAST (Boratyn et al., 2019),\nor sequence profile-based methods, such as HMMER3 (Mistry et al., 2013). In the first\ncase, query sequences are aligned and compared to a reference sequence database. For the\nlatter, however, query sequences are compared to a profile Hidden Markov Model (HMM), a\nprobabilistic model of the sequence space which is obtained from a collection of representative\nsequences with the same annotated function. Therefore, profile-based methods are particularly\nwell-suited when query sequences are not sufficiently represented in reference databases, as it\nfacilitates the search of distant homologs due to the sequence variability encoded in the profile\nHMM (Eddy, 2004; Johnson et al., 2010).\nWhile function is generally conserved among sequence orthologs, i.e., homologs that are the\nresult of a speciation event, this is not the general case of paralogs, that is, homologs that\nare the result of a gene duplication event, which typically undergo functional diversification.\nDue to the existence of paralogs, it is impossible to assess orthology solely based on sequence\nsimilarity, and additional sources of information, such as phylogenetics and genomic context\nare necessary to resolve paralogous from orthologous sequences. The consideration of genomic\ncontext, such as synteny-the physical co-location of genes within the same chromosome\nacross different species-during function annotation is particularly useful in prokaryotes, where\ngenes tend to cluster together into operons and gene organizations above operons. In these\ncases, syntenic information can reduce annotation uncertainty by providing additional, colocalization constraints to the homology search. Therefore, constraining profile-based searches\nwith syntenic information could markedly benefit annotation pipelines of prokaryotic sequences,\nparticularly those originating in metagenomic samples, which typically are poorly represented\nin reference databases.\n\nStatement of need\nHere we introduce Pynteny, a Python tool designed to conduct synteny-aware, profile HMM\nsearches in prokaryotic sequence databases. Pynteny facilitates querying sequence databases\nwith arrangements of profile HMMs that reflect a target syntenic block. To this end, it enables\nencoding positional information, such as gene order, maximum in-between gene distances, and\nstrand specificity, into the search query.\nFor instance, consider the following syntenic block:",
+   "margin_text": "DOI: 10.21105/joss.05289\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kevin M. Moerman\nReviewers:\n• @Kevin-Mattheus-Moerman\n\nSubmitted: 20 March 2023\nPublished: 22 March 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3091,
+   "char_end": 6454,
+   "text": "Figure 1: Example of a syntenic structure.\n\nThe syntenic block shown above is composed of four genes, A, B, C, and D. Genes A-C locate\nconsecutively in the positive strand and are followed by three untargeted genes and by gene D,\nwhich is located in the negative strand. Pynteny allows searching for the syntenic block above\nwith the following query string:\n> 𝐻𝑀𝑀 𝐴 0 > (𝐻𝑀𝑀 𝐵1 |𝐻𝑀𝑀 𝐵2 ) 0 > 𝐻𝑀𝑀 𝐶 3 < 𝐻𝑀𝑀 𝐷 ,\nwhere 𝐻𝑀𝑀 𝐴 represents the name of the HMM modeling gene A, each integer represents the\nmaximum number of untargeted genes between consecutive HMMs, and < and > indicate the\nstrand in which to search for the HMM pattern, antisense and sense, respectively. Alternative\nHMMs can be used for a single gene, as shown in the HMM group (𝐻𝑀𝑀 𝐵1 |𝐻𝑀𝑀 𝐵2 )\nabove, in which case the search will be performed with both HMMs. Additionally, gene symbols\ncan be used directly in the query string when the PGAP HMM database (Li et al., 2020) is\nemployed, which is the default database used by Pynteny.\nPynteny was designed to be used by researchers working with large, unannotated sequence\ndatabases, such as those typically encountered in metagenomic analyses. It can be accessed\nthrough a command line interface or easily integrated into pipelines as a Python package. It\ncan directly handle assembled nucleotide sequence data, however, it also accepts annotated\ngenomes in GenBank format as input data. In both cases, the package provides all the necessary\nfunctionality to preprocess the sequence database.\nPynteny relies on Prodigal (Hyatt et al., 2010) to translate and add positional tags to individual\ngenes, and on HMMER3, (Mistry et al., 2013) to search sequence databases for homologs\nthrough profile HMMs. Usage information as well as examples in the form of Jupyter Notebooks\nfor both the command line interface and the Python package are available in the documentation.\n\nState of the field\nSeveral existing tools are dedicated to the exploration, analysis, and visualization of synteny\nblocks among genomes. In these tools, users typically input several annotated genomes and\nobtain a collection of syntenic relations of shared gene sets among the genomes. Examples of\nthese tools are MCScan (Tang et al., 2008) and MCScanX (Wang et al., 2012), Clinker (Gilchrist\n& Chooi, 2021), pyGenomeViz (Shimoyama, 2022), genePlotR (Guy et al., 2010), gggenomes\n(Hackl & Ankenbrand, 2022), GENESPACE (Lovell et al., 2022) and Mology (Ahrens et al.,\n2021). These tools are excellent resources for the identification and analysis of syntenic relations\namong genomes, and they are functionally complementary to Pynteny. Specifically, rather\nthan exploring syntenic blocks within annotated genomes, Pynteny’s objective is to search\nfor specific syntenic structures within unannotated (assembled) sequence data, as well as to\nleverage syntenic information to reduce uncertainty due to paralogs during function annotation.\nTherefore, Pynteny requires a previous identification of conserved syntenic structures, which\ncan be obtained from existing tools such as the ones previously indicated.\n\nAvailability\nPynteny is available as a Python package for Linux and MacOS under the Apache 2.0 license\nand hosted on bioconda, a Docker image is also available. Source code can be found on\nGitHub, and features a GitHub CodeSpace environment and a Continuous Integration workflow",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6456,
+   "char_end": 9482,
+   "text": "to run integration tests on changes. Documentation is hosted on GitHub pages and is built for\neach new release.\n\nAcknowledgements\nWe acknowledge constructive feedback from Pynteny users as well as editors and reviewers\nAlex Batisse, C. Thoben, David Nicholson, Ariane Sasso, and Leah Wasser at PyOpenSci\nwho have tremendously helped to improve the package. This study was funded by project\nPID2019-110011RB-C32 (Spanish Ministry of Science and Innovation, Spanish State Research\nAgency, doi: 10.13039/501100011033).\n\nReferences\n\nAhrens, J. B., Wade, K. J., & Pollock, D. D. (2021). A fast, general synteny detection engine.\nbioRxiv. https://doi.org/10.1101/2021.06.03.446950\nBoratyn, G. M., Thierry-Mieg, J., Thierry-Mieg, D., Busby, B., & Madden, T. L. (2019).\nMagic-BLAST, an accurate RNA-seq aligner for long and short reads. BMC Bioinformatics,\n20(1), 405. https://doi.org/10.1186/s12859-019-2996-x\nEddy, S. R. (2004). What is a hidden Markov model? Nature Biotechnology, 22(10),\n1315-1316. https://doi.org/10.1038/nbt1004-1315\nGilchrist, C. L. M., & Chooi, Y.-H. (2021). Clinker & clustermap.js: Automatic generation of\ngene cluster comparison figures. Bioinformatics, 37(16), 2473-2475. https://doi.org/10.\n1093/bioinformatics/btab007\nGuy, L., Roat Kultima, J., & Andersson, S. G. E. (2010). genoPlotR: comparative gene and\ngenome visualization in R. Bioinformatics, 26(18), 2334-2335. https://doi.org/10.1093/\nbioinformatics/btq413\nHackl, T., & Ankenbrand, M. J. (2022). Gggenomes: A grammar of graphics for comparative\ngenomics. https://github.com/thackl/gggenomes\nHyatt, D., Chen, G.-L., LoCascio, P. F., Land, M. L., Larimer, F. W., & Hauser, L. J. (2010).\nProdigal: Prokaryotic gene recognition and translation initiation site identification. BMC\nBioinformatics, 11(1), 119. https://doi.org/10.1186/1471-2105-11-119\nJohnson, L. S., Eddy, S. R., & Portugaly, E. (2010). Hidden Markov model speed heuristic\nand iterative HMM search procedure. BMC Bioinformatics, 11(1), 431. https://doi.org/\n10.1186/1471-2105-11-431\nLi, W., O’Neill, K. R., Haft, D. H., DiCuccio, M., Chetvernin, V., Badretdin, A., Coulouris, G.,\nChitsaz, F., Derbyshire, M. K., Durkin, A. S., Gonzales, N. R., Gwadz, M., Lanczycki, C.\nJ., Song, J. S., Thanki, N., Wang, J., Yamashita, R. A., Yang, M., Zheng, C., … Thibaud-\nNissen, F. (2020). RefSeq: expanding the Prokaryotic Genome Annotation Pipeline reach\nwith protein family model curation. Nucleic Acids Research, 49(D1), D1020-D1028.\nhttps://doi.org/10.1093/nar/gkaa1105\nLovell, J. T., Sreedasyam, A., Schranz, M. E., Wilson, M., Carlson, J. W., Harkess, A.,\nEmms, D., Goodstein, D. M., & Schmutz, J. (2022). GENESPACE tracks regions of\ninterest and gene copy number variation across multiple genomes. eLife, 11, e78526.\nhttps://doi.org/10.7554/eLife.78526\nMistry, J., Finn, R. D., Eddy, S. R., Bateman, A., & Punta, M. (2013). Challenges in homology\nsearch: HMMER3 and convergent evolution of coiled-coil regions. Nucleic Acids Research,\n41(12), e121-e121. https://doi.org/10.1093/nar/gkt263",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9484,
+   "char_end": 10125,
+   "text": "Shimoyama, Y. (2022). pyGenomeViz: A genome visualization python package for comparative\ngenomics. https://github.com/moshi4/pyGenomeViz\nTang, H., Bowers, J. E., Wang, X., Ming, R., Alam, M., & Paterson, A. H. (2008). Synteny\nand Collinearity in Plant Genomes. Science, 320(5875), 486-488. https://doi.org/10.\n1126/science.1153917\nWang, Y., Tang, H., DeBarry, J. D., Tan, X., Li, J., Wang, X., Lee, T., Jin, H., Marler, B.,\nGuo, H., Kissinger, J. C., & Paterson, A. H. (2012). MCScanX: A toolkit for detection\nand evolutionary analysis of gene synteny and collinearity. Nucleic Acids Research, 40(7),\ne49. https://doi.org/10.1093/nar/gkr1293",
+   "margin_text": ""
+  }
+ ]
+}

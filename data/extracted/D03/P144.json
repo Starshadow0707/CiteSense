@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P144",
+ "doi": "10.21105/joss.02607",
+ "title": "Foolbox Native: Fast adversarial attacks to benchmark the robustness of machine learning models in PyTorch, TensorFlow, and JAX",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.02607.pdf",
+ "pdf_sha256": "a419bb7a7f1c5a91ddcbbfc50d6a69174eaf9635a5201b11c790f288f5415ca4",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 425,
+   "doc_offset": 425,
+   "heading_end": 432,
+   "bbox": [
+    166.9,
+    314.4,
+    228.2,
+    328.7
+   ],
+   "section_end": 1342
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1342,
+   "doc_offset": 1342,
+   "heading_end": 1359,
+   "bbox": [
+    166.9,
+    489.7,
+    289.7,
+    504.0
+   ],
+   "section_end": 4070
+  },
+  {
+   "heading": "Use Cases",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1152,
+   "doc_offset": 4070,
+   "heading_end": 4079,
+   "bbox": [
+    166.9,
+    278.8,
+    233.5,
+    293.1
+   ],
+   "section_end": 4831
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1913,
+   "doc_offset": 4831,
+   "heading_end": 4847,
+   "bbox": [
+    166.9,
+    440.5,
+    291.7,
+    454.9
+   ],
+   "section_end": 5981
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3063,
+   "doc_offset": 5981,
+   "heading_end": 5991,
+   "bbox": [
+    166.9,
+    656.0,
+    237.6,
+    670.3
+   ],
+   "section_end": 8701
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 2916,
+   "text": "Foolbox Native: Fast adversarial attacks to benchmark\nthe robustness of machine learning models in PyTorch,\nTensorFlow, and JAX\nJonas Rauber1, 2, Roland Zimmermann1, 2, Matthias Bethge∗1, 3, and\nWieland Brendel1, 3\n\n1 Tübingen AI Center, University of Tübingen, Germany 2 International Max Planck Research\nSchool for Intelligent Systems, Tübingen, Germany 3 Bernstein Center for Computational\nNeuroscience Tübingen, Germany\n\nSummary\n\nMachine learning has made enormous progress in recent years and is now being used in\nmany real-world applications. Nevertheless, even state-of-the-art machine learning models\ncan be fooled by small, maliciously crafted perturbations of their input data. Foolbox is\na popular Python library to benchmark the robustness of machine learning models against\nthese adversarial perturbations. It comes with a huge collection of state-of-the-art adversarial\nattacks to find adversarial perturbations and thanks to its framework-agnostic design it is\nideally suited for comparing the robustness of many different models implemented in different\nframeworks. Foolbox 3 aka Foolbox Native has been rewritten from scratch to achieve native\nperformance on models developed in PyTorch (Paszke et al., 2019), TensorFlow (Abadi et al.,\n2016), and JAX (Bradbury et al., 2018), all with one codebase without code duplication.\n\nStatement of need\n\nEvaluating the adversarial robustness of machine learning models is crucial to understanding\ntheir shortcomings and quantifying the implications on safety, security, and interpretability.\nFoolbox Native is the first adversarial robustness toolbox that is both fast and frameworkagnostic. This is important because modern machine learning models such as deep neural\nnetworks are often computationally expensive and are implemented in different frameworks\nsuch as PyTorch and TensorFlow. Foolbox Native combines the framework-agnostic design of\nthe original Foolbox (Rauber, Brendel, & Bethge, 2017) with real batch support and native\nperformance in PyTorch, TensorFlow, and JAX, all using a single codebase without code\nduplication. To achieve this, all adversarial attacks have been rewritten from scratch and now\nuse EagerPy (Rauber et al., 2020) instead of NumPy (Oliphant, 2006) to interface natively\nwith the different frameworks.\nThis is great for both users and developers of adversarial attacks. Users can efficiently evaluate\nthe robustness of different models in different frameworks using the same set of state-of-the-art adversarial attacks, thus obtaining comparable results. Attack developers do not need to\nchoose between supporting just one framework or reimplementing their new adversarial attack\nmultiple times and dealing with code duplication. In addition, they both benefit from the\ncomprehensive type annotations (Rossum, Lehtosalo, & Langa, 2015) in Foolbox Native to\ncatch bugs even before running their code.\n\n∗joint senior authors",
+   "margin_text": "DOI: 10.21105/joss.02607\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Yuan Tang\nReviewers:\n• @GregaVrbancic\n• @ethanwharris\n\nSubmitted: 10 August 2020\nPublished: 27 September 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2918,
+   "char_end": 6381,
+   "text": "The combination of being framework-agnostic and simultaneously achieving native performance sets Foolbox Native apart from other adversarial attack libraries. The most popular\nalternative to Foolbox is CleverHans1. It was the first adversarial attack library and has traditionally focused solely on TensorFlow (plans to make it framework-agnostic in the future\nhave been announced). The original Foolbox was the second adversarial attack library and the\nfirst one to be framework-agnostic. Back then, this was achieved at the expense of performance. The adversarial robustness toolbox ART2 is another framework-agnostic adversarial\nattack library, but it is conceptually inspired by the original Foolbox and thus comes with\nthe same performance trade-off. AdverTorch3 is a popular adversarial attack library that was\ninspired by the original Foolbox but improved its performance by focusing soley on PyTorch.\nFoolbox Native is our attempt to improve the performance of Foolbox without sacrificing the\nframework-agnostic design that is crucial to consistently evaluate the robustness of different\nmachine learning models that use different frameworks.\n\nUse Cases\n\nFoolbox was designed to make adversarial attacks easy to apply even without expert knowledge. It has been used in numerous scientific publications and has already been cited more\nthan 220 times. On GitHub it has received contributions from several developers and has gathered more than 1.500 stars. It provides the reference implementations of various adversarial\nattacks, including the Boundary Attack (Brendel, Rauber, & Bethge, 2018), the Pointwise\nAttack (Schott, Rauber, Bethge, & Brendel, 2019), clipping-aware noise attacks (Rauber &\nBethge, 2020), the Brendel Bethge Attack (Brendel, Rauber, Kümmerer, Ustyuzhaninov, &\nBethge, 2019), and the HopSkipJump Attack (Chen, Jordan, & Wainwright, 2020), and is\nunder active development since 2017.\n\nAcknowledgements\n\nJ.R. acknowledges support from the Bosch Research Foundation (Stifterverband,\nT113/30057/17) and the International Max Planck Research School for Intelligent\nSystems (IMPRS-IS). This work was supported by the German Federal Ministry of Education\nand Research (BMBF): Tübingen AI Center, FKZ: 01IS18039A, and by the Intelligence\nAdvanced Research Projects Activity (IARPA) via Department of Interior/Interior Business\nCenter (DoI/IBC) contract number D16PC00003. The U.S. Government is authorized to\nreproduce and distribute reprints for Governmental purposes notwithstanding any copyright\nannotation thereon. Disclaimer: The views and conclusions contained herein are those of\nthe authors and should not be interpreted as necessarily representing the official policies or\nendorsements, either expressed or implied, of IARPA, DoI/IBC, or the U.S. Government.\nWe thank all contributors to Foolbox, in particular Behar Veliqi, Evgenia Rusak, Jianbo Chen,\nRene Bidart, Jerome Rony, Ben Feinstein, Eric R Meissner, Lars Holdijk, Lukas Schott, Carl-\nJohann Simon-Gabriel, Apostolos Modas, William Fleshman, Xuefei Ning, and many others.\n\nReferences\n\nAbadi, M., Barham, P., Chen, J., Chen, Z., Davis, A., Dean, J., Devin, M., et al. (2016).\nTensorFlow: A system for large-scale machine learning. In 12th USENIX symposium on\noperating systems design and implementation (OSDI 16) (pp. 265-283).\n\n1https://github.com/tensorflow/cleverhans\n2https://github.com/Trusted-AI/adversarial-robustness-toolbox\n3https://github.com/BorealisAI/advertorch",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6383,
+   "char_end": 8701,
+   "text": "Bradbury, J., Frostig, R., Hawkins, P., Johnson, M. J., Leary, C., Maclaurin, D., &\nWanderman-Milne, S. (2018). JAX: Composable transformations of Python+NumPy\nprograms. Retrieved from http://github.com/google/jax\nBrendel, W., Rauber, J., & Bethge, M. (2018). Decision-based adversarial attacks: Reliable\nattacks against black-box machine learning models. In International conference on learning\nrepresentations. Retrieved from https://openreview.net/forum?id=SyZI0GWCZ\nBrendel, W., Rauber, J., Kümmerer, M., Ustyuzhaninov, I., & Bethge, M. (2019). Accurate,\nreliable and fast robustness evaluation. In Advances in neural information processing\nsystems 32.\nChen, J., Jordan, M. I., & Wainwright, M. J. (2020). HopSkipJumpAttack: A query-efficient\ndecision-based attack. In 2020 ieee symposium on security and privacy (sp) (pp. 1277-\n1294). IEEE. doi:10.1109/SP40000.2020.00045\nOliphant, T. (2006). NumPy: A guide to NumPy. USA: Trelgol Publishing. Retrieved from\nhttp://www.numpy.org/\nPaszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., et al.\n(2019). PyTorch: An imperative style, high-performance deep learning library. In Advances\nin neural information processing systems (pp. 8026-8037).\nRauber, J., & Bethge, M. (2020). Fast differentiable clipping-aware normalization and rescaling. arXiv preprint arXiv:2007.07677. Retrieved from https://github.com/jonasrauber/\nclipping-aware-rescaling\nRauber, J., Bethge, M., & Brendel, W. (2020). EagerPy: Writing code that works natively\nwith PyTorch, TensorFlow, JAX, and NumPy. arXiv preprint arXiv:2008.04175. Retrieved\nfrom https://eagerpy.jonasrauber.de\nRauber, J., Brendel, W., & Bethge, M. (2017). Foolbox: A Python toolbox to benchmark the\nrobustness of machine learning models. In Reliable machine learning in the wild workshop,\n34th international conference on machine learning. Retrieved from https://arxiv.org/abs/\n1707.04131\nRossum, G. van, Lehtosalo, J., & Langa, Ł. (2015). Type hints (PEP No. 484). Python\nSoftware Foundation. Retrieved from https://www.python.org/dev/peps/pep-0484/\nSchott, L., Rauber, J., Bethge, M., & Brendel, W. (2019). Towards the first adversarially\nrobust neural network model on MNIST. In International conference on learning representations. Retrieved from https://openreview.net/forum?id=S1EHOsC9tX",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P225",
+ "doi": "10.21105/joss.06767",
+ "title": "MultichannelGPR: A MATLAB tool for Ground Penetrating Radar data processing",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.06767.pdf",
+ "pdf_sha256": "a9b418edcb7c614c3c7b3790030904108f33fd2e7c4bd68094d3278c0dbb69b7",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 178,
+   "doc_offset": 178,
+   "heading_end": 185,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 3299
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3299,
+   "heading_end": 3316,
+   "bbox": [
+    166.9,
+    102.0,
+    279.9,
+    115.9
+   ],
+   "section_end": 7452
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1229,
+   "doc_offset": 7452,
+   "heading_end": 7468,
+   "bbox": [
+    166.9,
+    694.4,
+    281.3,
+    708.4
+   ],
+   "section_end": 7943
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 211,
+   "doc_offset": 7943,
+   "heading_end": 7953,
+   "bbox": [
+    166.9,
+    156.3,
+    231.8,
+    170.2
+   ],
+   "section_end": 12545
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3297,
+   "text": "MultichannelGPR: A MATLAB tool for Ground\nPenetrating Radar data processing\nTina Wunderlich 1¶\n1 Institute of Geosciences, Kiel University, Kiel, Germany ¶ Corresponding author\n\nSummary\n\nGround Penetrating Radar (GPR) is a popular geophysical method for near surface investigations using high-frequency electromagnetic waves for a broad range of applications such as\narchaeological prospection (e.g. Trinks et al., 2018), hydrology (e.g. Annan, 2005), urban\ninfrastructure detection (e.g. Pajewski et al., 2019), geological mapping (e.g. Buck & Bristow,\n2024), permafrost investigations (e.g. Westermann et al., 2010) or soil science (e.g. Gates et\nal., 2023). Pulsed electromagnetic waves are transmitted from a transmitter antenna, penetrate\ninto the ground and are reflected and transmitted at interfaces until the reflected waves are\nrecorded by a receiving antenna. For mapping, the transmitter and receiver antenna (=one\nchannel) are mostly carried with a constant small offset between them along a profile. For\napplications requiring high spatial resolution multi-channel equipment is available collecting\nseveral parallel profiles with small profile spacing (e.g. 4 cm or 8 cm, depending on the\nfrequency) in one swath.\nMultichannelGPR is a structured collection of MATLAB scripts and functions for processing,\nvisualization and export of single- and multi-channel GPR data. Although it was originally\nintended and developed for the processing of multichannel Malå MIRA data, it evolved to\na more general processing tool also for data from other systems, e.g. GSSI, and partially\nSensors&Software and Radarteam. But as the needed input format is clearly defined, the\nuser can input any GPR data from any system, if the data is converted into the required\nmat-format before usage of MultichannelGPR. It is structured into various folders containing\nMATLAB scripts for specific purposes that are mainly data import, processing in 2D and 3D\n(or cross-channel for multichannel data), visualization and velocity analysis. Some Graphical\nUser Interfaces (GUIs) for processing and visualization are also provided as well as export\nfunctionalities for georeferenced radargrams and timeslices for easy import into a Geographical\nInformation System (GIS). A first paper on MultichannelGPR was published initially in 2021\n(Wunderlich, 2021) and the code was available on request from the author. It was used in some\npublications, mainly for archaeological prospection (Corradini et al., 2022, 2023; Wunderlich et\nal., 2023, 2022), but also for infrastructure mapping (Karle et al., 2022). It is now available on\nGitHub including a test data set and tutorial for easily getting started. The main changes since\nthe first version are (a) 10 more processing functions, (b) restructuring of the folders for better\norientation, (c) new import options for two other GPR systems (still not tested too well), (d)\nnew helping functions for a smoother workflow, e.g. for preparing of parameter files, sorting\nor joining of datasets, exporting of georeferenced images for import into a GIS, (e) improved\ncapabilities and bug fixes for depth-migrated data in processing and visualization scripts, and\n(f) general bug fixes and handling of some special cases that occured during application on\ndifferent data sets.",
+   "margin_text": "DOI: 10.21105/joss.06767\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Martin Fleischmann\nReviewers:\n• @LyceanEM\n• @lrverdon\n\nSubmitted: 17 January 2024\nPublished: 24 October 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3299,
+   "char_end": 6221,
+   "text": "Statement of need\nMultichannelGPR was designed to overcome the more or less “black-box” commercial software\npackages such as GPR-slice (Goodman, n.d.) or ReflexW (Sandmeier, n.d.) that are partly\nprovided together with the GPR systems. Although these are mostly complete processing and\nvisualization packages producing nice results, the exact data processing flow is partly obscured\nand the data can be extracted only at certain stages in specified data formats. Additionally,\nthese programs mostly run only under Windows and/or licensed on single computers. In\ncontrast, MultichannelGPR runs in MATLAB, which is available for all operation systems.\nUsing closed proprietary software the inclusion of special processing steps by the user is not\npossible.\nTo my knowledge, there are already following other free software packages available for GPR\nprocessing: The Matlab based programs (a) GPR-PRO (Spanoudakis & Vafidis, 2010), which,\nunfortunately, is unclear how it can be obtained, (b) matGPR (Tzanis, 2010), which is only\napplicable for single-channel data, not multichannel data, and (c) GPRlab (Xiong et al., 2023).\nTwo other softwares based on the language R and python are (a) RGPR (Huber & Hans, 2018)\nand (b) GPRpy (Plattner, 2020). Except for matGPR, where it is explicitly mentioned, it is\nunclear if the programs can handle multichannel GPR data that need special processing steps.\nTherefore, MultichannelGPR was developed in order to - provide an open source and extendable\nprocessing tool for multi- and single-channel data. - provide more control on the used processing\nsteps including documentation for reproducible science. - enabling data export at any stage of\nthe processing workflow for control and visualization purposes. - enabling a possibility (for\nmore experienced Matlab users) to easily implement own processing functions. - provide a\nsoftware that can be used independently of the operation system available.\nThe input multichannel Malå MIRA data consists of 8 or 16 parallel channels collected with\n8 cm profile spacing in one swath, a configuration file and a GPS positioning file. After\ncoordinate assignment to each trace, the best flow of processing steps has to be determined.\nTwo GUIs are provided for this task (see Figure 1): One for the determination of time zero and\nadjustment between the channels (Check_t0.m) and one for the order of further processing\nsteps (Process_SingleProfile.m). The used processing steps and parameters can be saved and\nthen used for the processing of the complete data set. After determining the processing steps,\nthe main script for Malå MIRA data is Mala3D.m. It reads the data, applies the processing\nsteps and bins the data on a rectangular grid with a defined grid spacing. Some measures for\nhandling data larger than the computer memory are applied. All data is saved as Matlab-files\nand thus can also be read without the MultichannelGPR software.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6223,
+   "char_end": 7730,
+   "text": "Figure 1: Workflow of MultichannelGPR showing the main scripts for processing and visualization.\n\nAlso other single-channel data by GSSI (and Sensors&Software and Radarteam, but not tested\ntoo well yet) can be imported and processed. The remaining scripts of MultichannelGPR can\nbe used on the processed radargrams and binned data independently of their origin. Further\nroutines include the creation of timeslices, the extraction of radargrams from the binned data,\nand 3D processing on the binned data. The 3D blocks can be visualized and sliced in three\ndirections using View_3Dblock.m. Both radargrams and timeslices can be compared using\nTsl_Radargrams.m with a visual aid using a copied mouse pointer in both data sets. For\npicking of layers across the radargrams a script LayerPicking.m is provided. Radargrams and\ntimeslices can be exported as georeferenced PNG images and imported directly into a GIS\nfor producing publication-ready figures. For experienced Matlab users, it is also possible (a)\nto use single processing functions for own specialised applications that are not covered by\nthe standard processing flow, (b) to include own processing functions or (c) to extract data\nbetween processing steps for analysis.\n\nAcknowledgements\nThe Malå MIRA equipment initiating this work was funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) - Project-ID 290391021 - SFB 1266. I would\nlike to thank S. Bäumler, E. Corradini, D. D’Antonio, A. Fediuk, S. Fischer, M. Harms, S.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7732,
+   "char_end": 11058,
+   "text": "Hildebrandt, A. Hinterleitner, A. Lohrberg, H. Stümpel, L. Verdonck, J. Verhegge and D.\nWilken for their support and extensive testing. Also thanks for the reviewers of this article for\ntheir helpful comments!\n\nReferences\n\nAnnan, A. P. (2005). GPR Methods for Hydrogeological Studies. In Y. Rubin & S. S. Hubbard\n(Eds.), Hydrogeophysics (pp. 185-213). Springer Netherlands. https://doi.org/10.1007/\n1-4020-3102-5_7\nBuck, L., & Bristow, C. S. (2024). Using Ground-Penetrating Radar to investigate Deposits\nfrom the Storegga Slide Tsunami and other Sand Sheets in the Shetland Islands, UK. Journal\nof the Geological Society, 181(1), jgs2023-042. https://doi.org/10.1144/jgs2023-042\nCorradini, E., Dreibrodt, S., Lübke, H., Schmölcke, U., Wieckowska-Lüth, M., Wunderlich,\nT., Wilken, D., Brozio, J. P., & Rabbel, W. (2023). A Day at the Bog: Preliminary\nInterpretation of Prehistoric Human Occupation at Ancient Lake Duvensee (Germany) by\nGPR Structures. Remote Sensing, 15(14), 3647. https://doi.org/10.3390/rs15143647\nCorradini, E., Gross, D., Wunderlich, T., Lübke, H., Wilken, D., Erkul, E., Schmölcke, U.,\n& Rabbel, W. (2022). Finding Mesolithic Sites: A Multichannel Ground-Penetrating\nRadar (GPR) Investigation at the Ancient Lake Duvensee. Remote Sensing, 14(3), 781.\nhttps://doi.org/10.3390/rs14030781\nGates, Z. W., Galagedara, L. W., & Ziegler, S. E. (2023). Combining Ground Penetrating\nRadar Methodologies enables large-scale Mapping of Soil Horizon Thickness and Bulk\nDensity in Boreal Forests. Soil Use and Management, 39(4), 1289-1303. https://doi.org/\n10.1111/sum.12964\nGoodman, D. (n.d.). GPR-SLICE. In Website. https://www.gpr-survey.com/index-2.html\nHuber, E., & Hans, G. (2018). RGPR-An Open-Source Package to Process and Visualize GPR\nData. Proceedings of the 17th International Conference on Ground Penetrating Radar,\nRapperswil, Switzerland, 18-21 June 2018, 1-5. https://doi.org/10.1109/ICGPR.2018.\n8441658\nKarle, N., Boldt, M., Thiele, A., & Thoennessen, U. (2022). 3D Mapping of Buried Pipes\nin Multi-channel GPR Data. The International Archives of the Photogrammetry, Remote\nSensing and Spatial Information Sciences, XLIII-B1-2022, 85-91. https://doi.org/10.5194/\nisprs-archives-XLIII-B1-2022-85-2022\nPajewski, L., Fontul, S., & Solla, M. (2019). Chapter 10 - Ground-Penetrating Radar for\nthe Evaluation and Monitoring of Transport Infrastructures. In S. Persico R. Piro (Ed.),\nInnovation in Near-Surface Geophysics (pp. 341-398). Elsevier. https://doi.org/10.1016/\nB978-0-12-812429-1.00010-6\nPlattner, A. M. (2020). GPRPy: Open-Source Ground-Penetrating Radar Processing and\nVisualization Software. The Leading Edge, 39(5), 332-337. https://doi.org/10.1190/\ntle39050332.1\nSandmeier, K.-J. (n.d.). REFLEXW. In Website. https://www.sandmeier-geo.de/reflexw.html\nSpanoudakis, N. S., & Vafidis, A. (2010). GPR-PRO: A MATLAB Module for GPR Data\nProcessing. Proceedings of the XIII International Conference on Ground Penetrating Radar,\n1-5. https://doi.org/10.1109/ICGPR.2010.5550131\nTrinks, I., Hinterleitner, A., Neubauer, W., Nau, E., Löcker, K., Wallner, M., Gabler, M.,\nFilzwieser, R., Wilding, J., Schiel, H., & others. (2018). Large-Area High-Resolution\nGround-Penetrating Radar Measurements for Archaeological Prospection. Archaeological\nProspection, 25(3), 171-195. https://doi.org/10.1002/arp.1599",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11060,
+   "char_end": 12545,
+   "text": "Tzanis, A. (2010). matGPR Release 2: A Freeware MATLAB® Package for the Analysis\n& Interpretation of Common and Single Offset GPR Data. FastTimes, 15(1), 17-43.\nhttps://doi.org/10.1109/ICGPR.2010.5550131\nWestermann, S., Wollschläger, U., & Boike, J. (2010). Monitoring of Active Layer Dynamics\nat a Permafrost Site on Svalbard using Multi-Channel Ground-Penetrating Radar. The\nCryosphere, 4(4), 475-487. https://doi.org/10.5194/tc-4-475-2010\nWunderlich, T. (2021). MultichannelGPR - A New MATLAB-Tool for the Processing of GPR\nData. ArcheoSciences, 45(1), 279-283. https://doi.org/10.4000/archeosciences.10100\nWunderlich, T., Brozio, J. P., Feeser, I., Heumüller, M., & Mohr, C. (2023). Hunte 1 Reloaded\n- Combining Ground Penetrating Radar, Electrical Resistivity Tomography, Corings and\nExcavations at the Neolithic Domestic Site Hunte 1, Germany. Advances in On-and\nOffshore Archaeological Prospection: Proceedings of the 15th International Conference on\nArchaeological Prospection, 305-309. https://doi.org/10.38072/978-3-928794-83-1/p61\nWunderlich, T., Wilken, D., Majchczack, B. S., Segschneider, M., & Rabbel, W. (2022).\nHyperbola Detection with RetinaNet and Comparison of Hyperbola Fitting Methods in\nGPR Data from an Archaeological Site. Remote Sensing, 14(15), 3665. https://doi.org/\n10.3390/rs14153665\nXiong, H., Zhang, Z., & Li, J. (2023). GPRlab: A Ground Penetrating Radar Data Processing\nand Analysis Software based on Matlab. SSRN. https://doi.org/10.2139/ssrn.4554610",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P093",
+ "doi": "10.21105/joss.03980",
+ "title": "RECOLO: A Python package for the reconstruction of surface pressure loads from kinematic fields using the virtual fields method",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.03980.pdf",
+ "pdf_sha256": "6dbd3cd3dddb1ebbec4e856686e8776baaac88595d760a4273ddb32c0adfb76a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 521,
+   "doc_offset": 521,
+   "heading_end": 528,
+   "bbox": [
+    166.9,
+    326.0,
+    228.2,
+    340.4
+   ],
+   "section_end": 3462
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3462,
+   "heading_end": 3479,
+   "bbox": [
+    166.9,
+    101.7,
+    289.7,
+    116.0
+   ],
+   "section_end": 4154
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 692,
+   "doc_offset": 4154,
+   "heading_end": 4170,
+   "bbox": [
+    166.9,
+    247.6,
+    291.7,
+    261.9
+   ],
+   "section_end": 4516
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1054,
+   "doc_offset": 4516,
+   "heading_end": 4526,
+   "bbox": [
+    166.9,
+    339.7,
+    237.6,
+    354.0
+   ],
+   "section_end": 6156
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3460,
+   "text": "RECOLO: A Python package for the reconstruction of\nsurface pressure loads from kinematic fields using the\nvirtual fields method\nSindre Nordmark Olufsen12, Rene Kaufmann1, Egil Fagerholt1, and\nVegard Aune12\n\n1 Structural Impact Laboratory (SIMLab), Department of Structural Engineering, NTNU - Norwegian\nUniversity of Science and Technology, Trondheim, Norway 2 Centre for Advanced Structural Analysis\n(CASA), Department of Structural Engineering, NTNU - Norwegian University of Science and\nTechnology, Trondheim, Norway\n\nSummary\nIn experimental mechanics, conducting non-intrusive measurements of surface pressure distributions acting on blast-loaded structures remains a challenge even in controlled, laboratory\nenvironments (see e.g., (Pannel et al., 2021)). Still, for the design of tomorrow’s sustainable\nand material-efficient structures, detailed knowledge of how pressure loads from extreme\nloading events interact with deformable structures is essential. When pressure loads are\nimposed on a deformable structure, fluid-structure interaction (FSI) effects are known to cause\nnon-trivial loading scenarios which are difficult to quantify (see e.g., (Aune et al., 2021)).\nThis project aims at reconstructing the full-field surface pressure loads acting on a deforming\nstructure employing the virtual fields method (VFM) on full-field kinematic measurements\n(Kaufmann et al., 2019). Even though the current framework is limited to reconstructions of\nfull-field pressure information from deformation data of thin plates in pure bending, it also\nallows for future extensions to other loading and deformation scenarios. Provided that the\nproperties of the structure are known, the transient pressure distribution on the plate can\nbe reconstructed. To understand the capabilities and accuracy associated with the pressure\nreconstruction methodology, the package provides tools for performing virtual experiments\nbased on analytical data or data from finite element simulations. The current implementation\nis based on the deflectometry technique, using the grid method to obtain the deformation\nmeasurements and corresponding kinematics of the structure.\nThis Python package is made for RECOnstructing surface pressure LOads, RECOLO, acting on\nplated structures based on deformation measurements using the VFM (Pierron & Grédiac,\n2012). The current implementation determines the surface pressure acting on a thin plate\nundergoing small deformations, assuming linear, elastic material behaviour. However, the\nframework will be extended to large plastic deformations, allowing the two-way interaction\nbetween the pressure loading and the deformation of the plate to be studied. Other VFM\ntoolkits such as PeriPyVFM are readily available but typically aimed at determining material\nproperties from deformation and load measurements. Hence, as opposed to other VFM toolkits,\nRECOLO assumes that the material properties are known and use the full-field deformation\nmeasurements to reconstruct the pressure loading.\nRECOLO contains a collection of tools enabling the user to perform virtual experiments on\nsynthetically generated data as well as performing pressure reconstruction on experimental\ndatasets. The pressure reconstruction algorithm is based on the work by (Kaufmann et al.,\n2019). The implementation is based on numerical operations provided by NumPy (Oliphant,\n2015) and SciPy (Jones et al., n.d.) as well as visualization by Matplotlib (Hunter, 2007).",
+   "margin_text": "DOI: 10.21105/joss.03980\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor:\nReviewers:\n• @nicoguaro\n• @corentin-dev\n\nSubmitted: 29 October 2021\nPublished: 07 March 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3462,
+   "char_end": 6156,
+   "text": "Statement of need\nRECOLO was established to quantify the blast loading acting on plated structures in a purposebuilt shock tube apparatus at SIMLab, NTNU (Aune et al., 2016). To the authors’ best\nknowledge there a no open-source software providing the functionality necessary to perform\npressure load reconstruction based on the kinematics of plated structures during fast transient\ndynamics, motivating the RECOLO project.\nThe methodology developed in this project is directly applicable to obtain new, unique insight\ninto surface pressure distributions on plated structures subjected to blast loading. This project\nis part of the ongoing research within the SIMLab research group at NTNU.\n\nAcknowledgements\nThe authors gratefully appreciate the financial support from the Research Council of Norway (RCN) through the Centre for Advanced Structural Analysis (SFI-CASA RCN Project\nNo. 237885) and the SLADE KPN project (RCN Project No. 294748). The financial support\nby the Norwegian Ministry of Justice and Public Security is also greatly appreciated.\n\nReferences\nAune, V., Fagerholt, E., Langseth, M., & Børvik, T. (2016). A shock tube facility to generate\nblast loading on structures. International Journal of Protective Structures, 7(3), 340-366.\nhttps://doi.org/10.1177/2041419616666236\nAune, V., Valsamos, G., Casadei, F., Langseth, M., & Børvik, T. (2021). Fluid-structure\ninteraction effects during the dynamic response of clamped thin steel plates exposed\nto blast loading. International Journal of Mechanical Sciences, 195, 106263. https:\n//doi.org/10.1016/j.ijmecsci.2020.106263\nHunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing In Science &\nEngineering, 9(3), 90-95. https://doi.org/10.1109/MCSE.2007.55\nJones, E., Oliphant, T., Peterson, P., & Others. (n.d.). SciPy: Open source scientific tools\nfor Python. http://www.scipy.org/\nKaufmann, R., Ganapathisubramani, B., & Pierron, F. (2019). Full-Field Surface Pressure Reconstruction Using the Virtual Fields Method. Experimental Mechanics, 59(8), 1203-1221.\nhttps://doi.org/10.1007/s11340-019-00530-2\nOliphant, T. E. (2015). Guide to NumPy (2nd ed.). CreateSpace Independent Publishing\nPlatform. ISBN: 9781517300074\nPannel, J. J., Panoutsos, G., Cooke, S. B., Pope, D. J., & Rigby, S. E. (2021). Predicting\nspecific impulse distributions for spherical explosives in the extreme near-field using a\nGaussian function. International Journal of Protective Structures. https://doi.org/10.\n1177/2041419621993492\nPierron, F., & Grédiac, M. (2012). The virtual fields method. Extracting constitutive mechanical parameters from full-field deformation measurements. (1st ed.). New-York: Springer.\nISBN: 978-1-4614-1823-8",
+   "margin_text": ""
+  }
+ ]
+}

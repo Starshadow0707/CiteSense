@@ -1,0 +1,151 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P523",
+ "doi": "10.21105/joss.04719",
+ "title": "strucscan: A lightweight Python-based framework for high-throughput material simulation",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.04719.pdf",
+ "pdf_sha256": "3cbc665de67d63f2e26b66da16f37d471723c1bda5c7659ba9c96e4824405e04",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 256,
+   "doc_offset": 256,
+   "heading_end": 263,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 2761
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2761,
+   "doc_offset": 2761,
+   "heading_end": 2778,
+   "bbox": [
+    166.9,
+    659.5,
+    279.9,
+    673.4
+   ],
+   "section_end": 4696
+  },
+  {
+   "heading": "strucscan",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1361,
+   "doc_offset": 4696,
+   "heading_end": 4705,
+   "bbox": [
+    166.9,
+    353.5,
+    222.3,
+    367.4
+   ],
+   "section_end": 9455
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 3450,
+   "doc_offset": 9455,
+   "heading_end": 9471,
+   "bbox": [
+    166.9,
+    664.4,
+    281.3,
+    678.3
+   ],
+   "section_end": 9650
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 9650,
+   "heading_end": 9660,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 13250
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3333,
+   "text": "strucscan: A lightweight Python-based framework for\nhigh-throughput material simulation\nIsabel Pietka1, Ralf Drautz1, and Thomas Hammerschmidt1\n\n1 Interdisciplinary Centre for Advanced Materials Simulation (ICAMS), Ruhr University Bochum,\nBochum, Germany\n\nSummary\nThe development of new materials by computational materials science relies to a large degree\non the prediction of material properties by simulation at different time and length scales. A\ncommon challenge at the atomic scale is the need for large numbers of calculations in order to\nsample, e.g., different chemical compositions, different crystal structures or different simulation\nsettings. Typical examples of the required high-throughput calculations are (i) the sampling\nof the combinatorial space of structure and composition for determining the most stable\nstructure of a mixture of chemical elements, (ii) the generation of a data set for constructing\nan interatomic interaction model or (iii) the generation of a data set for inferring properties by\nmachine learning. Depending on the problem at hand, the number of required calculations\nmay range from hundreds to millions.\nThe Python-based framework strucscan provides a robust solution to handle such highthroughput calculations in an efficient way on compute clusters with a queueing system\nor on the local host. The simple and transparent workflow of strucscan loops over a specified\nlist of crystal structures and chemical compositions and computes a specified list of properties\nfor each combination. The property calculations are represented as a pipeline of successive,\ninterdependent steps which can easily be adapted and extended. The data is stored in a\nhuman-readable data-tree with flat hierarchy. strucscan performs a series of scalable and\neasily extendable pre-processing and post-processing steps and compiles the results in Python\ndictionaries for further evaluation. Data provenance for research-data management and analytics\nis realized in terms of the data-tree structure that includes all input files.\nThe present version of strucscan is tailored to the calculation of frequently needed material\nproperties with widely used atomistic simulation codes on common scheduling systems. The\nimplemented interfaces particularly support the VASP software package (Kresse & Furthmüller,\n1996a), (Kresse & Furthmüller, 1996b), (Kresse & Joubert, 1999) for density-functional theory\n(DFT) calculations on SunGridEngine (Gentzsch, 2001) and slurm (Jette et al., 2002) scheduler\nsystems. With the well-defined and documented interfaces, strucscan can be extended, with\nbasic programming skills, with additional scheduling systems, simulation codes and material\nproperties at the atomic scale as well as other simulation scales.\n\nStatement of need\nThe need for high-throughput calculations in computational materials science have lead to\nthe development of several workflow managers and high-throughput frameworks ((Ong et al.,\n2013), (Hammerschmidt et al., 2013), (Mathew et al., 2017), (Janssen et al., 2019), (Huber\net al., 2020), (Gjerding et al., 2021)). These software packages offer numerous features but\noften require a rather complex infrastructure with, e.g., external workflow managers (Jain et\nal., 2015) for interaction with compute clusters or SQL databases for storing results. Moreover,",
+   "margin_text": "DOI: 10.21105/joss.04719\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Antonia Mey\nReviewers:\n• @mturiansky\n• @wcwitt\n\nSubmitted: 27 June 2022\nPublished: 28 November 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3335,
+   "char_end": 6003,
+   "text": "it is often not straightforward to extend these large software packages and to tailor them for\nparticular needs. In many practical cases, the repetitive execution of the tasks does not benefit\nfrom a large toolbox of features, or from a predefined database concept, but rather needs a\nconcise and transparent driver that can be customized to the particular high-throughput task\nand the specific data management solution. strucscan is a lightweight driver with focus on\natomistic simulations and offers the following features:\n• Transparency: lean and lightweight Python code with transparent and robust handling\nof tasks and infrastructure\n• Dependencies: no external workflow managers or database systems required, only NumPy\nand ASE (Larsen et al., 2017)\n• Customization: straight-forward extension to further tasks and interfaces (simulation\ncodes, schedulers) with only low-level programming experience\n• Pipelining: simple and transparent realization of task sequences and task dependencies\n• Restarts: seamless restart capabilities due to coherent interlinking of workflow organisation\nand data-tree\n• Post-processing: customizable post-processing within workflow with results stored in\nPython dictionaries for further post-processing\n• Data provenance: human-readable data-tree with flat hierarchy and storage of all input\nfiles for metadata generation\n\nstrucscan\nThe strucscan framework is based on Python 3.6+ and requires the Atomic Simulation\nEnvironment (Larsen et al., 2017) and NumPy. It is available from a git repository and can be\ninstalled from there or with pip. Detailed documentation and usage examples of strucscan\nare available on readthedocs. High-throughput calculations with strucscan can be started\nfrom the command line, from a Python shell or from a Juypter notebook as shown in the\nexamples in the strucscan git repository. The present version is focused on high-throughput\nDFT calculations on computer clusters with SunGridEngine (Gentzsch, 2001) and slurm (Jette\net al., 2002) scheduler systems. Future extension to further simulation codes are planned.\nThe basic workflow of strucscan is visualized in Figure 1 and includes the following steps:\n\nFigure 1: Workflow of the strucscan framework: the process starts with creating a list of jobs by looping\n\nover structures and pipelining the properties. Any required dependencies will be resolved and inserted\ninto the list of jobs. Depending on the status of the job, the job is monitored if running (or queued), files\nwill be created if necessary, and errors will be handled automatically. If the job is finished successfully,\ndata is collected and a simple post-processing is conducted.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6005,
+   "char_end": 9648,
+   "text": "1. Input from user\nThe user specifies the materials simulation software and the usage of the scheduler system or\nlocalhost. The input information includes the chemical elements with the required parameter\nfiles, the structure files and the tasks to be performed. The currently implemented tasks\nare related to materials properties and include, e.g., the relaxation of the structure or the\ncomputation of the equilibrium lattice constant. The input can be organized in a YAML file\nformat for starting strucscan from the command line or in a Python dictionary for starting\nstrucscan from a python shell or a Jupyter Notebook.\n2. Initialization of workflow\nBased on the input from the user, strucscan generates a list of all necessary calculations by\nlooping over the list of given structures and the list of tasks. In the context of materials\nproperties, a common task is the full relaxation of a crystal structure from an initial guess of\nthe atomic positions and simulation cell to a configuration that takes a minimum total energy\nin a DFT calculation. This task is often followed by a second task where the total energy\nis computed with DFT for a series of volumes of the simulation cell around the equilibrium\nvolume and a subsequent fit of this energy-volume data to obtain the minimum with high\naccuracy. For such interdependent tasks, strucscan uses a pipelining concept that converts the\nfinal structure of one task to the initial structure of a subsequent task. I.e. each structure is\npipelined through the list of properties. The pipelines are also treated as tasks and can easily\nbe modified by the user. In this way the user can operate with higher-level pipeline names\nand strucscan will automatically insert all required tasks along a pipeline. Continuing with the\nabove example, strucscan provides a pipeline ‘EOS’ that collects the values of the equilibrium\nvolume after fitting the energy-volume data after computing the energy-volume data after\nperforming a full relaxation. The result of the workflow initialization is a list of all necessary\ncalculations, ‘jobs’, that is directly reflected in the structure of the data-tree. A restart of\nstrucscan with the same user input will find the existing data-tree and continue seamlessly\nafter the last finished calculation.\n3. Execution of tasks\nAfter the initialization, strucscan identifies the status of each job by checking if the expected\nfolders exist in the data-tree, if it is waiting or running in the scheduler, if it is finished or if an\nerror occurred. Depending on the status, strucscan will create the necessary input files, start\nthe calculation or handle an error. This stage is repeated until the list of jobs is complete. In\norder to avoid uncontrolled restarts, a job is declared as finished if error handling has been\nattempted unsuccessfully for three times.\n4. Post-processing of results\nAt the end of each workflow cycle, strucscan starts post-processing of the calculation results.\nIt will collect the central results from the data-tree and compile them in Python dictionaries in\nJSON format for further post-processing or for database upload. In the context of materials\nproperties the post-processing by strucscan includes, e.g., the fitting of energy-volume data to\nan equation of state and the compilation of the resulting equilibrium volume, binding energy\nand bulk modulus in one JSON file for all given structures of a given chemical element or\ncompound.\n\nAcknowledgements\n\nThe authors acknowledge funding by the Deutsche Forschungsgemeinschaft (DFG) through\nproject C1 of the collaborative research center SFB/TR 103 (DFG project number 190389738).",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9650,
+   "char_end": 13096,
+   "text": "References\n\nGentzsch, W. (2001). Sun grid engine: Towards creating a compute power grid. 35. https:\n//doi.org/10.1109/CCGRID.2001.923173\nGjerding, M., Skovhus, T., Rasmussen, A., Bertoldo, F., Larsen, A. H., Mortensen, J. J., &\nThygesen, K. S. (2021). Atomic simulation recipes: A python framework and library for\nautomated workflows. Computational Materials Science, 199, 110731. https://doi.org/10.\n1016/j.commatsci.2021.110731\nHammerschmidt, T., Bialon, A. F., Pettifor, D. G., & Drautz, R. (2013). Topologically\nclose-packed phases in binary transition-metal compounds: Matching high-throughput ab\ninitio calculations to an empirical structure map. New Journal of Physics, 15, 115016.\nhttps://doi.org/10.1088/1367-2630/15/11/115016\nHuber, S. P., Zoupanos, S., & al, M. U. et. (2020). AiiDA 1.0, a scalable computational\ninfrastructure for automated reproducible workflows and data provenance. Scientific Data,\n7(300). https://doi.org/10.1038/s41597-020-00638-4\nJain, A., Ong, S. P., Chen, W., Medasani, B., Qu, X., Kocher, M., Brafman, M., Petretto,\nG., Rignanese, G.-M., Hautier, G., Gunter, D., & Persson, K. A. (2015). FireWorks: A\ndynamic workflow system designed for high-throughput applications. Concurrency and\nComputation: Practice and Experience, 27, 5037-5059. https://doi.org/10.1002/cpe.3505\nJanssen, J., Surendralal, S., Lysogorskiy, Y., Todorova, M., Hickel, T., Drautz, R., & Neugebauer, J. (2019). Pyiron: An integrated development environment for computational\nmaterials science. Computational Materials Science, 163, 24-36. https://doi.org/10.1016/\nj.commatsci.2018.07.043\nJette, M. A., Yoo, A. B., & Grondona, M. (2002). SLURM: Simple linux utility for resource\nmanagement. 44-60. https://doi.org/10.1007/10968987_3\nKresse, G., & Furthmüller, J. (1996a). Efficiency of ab-initio total energy calculations for\nmetals and semiconductors using a plane-wave basis set. Computational Materials Science,\n6, 15-50. https://doi.org/10.1016/0927-0256(96)00008-0\nKresse, G., & Furthmüller, J. (1996b). Efficient iterative schemes for ab initio total-energy\ncalculations using a plane-wave basis set. Physical Review B, 54, 11169-11186. https:\n//doi.org/10.1103/physrevb.54.11169\nKresse, G., & Joubert, D. (1999). From ultrasoft pseudopotentials to the projector augmentedwave method. Physical Review B, 59, 1758-1775. https://doi.org/10.1103/PhysRevB.59.\n1758\nLarsen, A. H., Mortensen, J. J., Blomqvist, J., Castelli, I. E., Christensen, R., Dułak, M.,\nFriis, J., Groves, M. N., Hammer, B., Hargus, C., Hermes, E. D., Jennings, P. C.,\nJensen, P. B., Kermode, J., Kitchin, J. R., Kolsbjerg, E. L., Kubal, J., Kaasbjerg, K.,\nLysgaard, S., … Jacobsen, K. W. (2017). The atomic simulation environment-a python\nlibrary for working with atoms. Journal of Physics: Condensed Matter, 29, 273002.\nhttps://doi.org/10.1088/1361-648x/aa680e\nMathew, K., Montoya, J. H., Faghaninia, A., Dwarakanath, S., Aykol, M., Tang, H., Chu,\nI., Smidt, T., Bocklund, B., Horton, M., Dagdelen, J., Wood, B., Liu, Z.-K., Neaton, J.,\nOng, S. P., Persson, K., & Jain, A. (2017). Atomate: A high-level interface to generate,\nexecute, and analyze computational materials science workflows. Computational Materials\nScience, 139, 140-152. https://doi.org/10.1016/j.commatsci.2017.07.030\nOng, S. P., Richards, W. D., Jain, A., Hautier, G., Kocher, M., Cholia, S., Gunter, D., Chevrier,\nV. L., Persson, K. A., & Ceder, G. (2013). Python materials genomics (pymatgen): A",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13098,
+   "char_end": 13250,
+   "text": "robust, open-source python library for materials analysis. Computational Materials Science,\n68, 314-319. https://doi.org/10.1016/j.commatsci.2012.10.028",
+   "margin_text": ""
+  }
+ ]
+}

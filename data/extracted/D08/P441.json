@@ -1,0 +1,97 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P441",
+ "doi": "10.21105/joss.01426",
+ "title": "sbpy: A Python module for small-body planetary astronomy",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.01426.pdf",
+ "pdf_sha256": "c79c2416823d09bfa5e6e39fcc3861d6e7889071e285a692413e2de261a5fcc2",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 540,
+   "doc_offset": 540,
+   "heading_end": 547,
+   "bbox": [
+    166.9,
+    322.6,
+    228.2,
+    336.9
+   ],
+   "section_end": 3781
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1041,
+   "doc_offset": 3781,
+   "heading_end": 3796,
+   "bbox": [
+    166.9,
+    570.3,
+    284.4,
+    584.6
+   ],
+   "section_end": 3875
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1135,
+   "doc_offset": 3875,
+   "heading_end": 3885,
+   "bbox": [
+    166.9,
+    638.6,
+    237.6,
+    652.9
+   ],
+   "section_end": 4593
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2738,
+   "text": "sbpy: A Python module for small-body planetary\nastronomy\n\nMichael Mommert1, Michael S. P. Kelley2, Miguel de Val-Borro3,\nJian-Yang Li3, Giannina Guzman4, Brigitta Sipőcz5, Josef Ďurech6,\nMikael Granvik7, Will Grundy1, Nick Moskovitz1, Antti Penttilä7, and\nNalin Samarasinha3\n\n1 Lowell Observatory, US 2 University of Maryland, US 3 Planetary Science Institute, US 4\nVillanova University, US 5 DIRAC Institute, Department of Astronomy, University of Washington 6\nCharles University, Prague, Czech Republic 7 University of Helsinki, Finland\n\nSummary\n\nPlanetary astronomy - the study of Solar System objects with telescopic observations from\nthe ground or from space - utilizes a wide range of methods that are common in observational\nastronomy. However, some aspects, including the planning of observations, as well as the\nanalysis and interpretation of the results, require tailored techniques and models that are\nunique and disparate from those used in most other fields of astronomy. Currently, there is no\nsingle open source software package available to support small-body planetary astronomers in\ntheir study of asteroids and comets in the same way in which Astropy (Astropy Collaboration\net al., 2018, 2013) supports the general astronomy community.\nsbpy is a community effort to build a Python package for small-body planetary astronomy in\nthe form of an Astropy affiliated package. The goal is to collect and implement well-tested\nand well-documented code for the scientific study of asteroids and comets, including (but not\nlimited to):\n\n• observation planning tools tailored to moving objects;\n• photometric models for resolved and unresolved observations;\n• wrappers and tools for astrometry and orbit fitting;\n• spectroscopy analysis tools and models for reflected solar light and emission from gas;\n• cometary gas and dust coma simulation and analysis tools;\n• asteroid thermal models for flux estimation and size/albedo estimation;\n• image enhancement tools for comet comae and PSF subtraction tools;\n• lightcurve and shape analysis tools;\n• access tools for various databases containing orbital and physical data, as well as\nephemerides services.\n\nsbpy is available and being maintained as a github repository at github.com/NASA-Planetary-\nScience/sbpy; documentation is available on sbpy.readthedocs.io\nAll functionality provided as part of sbpy has been tested against published results in order\nto ensure its correctness. An internal reference tracking system enables users to query a\nlist of appropriate references depending on the functionality that has been utilized. In order\nto improve the performance of computationally intensive functions, like thermal modeling of\natmosphereless bodies, C-extensions are utilized.",
+   "margin_text": "DOI: 10.21105/joss.01426\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 01 May 2019\nPublished: 22 June 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2740,
+   "char_end": 4371,
+   "text": "Figure 1: sbpy module structure.\n\nDesigned as an Astropy affiliated package, sbpy utilizes a wide range of functionality of\nAstropy, including its table, constants, units, and modeling submodules, and other affiliated\npackages like astroquery (Ginsburg et al., 2019). sbpy’s API is deliberately emulating that\nof Astropy wherever possible in order to enable user-friendly and consistent access to its\nfunctionality.\nsbpy is set up in a highly modular class-based fashion, roughly separated by the individual\ntasks listed above. Figure 1 provides an overview of these modules and their interrelations\nas indicated through colored symbols. The main modules, shown as black boxes, interact\nthrough data containers for ephemerides and observations (red box symbol), orbits (blue\ntriangle), physical properties (green diamond), and target names (orange cross). All modules\nmake use of the reference tracking system (purple circle).\nsbpy is designed to support both professional researchers and interested citizen scientists in\ntheir activities.\n\nAcknowledgments\n\nThe development of sbpy is supported by NASA PDART Grant No. 80NSSC18K0987.\n\nReferences\n\nAstropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M., Günther, H. M., Lim, P. L.,\nCrawford, S. M., Conseil, S., et al. (2018). The Astropy Project: Building an Open-science\nProject and Status of the v2.0 Core Package, 156, 123. doi:10.3847/1538-3881/aabc4f\nAstropy Collaboration, Robitaille, T. P., Tollerud, E. J., Greenfield, P., Droettboom, M., Bray,\nE., Aldcroft, T., et al. (2013). Astropy: A community Python package for astronomy, 558,\nA33. doi:10.1051/0004-6361/201322068",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4373,
+   "char_end": 4593,
+   "text": "Ginsburg, A., Sipőcz, B. M., Brasseur, C. E., Cowperthwaite, P. S., Craig, M. W., Deil, C.,\nGuillochon, J., et al. (2019). astroquery: An Astronomical Web-querying Package in Python,\n157, 98. doi:10.3847/1538-3881/aafc33",
+   "margin_text": ""
+  }
+ ]
+}

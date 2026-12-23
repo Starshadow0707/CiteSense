@@ -1,0 +1,161 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P598",
+ "doi": "10.21105/joss.09905",
+ "title": "pyaudi: A truncated Taylor polynomial algebra toolbox for differentiable intelligence, automatic differentiation, and verified integration applications.",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.09905.pdf",
+ "pdf_sha256": "24fed1b340a2ecd11e9c598a9de59550967802d68f8c44b465e5579a33d62e2b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 296,
+   "doc_offset": 296,
+   "heading_end": 303,
+   "bbox": [
+    166.9,
+    279.5,
+    223.2,
+    293.4
+   ],
+   "section_end": 1711
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1711,
+   "doc_offset": 1711,
+   "heading_end": 1728,
+   "bbox": [
+    166.9,
+    527.1,
+    279.9,
+    541.0
+   ],
+   "section_end": 2363
+  },
+  {
+   "heading": "Existing libraries with similar capabilities",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2363,
+   "doc_offset": 2363,
+   "heading_end": 2407,
+   "bbox": [
+    166.9,
+    655.1,
+    409.6,
+    669.0
+   ],
+   "section_end": 3973
+  },
+  {
+   "heading": "Key aspects",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1105,
+   "doc_offset": 3973,
+   "heading_end": 3984,
+   "bbox": [
+    166.9,
+    283.8,
+    227.6,
+    295.4
+   ],
+   "section_end": 5305
+  },
+  {
+   "heading": "Ongoing research",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2437,
+   "doc_offset": 5305,
+   "heading_end": 5321,
+   "bbox": [
+    166.9,
+    560.1,
+    271.6,
+    574.0
+   ],
+   "section_end": 6251
+  },
+  {
+   "heading": "Acknowledgement of financial support",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3383,
+   "doc_offset": 6251,
+   "heading_end": 6287,
+   "bbox": [
+    166.9,
+    723.8,
+    397.1,
+    737.7
+   ],
+   "section_end": 6361
+  },
+  {
+   "heading": "Bibliography",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6361,
+   "heading_end": 6373,
+   "bbox": [
+    166.9,
+    102.0,
+    241.8,
+    115.9
+   ],
+   "section_end": 9374
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2866,
+   "text": "pyaudi: A truncated Taylor polynomial algebra toolbox\nfor differentiable intelligence, automatic\ndifferentiation, and verified integration applications.\nDario Izzo 1, Francesco Biscani2, and Sean Cowan 1\n\n1 Advanced Concepts Team, European Space Research and Technology Center 2 Skylon Dynamics\n\nSummary\npyaudi is an open-source Python toolbox developed at the European Space Agency that\nprovides high-order forward-mode automatic differentiation in a multivariate setting. Built\non C++ class templates and exposed to Python via pybind11, it implements the algebra of\ntruncated Taylor polynomials. This design allows its generalized dual number type to serve as\na drop-in replacement for scalar types like floats, with operator overloading ensuring automatic\nderivative propagation. The underlying C++ codebase audi can also be used directly, offering\ngreater flexibility for instantiating the algebra over different fields.\nAll standard mathematical operations are supported, leveraging the nilpotency of exponentiation\nin truncated Taylor polynomial algebra. Within a truncated algebra 𝒜𝑛, any polynomial\n𝑝 ∈ 𝒜𝑛 with vanishing constant term evaluates to zero when raised to a power greater than\nthe truncation order (𝑚 > 𝑛). This property enables efficient and exact computation of\nderivatives to arbitrary order while preserving the simplicity of standard numerical code.\nBeyond truncated Taylor polynomials, pyaudi also implements Taylor models (Makino, 1998),\nwhich combine these polynomials with an interval bounding their truncation error, along\nwith miscellaneous algorithms for applications in differential intelligence, high-order automatic\ndifferentiation, verified integration, and related fields.\n\nStatement of need\npyaudi enables users to compute and manipulate order-𝑛 Taylor expansions of generic\ncomputational graphs, while providing rigorous bounds on truncation errors through associated\nTaylor models. These Taylor representations of program outputs can be used for fast Monte\nCarlo simulations, rigorous uncertainty analysis, local inversion of output-input relations, and\nhigh-order sensitivity studies. The package implements the high-order automatic differentiation\nmethodology of Berz and Makino (Berz et al., 2014; Makino, 1998), introducing novel\nimplementation details in polynomial multiplication routines and Taylor model bounding.\n\nExisting libraries with similar capabilities\nAt the time of writing, two main open-source libraries perform computations similar to those\nin pyaudi. The first is the C/C++ library DACE (Massari et al., 2018), which implements\nthe full differential algebra of truncated Taylor polynomials with float coefficients. Unlike\npyaudi, DACE uses a memory-intensive polynomial multiplication routine for storing monomial\ncoefficients. As shown in the separate paper_results.md file (in the paper directory of the",
+   "margin_text": "DOI: 10.21105/joss.09905\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Olexandr Konovalov\nReviewers:\n• @tesch1\n• @scarlehoff\n\nSubmitted: 09 October 2025\nPublished: 10 August 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2868,
+   "char_end": 6359,
+   "text": "paper branch of the repository), this gives DACE an advantage for single evaluations at low\norders, though the benefit decreases for batched computations and higher orders.\nThe second project comprises the Julia libraries TaylorSeries.jl and TaylorModels.jl (Benet et\nal., 2019), which implement Taylor models to compute rigorous bounds on Taylor series. Their\napproach, however, differs substantially from pyaudi, and preliminary results - also presented\nin the separate paper_results.md file - indicate that pyaudi significantly outperforms them\nin the tested cases.\nIn recent years, numerous automatic differentiation toolboxes have emerged for machine\nlearning and optimization, notably JAX (Bradbury et al., 2018), TensorFlow (Abadi et al.,\n2015), and PyTorch (Paszke et al., 2019) (autograd). These excel at low-order derivatives\n(first and second), where reverse-mode differentiation is highly efficient. For higher-order\nderivatives, however, most implementations perform poorly; while experimental features such\nas JAX’s jet module (Bettencourt et al., 2019) show promise, they remain immature.\n\nKey aspects\nThe main features of pyaudi are:\n• Truncated polynomial algebra, powered by Obake (Biscani, 2024), a C++ library for\nsymbolic manipulation of sparse multivariate polynomials, truncated power series, and\nPoisson series. Unlike other packages, which often suffer from severe memory bottlenecks\nas the polynomial order or the number of variables increases, pyaudi avoids large static\nmemory allocations by adopting a sparse, dynamic approach. This remains memoryefficient at the cost of additional bookkeeping, where sparse polynomials are the area of\ngreatest benefit. The use of templates allows to instantiate the algebra over different\nfields such as floats, quadruple precision floats, vectorized floats, etc..\n• Vectorized coefficients, enabling the simultaneous evaluation of identical computational\ngraphs at multiple expansion points. This feature makes it possible to compute high-order\nderivatives on multiple points, while alleviating the overhead introduced by the sparse\nbookkeeping of Obake (Biscani, 2024).\n• Taylor models with Bernstein polynomial bounding, used to enclose the range of\nmultivariate polynomials.\n• Map inversion algorithm, implementing the method described in Berz et al. (2014).\nThis feature enables the local inversion of input-output relations arising in generic\ncomputational graphs.\n\nOngoing research\n\nAcciarini et al. (2024) extended the principle of numerical continuation to find solutions in nonlinear dynamical systems in the space domain to the moments of a probability density function,\nusing pyaudi to calculate the high-order derivatives in the Circular Restricted Three-Body\nProblem (CR3BP). Similarly, pyaudi was used in Acciarini et al. (2025) for various test cases\ninvolving non-Gaussian uncertainty distributions to calculate the high-order derivatives. Caleb\n& Lizy-Destrez (2020) did work on exploring Differential Algebra (DA) for accelerating Monte\nCarlo simulations, which is enabled by libraries such as pyaudi. For on-board applications,\npyaudi was used in Burnett & Topputo (2025) to implement convex guidance algorithms by\ndescribing the solutions using DA. Izzo et al. (2017) explored Cartesian Genetic Programming\nand made it differentiable with high-order automatic differentiation, enabled by pyaudi.\n\nAcknowledgement of financial support\nNo financial support was provided for the development of this software.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6361,
+   "char_end": 9374,
+   "text": "Bibliography\nAbadi, M., Agarwal, A., Barham, P., Brevdo, E., Chen, Z., Citro, C., Corrado, G. S., Davis,\nA., Dean, J., Devin, M., Ghemawat, S., Goodfellow, I., Harp, A., Irving, G., Isard, M., Jia,\nY., Jozefowicz, R., Kaiser, L., Kudlur, M., … Zheng, X. (2015). TensorFlow: Large-scale\nmachine learning on heterogeneous systems. https://doi.org/10.48550/arXiv.1603.04467\nAcciarini, G., Baresi, N., Lloyd, D. J., & Izzo, D. (2024). Stochastic continuation of trajectories\nin the circular restricted three-body problem via differential algebra. arXiv Preprint\narXiv:2405.18909. https://doi.org/10.48550/arXiv.2405.18909\nAcciarini, G., Baresi, N., Lloyd, D. J., & Izzo, D. (2025). Nonlinear propagation of nongaussian uncertainties. Journal of Guidance, Control, and Dynamics, 48(4), 903-913.\nhttps://doi.org/10.2514/1.G008717\nBenet, L., Forets, M., Sanders, D., & Schilling, C. (2019). TaylorModels. Jl: Taylor models in\nJulia and their application to validated solutions of ODEs. In SWIM (pp. 15-16).\nBerz, M., Makino, K., & Wan, W. (2014). An introduction to beam physics. Taylor & Francis.\nhttps://doi.org/10.1201/b12074\nBettencourt, J., Johnson, M. J., & Duvenaud, D. (2019). Taylor-mode automatic differentiation\nfor higher-order derivatives in JAX. Program Transformations for ML Workshop at NeurIPS\n2019.\nBiscani, F. (2024). Obake: A C++20 library for the symbolic manipulation of sparse polynomials\n& co. (Version 0.9.0). https://doi.org/10.5281/zenodo.13925685\nBradbury, J., Frostig, R., Hawkins, P., Johnson, M. J., Leary, C., Maclaurin, D., Necula, G.,\nPaszke, A., VanderPlas, J., Wanderman-Milne, S., & Zhang, Q. (2018). JAX: Composable\ntransformations of Python+NumPy programs (Version 0.3.13). http://github.com/jaxml/jax\nBurnett, E. R., & Topputo, F. (2025). Rapid nonlinear convex guidance using a monomial\nmethod. Journal of Guidance, Control, and Dynamics, 48(4), 736-756. https://doi.org/\n10.2514/1.G008512\nCaleb, T., & Lizy-Destrez, S. (2020). Can uncertainty propagation solve the mysterious case of\nSnoopy? International Conference on Uncertainty Quantification & Optimisation, 109-128.\nhttps://doi.org/10.1007/978-3-030-80542-5_8\nIzzo, D., Biscani, F., & Mereta, A. (2017). Differentiable genetic programming. European\nConference on Genetic Programming, 35-51. https://doi.org/10.1007/978-3-319-55696-3\nMakino, K. (1998). Rigorous analysis of nonlinear motion in particle accelerators [PhD thesis,\nMichigan State University]. https://doi.org/10.25335/c848-2v31\nMassari, M., Di Lizia, P., Cavenago, F., & Wittig, A. (2018). Differential algebra software library\nwith automatic code generation for space embedded applications. In 2018 AIAA information\nsystems-AIAA infotech@ aerospace (p. 0398). https://doi.org/10.2514/6.2018-0398\nPaszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin,\nZ., Gimelshein, N., Antiga, L., & others. (2019). Pytorch: An imperative style, highperformance deep learning library. Advances in Neural Information Processing Systems,\n32.",
+   "margin_text": ""
+  }
+ ]
+}

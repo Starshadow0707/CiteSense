@@ -1,0 +1,226 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P572",
+ "doi": "10.21105/joss.03865",
+ "title": "GGLasso - a Python package for General Graphical Lasso computation",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.03865.pdf",
+ "pdf_sha256": "acdac47b72011967112b707209a9c07a13bf6690201bc2c84a9d96beada3eac3",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 368,
+   "doc_offset": 368,
+   "heading_end": 375,
+   "bbox": [
+    166.9,
+    280.7,
+    228.2,
+    295.1
+   ],
+   "section_end": 1733
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1733,
+   "doc_offset": 1733,
+   "heading_end": 1750,
+   "bbox": [
+    166.9,
+    591.9,
+    289.7,
+    606.3
+   ],
+   "section_end": 3176
+  },
+  {
+   "heading": "Functionalities",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 725,
+   "doc_offset": 3176,
+   "heading_end": 3191,
+   "bbox": [
+    166.9,
+    344.5,
+    261.4,
+    358.8
+   ],
+   "section_end": 3193
+  },
+  {
+   "heading": "Installation and problem instantiation",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 742,
+   "doc_offset": 3193,
+   "heading_end": 3231,
+   "bbox": [
+    166.9,
+    378.1,
+    371.7,
+    390.1
+   ],
+   "section_end": 9522
+  },
+  {
+   "heading": "Problem formulation",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 5034,
+   "doc_offset": 9522,
+   "heading_end": 9541,
+   "bbox": [
+    166.9,
+    381.1,
+    279.2,
+    393.1
+   ],
+   "section_end": 10653
+  },
+  {
+   "heading": "Optimization algorithms",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 279,
+   "doc_offset": 10653,
+   "heading_end": 10676,
+   "bbox": [
+    166.9,
+    179.6,
+    298.5,
+    191.6
+   ],
+   "section_end": 12770
+  },
+  {
+   "heading": "Benchmarks and applications",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 12770,
+   "heading_end": 12797,
+   "bbox": [
+    166.9,
+    99.5,
+    325.7,
+    111.5
+   ],
+   "section_end": 13566
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 796,
+   "doc_offset": 13566,
+   "heading_end": 13582,
+   "bbox": [
+    166.9,
+    297.3,
+    291.7,
+    311.6
+   ],
+   "section_end": 13825
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1055,
+   "doc_offset": 13825,
+   "heading_end": 13835,
+   "bbox": [
+    166.9,
+    388.8,
+    237.6,
+    403.1
+   ],
+   "section_end": 17568
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2449,
+   "text": "GGLasso - a Python package for General Graphical Lasso\ncomputation\n\nFabian Schaipp1, Oleg Vlasovets2,3, and Christian L. Müller2,3,4\n\n1 Technische Universität München 2 Institute of Computational Biology, Helmholtz Zentrum\nMünchen 3 Department of Statistics, Ludwig-Maximilians-Universität München 4 Center for\nComputational Mathematics, Flatiron Institute, New York\n\nSummary\n\nWe introduce GGLasso, a Python package for solving General Graphical Lasso problems. The\nGraphical Lasso scheme, introduced by Friedman et al. (2007) (see also Yuan & Lin (2007),\nBanerjee et al. (2008)), estimates a sparse inverse covariance matrix Θ from multivariate\nGaussian data X ∼ N(µ; Σ) 2 Rp. Originally proposed by Dempster (1972) under the\nname Covariance Selection, this estimation framework has been extended to include latent\nvariables in Chandrasekaran et al. (2012). Recent extensions also include the joint estimation\nof multiple inverse covariance matrices, see, e.g., in Danaher et al. (2013), Tomasi et al.\n(2018). The GGLasso package contains methods for solving the general problem formulation:\n\n∑K (\n)\n∑K\nmin\n− log det(Θ(k) − L(k)) + ⟨S(k); Θ(k) − L(k)⟩ + P(Θ) +\nµ 1;k ∥L(k)∥ ⋆ :\nΘ;L2SK ++\nk=1\nk=1\n(1)\n\nHere, we denote with SK the K-product of the space of symmetric, positive definite matrices.\n++\nMoreover, we write Θ = (Θ(1); : : : ; Θ(K)) for the sparse component of the inverse covariances\nand L = (L(1); : : : ; L(K)) for the low rank components, formed by potential latent variables.\nHere, P is a regularization function that induces a desired sparsity structure. The above\nproblem formulation subsumes important special cases, including the single (latent variable)\nGraphical Lasso, the Group, and the Fused Graphical Lasso.\n\nStatement of need\n\nCurrently, there is no Python package available for solving general Graphical Lasso instances.\nThe standard single Graphical Lasso problem (SGL) can be solved in scikit-learn (Pedregosa et al., 2011). The skggm package provides several algorithmic and model selection\nextensions for the single Graphical Lasso problem (Laska & Narayan, 2017). The package\nregain (Tomasi et al., 2018) comprises solvers for single and Fused Graphical Lasso problems, with and without latent variables. With GGLasso, we make the following contributions:\n\n• Proposing a uniform framework for solving Graphical Lasso problems.\n• Providing solvers for Group Graphical Lasso problems (with and without latent variables).",
+   "margin_text": "DOI: 10.21105/joss.03865\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: George K. Thiruvathukal\n\nReviewers:\n• @papachristoumarios\n• @jameschapman19\n\nSubmitted: 18 October 2021\nPublished: 10 December 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2451,
+   "char_end": 4486,
+   "text": "• Providing a solver for - what we call - nonconforming GGL problems where not all\nvariables need to be present in every instance. We detail a use case of this novel\nextension on synthetic data.\n• Implementing a block-wise ADMM solver for SGL problems following Witten et al.\n(2011) as well as proximal point solvers for FGL and GGL problems (N. Zhang et al.,\n2021; Y. Zhang et al., 2020).\n\nIn the table below we give an overview of existing functionalities and the GGLasso package.\n\nscikit-learn\nregain\nGGLasso\ncomment\nSGL\nyes\nyes\nyes\nnew: block-wise solver\nSGL + latent\nno\nyes\nyes\nGGL\nno\nno\nyes\nGGL + latent\nno\nno\nyes\nFGL\nno\nyes\nyes\nnew: proximal point solver\nFGL + latent\nno\nyes\nyes\nGGL nonconforming (+latent)\nno\nno\nyes\n\nFunctionalities\n\nInstallation and problem instantiation\n\nGGLasso can be installed via pip.\n\npip install gglasso\n\nThe central object of GGLasso is the class glasso_problem, which streamlines the solving or\nmodel selection procedure for SGL, GGL, and FGL problems with or without latent variables.\nAs an example, we instantiate a single Graphical Lasso problem (see the problem formulation\nbelow). We input the empirical covariance matrix S and the number of samples N. We can\nchoose to model latent variables and set the regularization parameters via the other input\narguments.\n\n# Import the main class of the package\nfrom gglasso.problem import glasso_problem\n\n# Define a SGL problem instance with given data S\nproblem = glasso_problem(S, N, reg = None,\nreg_params = {'lambda1': 0.01}, latent = False)\n\nAs a second example, we instantiate a Group Graphical Lasso problem with latent variables.\nTypically, the optimal choice of the regularization parameters are not known and are determined via model selection.\n\n# Define a GGL problem instance with given data S\nproblem = glasso_problem(S, N, reg = \"GGL\", reg_params = None, latent = True)\n\nDepending on the input arguments, glasso_problem comprises two main modes:\n\n• if regularization parameters are specified, the problem-dependent default solver is called.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4488,
+   "char_end": 10372,
+   "text": "• if regularization parameters are not specified, GGLasso performs model selection via\ngrid search and the extended BIC criterion (Foygel & Drton, 2010)).\n\nproblem.solve()\nproblem.model_selection()\n\nFor further information on the input arguments and methods, we refer to the detailled documentation.\n\nInverse covariance matrix Ωˆ <<<lllaaattteeexxxiiittt ssshhhaaa111___bbbaaassseee666444===\"\"\"iiibbb///jjjFFFaaafffxxxNNNbbbUUUSSSDDDWWW666bbbhhhxxx555111IIIbbb111YYYoooeee444===\"\"\">>>AAAAAAAAABBB+++XXXiiicccZZZZZZBBBLLLSSS888NNNAAAFFFIIIVVVvvv666qqqvvvWWWVVV999WWWlllmmm222AAA333FFFUUUpppJJJRRRHHHBBBbbbVVVNNNCCCFFFaaaJJJWWW+++oooCCCllllllMMMrrr111NNNhhh222ZZZmmmQQQmmmaaaiiiLLLcccGGGfff444VVVZZZxxxJJJ222777999NNNfff000333ppphhhoooXXXbbbccc777qqq888JJJ111777LLL999zzzjjjBBBjjj555TTT222rrrJJJmmmRRRmmm555llldddWWW111999III777999ZZZ222NNNrrreee222ddd000rrr777hhh+++000lllIIIxxxCCCiiikkk000qqqfffRRRlll222XXXKKKLLLQQQZZZwwwKKKbbbmmmmmmkkkfffOOO000GGGIIIhhhLLLsss+++tttttt333xxx555TTTxxxvvvPPP222GGGooommmBBBQQQNNNPPPQQQ222wwwxxx444kkknnn222JJJBBBRRRooohhhPPPUUUdddUUUZZZEEEmmm888444999RRR444///000iiiyyyWWWrrraaavvv333KKKzzzBBBooo777NNNSSSVVVIIIVVVeee888XXXZZZ888555AAA000oooiiijjj000NNNQQQnnnSSSnnnVVVtttKKK999CCC999mmmIIISSSaaaUUURRR999fffCCCkkk666kkkMMMCCCBBB000TTTDDDyyyMMMCCCVVVeeeccc666FFFEEEGGGqqqiiilll333FFF+++FFF888TTTAAAVVVIIIFFF+++kkkkkkEEEooozzzKKKwwwdddLLLVVViiiaaa888nnnOOOiiiQQQJJJVVVKKKggg555YYYWWWIIIooohhhYYY444bbbjjjKKKMMMyyy777///DDDZZZfffJJJSSSccciiiPPP888000OOOTTTuuuPPPyyy111fffMMMYYY111pppVVVbbbpppMMMCCCRRROOOUUU666RRRBBByyyfffZZZFFFaaaSSSLLLuuuzzzlllzzz777OOOmmmdddVVVqqq111EEE///999wwwVVVqqqpppdddpppKKK333kkk444QQQiiiOOOoooQQQwww222nnnEEEMMMNNNbbbqqqAAAOOOTTTaaaAAAggg444RRRXXXeee444NNN222IIIjjjQQQ///jjj000///jjj666GGG888000ZZZ666ccc444hhhLLLMMMjjj444///gggEEE444qqqpppUUUzzz<<<///lllaaattteeexxxiiittt>>>\n\nSparse Θˆ <<<lllaaattteeexxxiiittt ssshhhaaa111___bbbaaassseee666444===\"\"\"zzzbbbTTTIIIyyyxxxSSSuuu777ooo888wwwdddMMM888XXXrrrXXX000sssBBBeeeTTTAAADDDCCC888===\"\"\">>>AAAAAAAAABBB+++XXXiiicccZZZZZZBBBLLLSSS888NNNQQQEEEIIIVVVvvvfffNNNbbb666qqqrrrppp000EEE+++yyymmmQQQiiimmmJJJCCCGGG666LLLCCCrrroooQQQqqqdddIIIXXXNNNKKKXXXccc333EEE777bbbSSS+++888jjj555EEE666000JJJfffgggzzz333CCCrrruuuxxxKKK222///pppvvv///GGGVVVOOOOOOiiizzzVVVkkkdddvvvjjjMMMzzzMMMMMMcccPPPBBBDDDfffoooOOODDDNNNrrrZZZXXXVVVtttfffWWWMMMzzzttt555XXXfff333tttnnnddd222yyy888cccHHHDDDaaaNNNjjjkkkIIIGGGDDDaaaaaaFFFDDDtttsss+++NNNSSSCCC444ggggggZZZyyyFFFNNNAAAOOOQQQqqqDDDSSSFFF999DDDyyyxxx111fffzzzvvvPPPUUUEEEoooeeeFFFaaa111XXXEEEaaaQQQFFFfffSSSoooeeeIIIDDDzzziiigggmmmqqqOOOOOONNNKKKNNNpppeeefffQQQRRRIIIeee444WWWiiiUUU333FFF+++ZZZWWWeeeNNNmmm555oooiiiSSSVVVXXXrrrFFFWWWZZZeeeXXX777NNNIIIgggkkkIIImmmqqqDDDEEEddd111wwwmmmwwwGGG999MMMQQQOOORRRPPPwwwkkkvvvccciiiAAAwwwFFFlllYYYzzzqqqEEEmmmEEEooojjjKKKYYY444yyy000EEEyyylllvvvwwwjjjnnnYYYyyyYYYAAAtttkkkgggnnnkkkeeeJJJMMM999555eeeuuuTTTgggRRROOOMMMKKKQQQJJJNNNIIICCCSSScccjjjXXXQQQCCCuuuMMM666lll222DDDssseee333iii222HHH777WWWkkk666jjj999NNNzzzsss777jjj000jjjUUUfffcccjjjTTTllluuu666QQQAAAVVVbbb444JJJAAAcccaaannnmmmZZZWWWkkkCCC333fff555888666xxxpppnnnlllXXXcccxxxDDD+++cccFFF666uuuXXXaaaSSSsss555ccckkkxxxOOOSSSIIImmm444555IIIJJJUUUyyySSS222pppkkkQQQZZZhhhRRRJJJNNNXXX888kkkbbbeeerrrdddjjj666sssDDD666tttrrr777///RRRFFFSSSvvvdddOOOSSSIIILLLsssrrr555///AAAEEEzzzLLLlllUUUAAA===<<<///lllaaattteeexxxiiittt>>>\n\nLow Rank <<<lllaaattteeexxxiiittt ssshhhaaa111___bbbaaassseee666444===\"\"\"PPPlllHHHgggiii+++666GGGfffvvvTTTgggKKKvvv111444SSSbbbLLLoooxxxwwwuuuRRR444aaaooo===\"\"\">>>AAAAAAAAABBB999HHHiiicccZZZZZZBBBNNNSSSwwwJJJRRRFFFIIIbbbPPP222JJJfffZZZlll999WWWyyyzzzZZZAAAbbbAAA555GGGZZZEEENNNpppKKKBBBbbbWWWQQQsssPPPAAALLLUUUuuuTTTOOO999aaaggg333777888cccwww999444444ppp000nnn999oooWWW777SSSLLLtttvvv000fff///000111jjjTTTQQQuuudddddd///XXXyyyvvvOOOcccccceeeIII///nnnccc666aaaNNN444888yyyttt111NNNrrr666xxxuuuZZZWWWeeejjjuuuzzzsss777uuu333fff555AAA999PPPGGGpppoooFFFQQQYYYUUU666111RRRxxxFFFbbbQQQ888ooopppEEEzzziiiXXXXXXDDDDDDMMMeeeWWWHHHyyyAAARRRHHHssseeemmmNNN777pppaaa555MMM000xxxBBBpppooopppWWWTTTNNNTTTHHHzzzuuuCCCDDDCCCTTTrrrMMM000pppMMMhhhBBBrrrtttIIITTTFFF222pppZZZvvvNNNOOOUUUXXXnnnVVV333bbbSSSuuuLLLHHHJJJQQQaaaxxxqqqNNNzzztttvvv999xxxQQQNNNBBBUUUpppDDDOOOdddHHH666000XXXVVV888000555mmmRRRwwwDDDDDDKKK888SSSXXXTTTDDDjjjXXX666hhhIII777IIIAAAGGGdddEEEaaaEEEHHHMMMMMMAAAHHH111VVVHHHjjjLLLcccDDDGGGmmmfffaaaTTTLLLdddBBBJJJKKKRRRlllVVVvvv555eeeqqqEEEmmm444kkkJJJSSSAAAQQQ111GGGkkkGGGYYY777CCCtttpppZZZjjjUUUmmmUUUNNNttt333+++GGGwww///KKKEEEHHHkkkfffxxxqqqdddXXXcccTTT555aaazzzZZZgggRRRhhhcccqqqUUUXXXdddZZZuuuAAAkkkQQQRRR222eeeJJJllleeegggXXX777mmmrrrzzzpppGGGmmmcccFFF999333III333555dddyyy555cccvvv444KKK222kkk444gggVVVPPPIIIgggwwwsssXXXUUUIIIZZZbbbqqqEEEIIIdddKKKDDDzzzBBBKKK777zzzBBBuuuzzzWWW222PPPqqqxxxPPP666+++tttvvvNNNGGGXXXFFFOOO888eeewwwJJJOOOvvv777BBB222ZZZBBBkkkwwwggg===<<<///lllaaattteeexxxiiittt>>> Lˆ\n\n=\n-\n\nFigure 1: Illustration of the latent SGL: The estimated inverse covariance matrix Ω^ decomposes into\na sparse component Θ^ (central) and a low-rank component L^ (right).\n\nProblem formulation\n\nWe list important special cases of the problem formulation given in Equation 1. For a mathematical formulation of each special case, we refer to the documentation.\n\nSingle Graphical Lasso (SGL):\n\nFor K = 1, the problem reduces to the single (latent variable) Graphical Lasso where\n∑\nP(Θ) = λ 1\njΘ ij j:\ni̸=j\n\nAn illustration of the single latent variable Graphical Lasso model output is shown in Figure 1.\n\nGroup Graphical Lasso (GGL):\n\nFor\n(\n)\n1\n∑K ∑\n∑ ∑K\n2\nP(Θ) = λ 1\njΘ(k)j ij\n+ λ 2\njΘ(k)j2 ij\nk=1 i̸=j\ni̸=j\nk=1\n\nwe obtain the Group Graphical Lasso as formulated in Danaher et al. (2013).\n\nFused Graphical Lasso (FGL):\n\nFor\n∑K ∑\n∑K ∑\nP(Θ) = λ 1\njΘ(k)j ij\n+ λ 2\njΘ(k) ij − Θ(k−1)j ij\nk=1 i̸=j\nk=2 i̸=j\n\nwe obtain Fused (also called Time-Varying) Graphical Lasso (Danaher et al., 2013; Hallac et\nal., 2017; Tomasi et al., 2018).",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10374,
+   "char_end": 12768,
+   "text": "Nonconforming GGL:\n\nConsider the GGL case in a situation where not all variables are observed in every instance\nk = 1; : : : ; K. GGLasso is able to solve these problems and include latent variables. We\nprovide the mathematical details in the documentation and give an example.\n\nOptimization algorithms\n\nThe GGLasso package implements several methods with provable convergence guarantees for\nsolving the optimization problems formulated above.\n\n• ADMM: for all problem formulations we implemented the ADMM algorithm (Boyd et\nal., 2011). ADMM is a flexible and efficient optimization scheme which is specifically\nsuited for Graphical Lasso problems as it only relies on efficient computation of the\nproximal operators of the involved functions (Danaher et al., 2013; Ma et al., 2013;\nTomasi et al., 2018).\n• PPDNA: for GGL and FGL problems without latent variables, we included the proximal\npoint solver proposed in N. Zhang et al. (2021) and Y. Zhang et al. (2020). According\nto the numerical experiments in Y. Zhang et al. (2020), PPDNA can be an efficient\nalternative to ADMM especially for fast local convergence.\n• block-ADMM: for SGL problems without latent variables, we implemented a method\nwhich solves the problem block-wise, following the proposal in Witten et al. (2011).\nThis wrapper simply applies the ADMM solver to all connected components of the\nempirical covariance matrix after thresholding.\n\n1 = 0.05\n1 = 0.05\n\ngglasso\ngglasso\n102\ngglasso-block\ngglasso-block\nregain\n102\nregain\nsklearn\nsklearn\n\n101\n101\n\n100\n100\n\n(500, 550) (1000, 1100) (2000, 2200) (4000, 4400) (5000, 5500)\n(500, 550) (1000, 1100) (2000, 2200) (4000, 4400) (5000, 5500)\n(p,N)\n(p,N)\n\n1 = 0.1\n1 = 0.1\n\ngglasso\ngglasso\n102\ngglasso-block\ngglasso-block\nregain\n102\nregain\nsklearn\nsklearn\n\n101\n101\n\n100\n100\n\n(500, 550) (1000, 1100) (2000, 2200) (4000, 4400) (5000, 5500)\n(500, 550) (1000, 1100) (2000, 2200) (4000, 4400) (5000, 5500)\n(p,N)\n(p,N)\n\n1 = 0.5\n1 = 0.5\n\ngglasso\ngglasso\n102\ngglasso-block\ngglasso-block\n102\nregain\nregain\nsklearn\nsklearn\n101\n101\n\n100\n100\n\n10 1\n10 1\n\n(500, 550) (1000, 1100) (2000, 2200) (4000, 4400) (5000, 5500)\n(500, 550) (1000, 1100) (2000, 2200) (4000, 4400) (5000, 5500)\n(p,N)\n(p,N)\n\nFigure 2: Runtime comparison for SGL problems of varying dimension and sample size at three\n\ndifferent λ 1 values. The left column shows the runtime at low accuracy, the right column at high\naccuracy.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12770,
+   "char_end": 15625,
+   "text": "Benchmarks and applications\n\nIn our example gallery, we included benchmarks comparing the solvers in GGLasso to stateof-the-art software as well as illustrative examples explaining the usage and functionalities of\nthe package. We want to emphasize the following examples:\n\n• Benchmarks for SGL problems: our solver is competitive with scikit-learn and rega\nin. The newly implemented block-wise solver is highly efficient for large sparse networks\n(see Figure 2 for runtime comparison at low and high accuracy, respectively).\n\n• Soil microbiome application: following Kurtz et al. (2019), we demonstrate how latent\nvariables can be used to identify hidden confounders in microbial network inference.\n\n• Nonconforming GGL: we illustrate how to use GGLasso for GGL problems with missing\nvariables.\n\nAcknowledgements\n\nWe thank Prof. Dr. Michael Ulbrich, TU Munich, for supervising the Master’s thesis of FS\nthat led to the development of the software. We also thank Dr. Zachary D. Kurtz for helping\nwith testing of the latent graphical model implementation.\n\nReferences\n\nBanerjee, O., El Ghaoui, L., & D’Aspremont, A. (2008). Model selection through sparse\nmaximum likelihood estimation for multivariate Gaussian or binary data. J. Mach. Learn.\nRes., 9, 485-516. http://dl.acm.org/citation.cfm?id=1390696\nBoyd, S., Parikh, N., Chu, E., Peleato, B., & Eckstein, J. (2011). Distributed optimization\nand statistical learning via the alternating direction method of multipliers. Found. Trends\nMach. Learn., 3(1), 1-122. https://doi.org/10.1561/2200000016\nChandrasekaran, V., Parrilo, P. A., & Willsky, A. S. (2012). Latent variable graphical model\nselection via convex optimization. Ann. Statist., 40(4), 1935-1967. https://doi.org/10.\n1214/11-aos949\nDanaher, P., Wang, P., & Witten, D. M. (2013). The joint graphical lasso for inverse\ncovariance estimation across multiple classes. J. R. Stat. Soc. B, 76(2), 373-397.\nhttps://doi.org/10.1111/rssb.12033\nDempster, A. P. (1972). Covariance selection. Biometrics, 28(1), 157-175. https://doi.org/\n10.2307/2528966\nFoygel, R., & Drton, M. (2010).\nExtended Bayesian information criteria for Gaussian graphical models.\nIn J. Lafferty, C. Williams, J. Shawe-Taylor, R. Zemel,\n& A. Culotta (Eds.), Advances in neural information processing systems (Vol.\n23).\nCurran Associates, Inc.\nhttps://proceedings.neurips.cc/paper/2010/file/\n072b030ba126b2f4b2374f342be9ed44-Paper.pdf\nFriedman, J., Hastie, T., & Tibshirani, R. (2007). Sparse inverse covariance estimation with\nthe graphical lasso. Biostatistics, 9(3), 432-441. https://doi.org/10.1093/biostatistics/\nkxm045\nHallac, D., Park, Y., Boyd, S., & Leskovec, J. (2017, August). Network inference via the timevarying graphical lasso. Proceedings of the 23rd ACM SIGKDD International Conference\non Knowledge Discovery and Data Mining. https://doi.org/10.1145/3097983.3098037",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 15627,
+   "char_end": 17568,
+   "text": "Kurtz, Z. D., Bonneau, R., & Müller, C. L. (2019). Disentangling microbial associations\nfrom hidden environmental and technical factors via latent graphical models. bioRxiv,\n2019.12.21.885889. https://doi.org/10.1101/2019.12.21.885889\nLaska, J., & Narayan, M. (2017). Skggm 0.2.7: A scikit-learn compatible package for Gaussian\nand related graphical models. https://doi.org/10.5281/zenodo.830033\nMa, S., Xue, L., & Zou, H. (2013). Alternating direction methods for latent variable Gaussian\ngraphical model selection. Neural Comput., 25(8), 2172-2198. https://doi.org/10.1162/\nneco_a_00379\nPedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel,\nM., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau,\nD., Brucher, M., Perrot, M., & Duchesnay, E. (2011). Scikit-learn: Machine learning in\nPython. J Mach Learn Res, 12, 2825-2830.\nTomasi, F., Tozzo, V., Salzo, S., & Verri, A. (2018, July). Latent variable time-varying\nnetwork inference. Proceedings of the 24th ACM SIGKDD International Conference on\nKnowledge Discovery & Data Mining. https://doi.org/10.1145/3219819.3220121\nWitten, D. M., Friedman, J. H., & Simon, N. (2011). New insights and faster computations\nfor the graphical lasso. J. Comput. Graph. Statist., 20(4), 892-900. https://doi.org/10.\n1198/jcgs.2011.11051a\nYuan, M., & Lin, Y. (2007). Model selection and estimation in the Gaussian graphical model.\nBiometrika, 94(1), 19-35. https://doi.org/10.1093/biomet/asm018\nZhang, N., Zhang, Y., Sun, D., & Toh, K.-C. (2021). An efficient linearly convergent regularized proximal point algorithm for fused multiple graphical Lasso problems. SIAM J.\nMath. Data Sci., 3(2), 524-543. https://doi.org/10.1137/20M1344160\nZhang, Y., Zhang, N., Sun, D., & Toh, K.-C. (2020). A proximal point dual Newton algorithm\nfor solving group graphical lasso problems. SIAM J. Optim., 30(3), 2197-2220. https:\n//doi.org/10.1137/19M1267830",
+   "margin_text": ""
+  }
+ ]
+}

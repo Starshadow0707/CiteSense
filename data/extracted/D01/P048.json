@@ -1,0 +1,172 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P048",
+ "doi": "10.21105/joss.06370",
+ "title": "Augmenty: A Python Library for Structured Text Augmentation",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.06370.pdf",
+ "pdf_sha256": "396741744827f3b8850ec44b32ea5244a11cdc71610a556cbbbc604443943d3d",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 153,
+   "doc_offset": 153,
+   "heading_end": 160,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 1349
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1349,
+   "doc_offset": 1349,
+   "heading_end": 1366,
+   "bbox": [
+    166.9,
+    457.3,
+    279.9,
+    471.2
+   ],
+   "section_end": 4285
+  },
+  {
+   "heading": "Features & Functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1146,
+   "doc_offset": 4285,
+   "heading_end": 4309,
+   "bbox": [
+    166.9,
+    293.8,
+    317.1,
+    307.7
+   ],
+   "section_end": 5692
+  },
+  {
+   "heading": "Example Use Cases",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2553,
+   "doc_offset": 5692,
+   "heading_end": 5709,
+   "bbox": [
+    166.9,
+    535.2,
+    285.2,
+    549.1
+   ],
+   "section_end": 6549
+  },
+  {
+   "heading": "Target Audience",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3410,
+   "doc_offset": 6549,
+   "heading_end": 6564,
+   "bbox": [
+    166.9,
+    705.0,
+    266.3,
+    718.9
+   ],
+   "section_end": 6818
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 67,
+   "doc_offset": 6818,
+   "heading_end": 6834,
+   "bbox": [
+    166.9,
+    132.4,
+    281.3,
+    146.3
+   ],
+   "section_end": 7003
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 252,
+   "doc_offset": 7003,
+   "heading_end": 7013,
+   "bbox": [
+    166.9,
+    200.6,
+    231.8,
+    214.5
+   ],
+   "section_end": 11103
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3137,
+   "text": "Augmenty: A Python Library for Structured Text\nAugmentation\nKenneth Enevoldsen 1\n\n1 Center for Humanities Computing, Aarhus University, Aarhus, Denmark\n\nSummary\nText augmentation - the process of generating new text samples by applying transformations\nto existing samples - is a useful tool for training (Wei & Zou, 2019) and evaluating (Ribeiro et\nal., 2020) natural language processing (NLP) models and systems. Despite its utility, existing\nlibraries are often limited in terms of functionality and flexibility. They are confined to basic\ntasks such as text classification or catering to specific downstream use cases such as estimating\nrobustness (Goel et al., 2021). Recognizing these constraints, Augmenty is a tool for structured\naugmentation of text along with its annotations. Augmenty integrates seamlessly with the\npopular NLP library spaCy (Honnibal et al., 2020) and seeks to be compatible with all models\nand tasks supported by spaCy. Augmenty provides a wide range of augmenters that can be\ncombined flexibly to create complex augmentation pipelines. It also includes a set of primitives\nthat can be used to create custom augmenters such as word replacement augmenters. This\nfunctionality allows for augmentations within a range of applications such as named entity\nrecognition (NER), part-of-speech tagging, and dependency parsing.\n\nStatement of need\nAugmentation has proven to be a powerful tool within disciplines such as computer vision\n(Wang et al., 2017) and speech recognition (Park et al., 2019) where it is used for both training\nmore robust models and for evaluating the ability of the models to handle perturbations.\nWithin NLP augmentation has seen some uses as a tool for generating additional training\ndata (Wei & Zou, 2019), but has shined as a tool for model evaluation, such as estimating\nrobustness (Goel et al., 2021) and bias (Lassen et al., 2023), or for creating novel datasets\n(Nielsen, 2023).\nDespite its utility, existing libraries for text augmentation often exhibit limitations in terms\nof functionality and flexibility. Commonly they only provide pure string augmentation which\ntypically leads to the annotations becoming misaligned with the text. This has limited the\nuse of augmentation to tasks such as text classification while neglecting structured prediction\ntasks such as named entity recognition (NER) or coreference resolution. This has limited the\nuse of augmentation to a wide range of tasks for training and evaluation.\nExisting tools such as textgenie (Pandya, 2023), and textaugment (Marivate & Sefara, 2020)\nimplement powerful techniques such as backtranslation and paraprashing, which are useful\naugmentations for text-classification tasks. However, these tools neglect a category of tasks\nthat require that the annotations be aligned with the augmentation of the text. For instance,\neven simple augmentations such as replacing the named entity “Jane Doe” with “John” will\nlead to a misalignment of the NER annotation, part-of-speech tags, etc., which if not properly\nhandled will lead to a misinterpretation of the model performance or generation of incorrect\ntraining samples.",
+   "margin_text": "DOI: 10.21105/joss.06370\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @sap218\n• @wdduncan\n\nSubmitted: 09 December 2023\nPublished: 27 April 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3139,
+   "char_end": 6749,
+   "text": "Other tools for data augmentation focus on specific downstream applications such as\ntextattack (Morris et al., 2020) which is useful for adversarial attacks of classification\nsystems or robustnessgym (Goel et al., 2021) which is useful for evaluating the robustness of\nclassification systems.\nAugmenty introduces a flexible and easy-to-use interface for structured text augmentation,\nseeking to augment the annotations along with the text. Augmenty is built to integrate well with\nspaCy (Honnibal et al., 2020) and seeks to be compatible with the broad set of tasks supported\nby spaCy. Augmenty provides augmenters that take a spaCy Doc-object (but works just as well\nwith string-objects) and return a new Doc-object with the augmentations applied. This allows\nfor augmentations of both the text and the annotations present in the Doc-object. Augmenty\ndoes not seek to replace tools such as textattack, but seeks to provide a general-purpose\ntool for augmentation of both the text and its annotations. This allows for augmentations\nwithin a range of applications such as named entity recognition, part-of-speech tagging, and\ndependency parsing.\n\nFeatures & Functionality\nAugmenty is a Python library that implements augmentations based on spaCy’s Doc object.\nspaCy’s Doc object is a container for a text and its annotations. This makes it easy to augment\ntext and annotations simultaneously. The Doc object can easily be extended to include custom\naugmentation not available in spaCy by adding custom attributes to the Doc object. While\nAugmenty is built to augment Docs the object is easily converted into strings, lists or other\nformats. The annotations within a Doc can be provided either by human annotations or using\na trained model.\nAugmenty implements a series of augmenters for token-, span- and sentence-level augmentation.\nThese augmenters range from primitive augmentations such as word replacement to languagespecific augmenters such as keystroke error augmentations based on a French keyboard layout.\nAugmenty also integrates with other libraries such as NLTK (Bird et al., 2009) to allow for\naugmentations based on WordNet (Miller, 1994) and allows for specification of static word\nvectors (Pennington et al., 2014) to allow for augmentations based on word similarity. Lastly,\naugmenty provides a set of utility functions for repeating augmentations, combining augmenters,\nor adjusting the percentage of documents that should be augmented. This allows for the\nflexible construction of augmentation pipelines specific to the task at hand.\n\nExample Use Cases\nAugmenty has already been used in a number of projects. The code base was initially developed\nfor evaluating the robustness and bias of DaCy (Enevoldsen et al., 2021), a state-of-the-art\nDanish NLP pipeline. It is also continually used to evaluate Danish NER systems for biases\nand robustness on the DaCy website. Augmenty has also been used to detect intersectional\nbiases (Lassen et al., 2023) and used within benchmarks of Danish language models (Sloth &\nRybner, 2023).\nBesides its existing use cases Augmenty could for example also be used to a) upsample minority\nclasses without duplicating samples, b) train less biased models by e.g. replacing names with\nnames of minority groups c) train more robust models e.g. by augmenting with typos or d)\ngenerate pseudo-historical data by augmenting with known spelling variations of words.\n\nTarget Audience\nThe package mainly targets NLP researchers and practitioners who wish to augment their data\nfor training or evaluation. The package is also targeted at researchers who wish to evaluate",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6751,
+   "char_end": 9989,
+   "text": "their models with augmentations or want to generate new datasets.\n\nAcknowledgements\nThe authors thank the contributors of the package notably Lasse Hansen which provided\nmeaningful feedback on the design of the package at early stages of development.\n\nReferences\n\nBird, S., Loper, E., & Klein, E. (2009). Natural language processing with python. O’reilly\nmedia inc., sebastopol, USA.\nEnevoldsen, K., Hansen, L., & Nielbo, K. L. (2021). DaCy: A Unified Framework for Danish\nNLP. https://ceur-ws.org/Vol-2989/short_paper24.pdf\nGoel, K., Rajani, N. F., Vig, J., Taschdjian, Z., Bansal, M., & Ré, C. (2021). Robustness\ngym: Unifying the NLP evaluation landscape. In A. Sil & X. V. Lin (Eds.), Proceedings of\nthe 2021 conference of the north american chapter of the association for computational\nlinguistics: Human language technologies: demonstrations (pp. 42-55). Association for\nComputational Linguistics. https://doi.org/10.18653/v1/2021.naacl-demos.6\nHonnibal, M., Montani, I., Van Landeghem, S., & Boyd, A. (2020). spaCy: Industrial-strength\nnatural language processing in python. https://doi.org/10.5281/zenodo.1212303\nLassen, I. M. S., Almasi, M., Enevoldsen, K., & Kristensen-McLachlan, R. D. (2023). Detecting\nintersectionality in NER models: A data-driven approach. In S. Degaetano-Ortlieb, A.\nKazantseva, N. Reiter, & S. Szpakowicz (Eds.), Proceedings of the 7th joint SIGHUM\nworkshop on computational linguistics for cultural heritage, social sciences, humanities and\nliterature (pp. 116-127). Association for Computational Linguistics. https://doi.org/10.\n18653/v1/2023.latechclfl-1.13\nMarivate, V., & Sefara, T. (2020). Improving short text classification through global augmentation methods. International Cross-Domain Conference for Machine Learning and\nKnowledge Extraction, 385-399.\nMiller, G. A. (1994). WordNet: A lexical database for English. Human Language Technology:\nProceedings of a Workshop Held at Plainsboro, New Jersey, March 8-11, 1994. https:\n//aclanthology.org/H94-1111\nMorris, J., Lifland, E., Yoo, J. Y., Grigsby, J., Jin, D., & Qi, Y. (2020). TextAttack: A\nframework for adversarial attacks, data augmentation, and adversarial training in NLP.\nProceedings of the 2020 Conference on Empirical Methods in Natural Language Processing:\nSystem Demonstrations, 119-126.\nNielsen, D. (2023). ScandEval: A benchmark for Scandinavian natural language processing. In\nT. Alumäe & M. Fishel (Eds.), Proceedings of the 24th nordic conference on computational\nlinguistics (NoDaLiDa) (pp. 185-201). University of Tartu Library. https://aclanthology.\norg/2023.nodalida-1.20\nPandya, H. (2023). Hetpandya/textgenie. https://github.com/hetpandya/textgenie\nPark, D. S., Chan, W., Zhang, Y., Chiu, C.-C., Zoph, B., Cubuk, E. D., & Le, Q. V. (2019).\nSpecAugment: A simple data augmentation method for automatic speech recognition.\nInterspeech. https://api.semanticscholar.org/CorpusID:121321299\nPennington, J., Socher, R., & Manning, C. (2014). GloVe global vectors for word representation.\nIn A. Moschitti, B. Pang, & W. Daelemans (Eds.), Proceedings of the 2014 conference on\nempirical methods in natural language processing (EMNLP) (pp. 1532-1543). Association\nfor Computational Linguistics. https://doi.org/10.3115/v1/D14-1162",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9991,
+   "char_end": 11103,
+   "text": "Ribeiro, M. T., Wu, T., Guestrin, C., & Singh, S. (2020). Beyond accuracy: Behavioral testing\nof NLP models with CheckList. In D. Jurafsky, J. Chai, N. Schluter, & J. Tetreault (Eds.),\nProceedings of the 58th annual meeting of the association for computational linguistics\n(pp. 4902-4912). Association for Computational Linguistics. https://doi.org/10.18653/\nv1/2020.acl-main.442\nSloth, T. R., & Rybner, A. S. (2023). DaDebias/genda-lens. DaDebias. https://github.com/\nDaDebias/genda-lens\nWang, J., Perez, L., & others. (2017). The effectiveness of data augmentation in image\nclassification using deep learning. Convolutional Neural Networks Vis. Recognit, 11(2017),\n1-8.\nWei, J., & Zou, K. (2019). EDA: Easy data augmentation techniques for boosting performance\non text classification tasks. In K. Inui, J. Jiang, V. Ng, & X. Wan (Eds.), Proceedings\nof the 2019 conference on empirical methods in natural language processing and the\n9th international joint conference on natural language processing (EMNLP-IJCNLP) (pp.\n6382-6388). Association for Computational Linguistics. https://doi.org/10.18653/v1/\nD19-1670",
+   "margin_text": ""
+  }
+ ]
+}

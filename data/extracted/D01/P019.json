@@ -1,0 +1,183 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P019",
+ "doi": "10.21105/joss.02134",
+ "title": "hypr: An R package for hypothesis-driven contrast coding",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.02134.pdf",
+ "pdf_sha256": "c0792c31982799e8a5c1c89a3575518732c4e0addec2f38785cf824baf5b9477",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 204,
+   "doc_offset": 204,
+   "heading_end": 211,
+   "bbox": [
+    166.9,
+    265.5,
+    228.2,
+    279.9
+   ],
+   "section_end": 708
+  },
+  {
+   "heading": "Contrast coding in R",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 708,
+   "doc_offset": 708,
+   "heading_end": 728,
+   "bbox": [
+    166.9,
+    392.3,
+    304.0,
+    406.7
+   ],
+   "section_end": 2195
+  },
+  {
+   "heading": "Contrast coding with hypr",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2195,
+   "heading_end": 2220,
+   "bbox": [
+    166.9,
+    100.2,
+    338.6,
+    114.5
+   ],
+   "section_end": 5248
+  },
+  {
+   "heading": "Contrast validation with hypr",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 638,
+   "doc_offset": 5248,
+   "heading_end": 5277,
+   "bbox": [
+    166.9,
+    357.3,
+    358.6,
+    371.7
+   ],
+   "section_end": 6054
+  },
+  {
+   "heading": "MASS::contr.sdif(4)",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1444,
+   "doc_offset": 6054,
+   "heading_end": 6073,
+   "bbox": [
+    166.9,
+    519.7,
+    266.2,
+    529.7
+   ],
+   "section_end": 8242
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 227,
+   "doc_offset": 8242,
+   "heading_end": 8258,
+   "bbox": [
+    166.9,
+    192.4,
+    291.7,
+    206.8
+   ],
+   "section_end": 8550
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 535,
+   "doc_offset": 8550,
+   "heading_end": 8560,
+   "bbox": [
+    166.9,
+    296.9,
+    237.6,
+    311.2
+   ],
+   "section_end": 8869
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2193,
+   "text": "hypr: An R package for hypothesis-driven contrast\ncoding\nMaximilian M. Rabe1, Shravan Vasishth1, Sven Hohenstein1, Reinhold\nKliegl1, and Daniel J. Schad1, 2\n\n1 University of Potsdam 2 Tilburg University\n\nSummary\n\nThe hypr package in R provides the researcher with a straightforward interface to generate\ncontrast matrices from research hypotheses and the reverse. It can be used to derive contrast\nmatrices for custom research hypotheses and as an instructional tool to understand what\nresearch hypotheses a given contrast matrix tests. We previously reviewed the statistical\nmethodolgy in a tutorial on contrast coding based on the generalized matrix inverse (Schad,\nVasishth, Hohenstein, & Kliegl, 2020).\n\nContrast coding in R\n\nIn many empirical sciences, the linear model and variants are used to investigate the statistical\nrelationship between a continuous dependent (outcome) variable, such as response times or\npercent correct in cognitive research, and one or more independent (explanatory) variables.\nIf independent variables are categorical (or, factor instances in R), such as the assignment\nto a baseline and a treatment group, or other categorical experimental conditions, then the\nresearcher must decide how to code the contrasts between the levels of that independent\nvariable, typically termed contrast coding.\nFor a set of standard contrasts (e.g., treatment contrast, sum contrast, Helmert contrast),\ncoding schemes are readily available as part of the base R stats package. One such example is\nthe function contr.treatment() for treatment contrasts. Each of these functions generates\na contrast matrix, e.g.:\n\ncontr.treatment(c(\"baseline\",\"trt1\",\"trt2\"))\n\n##\ntrt1 trt2\n## baseline\n0 0\n## trt1\n1 0\n## trt2\n0 1\n\nA contrast matrix can be easily assigned to a factor:\n\ncontrasts(some_factor) <- contr.treatment(c(\"baseline\",\"trt1\",\"trt2\"))\n\nWhen fitting a linear model, R will transform the factor to as many contrasts as there are\ncolumns in the contrast matrix. For each factor level, it will assign the respective contrast\ncoefficient as a numeric value to the contrast for each observation, and it will use these\nnumeric contrasts as covariates for fitting the linear model.",
+   "margin_text": "DOI: 10.21105/joss.02134\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Marcos Vital\nReviewers:\n• @tomfaulkenberry\n• @JonathanReardon\n\nSubmitted: 24 January 2020\nPublished: 27 April 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2195,
+   "char_end": 4608,
+   "text": "Contrast coding with hypr\n\nFor simple contrast coding schemes, contrast matrices are easy to interpret. However, when\ncustom contrast coding schemes are defined to test particular research hypotheses, contrast\nmatrices become harder to interpret. The hypr package in R provides a set of functions to\naid in the process of custom contrast specification. The package provides two functionalities:\nFirst, it allows the user to translate research hypotheses to the corresponding contrast matrices.\nSecond, given a contrast matrix, the package translates it to the corresponding hypothesis\ntests.\nMost importantly, the package provides the hypr() function which constructs a hypr object.\nAn arbitrary set of linear research (null) hypotheses can be passed as arguments. For example,\nto create a hypr object that tests a baseline condition against zero and two treatment conditions against the baseline (i.e., a treatment contrast with one baseline and two treatments),\ncan be created as follows:\n\ntrtC <- hypr(baseline~0, trt1~baseline, trt2~baseline)\ntrtC\n\n## hypr object containing 3 null hypotheses:\n## H0.1: 0 = baseline\n## H0.2: 0 = trt1 - baseline\n## H0.3: 0 = trt2 - baseline\n##\n## Hypothesis matrix (transposed):\n##\n[,1] [,2] [,3]\n## baseline 1\n-1\n-1\n## trt1\n0 1\n0\n## trt2\n0 0\n1\n##\n## Contrast matrix:\n##\n[,1] [,2] [,3]\n## baseline 1\n0 0\n## trt1\n1 1\n0\n## trt2\n1 0\n1\n\nThe term baseline or µ 1 represents the mean response in the baseline condition, while trt1\nand trt2, or µ 2 and µ 3 , respectively, represent the means of the response in the two treatment\nconditions. As can be seen above, the object contains three research (null) hypotheses, which\nare represented as the three columns of the “Hypothesis matrix (transposed)”. Hypothesis\nH 01 (i.e., the first column of the transposed hypothesis matrix) tests whether the baseline\ncondition is significantly different from zero, while H 02 and H 03 (i.e., columns two and three)\neach test whether one of the two treatment conditions are significantly different from the\nbaseline condition. These hypotheses can be formally specified as:\n\nH 01 :\nµ 1 = 0\nH 02 :\nµ 2 = µ 1\nH 03 :\nµ 3 = µ 1\n\nThe hypothesis matrix contains the coefficient or weight of each of the group means in each\nof the hypotheses. Groups that are not part of a particular hypothesis have a weight of zero.\nThe generalized inverse of the hypothesis matrix yields the desired contrast matrix.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4610,
+   "char_end": 6463,
+   "text": "With the provided contr.hypothesis() function, the resulting contrast matrix (as seen in\nthe lower third of the output above) can be derived and - as expected - it equals the output\nof the contr.treatment(3) function call:\n\ncontr.hypothesis(trtC)\n\n##\n[,1] [,2]\n## baseline\n0 0\n## trt1\n1 0\n## trt2\n0 1\n\nThis matrix can be assigned to a factor in the same way as the matrices generated by the\ncontr.*() functions in R:\n\ncontrasts(some_factor) <- contr.hypothesis(trtC)\n\nThe package provides more useful functions to retrieve and modify a hypr object’s contrast\nmatrix or (transposed) hypothesis matrix, such as cmat(), thmat(), and hmat()\n\nContrast validation with hypr\n\nAs previously mentioned, hypr can also be used to derive a set of tested research (null)\nhypotheses from a given contrast matrix. This may help to verify what a given contrast\nmatrix is testing. To do so, one can create an empty hypr object and set its contrast matrix\nto whatever matrix is to be inspected.\nWe here consider a successive difference contrast, which is designed to test the differences\nbetween each successive pair of ordered groups (Venables & Ripley, 2002). For example, with\nfour levels, the contrast should test three hypotheses: the difference between the second and\nthe first factor level, between the third and second factor level, as well as between the fourth\nand third level. This is not immediately clear from looking at the contrast matrix alone:\n\nMASS::contr.sdif(4)\n\n##\n2-1 3-2\n4-3\n## 1 -0.75 -0.5 -0.25\n## 2 0.25 -0.5 -0.25\n## 3 0.25 0.5 -0.25\n## 4 0.25 0.5 0.75\n\nAfter initializing the hypr object, its contrast matrix can be set to a successive difference\ncontrast as follows:\n\nsdifC <- hypr()\ncmat(sdifC) <- MASS::contr.sdif(4)\nsdifC\n\n## hypr object containing 3 null hypotheses:\n## H0.2-1: 0 = -X1 + X2\n## H0.3-2: 0 = -X2 + X3\n## H0.4-3: 0 = -X3 + X4",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6465,
+   "char_end": 8013,
+   "text": "##\n## Hypothesis matrix (transposed):\n##\n2-1 3-2 4-3\n## X1 -1\n0 0\n## X2 1 -1\n0\n## X3 0\n1 -1\n## X4 0\n0 1\n##\n## Contrast matrix:\n##\n2-1 3-2 4-3\n## X1 -3/4 -1/2 -1/4\n## X2 1/4 -1/2 -1/4\n## X3 1/4 1/2 -1/4\n## X4 1/4 1/2 3/4\n\nWhen evaluating the output, it can be seen that the “hypothesis matrix (transposed)” (i.e.,\nthe transposed generalized inverse of the contrast matrix) now shows much more meaningful\ninformation (compared to the contrast matrix): it shows the hypotheses that the contrast\nmatrix tests, and can thus be used to interpret the results.\nThe derived research hypotheses can be rewritten as:\n\nH 01 :\nµ 2 = µ 1\nH 02 :\nµ 3 = µ 2\nH 03 :\nµ 4 = µ 3\n\nAs expected, the contrasts test each of the successive differences between µ 1 , µ 2 , µ 3 , and µ 4\nas outlined above. In a case, where we would be unsure about what a given contrast matrix\ntests, this hypothesis matrix could thus show us the hypotheses that are tested by the contrast\nmatrix. In order to learn what the intercept term tests in this example case, we can add an\nintercept to the contrast matrix:\n\ncmat(sdifC) <- cbind(int = 1, MASS::contr.sdif(4))\nsdifC\n\n## hypr object containing 4 null hypotheses:\n## H0.int: 0 = 1/4*X1 + 1/4*X2 + 1/4*X3 + 1/4*X4\n## H0.2-1: 0 = -X1 + X2\n## H0.3-2: 0 = -X2 + X3\n## H0.4-3: 0 = -X3 + X4\n##\n## Hypothesis matrix (transposed):\n##\nint 2-1 3-2 4-3\n## X1 1/4 -1\n0 0\n## X2 1/4\n1 -1\n0\n## X3 1/4\n0 1 -1\n## X4 1/4\n0 0\n1\n##\n## Contrast matrix:\n##\nint 2-1 3-2 4-3\n## X1\n1 -3/4 -1/2 -1/4\n## X2\n1 1/4 -1/2 -1/4\n## X3\n1 1/4 1/2 -1/4\n## X4\n1 1/4 1/2 3/4",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8015,
+   "char_end": 8869,
+   "text": "In the first column of the transposed hypothesis matrix, we can see that the intercept term -\nas is typically the case for centered contrasts - is the grand mean, i.e. the mean of means:\n\nµ 1 + µ 2 + µ 3 + µ 4\nH 0Int :\n\n0 =\n4\n\nAcknowledgements\n\nThe development of this package was supported by German Research Foundation (DFG), SFB\n1287 Limits of Variability in Language, project number 317633480, and Center for Interdisciplinary Research, Bielefeld (ZiF), Cooperation Group Statistical models for psychological and\nlinguistic data.\n\nReferences\n\nSchad, D. J., Vasishth, S., Hohenstein, S., & Kliegl, R. (2020). How to capitalize on a priori\ncontrasts in linear (mixed) models: A tutorial. Journal of Memory and Language, 110.\ndoi:10.1016/j.jml.2019.104038\nVenables, W. N., & Ripley, B. D. (2002). Modern applied statistics with S (Fourth ed.).\nSpringer.",
+   "margin_text": ""
+  }
+ ]
+}

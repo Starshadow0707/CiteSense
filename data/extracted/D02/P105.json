@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P105",
+ "doi": "10.21105/joss.05749",
+ "title": "SPICY: a Python toolbox for meshless assimilation from image velocimetry using radial basis functions",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.05749.pdf",
+ "pdf_sha256": "a9fa1ea607109b78fd7702860a3e53db45487b1d0c67dc29e16dec769cacc54f",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 261,
+   "doc_offset": 261,
+   "heading_end": 268,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 1180
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1180,
+   "doc_offset": 1180,
+   "heading_end": 1197,
+   "bbox": [
+    166.9,
+    432.8,
+    279.9,
+    446.7
+   ],
+   "section_end": 3637
+  },
+  {
+   "heading": "Tutorials and ongoing works",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 320,
+   "doc_offset": 3637,
+   "heading_end": 3664,
+   "bbox": [
+    166.9,
+    168.2,
+    336.3,
+    182.1
+   ],
+   "section_end": 4478
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1161,
+   "doc_offset": 4478,
+   "heading_end": 4493,
+   "bbox": [
+    166.9,
+    320.1,
+    274.6,
+    334.0
+   ],
+   "section_end": 4683
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1366,
+   "doc_offset": 4683,
+   "heading_end": 4693,
+   "bbox": [
+    166.9,
+    400.4,
+    231.8,
+    414.3
+   ],
+   "section_end": 7245
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3315,
+   "text": "SPICY: a Python toolbox for meshless assimilation\nfrom image velocimetry using radial basis functions\nPietro Sperotto 1, M. Ratz 1, and M. A. Mendez 1¶\n1 The von Karman Institute for Fluid Dynamics (VKI), Rhode St. Genese, 1640, Belgium ¶\nCorresponding author\n\nSummary\n\nThis work presents our ‘SPICY’ (meshlesS Pressure from Image veloCimetrY) toolbox for\nmeshless data assimilation in image velocimetry. The proposed approach allows for computing\nan analytic representation of velocity and pressure fields from noisy and sparse fields, regardless\nof whether these are acquired using cross-correlation or particle tracking algorithms. SPICY\nuses penalized and constrained Radial Basis Functions (RBFs), allowing for enforcing physical\npriors (e.g., divergence-free in incompressible flows) or boundary conditions (e.g., no slip).\nThe resulting analytic expression allows for super-resolution on arbitrary points and accurate\ncomputation of derivatives. These could be used to compute derived quantities (e.g., vorticity)\nand to integrate the pressure Poisson equation to compute pressure fields for incompressible\nflows. A set of video tutorials on how to use SPICY is provided.\n\nStatement of need\nData assimilation methods are becoming increasingly crucial in image velocimetry, thanks to\nhigh spatial and temporal resolutions available with modern interrogation processing methods.\nAssimilation techniques optimally combine measurements and first principle models (e.g.,\nconservation laws) to maximize noise removal, achieve measurement super-resolution, and\ncompute related quantities such as vorticity and pressure fields. Several methods have been\nproposed in the literature and assessed in the framework of the European project HOMER\n(Holistic Optical Metrology for Aero-Elastic Research), grant agreement number 769237. The\nmost classic approaches for velocity assimilation involve regression of the particle trajectories,\nas in TrackFit by Gesemann et al. (2016). At the same time, the computation of derived\nquantities is usually carried out by first mapping the tracks onto Eulerian grids and then solving\nthe relevant PDEs using standard CFD approaches (Agarwal et al., 2021; Schneiders et al.,\n2016).\nAlternative mesh-free methods are the second-generation Flowfit (Gesemann et al., 2016),\nwhich combines the velocity regression and the pressure integration into a large nonlinear\noptimization problem, and methods based on physics-informed neural networks (PINNs) (Rao\net al., 2020), which uses penalized artificial neural networks to solve for the velocity and the\npressure fields. Recently, we proposed a meshless approach based on constrained Radial Basis\nFunctions (RBFs) to solve both the velocity regression problem and the pressure computation\n(Sperotto et al., 2022b). This approach is akin to the well-known Kansa method (Fornberg &\nFlyer, 2015) for the meshless integration of PDEs. The main novelty is that this formulation\nyields linear regression problems that can be easily constrained (rather than penalized) and\nsolved using standard linear system solvers. All the codes developed have now been released\nin the open SPICY (Super Resolution and Pressure from Image Velocimetry) toolbox linked\nto this contribution. Documentation, installation, and tutorials are available in the provided",
+   "margin_text": "DOI: 10.21105/joss.05749\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Philip Cardiff\nReviewers:\n• @nolankucd\n• @MatthewFlamm\n• @ctdegroot\n\nSubmitted: 13 June 2023\nPublished: 16 January 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3317,
+   "char_end": 6598,
+   "text": "repository and on a YouTube channel. While several open-source codes are available for PTV\n(Heyman, 2019; Meller & Liberzon, 2016) and PIV (Liberzon et al., 2020; Thielicke & Sonntag,\n2021), to the authors’ knowledge SPICY is the first open-source code for assimilation and\npressure computation from image velocimetry.\n\nTutorials and ongoing works\nA total of four tutorials have been published in the repository, allowing for reproducing the results\nof Sperotto et al. (2022b). The first tutorial presents the use of SPICY for solving the Laplace\nEquation in 2D, while tutorials two and three focus on the velocity regression and pressure\ncomputation on 2D velocity fields with or without the divergence-free constraints. Finally,\ntutorial four tackles a 3D case, namely the Stokes flow past a sphere. The solver currently\nimplemented is a minor variant of the direct approach proposed in the original publication.\nOngoing works are the extension to Reynolds average formulation to treat turbulent flows, as\npresented by Sperotto et al. (2022a) and the implementation of a Partition of Unity (PUM)\napproach to limit the memory usage, as by Ratz et al. (2022).\n\nAcknowledgments\nThe development of SPICY has been carried out in the framework of the Research Master\nprogram of Pietro Sperotto (AY 2021/2022) and Manuel Ratz (AY 2022/2023) at the von\nKarman Institute.\n\nReferences\n\nAgarwal, K., Ram, O., Wang, J., Lu, Y., & Katz, J. (2021). Reconstructing velocity and\npressure from noisy sparse particle tracks using constrained cost minimization. Experiments\nin Fluids, 62(4). https://doi.org/10.1007/s00348-021-03172-0\nFornberg, B., & Flyer, N. (2015). Solving PDEs with radial basis functions. Acta Numerica,\n24, 215-258. https://doi.org/10.1017/s0962492914000130\nGesemann, S., Huhn, F., Schanz, D., & Schröder, A. (2016). From Noisy Particle Tracks\nto Velocity, Acceleration and Pressure Fields using B-splines and Penalties. International\nSymposium on Applications of Laser Techniques to Fluid Mechanics.\nHeyman, J. (2019). TracTrac: A fast multi-object tracking algorithm for motion estimation.\nComputers & Geosciences, 128, 11-18. https://doi.org/10.1016/j.cageo.2019.03.007\nLiberzon, A., Roi Gurka, Lepchev, D., & Hadar Ben-Gida. (2020). OpenPIV spatial and\ntemporal analysis toolbox. figshare. https://doi.org/10.6084/M9.FIGSHARE.12330608\nMeller, Y., & Liberzon, A. (2016). Particle data management software for 3DParticle tracking\nvelocimetry and related applications - the flowtracks package. Journal of Open Research\nSoftware, 4(1), 23. https://doi.org/10.5334/jors.101\nRao, C., Sun, H., & Liu, Y. (2020). Physics-informed deep learning for incompressible laminar\nflows. Theoretical and Applied Mechanics Letters, 10(3). https://doi.org/10.1016/j.taml.\n2020.01.039\nRatz, M., Sachs, S., König, J., Mendez, M. A., & Cierpka., C. (2022). Radial basis function\nregression of Lagrangian three-dimensional particle tracking data. International Symposium\non Applications of Laser and Imaging Techniques to Fluid Mechanics.\nSchneiders, J. F. G., Pröbsting, S., Dwight, R. P., Oudheusden, B. W. van, & Scarano, F.\n(2016). Pressure estimation from single-snapshot tomographic PIV in a turbulent boundary\nlayer. Experiments in Fluids, 57(4). https://doi.org/10.1007/s00348-016-2133-9",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6600,
+   "char_end": 7245,
+   "text": "Sperotto, P., Pieraccini, S., & Mendez, M. (2022a). A RANS approach to the Meshless\nComputation of Pressure Fields From Image Velocimetry. International Symposium on\nApplications of Laser and Imaging Techniques to Fluid Mechanics.\nSperotto, P., Pieraccini, S., & Mendez, M. A. (2022b). A meshless method to compute\npressure fields from image velocimetry. Measurement Science and Technology, 33(9),\n094005. https://doi.org/10.1088/1361-6501/ac70a9\nThielicke, W., & Sonntag, R. (2021). Particle image velocimetry for MATLAB: Accuracy\nand enhanced algorithms in PIVlab. Journal of Open Research Software, 9(1), 12. https:\n//doi.org/10.5334/jors.334",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P412",
+ "doi": "10.21105/joss.06264",
+ "title": "calorine: A Python package for constructing and sampling neuroevolution potential models",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.06264.pdf",
+ "pdf_sha256": "fdf6e1df263d903353724b48c88692381fcdb2ac4cb93089b5cba8fbcba865fe",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 458,
+   "doc_offset": 458,
+   "heading_end": 465,
+   "bbox": [
+    166.9,
+    299.4,
+    223.2,
+    313.4
+   ],
+   "section_end": 1927
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1927,
+   "doc_offset": 1927,
+   "heading_end": 1944,
+   "bbox": [
+    166.9,
+    535.5,
+    279.9,
+    549.4
+   ],
+   "section_end": 3058
+  },
+  {
+   "heading": "Related software and recent work",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3058,
+   "heading_end": 3090,
+   "bbox": [
+    166.9,
+    102.0,
+    369.1,
+    115.9
+   ],
+   "section_end": 3844
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 786,
+   "doc_offset": 3844,
+   "heading_end": 3860,
+   "bbox": [
+    166.9,
+    260.3,
+    281.3,
+    274.2
+   ],
+   "section_end": 4458
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1400,
+   "doc_offset": 4458,
+   "heading_end": 4468,
+   "bbox": [
+    166.9,
+    388.1,
+    231.8,
+    402.1
+   ],
+   "section_end": 8358
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3056,
+   "text": "calorine: A Python package for constructing and\nsampling neuroevolution potential models\n\nEric Lindgren 1*, Magnus Rahm 1*, Erik Fransson 1, Fredrik Eriksson 1,\nNicklas Österbacka 1, Zheyong Fan 2, and Paul Erhart 1*¶\n\n1 Department of Physics, Chalmers University of Technology, Gothenburg 412 96, Sweden 2 College of\nPhysical Science and Technology, Bohai University, Jinzhou 121013, P. R. China ¶ Corresponding author\n* These authors contributed equally.\n\nSummary\n\nMolecular dynamics (MD) simulations are a key tool in computational chemistry, physics,\nand materials science, aiding the understanding of microscopic processes but also guiding\nthe development of novel materials. A MD simulation requires a model for the interatomic\ninteractions. To this end, one traditionally often uses empirical interatomic potentials or force\nfields, which are fast but inaccurate, or ab-initio methods based on electronic structure theory\nsuch as density functional theory, which are accurate but computationally very expensive\n(Müser et al., 2023). Machine-learned interatomic potentials (MLIPs) have in recent years\nemerged as an alternative to these approaches, combining the speed of heuristic force fields\nwith the accuracy of ab-initio techniques (Unke et al., 2021). Neuroevolution potentials\n(NEPs), implemented in the GPUMD package, in particular, are a highly accurate and efficient\nclass of MLIPs (Fan et al., 2021, 2022; Fan, 2022). NEP models have already been used to\nstudy a variety of properties in a range of materials, with recent examples including radiation\ndamage in tungsten (Liu et al., 2023), phase transitions (Fransson, Wiktor, et al., 2023) and\ndynamics of halide perovskites (Fransson, Rosander, et al., 2023) as well as thermal transport\nin two-dimensional materials (Sha et al., 2023). Here, we present calorine, a Python package\nthat simplifies the construction, analysis and use of NEP models via GPUMD.\n\nStatement of need\n\nGPUMD is a package written in C++/CUDA that enables MD simulations as well as the\nconstruction of NEP models, with all computations running on a discrete GPU. For efficiency\nreasons this package uses a set of text based input and output files. calorine provides a\nPython interface that makes it easy to access the functionality of GPUMD and integrate it in\nPython based workflows. This includes but is not limited to managing the construction of\nNEP models as well as setting up and analyzing MD simulations.\ncalorine also exposes two ASE Calculator objects (Larsen et al., 2017), one using the CPU\nand one using the GPU. This has the expressed purpose of making NEP models transferable for\nuse outside of GPUMD, since the calculators can be used by other codes, as well as on machines\nwithout discrete GPUs. Examples of such use cases include calculating force constants using\nhiphive (Eriksson et al., 2019) and phonon dispersions using phonopy (Togo, 2023; Togo et\nal., 2023).\nThe full documentation for calorine in addition to examples and tutorials can be found at\nhttps://calorine.materialsmodeling.org/.",
+   "margin_text": "DOI: 10.21105/joss.06264\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Lucy Whalley\nReviewers:\n• @Chronum94\n• @naik-aakash\n\nSubmitted: 21 October 2023\nPublished: 06 March 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3058,
+   "char_end": 6425,
+   "text": "Related software and recent work\n\nTwo other software packages that serve as companion software for GPUMD are PyNEP (Wang,\n2023) and GPYUMD (Gabourie, 2023), focusing on NEP construction and MD simulations within\nGPUMD respectively. calorine differs from these two by having a broader scope, encompassing\nboth NEP construction and sampling with MD simulations. Additionally, calorine exposes an\ninterface for modifying potential files, further improving the transferability of NEP.\nExamples of recently published work supported by calorine include a study of the throughplane lattice thermal conductivity in van-der-Waals structures (Eriksson et al., 2023), and\na study of dynamic modes in halide perovskites under a continous-order phase transition\n(Fransson, Rosander, et al., 2023).\n\nAcknowledgements\nWe acknowledge and greatly appreciate contributions made by Petter Rosander. This work\nwas funded by the Swedish Research Council (Grant Nos. 2018-06482, 2020-04935, and\n2021-05072) as well as the Swedish Foundation for Strategic Research (SSF) via the SwedNess\nprogram (Grant No. GSn15-0008), and enabled by computational resources provided by the\nNational Academic Infrastructure for Supercomputing in Sweden (NAISS) and the Swedish\nNational Infrastructure for Computing (SNIC) at C3SE, UPPMAX, and HPC2N partially funded\nby the Swedish Research Council (Grant Nos. 2018-05973 and 2022-06725).\n\nReferences\n\nEriksson, F., Fransson, E., & Erhart, P. (2019). The Hiphive Package for the Extraction of\nHigh-Order Force Constants by Machine Learning. Advanced Theory and Simulations,\n2(5), 1800184. https://doi.org/10.1002/adts.201800184\nEriksson, F., Fransson, E., Linderälv, C., Fan, Z., & Erhart, P. (2023). Tuning the through-plane\nlattice thermal conductivity in van der waals structures through rotational (dis)ordering.\nACS Nano, 17(24), 25565-25574. https://doi.org/10.1021/acsnano.3c09717\nFan, Z. (2022). Improving the accuracy of the neuroevolution machine learning potential\nfor multi-component systems. Journal of Physics: Condensed Matter, 34(12), 125902.\nhttps://doi.org/10.1088/1361-648X/ac462b\nFan, Z., Wang, Y., Ying, P., Song, K., Wang, J., Wang, Y., Zeng, Z., Xu, K., Lindgren,\nE., Rahm, J. M., Gabourie, A. J., Liu, J., Dong, H., Wu, J., Chen, Y., Zhong, Z., Sun,\nJ., Erhart, P., Su, Y., & Ala-Nissila, T. (2022). GPUMD: A package for constructing\naccurate machine-learned potentials and performing highly efficient atomistic simulations.\nThe Journal of Chemical Physics, 157(11), 114801. https://doi.org/10.1063/5.0106617\nFan, Z., Zeng, Z., Zhang, C., Wang, Y., Song, K., Dong, H., Chen, Y., & Ala-Nissila, T.\n(2021). Neuroevolution machine learning potentials: Combining high accuracy and low cost\nin atomistic simulations and application to heat transport. Physical Review B, 104(10),\n104309. https://doi.org/10.1103/PhysRevB.104.104309\nFransson, E., Rosander, P., Eriksson, F., Rahm, J. M., Tadano, T., & Erhart, P. (2023).\nLimits of the phonon quasi-particle picture at the cubic-to-tetragonal phase transition\nin halide perovskites. Communications Physics, 6(1), 1-7. https://doi.org/10.1038/\ns42005-023-01297-8\nFransson, E., Wiktor, J., & Erhart, P. (2023). Phase transitions in inorganic halide perovskites from machine-learned potentials. The Journal of Physical Chemistry C, 127(28),\n13773-13781. https://doi.org/10.1021/acs.jpcc.3c01542",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6427,
+   "char_end": 8358,
+   "text": "Gabourie, A. J. (2023). Gpyumd. https://gpyumd.readthedocs.io\nLarsen, A. H., Mortensen, J. J., Blomqvist, J., Castelli, I. E., Christensen, R., Dułak, M.,\nFriis, J., Groves, M. N., Hammer, B., Hargus, C., Hermes, E. D., Jennings, P. C.,\nJensen, P. B., Kermode, J., Kitchin, J. R., Kolsbjerg, E. L., Kubal, J., Kaasbjerg, K.,\nLysgaard, S., … Jacobsen, K. W. (2017). The atomic simulation environment-a Python\nlibrary for working with atoms. Journal of Physics: Condensed Matter, 29(27), 273002.\nhttps://doi.org/10.1088/1361-648X/aa680e\nLiu, J., Byggmästar, J., Fan, Z., Qian, P., & Su, Y. (2023). Large-scale machine-learning\nmolecular dynamics simulation of primary radiation damage in tungsten. Physical Review\nB, 108(5), 054312. https://doi.org/10.1103/PhysRevB.108.054312\nMüser, M. H., Sukhomlinov, S. V., & Pastewka, L. (2023). Interatomic potentials: Achievements and challenges. Advances in Physics: X, 8(1), 2093129. https://doi.org/10.1080/\n23746149.2022.2093129\nSha, W., Dai, X., Chen, S., Yin, B., & Guo, F. (2023). Phonon thermal transport in\ntwo-dimensional PbTe monolayers via extensive molecular dynamics simulations with a\nneuroevolution potential. Materials Today Physics, 34, 101066. https://doi.org/10.1016/j.\nmtphys.2023.101066\nTogo, A. (2023). First-principles Phonon Calculations with Phonopy and Phono3py. Journal\nof the Physical Society of Japan, 92(1), 012001. https://doi.org/10.7566/JPSJ.92.012001\nTogo, A., Chaput, L., Tadano, T., & Tanaka, I. (2023). Implementation strategies in\nphonopy and Phono3py. Journal of Physics: Condensed Matter, 35(35), 353001. https:\n//doi.org/10.1088/1361-648X/acd831\nUnke, O. T., Chmiela, S., Sauceda, H. E., Gastegger, M., Poltavsky, I., Schütt, K. T.,\nTkatchenko, A., & Müller, K.-R. (2021). Machine Learning Force Fields. Chemical\nReviews, 121(16), 10142-10186. https://doi.org/10.1021/acs.chemrev.0c01111\nWang, J. (2023). PyNEP. https://pynep.readthedocs.io/en/latest/",
+   "margin_text": ""
+  }
+ ]
+}

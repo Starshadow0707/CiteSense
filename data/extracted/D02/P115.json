@@ -1,0 +1,242 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P115",
+ "doi": "10.21105/joss.08563",
+ "title": "VSMOD: A Vessel Segmentation and MODelization plugin for 3D Slicer",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.08563.pdf",
+ "pdf_sha256": "d551fd709426c249b10be69cd76712cb59d44631e22ddc37a88d03bbdd3e7da7",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 536,
+   "doc_offset": 536,
+   "heading_end": 543,
+   "bbox": [
+    166.9,
+    304.4,
+    223.2,
+    318.3
+   ],
+   "section_end": 2461
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2461,
+   "doc_offset": 2461,
+   "heading_end": 2478,
+   "bbox": [
+    166.9,
+    623.6,
+    279.9,
+    637.5
+   ],
+   "section_end": 4500
+  },
+  {
+   "heading": "Overview of VSMOD",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1254,
+   "doc_offset": 4500,
+   "heading_end": 4517,
+   "bbox": [
+    166.9,
+    293.8,
+    298.4,
+    307.7
+   ],
+   "section_end": 5346
+  },
+  {
+   "heading": "Centerline Module",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5346,
+   "heading_end": 5363,
+   "bbox": [
+    166.9,
+    101.0,
+    260.4,
+    112.6
+   ],
+   "section_end": 6494
+  },
+  {
+   "heading": "Segmentation Module",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1148,
+   "doc_offset": 6494,
+   "heading_end": 6513,
+   "bbox": [
+    166.9,
+    497.1,
+    278.6,
+    508.7
+   ],
+   "section_end": 7301
+  },
+  {
+   "heading": "Results",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 486,
+   "doc_offset": 7301,
+   "heading_end": 7308,
+   "bbox": [
+    166.9,
+    192.1,
+    210.3,
+    206.0
+   ],
+   "section_end": 7310
+  },
+  {
+   "heading": "Reduction of the annotation time",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 495,
+   "doc_offset": 7310,
+   "heading_end": 7342,
+   "bbox": [
+    166.9,
+    219.8,
+    335.7,
+    231.4
+   ],
+   "section_end": 8933
+  },
+  {
+   "heading": "Plugin usage on different vascular networks",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 2118,
+   "doc_offset": 8933,
+   "heading_end": 8976,
+   "bbox": [
+    166.9,
+    578.4,
+    385.3,
+    590.0
+   ],
+   "section_end": 10474
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 935,
+   "doc_offset": 10474,
+   "heading_end": 10490,
+   "bbox": [
+    166.9,
+    380.0,
+    281.3,
+    393.9
+   ],
+   "section_end": 10837
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1298,
+   "doc_offset": 10837,
+   "heading_end": 10847,
+   "bbox": [
+    166.9,
+    489.9,
+    231.8,
+    503.8
+   ],
+   "section_end": 13643
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3244,
+   "text": "VSMOD: A Vessel Segmentation and MODelization\nplugin for 3D Slicer\nMorgane des Ligneris 1, Gabriel Husak1,2, Azéline Aillet2, Guillaume\nDollé 3, Carole Frindel 1,4, and Odyssée Merveille 1¶\n\n1 Univ Lyon, INSA‐Lyon, Université Claude Bernard Lyon 1, UJM-Saint Etienne, CNRS, Inserm,\nCREATIS UMR 5220, U1294, Lyon, France 2 EPITA Research Laboratory (LRE), Le Kremlin-Bicêtre,\nFrance 3 Université de Reims Champagne-Ardenne, CNRS, LMR UMR 9008, Reims, France 4 IUF,\nInstitut Universitaire de France, Paris, France ¶ Corresponding author\n\nSummary\nThe volumetric annotation of vessels in medical images is a challenging and time-consuming\ntask that typically requires extensive expert manual work. VSMOD is a free, user-friendly\nplugin for 3D Slicer (Fedorov et al., 2012) designed to simplify and streamline the vascular\nannotation process. VSMOD offers a semi-automatic two-step segmentation approach that\ncombines RANSAC-based centerline detection (Yureidini et al., 2012) and a region-growing\napproach with automatic seed selection to accelerate vessel annotation. Users can interactively\ngenerate vessel centerlines by placing two points - one marking the vessel’s starting location,\nand the other indicating its initial direction, thereby defining a branch. Additional branches are\ncreated by tracking a new branch near existing ones. From these centerlines, a vascular tree\ngraph is automatically constructed and can be exported as a NetworkX graph (Hagberg et al.,\n2008), facilitating efficient data storage and external manipulation. Finally, a region-growing\nsegmentation is applied using seeds automatically derived from the centerlines.\nInitially designed for pulmonary artery annotation, VSMOD’s methodology is adaptable to\nvarious vascular structures across different organs (e.g., brain, liver). This plugin significantly\nreduces the time required to obtain complete volumetric vessel segmentation. Moreover, it\ngenerates fully connected vascular trees with precise topology, which is nearly impossible to\nachieve with conventional annotation tools.\nVSMOD enables users to create accurate and topologically consistent vascular network annotations, facilitating large-scale supervised machine-learning dataset generation for vascular\nsegmentation. Future developments will focus on improving the segmentation step using deep\nlearning-based approaches and further assessing the framework’s generalizability across diverse\nvascular segmentation tasks.\n\nStatement of need\nAccurate annotation of vascular networks in medical imaging remains a critical challenge and is\nessential to develop accurate deep learning-based segmentation models. Current segmentation\nmodels still struggle with preserving the connectivity of complex vascular networks (Carneiro-\nEsteves et al., 2025; Keshwani et al., 2020; Rougé et al., 2024), which is crucial for downstream\ntasks such as flow dynamic simulations. Improving the quality and precision of annotated\ndatasets is crucial for training more effective models. However, traditional manual annotation\nmethods are extremely time-consuming and subject to inter-observer variability, creating\nimportant concept shifts in the annotation, ultimately leading to lower model performance\n(Rougé et al., 2025).",
+   "margin_text": "DOI: 10.21105/joss.08563\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: David Stansby\nReviewers:\n• @dstansby\n• @OllyK\n\nSubmitted: 17 April 2025\nPublished: 10 October 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3246,
+   "char_end": 5344,
+   "text": "Existing vessel annotation tools have notable limitations. Traditional paint and brush tools\nin image analysis software such as 3D Slicer1 (Pinter et al., 2019) or ImageJ2 required sliceby-slice pixel-level annotation, making the process extremely laborious and often resulting\nin disconnected segmentations. Tubular shape prior tools have been proposed, such as the\nDraw Tube tool from the SlicerSegmentEditorExtraEffects extension3. However, this method\nrequires manually drawing each vessel separately, and its fixed tubular shape is poorly suited\nfor real vessels, which exhibit tortuosity and variable radii. Additionally, constructing a fully\nconnected vascular tree remains particularly challenging.\nRecently, Lamy et al. proposed the RVXLiverSegmentation plugin (Lamy et al., 2022) for\n3D Slicer to segment vascular networks of the liver. This tool enables fast and accurate\nvascular segmentation by requiring users to place predetermined points at branching nodes.\nHowever, it is designed specifically for the vasculature of the liver and is not applicable to\nother organs. VSMOD is designed to overcome these limitations by providing a user-friendly\nplugin for efficiently generating accurate and topologically correct vascular segmentations.\n\nOverview of VSMOD\n\nVSMOD integrates two complementary modules (cf. Fig. 1). First, the centerline module\nuses a RANSAC centerline-tracking algorithm to create a graph model of the vascular network,\nensuring that parent-child relationships between vessels are preserved, and providing precise\ngeometry and radius estimation. Then, the segmentation module automatically generates\nseeds to initialize a region-growing segmentation, yielding a completely connected vascular\nsegmentation.\n\nFigure 1: Example of the annotation process on pulmonary arteries. From left to right: a) Centerlines\n\ndetected using the RANSAC-based algorithm. b) 3D visualization of automatically placed seeds for\nregion-growing. c) The final vessel segmentation.\n\n1https://www.slicer.org/\n2https://imagej.net/ij/\n3https://github.com/lassoan/SlicerSegmentEditorExtraEffects",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5346,
+   "char_end": 6813,
+   "text": "Centerline Module\n\nFigure 2: Example of the centerline module interface. Green dots represent user-selected points, while\nblue and pink lines indicate centerlines detected by the RANSAC algorithm. The bottom-left panel\ndisplays the vascular graph, where the b1 branch splits into b2 and b3.\n\nThe first module of VSMOD extracts vessel centerlines (cf. Fig. 2). Users begin by placing\nstarting and directional points to define the initial vessel path. The RANSAC algorithm\n(Yureidini et al., 2012) then tracks the vessel centerline automatically. To annotate additional\nvessels, users select two new points near an existing centerline, and the algorithm connects the\nnew branch to the previously identified centerlines. An estimate of the first vessel diameter is\nthe only required parameter when launching the algorithm for the first time.\nAdditionally, this module enables users to export and load a vascular network as a NetworkX\ngraph (Hagberg et al., 2008) in JSON format. This feature allows for pausing and resuming\nthe annotation process while preserving the vessel hierarchy and structural relationships for\nfurther computational analysis.\n\nSegmentation Module\n\nFigure 3: Example of the segmentation module interface with automatically generated seed points on a\n\npatient’s axial view. The automatic seeds are displayed in different colors inside the vessels (pink, purple\nand green) and surrounded by the yellow border to constrain the region-growing process.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6815,
+   "char_end": 9537,
+   "text": "The second module of VSMOD transforms the extracted centerline data into a volumetric\nvessel segmentation (cf. Fig. 3). This process leverages the “Grow from seeds” region growing\nsegmentation tool from 3D Slicer (Zhu et al., 2014). Seed points are automatically generated\nalong the detected centerlines, with seed sizes determined by radius estimations from the\ncenterline module. Background seeds create boundaries to constrain the region-growing process\nwithin vascular structures.\n\nResults\n\nReduction of the annotation time\nIn this section, we compare the time to annotate a complete pulmonary vascular network from\na computed tomography pulmonary angiography (CTPA).\nTen CTPA images were extensively annotated with the VSMOD plugin by an expert who\nreported an average time of 3 hours and 35 minutes per image to annotate the complete\nvascular network (269 vessels on average per image).\nMost of this time was spent in the centerline module, where users manually place vessel\nstart and directional points. Additional time was dedicated to refining seed placement around\nembolized regions, which required extra attention due to their complexity.\nExtensive manual annotation of the vascular network using traditional tools was impractical\ndue to the significant time required. Instead, two experts annotated several individual vessels\nrepresentative of the network’s complexity using the available tools in 3D Slicer. The annotation\nprocess took an average of four minutes and 46 sec per vessel, which would equate to\napproximately 21 hours 22 minutes per image for a complete vascular network. VSMOD\nreduces annotation time by 80% (cf. Table 1).\nBeyond efficiency gains, VSMOD offers additional advantages by automatically generating a\nhierarchical vessel tree, providing centerline data, radius estimations, and graph connectivity\ninformation - critical components for downstream vascular analysis.\n\nTable 1: Comparison of average segmentation times per patient calculated on data with an average of\n269 vessels\n\nAnnotation method\nTime per vessel\nTotal time per patient\nManual\n4m46s\n21h22m52s\nVSMOD\n48s\n3h35m12s\n\nPlugin usage on different vascular networks\nVSMOD is not restricted to the vascular network of a specific organ. Its algorithms are\ngeneric and rely solely on the assumption of vessel geometry - tube-like structures with\ncurvature. Extensive testing was conducted on the pulmonary vascular network, as discussed\nin the previous section. Additionally, the plugin was tested on the brain vascular network using\nmagnetic resonance angiography (MRA). Despite the significant geometric differences between\npulmonary and cerebral vessels, VSMOD was also able to segment these vessels, as illustrated\nin Fig. 4.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9539,
+   "char_end": 12259,
+   "text": "Figure 4: Example of the annotation process on brain vessels. From left to right: a) Centerlines detected\nusing the RANSAC-based algorithm. b) 3D visualization of automatically placed seeds for region-growing.\nc) The final vessel segmentation.\n\nIn conclusion, VSMOD provides a user-friendly framework for generating vascular network\nsegmentation annotations. By automating the most labor-intensive aspects of vascular segmentation, this module significantly reduces manual effort while still allowing users to fine-tune\nthe results as needed.\nFuture work will focus on optimizing RANSAC parameters by introducing anatomy-specific\ndefault settings for different types of vessels. This would minimize the need for manual\nfine-tuning, improving usability and adaptability. Additionally, integrating deep-learning models\ncould further enhance segmentation accuracy and reduce manual intervention, particularly in\nthe segmentation module.\n\nAcknowledgements\nThe vascular graph modeling is inspired by the hierarchical vessel organization proposed in\nRVXLiverSegmentation (Lamy et al., 2022).\nThis work was founded by the French ANR through the PERSEVERE and PreSPIN projects\n(ANR-22-CE45-0018, ANR-20-CE45-0011). This work was also performed within the framework\nof the LABEX PRIMES (ANR-11-LABX-0063).\n\nReferences\n\nCarneiro-Esteves, S., Vacavant, A., & Merveille, O. (2025). Restoring connectivity in vascular\nsegmentations using a learned post-processing model. In C. Chen, Y. Singh, & X. Hu\n(Eds.), Topology- and graph-informed imaging informatics (pp. 55-65). Springer Nature\nSwitzerland. https://doi.org/10.1007/978-3-031-73967-5_6\nFedorov, A., Beichel, R., Kalpathy-Cramer, J., Finet, J., Fillion-Robin, J.-C., Pujol, S.,\nBauer, C., Jennings, D., Fennessy, F., Sonka, M., Buatti, J., Aylward, S., Miller, J.\nV., Pieper, S., & Kikinis, R. (2012). 3D Slicer as an image computing platform for\nthe Quantitative Imaging Network. Magnetic Resonance Imaging, 30(9), 1323-1341.\nhttps://doi.org/10.1016/j.mri.2012.05.001\nHagberg, A. A., Schult, D. A., & Swart, P. J. (2008). Exploring network structure, dynamics,\nand function using NetworkX. Scipy. https://doi.org/10.25080/TCWV9851\nKeshwani, D., Kitamura, Y., Ihara, S., Iizuka, S., & Simo-Serra, E. (2020). TopNet: Topology\npreserving metric learning for vessel tree reconstruction and labelling. In A. L. Martel,\nP. Abolmaesumi, D. Stoyanov, D. Mateus, M. A. Zuluaga, S. K. Zhou, D. Racoceanu,\n& L. Joskowicz (Eds.), Medical image computing and computer assisted intervention -\nMICCAI 2020 (pp. 14-23). Springer International Publishing. https://doi.org/10.1007/\n978-3-030-59725-2_2\nLamy, J., Pelletier, T., Lienemann, G., Magnin, B., Kerautret, B., Passat, N., Finet, J., &",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12261,
+   "char_end": 13643,
+   "text": "Vacavant, A. (2022). The 3D Slicer RVXLiverSegmentation plug-in for interactive liver\nanatomy reconstruction from medical images. Journal of Open Source Software, 7(73),\n3920. https://doi.org/10.21105/joss.03920\nPinter, C., Lasso, A., & Fichtinger, G. (2019). Polymorph segmentation representation for\nmedical image computing. Computer Methods and Programs in Biomedicine, 171, 19-26.\nhttps://doi.org/10.1016/j.cmpb.2019.02.011\nRougé, P., Conze, P.-H., Passat, N., & Merveille, O. (2025). Guidelines for cerebrovascular\nsegmentation: Managing imperfect annotations in the context of semi-supervised learning.\nComputerized Medical Imaging and Graphics, 119, 102474. https://doi.org/10.1016/j.\ncompmedimag.2024.102474\nRougé, P., Passat, N., & Merveille, O. (2024). Topology aware multitask cascaded U-Net for\ncerebrovascular segmentation. PLOS ONE, 19(12), 1-20. https://doi.org/10.1371/journal.\npone.0311439\nYureidini, A., Kerrien, E., & Cotin, S. (2012). Robust RANSAC-based blood vessel segmentation. Medical Imaging 2012: Image Processing, 8314, 474-481. https://doi.org/10.1117/\n12.911670\nZhu, L., Kolesov, I., Gao, Y., Kikinis, R., & Tannenbaum, A. (2014). An effective interactive\nmedical image segmentation method using fast GrowCut. International Conference on\nMedical Image Computing and Computer Assisted Intervention (MICCAI), Interactive\nMedical Image Computing Workshop.",
+   "margin_text": ""
+  }
+ ]
+}

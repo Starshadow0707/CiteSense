@@ -1,0 +1,81 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P022",
+ "doi": "10.21105/joss.02181",
+ "title": "ldaPrototype: A method in R to get a Prototype of multiple Latent Dirichlet Allocations",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.02181.pdf",
+ "pdf_sha256": "b03dc1ee05fe496ae5ec27da47aa8fa7a01e872306abd8a19b1e8ec369558aed",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 129,
+   "doc_offset": 129,
+   "heading_end": 136,
+   "bbox": [
+    166.9,
+    255.9,
+    228.2,
+    270.3
+   ],
+   "section_end": 4330
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 848,
+   "doc_offset": 4330,
+   "heading_end": 4340,
+   "bbox": [
+    166.9,
+    242.7,
+    237.6,
+    257.0
+   ],
+   "section_end": 7045
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3480,
+   "text": "ldaPrototype: A method in R to get a Prototype of\nmultiple Latent Dirichlet Allocations\nJonas Rieger1\n\n1 TU Dortmund University\n\nSummary\n\nTopic Modeling (Blei, 2012) is one of the biggest subjects in the field of text data analysis.\nHere, the Latent Dirichlet Allocation (Blei, Ng, & Jordan, 2003) takes a special position. A\nlarge part of scientific text data analyses are based on this model (LDA). The LDA method has\na far-reaching disadvantage. Random initialization and conditional reassignments within the\niterative process of the Gibbs sampler (Griffiths & Steyvers, 2004) can result in fundamentally\ndifferent models when executed several times on the same data and with identical parameter\nsets. This fact greatly limits the scientific reproducibility.\nUp to now, the so-called eye-balling method has been used in practice to select suitable\nresults. From a set of models, subjective decisions are made to select the model that seems\nto fit the data best or, in the worst case, the result that best supports one’s hypothesis\nis chosen. The latter contradicts basically good scientific practice. A different method of\nobjective and automated selection has also become established. A model from a set of LDAs\ncan be determined optimizing the log-likelihood using the perplexity on held-out data. The R\n(R Core Team, 2020) package topicmodels (Grün & Hornik, 2011) provides a workflow for\nthis procedure. As an extension, Nguyen, Boyd-Graber, & Resnik (2014) proposed to average\ndifferent iterations of the Gibbs sampling procedure to achieve an increase of perplexity. The\naveraging technique has the weakness, that the user does not get token specific assignments\nto topics, but only averaged topic counts or proportions per text. In addition, Chang, Boyd-\nGraber, Gerrish, Wang, & Blei (2009) were able to show that selection mechanisms aiming\nfor optimizing likelihood-based measures do not correspond to the human perception of a\nwell-adapted model of text data. Instead, the authors propose a so-called intruder procedure\nbased on human codings. The corresponding methodology is implemented in the package\ntosca (Koppers, Rieger, Boczek, & von Nordheim, 2019).\nThe R package ldaPrototype on the other hand determines a prototypical LDA by automated\nselection from a set of LDAs. The method improves reliability of findings drawn from LDA\nresults (Rieger, Koppers, Jentsch, & Rahnenführer, 2020), which is achieved following a typical\nstatistical approach. For a given combination of parameters, a number of models is calculated\n(usually about 100), from which that LDA is determined that is most similar to all other LDAs\nfrom a set of models. For this purpose pairwise model similarities are calculated using the\nS-CLOP measure (Similarity of Multiple Sets by Clustering with Local Pruning), which can be\ndetermined by a clustering procedure of the individual topic units based on topic similarities of\nthe two LDA results considered. The package offers visualization possibilities for comparisons\nof LDA models based on the clustering of the associated topics. Furthermore, the package\nsupports the repetition of the modeling procedure of the LDA by a simple calculation of the\nrepeated LDA runs.\nIn addition to the possibility of local parallel computation by connecting to the package\nparallelMap (Bischl & Lang, 2019), there is the possibility to calculate using batch systems\non high performance computing (HPC) clusters by integrating helpful functions from the",
+   "margin_text": "DOI: 10.21105/joss.02181\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Karthik Ram\nReviewers:\n• @tommyjones\n• @bstewart\n\nSubmitted: 10 March 2020\nPublished: 16 July 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3482,
+   "char_end": 6871,
+   "text": "package batchtools (Lang, Bischl, & Surmann, 2017). This is especially helpful if the text\ncorpora contains several hundred of thousands articles and the sequential calculation of 100 or\nmore LDA runs would extend over several days. The modeling of single LDA runs is done with\nthe help of the computation time optimized R package lda (Chang, 2015), which implements\nthe calculation in C++ code. In general, the package ldaPrototype is based on S3 objects\nand thus extends the packages lda and tosca by user-friendly display and processing options.\nOther R packages for estimating LDA are topicmodels and mallet (Mimno, 2013), whereas\nstm (Roberts, Stewart, & Tingley, 2019) offers a powerful framework for Structural Topic\nModels and quanteda (Benoit et al., 2018) is a popular framework for preprocessing and\nquantitative analysis of text data.\n\nReferences\n\nBenoit, K., Watanabe, K., Wang, H., Nulty, P., Obeng, A., Müller, S., & Matsuo, A. (2018).\nquanteda: An R package for the quantitative analysis of textual data. Journal of Open\nSource Software, 3(30), 774. doi:10.21105/joss.00774\nBischl, B., & Lang, M. (2019). parallelMap: Unified Interface to Parallelization Back-Ends.\nRetrieved from https://CRAN.R-project.org/package=parallelMap\nBlei, D. M. (2012). Probabilistic Topic Models. Communications of the ACM, 55(4), 77-84.\ndoi:10.1145/2133806.2133826\nBlei, D. M., Ng, A. Y., & Jordan, M. I. (2003). Latent Dirichlet Allocation. Journal of\nMachine Learning Research, 3, 993-1022. doi:10.1162/jmlr.2003.3.4-5.993\nChang, J. (2015). lda: Collapsed Gibbs Sampling Methods for Topic Models. Retrieved from\nhttps://CRAN.R-project.org/package=lda\nChang, J., Boyd-Graber, J., Gerrish, S., Wang, C., & Blei, D. M. (2009). Reading Tea Leaves:\nHow Humans Interpret Topic Models. In Proceedings of the 22nd international conference\non neural information processing systems, NIPS (pp. 288-296). Red Hook, NY, USA:\nCurran Associates Inc. ISBN: 9781615679119\nGriffiths, T. L., & Steyvers, M. (2004). Finding scientific topics. Proceedings of the National\nAcademy of Sciences, 101(suppl 1), 5228-5235. doi:10.1073/pnas.0307752101\nGrün, B., & Hornik, K. (2011). topicmodels: An R Package for Fitting Topic Models. Journal\nof Statistical Software, 40(13), 1-30. doi:10.18637/jss.v040.i13\nKoppers, L., Rieger, J., Boczek, K., & von Nordheim, G. (2019). tosca: Tools for Statistical\nContent Analysis. doi:10.5281/zenodo.3591068\nLang, M., Bischl, B., & Surmann, D. (2017). batchtools: Tools for R to work on batch\nsystems. The Journal of Open Source Software, (10). doi:10.21105/joss.00135\nMimno, D. (2013). mallet: A wrapper around the Java machine learning tool MALLET.\nRetrieved from https://CRAN.R-project.org/package=mallet\nNguyen, V.-A., Boyd-Graber, J., & Resnik, P. (2014). Sometimes Average is Best: The\nImportance of Averaging for Prediction using MCMC Inference in Topic Modeling. In\nProceedings of the 2014 EMNLP-Conference (pp. 1752-1757). ACL. doi:10.3115/v1/\nD14-1182\nR Core Team. (2020). R: A Language and Environment for Statistical Computing. Vienna,\nAustria: R Foundation for Statistical Computing. Retrieved from https://www.R-project.\norg/\nRieger, J., Koppers, L., Jentsch, C., & Rahnenführer, J. (2020). Improving Reliability of Latent\nDirichlet Allocation by Assessing Its Stability Using Clustering Techniques on Replicated\nRuns. Retrieved from https://arxiv.org/abs/2003.04980",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6873,
+   "char_end": 7045,
+   "text": "Roberts, M. E., Stewart, B. M., & Tingley, D. (2019). stm: An R Package for Structural\nTopic Models. Journal of Statistical Software, 91(2), 1-40. doi:10.18637/jss.v091.i02",
+   "margin_text": ""
+  }
+ ]
+}

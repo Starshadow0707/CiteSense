@@ -1,0 +1,151 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P166",
+ "doi": "10.21105/joss.06171",
+ "title": "\\Phi_\\textrm{ML}: Intuitive Scientific Computing with Dimension Types for Jax, PyTorch, TensorFlow & NumPy",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.06171.pdf",
+ "pdf_sha256": "72d3f304d60ac93b3d5c6e290f9a080f50db6a3db48e664505d483f22519c3bf",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 225,
+   "doc_offset": 225,
+   "heading_end": 232,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 710
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 710,
+   "doc_offset": 710,
+   "heading_end": 727,
+   "bbox": [
+    166.9,
+    373.6,
+    279.9,
+    387.5
+   ],
+   "section_end": 6996
+  },
+  {
+   "heading": "Research Projects",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6996,
+   "heading_end": 7013,
+   "bbox": [
+    166.9,
+    102.0,
+    275.0,
+    115.9
+   ],
+   "section_end": 8449
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1453,
+   "doc_offset": 8449,
+   "heading_end": 8465,
+   "bbox": [
+    166.9,
+    355.9,
+    281.3,
+    369.8
+   ],
+   "section_end": 8634
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1638,
+   "doc_offset": 8634,
+   "heading_end": 8644,
+   "bbox": [
+    166.9,
+    424.1,
+    231.8,
+    438.0
+   ],
+   "section_end": 16714
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2929,
+   "text": "Φ ML : Intuitive Scientific Computing with Dimension\nTypes for Jax, PyTorch, TensorFlow & NumPy\nPhilipp Holl 1 and Nils Thuerey 1\n\n1 School of Computation, Information and Technology, Technical University of Munich, Germany\n\nSummary\nΦ ML is a math and neural network library designed for science applications. It enables users to\nquickly evaluate many network architectures on their data sets, perform (sparse) linear and\nnon-linear optimization, and write differentiable simulations that scale to n dimensions. Φ ML\nis compatible with Jax, PyTorch, TensorFlow and NumPy, and user code can be executed on\nall of these backends. The project is hosted at https://github.com/tum-pbs/PhiML under the\nMIT license.\n\nStatement of need\n\nMachine learning (ML) has become an essential tool for scientific research. In recent years,\nML has been used to make significant advances in a wide range of scientific fields, including\nchemistry (Butler et al., 2018), materials science (Wei et al., 2019), weather and climate\nprediction (Bochenek & Ustrnul, 2022; Rolnick et al., 2022), computational fluid dynamics\n(Brunton et al., 2020), drug discovery (Jumper et al., 2021; Vamathevan et al., 2019),\nastrophysics (De La Calleja & Fuentes, 2004; Ntampaka et al., 2015; Petroff et al., 2020),\ngeology (Rodriguez-Galiano et al., 2015), and many more. The use of ML for scientific\napplications is still in its early stages, but it has the potential to revolutionize the way that\nscience is done. ML can help researchers to make new discoveries and insights that were\npreviously impossible.\nThe availability of domain knowledge sets science applications apart from other ML fields like\ncomputer vision or language modelling. Domain knowledge often allows for explicit modelling\nof known dynamics by simulating them with handwritten algorithms, which has been shown to\nimprove results when training ML models (Raissi et al., 2019; Um et al., 2020). Implementing\ndifferentiable simulations into ML frameworks requires different functions and concepts than\nclassical ML tasks. The major differences are:\n• Data typically represent objects or signals that exist in space and time. Data dimensions\nare interpretable, e.g. vector components, time series, n-dimensional lattices.\n• Information transfer is usually local, resulting in sparsity in the dependency matrix\nbetween objects (particles, elements or cells).\n• A high numerical accuracy is desirable for some operations, often requiring 64-bit and\n32-bit floating point calculations.\nHowever, current machine learning frameworks have been designed for the core ML tasks which\nreflects in their priorities and design choices. This can result in overly verbose code when\nimplementing scientific applications and may require implementing custom operators, since\nmany common functions like sparse-sparse matrix multiplication, periodic padding or sparse\nlinear solvers are not available in all libraries.",
+   "margin_text": "DOI: 10.21105/joss.06171\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Marcel Stimberg\nReviewers:\n• @wandeln\n• @chaoming0625\n• @gauravbokil8\n\nSubmitted: 11 August 2023\nPublished: 01 March 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2931,
+   "char_end": 6994,
+   "text": "Φ ML is a scientific computing library based on Python 3 (Van Rossum & Drake, 2009) targeting\nscientific applications that use machine learning methods. Its main goals are:\n• Reusability. Code based on Φ ML should be able to run in many settings without\nmodification. It should be agnostic towards the dimensionality of simulated systems and\nthe employed discretization. All code should be trivially vectorizable.\n• Compatibility. Users should be free to choose whatever ML or third-party library they\ndesire without modifying their simulation code. Φ ML should support Linux, Windows\nand Mac.\n• Usability. Φ ML should be easy to learn and use, matching existing APIs where possible.\nIt should encourage users to write concise and expressive code.\n• Maintainability. All high-level source code of Φ ML should be easy to understand.\nContinuous testing should be used to ensure that future updates do not break existing\ncode.\n• Performance. Φ ML should be able to make use of hardware accelerators, such as GPUs\nand TPUs, where possible. During development, we prioritize rapid code iterations over\nexecution speed but the completed code should run as fast as if written directly against\nthe chosen ML library.\nIn the following, we explain the architecture and major features that help Φ Flow reach these\ngoals. Φ ML consists of a high-level NumPy-like API geared towards writing easy-to-read and\nscalable simulation code, as well as a neural network API designed to allow users to quickly\niterate over many network architectures and hyperparameter settings. Similar to eagerpy\n(Rauber et al., 2020), Φ ML integrates with Jax (Bradbury et al., 2018), PyTorch (Paszke et\nal., 2019), TensorFlow (Abadi et al., 2016) and NumPy (Harris et al., 2020) and provides a\ncustom Tensor class. However, Φ ML adds additional functionality.\n• Dimension names. Tensor dimensions are always referenced by their user-defined name,\nnot their index. We support the syntax tensor.dim for operations like indexing or\nunstacking to make using dimension names as simple as possible.\n• Automatic reshaping. Φ ML automatically transposes tensors and inserts singleton\ndimensions to match arguments. Consequently, user code is agnostic to the dimension\norder by default.\n• Element names. Slices or items along dimensions can be named as well, e.g. allowing\nusers to specify that a dimension lists the values (x,y,z) or (r,g,b). These names can\nbe used in slicing, gathering and scattering operations.\n• Dimension types. Tensor dimensions are grouped into five different types: batch, spatial,\ninstance, channel, and dual. This allows tensor-related functions to automatically select\ndimensions to operate on, without requiring the user to specify individual dimensions.\n• Non-uniform tensors. Stacking tensors with different dimension sizes yields non-uniform\ntensors. Φ ML keeps track of the resulting shape, allowing users to operate on non-uniform\ntensors the same way as uniform ones.\n• Floating-point precision by context. All tensor operations determine the desired floating\npoint precision from the operation context, not the data types of its inputs. This is\nmuch simpler and more predictable than the systems used by other libraries.\n• Lazy stacking. New memory is only allocated once stacked data is required as a block.\nConsequently, functions can unstack the components, operate on them individually, and\nrestack them, without worrying about unnecessary memory allocations.\n• Sparse matrices from linear functions. Φ ML can transform linear functions into their corresponding sparse matrix representation. This makes solving linear systems of equations\nmore performant and enables computation of preconditioners.\n• Compute device from Inputs. Tensor operations execute on the device on which the\ntensors reside. This prevents unintentional copies and transfers, as users have to explicitly\ndeclare them.\n• Custom CUDA Operatorions. Φ ML provides custom CUDA kernels for specific operations\nthat could bottleneck simulations, such as grid sampling for TensorFlow or linear solves.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6996,
+   "char_end": 10072,
+   "text": "Research Projects\nΦ ML has been in development since 2019 as part of the PhiFlow (Φ Flow ) project where\nit originated as a unified API for TensorFlow and NumPy, used to run differentiable fluid\nsimulations. Φ Flow includes geometry, physics, and visualization modules, all of which use the\nmath API of Φ ML to benefit from its reusability, compatibility, and performance.\nIt was first used to show that differentiable PDE simulations can be used to train neural\nnetworks that steer the dynamics towards desired outcomes (Holl et al., 2019). Differentiable\nPDEs, implemented against Φ ML ’s API, were later shown to benefit learning corrections for\nlow-resolution or incomplete physics models (Um et al., 2020). These findings were summarized\nand formalized in Thuerey et al. (2022), along with many additional examples.\nThe library was also used in network optimization publications, such as showing that inverted\nsimulations can be used to train networks (Holl et al., 2022) and that gradient inversion\nbenefits learning the solutions to inverse problems (Schnell et al., 2021).\nSimulations powered by Φ ML have since been used in open data sets (Gupta & Brandstetter,\n2022; Takamoto et al., 2022) and in publications from various research groups (Brandstetter\net al., 2021, 2023; Li et al., 2023; Parekh et al., 1993; Ramos et al., 2022; Sengar et al., 2021;\nWandel et al., 2020, 2021; P. Wang, 2023; R. Wang et al., 2022a, 2022b; Wu et al., 2022).\n\nAcknowledgements\nWe would like to thank Robin Greif, Kartik Bali, Elias Djossou and Brener Ramos for their\ncontributions, as well as everyone who contributed to the project on GitHub.\n\nReferences\nAbadi, M., Barham, P., Chen, J., Chen, Z., Davis, A., Dean, J., Devin, M., Ghemawat, S.,\nIrving, G., Isard, M., & others. (2016). Tensorflow: A system for large-scale machine\nlearning. 12th USENIX Symposium on Operating Systems Design and Implementation\n(OSDI 16), 265-283.\nBochenek, B., & Ustrnul, Z. (2022). Machine learning in weather prediction and climate\nanalyses-applications and perspectives. Atmosphere, 13(2), 180. https://doi.org/10.\n3390/atmos13020180\nBradbury, J., Frostig, R., Hawkins, P., Johnson, M. J., Leary, C., Maclaurin, D., Necula, G.,\nPaszke, A., VanderPlas, J., Wanderman-Milne, S., & Zhang, Q. (2018). JAX: Composable\ntransformations of Python+NumPy programs (Version 0.2.5). http://github.com/google/\njax\nBrandstetter, J., Berg, R. van den, Welling, M., & Gupta, J. K. (2023). Clifford neural layers\nfor PDE modeling. arXiv. https://arxiv.org/abs/2209.04934\nBrandstetter, J., Worrall, D. E., & Welling, M. (2021). Message passing neural PDE solvers.\nInternational Conference on Learning Representations.\nBrunton, S. L., Noack, B. R., & Koumoutsakos, P. (2020). Machine learning for fluid\nmechanics. Annual Review of Fluid Mechanics, 52, 477-508. https://doi.org/10.1146/\nannurev-fluid-010719-060214\nButler, K. T., Davies, D. W., Cartwright, H., Isayev, O., & Walsh, A. (2018). Machine learning\nfor molecular and materials science. Nature, 559(7715), 547-555. https://doi.org/10.\n1038/s41586-018-0337-2",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10074,
+   "char_end": 13659,
+   "text": "De La Calleja, J., & Fuentes, O. (2004). Machine learning and image analysis for morphological\ngalaxy classification. Monthly Notices of the Royal Astronomical Society, 349(1), 87-93.\nhttps://doi.org/10.1111/j.1365-2966.2004.07442.x\nGupta, J. K., & Brandstetter, J. (2022). Towards multi-spatiotemporal-scale generalized PDE\nmodeling. arXiv. https://arxiv.org/abs/2209.15616\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau, D.,\nWieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Río, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nHoll, P., Koltun, V., & Thuerey, N. (2022). Scale-invariant learning by physics inversion.\nAdvances in Neural Information Processing Systems, 35, 5390-5403.\nHoll, P., Thuerey, N., & Koltun, V. (2019). Learning to control PDEs with differentiable\nphysics. International Conference on Learning Representations.\nJumper, J., Evans, R., Pritzel, A., Green, T., Figurnov, M., Ronneberger, O., Tunyasuvunakool,\nK., Bates, R., Žıd́ ek, A., Potapenko, A., & others. (2021). Highly accurate protein\nstructure prediction with AlphaFold. Nature, 596(7873), 583-589. https://doi.org/10.\n1038/s41586-021-03819-2\nLi, Z., Patil, S., Shu, D., & Farimani, A. B. (2023). Latent neural PDE solver for timedependent systems. NeurIPS 2023 AI for Science Workshop.\nNtampaka, M., Trac, H., Sutherland, D. J., Battaglia, N., Póczos, B., & Schneider, J. (2015).\nA machine learning approach for dynamical mass measurements of galaxy clusters. The\nAstrophysical Journal, 803(2), 50. https://doi.org/10.1088/0004-637X/803/2/50\nParekh, N., Zou, A., Jungling, I., Endlich, K., Sadowski, J., & Steinhausen, M. (1993). Sex\ndifferences in control of renal outer medullary circulation in rats: Role of prostaglandins.\nAmerican Journal of Physiology-Renal Physiology, 264(4), F629-F636. https://doi.org/10.\n1152/ajprenal.1993.264.4.F629\nPaszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin,\nZ., Gimelshein, N., Antiga, L., & others. (2019). Pytorch: An imperative style, highperformance deep learning library. Advances in Neural Information Processing Systems,\n32.\nPetroff, M. A., Addison, G. E., Bennett, C. L., & Weiland, J. L. (2020). Full-sky cosmic\nmicrowave background foreground cleaning using machine learning. The Astrophysical\nJournal, 903(2), 104. https://doi.org/10.3847/1538-4357/abb9a7\nRaissi, M., Perdikaris, P., & Karniadakis, G. E. (2019). Physics-informed neural networks:\nA deep learning framework for solving forward and inverse problems involving nonlinear\npartial differential equations. Journal of Computational Physics, 378, 686-707. https:\n//doi.org/10.1016/j.jcp.2018.10.045\nRamos, B., Trost, F., & Thuerey, N. (2022). Control of two-way coupled fluid systems with\ndifferentiable solvers. ICLR 2022 Workshop on Generalizable Policy Learning in Physical\nWorld. https://doi.org/10.48550/arXiv.2206.00342\nRauber, J., Bethge, M., & Brendel, W. (2020). EagerPy: Writing code that works natively\nwith PyTorch, TensorFlow, JAX, and NumPy. arXiv. https://arxiv.org/abs/2008.04175\nRodriguez-Galiano, V., Sanchez-Castillo, M., Chica-Olmo, M., & Chica-Rivas, M. (2015).\nMachine learning predictive models for mineral prospectivity: An evaluation of neural\nnetworks, random forest, regression trees and support vector machines. Ore Geology\nReviews, 71, 804-818. https://doi.org/10.1016/j.oregeorev.2015.01.001",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13661,
+   "char_end": 16714,
+   "text": "Rolnick, D., Donti, P. L., Kaack, L. H., Kochanski, K., Lacoste, A., Sankaran, K., Ross, A.\nS., Milojevic-Dupont, N., Jaques, N., Waldman-Brown, A., & others. (2022). Tackling\nclimate change with machine learning. ACM Computing Surveys (CSUR), 55(2), 1-96.\nSchnell, P., Holl, P., & Thuerey, N. (2021). Half-inverse gradients for physical deep learning.\nInternational Conference on Learning Representations.\nSengar, V., Seemakurthy, K., Gubbi, J., & P, B. (2021). Multi-task learning based approach\nfor surgical video desmoking. Proceedings of the Twelfth Indian Conference on Computer\nVision, Graphics and Image Processing, 1-9. https://doi.org/10.1145/3490035.3490283\nTakamoto, M., Praditia, T., Leiteritz, R., MacKinlay, D., Alesiani, F., Pflüger, D., & Niepert,\nM. (2022). PDEBench: An extensive benchmark for scientific machine learning. Advances\nin Neural Information Processing Systems, 35, 1596-1611.\nThuerey, N., Holl, P., Mueller, M., Schnell, P., Trost, F., & Um, K. (2022). Physics-based\ndeep learning. arXiv. https://arxiv.org/abs/2109.05237\nUm, K., Brand, R., Fei, Y. R., Holl, P., & Thuerey, N. (2020). Solver-in-the-loop: Learning\nfrom differentiable physics to interact with iterative PDE-solvers. Advances in Neural\nInformation Processing Systems, 33, 6111-6122.\nVamathevan, J., Clark, D., Czodrowski, P., Dunham, I., Ferran, E., Lee, G., Li, B., Madabhushi,\nA., Shah, P., Spitzer, M., & others. (2019). Applications of machine learning in drug\ndiscovery and development. Nature Reviews Drug Discovery, 18(6), 463-477. https:\n//doi.org/10.1038/s41573-019-0024-5\nVan Rossum, G., & Drake, F. L. (2009). Python 3 reference manual. CreateSpace.\nISBN: 1441412697\nWandel, N., Weinmann, M., & Klein, R. (2020). Learning incompressible fluid dynamics from\nscratch-towards fast, differentiable fluid models that generalize. International Conference\non Learning Representations.\nWandel, N., Weinmann, M., & Klein, R. (2021). Teaching the incompressible Navier-Stokes\nequations to fast neural surrogate models in three dimensions. Physics of Fluids, 33(4).\nhttps://doi.org/10.1063/5.0047428\nWang, P. (2023). The applications of generative adversarial network in surgical videos. Third\nInternational Conference on Intelligent Computing and Human-Computer Interaction (ICHCI\n2022), 12509, 300-305. https://doi.org/10.1117/12.2656026\nWang, R., Walters, R., & Yu, R. (2022a). Approximately equivariant networks for imperfectly\nsymmetric dynamics. International Conference on Machine Learning, 23078-23091.\nWang, R., Walters, R., & Yu, R. (2022b). Meta-learning dynamics forecasting using task\ninference. Advances in Neural Information Processing Systems, 35, 21640-21653.\nWei, J., Chu, X., Sun, X.-Y., Xu, K., Deng, H.-X., Chen, J., Wei, Z., & Lei, M. (2019). Machine\nlearning in materials science. InfoMat, 1(3), 338-358. https://doi.org/10.1002/inf2.12028\nWu, T., Maruyama, T., & Leskovec, J. (2022). Learning to accelerate partial differential\nequations via latent global evolution. Advances in Neural Information Processing Systems,\n35, 2240-2253.",
+   "margin_text": ""
+  }
+ ]
+}

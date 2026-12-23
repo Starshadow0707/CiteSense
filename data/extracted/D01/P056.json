@@ -1,0 +1,220 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P056",
+ "doi": "10.21105/joss.08964",
+ "title": "Tabbed: A Python package for reading variably structured text files at scale",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.08964.pdf",
+ "pdf_sha256": "3f0f102d11608cbfb1e96de3c0b5da138019d4db2d86df42afbf83630395a99d",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 319,
+   "doc_offset": 319,
+   "heading_end": 326,
+   "bbox": [
+    166.9,
+    279.5,
+    223.2,
+    293.4
+   ],
+   "section_end": 1347
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1347,
+   "doc_offset": 1347,
+   "heading_end": 1364,
+   "bbox": [
+    166.9,
+    455.7,
+    279.9,
+    469.6
+   ],
+   "section_end": 2157
+  },
+  {
+   "heading": "Structural Detection",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2157,
+   "heading_end": 2177,
+   "bbox": [
+    166.9,
+    102.4,
+    253.2,
+    112.0
+   ],
+   "section_end": 2661
+  },
+  {
+   "heading": "Type Casting",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 504,
+   "doc_offset": 2661,
+   "heading_end": 2673,
+   "bbox": [
+    166.9,
+    206.5,
+    222.7,
+    216.1
+   ],
+   "section_end": 2998
+  },
+  {
+   "heading": "Value-based Filtering",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 841,
+   "doc_offset": 2998,
+   "heading_end": 3019,
+   "bbox": [
+    166.9,
+    286.6,
+    255.7,
+    296.3
+   ],
+   "section_end": 3944
+  },
+  {
+   "heading": "Iterative Reading",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1787,
+   "doc_offset": 3944,
+   "heading_end": 3961,
+   "bbox": [
+    166.9,
+    504.3,
+    239.0,
+    514.0
+   ],
+   "section_end": 4306
+  },
+  {
+   "heading": "Comparison",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2149,
+   "doc_offset": 4306,
+   "heading_end": 4316,
+   "bbox": [
+    166.9,
+    588.5,
+    237.2,
+    602.4
+   ],
+   "section_end": 6978
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1966,
+   "doc_offset": 6978,
+   "heading_end": 6988,
+   "bbox": [
+    166.9,
+    654.4,
+    231.6,
+    668.4
+   ],
+   "section_end": 7448
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 7448,
+   "heading_end": 7464,
+   "bbox": [
+    166.9,
+    102.0,
+    281.3,
+    115.9
+   ],
+   "section_end": 7790
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 342,
+   "doc_offset": 7790,
+   "heading_end": 7800,
+   "bbox": [
+    166.9,
+    212.1,
+    231.8,
+    226.0
+   ],
+   "section_end": 8917
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2155,
+   "text": "Tabbed: A Python package for reading variably\nstructured text files at scale\nMatthew S. Caudill 1,2\n\n1 Department of Neuroscience, Baylor College of Medicine, Houston, TX, United States of America 2\nJan and Dan Duncan Neurological Research Institute at Texas Children’s Hospital, Houston, TX, United\nStates of America\n\nSummary\n\nDelimiter separated value (DSV) text files are ubiquitous for representing tabular data. For\nexample, a search of GitHub for comma separated value files, a subset of the DSV format,\nreturns 75 million matches. They are simple to create, easy to share, and can encode a variety\nof data types. Despite their broad use, variability in the formatting and structure of DSV files\nhas hindered attempts to automate their parsing for decades. The clevercsv package (Burg et\nal., 2019) made significant progress on this problem with consistency measures that accurately\ndetect a file’s dialect: delimiter, quote character, and escape character. The structure of a\nDSV file introduces another source of variability. DSVs may contain a metadata section that\noffsets the header and start row. Tabbed uses row length and type consistency measures to\nautomatically detect metadata, header and data sections of a DSV file. Furthermore, tabbed\nprovides a value-based conditional reader for reading these irregular DSV files at scale.\n\nStatement of need\nTo the best of our knowledge, no parser of DSV files exists that can locate the start of the\ndata section irrespective of the presence of metadata and/or a header. Further, we found\nno reader of DSV files that can conditionally read rows from the data section based on a\nrow’s type casted values. We here define a set of desiderata for parsing irregular text files that\noptionally contain metadata, header, and ragged data rows. To motivate this set, we consider\nthe DSV shown in Figure 1.\n\nFigure 1: The first 12 lines of a delimiter separated file named sample.txt with metadata on lines 1-4\n\nand a header on line 7. The metadata contains both semicolon-delimited and undelimited strings. Notice\nthe data section uses a different delimiter than the metadata and contains mixed data types.",
+   "margin_text": "DOI: 10.21105/joss.08964\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Neea Rusch\nReviewers:\n• @jolars\n• @ymahlau\n• @navekshasood\n\nSubmitted: 09 July 2025\nPublished: 11 November 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2157,
+   "char_end": 5010,
+   "text": "Structural Detection\nA header line (line 7 of Figure 1) marks the boundary between the metadata and data sections\nof a file. Detection of this line is critical for correct automated parsing. Tabbed can locate a\nheader line using string inconsistencies or type inconsistencies depending on the data types\nrepresented in the file. Importantly, some irregular DSV files do not have a header. In this case\ntabbed generates a header based on the number of data columns it measures from a sample of\nthe file.\n\nType Casting\nStrings in the data section of the file shown in Figure 1 represent mixed types that need\nto be type casted. Tabbed supports conversion to int, float, complex, time, date and\ndatetime instances. These conversions are graceful, returning strings on failure and logging\nthe conversion problem for post-reading introspection.\n\nValue-based Filtering\nSelectively reading rows from a DSV file based on type casted content is extremely useful for\nselecting subsets of the data. For example, in the sample file of Figure 1, users may want to only\nread data rows where the column named Annotation has a string value of exploring. Tabbed\nsupports both column selection and row filtering with equality, membership, rich comparison,\nregular expression matching, and custom callables. To support an intuitive interface for creating\nthese filters, tabbed uses simple keyword arguments passed to a method called tab of the\nReader class. Below we illustrate the simplicity of constructing these filters for the sample file\nshown in Figure 1.\nfrom tabbed.reading import Reader\n\nwith open('sample.txt', 'r') as infile:\nreader = Reader(infile)\n# Tell the reader to only read these tabbed rows\nreader.tab(Start_Time ='>=2/09/2022 9:37:00', Annotation = 'exploring')\nresult = reader.read()\n\nIterative Reading\nDSV files have no file size limits making it essential that readers support file streaming.\nTabbed’s reader returns an iterator whose per-iteration memory consumption is tunable. For\nspeed, this feature is implemented using a first-in-first-out (FIFO) data structure with O(1)\ntime complexity allowing tabbed to linearly scale to large files.\n\nComparison\n\nTablib (Reitz, 2016), comma (Lumbroso, 2020), pandas (McKinney, 2010; The pandas\ndevelopment team, 2025) and frictionless-py (Karev et al., 2025) are popular alternative\npackages to tabbed. Table 1 compares their respective features. Pandas read_csv and\nFrictionless’ extract functions most closely match the available features in tabbed. Both\nsupport broad type casting and iterative reading of large files. However, both require specifying\nthe header row if metadata is written to the file. This per file specification of the header\nlocation makes batch reading of text files with varying structure difficult. Additionally, neither\npackage stores the skipped metadata section for later use.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5012,
+   "char_end": 7446,
+   "text": "Table 1: Comparison of features for four common open-source software packages for reading DSV files.\nPlus (+) and minus (-) indicates package support or lack of support for each feature respectively.\n\nSoftware\nStructural Detection\nCasting\nValue-based Filtering\nIterative\ntablib\n-\n+\nRow Equality Only\n-\ncomma\n-\nlimited\n-\n-\npandas\n-\n+\nColumns Only\n+\nfrictionless\n-\n+\n+\n+\ntabbed\n+\n+\n+\n+\n\nGiven that pandas read_csv closely matches tabbed’s capabilities, we tested tabbed’s read\nspeeds against pandas in Figure 2. For this test, we selected the python engine in pandas\nrather than the c or pyarrow engines which are an order of magnitude faster but do not\nsupport dialect inference like pandas python engine or tabbed’s Reader class. The speed test\nwas conducted on a DSV file with all floats and a DSV file with floats and datetime instances.\nThe file size in each case was 10 columns by 100,000 rows. The left panel of Figure 2 shows\nthat tabbed is slower on both the float and mixed type files. Nevertheless, users can expect to\nread millions of cells from a DSV file in just a few seconds with tabbed.\n\nFigure 2: Tabbed and pandas read speed comparison. Left: Comparison of number of cells casted per\nsecond between tabbed and pandas for DSV files composed of floats or mixed types. The conversion\nengine for pandas was chosen to be “python”. Right: Tabbed’s read speed as a function of the number\nof filters applied to each row during reading. In both panels black circles and error bars are the mean\nand standard deviation across 30 trials. These comparisons were carried out on a single 2.4 GHz Intel\nCore i5-6300U processor.\n\nTo further understand tabbed’s performance, we tested how row filtering impacts read speeds.\nThe right panel of Figure 2 shows the read speed as a function of the number of filters\napplied to each data row. The left-most point is the baseline with no filters. We measure an\napproximate 2% reduction in speed for each new filter added.\n\nConclusion\nAutomated reading of large irregularly structured DSV files, a format that is broadly used, is\nan open challenge. Tabbed’s four features-structural detection, type casting, value-based\nfiltering, and iterative row reading-work together to automate reading of these files. The\nsimple interface and deeply tested API of these features (see documentation) makes tabbed\naccessible to a broad audience of analysts, researchers, and developers across disciplines.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7448,
+   "char_end": 8917,
+   "text": "Acknowledgements\nWe thank Claudia Singhal for her thoughtful reading of the manuscript and Brad Sheppard for\nuseful discussions about testing tabbed.\nWe are grateful for the support of the Ting Tsung and Wei Fong Chao Foundation and the Jan\nand Dan Duncan Neurological Research Institute at Texas Children’s that generously supports\ntabbed.\n\nReferences\n\nBurg, G. J. J. van den, Nazábal, A., & Sutton, C. (2019). Wrangling messy CSV files by\ndetecting row and type patterns. Data Mining and Knowledge Discovery, 33(6), 1799-1820.\nhttps://doi.org/10.1007/s10618-019-00646-y\nKarev, E., Camilleri, P., Baptista, V., Bere, G., Borruso, A., Desmet, P., Gharti, S., Herrmann,\nA., Kariv, A., Shaw, C., Walsh, P., Winfree, L., Zanella Alvarenga, E., Zedlitz, J.,\nFoundation, O. K., & Petti, S. (2025). Frictionless: Python library for data packages\n(Version v5.18.1). Zenodo. https://doi.org/10.5281/zenodo.15085933\nLumbroso, J. (2020). Comma (Version 0.5.4). GitHub. https://github.com/jlumbroso/comma\nMcKinney, Wes. (2010). Data Structures for Statistical Computing in Python. In Stéfan van\nder Walt & Jarrod Millman (Eds.), Proceedings of the 9th Python in Science Conference\n(pp. 56-61). https://doi.org/10.25080/Majora-92bf1922-00a\nReitz, K. (2016). Tablib: Pythonic tabular datasets (Version 3.8.0). GitHub. https://github.\ncom/jazzband/tablib\nThe pandas development team. (2025). Pandas-dev/pandas: pandas (Version v2.3.2). Zenodo.\nhttps://doi.org/10.5281/zenodo.16918803",
+   "margin_text": ""
+  }
+ ]
+}

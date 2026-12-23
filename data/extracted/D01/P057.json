@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P057",
+ "doi": "10.21105/joss.09283",
+ "title": "chatAI4R: Interactive Artificial Intelligence toolkit for Data Science in R",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.09283.pdf",
+ "pdf_sha256": "a1a1f3840d729ce4fa05bb6f4505b637c1ff2c7cda928e2c3a93e50293e9d12d",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 147,
+   "doc_offset": 147,
+   "heading_end": 154,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 1588
+  },
+  {
+   "heading": "State of the Field",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1588,
+   "doc_offset": 1588,
+   "heading_end": 1606,
+   "bbox": [
+    166.9,
+    499.6,
+    274.8,
+    513.5
+   ],
+   "section_end": 3830
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 745,
+   "doc_offset": 3830,
+   "heading_end": 3847,
+   "bbox": [
+    166.9,
+    234.0,
+    279.9,
+    247.9
+   ],
+   "section_end": 6540
+  },
+  {
+   "heading": "Design",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 431,
+   "doc_offset": 6540,
+   "heading_end": 6546,
+   "bbox": [
+    166.9,
+    411.9,
+    208.1,
+    425.9
+   ],
+   "section_end": 9624
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1184,
+   "doc_offset": 9624,
+   "heading_end": 9634,
+   "bbox": [
+    166.9,
+    311.7,
+    231.8,
+    325.6
+   ],
+   "section_end": 10701
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3083,
+   "text": "chatAI4R: Interactive Artificial Intelligence toolkit for\nData Science in R\nSatoshi Kume 1¶\n1 Bio”Pack”athon, Osaka, Japan ¶ Corresponding author\n\nSummary\n\nLarge Language Models (LLMs) have revolutionized natural language processing (NLP),\ndata mining, and program coding. The chatAI4R package provides a comprehensive toolkit\nfor seamlessly integrating LLMs within R environments. Beyond basic text generation and\nconversation capabilities, it supports text embeddings and delivers sophisticated LLM assistance\nthrough simple function calls, significantly extending R-based data analysis and knowledge\ndiscovery processes. Unlike existing R packages, the chatAI4R package offers unique R package\ndevelopment support features. Rather than functioning as a multi-functional API wrapper,\nit provides comprehensive development automation and AI-assisted data mining capabilities.\nThe package combines command-line and graphical operations, offering flexibility for users\nacross all skill levels. Available on both GitHub and the Comprehensive R Archive Network\n(CRAN), chatAI4R ensures stability, reliability, and broad community accessibility.\nOriginally a development aid for R packages since 2023, chatAI4R has evolved into a dataanalysis companion by adding interpretation, knowledge extraction, and multi-LLM capabilities.\nIt serves R package developers (automating Roxygen2 docs, function generation, code quality)\nand data analysts (statistical interpretation, literature processing, insight extraction) with a\nfour-layer architecture that goes beyond multi-functional API wrappers.\n\nState of the Field\n\nSince GPT-4’s release (OpenAI, 2024), LLMs have rapidly evolved, transforming NLP,\ndata analysis, and programming approaches. While chat-based interfaces offer intuitive\nexperiences, they are insufficient for complex analytical tasks requiring multi-step processing\nand statistical integration. Current AI agents still suffer from response time limitations in their\nspeculative processing, which makes them unsuitable for iterative workflows. Therefore, direct\nprogrammatic access through R becomes essential, leveraging its rich statistical ecosystem\nand creating a need for specialized R packages that provide efficient LLM integration for data\nscience applications.\nThe R ecosystem now includes several LLM-focused packages with distinct approaches.\nFor comprehensive LLM integration, ellmer (Wickham et al., 2025) provides wide provider\nsupport with advanced features including streaming outputs, tool calling, and structured data\nextraction. Basic API access is offered by packages like openai (comprehensive but now\narchived) (Rudnytskyi, 2024) and gptr (Gu, 2024), which provides a simple interface through\nits get_response() function for straightforward ChatGPT interactions.\nFor local LLM deployment, both ollamar (Lin & Safi, 2025) and rollama (Gruber & Weber,\n2024) facilitate integration with Ollama, an open-source framework for running local LLMs,\nenabling private and reproducible model execution focused on text annotation and document\nembedding capabilities.",
+   "margin_text": "DOI: 10.21105/joss.09283\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Chris Vernon\nReviewers:\n• @tzuV\n• @khoa-yelo\n\nSubmitted: 02 July 2025\nPublished: 27 March 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3085,
+   "char_end": 6107,
+   "text": "Development-focused packages include chatgpt (Rodriguez, 2023) and gptstudio (Nivard et al.,\n2024), both providing RStudio addins for coding assistance. While chatgpt focuses specifically\non OpenAI integration with features like code commenting, auto-completion, and Roxygen2\ndocumentation generation, gptstudio (Nivard et al., 2024) offers broader provider support\nthrough a unified interface.\nWhile these existing tools provide valuable functionality, they primarily serve as API wrappers\nor development assistants, leaving significant gaps in comprehensive R-specific package\ndevelopment support and integrated data analysis workflows. These limitations create an\nopportunity for a more comprehensive solution that chatAI4R aims to address.\n\nStatement of need\nWhile existing R packages provide basic LLM functionality, critical gaps remain in comprehensive\nR-specific package development support and integrated data analysis workflows. Current tools\nserve as general-purpose API wrappers without addressing complex analytical needs.\nchatAI4R addresses these limitations through its unique multi-layered conceptual architecture,\nproviding a comprehensive ecosystem for LLM integration specifically designed for R users. The\npackage supports nine LLM API platforms through unified interfaces, including OpenAI GPT\nmodels and Google Gemini, and provides innovative access to 18 models simultaneously via\nio.net’s Intelligence API (https://io.net/, as of 14-JAN-2026), a cloud platform that provides\ndistributed GPU computing resources, enabling access to state-of-the-art open-source models\nsuch as gpt-oss-120b, DeepSeek-R1, Qwen3, and Llama-4.\nThe package’s core innovation lies in R-specific package development automation. Beyond basic\ntext generation, chatAI4R offers automated R code generation through createRfunction(),\nintelligent comment addition via addCommentCode(), automatic Roxygen2 documentation\n(R’s standard documentation format) with addRoxygenDescription(), and comprehensive\npackage architecture planning through designPackage(), which assists in proposing the overall\ndesign and architecture of an R package. These capabilities transform LLMs into powerful\ndevelopment assistants tailored for R programming workflows.\nA distinctive feature is the multi-agent discussion system (discussion_flow_v1()), where\nthree specialized AI agents-the Beginner Bot, the Expert Bot, and the Peer Reviewer\nBot-collaborate through Socratic dialogue (an iterative question-and-answer methodology).\nThis approach enables iterative solution refinement with human intervention at critical decision\npoints, addressing the single-shot interaction limitations present in existing tools.\nThe chatAI4R package excels in data analysis interpretation through the interpretResult()\nfunction, providing specialized interpretation for multiple analysis types including PCA and\nregression. This feature bridges the gap between statistical output and scientific interpretation,\na capability that is absent in current R-LLM packages.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6109,
+   "char_end": 8438,
+   "text": "Figure 1: Four-layered conceptual framework of the chatAI4R package, showing the hierarchical structure\nfrom core functions to specialized applications\n\nThe package maintains production-level reliability through CRAN distribution, ensuring multiplatform compatibility and rigorous testing. Its open-source nature under the Artistic License\n2.0 promotes community contribution while maintaining professional development practices.\n\nDesign\nThe chatAI4R package implements a four-layered application architectural design that provides\nprogressive functionality. This modular approach ensures accessibility for all users.\nThe Core Functions (Layer 1) establish unified API interfaces for multiple LLM platforms.\nThe chat4R(), chat4R_history(), gemini4R(), multiLLMviaionet(), and related functions\nprovide standardized access patterns while handling authentication, rate limiting, and error\nmanagement.\nThe Advanced Functions (2nd Layered Functions, Usage/Task) enable execution of simple\nLLM tasks through intelligent prompt engineering. Functions such as conversation4R(),\nrevisedText(), enrichTextContent(), TextSummary(), and multiLLMviaionet() provide\nchat memory management, translation, proofreading, and text processing capabilities.\nThe Workflow Functions (3rd Layered Functions, Workflow) focus on supporting R\npackage development.\nThe createSpecifications4R(), convertRscript2Function(),\naddRoxygenDescription(),\nand convertScientificLiterature()\nfunctions provide\ncomprehensive development automation, transforming LLMs into powerful assistants tailored\nfor R programming workflows.\nThe Integration Functions (4th Layered Functions, Expertise) provide data mining and advanced\nanalysis capabilities, while also providing connectivity with R ecosystem tools and development\nworkflows. The interpretResult() function employs specialized templates for 13 analysis\ntypes, automatically generating domain-appropriate interpretations. The extractKeywords()\nextracts keywords from text, vision4R() enables image analysis via Vision API, and the multiagent discussion system (discussion_flow_v1(), discussion_flow_v2()) employs role-based\nprompt engineering where each agent maintains distinct personas, enabling iterative solution\nrefinement.\nThe package supports integration with six API platforms: OpenAI, Google Gemini, DeepL",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8440,
+   "char_end": 10701,
+   "text": "translation, Replicate, Dify, and IO.net Intelligence API. This comprehensive API connectivity\nensures flexibility in model selection and deployment scenarios. The package also facilitates\nthe deployment of R-based web APIs by combining chatAI4R with the plumber package,\nallowing users to implement LLM-powered backend processing embedded in external platforms.\nAdditionally, it supports GUI-based interactions, ensuring accessibility for users who prefer\ngraphical interfaces over command-line operations.\nThe package employs defensive programming with comprehensive error handling, input\nvalidation, and graceful degradation when API services are unavailable. Package reliability\nis ensured through automated testing. Furthermore, to address the challenge of frequent\nAPI changes across these platforms, chatAI4R employs a sustainable maintenance strategy\ncombining user contributions with high-frequency, LLM-assisted autonomous code updates,\nensuring long-term resilience.\nThe chatAI4R package provides multiple interaction modes to accommodate different user\npreferences and workflows. Users can access LLM capabilities through simple function calls or\ninteractive interfaces.\n\nReferences\n\nGruber, J. B., & Weber, M. (2024). Rollama: An R package for using generative large language\nmodels through ollama. https://doi.org/10.48550/arXiv.2404.07654\nGu, W. (2024). Gptr: A convenient R interface with the OpenAI ’ChatGPT’ API. https:\n//doi.org/10.32614/cran.package.gptr\nLin, H., & Safi, T. (2025). Ollamar: An R package for running large language models. Journal\nof Open Source Software, 10(105), 7211. https://doi.org/10.21105/joss.07211\nNivard, M., Wade, J., & Calderon, S. (2024). Gptstudio: Use large language models directly\nin your development environment. https://doi.org/10.32614/CRAN.package.gptstudio\nOpenAI, O. (2024). GPT-4 technical report. https://doi.org/10.48550/arXiv.2303.08774\nRodriguez, J. C. (2023). Chatgpt: Interface to ’ChatGPT’ from R. https://doi.org/10.32614/\nCRAN.package.chatgpt\nRudnytskyi, I. (2024). Openai: R wrapper for OpenAI API. https://doi.org/10.32614/cran.\npackage.openai\nWickham, H., Cheng, J., Jacobs, A., & Aden-Buie, G. (2025). Ellmer: Chat with large\nlanguage models. https://doi.org/10.32614/CRAN.package.ellmer",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P087",
+ "doi": "10.21105/joss.02283",
+ "title": "datafold: data-driven models for point clouds and time series on manifolds",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.02283.pdf",
+ "pdf_sha256": "70f8eda87c660f3bc370fc31e9d4c4ab3e8a0bd3a4cc93bf1ddab38fac331ae1",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 309,
+   "doc_offset": 309,
+   "heading_end": 316,
+   "bbox": [
+    166.9,
+    283.7,
+    228.2,
+    298.1
+   ],
+   "section_end": 4754
+  },
+  {
+   "heading": "1. Point cloud data",
+   "number": "1",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1303,
+   "doc_offset": 4754,
+   "heading_end": 4773,
+   "bbox": [
+    166.9,
+    481.3,
+    273.9,
+    493.3
+   ],
+   "section_end": 6841
+  },
+  {
+   "heading": "2. Time series data",
+   "number": "2",
+   "level": 1,
+   "page": 3,
+   "page_offset": 140,
+   "doc_offset": 6841,
+   "heading_end": 6860,
+   "bbox": [
+    166.9,
+    144.6,
+    273.9,
+    156.5
+   ],
+   "section_end": 8563
+  },
+  {
+   "heading": "Comparison to other software projects",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1862,
+   "doc_offset": 8563,
+   "heading_end": 8600,
+   "bbox": [
+    166.9,
+    416.8,
+    376.0,
+    428.7
+   ],
+   "section_end": 10119
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 3418,
+   "doc_offset": 10119,
+   "heading_end": 10135,
+   "bbox": [
+    166.9,
+    668.2,
+    291.7,
+    682.5
+   ],
+   "section_end": 10584
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 10584,
+   "heading_end": 10594,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 16071
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3449,
+   "text": "datafold: data-driven models for point clouds and time\nseries on manifolds\n\nDaniel Lehmberg1, 2, Felix Dietrich2, Gerta Köster1, and Hans-Joachim\nBungartz2\n\n1 Munich University of Applied Sciences, Lothstr. 64, 80333 Munich, Germany 2 Technical\nUniversity of Munich, Boltzmannstr. 3, 85747 Garching, Germany\n\nSummary\n\nEver increasing data availability has changed the way how data is analyzed and interpreted\nin many scientific fields. While the underlying complex systems remain the same, data measurements increase in both quantity and dimension. The main drivers are larger computer\nsimulation capabilities and increasingly versatile sensors. In contrast to an equation-driven\nworkflow, a scientist can use data-driven models to analyze a wider range of systems, including those with unknown or intractable equations. The models can be applied to a variety of\ndata-driven scenarios, such as enriching the analysis of unknown systems or merely serve as\nan equation-free surrogate by providing fast, albeit approximate, responses to unseen data.\nHowever, expanding datasets create challenges throughout the analysis workflow from extracting and processing to interpreting the data. This includes the fact that new data does\nnot always provide completely new and uncorrelated information to existing data. One way to\nextract the essential information is to understand and parametrize the intrinsic data geometry.\nAn intrinsic geometry is what most data-driven models assume implicitly or explicitly in the\navailable data, and successful machine learning algorithms adapt to this underlying structure\nfor tasks like regression or classification (e.g., Bishop, 2006). This geometry is often of much\nlower dimension than the ambient data space, and finding a suitable set of coordinates can\nreduce the complexity of the dataset. We refer to this geometric structure encoded in the\ndata as a “manifold”. In mathematical terms, a manifold is a topological space that is locally homeomorphic to Euclidean space. Typically, manifold learning attempts to construct a\nglobal parametrization (embedding) of this manifold, in a space of much lower dimension than\nthe original ambient space. The well-known manifold hypothesis states that such manifolds\nunderlie many observations and processes, including time-dependent systems.\ndatafold is a Python package that provides data-driven models for point clouds to find an\nexplicit mani-fold parametrization and to identify non-linear dynamical systems on these manifolds. The explicit data manifold treatment allows prior knowledge of a system and its\nproblem-specific domain to be included. This can be the proximity between points in the\ndataset (Coifman & Lafon, 2006a) or functions defined on the phase space manifold of a\ndynamical system, such as (partially) known governing equation terms (Brunton, Proctor, &\nKutz, 2016; Williams, Kevrekidis, & Rowley, 2015).\ndatafold is open-source software with a design that reflects a workflow hierarchy: from lowlevel data structures and algorithms to high-level meta-models intended to solve complex\nmachine learning tasks. The key benefit of datafold is that it accommodates and integrates\nmodels on the different workflow levels. Each model has been investigated and tested individually and found to be useful by the scientific community. In datafold these models can\nbe used in a single processing pipeline. Our integrated workflow facilitates the application of",
+   "margin_text": "DOI: 10.21105/joss.02283\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Dan Foreman-Mackey\nReviewers:\n• @jsgalan\n• @mtezzele\n\nSubmitted: 20 May 2020\nPublished: 14 July 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3451,
+   "char_end": 6699,
+   "text": "data-driven analysis and thus has the potential to boost widespread utilization. The implemented models are integrated into a software architecture with a clear modularization and\nan API that is templated from the scikit-learn project, which can be used as part of its\nprocessing pipeline (Pedregosa et al., 2011). The data structures are subclasses from common\nobjects of the Python scientific computing stack, allowing models to generalize for both static\npoint clouds and temporally ordered time series collection data. The software design and\nmodularity in datafold reflects two requirements: high flexibility to test model configurations,\nand openness to new model implementations with clear and well-defined scope. We want to\nsupport active research in data-driven analysis with manifold context and thus target students,\nresearchers and experienced practitioners from different fields of dataset analysis.\n\nFigure 1: (Left) Point cloud of embedded handwritten digits between 0 and 5 with the “Diffusion\nMap” model. Each point originally has 64 dimensions where each dimension represents a pixel of an\n8 x 8 image. (Right) Conceptual illustration of a three-dimensional time series forming a phase space\nwith geometrical structure. The time series start on the (x,y) plane and end on the z-axis.\n\n1. Point cloud data\n\nHigh-dimensional and unordered point clouds are often directly connected to the “manifold\nassumption”, i.e. that the data lies close to a lower-dimensional manifold. Our software aims\nto find a low-dimensional parametrization (embedding) of this manifold. In a machine learning context, this is also referred to as “non-linear unsupervised learning” or shorter “manifold\nlearning”. Often the models are endowed with a kernel which encodes the proximity between\ndata to preserve local structures. Examples are the general “Kernel Principal Component Analysis” (Bengio et al., 2004), “Local Linear Embedding” (Belkin & Niyogi, 2003), or “Hessian\nEigenmaps” (Donoho & Grimes, 2003). A variety of manifold learning models already exist\nin the scikit-learn Python package. In addition to these, datafold provides an efficient\nimplementation of the “Diffusion Maps” model (Coifman & Lafon, 2006a). The model includes an optional sparse kernel matrix representation with which the model can scale to larger\ndatasets. In addition to non-linear dimension reduction, “Diffusion Maps” allow the user to approximate mathematically meaningful objects on manifold data, such as the Laplace-Beltrami\noperator (Coifman & Lafon, 2006a). datafold also supplies functionality for follow-up aspects\nof non-linear manifold learning, such as estimating the kernel scale parameters to describe the\nlocality of points in a dataset and extending the embedding to unseen data. The latter refers\nto the image and pre-image mapping between the original and latent space (e.g., see analysis\nin Chiavazzo, Gear, Dsilva, Rabin, & Kevrekidis, 2014). This so-called “out-of-sample” extension interpolates general function values on manifold point clouds and, therefore, has to\nhandle large input data dimensions (Coifman & Lafon, 2006b; Fernández, Rabin, Fishelov, &\nDorronsoro, 2020; Rabin & Coifman, 2012). In datafold, out-of-sample extensions are imple-",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6701,
+   "char_end": 10582,
+   "text": "mented efficiently, so that interpolated function values for millions of points can be computed\nin seconds on a standard desktop computer.\n\n2. Time series data\n\nA special kind of point cloud type targeted by datafold are time series and collections thereof.\nIn this case, a data-driven model can fit and generalize the underlying dynamics to perform\nprediction or regression. Usually, the phase space of the dynamical system, underlying the time\nseries observations, is assumed to be a manifold (see a conceptual illustration in Figure 1).\ndatafold focuses on the algorithms “Dynamic Mode Decomposition” (DMD) (Kutz, Brunton,\nBrunton, & Proctor, 2016; Schmid, 2010; Tu, Rowley, Luchtenburg, Brunton, & Kutz, 2014)\nand “Extended Dynamic Mode Decomposition” (E-DMD, Williams et al., 2015). DMD linearly\ndecomposes the available time series data into spatio-temporal components, which then define\na linear dynamical system. Many DMD based variants address even more general, non-linear\nunderlying dynamical systems. This is usually done by changing the time series coordinates\nin a step before DMD is applied (Champion, Brunton, & Kutz, 2019; Giannakis, 2019; Le\nClainche, Vega, & Soria, 2017; Williams et al., 2015). The justification of this workflow is\ncovered by operator theory and functional analysis, specifically the Koopman operator. In\npractice, the E-DMD algorithm approximates the Koopman operator with a matrix, based on\na finite set of functions evaluated on the available data, the so-called “dictionary”. Finding a\ngood choice for the dictionary is comparable to the machine learning task of “model selection”\nand requires great flexibility in setting up the data processing pipeline. The flexibility of setting\nan arbitrary dictionary combined with a selection of the provided DMD variants is a core feature\nof datafold’s implementation of E-DMD.\n\nComparison to other software projects\n\nThe Python package statsmodels (Seabold & Perktold, 2010) includes statistical models for\ntime series analysis, such as the AutoRegressive Integrated Moving Average (ARIMA) and\nvariations thereof. These models usually assume an underlying stochastical process and aim to\napproximate autocorrelations in time series data. Another type of popular data-driven models\nare deep neural networks; widely adopted packages are the frameworks tensorflow (Abadi et\nal., 2015, 2016) and PyTorch (Paszke et al., 2019). Deep learning models generalize well in\nseveral problem domains, but common drawbacks are a non-deterministic construction process,\nthe requirement of large datasets, and only limited options to include prior knowledge about\nthe underlying system. For manifold learning, one can use (variational) autoencoders, while\nrecurrent architectures (e.g., LSTM networks Hochreiter & Schmidhuber, 1997) are often used\nfor system identification. Other packages in datafold’s scope are the Python packages PyDMD\n(Demo, Tezzele, & Rozza, 2018) and PySINDy (Silva et al., 2020). The PyDMD project\nincludes numerous variations of DMD, such as the “Higher Order DMD” (Le Clainche et al.,\n2017). The PySINDy software focuses on “Sparse Identification of Non-linear Dynamics”\n(SINDy) (Brunton et al., 2016). datafold’s EDMD implementation allows an arbitrary DMD\nvariant to be used in a processing pipeline to regress the dynamics, which means the models\nfrom both PyDMD and PySINDy could be used in combination with datafold.\n\nAcknowledgements\n\nDL is supported by the German Research Foundation (DFG), grant no. KO 5257/3-1 and\nthanks the research office (FORWIN) of Munich University of Applied Sciences and CeDoSIA\nof TUM Graduate School at the Technical University of Munich for their support. DL and FD\nthank Yannis Kevrekidis from the Johns Hopkins University, Baltimore, USA, for his support\nduring a research stay of DL in 2018, which paved the way for the datafold software project.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10584,
+   "char_end": 13842,
+   "text": "References\n\nAbadi, M., Agarwal, A., Barham, P., Brevdo, E., Chen, Z., Citro, C., Corrado, G. S., et\nal. (2015). TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed\nSystems. Retrieved from https://www.tensorflow.org/\nAbadi, M., Barham, P., Chen, J., Chen, Z., Davis, A., Dean, J., Devin, M., et al. (2016).\nTensorFlow: A System for Large-Scale Machine Learning. In Proceedings of the 12th\nusenix conference on operating systems design and implementation, OSDI’16 (pp. 265-\n283). USA: USENIX Association. ISBN: 9781931971331\nBelkin, M., & Niyogi, P. (2003).\nLaplacian Eigenmaps for Dimensionality Reduction\nand Data Representation.\nNeural Computation, 15(6), 1373-1396.\ndoi:10.1162/\n089976603321780317\nBengio, Y., Delalleau, O., Roux, N. L., Paiement, J.-F., Vincent, P., & Ouimet, M. (2004).\nLearning Eigenfunctions Links Spectral Embedding and Kernel PCA. Neural Computation,\n16(10), 2197-2219. doi:10.1162/0899766041732396\nBishop, C. M. (2006). Pattern recognition and machine learning. Information science and\nstatistics. New York: Springer. ISBN: 978-0-387-31073-2\nBrunton, S. L., Proctor, J. L., & Kutz, J. N. (2016). Discovering governing equations from\ndata by sparse identification of nonlinear dynamical systems. Proceedings of the National\nAcademy of Sciences, 113(15), 3932-3937. doi:10.1073/pnas.1517384113\nChampion, K. P., Brunton, S. L., & Kutz, J. N. (2019). Discovery of Nonlinear Multiscale\nSystems: Sampling Strategies and Embeddings. SIAM Journal on Applied Dynamical\nSystems, 18(1), 312-333. doi:10.1137/18M1188227\nChiavazzo, E., Gear, C., Dsilva, C., Rabin, N., & Kevrekidis, I. (2014). Reduced Models in\nChemical Kinetics via Nonlinear Data-Mining. Processes, 2(1), 112-140. doi:10.3390/\npr2010112\nCoifman, R. R., & Lafon, S. (2006a). Diffusion maps. Applied and Computational Harmonic\nAnalysis, 21(1), 5-30. doi:10.1016/j.acha.2006.04.006\nCoifman, R. R., & Lafon, S. (2006b). Geometric harmonics: A novel tool for multiscale out-of-sample extension of empirical functions. Applied and Computational Harmonic Analysis,\n21(1), 31-52. doi:10.1016/j.acha.2005.07.005\nDemo, N., Tezzele, M., & Rozza, G. (2018). PyDMD: Python Dynamic Mode Decomposition.\nThe Journal of Open Source Software, 3(22), 530. doi:10.21105/joss.00530\nDonoho, D. L., & Grimes, C. (2003). Hessian eigenmaps: Locally linear embedding techniques\nfor high-dimensional data. Proceedings of the National Academy of Sciences, 100(10),\n5591-5596. doi:10.1073/pnas.1031596100\nFernández, Á., Rabin, N., Fishelov, D., & Dorronsoro, J. R. (2020). Auto-adaptive multi-scale\nLaplacian Pyramids for modeling non-uniform data. Engineering Applications of Artificial\nIntelligence, 93, 103682. doi:10.1016/j.engappai.2020.103682\nGiannakis, D. (2019). Data-driven spectral decomposition and forecasting of ergodic dynamical systems. Applied and Computational Harmonic Analysis, 47(2), 338-396. doi:10.\n1016/j.acha.2017.09.001\nHochreiter, S., & Schmidhuber, J. (1997). Long Short-Term Memory. Neural Computation,\n9(8), 1735-1780. doi:10.1162/neco.1997.9.8.1735\nKutz, J. N., Brunton, S. L., Brunton, B. W., & Proctor, J. L. (2016). Dynamic mode\ndecomposition. Data-Driven modelling of complex systems. Society for Industrial; Applied\nMathematics. ISBN: 978-1-61197-450-8",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13844,
+   "char_end": 16071,
+   "text": "Le Clainche, S., Vega, J. M., & Soria, J. (2017). Higher order dynamic mode decomposition\nof noisy experimental data: The flow structure of a zero-net-mass-flux jet. Experimental\nThermal and Fluid Science, 88, 336-353. doi:10.1016/j.expthermflusci.2017.06.011\nPaszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T.,\net al.\n(2019).\nPyTorch: An imperative style, high-performance deep learning library.\nIn H. Wallach, H. Larochelle, A. Beygelzimer, F. d'Alché-Buc, E. Fox,\n& R. Garnett (Eds.), Advances in neural information processing systems 32 (pp.\n8026-8037).\nCurran Associates, Inc.\nRetrieved from http://papers.nips.cc/paper/\n9015-pytorch-an-imperative-style-high-performance-deep-learning-library.pdf\nPedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M.,\net al. (2011). Scikit-learn: Machine Learning in Python. Machine Learning in Python, 6.\nRabin, N., & Coifman, R. R. (2012). Heterogeneous datasets representation and learning using\ndiffusion maps and Laplacian pyramids. In Proceedings of the 2012 SIAM International\nConference on Data Mining (pp. 189-199). Society for Industrial; Applied Mathematics.\ndoi:10.1137/1.9781611972825.17\nSchmid, P. J. (2010). Dynamic mode decomposition of numerical and experimental data.\nJournal of Fluid Mechanics, 656, 5-28. doi:10.1017/S0022112010001217\nSeabold, S., & Perktold, J. (2010). Statsmodels: Econometric and Statistical Modeling with\nPython. In (pp. 92-96). Austin, Texas. doi:10.25080/Majora-92bf1922-011\nSilva, B. de, Champion, K., Quade, M., Loiseau, J.-C., Kutz, J., & Brunton, S. (2020).\nPySINDy: A Python package for the sparse identification of nonlinear dynamical systems\nfrom data. Journal of Open Source Software, 5(49), 2104. doi:10.21105/joss.02104\nTu, J. H., Rowley, C. W., Luchtenburg, D. M., Brunton, S. L., & Kutz, J. N. (2014). On\nDynamic Mode Decomposition: Theory and Applications. Journal of Computational Dynamics, 1(2), 391-421. doi:10.3934/jcd.2014.1.391\nWilliams, M. O., Kevrekidis, I. G., & Rowley, C. W. (2015). A DataDriven Approximation of\nthe Koopman Operator: Extending Dynamic Mode Decomposition. Journal of Nonlinear\nScience, 25(6), 1307-1346. doi:10.1007/s00332-015-9258-5",
+   "margin_text": ""
+  }
+ ]
+}

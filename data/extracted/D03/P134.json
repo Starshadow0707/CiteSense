@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P134",
+ "doi": "10.21105/joss.01003",
+ "title": "FixedPointFinder: A Tensorflow toolbox for identifying and characterizing fixed points in recurrent neural networks",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.01003.pdf",
+ "pdf_sha256": "6c378330519c12d39215d2f1107f274808e0ee6a491dee73be086258b754fd8c",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 337,
+   "doc_offset": 337,
+   "heading_end": 344,
+   "bbox": [
+    166.9,
+    303.1,
+    228.2,
+    317.4
+   ],
+   "section_end": 3328
+  },
+  {
+   "heading": "Example",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 434,
+   "doc_offset": 3328,
+   "heading_end": 3335,
+   "bbox": [
+    166.9,
+    377.8,
+    222.3,
+    392.2
+   ],
+   "section_end": 4510
+  },
+  {
+   "heading": "Availability",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1616,
+   "doc_offset": 4510,
+   "heading_end": 4522,
+   "bbox": [
+    166.9,
+    601.5,
+    238.1,
+    615.8
+   ],
+   "section_end": 4646
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1752,
+   "doc_offset": 4646,
+   "heading_end": 4662,
+   "bbox": [
+    166.9,
+    682.0,
+    291.7,
+    696.4
+   ],
+   "section_end": 5658
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 5658,
+   "heading_end": 5668,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 6753
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2892,
+   "text": "FixedPointFinder: A Tensorflow toolbox for identifying\nand characterizing fixed points in recurrent neural\nnetworks\n\nMatthew D. Golub1,2 and David Sussillo1,2,3,4\n\n1 Department of Electrical Engineering, Stanford University 2 Stanford Neurosciences Institute,\nStanford University 3 Google Brain 4 Work done while at Stanford University\n\nSummary\n\nRecurrent neural networks (RNNs) are powerful function approximators that can be\ndesigned or trained to solve a variety of computational tasks. Such tasks require the\ntransformation of a set of time-varying input signals into a set of time-varying output\nsignals. Neuroscientists are increasingly interested in using RNNs to explain complex\nrelationships present in recorded neural activity (Pandarinath et al., 2018) and to propose dynamical mechanisms through which a population of neurons might implement a\ncomputation (Mante, Sussillo, Shenoy, & Newsome, 2013; Remington, Narain, Hosseini,\n& Jazayeri, 2018). Once fit to neural recordings or trained to solve a task of interest, an\nRNN can be reverse-engineered to understand how a computation is implemented in a\nhigh-dimensional recurrent neural system, which can suggest hypotheses for how the task\nmight be solved by the brain.\nPerhaps the most critical step in this reverse-engineering is identifying the fixed points\nof the RNN’s internal dynamics. These fixed points, along with local linearizations of\nthe RNN dynamics about those fixed points, provide a mechanistic description of how\nthe network implements a computation. Identifying the fixed points of an RNN requires\noptimization tools that have previously been tailored for specific, “vanilla” or Hopfield-like\nRNN architectures (Sussillo & Barak, 2013, Katz & Reggia (2018)). These approaches\nrely on hard-coded analytic derivatives (e.g., of the hyperbolic tangent function) and thus\ncan be cumbersome for complicated models (e.g., gated architectures), for studies that\ninvolve multiple different models, or when frequent architectural changes are required\nduring the development of a model. While numerical derivatives can partially alleviate\nthese difficulties, the additional computational costs typically make them infeasible for\nanything but the smallest of models.\nHere, we introduce FixedPointFinder, an open-source Tensorflow toolbox for finding\nfixed points and linearized dynamics in arbitrary RNN architectures. FixedPointFinder\nleverages Tensorflow’s efficient automatic differentiation back-end to perform the optimizations and Jacobian calculations required for fixed-point identification and characterization. FixedPointFinder works with any arbitrary RNN architecture that conforms to\nTensorflow’s RNNCell API, including popular gated architectures (e.g., long short-term\nmemory (LSTM) or gated recurrent units (GRU)), traditional “vanilla” architectures, as\nwell as custom researcher-developed architectures.",
+   "margin_text": "DOI: 10.21105/joss.01003\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 17 September 2018\nPublished: 01 November 2018\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2894,
+   "char_end": 4823,
+   "text": "Figure 1: Inputs (gray), target outputs (cyan), and outputs of a trained LSTM RNN (purple) from\nan example trial of the flip-flop task. Signed input pulses (gray) flip the corresponding bit’s state\n(green) whenever an input pulse has the opposite sign of the current bit state (e.g., if gray goes high\nwhen green is low). The RNN has been trained to nearly perfectly reproduce the target memory state\n(purple closely overlaps cyan).\n\nExample\n\nFixedPointFinder includes an end-to-end example that trains a Tensorflow RNN to solve\na task and then identifies and visualizes the fixed points of the trained RNN. The task is\nthe “flip-flop” task previously described in Sussillo & Barak (2013). Briefly, the task is\nto implement a 3-bit binary memory, in which each of 3 input channels delivers signed\ntransient pulses (-1 or +1) to a corresponding bit of the memory, and an input pulse flips\nthe state of that memory bit (also -1 or +1) whenever a pulse’s sign is opposite of the\ncurrent state of the bit. The example trains a 16-unit LSTM RNN to solve this task (Fig.\n1). Once the RNN is trained, the example uses FixedPointFinder to identify and characterize the trained RNN’s fixed points. Finally, the example produces a visualization of\nthese results (Fig. 2). In addition to demonstrating a working use of FixedPointFinder,\nthis example provides a testbed for experimenting with different RNN architectures (e.g.,\nnumbers of recurrent units, LSTMs vs. GRUs vs. vanilla RNNs) and characterizing how\nthese lower-level model design choices manifest in the higher-level dynamical implementation used to solve a task.\n\nAvailability\n\nFixedPointFinder is publicly available under the Apache 2.0 license at https://github.\ncom/mattgolub/fixed-point-finder.\n\nAcknowledgements\n\nThis work was supported by the Stanford Neurosciences Institute, the Office of Naval\nResearch Grant #N00014-18-1-2158, and the Simons Foundation Grant #543049.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4825,
+   "char_end": 5656,
+   "text": "Figure 2:\n\nFixed-point structure of an LSTM RNN trained to solve the flip-flop task.\nFixedPointFinder identified 8 stable fixed points (black points), each of which corresponds to\na unique state of the 3-bit memory. FixedPointFinder also identified a number of unstable fixed\npoints (red points) along with their unstable modes (red lines), which mediate the set of state transitions trained into the RNN’s dynamics. Here, each unstable fixed point is a “saddle” in the RNN’s\ndynamical flow field, and the corresponding unstable modes indicate the directions that nearby states\nare repelled from the fixed point. State trajectories from example trials (blue) traverse about these\nfixed points. All quantities are visualized in the 3-dimensional space determined by the top 3 principal\ncomponents computed across 128 example trials.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5658,
+   "char_end": 6753,
+   "text": "References\n\nKatz, G. E., & Reggia, J. A. (2018). Using directional fibers to locate fixed points of\nrecurrent neural networks. IEEE Transactions on Neural Networks and Learning Systems,\n29(8), 3636-3646. doi:10.1109/TNNLS.2017.2733544\nMante, V., Sussillo, D., Shenoy, K. V., & Newsome, W. T. (2013). Context-dependent\ncomputation by recurrent dynamics in prefrontal cortex.\nNature, 503(7474), 78.\ndoi:10.1038/nature12742\nPandarinath, C., O’Shea, D. J., Collins, J., Jozefowicz, R., Stavisky, S. D., Kao, J. C.,\nTrautmann, E. M., et al. (2018). Inferring single-trial neural population dynamics using\nsequential auto-encoders. Nature Methods, 15(10), 805-815. doi:10.1038/s41592-018-\n0109-9\nRemington, E. D., Narain, D., Hosseini, E. A., & Jazayeri, M. (2018). Flexible sensorimotor computations through rapid reconfiguration of cortical dynamics. Neuron, 98(5),\n1005-1019. doi:10.1016/j.neuron.2018.05.020\nSussillo, D., & Barak, O. (2013). Opening the black box: Low-dimensional dynamics\nin high-dimensional recurrent neural networks. Neural Computation, 25(3), 626-649.\ndoi:10.1162/NECO_a_00409",
+   "margin_text": ""
+  }
+ ]
+}

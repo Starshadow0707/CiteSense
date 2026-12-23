@@ -1,0 +1,210 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P450",
+ "doi": "10.21105/joss.02555",
+ "title": "gLBM: A GPU enabled Lattice Boltzmann Method Library",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.02555.pdf",
+ "pdf_sha256": "b89e38a7662798e49d784b41f89a30dbb9fe4e70e24b75016977b5647d341def",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 268,
+   "doc_offset": 268,
+   "heading_end": 275,
+   "bbox": [
+    166.9,
+    283.7,
+    228.2,
+    298.1
+   ],
+   "section_end": 1237
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1237,
+   "doc_offset": 1237,
+   "heading_end": 1254,
+   "bbox": [
+    166.9,
+    483.9,
+    289.7,
+    498.2
+   ],
+   "section_end": 4315
+  },
+  {
+   "heading": "gLBM in Action",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1479,
+   "doc_offset": 4315,
+   "heading_end": 4329,
+   "bbox": [
+    166.9,
+    327.8,
+    272.4,
+    342.2
+   ],
+   "section_end": 5451
+  },
+  {
+   "heading": "Numerical Verification",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2615,
+   "doc_offset": 5451,
+   "heading_end": 5473,
+   "bbox": [
+    166.9,
+    635.7,
+    288.9,
+    647.7
+   ],
+   "section_end": 7071
+  },
+  {
+   "heading": "Automated Verification and Validation",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 7071,
+   "heading_end": 7108,
+   "bbox": [
+    166.9,
+    99.5,
+    377.8,
+    111.5
+   ],
+   "section_end": 9139
+  },
+  {
+   "heading": "Future Directions",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 9139,
+   "heading_end": 9156,
+   "bbox": [
+    166.9,
+    99.5,
+    262.2,
+    111.5
+   ],
+   "section_end": 10349
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1210,
+   "doc_offset": 10349,
+   "heading_end": 10365,
+   "bbox": [
+    166.9,
+    547.9,
+    291.7,
+    562.3
+   ],
+   "section_end": 10456
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1317,
+   "doc_offset": 10456,
+   "heading_end": 10466,
+   "bbox": [
+    166.9,
+    616.1,
+    237.6,
+    630.5
+   ],
+   "section_end": 13178
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2834,
+   "text": "gLBM: A GPU enabled Lattice Boltzmann Method\nLibrary\n\nAaron Bray1, Rachel B. Clipp∗1, M. Umar Qureshi1, Sorin Mitran2, and\nAndinet Enquobahrie1\n\n1 Kitware, Inc., Carrboro, NC 27510 2 Department of Mathematics, University of North Carolina,\nChapel Hill, NC 27599-3250\n\nSummary\n\nLattice Boltzmann Methods (LBM) are a class of computational fluid dynamics (CFD) algorithms for simulation. Unlike traditional formulations that simulate fluid dynamics on a\nmacroscopic level with a mesh, the LBM characterizes the problem on a mesoscopic level\napplied to a grid discretization. LBM solves the fluid density problem with collide and stream\n(relaxation) processes. This approach has several advantages, including its adaptability to\nnumerous fluid domains (i.e., vapours, liquid droplets), complex boundaries, irregular interior\ngeometries, and parallelization.\nTraditional CFD methods are limited in the ability to parallelize the algorithm; however, the\nLBM algorithm discretization can be easily parallelized both for CPUs and GPUs. This enables fast fluid solutions for complex fluid domains. There are limitations associated with the\nLBM, including high Mach number applications. However, active research is addressing these\nlimitations.\n\nStatement of need\n\nThe gLBM library is the three-dimensional Lattice Boltzmann algorithm implemented using\nGPUs to accelerate the fluid solver. The library is implemented in C++ and Cuda and\nis validated using a robust suite of custom verification and validation tools for sustainable\ncommunity-based use and development. gLBM leverages an easy to use API that is welldocumented to import geometries for analysis using formats supported by ITK (McCormick\net al., 2014), the open source Insight Toolkit, and configuration files that define the fluid\nparameters, grid discretization properties, and simulation parameters. An Apache 2.0 license\nwas selected to support the widest distribution and use of the gLBM library. This stands\nin contrast to the copyleft licenses of other available libraries (“Lattice Boltzmann (LBM)\nSimulation Package for GPUs (CUDA, OpenCL),” 2020; “OpenLB - Open Source Lattice\nBoltzmann Code,” 2020; “Palabos,” 2020), which limit usability for commercial projects\nseeking to protect intellectual property.\nThe LBM algorithm builds on established work by Krüger et al. (2017), He & Luo (1997),\nLatt et al. (2008), Succi (2001), and Ubertini et al. (2010) to solve for the pressure and\nflow in the fluid domain. gLBM expands on this work to integrate solutions for wall shear\nstress and temperature. Initial work using this library has been published, applied to analysis\nof the upper airways (Rachel B. Clipp et al., 2018; Rachel B. Clipp et al., 2019; Quammen\net al., 2016). The combination of GPU implementation, platform independence, permissive\n\n∗corresponding author",
+   "margin_text": "DOI: 10.21105/joss.02555\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Eloisa Bentivegna\nReviewers:\n• @ianhinder\n• @gouarin\n\nSubmitted: 24 July 2020\nPublished: 14 February 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2836,
+   "char_end": 6195,
+   "text": "licensing, and integrated verification and validation make this library unique when compared\nto other available libraries of the LBM, some of which include a GPU implementation (“Advanced Simulation Library,” 2015; “GPU-LBM-Simulation,” 2014; “Lattice Boltzmann (LBM)\nSimulation Package for GPUs (CUDA, OpenCL),” 2020; “Lbm-Gpu,” 2014; “OpenLB - Open\nSource Lattice Boltzmann Code,” 2020; “Palabos,” 2020). When investigating these libraries,\nwe found that some had no license stipulations, which defaults to GitLab’s most stringent\nlicense, or had a license ideal for academics and researchers but placed limitations on commercial use. Therefore, we chose the permissible Apache 2.0 license to ensure academic and\ncommercial freedom and address our needs. Our library is limited to NVIDIA graphics cards\ndue to the CUDA implementation, but does provide cross-platform functionality. Our D3Q19\nimplementation of the LBM algorithm has been tested in standard geometries, such as channel\nflow and biomedical applications, such as the nasal airways, and can be used for fluid flow in\nclosed domains at this time. The use of a verification and validation suite provides a means to\noptimize and update algorithms and easily ensure the integrity of the solution is maintained.\nThis library is ideal for students, researchers, and industry users looking to expand their use\nof the LBM and will be supported and maintained by Kitware, Inc., leaders in open source\nsoftware development.\n\ngLBM in Action\n\nThe typical LBM algorithm relies on a lattice connectivity rather than a mesh configuration.\nThe lattice connectivity then results in a probability distribution function (PDF) for velocity\n(Equation 1).\n\nf i (x; t) = f(x; c i ; t)\n(1)\n\nThe “stream and collide” algorithm can be described by the time step shift and relaxation\nthat occur for the PDF. The PDF (f i ), for component i is shifted during one time step to\nthe new position, x + c i t; this is the “streaming” step. At each node, the continuum fluid\ndensity ρ and velocity u are evaluated as the moments of the PDF. The PDFs for each node\nin the lattice are then relaxed towards the thermodynamic equilibrium values (Equation 2).\nThis represents the molecular collision or the “collision” step.\n\nµc i\n(µc i )2 − µ2\nf i;eq = ! i ρ(1 +\n+\n)\n(2)\nc2 s\nc4 s\n2c2 s\n\nwhere u is the continuum velocity (first moment of the particle velocities), c s is the speed of\nsound, and ! i are lattice-specific constants.\nWe applied a constant pressure boundary condition at the inlet and outlet and enforced a zero\nvelocity boundary condition at the walls for all simulations.\n\nNumerical Verification\n\nWe verified the LBM implemented in gLBM by comparing the solution in cylindrical and\nrectangular channels against the analytic solutions. The cylindrical channel of length 0.1\nmeters and diameter of 0.01 meters was executed for a grid spacing (Δx) of 0.0004, 0.0005,\n0.0006, and 0.0007 meters. A rectangular channel with dimensions of 0.08 meters in the\nx-direction, 0.02 meters in y-direction, and 0.01 meters in the z-direction was analyzed with\nthe same grid spacings. The solutions were executed for 10,000 iterations under an imposed\nconstant pressure gradient. The results for numerical and grid convergence were similar for\nboth geometries, with the results showing an iteration convergence occurring at less than",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6197,
+   "char_end": 7069,
+   "text": "3,000 iterations and grid convergence evident. The analytical solutions are implemented in\nthe gLBM library for future verification and validation efforts. The comparison between the\nanalytical and the computed solutions for the rectangular channel are shown in Figure 1. For\nboth geometries, we observed an entrance effect and a fast convergence to a fully developed\nparabolic profile with less than 1% error. This is clearer when investigating the results slice\nby slice through both channels, as shown in Figure 2.\n\nFigure 1: The analytical solution (bottom) is shown with the LBM computed solution (top) in\nParaView for the axial velocity profile that varies along the channel width.\n\nFigure 2: The solid black line depicts the exact solution (Poiseuille velocity profile) and the dashed\n\nlines represent the LBM solution at locations along the length of the cylinder.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7071,
+   "char_end": 9137,
+   "text": "Automated Verification and Validation\n\nTo maintain its validity, we developed a verification and validation (V&V) suite to continually\nverify any algorithm changes and automatically execute multiple geometries. gLBM includes\na verification execution library that is designed to simulate a list of geometries found in a\nconfiguration file. The analytical solutions for the cylindrical and rectangular channels are\nincluded in the V&V library. The dimensions, grid discretization, and fluid and simulation\nparameters can be set in the configuration file, which applies to both the LBM and analytical\nresults. This allows for reproducible, easy simulation of the analytic cases with auotmatic error\nreporting and plotting, which provides a method to continuously verify the numerical solution\nwith the analytic solution during algorithm development and comparison. We automatically\ncalculate the error at designated slices (axial locations) along the geometry and list these\nerrors in a table for easy evaluation. We also automatically plot the velocity profile in each\ndimension, overlaying the analytic solution, the baseline (the previously validated or best case\nresults), and the computed solution for easy visual inspection, as shown in Figure 3. For\nmore complex geometries, where the analytical solution is unavailable, only the baseline and\ncurrent results are plotted for evaluation. As changes to the gLBM libary are made, it is easy\nto compare results to ensure they are moving closer to the analytic solution. We also plot\nthe overall error at each iteration of the solution to evaluate the convergence time for each\nsolution.\n\nFigure 3: Example results from the verification and validation suite.\n\nA summary table is also generated for developers to quickly assess the overal performance\nand verification data for each V&V run performed. Computational performance of each run is\nperformed by calculating the Million Lattice Updates Per Second (MLUPS) on the provided\ngeometry.\n\nFigure 4: Example summary results from the verification and validation suite.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9139,
+   "char_end": 11116,
+   "text": "Future Directions\n\nOur team is working towards a fast fluid solution for the upper airways to enable clinically\nrelevant analysis of patient-specific surgical analysis. Our initial studies have successfully\nexecuted the gLBM library for this domain with mixed results. The library is able to produce\nreasonable results across the geometry studied; however, the local results within the geometry\nneed further work and the execution speed is not optimal. An example of this geometry\nis included in the open source repository. Though initial results show promise, more work\nis required to improve the accuracy of the simulation. We also plan to address the high\nmach number limitations to perform aerospace simulations in hours, rather than the currently\nrequired days of analysis. Our future work will expand on the initial results shown in Figure\n5 and advancements will be committed to the gLBM repository. We also plan to optimize\nthe CUDA implementation for faster performance. A final domain we are exploring is in\nopen boundary solutions, such as airfoils, which requires a difference boundary and boundary\ncondition implementation.\n\nFigure 5: Initial results for the LBM simulation in the upper airways.\n\nAcknowledgements\n\nThis study was supported by the National Institutes of Health Grant Number R44EB023121.\n\nReferences\n\nAdvanced simulation library. (2015). In GitHub repository. GitHub. http://asl.org.il/\nClipp, Rachel B., Vicory, J., Horvath, S., Mitran, S., Kimbell, J. S., Rhee, J. S., & Enquobahrie, A. (2018). An interactive, patient-specific virtual surgical planning system\nfor upper airway obstruction treatments. 2018 40th Annual International Conference\nof the IEEE Engineering in Medicine and Biology Society (EMBC), 5802-5805. https:\n//doi.org/10.1109/EMBC.2018.8513672\nClipp, Rachel B., Vicory, J., Mitran, S., S., K. J., Rhee, J. S., & Enquobahrie, A. P. (2019).\nTowards a real-time solution for virtual surgical planning of upper airway procedures, in-",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11118,
+   "char_end": 13178,
+   "text": "cluding computational fluid dynamics. Computer Methods in Biomechanics and Biomedical Engineering.\nGPU-LBM-simulation.\n(2014).\nIn GitHub repository.\nGitHub.\nhttps://github.com/\nmrpgraae/GPU-LBM-Simulation\nHe, X., & Luo, L.-S. (1997). Lattice Boltzmann model for the incompressible Navier-Stokes\nequation. Journal of Statistical Physics, 88(3-4), 927-944. https://doi.org/10.1103/\nPhysRevE.56.6811\nKrüger, T., Kusumaatmaja, H., Kuzmin, A., Shardt, O., Silva, G., & Viggen, E. M. (2017).\nThe lattice Boltzmann method. Springer. https://doi.org/10.1007/978-3-319-44649-3\nLatt, J., Chopard, B., Malaspinas, O., Deville, M., & Michler, A. (2008). Straight velocity\nboundaries in the lattice Boltzmann method. Physical Review E, 77(5), 056703. https:\n//doi.org/10.1103/PhysRevE.77.056703\nLattice boltzmann (LBM) simulation package for GPUs (CUDA, OpenCL). (2020). In GitHub\nrepository. GitHub. https://github.com/sailfish-team/sailfish\nLbm-gpu. (2014). In GitHub repository. GitHub. https://github.com/nyxcalamity/lbm-gpu\nMcCormick, M. M., Liu, X., Ibanez, L., Jomier, J., & Marion, C. (2014). ITK: Enabling\nreproducible research and open science. Frontiers in Neuroinformatics, 8, 13. https:\n//doi.org/10.3389/fninf.2014.00013\nOpenLB - open source lattice boltzmann code. (2020). In Website. OpenLB. https://www.\nopenlb.net/download/\nPalabos: Parallel lattice boltzmann solver. (2020). In GitHub repository. GitHub. https:\n//gitlab.com/unigespc/palabos\nQuammen, C. W., Taylor 2nd, R. M., Krajcevski, P., Mitran, S., Enquobahrie, A., Superfine,\nR., Davis, B., Davis, S., & Zdanski, C. (2016). The virtual pediatric airways workbench. Studies in Health Technology and Informatics, 220, 295. https://doi.org/10.\n3233/978-1-61499-625-5-295\nSucci, S. (2001). The lattice Boltzmann equation: For fluid dynamics and beyond. Oxford\nUniversity Press. https://doi.org/10.1063/1.1537916\nUbertini, S., Asinari, P., & Succi, S. (2010). Three ways to lattice Boltzmann: A unified timemarching picture. Physical Review E, 81(1), 016311. https://doi.org/10.1103/PhysRevE.\n81.016311",
+   "margin_text": ""
+  }
+ ]
+}

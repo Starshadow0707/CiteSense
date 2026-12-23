@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P452",
+ "doi": "10.21105/joss.02766",
+ "title": "OpenSCM Two Layer Model: A Python implementation of the two-layer climate model",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.02766.pdf",
+ "pdf_sha256": "e2c639e0dfcc66fe43b0a1b1d854499934df8c72fe6b76abe0423d9cf8933c54",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 400,
+   "doc_offset": 400,
+   "heading_end": 407,
+   "bbox": [
+    166.9,
+    270.0,
+    228.2,
+    284.4
+   ],
+   "section_end": 4952
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1331,
+   "doc_offset": 4952,
+   "heading_end": 4969,
+   "bbox": [
+    166.9,
+    415.8,
+    289.7,
+    430.1
+   ],
+   "section_end": 5838
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2217,
+   "doc_offset": 5838,
+   "heading_end": 5854,
+   "bbox": [
+    166.9,
+    613.3,
+    291.7,
+    627.7
+   ],
+   "section_end": 5967
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2346,
+   "doc_offset": 5967,
+   "heading_end": 5977,
+   "bbox": [
+    166.9,
+    692.1,
+    237.6,
+    706.5
+   ],
+   "section_end": 10266
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3619,
+   "text": "OpenSCM Two Layer Model: A Python implementation\nof the two-layer climate model\nZebedee Nicholls1, 2, 3 and Jared Lewis1, 2, 3\n\n1 Australian-German Climate & Energy College, The University of Melbourne, Parkville, Victoria,\nAustralia 2 School of Geography, Earth and Atmosphere Sciences, The University of Melbourne,\nParkville, Victoria, Australia 3 Climate Resource, Northcote, Victoria, Australia\n\nSummary\n\nThe evolution of the climate is controlled by highly complex physical dynamics. However, simplified representations are surprisingly powerful tools for understanding these dynamics (Held\net al., 2010) and making climate projections (Meinshausen, Smith, et al., 2011). The field of\nsimple climate modelling is widely used, in particular for assessing the climatic implications\nof large numbers of different emissions scenarios, a task that cannot be performed with more\ncomplex models because of computational constraints.\nOne of the most commonly used models of the climate’s response to changes in the “Earth’s\nenergy balance” (energy input compared to energy output of the earth system) is the two-layer\nmodel originally introduced by Held et al. (2010). While this model must be given energy\nimbalances (more precisely, radiative forcing) rather than emissions, it is nonetheless a widely\nused tool within climate science. Approximately speaking, the model represents the Earth\nSystem as an ocean with two-layers. The upper layer absorbs excess heat in the Earth System\nand then exchanges heat with the deep layer. As a result, in response to a perturbation, the\nmodel responds with a distinctive two-timescale response, commonly referred to as the “fast”\nand “slow” warming components. Since Held et al. (2010), the model has been extended to\ninclude updated representations of the efficiency of ocean heat uptake (Geoffroy, Saint-Martin,\nBellon, et al., 2013) as well as a state-dependent response to radiative forcing (Bloch-Johnson\net al., 2015; Rohrschneider et al., 2019).\nThere are many simple climate models in the scientific literature (Nicholls et al., 2020). Given\nthe context of this paper, we provide below a table of openly accessible models, their programming language, and their approach. These models are conceptually similar to the two-layer\nmodel implemented here except they use different parameterisations for ocean heat uptake and\nthe relationship between ocean heat uptake and warming. On top of the relationship between\nocean heat uptake and warming, these models also implement many other components of the\nclimate system, e.g., carbon cycle, methane cycle, and the relationship between changes in\natmospheric greenhouse gas concentrations and atmospheric energy fluxes. The exception is\nthe FaIR model (Smith et al., 2018), which uses the two-layer model as its thermal core.\nOpenSCM Two Layer Model is an object-oriented and open-source implementation of the\ntwo-layer model. It is written in Python, a user-friendly open-source language that is popular\nin the climate sciences, and uses the Pint package (Grecco & others, 2020), a widely used\nunits library, for unit handling. It provides an extensible interface for the two-layer model,\nwhich could then be coupled with other modules as researchers see fit. The implementation\nalso provides an easy way to convert between the two-layer model of Held et al. (2010) and\nthe mathematically equivalent two-timescale impulse response model, used most notably as\nthe thermal core of the FaIR model (Smith et al., 2018). The conversion between the two is\nan implementation of the proof by Geoffroy, Saint-Martin, Olivié, et al. (2013).",
+   "margin_text": "DOI: 10.21105/joss.02766\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Leonardo Uieda\nReviewers:\n• @sadielbartholomew\n• @ashiklom\n\nSubmitted: 07 October 2020\nPublished: 15 June 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3621,
+   "char_end": 6197,
+   "text": "Table 1: Brief overview of other simple climate models available in the scientific literature. Shown\nis the model name, a brief description and relevant URL(s), and the programming language in which\nthe model is written. The programming language shown is the one used for the model’s core; other\nlanguages might be used in the development repositories for, e.g., plotting. For a more extensive list\nof simple climate models and references which describe the models in detail, see Table 1 of Nicholls\net al. (2020).\n\nModel\nBrief description and URL\nLanguage\nFaIR\nModified impulse response (Smith et al., 2018),\nPython\ngithub.com/OMS-NetZero/FAIR\nGREB\nCoarse grid energy balance (Dommenget & Flöter,\nFortran 90\n2011), github.com/christianstassen/greb-official\nHector\nUpwelling-diffusion ocean energy balance (Hartin et\nC++\nal., 2015), github.com/JGCRI/hector\nMAGICC\nUpwelling-diffusion ocean four-box (hemispheric\nFortran 90\nland/ocean) energy balance (Meinshausen, Raper, et\nal., 2011), live.magicc.org (Pymagicc (Gieseke et al.,\n2018) provides a Python wrapper in\ngithub.com/openclimatedata/pymagicc)\nOSCAR\nEnergy balance with book-keeping land carbon cycle\nPython\n(Gasser et al., 2020), github.com/tgasser/OSCAR\nWASP\nEnergy balance with 8-box carbon cycle (Goodwin et\nC++\nal., 2019), github.com/WASP-\nESM/WASP_Earth_System_Model\n\nStatement of need\n\nOpenSCM Two Layer Model was designed to provide a clean, modularised, extensible interface\nfor one of the most commonly used simple climate models. It was used in Phase 1 of the\nReduced Complexity Model Intercomparison Project (Nicholls et al., 2020) as a point of\ncomparison for the other participating models.\nThe FaIR model (Smith et al., 2020) implements a mathematically equivalent model (under certain assumptions) but does not provide as clear a conversion between the two-layer\nmodel and the two-timescale response as is provided here. We hope that this implementation\ncould interface with other simple climate models like FaIR to allow simpler exploration of the\ncombined behaviour of interacting climate components with minimal coupling headaches.\nAs implemented here, the OpenSCM Two Layer Model interface is intended to be used in\nresearch or education.\n\nAcknowledgements\n\nWe thank Robert Gieseke for comments on the manuscript and for all of his efforts within the\nOpenSCM project.\n\nReferences\n\nBloch-Johnson, J., Pierrehumbert, R. T., & Abbot, D. S. (2015). Feedback temperature\ndependence determines the risk of high warming. Geophysical Research Letters, 42(12),\n4973-4980. https://doi.org/10.1002/2015GL064240",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6199,
+   "char_end": 9968,
+   "text": "Dommenget, D., & Flöter, J. (2011). Conceptual understanding of climate change with a\nglobally resolved energy balance model. Climate Dynamics, 37(11), 2143-2165. https:\n//doi.org/10.1007/s00382-011-1026-0\nGasser, T., Crepin, L., Quilcaille, Y., Houghton, R. A., Ciais, P., & Obersteiner, M. (2020).\nHistorical CO 2 emissions from land use and land cover change and their uncertainty.\nBiogeosciences, 17(15), 4075-4101. https://doi.org/10.5194/bg-17-4075-2020\nGeoffroy, O., Saint-Martin, D., Bellon, G., Voldoire, A., Olivié, D. J. L., & Tytéca, S. (2013).\nTransient climate response in a two-layer energy-balance model. Part II: Representation\nof the efficacy of deep-ocean heat uptake and validation for CMIP5 AOGCMs. Journal of\nClimate, 26(6), 1859-1876. https://doi.org/10.1175/JCLI-D-12-00196.1\nGeoffroy, O., Saint-Martin, D., Olivié, D. J. L., Voldoire, A., Bellon, G., & Tytéca, S. (2013).\nTransient climate response in a two-layer energy-balance model. Part i: Analytical solution\nand parameter calibration using CMIP5 AOGCM experiments. Journal of Climate, 26(6),\n1841-1857. https://doi.org/10.1175/JCLI-D-12-00195.1\nGieseke, R., Willner, S. N., & Mengel, M. (2018). Pymagicc: A python wrapper for the\nsimple climate model MAGICC. Journal of Open Source Software, 3(22), 516. https:\n//doi.org/10.21105/joss.00516\nGoodwin, P., Williams, R. G., Roussenov, V. M., & Katavouta, A. (2019). Climate sensitivity\nfrom both physical and carbon cycle feedbacks. Geophysical Research Letters, 46(13),\n7554-7564. https://doi.org/10.1029/2019gl082887\nGrecco, H. E., & others. (2020). Pint: Operate and manipulate physical quantities in python.\nIn GitHub repository. GitHub. https://github.com/hgrecco/pint\nHartin, C. A., Patel, P., Schwarber, A., Link, R. P., & Bond-Lamberty, B. P. (2015). A\nsimple object-oriented and open-source model for scientific and policy analyses of the\nglobal climate system - hector v1.0. Geoscientific Model Development, 8(4), 939-955.\nhttps://doi.org/10.5194/gmd-8-939-2015\nHeld, I. M., Winton, M., Takahashi, K., Delworth, T., Zeng, F., & Vallis, G. K. (2010). Probing the fast and slow components of global warming by returning abruptly to preindustrial\nforcing. Journal of Climate, 23(9), 2418-2427. https://doi.org/10.1175/2009JCLI3466.1\nMeinshausen, M., Raper, S. C. B., & Wigley, T. M. L. (2011). Emulating coupled atmosphereocean and carbon cycle models with a simpler model, MAGICC6 - part 1: Model description and calibration. Atmospheric Chemistry and Physics, 11(4), 1417-1456. https:\n//doi.org/10.5194/acp-11-1417-2011\nMeinshausen, M., Smith, S. J., Calvin, K., Daniel, J. S., Kainuma, M., Lamarque, J.-F.,\nMatsumoto, K., Montzka, S., Raper, S., Riahi, K., & others. (2011). The RCP greenhouse\ngas concentrations and their extensions from 1765 to 2300. Climatic Change, 109(1-2),\n213. https://doi.org/10.1007/s10584-011-0156-z\nNicholls, Z. R. J., Meinshausen, M., Lewis, J., Gieseke, R., Dommenget, D., Dorheim, K.,\nFan, C.-S., Fuglestvedt, J. S., Gasser, T., Golüke, U., Goodwin, P., Hartin, C., Hope, A.\nP., Kriegler, E., Leach, N. J., Marchegiani, D., McBride, L. A., Quilcaille, Y., Rogelj, J., …\nXie, Z. (2020). Reduced complexity model intercomparison project phase 1: Introduction\nand evaluation of global-mean temperature response. Geoscientific Model Development,\n13(11), 5175-5190. https://doi.org/10.5194/gmd-13-5175-2020\nRohrschneider, T., Stevens, B., & Mauritsen, T. (2019). On simple representations of the\nclimate response to external radiative forcing. Climate Dynamics, 53(5-6), 3131-3145.\nhttps://doi.org/10.1007/s00382-019-04686-4\nSmith, C. J., Forster, P. M., Allen, M., Leach, N., Millar, R. J., Passerello, G. A., & Regayre,\nL. A. (2018). FAIR v1.3: A simple emissions-based impulse response and carbon cycle",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9970,
+   "char_end": 10266,
+   "text": "model. Geoscientific Model Development, 11(6), 2273-2297. https://doi.org/10.5194/\ngmd-11-2273-2018\nSmith, C. J., Nicholls, Z. R. J., & Gieseke, R. (2020). FaIR: Finite amplitude impulse-reponse\nsimple climate-carbon-cycle model. In GitHub repository. GitHub. https://github.com/\nOMS-NetZero/FAIR",
+   "margin_text": ""
+  }
+ ]
+}

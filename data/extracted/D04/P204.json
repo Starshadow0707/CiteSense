@@ -1,0 +1,167 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P204",
+ "doi": "10.21105/joss.03326",
+ "title": "libfmp: A Python Package for Fundamentals of Music Processing",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.03326.pdf",
+ "pdf_sha256": "020fcb236293592efc3c651622bf4c7e27ca897caeaa1d64bbc20edc445038c0",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 143,
+   "doc_offset": 143,
+   "heading_end": 150,
+   "bbox": [
+    166.9,
+    258.8,
+    228.2,
+    273.1
+   ],
+   "section_end": 2208
+  },
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2208,
+   "doc_offset": 2208,
+   "heading_end": 2220,
+   "bbox": [
+    166.9,
+    590.0,
+    247.7,
+    604.4
+   ],
+   "section_end": 5314
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2071,
+   "doc_offset": 5314,
+   "heading_end": 5331,
+   "bbox": [
+    166.9,
+    417.5,
+    293.0,
+    431.8
+   ],
+   "section_end": 7145
+  },
+  {
+   "heading": "Design Choices",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 7145,
+   "heading_end": 7159,
+   "bbox": [
+    166.9,
+    100.2,
+    266.6,
+    114.5
+   ],
+   "section_end": 8714
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1569,
+   "doc_offset": 8714,
+   "heading_end": 8730,
+   "bbox": [
+    166.9,
+    377.6,
+    291.7,
+    392.0
+   ],
+   "section_end": 9602
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2457,
+   "doc_offset": 9602,
+   "heading_end": 9612,
+   "bbox": [
+    166.9,
+    553.4,
+    237.6,
+    567.8
+   ],
+   "section_end": 14201
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3241,
+   "text": "libfmp: A Python Package for Fundamentals of Music\nProcessing\n\nMeinard Müller1 and Frank Zalkow1\n\n1 International Audio Laboratories Erlangen\n\nSummary\n\nThe revolution in music distribution, storage, and consumption has fueled tremendous interest in developing techniques and tools for organizing, structuring, retrieving, navigating, and\npresenting music-related data. As a result, the academic field of music information retrieval\n(MIR) has matured over the last 20 years into an independent research area related to many\ndifferent disciplines, including engineering, computer science, mathematics, and musicology.\nIn this contribution, we introduce the Python package libfmp, which provides implementations\nof well-established model-based algorithms for various MIR tasks (with a focus on the audio\ndomain), including beat tracking, onset detection, chord recognition, music synchronization,\nversion identification, music segmentation, novelty detection, and audio decomposition. Such\ntraditional approaches not only yield valuable baselines for modern data-driven strategies (e.g.,\nusing deep learning) but are also instructive from an educational viewpoint deepening the understanding of the MIR task and music data at hand. Our libfmp package is inspired and\nclosely follows conventions as introduced by librosa, which is a widely used Python library\ncontaining standardized and flexible reference implementations of many common methods in\naudio and music processing (McFee et al., 2015). While the two packages overlap concerning\nbasic feature extraction and MIR algorithms, libfmp contains several reference implementations of advanced music processing pipelines not yet covered by librosa (or other open-source\nsoftware). Whereas the librosa package is intended to facilitate the high-level composition\nof basic methods into complex pipelines, a major emphasis of libfmp is on the educational\nside, promoting the understanding of MIR concepts by closely following the textbook on Fundamentals of Music Processing (FMP) (Müller, 2015). In this way, we hope that libfmp\nconstitutes a valuable complement to existing open-source toolboxes such as librosa while\nfostering education and research in MIR.\n\nIntroduction\n\nThanks to the rich and challenging domain of music, the MIR field has many things to offer\nto signal processing and other research disciplines (Müller et al., 2019). In particular, many\nMIR tasks can motivate application scenarios to introduce, explain, and study techniques for\naudio processing, time-series analysis, and information retrieval. Furthermore, the increasing\navailability of suitably designed software packages and freely accessible web-based frameworks\nhave made education in MIR, signal processing, and general computer science more interactive.\nSince its beginnings, the MIR community has contributed several excellent toolboxes that\nprovide modular source code for processing and analyzing music signals. Prominent examples\nare essentia (Bogdanov et al., 2013), madmom (Böck et al., 2016), Marsyas (Tzanetakis,\n2009), or the MIRtoolbox (Lartillot & Toiviainen, 2007). These toolboxes are mainly designed\nfor research-oriented access to audio processing, yielding code for audio feature extraction and",
+   "margin_text": "DOI: 10.21105/joss.03326\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @brunaw\n• @expectopatronum\n\nSubmitted: 27 April 2021\nPublished: 20 July 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3243,
+   "char_end": 7143,
+   "text": "various MIR applications. Providing modular and readable code in combination with advanced\nMIR pipelines, the librosa package (McFee et al., 2015) strives for a low barrier to entry MIR\nresearch, thus representing a prominent example of building a bridge between education and\nresearch.\nMotivated by educational considerations, the FMP notebooks, which are a comprehensive\ncollection of educational material for teaching and learning fundamentals of music processing\n(FMP), were recently introduced (Müller & Zalkow, 2019). Closely following the textbook\nby Müller (2015), the FMP notebooks comprise detailed textbook-like explanations of central\ntechniques and algorithms combined with Python code examples that illustrate how to implement the methods. All components, including the introductions of MIR scenarios, illustrations,\nsound examples, technical concepts, mathematical details, and code examples, are integrated\ninto a unified framework based on Jupyter notebooks. Thus, the FMP notebooks provide\nan interactive framework for students to learn about and experiment with signal processing\nand MIR algorithms. However, when students transition from being learners to becoming\nresearchers, they may outgrow the FMP notebooks and begin developing their own DSP\nmethods and programs (Müller et al., 2021). The libfmp package is designed to aid students\nwith this transition by providing proper software support for building and experimenting with\ncomplex MIR pipelines. Whereas the FMP notebooks offer an introduction to fundamental\nconcepts in MIR step by step, the libfmp package bundles the presented core concepts in the\nform of well-documented and easy-to-use Python functions. While integrating and building\non the librosa package, libfmp offers alternative implementations of basic concepts in signal\nprocessing (comparing and discussing differences in the FMP notebooks). As a main contribution, libfmp provides various reference implementations of previously published MIR methods,\nnot yet covered by librosa and other publicly available Python software.\n\nStatement of Need\n\nGoing beyond and complementing existing Python packages, the libfmp package contains\n(previously unpublished) reference implementations of MIR algorithms from the literature as\nwell as new Python implementations of previously published MATLAB toolboxes. For example, libfmp includes the core functionality of the MATLAB Tempogram Toolbox (Grosche &\nMüller, 2011a, 2011b)1 for computing various mid-level tempogram representations (Grosche\net al., 2010) and for extracting beat and local pulse information (Grosche & Müller, 2011a).\nFurthermore, libfmp extends the MATLAB SM Toolbox (Müller et al., 2014)2 for computing\nand enhancing similarity matrices with applications to music structure analysis. In particular, it contains a Python reference implementation for audio thumbnailing as introduced by\nMüller et al. (2013) and novel functionality for generating synthetic self-similarity matrices\nfrom reference annotations. Other examples of previously unpublished reference implementations from the literature include the computation of tempo curves (Müller et al., 2009),\nthe fragment-level retrieval of different music performances (Müller et al., 2005), and the\nseparation of audio signals into harmonic, percussive, and residual components (Driedger et\nal., 2014). Also, libfmp contains an implementation of a novel baseline algorithm for tuning\nestimation. Finally, as shown in the FMP notebooks, the functions of libfmp can be used to\nconduct systematic series of experiments as described in the literature for tasks such as musically informed audio decomposition (Ewert & Müller, 2012) and automated chord recognition\nusing different chroma feature types (Jiang et al., 2011).\n\n1https://www.audiolabs-erlangen.de/resources/MIR/tempogramtoolbox\n2https://www.audiolabs-erlangen.de/resources/MIR/SMtoolbox",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7145,
+   "char_end": 10370,
+   "text": "Design Choices\n\nWhen designing libfmp, we had different objectives in mind. First, we tried to keep a close\nconnection to the textbook by Müller (2015) and the FMP notebooks (Müller & Zalkow,\n2019), thus establishing a close relationship between theory and practice. To this end, we\ncarefully adopted naming conventions and the code structure to match the textbook’s mathematical notions and algorithmic concepts. Furthermore, we split the package libfmp into\nsubpackages (called B, C1, C2, …, C8) corresponding to the textbook’s chapters. Furthermore, the docstring of each libfmp function specifies the FMP notebook where the function is\nintroduced (typically in a step-by-step fashion interleaved with additional explanations). Second, we followed many of the design principles suggested by librosa (McFee et al., 2015) to\nkeep the entry barrier for students and researchers who may not be programming experts low.\nIn particular, the programming style is kept explicit and straightforward with a flat, functional\nhierarchy. Third, based on expert knowledge, we specified a meaningful variable preset within\neach function, which allows users to experiment with the code immediately.\nThe code of libmfp is hosted in a publicly available GitHub repository.3 We also provide an\nAPI documentation for the libfmp functions,4 which complements the educational step-by-step explanations given in the FMP notebooks.5 Finally, we included the libfmp package into\nthe Python package index PyPi, such that libfmp can be installed with the standard Python\npackage manager pip.6\n\nAcknowledgements\n\nThe libfmp package builds on results, material, and insights that have been obtained in close\ncollaboration with different people. We would like to express our gratitude to former and current students, collaborators, and colleagues who have influenced and supported us in creating\nthis package, including Vlora Arifi-Müller, Stefan Balke, Michael Krause, Brian McFee, Sebastian Rosenzweig, Fabian-Robert Stöter, Steve Tjoa, Angel Villar-Corrales, Christof Weiß,\nand Tim Zunner. We also thank the German Research Foundation (DFG) for various research\ngrants that allowed us for conducting fundamental research in music processing (in particular,\nDFG-MU 2686/11-1, DFG-MU 2686/12-1). The International Audio Laboratories Erlangen\nare a joint institution of the Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU) and\nFraunhofer Institute for Integrated Circuits IIS.\n\nReferences\n\nBogdanov, D., Wack, N., Gómez, E., Gulati, S., Herrera, P., Mayor, O., Roma, G., Salamon,\nJ., Zapata, J. R., & Serra, X. (2013). Essentia: An audio analysis library for music information retrieval. Proceedings of the International Society for Music Information Retrieval\nConference (ISMIR), 493-498. https://doi.org/10.5281/zenodo.1415016\nBöck, S., Korzeniowski, F., Schlüter, J., Krebs, F., & Widmer, G. (2016). Madmom: A new\nPython audio and music signal processing library. Proceedings of the ACM International\nConference on Multimedia (ACM-MM), 1174-1178. https://doi.org/10.1145/2964284.\n2973795\n\n3https://github.com/meinardmueller/libfmp\n4https://meinardmueller.github.io/libfmp\n5https://www.audiolabs-erlangen.de/FMP\n6https://pypi.org/project/libfmp",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10372,
+   "char_end": 13990,
+   "text": "Driedger, J., Müller, M., & Disch, S. (2014). Extending harmonic-percussive separation of\naudio signals. Proceedings of the International Society for Music Information Retrieval\nConference (ISMIR), 611-616. https://doi.org/10.5281/zenodo.1415226\nEwert, S., & Müller, M. (2012). Using score-informed constraints for NMF-based source\nseparation. Proceedings of the IEEE International Conference on Acoustics, Speech, and\nSignal Processing (ICASSP), 129-132. https://doi.org/10.1109/ICASSP.2012.6287834\nGrosche, P., & Müller, M. (2011a). Extracting predominant local pulse information from\nmusic recordings. IEEE Transactions on Audio, Speech, and Language Processing, 19(6),\n1688-1701. https://doi.org/10.1109/TASL.2010.2096216\nGrosche, P., & Müller, M. (2011b). Tempogram Toolbox: MATLAB tempo and pulse analysis\nof music recordings. Demos and Late Breaking News of the International Society for Music\nInformation Retrieval Conference (ISMIR).\nGrosche, P., Müller, M., & Kurth, F. (2010). Cyclic tempogram - a mid-level tempo representation for music signals. Proceedings of IEEE International Conference on Acoustics,\nSpeech, and Signal Processing (ICASSP), 5522-5525. https://doi.org/10.1109/ICASSP.\n2010.5495219\nJiang, N., Grosche, P., Konz, V., & Müller, M. (2011). Analyzing chroma feature types for\nautomated chord recognition. Proceedings of the AES Conference on Semantic Audio.\nLartillot, O., & Toiviainen, P. (2007). MIR in MATLAB (II): A toolbox for musical feature\nextraction from audio. Proceedings of the International Society for Music Information\nRetrieval Conference (ISMIR), 127-130. https://doi.org/10.5281/zenodo.1417145\nMcFee, B., Raffel, C., Liang, D., Ellis, D. P. W., McVicar, M., Battenberg, E., & Nieto,\nO. (2015). Librosa: Audio and music signal analysis in Python. Proceedings the Python\nScience Conference, 18-25. https://doi.org/10.25080/Majora-7b98e3ed-003\nMüller, M. (2015). Fundamentals of music processing [Monograph]. Springer Verlag.\nMüller, M., Jiang, N., & Grohganz, H. (2014). SM Toolbox: MATLAB implementations\nfor computing and enhancing similarity matrices. Proceedings of the Audio Engineering\nSociety (AES) Conference on Semantic Audio.\nMüller, M., Jiang, N., & Grosche, P. (2013). A robust fitness measure for capturing repetitions\nin music recordings with applications to audio thumbnailing. IEEE Transactions on Audio,\nSpeech, and Language Processing, 21(3), 531-543. https://doi.org/10.1109/TASL.2012.\n2227732\nMüller, M., Konz, V., Scharfstein, A., Ewert, S., & Clausen, M. (2009). Towards automated\nextraction of tempo parameters from expressive music recordings. Proceedings of the\nInternational Society for Music Information Retrieval Conference (ISMIR), 69-74. https:\n//doi.org/10.5281/zenodo.1416024\nMüller, M., Kurth, F., & Clausen, M. (2005). Audio matching via chroma-based statistical\nfeatures. Proceedings of the International Society for Music Information Retrieval Conference (ISMIR), 288-295. https://doi.org/10.5281/zenodo.1416800\nMüller, M., McFee, B., & Kinnaird, K. (2021). Interactive learning of signal processing\nthrough music. IEEE Signal Processing Magazine, Accepted for publication.\nMüller, M., Pardo, B., Mysore, G. J., & Välimäki, V. (2019). Recent advances in music signal\nprocessing. IEEE Signal Processing Magazine, 36(1), 17-19. https://doi.org/10.1109/\nMSP.2018.2876190\nMüller, M., & Zalkow, F. (2019). FMP Notebooks: Educational material for teaching\nand learning fundamentals of music processing. Proceedings of the International Society for Music Information Retrieval Conference (ISMIR), 573-580. https://doi.org/10.\n5281/zenodo.3527872",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13992,
+   "char_end": 14201,
+   "text": "Tzanetakis, G. (2009). Music analysis, retrieval and synthesis of audio signals MARSYAS.\nProceedings of the ACM International Conference on Multimedia (ACM-MM), 931-932.\nhttps://doi.org/10.1145/1631272.1631459",
+   "margin_text": ""
+  }
+ ]
+}

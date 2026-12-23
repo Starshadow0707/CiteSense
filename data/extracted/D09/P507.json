@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P507",
+ "doi": "10.21105/joss.02073",
+ "title": "COLNA: A Python Package to Analyze Complex, Linear Networks",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.02073.pdf",
+ "pdf_sha256": "c69d31bc2685b2183efc9a3309ec41d288f7beee803da37b16365eea3586c046",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 170,
+   "doc_offset": 170,
+   "heading_end": 177,
+   "bbox": [
+    166.9,
+    255.7,
+    217.9,
+    267.6
+   ],
+   "section_end": 1068
+  },
+  {
+   "heading": "Functionality and Features",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 1068,
+   "doc_offset": 1068,
+   "heading_end": 1094,
+   "bbox": [
+    166.9,
+    536.4,
+    312.0,
+    548.4
+   ],
+   "section_end": 2212
+  },
+  {
+   "heading": "Statement of Need and Commercial Alternatives",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 460,
+   "doc_offset": 2212,
+   "heading_end": 2257,
+   "bbox": [
+    166.9,
+    348.5,
+    488.1,
+    362.9
+   ],
+   "section_end": 3359
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1607,
+   "doc_offset": 3359,
+   "heading_end": 3375,
+   "bbox": [
+    166.9,
+    547.7,
+    291.7,
+    562.1
+   ],
+   "section_end": 3621
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1869,
+   "doc_offset": 3621,
+   "heading_end": 3631,
+   "bbox": [
+    166.9,
+    638.9,
+    237.6,
+    653.2
+   ],
+   "section_end": 4699
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 1750,
+   "text": "COLNA: A Python Package to Analyze Complex, Linear\nNetworks\n\nPascal Stark1 and Lorenz K. Müller1\n\n1 IBM Research - Zürich, Säumerstrasse 4, 8803 Rüschlikon, Switzerland\n\nSummary\n\nThe complex linear network analyzer (COLNA) python package analytically computes the\npropagation of complex valued signals in networks with linear nodes and directed, complex\nvalued and delayed edges (Fig. 1). COLNA offers an easy and well-documented interface,\nwhich allows users to quickly build network models and understand their behaviour. Its main\npurpose is to compute coherent wave propagation through linear photonic circuits, but COLNA\nmight be useful in any research area where signal propagation through linear complex networks\nis of practical relevance.\n\n(cid:2)\n5 ⋅\n(cid:2)\nNode C\n(cid:1)\n(cid:1) =\n(cid:3)\n(cid:3) =\nΔ (cid:5)\n(cid:2)\nΔΔ\n\nInput\nNode A\nNode B\nOutput\n(cid:1)\n(cid:2)\n(cid:3)\nΔ(cid:5)\n\nFigure 1: Example of a recurrent network with three nodes that can be modelled using COLNA. The\nedge parameters (a, φ and ∆t) can be numeric or symbolic numbers (variables).\n\nFunctionality and Features\n\nFig. 2 illustrates the core functionality of COLNA. Networks are assembled by adding nodes\nand edges. To verify the assembly, networks can be visualized as a graph. In a next step,\nCOLNA computes all paths leading from input to output nodes, including recurrent paths,\ndown to a certain amplitude accuracy threshold. It supports the mixed use of numeric and\nsymbolic numbers (variables) for all edge properties, returning either a numeric or analytic\ndescription of the waves’ phase and amplitude at the output nodes. Testbenches provide\nfunctionality to inject complex valued signals to the network and compute the resulting signals\nat the output nodes.",
+   "margin_text": "DOI: 10.21105/joss.02073\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @brandondube\n• @DiegoJRR\n\nSubmitted: 30 January 2020\nPublished: 25 February 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 1752,
+   "char_end": 4175,
+   "text": "a\nVisualize\nEvaluate\na1.0 * v_1**1, p2, d1\n\nb\na0.5 * v_3**1, p0.0 + v_4*1, d3\n\na1.0 * v_2**1, p1, d2\n\nc\n\nAssemble network by\nCOLNA Testbench\nadding nodes and edges\nnet.add_nodes(...)\nnet.add_edges(...)\n\nFigure 2: Illustration of COLNA’s core functions. Assembly and visualization of complex valued\nnetworks, evaluation of the wave propagation from input to output nodes. A testbench injects signals\nto the network and records the signals at the output nodes.\n\nStatement of Need and Commercial Alternatives\n\nToday, integrated Si photonic circuits (PIC) cover a large range of functionality, from optical\ninterconnects (Pavesi & Lockwood, 2016) to neuromorphic computing (Vandoorne et al.,\n2014) and sensing applications (Bogaerts et al., 2012). COLNA makes it possible to model\nsuch systems and provides an analytic expression of the systems transfer matrix. The analytic\nexpression is often useful to better understand the effect of system parameters (i.e. edge\nparameters) variation on the output signal. With its simple interface COLNA is also well suited\nfor educational purposes, where analytic expression help to better understand the functionality\nof simple photonic networks, like for example a Mach-Zehnder interferometer. Commercial\nalternatives to model photonic circuits include for example Lumerical Intereconnect (Lumerical\nInc., 2020) or Caphe (Fiers et al., 2012), which both simulate the signal propagation through\nphotonic systems using time- and frequency domain methods. In contrast to COLNA they\nsupport non-linear components, but do not provide an analytic description of the network.\n\nAcknowledgements\n\nThis project has received funding from the EU-H2020 research and innovation program under\ngrant no. 688579 (PHRESCO) and from the Swiss National Science Foundation under grant\nno. 175801 (Novel Architectures for Photonic Reservoir Computing).\n\nReferences\n\nBogaerts, W., Heyn, P. de, Vaerenbergh, T. van, Vos, K. de, Kumar Selvaraja, S., Claes, T.,\nDumon, P., et al. (2012). Silicon microring resonators. Laser and Photonics Reviews,\n6(1), 47-73. doi:10.1002/lpor.201100017\nFiers, M., Vaerenbergh, T. V., Caluwaerts, K., Ginste, D. V., Schrauwen, B., Dambre, J., &\nBienstman, P. (2012). Time-domain and frequency-domain modeling of nonlinear optical\ncomponents at the circuit-level using a node-based approach. Journal of the Optical\nSociety of America B, 29(5), 896-900. doi:10.1364/JOSAB.29.000896",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4177,
+   "char_end": 4699,
+   "text": "Lumerical Inc. (2020). Lumerical. Retrieved from https://www.lumerical.com/products/\nPavesi, L., & Lockwood, D. J. (Eds.).\n(2016).\nSilicon Photonics III. Topics in\napplied physics (Vol.\n122).\nBerlin, Heidelberg:\nSpringer Berlin Heidelberg.\ndoi:10.1007/978-3-642-10503-6\nVandoorne, K., Mechet, P., Van Vaerenbergh, T., Fiers, M., Morthier, G., Verstraeten, D.,\nSchrauwen, B., et al. (2014). Experimental demonstration of reservoir computing on a\nsilicon photonics chip. Nature Communications, 5, 1-6. doi:10.1038/ncomms4541",
+   "margin_text": ""
+  }
+ ]
+}

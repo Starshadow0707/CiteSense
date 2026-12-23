@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P460",
+ "doi": "10.21105/joss.04120",
+ "title": "QDistRnd: A GAP package for computing the distance of quantum error-correcting codes",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.04120.pdf",
+ "pdf_sha256": "5b53665f767d06d7ccaa14a2d9b6421df1d60a7cdd3199143316afa2392c3a9b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 436,
+   "doc_offset": 436,
+   "heading_end": 443,
+   "bbox": [
+    166.9,
+    279.2,
+    228.2,
+    293.5
+   ],
+   "section_end": 1428
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1428,
+   "doc_offset": 1428,
+   "heading_end": 1445,
+   "bbox": [
+    166.9,
+    455.0,
+    289.7,
+    469.3
+   ],
+   "section_end": 5275
+  },
+  {
+   "heading": "Functionality of the package",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1953,
+   "doc_offset": 5275,
+   "heading_end": 5303,
+   "bbox": [
+    166.9,
+    401.0,
+    353.8,
+    415.4
+   ],
+   "section_end": 7222
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 7222,
+   "heading_end": 7238,
+   "bbox": [
+    166.9,
+    101.7,
+    291.7,
+    116.0
+   ],
+   "section_end": 7596
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 374,
+   "doc_offset": 7596,
+   "heading_end": 7606,
+   "bbox": [
+    166.9,
+    193.8,
+    237.6,
+    208.1
+   ],
+   "section_end": 12260
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 3320,
+   "text": "QDistRnd: A GAP package for computing the distance of\nquantum error-correcting codes\nLeonid P. Pryadko1,2, Vadim A. Shabashov2, and Valerii K. Kozin3,2\n\n1 Department of Physics & Astronomy, University of California, Riverside, California, 92521 USA 2\nThe Department of Physics & Engineering, ITMO University, St. Petersburg, 197101 Russia 3\nDepartment of Physics, University of Basel, Klingelbergstrasse 82, CH-4056 Basel, Switzerland\n\nSummary\nThe GAP package QDistRnd implements a probabilistic algorithm for finding the minimum\ndistance of a quantum low-density parity-check code linear over a finite field GF(q). At each\nstep several codewords are randomly drawn from a distribution biased toward smaller weights.\nThe corresponding weights are used to update the upper bound on the distance, which eventually\nconverges to the minimum distance of the code. While there is no performance guarantee, an\nempirical convergence criterion is given to estimate the probability that a minimum weight\ncodeword has been found. In addition, a format for storing matrices associated with q-ary\nquantum codes is introduced and implemented via the provided import/export functions. The\nformat, MTXE, is based on the well established MaTrix market eXchange (MTX) Coordinate\nformat developed at NIST, and is designed for full backward compatibility with this format.\nThus, MTXE files are readable by any software package which supports MTX.\n\nStatement of need\nMulti-particle quantum correlations can be destroyed rapidly in the presence of errors due\nto noise, environment, or just random control errors (Nielsen & Chuang, 2000). Quantum\nerror correction (QEC) gives a unique way of controlling such errors and enables, at least\ntheoretically, an arbitrarily long quantum computation when error probability p is below certain\nthreshold, p c > 0.\nQEC requires the use of specially designed quantum error-correcting codes (QECCs). One of\nthe most important parameters of a QECC is the code distance, the minimum weight of a\nnon-trivial logical operator in the code. While for some code families the distance is known\nor can be related to that of a classical linear error-correcting code, as, e.g., in the case of\nhypergraph-product and related codes (Tillich & Zémor, 2009; Zeng & Pryadko, 2019, 2020),\nin many cases the distance has to be computed directly (Bravyi & Hastings, 2014; Guth &\nLubotzky, 2014; Kovalev & Pryadko, 2013b; Panteleev & Kalachev, 2021b). Computing the\ndistance is related to the problem of minimum-weight syndrome-based decoding; just like for\nthe classical linear codes (Evseev, 1983), this problem is NP-hard (note that truly optimal\nmaximum-likelihood decoding for quantum codes requires degeneracy to be taken into account\nand is a #P-complete problem (Iyer & Poulin, 2015)).\nTo our knowledge, there is no freely available software for computing the distance of a q-ary\nquantum stabilizer code. A version of the Zimmermann algorithm for finding the distance\nof linear codes is implemented in Magma (Bosma et al., 1997), and has been adapted in\napplication to quantum codes, see http://magma.maths.usyd.edu.au/magma/handbook/text/\n1971#22279. Its performance, in particular, in application to practically important (Kovalev\n& Pryadko, 2013a) highly-degenerate quantum codes, also known as quantum LDPC codes,",
+   "margin_text": "DOI: 10.21105/joss.04120\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Daniel S. Katz\nReviewers:\n• @oscarhiggott\n• @pan-pavel\n\nSubmitted: 01 December 2021\nPublished: 22 March 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3322,
+   "char_end": 7220,
+   "text": "has not been tested by the authors. Several C and C++ programs for computing the minimum\ndistance of qubit (binary) Calderbank-Shor-Steane (CSS) codes in various stages of development\ncan also be found at the GitHub respository QEC-pages, owned by one of the authors.\nThe lack of available software has caused researchers in the field of QECC to either skip the\nminimum distance calculations altogether (Panteleev & Kalachev, 2021b), or develop their\nown suboptimal algorithms. In particular, Bravyi and Hastings (Bravyi & Hastings, 2014) used\nan exhaustive search over all non-trivial codewords for calculating the minimum distances.\nNote that for some families of QECCs, the distance can be calculated efficiently. In particular,\nN. P. Breuckmann (2017) described an algorithm attributed to S. Bravyi for computing the\ndistance of a surface code based on a locally planar graph; for such a code of length n with\nk logical qubits, the distance can be computed in O(kn2 log n) steps. Similarly, a version of\nthe error-impulse method (Declercq & Fossorier, 2008; Hu et al., 2004) based on the belief\npropagation decoding algorithm designed for linear LDPC codes can in principle be used for\nquantum LDPC codes. We are not aware of any applications of such a technique to QECCs.\nWe should mention recent theoretical constructions that prove the existence of families of\nquantum LDPC codes with stabilizer generators of bounded weight and linear (or almost\nlinear) minimum distances (Nikolas P. Breuckmann & Eberhardt, 2021; Hastings et al., 2021;\nPanteleev & Kalachev, 2021a, 2022). Hardly any of the codes from the described families have\nbeen explicitly constructed, the reason being that the constructions are expected to produce\nvery long codes. Thus, there is also a need to develop software for calculating minimal distances\nof quantum codes and optimized specifically for long (n > 103) and very long (n > 105)\nquantum LDPC codes based on qubits.\n\nFunctionality of the package\nThe distance-finding routines in the package QDistRnd are derived from the code originally\nwritten by one of the authors. Implemented algorithm is a variant of the random Information\nSet (IS) algorithm based on random column permutations and Gauss elimination (Coffey &\nGoodman, 1990; Kruk, 1989; Leon, 1988). Its eventual convergence for quantum stabilizer\ncodes can be proved based on the existence (Cuéllar et al., 2021) of a permutation matrix P\nsuch that the reduced row echelon form of the matrix G0 = GP contains a vector with the\nweight equal to the distance of the linear code generated by the rows of G. Further, a related\nCovering Set (CS) algorithm has a provable performance (Dumer et al., 2017) for generic\n(non-LDPC) quantum codes based on random matrices; the corresponding estimate of the\nnumber of iterations needed to obtain the distance with probability sufficiently close to 1 also\napplies for the IS algorithm.\nThe GAP computer algebra system was chosen because of its excellent support for linear\nalgebra over finite fields. The package QDistRnd gives a reference implementation of the\nalgorithm, with a focus on generality and matrix formats, but not necessarily performance.\nNevertheless, the routines are sufficiently fast when dealing with codes of practically important\nblock lengths n . 103.\nThe package also contains functions for importing/exporting matrices with elements in a given\n(finite) Galois field, and a description of a text-based format MTXE based on the well-established\nMaTrix market eXchange (MTX) Coordinate format developed at NIST (National Institute of\nStandards and Technology, 2013). The extension is implemented via structured comments,\nwhich guarantees full backward compatibility with the original MTX format. Thus, MTXE files\ncan be read directly by any software package that supports MTX, although some additional\nprocessing of matrix elements may be required.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7222,
+   "char_end": 10190,
+   "text": "Acknowledgements\nWe are grateful to Ilya Dumer for multiple helpful discussions on the subject. L.P.P. was\nfinancially supported in part by the NSF Division of Physics via grants 1820939 and 2112848, and\nby the Government of the Russian Federation through the ITMO Fellowship and Professorship\nProgram. V.K.K. acknowledges the support from the Georg H. Endress foundation.\n\nReferences\nBosma, W., Cannon, J., & Playoust, C. (1997). The Magma algebra system. I. The user\nlanguage. J. Symbolic Comput., 24(3-4), 235-265. https://doi.org/10.1006/jsco.1996.\n0125\nBravyi, S., & Hastings, M. B. (2014). Homological product codes. Proc. Of the 46th ACM\nSymposium on Theory of Computing (STOC 2014), 273-282. https://arxiv.org/abs/1311.\n0885\nBreuckmann, N. P. (2017). Homological quantum codes beyond the toric code [PhD thesis,\nRWTH Aachen University]. https://doi.org/10.18154/RWTH-2018-01100\nBreuckmann, Nikolas P., & Eberhardt, J. N. (2021). Balanced product quantum codes. IEEE\nTransactions on Information Theory, 67(10), 6653-6674. https://doi.org/10.1109/TIT.\n2021.3097347\nCoffey, J. T., & Goodman, R. M. (1990). The complexity of information set decoding. IEEE\nTrans. Info. Theory, 36(5), 1031-1037. https://doi.org/10.1109/18.57202\nCuéllar, M. P., Gómez-Torrecillas, J., Lobillo, F. J., & Navarro, G. (2021). Genetic algorithms\nwith permutation-based representation for computing the distance of linear codes. Swarm\nand Evolutionary Computation, 60, 100797. https://doi.org/10.1016/j.swevo.2020.100797\nDeclercq, D., & Fossorier, M. (2008). Improved impulse method to evaluate the low weight profile of sparse binary linear codes. Information Theory, 2008. ISIT 2008. IEEE International\nSymposium on, 1963-1967. https://doi.org/10.1109/ISIT.2008.4595332\nDumer, I., Kovalev, A. A., & Pryadko, L. P. (2017). Distance verification for classical and\nquantum LDPC codes. IEEE Trans. Inf. Th., 63(7), 4675-4686. https://doi.org/10.1109/\nTIT.2017.2690381\nEvseev, G. S. (1983). Complexity of decoding for linear codes. Probl. Peredachi Informacii,\n19, 3-8. http://mi.mathnet.ru/ppi1159\nGuth, L., & Lubotzky, A. (2014). Quantum error correcting codes and 4-dimensional arithmetic\nhyperbolic manifolds. Journal of Mathematical Physics, 55(8), 082202. https://doi.org/\n10.1063/1.4891487\nHastings, M. B., Haah, J., & O’Donnell, R. (2021). Fiber bundle codes: Breaking the\nN1/2 polylog(N) barrier for quantum LDPC codes. STOC 2021: Proceedings of the\n53rd Annual ACM SIGACT Symposium on Theory of Computing, 1276-1288. https:\n//doi.org/10.1145/3406325.3451005\nHu, X.-Y., Fossorier, M. P. C., & Eleftheriou, E. (2004). On the computation of the minimum\ndistance of low-density parity-check codes. Communications, 2004 IEEE International\nConference on, 2, 767-771. https://doi.org/10.1109/ICC.2004.1312605\nIyer, P., & Poulin, D. (2015). Hardness of decoding quantum stabilizer codes. IEEE Transactions on Information Theory, 61(9), 5209-5223. https://doi.org/10.1109/TIT.2015.\n2422294",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10192,
+   "char_end": 12260,
+   "text": "Kovalev, A. A., & Pryadko, L. P. (2013a). Fault tolerance of quantum low-density parity\ncheck codes with sublinear distance scaling. Phys. Rev. A, 87, 020304(R). https:\n//doi.org/10.1103/PhysRevA.87.020304\nKovalev, A. A., & Pryadko, L. P. (2013b). Quantum Kronecker sum-product low-density\nparity-check codes with finite rate. Phys. Rev. A, 88, 012311. https://doi.org/10.1103/\nPhysRevA.88.012311\nKruk, E. A. (1989). Decoding complexity bound for linear block codes. Probl. Peredachi Inf.,\n25(3), 103-107. http://mi.mathnet.ru/eng/ppi665\nLeon, J. S. (1988). A probabilistic algorithm for computing minimum weights of large errorcorrecting codes. IEEE Trans. Info. Theory, 34(5), 1354-1359. https://doi.org/10.1109/\n18.21270\nNational Institute of Standards and Technology. (2013). Matrix market exchange formats.\nonline. https://math.nist.gov/MatrixMarket/formats.html\nNielsen, M. A., & Chuang, I. L. (2000). Quantum computation and quantum infomation.\nCambridge Unive. Press.\nPanteleev, P., & Kalachev, G. (2021a). Asymptotically good quantum and locally testable\nclassical LDPC codes. http://arxiv.org/abs/2111.03654\nPanteleev, P., & Kalachev, G. (2021b). Degenerate quantum LDPC codes with good finite\nlength performance. Quantum, 5, 585. https://doi.org/10.22331/q-2021-11-22-585\nPanteleev, P., & Kalachev, G. (2022). Quantum LDPC codes with almost linear minimum\ndistance. IEEE Transactions on Information Theory, 68(1), 213-229. https://doi.org/10.\n1109/TIT.2021.3119384\nTillich, J.-P., & Zémor, G. (2009). √\nQuantum LDPC codes with positive rate and minimum\ndistance proportional to\nn. Proc. IEEE Int. Symp. Inf. Theory (ISIT), 799-803.\nhttps://doi.org/10.1109/ISIT.2009.5205648\nZeng, W., & Pryadko, L. P. (2019). Higher-dimensional quantum hypergraph-product codes\nwith finite rates. Phys. Rev. Lett., 122, 230501. https://doi.org/10.1103/PhysRevLett.\n122.230501\nZeng, W., & Pryadko, L. P. (2020). Minimal distances for certain quantum product codes\nand tensor products of chain complexes. Phys. Rev. A, 102, 062402. https://doi.org/10.\n1103/PhysRevA.102.062402",
+   "margin_text": ""
+  }
+ ]
+}

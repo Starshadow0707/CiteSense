@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P629",
+ "doi": "10.21105/joss.02521",
+ "title": "EFAtools: An R package with fast and flexible implementations of exploratory factor analysis tools",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.02521.pdf",
+ "pdf_sha256": "86ab222a00b967008400223d2cc6dcc6572ae90e755668fd18161eb550c5a922",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 361,
+   "doc_offset": 361,
+   "heading_end": 368,
+   "bbox": [
+    166.9,
+    280.7,
+    228.2,
+    295.1
+   ],
+   "section_end": 1943
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1943,
+   "doc_offset": 1943,
+   "heading_end": 1960,
+   "bbox": [
+    166.9,
+    558.1,
+    293.0,
+    572.5
+   ],
+   "section_end": 4097
+  },
+  {
+   "heading": "Development and Purpose",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 858,
+   "doc_offset": 4097,
+   "heading_end": 4120,
+   "bbox": [
+    166.9,
+    244.2,
+    340.7,
+    258.5
+   ],
+   "section_end": 5830
+  },
+  {
+   "heading": "Installation",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5830,
+   "heading_end": 5842,
+   "bbox": [
+    166.9,
+    100.2,
+    239.3,
+    114.5
+   ],
+   "section_end": 6113
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 283,
+   "doc_offset": 6113,
+   "heading_end": 6129,
+   "bbox": [
+    166.9,
+    202.6,
+    291.7,
+    216.9
+   ],
+   "section_end": 6212
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 382,
+   "doc_offset": 6212,
+   "heading_end": 6222,
+   "bbox": [
+    166.9,
+    269.1,
+    237.6,
+    283.4
+   ],
+   "section_end": 8792
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 3237,
+   "text": "EFAtools: An R package with fast and flexible\nimplementations of exploratory factor analysis tools\n\nMarkus D. Steiner1 and Silvia Grieder2\n\n1 Center for Cognitive and Decision Sciences, Department of Psychology, University of Basel,\nSwitzerland 2 Division of Developmental and Personality Psychology, Department of Psychology,\nUniversity of Basel, Switzerland\n\nSummary\n\nIn the social sciences, factor analysis is a widely used tool to identify latent constructs underlying task performance or the answers to questionnaire items. Exploratory factor analysis\n(EFA) is a data-driven approach to factor analysis and is used to extract a smaller number\nof common factors that represent or explain the common variance of a larger set of manifest\nvariables (see, e.g., Watkins, 2018 for an overview). Several decisions have to be made in\nadvance when performing an EFA, including the number of factors to extract, and the extraction and rotation method to be used. After a factor solution has been found, it is useful to\nsubject the resulting factor solution to an orthogonalization procedure to achieve a hierarchical\nfactor solution with one general and several specific factors. This situation especially applies\nto data structures in the field of intelligence research where usually high, positive factor intercorrelations occur. From this orthogonalized, hierarchical solution, the variance can then be\npartitioned to estimate the relative importance of the general versus the specific factors using\nomega reliability coefficients (e.g., McDonald, 1999).\nEFAtools is an R package (R Core Team, 2020) that enables fast and flexible analyses in an\nEFA framework, from tests for suitability of the data for factor analysis and factor retention\ncriteria to hierarchical factor analysis with Schmid-Leiman transformation (Schmid & Leiman,\n1957) and McDonald’s omegas (e.g., McDonald, 1999). The package’s core functionalities\nare listed in Table 1.\n\nStatement of Need\n\nCompared to other R packages with which EFA can be performed, EFAtools has several\nadvantages, including fast implementations using Rcpp (Eddelbuettel & Balamuta, 2017; Eddelbuettel & Sanderson, 2014), more flexibility in the adjustment of implementation features,\nthe ability to reproduce the R psych (Revelle, 2020) and SPSS (IBM, 2015) implementations\nof some analyses methods (see vignette Replicate SPSS and R psych results with EFAtools), as\nwell as the inclusion of recommended implementations for these methods based on simulation\nanalyses (Grieder & Steiner, 2020). Finally, the package includes the implementation of the,\nas of yet, most comprehensive set of factor retention criteria in R, including recently developed\ncriteria such as the Hull method (Lorenzo-Seva, Timmerman, & Kiers, 2011), comparison data\n(Ruscio & Roche, 2012), and the empirical Kaiser criterion (Braeken & van Assen, 2016).\nAs recommended by Auerswald & Moshagen (2019), multiple factor retention criteria should\nbe examined simultaneously to check their convergence, which now is easily possible with a\ncomprehensive function in EFAtools incorporating all implemented factor retention criteria for\nsimultaneous application. Minor advantages over and above the existing implementations in R",
+   "margin_text": "DOI: 10.21105/joss.02521\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Frederick Boehm\nReviewers:\n• @jacobsoj\n• @chainsawriot\n\nSubmitted: 19 July 2020\nPublished: 16 September 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3239,
+   "char_end": 5828,
+   "text": "include that when intending to perform a Schmid-Leiman transformation, this can be done on\nan obliquely rotated solution obtained with functions from the EFAtools or the psych package\ninstead of being forced to perform the whole EFA procedure again. Moreover, our implementation of McDonald’s omegas calculations include the possibility of manual variable-to-factor\ncorrespondences (as are needed for variance partitioning for predetermined / theoretical composites) in addition to automatically determined variable-to-factor correspondences (as done,\nfor example, in the psych package). Further, the EFAtools function to compute McDonald’s\nomegas can easily be applied on EFAtools and psych Schmid-Leiman solutions as well as on\nlavaan (Rosseel, 2012) second-order, bifactor, and single factor solutions (including solutions\nfrom multiple group analyses).\n\nDevelopment and Purpose\n\nEFAtools was designed for use in the social sciences in general and is especially suitable\nfor research on cognitive abilities or other hierarchically organized constructs as well as for\nmore time-consuming applications such as in simulation analyses. Its development arose\nfrom the need for a tool for easy replication and comparison of EFA solutions from different\nprograms, namely R and SPSS (Grieder & Steiner, 2020), and has already been used in another\npublication (Grieder & Grob, 2019). The package was then expanded for a broader, easy, fast,\nand flexible use of EFA tools such that it is now suitable for most projects within the EFA\nframework.\n\nTable 1: Core functionalities of EFAtools.\n\nTopic\nMethod\nFunction\nSuitability for factor analysis\nBartlett’s test of sphericity\nBARTLETT()\nKaiser-Meyer-Olkin criterion\nKMO()\nFactor retention criteria\nComparison data\nCD()\nEmpirical Kaiser criterion\nEKC()\nHull method\nHULL()\nKaiser-Guttman criterion\nKGC()\nParallel analysis\nPARALLEL()\nScree plot\nSCREE()\nSequential model tests\nSMT()\nRMSEA lower bound criterion\nSMT()\nAIC criterion\nSMT()\nFactor extraction methods\nPrincipal axis factoring\nEFA()\nMaximum likelihood\nEFA()\nUnweighted least squares\nEFA()\nRotation methods\nOrthogonal: Varimax, equamax,\nEFA()\nquartimax, geominT, bentlerT,\nbifactorT\nOblique: Promax, oblimin,\nEFA()\nquartimin, simplimax, bentlerQ,\ngeominQ, bifactorQ\nFactor scores\nDifferent methods for calculating\nFACTOR_SCORES()\nfactor scores\nHierarchical factor analysis\nSchmid-Leiman transformation\nSL()\nMcDonald’s omegas\nOMEGA()\n\nNote. All functions for suitability for factor analysis and factor retention criteria can be called\nin any desired combination using the N_FACTORS() function.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5830,
+   "char_end": 8507,
+   "text": "Installation\n\nThe EFAtools package can be installed from CRAN using install.packages(\"EFAtools\n\"). Moreover, the development version can be installed from GitHub (https://github.com/\nmdsteiner/EFAtools) using devtools::install_github(\"mdsteiner/EFAtools\", buil\nd_vignettes = TRUE).\n\nAcknowledgements\n\nWe thank Dirk Wulff for helpful suggestions concerning the C++ implementations.\n\nReferences\n\nAuerswald, M., & Moshagen, M. (2019). How to determine the number of factors to retain in\nexploratory factor analysis: A comparison of extraction methods under realistic conditions.\nPsychological Methods, 24(4), 468-491. doi:10.1037/met0000200\nBraeken, J., & van Assen, M. A. L. M. (2016). An empirical Kaiser criterion. Psychological\nMethods, 22(3), 450-466. doi:10.1037/met0000074\nEddelbuettel, D., & Balamuta, J. J. (2017). Extending R with C++: A brief introduction to\nRcpp. PeerJ Preprints, 5, e3188v1. doi:10.7287/peerj.preprints.3188v1\nEddelbuettel, D., & Sanderson, C. (2014). RcppArmadillo: Accelerating R with highperformance C++ linear algebra.\nComputational Statistics and Data Analysis, 71,\n1054-1063. doi:10.1016/j.csda.2013.02.005\nGrieder, S., & Grob, A. (2019). Exploratory factor analysis of the Intelligence and Development\nScales-2: Implications for theory and practice. Assessment. Advance online publication.\ndoi:10.1177/1073191119845051\nGrieder, S., & Steiner, M. D. (2020). Algorithmic jingle jungle: A comparison of implementations of Principal Axis Factoring and promax rotation in R and SPSS. PsyArXiv.\ndoi:10.31234/osf.io/7hwrm\nIBM, C. (2015). IBM SPSS Statistics for Macintosh, Version 23.0. Armonk, NY.\nLorenzo-Seva, U., Timmerman, M. E., & Kiers, H. A. L. (2011). The Hull Method for\nselecting the number of common factors. Multivariate Behavioral Research, 46(2), 340-\n364. doi:10.1080/00273171.2011.564527\nMcDonald, R. P. (1999). Test theory: A unified treatment. Mahwah, NJ: Erlbaum.\nISBN: 978-1-4106-0108-7\nR Core Team. (2020). R: A language and environment for statistical computing. Vienna,\nAustria: R Foundation for Statistical Computing. Retrieved from https://www.R-project.\norg/\nRevelle, W. (2020). Psych: Procedures for psychological, psychometric, and personality research. Evanston, IL: Northwestern University. Retrieved from https://CRAN.R-project.\norg/package=psych\nRosseel, Y. (2012). lavaan: An R package for structural equation modeling. Journal of\nStatistical Software, 48(2), 1-36. doi:10.18637/jss.v048.i02\nRuscio, J., & Roche, B. (2012). Determining the number of factors to retain in an exploratory\nfactor analysis using comparison data of known factorial structure. Psychological Assessment, 24(2), 282-292. doi:10.1037/a0025697",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8509,
+   "char_end": 8792,
+   "text": "Schmid, J., & Leiman, J. M. (1957). The development of hierarchical factor solutions. Psychometrika, 22, 53-61. doi:10.1007/BF02289209\nWatkins, M. W. (2018). Exploratory factor analysis: A guide to best practice. Journal of\nBlack Psychology, 44, 219-246. doi:10.1177/0095798418771807",
+   "margin_text": ""
+  }
+ ]
+}

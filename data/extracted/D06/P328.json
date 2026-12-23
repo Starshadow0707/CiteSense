@@ -1,0 +1,167 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P328",
+ "doi": "10.21105/joss.03065",
+ "title": "AgentPy: A package for agent-based modeling in Python",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.03065.pdf",
+ "pdf_sha256": "589118838c1e0b5a6e363e6592331ddb200ef023eaada9df2a27b6936a4ea6f2",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 253,
+   "doc_offset": 253,
+   "heading_end": 265,
+   "bbox": [
+    166.9,
+    220.9,
+    247.7,
+    235.3
+   ],
+   "section_end": 1168
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1168,
+   "doc_offset": 1168,
+   "heading_end": 1185,
+   "bbox": [
+    166.9,
+    402.7,
+    293.0,
+    417.1
+   ],
+   "section_end": 2617
+  },
+  {
+   "heading": "Basic structure",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 93,
+   "doc_offset": 2617,
+   "heading_end": 2632,
+   "bbox": [
+    166.9,
+    372.2,
+    265.7,
+    386.5
+   ],
+   "section_end": 3202
+  },
+  {
+   "heading": "Model example",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 678,
+   "doc_offset": 3202,
+   "heading_end": 3215,
+   "bbox": [
+    166.9,
+    704.7,
+    267.1,
+    719.1
+   ],
+   "section_end": 6568
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 849,
+   "doc_offset": 6568,
+   "heading_end": 6584,
+   "bbox": [
+    166.9,
+    453.5,
+    291.7,
+    467.9
+   ],
+   "section_end": 6902
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1183,
+   "doc_offset": 6902,
+   "heading_end": 6912,
+   "bbox": [
+    166.9,
+    545.7,
+    237.6,
+    560.0
+   ],
+   "section_end": 9009
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2522,
+   "text": "AgentPy: A package for agent-based modeling in Python\nJoël Foramitti1, 2\n\n1 Institute of Environmental Science and Technology, Universitat Autònoma de Barcelona, Spain 2\nInstitute for Environmental Studies, Vrije Universiteit Amsterdam, The Netherlands\nIntroduction\nAgent-based models allow for computer simulations based on the autonomous behavior of\nheterogeneous agents. They are used to generate and understand the emergent dynamics of\ncomplex systems, with applications in fields like ecology (DeAngelis & Diaz, 2019), cognitive\nsciences (Madsen et al., 2019), management (North & Macal, 2007), policy analysis (Castro\net al., 2020), economics (Arthur, 2021; Farmer & Foley, 2009), and sociology (Bianchi &\nSquazzoni, 2015).\nAgentPy is an open-source library for the development and analysis of agent-based models. It\naims to provide an intuitive syntax for the creation of models together with advanced tools for\nscientific applications. The framework is written in Python 3, and optimized for interactive\ncomputing with IPython and Jupyter. A reference of all features as well as a model library\nwith tutorials and examples can be found in the documentation.1\n\nStatement of Need\nThere are numerous modeling and simulation tools for agent-based models, each with their own\nparticular focus and style (Abar et al., 2017). Notable examples are NetLogo (Wilensky, 1999),\nwhich is written in Scala/Java and has become the most established tool in the field; and\nMesa (Masad & Kazil, 2015), a more recent framework that has popularized the development\nof agent-based models in Python.\nAgentPy’s main distinguishing feature is that it integrates the many different tasks of agentbased modeling within a single environment for interactive computing. This includes the\ncreation of custom agent and model types, interactive simulations (Figure 1) similar to the\ntraditional NetLogo interface, numeric experiments over multiple runs, and the subsequent\ndata analysis of the output. All of these can be performed within a Jupyter Notebook.\nThe software is further designed for scientific applications, and includes tools for parameter sampling (similar to NetLogo’s BehaviorSpace), Monte Carlo experiments, random number generation, parallel computing, and sensitivity analysis. Beyond these built-in features,\nAgentPy is also designed for compatibility with established Python libraries like EMA Workbench, NetworkX, NumPy, pandas, SALib, SciPy, and seaborn.\n\n1Link to the AgentPy documentation: https://agentpy.readthedocs.io",
+   "margin_text": "DOI: 10.21105/joss.03065\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Sebastian Benthall\nReviewers:\n• @jamesdamillington\n• @martibosch\n\nSubmitted: 16 January 2021\nPublished: 22 June 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2524,
+   "char_end": 3396,
+   "text": "Figure 1: An interactive simulation of Schelling’s segregation model in a Jupyter Notebook.\n\nBasic structure\nThe AgentPy framework follows a nested structure that is illustrated in Figure 2. The basic\nbuilding blocks are the agents, which can be placed within (multiple) environments with\ndifferent topologies such as a network, a spatial grid, or a continuous space. Models are used\nto initiate these objects, perform a simulation, and record data. Experiments can run a model\nover multiple iterations and parameter combinations. The resulting output data can then be\nsaved and re-arranged for analysis and visualization.\n\nFigure 2: Nested structure of the AgentPy framework.\n\nModel example\nThe following code shows an example of a simple model that explores the distribution of\nwealth under a randomly trading population of agents. The original version of this model was",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3398,
+   "char_end": 5717,
+   "text": "written in Mesa, allowing for a comparison of the syntax between the two frameworks.2 To\nstart, we import the AgentPy library as follows:\nimport agentpy as ap\nWe then define a new type of Agent. The method setup will be called automatically at\nthe agent’s creation. Each agent starts with one unit of wealth. wealth_transfer will be\ncalled by the model during each time-step. When called, the agent randomly selects a trading\npartner and hands them one unit of their wealth, given that they have one to spare.\nclass WealthAgent(ap.Agent):\n\ndef setup(self):\nself.wealth = 1\n\ndef wealth_transfer(self):\nif self.wealth > 0:\npartner = self.model.agents.random()\npartner.wealth += 1\nself.wealth -= 1\nNext, we define a Model. The method setup is called at the beginning the simulation,\nstep is called during each time-step, and end is called after the simulation has finished. An\nAgentList is used to create a set of agents that can then be accessed as a group. The\nattribute p is used to access the model’s parameters. And the method record is used to store\ndata for later analysis.\nclass WealthModel(ap.Model):\n\ndef setup(self):\nself.agents = ap.AgentList(self, self.p.n, WealthAgent)\n\ndef step(self):\nself.agents.wealth_transfer()\n\ndef end(self):\nself.agents.record('wealth')\nTo run a simulation, a new instance of the model is created with a dictionary of parameters.\nWhile the parameter n is used in the model’s setup, the parameter steps automatically defines\nthe maximum number of time-steps. Alternatively, the simulation could also be stopped with\nModel.stop. To perform the actual simulation, one can use Model.run.\nparameters = {'n': 100, 'steps': 100}\nmodel = MoneyModel(parameters)\nresults = model.run()\nParameters can also be defined as ranges and used to generate a Sample. This sample can\nthen be used to initiate an Experiment that can repeatedly run the model over multiple\nparameter combinations and iterations. In the following example, the parameter n is varied\nfrom 1 to 100 and the simulation is repeated 10 times for each value of n.\nparameters = {'n': ap.IntRange(1, 100), 'steps': 100}\nsample = ap.Sample(parameters, n=10)\nexp = ap.Experiment(MoneyModel, sample, iterations=10, record=True)\nresults = exp.run()\n\n2For a direct comparison, see: https://agentpy.readthedocs.io/en/stable/comparison.html",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5719,
+   "char_end": 7954,
+   "text": "The output of both models and experiments is given as a DataDict with tools to save, arrange,\nand analyse data. Here, we use the seaborn library to display a histogram of the experiment’s\noutput. The plot is presented in Figure 3. It shows that the random interaction of the agents\ncreates an inequality of wealth that resembles a Boltzmann-Gibbs distribution.\nimport seaborn as sns\nsns.histplot(data=results.variables.MoneyAgent, binwidth=1)\n\nwealth\n\n2000\n\n1500\n\n1000\n\n500\n\n0\n0\n2\n4\n6\n8\n10\n\nFigure 3: Histogram of the agents’ wealth in the model example.\n\nMore examples - including spatial environments, networks, stochastic processes, interactive\nsimulations (see Figure 1), animations, and sensitivity analysis - can be found in the model\nlibrary and user guides of the documentation. For questions and ideas, please visit the discussion forum.3\n\nAcknowledgements\nThis study has received funding through an ERC Advanced Grant from the European Research\nCouncil (ERC) under the European Union’s Horizon 2020 research and innovation programme\n(grant agreement n° 741087). I thank Jeroen C.J.M van den Bergh, Ivan Savin, Martí Bosch,\nand James Millington for their helpful comments.\n\nReferences\n\nAbar, S., Theodoropoulos, G. K., Lemarinier, P., & O’Hare, G. M. P. (2017). Agent based\nmodelling and simulation tools: A review of the state-of-art software. Computer Science\nReview, 24, 13-33. https://doi.org/10.1016/j.cosrev.2017.03.001\nArthur, W. B. (2021). Foundations of complexity economics. Nature Reviews Physics, 3,\n136-145. https://doi.org/10.1038/s42254-020-00273-3\nBianchi, F., & Squazzoni, F. (2015). Agent-based models in sociology. WIREs Computational\nStatistics, 7(4), 284-306. https://doi.org/10.1002/wics.1356\nCastro, J., Drews, S., Exadaktylos, F., Foramitti, J., Klein, F., Konc, T., Savin, I., & Bergh,\nJ. van den. (2020). A review of agent-based modeling of climate-energy policy. WIREs\nClimate Change, 11(4), e647. https://doi.org/10.1002/wcc.647\nDeAngelis, D. L., & Diaz, S. G. (2019). Decision-making in agent-based modeling: A current\nreview and future prospectus. Frontiers in Ecology and Evolution, 6, 237. https://doi.\n\n3Link to the AgentPy dicussion forum: https://github.com/JoelForamitti/agentpy/discussions",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7956,
+   "char_end": 9009,
+   "text": "org/10.3389/fevo.2018.00237\nFarmer, J. D., & Foley, D. (2009). The economy needs agent-based modelling. Nature,\n460(7256), 685-686. https://doi.org/10.1038/460685a\nMadsen, J. K., Bailey, R., Carrella, E., & Koralus, P. (2019). Analytic versus computational\ncognitive models: Agent-based modeling as a tool in cognitive sciences. Current Directions\nin Psychological Science, 28(3), 299-305. https://doi.org/10.1177/0963721419834547\nMasad, David, & Kazil, Jacqueline. (2015). Mesa: An Agent-Based Modeling Framework.\nIn Kathryn Huff & James Bergstra (Eds.), Proceedings of the 14th Python in Science\nConference (pp. 51-58). https://doi.org/10.25080/Majora-7b98e3ed-009\nNorth, M. J., & Macal, C. M. (2007). Managing business complexity: Discovering strategic\nsolutions with agent-based modeling and simulation. Oxford University Press. https:\n//doi.org/10.1093/acprof:oso/9780195172119.001.0001\nWilensky, U. (1999). NetLogo. Center for Connected Learning; Computer-Based Modeling,\nNorthwestern University. Evanston, IL. http://ccl.northwestern.edu/netlogo/",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P239",
+ "doi": "10.21105/joss.10492",
+ "title": "SARXarray: Xarray extension for Synthetic Aperture Radar data",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.10492.pdf",
+ "pdf_sha256": "5f0460292ad85e477c30732491fa9aea2e141fd3b6a41d4f4595d760aeb17544",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 279,
+   "doc_offset": 279,
+   "heading_end": 286,
+   "bbox": [
+    166.9,
+    279.1,
+    213.8,
+    290.6
+   ],
+   "section_end": 912
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 912,
+   "doc_offset": 912,
+   "heading_end": 929,
+   "bbox": [
+    166.9,
+    397.1,
+    264.1,
+    408.7
+   ],
+   "section_end": 2020
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2020,
+   "doc_offset": 2020,
+   "heading_end": 2038,
+   "bbox": [
+    166.9,
+    610.8,
+    253.8,
+    622.3
+   ],
+   "section_end": 3060
+  },
+  {
+   "heading": "Software design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 261,
+   "doc_offset": 3060,
+   "heading_end": 3075,
+   "bbox": [
+    166.9,
+    152.8,
+    245.9,
+    164.4
+   ],
+   "section_end": 3617
+  },
+  {
+   "heading": "Research impact statement",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 818,
+   "doc_offset": 3617,
+   "heading_end": 3642,
+   "bbox": [
+    166.9,
+    294.8,
+    304.1,
+    306.4
+   ],
+   "section_end": 4169
+  },
+  {
+   "heading": "Tutorial",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1370,
+   "doc_offset": 4169,
+   "heading_end": 4177,
+   "bbox": [
+    166.9,
+    418.8,
+    205.8,
+    430.4
+   ],
+   "section_end": 4638
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1839,
+   "doc_offset": 4638,
+   "heading_end": 4654,
+   "bbox": [
+    166.9,
+    590.6,
+    262.2,
+    602.2
+   ],
+   "section_end": 5323
+  },
+  {
+   "heading": "AI usage disclosure",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5323,
+   "heading_end": 5342,
+   "bbox": [
+    166.9,
+    101.0,
+    263.7,
+    112.6
+   ],
+   "section_end": 6127
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 804,
+   "doc_offset": 6127,
+   "heading_end": 6137,
+   "bbox": [
+    166.9,
+    266.9,
+    221.0,
+    278.5
+   ],
+   "section_end": 9039
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2797,
+   "text": "SARXarray: Xarray extension for Synthetic Aperture\nRadar data\nOu Ku 1, Fakhereh (Sarah) Alidoost 1, Simon van Diepen 2, and Freek\nvan Leijen 2\n\n1 Netherlands eScience Center, Netherlands 2 Department of Geoscience and Remote Sensing, Delft\nUniversity of Technology, Netherlands\n\nSummary\nSatellite-based Synthetic Aperture Radar (SAR) provides invaluable data for Earth Observation.\nThe Interferometric SAR (InSAR) technique (Hanssen, 2001), which utilizes a stack of SAR\nimages in Single Look Complex (SLC) format, plays a significant role in various surface\nmotion monitoring applications, e.g., civil-infrastructure stability (Chang et al., 2017; Chang\n& Hanssen, 2014; Özer et al., 2019), and hydrocarbon extraction (Fokker et al., 2016; Zhang\net al., 2022). To facilitate advanced data processing for InSAR communities, we developed\nSARXarray, an Xarray extension for handling co-registered SLC SAR stacks.\n\nStatement of Need\nSatellite-based SAR generates data stacks with long temporal coverage, wide spatial coverage,\nand high spatio-temporal resolution (Moreira et al., 2013). Handling SAR data stacks in an\nefficient way is a common challenge within the InSAR community. To address this challenge,\nHigh-Performance Computing (HPC) is often used to process data in a parallel and distributed\nmanner. However, to fully leverage HPC capabilities, data processing workflows need to be\ncustomized for each specific use-case.\nTo facilitate efficient processing of SLC SAR stacks and minimize code customization, we\ndeveloped SARXarray.\n\nSARXarray leverages two well-established Python libraries, Xarray (Hoyer & Hamman, 2017)\nand Dask (Rocklin, 2015) from the Pangeo community. It utilizes Xarray’s support on labeled\nmulti-dimensional datasets to stress the space-time character of an SLC SAR stack. Dask is\nused to perform lazy evaluation of operations and block-wise computations. SARXarray can\nbe integrated into existing Python workflows of InSAR processing and deployed on a variety of\ncompute infrastructures.\n\nState of the field\nA similar open-source library xarray-sentinel (Amici & others, 2024) exists for handling raw\nSentinel-1 GRD and SLC data as lazy-loaded Xarray Datasets. Despite the similar goals of\ndigesting SAR data into lazy-loaded Xarray Datasets, SARXarray and xarray-sentinel are\ndesigned for different applications:\n• SARXarray is designed to handle co-registered SLC stacks, instead of raw Sentinel-1 data\nproducts from European Space Agency (ESA). It is able to lazily read the output of\ntwo common SLC co-registration tools: DORIS and SNAP into Xarray objects. The two\ntools perform the necessary coregistration step, which aligns the SLCs in a stack to a\ncommon reference frame. The generated outputs can be further used in Time-Series\nInSAR (TS-InSAR) processing.",
+   "margin_text": "DOI: 10.21105/joss.10492\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Rachel Wegener\nReviewers:\n• @weiji14\n• @gmarupilla\n\nSubmitted: 20 March 2026\nPublished: 20 August 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2799,
+   "char_end": 5321,
+   "text": "• SARXarray supports interferometric stacks from other sensors than Sentinel-1, as long\nas they can be co-registered by SNAP or DORIS. It reads the output from the two\nco-registration tools, and relies on them to handle the specificities of different sensors.\n\nSoftware design\nSARXarray is designed as an extension of Xarray using accessors. This design is motivated by\nthe Xarray community’s recommendation, in order to isolate the extension from API changes\nof the core Xarray library.\nThe software has three main components:\n• an I/O module that lazily loads/writes binary SLCs and related metadata\n• a Stack accessor that provides basic SAR-specific operations (amplitude/phase extraction\nand Mean-Reflection-Map generation)\n• a utility module that provides functions for multi-Looking and coherence calculation.\n\nResearch impact statement\nSARXarray is a dependency of CAROLINE (Contextual and Autonomous processing of satellite\nRadar Observations for Learning and Interpreting the Natural and built Environment), which is\nan InSAR processing framework developed by the InSAR group of Delft University of Technology.\nIt has facilitated the data processing of multiple InSAR research projects (Brouwer & Hanssen,\n2025; Conroy et al., 2024; Lumban-Gaol et al., 2025).\nSARXarray is a recognized related project of the Xarray ecosystem, see the Xarray user-guide\npage.\n\nTutorial\nWe provide a tutorial as a Jupyter notebook to demonstrate the functionalities of SARXarray:\nTutorial Jupyter notebook\nThe tutorial includes the following steps:\n• Installation and data preparation\n• Lazy loading a SAR data stack in binary format as an Xarray Dataset\n• Attaching attributes to the loaded stack\n• Applying common SAR operations on the loaded stack such as:\n- Multi-Looking\n- Creation of a Mean-Reflectivity-Map (MRM)\n- Estimation of coherence\n\nAcknowledgements\nThe authors express sincere gratitude to the Dutch Research Council (Nederlandse Organisatie\nvoor Wetenschappelijk Onderzoek, NWO) for their generous funding of the SARXarray\ndevelopment through the Collaboration in Innovative Technologies (CIT 2021) Call, grant\nNLESC.CIT.2021.006. We would like to extend special thanks to SURF for providing valuable\ncomputational resources for SARXarray testing via grants EINF-2051, EINF-4287 and EINF-\n6883.\nWe would also like to thank Dr. Francesco Nattino, Dr. Meiert Willem Grootes and Dr. Pranav\nChandramouli of the Netherlands eScience Center for the insightful discussions, which are\nimportant contributions to this work.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5323,
+   "char_end": 8723,
+   "text": "AI usage disclosure\nIn writing the software documentation and the JOSS paper, GPT-5 was used for language\nimprovements for grammar correction and style edits.\nSpecifically, in the documentation process, an agent skill (under path ../.github/skills/releasechangelog) is used to generate changelog entries from git tags and commit history. The\ngenerated content was always reviewed and edited by a human before being committed to the\nrepository.\nAdditionally, various language models were used via GitHub Copilot in Pull Request reviews,\nfor pre-filtering obvious issues such as typos, small logical errors, and for suggesting code\nimprovements. All suggestions from AI were reviewed and verified by the authors before\nmerging into the codebase. The correctness of the code was ensured by the unit tests.\n\nReferences\nAmici, A., & others. (2024). Xarray-sentinel. https://github.com/bopen/xarray-sentinel\nBrouwer, W. S., & Hanssen, R. F. (2025). On the definition of an independent stochastic\nmodel for InSAR time series. IEEE Transactions on Geoscience and Remote Sensing, 63,\n1-11. https://doi.org/10.1109/TGRS.2025.3600893\nChang, L., Dollevoet, R. P. B. J., & Hanssen, R. F. (2017). Nationwide railway monitoring using\nsatellite SAR interferometry. IEEE Journal of Selected Topics in Applied Earth Observations\nand Remote Sensing, 10(2), 596-604. https://doi.org/10.1109/JSTARS.2016.2584783\nChang, L., & Hanssen, R. F. (2014). Detection of cavity migration and sinkhole risk using\nradar interferometric time series. Remote Sensing of Environment, 147, 56-64. https:\n//doi.org/10.1016/j.rse.2014.03.002\nConroy, P., Lumban-Gaol, Y., Diepen, S. van, Leijen, F. van, & Hanssen, R. F. (2024).\nFirst wide-area Dutch peatland subsidence estimates based on InSAR. IGARSS 2024\n- 2024 IEEE International Geoscience and Remote Sensing Symposium, 10732-10735.\nhttps://doi.org/10.1109/IGARSS53475.2024.10642504\nFokker, P., Wassing, B., van Leijen, F., Hanssen, R., & Nieuwland, D. (2016). Application\nof an ensemble smoother with multiple data assimilation to the Bergermeer gas field,\nusing PS-InSAR. Geomechanics for Energy and the Environment, 5(March), 16-28. https:\n//doi.org/10.1016/j.gete.2015.11.003\nHanssen, R. F. (2001). Radar interferometry: Data interpretation and error analysis. Kluwer\nAcademic Publishers. https://doi.org/10.1007/0-306-47633-9\nHoyer, S., & Hamman, J. (2017). Xarray: N-D labeled arrays and datasets in Python. Journal\nof Open Research Software, 5(1). https://doi.org/10.5334/jors.148\nLumban-Gaol, Y., Conroy, P., van Diepen, S., van Leijen, F., & Hanssen, R. (2025). Peat\nsubsidence and dynamics in Midden-Delfland, the Netherlands, from time series InSAR\nanalysis and the SPAMS model. Geoderma, 463, 117551. https://doi.org/10.1016/j.\ngeoderma.2025.117551\nMoreira, A., Prats-Iraola, P., Younis, M., Krieger, G., Hajnsek, I., & Papathanassiou, K. P.\n(2013). A tutorial on Synthetic Aperture Radar. IEEE Geoscience and Remote Sensing\nMagazine, 1(1), 6-43. https://doi.org/10.1109/MGRS.2013.2248301\nÖzer, I. E., Leijen, F. J. van, Jonkman, S. N., & Hanssen, R. F. (2019). Applicability of satellite\nradar imaging to monitor the conditions of levees. Journal of Flood Risk Management,\n12(S2), e12509. https://doi.org/10.1111/jfr3.12509\nRocklin, M. (2015). Dask: Parallel computation with blocked algorithms and task scheduling.\nSciPy 2015. https://doi.org/10.25080/Majora-7b98e3ed-013",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8725,
+   "char_end": 9039,
+   "text": "Zhang, B., Chang, L., & Stein, A. (2022). A model-backfeed deformation estimation method\nfor revealing 20-year surface dynamics of the Groningen gas field using multi-platform SAR\nimagery. International Journal of Applied Earth Observation and Geoinformation, 111,\n102847. https://doi.org/10.1016/j.jag.2022.102847",
+   "margin_text": ""
+  }
+ ]
+}

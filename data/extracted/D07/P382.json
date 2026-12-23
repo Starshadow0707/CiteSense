@@ -1,0 +1,92 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P382",
+ "doi": "10.21105/joss.01145",
+ "title": "strandCheckR: An R package for quantifying and removing double strand sequences for strand-specific RNA-seq",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.01145.pdf",
+ "pdf_sha256": "176fcba49750e21077c4538298a16abbd32c69e824c281dcb850e7ffdae5e93b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 194,
+   "doc_offset": 194,
+   "heading_end": 201,
+   "bbox": [
+    166.9,
+    292.1,
+    228.2,
+    306.4
+   ],
+   "section_end": 5813
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 5813,
+   "heading_end": 5823,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 6686
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2939,
+   "text": "strandCheckR: An R package for quantifying and\nremoving double strand sequences for strand-specific\nRNA-seq\n\nThu-Hien To1 and Stephen M Pederson1\n\n1 Bioinformatics Hub - University of Adelaide\n\nSummary\n\nRNA-seq data reveals the expression level of every gene/transcript extracted from a specific tissue of an individual. Numerous research questions can involve a study of the\nrelationship between gene expression and phenotypes, or treatment groups. However,\nassessing data quality is the first step before performing any analysis. fastqc (Andrews,\n2014) has become an industry-standard quality control tool for much high throughput\nsequencing data. This package aims to provide an additional quality control step for\nstrand-specific RNA-seq data, to quickly detect issues with library preparation, and also\nto rescue it in some less extreme cases.\nWithin the genome, each gene is encoded on either the positive or negative strand, which is\nused as the template for transcribed, single-stranded RNA. In high-throughput sequencing technology, cellular RNA molecules are extracted, fragmented then several library\npreparation steps are performed before being sequenced in a massively parallel reaction,\nwhich generates millions of reads. A sequencing machine is agnostic to the original strand\nof the fragments, however, a strand-specific library preparation protocol (Zhong et al.,\n2011) is able to preserve information about the strand of the original RNA template\nmolecule. Hence, in the bam file, which is obtained from mapping reads back to the\nreference genome, reads deriving from the same RNA molecule should be mapped to the\nsame strand. In contrast, if contaminating genomic DNA is present, the double stranded\nnature of these molecules will lead to reads aligning to both strands. By studying the\nstrand of aligned reads within a suitable window, we can identify the presence of reads\nwhich are likely to derive from double stranded DNA fragments.\nIn the R package strandCheckR, we use a sliding window to scan any bam files under\nreview. This will return a data frame giving the coordinates of each window and the\nnumber of reads aligning to the +/− strands within it. Using this data frame, users\ncan plot a histogram of strand proportions which can enable identification of the levels\nof DNA contamination. In the example shown in Fig.1, the file s1.sorted.bam has\nminimal contaminating DNA, whilst the file s2.sorted.bam shows a pattern consistent\nwith contamination.\nWe also provide a scatter plot with threshold guidelines (Fig.2) which can help to select\nan appropriate threshold τ (0:5 < τ < 1) to filter reads which are likely to derive from\ncontaminating DNA.\nFor the filtering steps, we use logistic regression to estimate the read strand proportion π W\nand its standard deviation σ W in each window W. We then use these values to decides\nif W contains any reads coming from RNA or not. The null hypothesis for a window",
+   "margin_text": "DOI: 10.21105/joss.01145\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 14 December 2018\nPublished: 17 February 2019\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2941,
+   "char_end": 3326,
+   "text": "Figure 1: Fig.1 - The file shown on the left appears to have minimal contaminating DNA, whilst\nthe file on the right shows a large number of windows with alignments coming from both strands,\nindicating potential DNA contamination.\n\nFigure 2: Fig.2 - Plot showing read depth against the proportion of reads aligning to the + strand.\n\nPossible values for τ are shown as a series of lines",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3328,
+   "char_end": 5811,
+   "text": "Figure 3: Fig.3 - Histogram showing the contaminated file from Fig 1 (s2.sorted.bam), both before\nand after filtering reads.\n\ncontaining positively-stranded reads is H 0 : π < τ, and for negative-stranded windows\nis H 0 : π ≥ 1 − τ. By default, only windows which reject H0 at the level α = 0:05 are\nconsidered to contain RNA.\nFor each window W, let p W and n W be the number of positive and negative reads in\nW. We then assign for W an initial probability of keeping positive and negative reads,\nnamely k+ and k − using the following procedure. If W is determined to not contain any\nW\nW\n−\nread coming from RNA, then k+ W = k W = 0. Otherwise, W is assumed to contain some\nRNA reads and two scenarios are investigated. If W contains more positive reads than\nnegative ones (p W >> n W ), then W is assumed to contain RNA coming from positive\nstrand, and we remove reads aligned to the negative strand, (i.e. k − = 0) and the same\nW\nnumber of reads aligned to the positive strand. As these are assumed to each be paired\nwith a read aligned to the negative strand ones (i.e. k+ W = (p W −n W )=p W ), each positive\nread is kept with probability k+ W . The mirror of this process is applied if a windows is\ndetermined to contain reads primarily from a negatively stranded gene. However, each\nread can be belong to several different sliding windows due to overlapping windows can\noverlap, and due to the nature of spliced alignments. Hence, the final probability of each\nread is the maximum of all windows which contain that read. Fig.3 shows the differences\nin strand proportion before and after filtering DNA of an example file.\nstrandCheckR is an R package which make uses of several functions from core Bioconductor packages such as GenomicAlignments, GenomicRanges (Lawrence et al.,\n2013), and Rsamtools (Morgan, Pagès, Obenchain, & Hayden, 2018). The window\nread count function is designed flexibly so that user can filter low mapping quality\nreads, set the minimum proportion required for a read to overlap and be included in\na window, define window length & step size etc. It has also been implemented in\nan efficient way to manage large bam files. For a typical human RNA-seq bam file,\nit takes about 3 minutes to scan and get strand information using a standard laptop\n2,3 GHz i5 16 GB. The package can be installed via Bioconductor repository https://\nbioconductor.org/packages/strandCheckR and is also available on github http://github.\ncom/UofABioinformaticsHub/strandCheckR.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5813,
+   "char_end": 6686,
+   "text": "References\n\nAndrews, S. (2014). FastQC a quality control tool for high throughput sequence data.\nRetrieved from https://www.bioinformatics.babraham.ac.uk/projects/fastqc/\nLawrence, M., Huber, W., Pagès, H., Aboyoun, P., Carlson, M., Gentleman, R., Morgan, M., et al. (2013). Software for computing and annotating genomic ranges. PLoS\nComputational Biology, 9(8). doi:10.1371/journal.pcbi.1003118\nMorgan, M., Pagès, H., Obenchain, V., & Hayden, N. (2018). Rsamtools: Binary\nalignment (bam), fasta, variant call (bcf), and tabix file import. Retrieved from http:\n//bioconductor.org/packages/release/bioc/html/Rsamtools.html\nZhong, S., Joung, J.-G., Zheng, Y., Chen, Y.-r., Liu, B., Shao, Y., Xiang, J. Z., et\nal. (2011). High-throughput illumina strand-specific rna sequencing library preparation.\nCold Spring Harbor Protocols, 2011(8), pdb.prot5652. doi:10.1101/pdb.prot5652",
+   "margin_text": ""
+  }
+ ]
+}

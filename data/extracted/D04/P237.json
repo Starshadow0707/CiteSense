@@ -1,0 +1,210 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P237",
+ "doi": "10.21105/joss.10136",
+ "title": "Vibrant: A Post-Processing Tool for Computational Vibrational Spectroscopy of Molecules, Liquids and Materials",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.10136.pdf",
+ "pdf_sha256": "7ccf6d94b35630165c182c0ca5c84f5d64e2a20295559f41cd9de06298a25b50",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 662,
+   "doc_offset": 662,
+   "heading_end": 669,
+   "bbox": [
+    166.9,
+    337.3,
+    223.2,
+    351.2
+   ],
+   "section_end": 1543
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1543,
+   "doc_offset": 1543,
+   "heading_end": 1560,
+   "bbox": [
+    166.9,
+    501.0,
+    279.9,
+    514.9
+   ],
+   "section_end": 6324
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1075,
+   "doc_offset": 6324,
+   "heading_end": 6342,
+   "bbox": [
+    166.9,
+    281.8,
+    271.1,
+    295.7
+   ],
+   "section_end": 8320
+  },
+  {
+   "heading": "Software design",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 3071,
+   "doc_offset": 8320,
+   "heading_end": 8335,
+   "bbox": [
+    166.9,
+    595.1,
+    261.7,
+    609.0
+   ],
+   "section_end": 9031
+  },
+  {
+   "heading": "Research impact statement",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 9031,
+   "heading_end": 9056,
+   "bbox": [
+    166.9,
+    102.0,
+    331.5,
+    115.9
+   ],
+   "section_end": 10540
+  },
+  {
+   "heading": "AI usage disclosure",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1509,
+   "doc_offset": 10540,
+   "heading_end": 10559,
+   "bbox": [
+    166.9,
+    355.6,
+    283.0,
+    369.5
+   ],
+   "section_end": 10731
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1700,
+   "doc_offset": 10731,
+   "heading_end": 10747,
+   "bbox": [
+    166.9,
+    423.8,
+    281.3,
+    437.7
+   ],
+   "section_end": 11313
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 2282,
+   "doc_offset": 11313,
+   "heading_end": 11323,
+   "bbox": [
+    166.9,
+    552.2,
+    231.8,
+    566.1
+   ],
+   "section_end": 17206
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3158,
+   "text": "Vibrant: A Post-Processing Tool for Computational\nVibrational Spectroscopy of Molecules, Liquids and\nMaterials\nEkin Winogradow 1, Johannes Scheffler 1,2, Moritz Leucke 1,2, Thomas\nHeine 1,3,4, and Dorothea Golze 1,2\n\n1 Chair of Theoretical Chemistry, Technische Universität Dresden, 01062 Dresden, Germany\n2\nInstitute of Physical and Theoretical Chemistry, Julius-Maximilians-Universität Würzburg, 97074\nWürzburg, Germany\n3 Center for Advanced Systems Understanding - CASUS, Helmholtz-Zentrum\nDresden-Rossendorf, 02826 Görlitz, Germany\n4 Department of Chemistry, Yonsei University and IBS\nCenter for Nanomedicine, Seodaemun-gu, Seoul 120-749, Republic of Korea\n\nSummary\nIn this work, we present Vibrant, a vibrational analysis program written in Fortran 2008. It\ninterfaces to the FFTW (Frigo & Johnson, 1998) and GreenX (GX-AC) (Leucke et al., 2025)\nlibraries and is parallelized using OpenMP for computational efficiency. Vibrant enables the\ngeneration of vibrational spectra for gases, liquids and materials through post-processing atomic\npositions, velocities, forces, dipole moments and polarizability tensors. Its functionalities include\nthe computation of vibrational frequencies, as well as infrared (IR) and Raman intensities, using\neither static or molecular dynamics (MD)-based approaches. In addition, Vibrant enables the\ncomputation of resonance Raman (RR) and absorption spectra based on real-time propagation\ntrajectories. Vibrant is distributed under the Apache 2.0 license and is available as open-source\nsoftware on GitHub.\n\nStatement of need\nVibrational spectroscopy, particularly IR and Raman techniques, provides valuable insight into\nthe structure of gaseous, liquid, and solid materials. While in conventional Raman spectroscopy\nthe excitation is non-resonant with electronic transitions, RR spectroscopy occurs when the\nexcitation wavelength matches such a transition (Long, 2002). The resulting enhancement\nof specific vibrational modes allows, for example, in situ monitoring of reactants or products\nthrough characteristic marker bands during synthesis (Reichmayr et al., 2025).\nComputational simulation of vibrational spectroscopy is often not straightforward. Most\nquantum chemistry packages that perform electronic structure calculations provide only the\ndipole moments or polarizability tensors, rather than the final spectrum itself. The challenge\nbecomes greater when one goes beyond the static regime to compute vibrational spectra,\nsuch as when performing MD simulations to capture anharmonic modes or solvent effects, or\nreal-time time-dependent density functional theory (RT-TDDFT) simulations to access excited\nstate dynamics, relevant for RR spectroscopy.\nPost-processing programs that can handle these properties are often limited in scope and\nscattered across different software packages. In this work, we introduce Vibrant, a computational\ntool which bridges this gap by performing a series of post-processing procedures on dipole\nmoment and polarizability data to generate MD-based or static vibrational spectra. Our code\ncan provide these spectra for gases, liquids and a wide range of materials. Figure 1 provides",
+   "margin_text": "DOI: 10.21105/joss.10136\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Evan Spotte-Smith\nReviewers:\n• @mailhexu\n• @colinbousige\n• @muralidhar-nalabothula\n\nSubmitted: 17 November 2025\nPublished: 01 June 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3160,
+   "char_end": 5247,
+   "text": "Figure 1: Overview of Vibrant’s functionalities, summarizing: (top-left) its ability to generate both static\nand MD-based vibrational spectra, (top-right) the corresponding spectral intensities available within\nVibrant, (bottom-left) the calculation of subspectra for user-defined fragments, and (bottom-right) its\nintegration with Padé approximants. More information about the theoretical background and calculation\nprocedures is available on the Vibrant website.\n\nan overview of Vibrant’s major functionalities.\nThe first panel (top-left) summarizes Vibrant’s frequency analysis capabilities, which include\nstatic calculations within the harmonic approximation and post-processing of MD trajectories. In\nthe static approach, conventional normal mode analysis is used to obtain vibrational frequencies\nand normal mode coordinates from energy derivatives with respect to displaced coordinates.\nIn the MD-based approach, vibrational spectra are instead obtained from Fourier transforms of\nposition time-autocorrelation functions, yielding power spectra (Gordon, 1965; Thomas et al.,\n2013).\nThe second panel (top-right) highlights Vibrant’s functionality for computing IR, non-resonant\nRaman and RR spectral intensities, which can be obtained from either static or MD-based\ncalculations. For IR and non-resonant Raman spectroscopy, Vibrant can handle different types\nof dipole moments and polarizabilities. Dipole moments may be provided as Berry-phase dipoles\nor generated from Wannier centers, while polarizabilities can be taken from density functional\nperturbation theory (DFPT) or computed from induced dipole moments via a finite-difference\napproach. RR intensities are obtained by post-processing time-dependent (Berry-phase) dipole\ntrajectories obtained from RT-TDDFT simulations. Although not shown in the panel, Vibrant\nalso supports the computation of absorption spectra from RT-TDDFT dipole data.\nThe third panel (bottom-left) displays Vibrant’s ability to dissect MD-based spectra via\ncomputing the subspectra for user-defined molecular fragments. This feature facilitates the",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5249,
+   "char_end": 9029,
+   "text": "analysis of the spectra, and is especially useful for characterizing guest-host systems, evaluating\nsolvent contributions and molecular materials (Bas et al., 2024; Guo et al., 2010; Sun et al.,\n2020).\nThe last panel (bottom-right) demonstrates the use of Padé approximants in absorption and\nRR spectra calculations to achieve finer frequency resolution from time-dependent dipole\ndata, implemented in Vibrant through integrating the GreenX library’s analytic continuation\ncomponent (Leucke et al., 2025). In RT-TDDFT simulations, frequency resolution strongly\ndepends on the trajectory length, and shorter trajectories often struggle with poor spectral\nresolution (Bruner et al., 2016). Applying Padé interpolation is particularly useful for achieving\nspectral convergence from short RT-TDDFT trajectories (Bruner et al., 2016; Mattiat & Luber,\n2018). As demonstrated in the bottom-right panel, Padé interpolation enables convergence\nand improved frequency resolution even for relatively short trajectories, resulting in a fivefold\nreduction of overall computational cost.\n\nState of the field\nA limited number of computational programs are available for calculating MD-based and\nstatic vibrational spectra. A prominent example is TRAVIS (Brehm et al., 2020; Brehm &\nKirchner, 2011), which processes various properties obtained from MD simulations to compute\ndifferent types of vibrational spectra, although it is mainly designed for liquids. There are also\nPython-based tools for vibrational analysis, including the scripts that process CP2K (Kühne et\nal., 2020) polarizabilities (Mattiat & Luber, 2018) to generate static Raman spectra (Hubmann,\n2020), the scripts distributed with FHI-aims (Abbott et al., 2025; Blum et al., 2009) for\nnormal mode analysis and static IR and Raman calculations, and VibIR-Parallel-Compute,\nwhich focuses on efficient static IR spectra (Rojas et al., 2025). For materials, a popular tool\nis Phonopy (Togo et al., 2023; Togo, 2023), which calculates phonon dispersion relations\nand vibrational densities of state; however, it is not designed for MD-based spectral analysis.\nRelated tools include FHI-vibes (Knoop et al., 2020), which integrates Phonopy to automate\nvibrational and MD workflows for FHI-aims, and THeSeuSS (Boziki et al., 2025), which\ncomputes static IR and Raman spectra interfacing with FHI-aims.\nTo the best of our knowledge, no existing computational tool provides the same level of flexibility\nas Vibrant, which supports a wide range of vibrational spectra, both static and MD-based\nmethodologies, diverse dipole and polarizability types, and applicability across gaseous, liquid,\nand solid-state systems. In this context, extending existing tools such as TRAVIS was not\nfeasible due to their limited support for community-driven development, while other mentioned\npackages are either much smaller in scope or not designed for broad extensibility. The need to\ninterface with external libraries such as GreenX for computationally demanding tasks further\nmotivated the development of Vibrant as an independent package.\n\nSoftware design\nVibrant is an open-source post-processing tool for vibrational spectroscopy distributed under\nthe Apache 2.0 license, and is designed to support both static and MD-based spectral\ncalculations within a single and practical framework. The routines in the code are implemented\nin Fortran 2008 to improve performance and achieve maximized efficiency. These routines\nintegrate established numerical libraries such as FFTW and GreenX (GX-AC), as well as\nOpenMP parallelization to enable efficient calculations for large systems. In addition, Vibrant\nis complemented by Python-based regression testing and systematic Github integration to\nenhance its usability and facilitate its further development.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9031,
+   "char_end": 12340,
+   "text": "Research impact statement\nOver the course of its development, we used Vibrant in several publications to calculate\nand analyze vibrational spectra. The most prominent example is its application to the MDbased and static IR and Raman spectra of the layered framework material COF-1, processing\ndifferent types of dipole moments and polarizabilities (Bas et al., 2024). In the same study,\nwe also used Vibrant to investigate solvent contributions by decomposing the MD-based\nspectra into contributions from the framework building blocks and solvent molecules, thereby\nfacilitating spectral analysis. In addition, we used Vibrant to generate static Raman spectra\nfor nitrile-containing molecular C 2 N frameworks (Feuerstein et al., 2025) and to compute\nPadé-interpolated RT-TDDFT-based absorption spectra for gas-phase naphthalene as part of\nthe GreenX library documentation (Leucke et al., 2025). In all these studies, the results were\ncompared against other available computational tools when applicable and showed excellent\nagreement with them and with experiment.\nApart from its documented applications, Vibrant provides extensive documentation covering its\nfunctionalities, implementation details, and underlying theory on its website. Provided tutorials\nand repositories containing input/output files of test calculations (Winogradow et al., 2025)\nenable user-friendly testing, while the open-source nature of the code and its regression testing\nsupport future development and extension of its features.\n\nAI usage disclosure\nNo generative AI tools were used for developing the Vibrant package and preparing its\ndocumentation, authoring this manuscript, or producing the supplementary materials.\n\nAcknowledgements\n\nThe Emmy Noether Programme of the German Research Foundation (Project No. 453275048)\nis gratefully acknowledged for funding. The authors acknowledge the German Research\nFoundation for support within CRC 1415 (Chemistry of Synthetic Two-Dimensional Materials,\nProject No. 417590517) and RTG 2861 (Research Training Group, Project No. 491865171).\nThe ZIH of the TU Dresden, the Jülich Supercomputing Centre, the Paderborn Center for\nParallel Computing (PC2) as well as the Finnish CSC - IT Center for Science are acknowledged\nfor providing computational resources.\n\nReferences\nAbbott, J. W., Acosta, C. M., Akkoush, A., Ambrosetti, A., Atalla, V., Bagrets, A., Behler, J.,\nBerger, D., Bieniek, B., Björk, J., & others. (2025). Roadmap on advancements of the\nFHI-aims software package. arXiv Preprint arXiv:2505.00125. https://doi.org/10.48550/\narXiv.2505.00125\nBas, E. E., Garcia Alvarez, K. M., Schneemann, A., Heine, T., & Golze, D. (2024). Robust\ncomputation and analysis of vibrational spectra of layered framework materials including\nhost-guest interactions. Journal of Chemical Theory and Computation, 20(21), 9547-9561.\nhttps://doi.org/10.1021/acs.jctc.4c01021\nBlum, V., Gehrke, R., Hanke, F., Havu, P., Havu, V., Ren, X., Reuter, K., & Scheffler, M.\n(2009). Ab initio molecular simulations with numeric atom-centered orbitals. Computer\nPhysics Communications, 180(11), 2175-2196. https://doi.org/10.1016/j.cpc.2009.06.022\nBoziki, A., Mebenga, F. N., Fernandes, P., & Tkatchenko, A. (2025). A journey with\nTHeSeuSS: Automated python tool for modeling IR and raman vibrational spectra of",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12342,
+   "char_end": 15942,
+   "text": "molecules and solids. Wiley Interdisciplinary Reviews: Computational Molecular Science,\n15(3), e70033. https://doi.org/10.1002/wcms.70033\nBrehm, M., & Kirchner, B. (2011). TRAVIS - a free analyzer and visualizer for monte carlo\nand molecular dynamics trajectories. Journal of Chemical Information and Modeling, 51(8),\n2007-2023. https://doi.org/10.1021/ci200217w\nBrehm, M., Thomas, M., Gehrke, S., & Kirchner, B. (2020). TRAVIS-a free analyzer for\ntrajectories from molecular simulation. The Journal of Chemical Physics, 152(16), 164105.\nhttps://doi.org/10.1063/5.0005078\nBruner, A., LaMaster, D., & Lopata, K. (2016). Accelerated broadband spectra using transition\ndipole decomposition and padé approximants. Journal of Chemical Theory and Computation,\n12(8), 3741-3750. https://doi.org/10.1021/acs.jctc.6b00511\nFeuerstein, L., Bas, E. E., Golze, D., Heine, T., Oschatz, M., & Weidinger, I. M. (2025). Nitrile\ngroups as build-in molecular sensors for interfacial effects at electrocatalytically active\ncarbon-nitrogen materials. ACS Applied Materials & Interfaces, 17(16), 23996-24004.\nhttps://doi.org/10.1021/acsami.5c02366\nFrigo, M., & Johnson, S. G. (1998). FFTW: An adaptive software architecture for the FFT.\nProceedings of the 1998 IEEE International Conference on Acoustics, Speech and Signal\nProcessing, ICASSP’98 (Cat. No. 98CH36181), 3, 1381-1384. https://doi.org/10.1109/\nICASSP.1998.681704\nGordon, R. G. (1965). Molecular motion in infrared and raman spectra. The Journal of\nChemical Physics, 43(4), 1307-1312. https://doi.org/10.1063/1.1696920\nGuo, Y., Guo, S., Ren, J., Zhai, Y., Dong, S., & Wang, E. (2010). Cyclodextrin functionalized\ngraphene nanosheets with high supramolecular recognition capability: Synthesis and hostguest inclusion for enhanced electrochemical performance. ACS Nano, 4(7), 4001-4010.\nhttps://doi.org/10.1021/nn100939n\nHubmann, B. (2020). BeatHubmann/SimulatingRamanSpectraGNRs: Final hand-in version\n(Version v1.1). Zenodo. https://doi.org/10.5281/zenodo.4026342\nKnoop, F., Purcell, T., Scheffler, M., & Carbogno, C. (2020). FHI-vibes: Ab initio vibrational\nsimulations. The Journal of Open Source Software, 5(56), 2671. https://doi.org/10.\n21105/joss.02671\nKühne, T. D., Iannuzzi, M., Del Ben, M., Rybkin, V. V., Seewald, P., Stein, F., Laino,\nT., Khaliullin, R. Z., Schütt, O., Schiffmann, F., Golze, D., Wilhelm, J., Chulkov, S.,\nBani-Hashemian, M. H., Weber, V., Borštnik, U., Taillefumier, M., Jakobovits, A. S.,\nLazzaro, A., … Hutter, J. (2020). CP2K: An electronic structure and molecular dynamics\nsoftware package - quickstep: Efficient and accurate electronic structure calculations. The\nJournal of Chemical Physics, 152(19), 194103. https://doi.org/10.1063/5.0007045\nLeucke, M., Panadés-Barrueta, R. L., Bas, E. E., & Golze, D. (2025). Analytic continuation\ncomponent of the GreenX library: Robust padé approximants with symmetry constraints.\nJournal of Open Source Software, 10(109), 7859. https://doi.org/10.21105/joss.07859\nLong, D. A. (2002). The Raman Effect. John Wiley & Sons Ltd. https://doi.org/10.1002/\n0470845767\nMattiat, J., & Luber, S. (2018). Efficient calculation of (resonance) raman spectra and\nexcitation profiles with real-time propagation. The Journal of Chemical Physics, 149(17),\n174108. https://doi.org/10.1063/1.5051250\nReichmayr, F., Wolf, D., Zhan, G., Herzog, M., Wang, M., Dong, R., Lubk, A., & Weidinger, I.\n(2025). Raman marker bands for in-situ quality control during synthesis of two-dimensional\nconjugated metal-organic frameworks. Advanced Materials Interfaces, 12(24), e00686.\nhttps://doi.org/10.1002/admi.202500686",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 15944,
+   "char_end": 17206,
+   "text": "Rojas, K. I. M., Morikawa, Y., & Hamada, I. (2025). VibIR-parallel-compute: Enhancing\nvibration and infrared analysis in high-performance computing environments. Journal of\nOpen Source Software, 10(108), 7855. https://doi.org/10.21105/joss.07855\nSun, J., Iakunkov, A., Baburin, I. A., Joseph, B., Palermo, V., & Talyzin, A. V. (2020). Covalent\norganic framework (COF-1) under high pressure. Angewandte Chemie International Edition,\n59(3), 1087-1092. https://doi.org/10.1002/anie.201907689\nThomas, M., Brehm, M., Fligg, R., Vöhringer, P., & Kirchner, B. (2013). Computing vibrational\nspectra from ab initio molecular dynamics. Physical Chemistry Chemical Physics, 15(18),\n6608-6622. https://doi.org/10.1039/c3cp44302g\nTogo, A. (2023). First-principles phonon calculations with phonopy and Phono3py. Journal of\nthe Physical Society of Japan, 92(1), 012001. https://doi.org/10.7566/JPSJ.92.012001\nTogo, A., Chaput, L., Tadano, T., & Tanaka, I. (2023). Implementation strategies in\nphonopy and phono3py. Journal of Physics: Condensed Matter, 35(35), 353001. https:\n//doi.org/10.1088/1361-648X/acd831\nWinogradow, E., Scheffler, J., Leucke, M., Heine, T., & Golze, D. (2025). Example calculations\nfor vibrant [Data set]. Zenodo. https://doi.org/10.5281/zenodo.17573395",
+   "margin_text": ""
+  }
+ ]
+}

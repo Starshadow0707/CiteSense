@@ -1,0 +1,172 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P092",
+ "doi": "10.21105/joss.03471",
+ "title": "pointcloudset: Efficient Analysis of Large Datasets of Point Clouds Recorded Over Time",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.03471.pdf",
+ "pdf_sha256": "af013edd7575fa01f39f0c56f27e3a45f3ce6ae577bf1e011f193fd47de001da",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 385,
+   "doc_offset": 385,
+   "heading_end": 392,
+   "bbox": [
+    166.9,
+    290.5,
+    228.2,
+    304.9
+   ],
+   "section_end": 1692
+  },
+  {
+   "heading": "Emerging Point Cloud Sensor Technologies",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1692,
+   "doc_offset": 1692,
+   "heading_end": 1732,
+   "bbox": [
+    166.9,
+    531.2,
+    449.6,
+    545.5
+   ],
+   "section_end": 3377
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 218,
+   "doc_offset": 3377,
+   "heading_end": 3394,
+   "bbox": [
+    166.9,
+    160.5,
+    293.0,
+    174.8
+   ],
+   "section_end": 4613
+  },
+  {
+   "heading": "Data Structures of pointcloudset",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1454,
+   "doc_offset": 4613,
+   "heading_end": 4645,
+   "bbox": [
+    166.9,
+    390.5,
+    382.9,
+    404.8
+   ],
+   "section_end": 5844
+  },
+  {
+   "heading": "Contributions",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 116,
+   "doc_offset": 5844,
+   "heading_end": 5857,
+   "bbox": [
+    166.9,
+    148.5,
+    255.2,
+    162.8
+   ],
+   "section_end": 6196
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 468,
+   "doc_offset": 6196,
+   "heading_end": 6212,
+   "bbox": [
+    166.9,
+    252.7,
+    291.7,
+    267.0
+   ],
+   "section_end": 6730
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1002,
+   "doc_offset": 6730,
+   "heading_end": 6740,
+   "bbox": [
+    166.9,
+    380.6,
+    237.6,
+    395.0
+   ],
+   "section_end": 8867
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 3157,
+   "text": "pointcloudset: Efficient Analysis of Large Datasets of\nPoint Clouds Recorded Over Time\nThomas Goelles1, Birgit Schlager1,2, Stefan Muckenhuber1,3, Sarah\nHaas1, and Tobias Hammer1\n\n1 Virtual Vehicle Research GmbH, Inffeldgasse 21A, 8010 Graz, Austria 2 Graz University of\nTechnology, Rechbauerstrasse 12, 8010 Graz, Austria 3 University of Graz, Heinrichstrasse 36, 8010\nGraz, Austria\n\nSummary\n\nPoint clouds are a very common format for representing three dimensional data. Point clouds\ncan be acquired by different sensor types and methods, such as lidar (light detection and\nranging), radar (radio detection and ranging), RGB-D (red, green, blue, depth) cameras,\nphotogrammetry, etc. In many cases multiple point clouds are recorded over time, e.g.,\nautomotive lidars record point clouds with very high acquisition frequencies (typically around\n10-20Hz) resulting in millions of points per second. Analyzing such a large collection of point\nclouds is a big challenge due to the huge amount of measurement data. The Python package\npointcloudset provides a way to handle, analyse, and visualize large datasets consisting\nof multiple point clouds recorded over time.\nfeatures lazy evaluation and\npointcloudset\nparallel processing and is designed to enable development of new point cloud algorithms and\ntheir application on big datasets.\npointcloudset builds on several well established Python libraries and packages for data\nprocessing and visualization, such as dask (Dask Development Team, 2016; Rocklin, 2015),\npyntcloud (Pyntcloud Development Team, 2021), open3D (Zhou et al., 2018), plotly (Plotly\nTechnologies Inc., 2015), and pandas (McKinney, 2010; The pandas development team, 2020).\n\nEmerging Point Cloud Sensor Technologies\n\nConsidering recently emerging and promising lidar technologies such as micro-electro-mechanical systems, optical phased array, vertical-cavity surface-emitting laser, single-photon\navalanche diode, etc., combined with large efforts invested in particular by the automotive\nindustry (Hecht, 2018; Thakur, 2016; Warren, 2019) to further develop low-cost lidar\nsystems, lidar sensors have the potential to enable a new cost-efficient way to perceive\nand measure the environment. This will not only have a strong impact on automotive\napplications but also offers a large potential for other research fields and application domains,\nsuch as robotics, geophysics, etc. Already today, state-of-the-art lidar sensors designed for\nautomotive applications, such as the Ouster OS-1 [https://ouster.com] or the Velodyne Ultra\nPuck [https://velodynelidar.com], offer many advantages compared to previous lidar systems\nused for 3D surveying or terrestrial laser scanning: automotive lidar sensors, are small in size,\nlight in weight, robust, have a low eye safety class, and support high scanning speed. The\nexpected substantial decrease in costs and increase in performance in the upcoming years will\nopen up many new application areas for lidar systems.\nApart from the progress in the lidar sector, technological improvements, as well as size and\ncost reduction, can also be observed for other 3D sensing technologies such as radar and",
+   "margin_text": "DOI: 10.21105/joss.03471\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Hugo Ledoux\nReviewers:\n• @RonaldEnsing\n• @hechth\n\nSubmitted: 14 June 2021\nPublished: 28 September 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3159,
+   "char_end": 5726,
+   "text": "RGB-D cameras. This will additionally open up new possibilities and application areas for 3D\nsensing methods and increases the importance of Python packages that are able to process\nlarge amounts of point cloud data.\n\nStatement of Need\n\nOther Python packages for point clouds, such as open3D, pyntcloud, and pcl (Rusu & Cousins,\n2011) and its Python bindings (Python-PCL Contributors, 2017), focus on processing single\npoint clouds rather than on processing time series of point clouds. Another related library is\nPDAL (PDAL Contributors, 2018), which also works with pipelines on point clouds. However,\nit is focused on single point cloud processing as well. ROS (robot operating system) (Stanford\nArtificial Intelligence Laboratory et al., 2018) provides a way to store, access, and visualize\nmultiple point clouds stored as rosbags. However, these rosbags are meant to be accessed\nonly in a serial fashion, which is not ideal for postprocessing and not well suited for extracting\nsubsets of the point cloud dataset.\nCompared to these packages, pointcloudset provides efficient analysis of time series of point\nclouds using parallel processing. For instance, the package is a helpful toolkit for postprocessing lidar datasets recorded by ROS or for postprocessing multiple lidar scans from terrestrial\nlaser scanners. In addition, pointcloudset can be used to develop algorithms on a single point\ncloud and apply them to big datasets of point clouds.\n\nData Structures of pointcloudset\n\nstored\nDataset.from_file()\npointcloudset.Dataset\nDataset\n\nPoint\nPoint\nPoint\nROS\nbag2dataset\nstored\ndata\nCloud\nCloud\nCloud\n.bag\nCLI tool\nDataset\n\n[datetime.datetime(2020, 12, 2, 10, 23, 48,\nstored\ntimestamps\n995642), datetime.datetime(2020, 12, 2, 10, 23, [datetime]\nDataset\n4 9 , 1 5 4 2 4 2 ), d a t etime.datetime(2020, 12, 2, 10,\nROS\nDataset.from_file()\n2 3 , 4 9 , 2 3 8 1 6 6 ) ]\n\n.bag\n{ ' o r ig _ f i l e ' : 'v ib 2 _2020-12-02-11-22-\nmeta\n4 6 . b a g ' , 't o p ic ':\ndict\n[ Cloud Point\n\nCloud Point\n\n] Dataset.from_instance()\n\n'/os1_cloud_node/points'}\n\nList of PointClouds\n\nFigure 1: Dataset object with main properties and ways to read and write data.\n\npointcloudset.PointCloud\n\n.las\ndata\nPointCloud.from_file()\n.las\n.csv\npoints\npyntcloud\n.csv\nAnd more\nAnd more\ntimestamp\ndatetime\n\norig_file\nstr\n\nFigure 2: PointCloud object with main properties and ways to read and write data.\n\nFigure 1 illustrates the structure of the Dataset class, including import and export possibilities.\nA Dataset consists of many PointCloud objects, which can be accessed like list elements",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5728,
+   "char_end": 8244,
+   "text": "in Python. Alternatively, a PointCloud object can also be created directly from files, as\nillustrated in Figure 2.\n\nContributions\n\nT.G. developed the concept and architecture; T.G., B.S., and S.H. developed the software;\nT.G. wrote the automatic tests; B.S. and T.G. wrote the software documentation; T.H. and\nT.G. created Jupyter notebooks for example usage; S.M., T.G., and B.S. wrote the manuscript.\nAll authors contributed to the manuscript and software testing.\n\nAcknowledgements\n\nThe publication was written at Virtual Vehicle Research GmbH in Graz, Austria. The authors\nwould like to acknowledge the financial support within the COMET K2 Competence Centers\nfor Excellent Technologies from the Austrian Federal Ministry for Climate Action (BMK),\nthe Austrian Federal Ministry for Digital and Economic Affairs (BMDW), the Province of\nStyria (Dept. 12) and the Styrian Business Promotion Agency (SFG). The Austrian Research\nPromotion Agency (FFG) has been authorised for the programme management.\n\nReferences\n\nDask Development Team. (2016). Dask: Library for dynamic task scheduling. https://dask.\norg\nHecht, J. (2018). Lidar for Self-Driving Cars. Optics & Photonics News, 29(1), 26. https:\n//doi.org/10.1364/OPN.29.1.000026\nMcKinney, Wes. (2010). Data Structures for Statistical Computing in Python. In Stéfan van\nder Walt & Jarrod Millman (Eds.), Proceedings of the 9th Python in Science Conference\n(pp. 56-61). https://doi.org/10.25080/Majora-92bf1922-00a\nPDAL Contributors. (2018). PDAL point data abstraction library. https://doi.org/10.5281/\nzenodo.2556738\nPlotly Technologies Inc. (2015). Collaborative data science. Plotly Technologies Inc. https:\n//plot.ly\nPyntcloud Development Team. (2021). Pyntcloud. https://pyntcloud.readthedocs.io/en/\nlatest/introduction.html\nPython-PCL Contributors. (2017). Python-PCL: Python bindings to the pointcloud library\n(pcl) (Version v0.2.0) [Computer software]. https://github.com/strawlab/python-pcl\nRocklin, M. (2015). Dask: Parallel computation with blocked algorithms and task scheduling.\nIn K. Huff & J. Bergstra (Eds.), Proceedings of the 14th Python in Science Conference\n(pp. 130-136). https://doi.org/10.25080/majora-7b98e3ed-013\nRusu, R. B., & Cousins, S. (2011). 3D is here: Point Cloud Library (PCL). IEEE International Conference on Robotics and Automation (ICRA). https://doi.org/10.1109/icra.\n2011.5980567\nStanford Artificial Intelligence Laboratory et al. (2018). Robotic operating system (ROS\nMelodic Morenia) [Computer software]. https://www.ros.org",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8246,
+   "char_end": 8867,
+   "text": "Thakur, R. (2016). Scanning LIDAR in advanced driver assistance systems and beyond:\nBuilding a road map for next-generation LIDAR technology. IEEE Consumer Electronics\nMagazine, 5(3), 48-54. https://doi.org/10.1109/MCE.2016.2556878\nThe pandas development team. (2020). Pandas-dev/pandas: pandas (latest) [Computer\nsoftware]. Zenodo. https://doi.org/10.5281/zenodo.3509134\nWarren, M. E. (2019). Automotive LIDAR technology. 2019 Symposium on VLSI Circuits,\nC254-C255. https://doi.org/10.23919/VLSIC.2019.8777993\nZhou, Q.-Y., Park, J., & Koltun, V. (2018). Open3D: A modern library for 3D data processing.\narXiv:1801.09847.",
+   "margin_text": ""
+  }
+ ]
+}

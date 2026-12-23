@@ -1,0 +1,231 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P386",
+ "doi": "10.21105/joss.01994",
+ "title": "ReferenceSeeker: rapid determination of appropriate reference genomes",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.01994.pdf",
+ "pdf_sha256": "470f602dd4609a507a74e1fa51f27f0598329e0c110b3c5f60169d20f7d6fe89",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 459,
+   "doc_offset": 459,
+   "heading_end": 466,
+   "bbox": [
+    166.9,
+    284.7,
+    228.2,
+    299.1
+   ],
+   "section_end": 2204
+  },
+  {
+   "heading": "Implementation",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2204,
+   "doc_offset": 2204,
+   "heading_end": 2218,
+   "bbox": [
+    166.9,
+    568.1,
+    269.6,
+    582.4
+   ],
+   "section_end": 2452
+  },
+  {
+   "heading": "Databases",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 2452,
+   "doc_offset": 2452,
+   "heading_end": 2461,
+   "bbox": [
+    166.9,
+    657.2,
+    222.9,
+    669.1
+   ],
+   "section_end": 3297
+  },
+  {
+   "heading": "Database Lookup of CRGs",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 288,
+   "doc_offset": 3297,
+   "heading_end": 3320,
+   "bbox": [
+    166.9,
+    169.3,
+    312.5,
+    181.2
+   ],
+   "section_end": 3810
+  },
+  {
+   "heading": "Determination of RG",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 801,
+   "doc_offset": 3810,
+   "heading_end": 3829,
+   "bbox": [
+    166.9,
+    287.3,
+    282.0,
+    299.3
+   ],
+   "section_end": 6622
+  },
+  {
+   "heading": "Application",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1459,
+   "doc_offset": 6622,
+   "heading_end": 6633,
+   "bbox": [
+    166.9,
+    333.8,
+    240.8,
+    348.2
+   ],
+   "section_end": 8550
+  },
+  {
+   "heading": "Availability",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 299,
+   "doc_offset": 8550,
+   "heading_end": 8562,
+   "bbox": [
+    166.9,
+    244.1,
+    238.1,
+    258.4
+   ],
+   "section_end": 8953
+  },
+  {
+   "heading": "Funding",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 702,
+   "doc_offset": 8953,
+   "heading_end": 8960,
+   "bbox": [
+    166.9,
+    360.5,
+    219.0,
+    374.9
+   ],
+   "section_end": 9494
+  },
+  {
+   "heading": "Acknowledgement",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1243,
+   "doc_offset": 9494,
+   "heading_end": 9509,
+   "bbox": [
+    166.9,
+    506.9,
+    285.6,
+    521.2
+   ],
+   "section_end": 9598
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1347,
+   "doc_offset": 9598,
+   "heading_end": 9608,
+   "bbox": [
+    166.9,
+    575.1,
+    237.6,
+    589.4
+   ],
+   "section_end": 11336
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 3007,
+   "text": "ReferenceSeeker: rapid determination of appropriate\nreference genomes\nOliver Schwengers1, 2, 3, Torsten Hain2, 3, Trinad Chakraborty2, 3, and\nAlexander Goesmann1, 3\n\n1 Bioinformatics and Systems Biology, Justus Liebig University Giessen, Giessen, 35392, Germany 2\nInstitute of Medical Microbiology, Justus Liebig University Giessen, Giessen, 35392, Germany 3\nGerman Centre for Infection Research (DZIF), partner site Giessen-Marburg-Langen, Giessen,\nGermany\n\nSummary\n\nThe enormous success and ubiquitous application of next and third generation sequencing has\nled to a large number of available high-quality draft and complete microbial genomes in the\npublic databases. Today, the NCBI RefSeq database release 90 alone contains 11,060 complete bacterial genomes (Haft et al., 2018 ). Concurrently, selection of appropriate reference\ngenomes (RGs) is increasingly important as it has enormous implications for routine in-silico\nanalyses, as for example in detection of single nucleotide polymorphisms, scaffolding of draft\nassemblies, comparative genomics and metagenomic tasks. Therefore, a rigorously selected\nRG is a prerequisite for the accurate and successful application of the aforementioned bioinformatic analyses. In order to address this issue several new databases, methods and tools have\nbeen published in recent years e.g. RefSeq, DNA-DNA hybridization (Meier-Kolthoff, Auch,\nKlenk, & Göker, 2013), average nucleotide identity (ANI) as well as percentage of conserved\nDNA (conDNA) values (Goris et al., 2007) and Mash (Ondov et al., 2016). Nevertheless, the\nsheer amount of currently available databases and potential RGs contained therein, together\nwith the plethora of tools available, often requires manual selection of the most suitable RGs.\nTo the best of the authors’ knowledge, there is currently no such tool providing both an integrated, highly specific workflow and scalable and rapid implementation. ReferenceSeeker was\ndesigned to overcome this bottleneck. As a novel command line tool, it combines a fast kmer\nprofile-based lookup of candidate reference genomes (CRGs) from high quality databases with\nrapid computation of (mutual) highly specific ANI and conserved DNA values.\n\nImplementation\n\nReferenceSeeker is a linux command line tool implemented in Python 3. All necessary external\nbinaries are bundled with the software. The tool itself requires no external dependencies other\nthan Biopython for file input and output.\n\nDatabases\n\nReferenceSeeker takes advantage of taxon-specific custom databases in order to reduce data\nsize and overall runtime. Pre-built databases for the taxonomic groups bacteria, archaea,\nfungi, protozoa and viruses are provided. Each database integrates genomic as well as taxonomic information comprising genome sequences of all RefSeq genomes with an assembly level\n‘complete’ or whose RefSeq category is either denoted as ‘reference genome’ or ‘representative genome’, as well as kmer profiles, related species names, NCBI Taxonomy identifiers and",
+   "margin_text": "DOI: 10.21105/joss.01994\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: William Rowe\nReviewers:\n• @standage\n• @luizirber\n\nSubmitted: 19 December 2019\nPublished: 04 February 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3009,
+   "char_end": 5161,
+   "text": "RefSeq assembly identifiers. For convenient and fully automatic updates, we provide locally\nexecutable scripts implemented in bash and Nextflow (Di Tommaso et al., 2017). Non-public\ngenomes can be imported into existing or newly created databases by an auxiliary command\nline interface.\n\nDatabase Lookup of CRGs\n\nTo reduce the number of necessary ANI calculations a kmer profile-based lookup of CRGs\nagainst custom databases is carried out. This step is implemented via Mash parameterized\nwith a Mash distance of 0.1, which was shown to correlate well with an ANI of roughly 90%\n(Ondov et al., 2016) and thereby establishing a lower limit for reasonably related genomes. The\nresulting set of CRGs is subsequently reduced to a configurable number of CRGs (default=100)\nwith the lowest Mash distances.\n\nDetermination of RG\n\nMash distances used for the preliminary selection of CRGs were shown to correlate well with\nANI values capturing nucleotide-level sequence similarities. However, Mash distances do not\ncorrelate well with the conDNA statistic, which captures the query sequence coverage within\na certain reference sequence (Figure 1). In order to precisely calculate sequence similarities\nbeyond the capability of kmer fingerprints and to assure that RGs share an adequate portion\nof the query genome, ReferenceSeeker calculates both ANI and conDNA to derive a highly\nspecific measure of microbial genome relationships (Goris et al., 2007).\n\nFigure 1: Figure 1: Scatter plots showing the correlation between Mash distance, ANI and conDNA\nvalues. ANI and conserved DNA values are plotted against Mash distance values for 500 candidate\nreference genomes with the lowest Mash distance within the bacterial database for 10 randomly\nselected Escherichia coli genomes from the RefSeq database, each.\n\nTherefore, required sequence alignments are conducted via Nucmer of the MUMmer package\n(Marçais et al., 2018) as it was recently shown that Nucmer based implementations (ANIn)\ncompare favourably to BLAST+ based implementations (ANIb) in terms of runtime. Exact\ncalculations of ANI and conDNA values were adopted from (Goris et al., 2007) and are carried",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5163,
+   "char_end": 8249,
+   "text": "out as follows. Each query genome is split into consecutive 1,020 bp nucleotide fragments\nwhich are aligned to a reference genome via Nucmer. The conDNA value is then calculated\nas the ratio between the sum of all aligned nucleotides within nucleotide fragments with an\nalignment with a sequence identity above 90% and the sum of nucleotides of all nucleotide\nfragments. The ANI value is calculated as the mean sequence identity of all nucleotide\nfragments with a sequence identity above 30% and an alignment length of at least 70% along\nthe entire fragment length.\nGiven that compared genomes are closely related, i.e. they share an ANI of above 90%, it was\nalso shown that ANIn correlates well with ANIb (Yoon, Ha, Lim, Kwon, & Chun, 2017). This\nrequirement is ensured by the prior Mash-based selection of CRGs. As an established threshold\nfor species boundaries (Goris et al., 2007), results are subsequently filtered by configurable\nANI and conDNA values with a default of 95% and 69%, respectively. Finally, CRGs are\nsorted according to the harmonic mean of ANI and conDNA values in order to incorporate\nboth the nucleotide identity and the genome coverage between the query genome and resulting\nCRGs. In this manner, ReferenceSeeker ensures that the resulting RGs sufficiently reflect the\ngenomic landscape of a query genome. If desired by the user, this approach can be extended\nto a bidirectional computation of aforementioned ANI and conDNA values.\n\nApplication\n\nReferenceSeeker takes as input a microbial genome assembly in fasta format and the path to a\ntaxonomic database of choice. Results are returned as a tabular separated list comprising the\nfollowing information: RefSeq assembly identifier, ANI, conDNA, NCBI taxonomy identifier,\nassembly status and organism name. To illustrate the broad applicability at different scales\nwe tested ReferenceSeeker with 12 microbial genomes from different taxonomic groups and\nmeasured overall runtimes on a common consumer laptop providing 4 cores and a server\nproviding 64 cores (Table 1). For the tested bacterial genomes, ReferenceSeeker limited the\nnumber of resulting RGs to a default maximum of 100 genomes. Runtimes of archaeal and\nviral genomes are significantly shorter due to a small number of available RGs in the database\nand overall smaller genome sizes, respectively.\n\nTable 1: Runtimes and numbers of resulting RG executed locally on a quad-core moderate consumer\nlaptop and a 64 core server machine.\n\nGenome\nLaptop\nServer\n#\nGenome\nSize [kb]\n[mm:ss]\n[mm:ss]\nRG\nEscherichia coli str. K-12 substr. MG1665\n4,641\n3:24\n0:30\n100*\n(GCF_000005845.2)\nPseudomonas aeruginosa PAO1\n6,264\n5:20\n0:44\n100*\n(GCF_000006765.1)\nListeria monocytogenes EGD-e\n2,944\n2:52\n0:24\n100*\n(GCF_000196035.1)\nStaphylococcus aureus subsp aureus NCTC\n2,821\n2:31\n0:21\n100*\n8325 (GCF_000013425.1)\nHalobacterium salinarum NRC-1\n2,571\n0:04\n0:03\n2\n(GCF_000006805.1)\nMethanococcus maripaludis X1\n1,746\n0:22\n0:09\n5\n(GCF_000220645.1)\nAspergillus fumigatus Af293\n29,384\n3:11\n2:07\n1\n(GCF_000002655.1)\nCandida albicans SC5314\n14,282\n0:21\n0:19\n1\n(GCF_000182965.3)",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8251,
+   "char_end": 10358,
+   "text": "Genome\nLaptop\nServer\n#\nGenome\nSize [kb]\n[mm:ss]\n[mm:ss]\nRG\nEntamoeba histolytica HM-1:IMSS\n20,835\n6:04\n4:41\n1\n(GCF_000208925.1)\nPlasmodium falciparum 3D7\n23,326\n2:52\n1:49\n1\n(GCF_000002765.4)\nInfluenza A virus (GCF_001343785.1)\n13 0:03\n0:02\n1\nHuman coronavirus NL63\n27 0:04\n0:02\n1\n(GCF_000853865.1)\n\nAvailability\n\nThe source code is available on GitHub under a GPL3 license: https://github.com/\noschwengers/referenceseeker. The software is packaged and publicly available via BioConda.\nPre-built databases for bacteria, archaea, fungi, protozoa and viruses are hosted at Zenodo: https://doi.org/10.5281/zenodo.3562005. All installation instructions, examples and\ndownload links are provided on GitHub.\n\nFunding\n\nThis work was supported by the German Center of Infection Research (DZIF) [DZIF grant\n8000 701-3 (HZI), TI06.001 and 8032808811 to T.C.]; the German Network for Bioinformatics\nInfrastructure (de.NBI) [BMBF grant FKZ 031A533B to A.G.]; and the German Research\nFoundation (DFG) [SFB-TR84 project A04 (TRR84/3 2018) to T.C., KFO309 Z1 (GO 2037/5-\n1) to A.G., SFB-TR84 project B08 (TRR84/3 2018) to T.H., SFB1021 Z02 (SFB 1021/2\n2017) to T.H., KFO309 Z1 (HA 5225/1-1) to T.H.].\nAuthors declare that there are no conflicts of interest.\n\nAcknowledgement\n\nThe authors thank Karina Brinkrolf for valuable discussions, testing and bug reports.\n\nReferences\n\nDi Tommaso, P., Chatzou, M., Floden, E. W., Barja, P. P., Palumbo, E., & Notredame, C.\n(2017). Nextflow enables reproducible computational workflows. Nature biotechnology,\n35(4), 316-319. doi:10.1038/nbt.3820\nGoris, J., Konstantinidis, K. T., Klappenbach, J. A., Coenye, T., Vandamme, P., & Tiedje,\nJ. M. (2007). DNA-DNA hybridization values and their relationship to whole-genome\nsequence similarities. International journal of systematic and evolutionary microbiology,\n57(1), 81-91. doi:10.1099/ijs.0.64483-0\nHaft, D. H., DiCuccio, M., Badretdin, A., Brover, V., Chetvernin, V., O’Neill, K., Li, W., et\nal. (2018). RefSeq: An update on prokaryotic genome annotation and curation. Nucleic\nAcids Research, 46(D1), D851-D860. doi:10.1093/nar/gkx1068",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10360,
+   "char_end": 11336,
+   "text": "Marçais, G., Delcher, A. L., Phillippy, A. M., Coston, R., Salzberg, S. L., & Zimin, A. (2018).\nMUMmer4: A fast and versatile genome alignment system. PLoS Computational Biology,\n14(1), e1005944. doi:10.1371/journal.pcbi.1005944\nMeier-Kolthoff, J. P., Auch, A. F., Klenk, H.-P., & Göker, M. (2013). Genome sequencebased species delimitation with confidence intervals and improved distance functions. BMC\nBioinformatics, 14, 60. doi:10.1186/1471-2105-14-60\nOndov, B. D., Treangen, T. J., Melsted, P., Mallonee, A. B., Bergman, N. H., Koren, S., &\nPhillippy, A. M. (2016). Mash: Fast genome and metagenome distance estimation using\nminhash. Genome Biology, 17(1), 132. doi:10.1186/s13059-016-0997-x\nYoon, S. H., Ha, S. M., Lim, J., Kwon, S., & Chun, J. (2017). A large-scale evaluation of\nalgorithms to calculate average nucleotide identity. Antonie van Leeuwenhoek, International Journal of General and Molecular Microbiology, 110(10), 1281-1286. doi:10.1007/\ns10482-017-0844-4",
+   "margin_text": ""
+  }
+ ]
+}

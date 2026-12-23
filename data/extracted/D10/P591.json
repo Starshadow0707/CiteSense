@@ -1,0 +1,145 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P591",
+ "doi": "10.21105/joss.08383",
+ "title": "GraphCalc: A Python Package for Computing Graph Invariants in Automated Conjecturing Systems",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.08383.pdf",
+ "pdf_sha256": "5936c2bcf4a4ca28cfabd0bf8f2bfc8ae29b3c8111587a77399d4aca76c6ea22",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 245,
+   "doc_offset": 245,
+   "heading_end": 252,
+   "bbox": [
+    166.9,
+    265.1,
+    213.8,
+    276.7
+   ],
+   "section_end": 2557
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2557,
+   "doc_offset": 2557,
+   "heading_end": 2565,
+   "bbox": [
+    166.9,
+    694.0,
+    209.6,
+    705.5
+   ],
+   "section_end": 4491
+  },
+  {
+   "heading": "Example Usage",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1651,
+   "doc_offset": 4491,
+   "heading_end": 4504,
+   "bbox": [
+    166.9,
+    427.8,
+    244.4,
+    439.4
+   ],
+   "section_end": 4903
+  },
+  {
+   "heading": "Relevance to Automated Discovery",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2063,
+   "doc_offset": 4903,
+   "heading_end": 4935,
+   "bbox": [
+    166.9,
+    623.5,
+    344.5,
+    635.1
+   ],
+   "section_end": 6915
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1255,
+   "doc_offset": 6915,
+   "heading_end": 6931,
+   "bbox": [
+    166.9,
+    302.3,
+    262.2,
+    313.9
+   ],
+   "section_end": 7232
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1572,
+   "doc_offset": 7232,
+   "heading_end": 7242,
+   "bbox": [
+    166.9,
+    384.4,
+    221.0,
+    396.0
+   ],
+   "section_end": 8891
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2838,
+   "text": "GraphCalc: A Python Package for Computing Graph\nInvariants in Automated Conjecturing Systems\nRandy Davila 1,2\n\n1 RelationalAI, United States 2 Department of Computational Applied Mathematics & Operations\nResearch,Rice University, United States\n\nSummary\nGraphCalc is a Python library for computing an extensive collection of graph-theoretic invariants,\ndesigned to support research in combinatorics, network science, and automated reasoning. It\nimplements more than 100 exact functions, covering classical measures (e.g., independence\nnumber, chromatic number, spectral radius) and many lesser-known invariants central to\nextremal graph theory and domination theory.\nOriginally developed as the invariant engine for the automated conjecturing system TxGraffiti\n(Davila, 2025a), GraphCalc has grown into a general-purpose research tool for constructing\nlarge, structured datasets of graph invariants. These datasets-often organized into tabular\nknowledge tables-enable symbolic pattern mining, hypothesis generation, and automated\nconjecture discovery. For example:\n>>> import graphcalc as gc\n>>> graphs = [gc.cube_graph(), gc.octahedron_graph()]\n>>> functions = [\"order\", \"size\", \"spectral_radius\", \"independence_number\"]\n>>> gc.compute_knowledge_table(functions, graphs)\norder\nsize\nspectral_radius\nindependence_number\n0\n8 12\n3.0\n4\n1\n6 12\n4.0\n2\n\nWhile general-purpose libraries like NetworkX (Hagberg et al., 2008), igraph (Csárdi & Nepusz,\n2006), and SageMath (The Sage Developers, 2020) provide broad graph functionality, they\nrarely support the wide range of nonstandard invariants used in combinatorics. GraphCalc\nfills this gap by offering exact implementations of many parameters unavailable elsewhere.\nAll functions are implemented exactly using integer programming, enumeration, or symbolic\nmethods. For NP-hard invariants (e.g., independence number, chromatic number, domination\nvariants), GraphCalc relies on mixed-integer programming models via PuLP (Mitchell et al.,\n2011) and solvers such as COIN-OR CBC, ensuring exactness for small- to medium-sized graphs\nwhere symbolic relationships are most visible.\nBy enabling high-resolution invariant datasets, GraphCalc complements automated conjecturing\nsystems like TxGraffiti and the Optimist (Davila, 2025b). These systems analyze numerical\npatterns in GraphCalc’s output to generate new conjectures, many of which have already been\nproven as theorems. GraphCalc serves as both a comprehensive toolkit for graph theorists and\na foundational component for symbolic discovery in modern mathematics.\n\nFeatures\nGraphCalc offers a robust suite of tools for computing, analyzing, and visualizing graphtheoretic invariants. It combines an intuitive Python interface with solver-enhanced backends\nand supports both NetworkX graph objects and internal SimpleGraph and related types-making",
+   "margin_text": "DOI: 10.21105/joss.08383\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Christoph Junghans\nReviewers:\n• @szhorvat\n• @aadinoyiibrahim\n\nSubmitted: 30 May 2025\nPublished: 23 August 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2840,
+   "char_end": 5658,
+   "text": "it versatile for everyday use, educational settings, and advanced mathematical experimentation.\nKey features include:\n• Extensive invariant coverage: Compute a broad range of exact graph invariants, including\nclassical quantities such as chromatic, clique, vertex cover, and independence numbers, as\nwell as structural and degree-based invariants like residue, Slater number, and annihilation\nnumber.\n• Domination and forcing variants: Includes over a dozen domination-type parameters\n(e.g., total, Roman, double Roman, restrained, outer-connected) and propagationbased parameters such as zero forcing, positive semidefinite zero forcing, and k-power\ndomination. All are computed exactly using integer programming or exhaustive search.\n• Spectral and structural analysis: Supports spectral computations, including adjacency\nand Laplacian eigenvalues, spectral radius, and algebraic connectivity, along with Boolean\npredicates for structural properties such as planarity, claw-freeness, triangle-freeness, and\nsubcubicity.\n• Graph and polytope generators: Provides built-in generators for classical graphs and\nconvex 3D polytopes (e.g., tetrahedra, cubes, fullerenes)-useful for visualization, testing,\nand conjecture exploration.\n• Batch evaluation and knowledge tables: Enables the evaluation of multiple invariants\nacross entire graph collections using compute_knowledge_table (see previous section)\nor all_properties.\n\n• Visualization and user experience: Offers built-in rendering for graphs and polytopes, fully\ntype-annotated functions, extensive test coverage, and online documentation designed\nto support both research and instructional use.\n\nExample Usage\nThe GraphCalc package supports both single-graph queries and batch evaluation over collections\nof graphs and polytopes (see the previous section). Below is a basic example using the Petersen\ngraph:\n>>> import graphcalc as gc\n>>> # Create the Petersen graph\n>>> G = gc.petersen_graph()\n>>> # Compute selected invariants\n>>> gc.independence_number(G)\n4\n>>> gc.residue(G)\n3\n>>> gc.claw_free(G)\nFalse\n\nRelevance to Automated Discovery\nAutomated mathematical discovery has a rich history, dating back to symbolic logic programs\nlike Wang’s Program II in the 1950s (Wang, 1960), and advancing significantly with systems\nsuch as Fajtlowicz’s Graffiti (Fajtlowicz, 1988) and DeLaViña’s Graffiti.pc (DeLaViña, 2005)\nin the 1980s and 1990s. These pioneering systems demonstrated that computers could do\nmore than verify known mathematics-they could help generate it, particularly by formulating\nconjectures grounded in patterns among graph invariants. Notably, Graffiti included its own\nembedded module for computing such invariants, a design decision that enabled the system to\ngenerate over 60 published conjectures, many appearing in top mathematical journals.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5660,
+   "char_end": 8891,
+   "text": "GraphCalc continues this lineage. Originally developed as the internal invariant engine for the\nTxGraffiti system, it served for years as a private computational backend before being released\nas an open-source Python package. This decision was motivated by the growing interest in\nAI-assisted mathematical reasoning and the desire to make a high-quality, extensible invariant\nengine available for others to experiment with.\nToday, GraphCalc powers the latest version of TxGraffiti and its agentic counterpart the\nOptimist (Brimkov et al., 2024; Davila, 2025b), which analyze large families of graphs and\npolytopes to discover symbolic conjectures. While not optimized for massive-scale network\nanalysis, GraphCalc excels in the domain where most mathematical conjectures are formed:\nsmall to medium-sized graphs that are easily visualized and reasoned about. This design\nphilosophy echoes the foundational principles of Fajtlowicz’s original system, which emphasized\nworking with “small but interesting” graphs as fertile ground for discovery. By transforming\nthese structures into structured numerical profiles, GraphCalc enables automated systems to\ndetect symbolic patterns and formulate conjectures that are both novel and mathematically\nmeaningful.\n\nAcknowledgements\nThe authors thank David Amos and Boris Brimkov for their foundational support during the\ndevelopment of GraphCalc and its predecessors. We also thank the referees for their valuable\nfeedback, which greatly improved the clarity, functionality, and overall quality of both the\nlibrary and this paper.\n\nReferences\nBrimkov, B., Davila, R., Schuerger, H., & Young, M. (2024). On a conjecture of TxGraffiti:\nRelating zero forcing and vertex covers in graphs. Discret. Appl. Math., 359, 290-302.\nhttps://doi.org/10.1016/j.dam.2024.08.006\nCsárdi, G., & Nepusz, T. (2006). The igraph software package for complex network research.\nInterJournal Complex Systems, 1695. https://doi.org/10.5281/zenodo.3630268\nDavila, R. (2025a). Automated conjecturing in mathematics with TxGraffiti. https://doi.org/\n10.48550/arXiv.2409.19379\nDavila, R. (2025b). The optimist: Towards fully automated graph theory research. https:\n//doi.org/10.48550/arXiv.2411.09158\nDeLaViña, E. (2005). Graffiti.pc: A variant of Graffiti. In Graphs and discovery (Vol. 69, pp.\n71-88). American Mathematical Society. https://doi.org/10.1090/dimacs/069/05\nFajtlowicz, S. (1988). On conjectures of Graffiti. Discrete Mathematics, 72(1), 113-118.\nhttps://doi.org/10.1016/0012-365X(88)90199-9\nHagberg, A. A., Schult, D. A., & Swart, P. J. (2008). Exploring network structure, dynamics,\nand function using NetworkX. In G. Varoquaux, T. Vaught, & J. Millman (Eds.), Proceedings\nof the 7th python in science conference (SciPy2008) (pp. 11-15). https://doi.org/10.\n25080/TCWV9851\nMitchell, S., Dunning, I., & O’Sullivan, M. (2011). PuLP: A linear programming toolkit for\nPython. Optimization Online. https://optimization-online.org/2011/09/3178/\nThe Sage Developers. (2020). SageMath, the Sage Mathematics Software System (Version\n9.1). https://doi.org/10.5281/zenodo.4066866\nWang, H. (1960). Toward mechanical mathematics. IBM Journal of Research and Development,\n4(1), 2-22. https://doi.org/10.1147/rd.41.0002",
+   "margin_text": ""
+  }
+ ]
+}

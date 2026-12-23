@@ -1,0 +1,221 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P459",
+ "doi": "10.21105/joss.04053",
+ "title": "Kamodo: A functional API for space weather models and data",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.04053.pdf",
+ "pdf_sha256": "8a7bf1c88ef317aabb814f6b07cf2b0f1da2d2824656ec4d7bc242eb63a626af",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 7,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 349,
+   "doc_offset": 349,
+   "heading_end": 356,
+   "bbox": [
+    166.9,
+    282.2,
+    228.2,
+    296.5
+   ],
+   "section_end": 1351
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1351,
+   "doc_offset": 1351,
+   "heading_end": 1368,
+   "bbox": [
+    166.9,
+    458.4,
+    289.7,
+    472.8
+   ],
+   "section_end": 4768
+  },
+  {
+   "heading": "Usage",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1299,
+   "doc_offset": 4768,
+   "heading_end": 4773,
+   "bbox": [
+    166.9,
+    305.4,
+    206.6,
+    319.8
+   ],
+   "section_end": 4775
+  },
+  {
+   "heading": "Kamodo Base Class",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1306,
+   "doc_offset": 4775,
+   "heading_end": 4792,
+   "bbox": [
+    166.9,
+    333.1,
+    275.7,
+    345.1
+   ],
+   "section_end": 6267
+  },
+  {
+   "heading": "Kamodo Subclasses",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 418,
+   "doc_offset": 6267,
+   "heading_end": 6284,
+   "bbox": [
+    166.9,
+    496.7,
+    274.8,
+    508.6
+   ],
+   "section_end": 8521
+  },
+  {
+   "heading": "Related Projects",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 455,
+   "doc_offset": 8521,
+   "heading_end": 8537,
+   "bbox": [
+    166.9,
+    233.7,
+    275.5,
+    248.0
+   ],
+   "section_end": 11116
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 3050,
+   "doc_offset": 11116,
+   "heading_end": 11132,
+   "bbox": [
+    166.9,
+    672.9,
+    291.7,
+    687.3
+   ],
+   "section_end": 11736
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 255,
+   "doc_offset": 11736,
+   "heading_end": 11746,
+   "bbox": [
+    166.9,
+    173.9,
+    237.6,
+    188.2
+   ],
+   "section_end": 16875
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 159.0,
+   "char_start": 0,
+   "char_end": 3467,
+   "text": "Kamodo: A functional API for space weather models and\ndata\nAsher Pembroke1, Darren DeZeeuw2,3, Lutz Rastaetter2, Rebecca\nRinguette4,2, Oliver Gerland5, Dhruv Patel5, and Michael Contreras5\n\n1 Asher Pembroke, DBA 2 Community Coordinated Modeling Center, NASA GSFC 3 Catholic\nUniversity of America 4 ADNET Systems Inc. 5 Ensemble Government Services\n\nSummary\nKamodo is a functional application programing interface (API) for scientific models and data.\nIn Kamodo, all scientific resources are registered as symbolic fields which are mapped to\nmodel and data interpolators or algebraic expressions. Kamodo performs function composition\nand employs a unit conversion system that mimics hand-written notation: units are declared\nin bracket notation and conversion factors are automatically inserted into user expressions.\nKamodo includes a LaTeX interface, automated plots, and a browser-based dashboard interface\nsuitable for interactive data exploration. Kamodo’s json API provides context-dependent\nqueries and allows compositions of models and data hosted in separate docker containers.\nKamodo is built primarily on sympy (Meurer et al., 2017) and plotly (Plotly Technologies Inc.,\n2015). While Kamodo was designed to solve the cross-disciplinary challenges of the space\nweather community, it is general enough to be applied in other fields of study.\n\nStatement of need\nSpace weather models and data employ a wide variety of specialized formats, data structures,\nand interfaces tailored for the needs of domain experts. However, this specialization is also an\nimpediment to cross-disciplinary research. For example, data-model comparisons often require\nknowledge of multiple data structures and observational data formats. Even when mature\nAPIs are available, proficiency in programing languages such as Python is necessary before\nprogress may be made. This further complicates the transition from research to operations\nin space weather forecasting and mitigation, where many disparate data sources and models\nmust be presented together in a clear and actionable manner. Such complexity represents\na high barrier to entry when introducing the field of space weather to newcomers at space\nweather workshops, where much of the student’s time is spent installing and learning how to\nuse prerequisite software. Several attempts have been made to unify all existing space weather\nresources around common data standards, but have met with limited success. In particular,\nintroducing and leveraging a common data standard for space weather models was the primary\ngoal of the Kameleon software suite, a predecessor to Kamodo developed between 1999-2011 at\nthe Community Coordinated Modeling Center, NASA GSFC (Maddox et al., 2013). Kameleon\nconsisted of a set of tools for converting raw simulation output into standardized HDF or CDF\nformat with additional metadata specific to space weather modeling (scientific units, array\nstructure, coordinate systems, and citation information) as well as interpolation APIs targeting\nseveral languages (C, C++, Fortran, Java, and Python). Due to the complexity of space\nweather modeling techniques, these interpolators were tailored for specific models and had\nto be written by the Kameleon developers themselves. This created a bottleneck in the time\nto onboard new simulations, and only a handful of models could be supported. In addition,\ninterpolation of observational data fell outside the scope of Kameleon’s design requirements,",
+   "margin_text": "DOI: 10.21105/joss.04053\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Dan Foreman-Mackey\n\nReviewers:\n• @dstansby\n• @samaloney\n\nSubmitted: 29 November 2021\nPublished: 14 July 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3469,
+   "char_end": 5847,
+   "text": "and additional tooling was required for metrics and validation. Furthermore, the difficulty\nin installing the prerequisite libraries meant that only a few users could take advantage of\nKameleon’s powerful interpolation techniques. Often, scientific users either developed their\nown pipelines for analysis or simply relied on CCMC’s static plots available over the web. Our\nexperience with Kameleon and its limitations were a strong motivating factor for Kamodo’s\nfunctional design.\nKamodo all but eliminates the barrier to entry for accessing space weather resources by exposing\nall scientifically relevant parameters in a functional manner. Kamodo is an ideal tool in the\nscientist’s workflow, because many problems in space weather analysis, such as field line tracing,\ncoordinate transformation, and interpolation, may be posed in terms of function compositions.\nThe underlying implementation of these functions are left to the model and data access libraries.\nThis allows Kamodo to build on existing standards and APIs without requiring programing\nexpertise on the part of the end user. Kamodo is expressive enough to meet the needs of most\nscientists, educators, and space weather forecasters, and Kamodo containers enable a rapidly\ngrowing ecosystem of interoperable space weather resources.\n\nUsage\n\nKamodo Base Class\nKamodo’s base class manages the registration of functionalized resources. As an example, here\nis how one might register the 500th-order approximation of the non-differentiable Weierstrass\nfunction (Weierstrass, 1895).\nfrom kamodo import Kamodo, kamodofy\nimport numpy as np\n\n@kamodofy(\nequation=r”\\sum_{n=0}^{500} (1/2)^n cos(3^n \\pi x)”,\ncitation='Weierstrass, K. (1872). Uber continuirliche functionen eines '\n'reellen arguments, die fur keinen werth des letzteren einen '\n'bestimmten differentialquotienten besitzen, Akademievortrag. '\n'Math. Werke von Karl Weierstrass, Vol. 2, 71-74, Mayer & Mueller (1895).'\n)\ndef weierstrass(x = np.linspace(-2, 2, 1000)):\n'''\nWeierstrass function (continuous and non-differentiable)\n\nhttps://en.wikipedia.org/wiki/Weierstrass_function\n'''\nnmax = 500\nn = np.arange(nmax)\n\nxx, nn = np.meshgrid(x, n)\nww = (.5)**nn * np.cos(3**nn*np.pi*xx)\nreturn ww.sum(axis=0)\n\nk = Kamodo(W=weierstrass)\n\nWhen run in a jupyter notebook, the latex representation of the above function is shown:\n\n500\nX (1/2)ncos(3nπx)\nW(x) =\n(1)\n\nn=0",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5849,
+   "char_end": 6956,
+   "text": "This function can be queried at any point within its domain:\nk.W(0.25)\n\n# array([0.47140452])\n\nKamodo’s plotting routines can automatically visualize this function at multiple zoom levels:\nk.plot('W')\n\nThe result of the above command is shown in Figure 1. This exemplifies Kamodo’s ability to\nwork with highly resolved datasets through function inspection.\n\nFigure 1: Auto-generated plot of the Weierstrass function.\n\nKamodo Subclasses\nThe Kamodo base class may be subclassed when third-packages are required. For example, the\npysatKamodo subclass preregisters interpolating functions for Pysat (Stoneback et al., 2019)\nInstruments:\nfrom pysat_kamodo.nasa import Pysat_Kamodo\n\nkcnofs = Pysat_Kamodo(\n# Pysat_Kamodo allows string dates\n'2009, 1, 1',\n# pysat mission name (C/NOFS)\nplatform = 'cnofs',\n# pysat instrument suite (Vector Electric Field Investigation)\nname='vefi',\n# pysat type of observation (here: DC magnetic fields)\ntag='dc_b',\n)\nkcnofs['B'] = '(B_north**2+B_up**2+B_west**2)**.5' # a derived variable\n\nHere is how the kcnofs instance appears in a jupyter notebook:\n\nB north (t)[nT] = λ(t)\n(2)",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6958,
+   "char_end": 8064,
+   "text": "B up (t)[nT] = λ(t)\n(3)\nB west (t)[nT] = λ(t)\n(4)\nB flag (t) = λ(t)\n(5)\nB IGRFnorth (t)[nT] = λ(t)\n(6)\nB IGRFup (t)[nT] = λ(t)\n(7)\nB IGRFwest (t)[nT] = λ(t)\n(8)\nlatitude (t)[degrees] = λ(t)\n(9)\nlongitude (t)[degrees] = λ(t)\n(10)\naltitude (t)[km] = λ(t)\n(11)\ndB zon (t)[nT] = λ(t)\n(12)\ndB mer (t)[nT] = λ(t)\n(13)\ndB par (t)[nT] = λ(t)\n(14)\nq\nB(t)[nT] =\nB 2 (t) + B 2 (t) + B\n2 (t)\n(15)\nnorth\nup\nwest\n\nUnits are explicitly shown on the left hand side, while the right hand side of these expressions\nrepresent interpolating functions ready for evaluation:\nkcnofs.B(pd.DatetimeIndex(['2009-01-01 00:00:03','2009-01-01 00:00:05']))\n\n2009-01-01 00:00:03\n19023.052734\n2009-01-01 00:00:05\n19012.949219\ndtype: float32\n\nHere, the function B(t) returns the result of a variable derived from preregistered variables as\na pandas series object. However, kamodo itself does not require functions to utilize a specific\ndata type, provided that the datatype supports algebraic operations.\nKamodo can auto-generate plots using function inspection:\nkcnofs.plot('B_up')\n\nFigure 2: Auto-generated plot of CNOFs Vefi instrument.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8066,
+   "char_end": 11479,
+   "text": "The result of the above command is shown in Figure 2. To accomplish this, Kamodo analyzes\nthe structure of inputs and outputs of B_up and selects an appropriate plot type from the\nKamodo plotting module.\nCitation information for the above plot may be generated from the meta property of the\nregistered function:\nkcnofs.B_up.meta['citation']\n\nwhich returns references for the C/NOFS platform (Beaujardière, 2004) and VEFI instrument\n(Pfaff et al., 2010).\n\nRelated Projects\nKamodo is designed for compatibility with python-in-heliophysics (Ware et al., 2019) packages,\nsuch as PlasmaPy (PlasmaPy Community et al., 2020) and PySat (Stoneback et al., 2019,\n2018). This is accomplished through Kamodo subclasses, which are responsible for registering\neach scientifically relevant variable with an interpolating function. Metadata describing the\nfunction’s units and other supporting documentation (citation, latex formatting, etc) may be\nprovisioned by way of the @kamodofy decorator.\nThe PysatKamodo (Pembroke, 2021) interface is made available in a separate git repository.\nReaders for various space weather models and data sources are under development by the\nCommunity Coordinated Modling Center and are hosted in their official NASA repository\n(Pembroke et al., 2021).\nKamodo’s unit system is built on SymPy (Meurer et al., 2017) and shares many of the unit\nconversion capabilities of Astropy (Astropy Collaboration et al., 2018, 2013) with two key\ndifferences: Kamodo uses an explicit unit conversion system, where units are declared during\nfunction registration and appropriate conversion factors are automatically inserted on the\nright-hand-side of final expressions, which permits back-of-the-envelope validation. Second,\nunits are treated as function metadata, so the types returned by functions need only support\nalgebraic manipulation via libraries such as NumPy (Harris et al., 2020) or Pandas (Pandas\nDevelopment Team, 2020). Output from kamodo-registered functions may still be cast into\nother unit systems that require a type, such as Astropy (Astropy Collaboration et al., 2018,\n2013) and Pint (Chéron et al., 2021).\nKamodo can utilize some of the capabilities of raw data APIs such as HAPI, and a HAPI\nkamodo subclass is maintained in the ccmc readers repository (Pembroke et al., 2021). However,\nKamodo also provides an API for purely functional data access, which allows users to specify\npositions or times for which interpolated values should be returned. To that end, a prototype\nfor functional REST api (Fielding, 2000) is available (Pembroke & Patel, 2021), as well as an\nRPC api (Nelson, 2020) for direct access from other programing languages.\nKamodo container services may be built on other containerized offerings. Containerization\nallows dependency conflicts to be avoided through isolated install environments. Kamodo\nextends the capabilities of space weather resource containers by allowing them to be composed\ntogether via the KamodoClient, which acts as a proxy for the containerized resource running\nthe Kamodo RPC API.\n\nAcknowledgements\nDevelopment of Kamodo was initiated by the Community Coordinated Modeling Center, with\nfunding provided by Catholic University of America under the NSF Division of Atmospheric\nand Geospace Sciences, Grant No 1503389. Continued support for Kamodo is provided by\nEnsemble Government Services, LTD. via NASA Small Business Innovation Research (SBIR)",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11481,
+   "char_end": 14734,
+   "text": "Phase I/II, grant No 80NSSC20C0290, 80NSSC21C0585, resp. Additional support is provided\nby NASA’s Heliophysics Data and Model Consortium.\nThe authors are thankful for the advice and support of Nicholas Gross, Katherine Garcia-Sage,\nand Richard Mullinex.\n\nReferences\nAstropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M., Günther, H. M., Lim, P. L.,\nCrawford, S. M., Conseil, S., Shupe, D. L., Craig, M. W., Dencheva, N., Ginsburg, A.,\nVanderPlas, J. T., Bradley, L. D., Pérez-Suárez, D., de Val-Borro, M., Aldcroft, T. L.,\nCruz, K. L., Robitaille, T. P., Tollerud, E. J., … Astropy Contributors. (2018). The Astropy\nProject: Building an Open-science Project and Status of the v2.0 Core Package. The\nAstronomical Journal, 156(3), 123. https://doi.org/10.3847/1538-3881/aabc4f\nAstropy Collaboration, Robitaille, T. P., Tollerud, E. J., Greenfield, P., Droettboom, M., Bray,\nE., Aldcroft, T., Davis, M., Ginsburg, A., Price-Whelan, A. M., Kerzendorf, W. E., Conley,\nA., Crighton, N., Barbary, K., Muna, D., Ferguson, H., Grollier, F., Parikh, M. M., Nair,\nP. H., … Streicher, O. (2013). Astropy: A community Python package for astronomy.\nAstronomy & Astrophysics, 558, A33. https://doi.org/10.1051/0004-6361/201322068\nBeaujardière, O. (2004). C/NOFS: A mission to forecast scintillations. Journal of Atmospheric\nand Solar-Terrestrial Physics, 66, 1573-1591. https://doi.org/10.1016/j.jastp.2004.07.030\nChéron, J., Grecco, H. E., & et al. (2021). Pint. In GitHub repository. https://github.com/\nhgrecco/pint; GitHub.\nFielding, R. T. (2000). REST: Architectural styles and the design of network-based software\narchitectures. Doctoral Dissertation, University of California.\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau, D.,\nWieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Río, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nMaddox, M. M., Berrios, D. H., Rastaetter, L., & Pembroke, A. (2013). Kameleon software\nsuite (Version 6.1.0) [Computer software]. https://ccmc.gsfc.nasa.gov/Kameleon/Overview.\nhtml\nMeurer, A., Smith, C. P., Paprocki, M., Čertík, O., Kirpichev, S. B., Rocklin, M., Kumar,\nA., Ivanov, S., Moore, J. K., Singh, S., Rathnayake, T., Vig, S., Granger, B. E., Muller,\nR. P., Bonazzi, F., Gupta, H., Vats, S., Johansson, F., Pedregosa, F., … Scopatz, A.\n(2017). SymPy: Symbolic computing in Python. PeerJ Computer Science, 3, e103.\nhttps://doi.org/10.7717/peerj-cs.103\nNelson, B. J. (2020). Remote procedure call, 1981. PARC CSL-81-9, Xerox Palo Alto Research\nCenter, Palo Alto, CA.\nPandas Development Team. (2020). pandas-dev/pandas: Pandas (Version 1.3.4) [Computer\nsoftware]. Zenodo. https://doi.org/10.5281/zenodo.3509134\nPembroke, A. (2021). PysatKamodo. In Github repository. https://github.com/pysat/\npysatKamodo; GitHub.\nPembroke, A., DeZeeuw, D., Rastaetter, L., & Ringuette, R. (2021). nasaKamodo. In Github\nrepository. https://github.com/nasa/Kamodo; GitHub.\nPembroke, A., & Patel, D. (2021). Kamodo-core. In Github repository. https://github.com/\nEnsembleGovServices/kamodo-core; GitHub.",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14736,
+   "char_end": 16875,
+   "text": "Pfaff, R., Rowland, D., Freudenreich, H., Bromund, K., Le, G., Acuña, M., Klenzing, J.,\nLiebrecht, C., Martin, S., Burke, W. J., Maynard, N. C., Hunton, D. E., Roddy, P. A.,\nBallenthin, J. O., & Wilson, G. R. (2010). Observations of DC electric fields in the\nlow-latitude ionosphere and their variations with local time, longitude, and plasma density\nduring extreme solar minimum. Journal of Geophysical Research: Space Physics, 115(A12).\nhttps://doi.org/10.1029/2010JA016023\nPlasmaPy Community, Everson, E., Stańczak, D., Murphy, N. A., Kozlowski, P. M., Malhotra,\nR., Langendorf, S. J., Leonard, A. J., Stansby, D., Haggerty, C. C., Mumford, S. J., Beckers,\nJ. P., Bedmutha, M. S., Bergeron, J., Bessi, L., Bryant, K., Carroll, S., Chambers, S.,\nChattopadhyay, A., … Skinner, C. (2020). PlasmaPy (Version 0.5.0) [Computer software].\nZenodo. https://doi.org/10.5281/zenodo.4313063\nPlotly Technologies Inc. (2015). Collaborative data science. Plotly Technologies Inc. https:\n//plot.ly\nStoneback, R. A., Burrell, A. G., Klenzing, J., & Depew, M. D. (2018). PYSAT: Python\nSatellite Data Analysis Toolkit. Journal of Geophysical Research: Space Physics, 123(6),\n5271-5283. https://doi.org/10.1029/2018JA025297\nStoneback, R. A., Klenzing, J. H., Burrell, A. G., Spence, C., Depew, M., Hargrave, N., Bose,\nV. von, Luis, S., & Iyer, G. (2019). Python satellite data analysis toolkit (pysat) vX.y.z.\nhttps://doi.org/10.5281/zenodo.1199703\nWare, A., Barnum, J., Candey, R., Cecconi, B., Christe, S., Faden, J., Grimes, E., Harris, B.,\nHarter, B., Kilcommons, L., Loh, A., McGuire, R., Mumford, S., Narock, A., Nguyen, Q. N.,\nNiehof, J., Maldonado, A., Murphy, N., Panneton, R., … Woodraska, D. (2019). Python\nin heliophysics community meeting. Zenodo. https://doi.org/10.5281/zenodo.2537188\nWeierstrass, K. (1895). Über continuirliche functionen eines reellen arguments, die für keinen\nwerth des letzteren einen bestimmten differentialquotienten besitzen (on continuous functions of a real argument which possess a definite derivative for no value of the argument).\nIn Mathematische Werke von Karl Weierstrass (Vol. 2, pp. 71-74). Mayer & Mueller.",
+   "margin_text": ""
+  }
+ ]
+}

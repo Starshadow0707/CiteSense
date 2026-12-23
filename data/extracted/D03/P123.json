@@ -1,0 +1,151 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P123",
+ "doi": "10.21105/jose.00175",
+ "title": "What and How of Machine Learning Transparency: Building Bespoke Explainability Tools with Interoperable Algorithmic Components",
+ "pdf_file": "data/pdfs/D03/10.21105.jose.00175.pdf",
+ "pdf_sha256": "07383c9eda826c14e0e2a59829c9c9ef2192ff5834aff93e05291a2e4dc5d12a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 378,
+   "doc_offset": 378,
+   "heading_end": 385,
+   "bbox": [
+    166.9,
+    317.0,
+    228.2,
+    331.4
+   ],
+   "section_end": 1534
+  },
+  {
+   "heading": "Modular Surrogate Explainers",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1534,
+   "doc_offset": 1534,
+   "heading_end": 1562,
+   "bbox": [
+    166.9,
+    528.7,
+    362.0,
+    543.0
+   ],
+   "section_end": 8322
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2154,
+   "doc_offset": 8322,
+   "heading_end": 8339,
+   "bbox": [
+    166.9,
+    429.2,
+    293.0,
+    443.6
+   ],
+   "section_end": 11763
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1657,
+   "doc_offset": 11763,
+   "heading_end": 11779,
+   "bbox": [
+    166.9,
+    379.6,
+    291.7,
+    394.0
+   ],
+   "section_end": 12217
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 2111,
+   "doc_offset": 12217,
+   "heading_end": 12227,
+   "bbox": [
+    166.9,
+    508.1,
+    237.6,
+    522.4
+   ],
+   "section_end": 15229
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2978,
+   "text": "What and How of Machine Learning Transparency:\nBuilding Bespoke Explainability Tools with Interoperable\nAlgorithmic Components\n\nKacper Sokol1, 2, Alexander Hepburn1, Raul Santos-Rodriguez1, and\nPeter Flach1\n\n1 Intelligent Systems Laboratory, University of Bristol, United Kingdom 2 ARC Centre of Excellence\nfor Automated Decision-Making and Society, RMIT University, Australia\n\nSummary\n\nExplainability techniques for data-driven predictive models based on artificial intelligence\nand machine learning algorithms allow us to better understand the operation of such\nsystems and help to hold them accountable (Sokol & Flach, 2021a). New transparency\napproaches are developed at breakneck speed, enabling us to peek inside these black boxes\nand interpret their decisions. Many of these techniques are introduced as monolithic tools,\ngiving the impression of one-size-fits-all and end-to-end algorithms with limited customisability. Nevertheless, such approaches are often composed of multiple interchangeable\nmodules that need to be tuned to the problem at hand to produce meaningful explanations (Sokol et al., 2019). This paper introduces a collection of hands-on training materials\n- slides, video recordings and Jupyter Notebooks - that provide guidance through the\nprocess of building and evaluating bespoke modular surrogate explainers for tabular data.\nThese resources cover the three core building blocks of this technique: interpretable representation composition, data sampling and explanation generation (Sokol et al., 2019).\n\nModular Surrogate Explainers\n\nThe training materials introduce the concept of modular explainability algorithms using\nthe example of surrogate explainers for tabular data. This separation of functionally independent building blocks allows us to consider the influence of each component, and their\ninterdependence, on the robustness and faithfulness of the final explainer. To this end, we\nreview a collection of techniques to evaluate the quality of the modules and their overall\neffectiveness. These metrics can guide the parameterisation of the entire explainability\nalgorithm, providing an opportunity to tune it to the problem at hand. All of these insights demonstrate that while surrogate explainers are model-agnostic and post-hoc - i.e.,\nthey work with any black box and can be retrofitted into pre-existing predictive models,\nthus making them a popular choice for explaining black-box predictions (Ribeiro et al.,\n2016) - using off-the-shelf explainability approaches may result in subpar performance for\nindividual use cases (Rudin, 2019). Therefore, understanding how to build a bespoke surrogate explainer that is suitable for a particular situation is a prerequisite for trustworthy\nand meaningful explainability of data-driven systems and their decisions.\nPrior to diving into the practicalities of composing surrogate explainers, the training\nmaterials introduce the concept of algorithmic explainability of predictive models and",
+   "margin_text": "DOI: 10.21105/jose.00175\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 09 April 2022\nPublished: 06 December 2022\nLicense\nAuthors of papers retain copyright and release the work under\na Creative Commons Attribution\n4.0 International License (CC BY\n4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2980,
+   "char_end": 6166,
+   "text": "discuss the fundamental ideas behind surrogates for text, image and tabular data. This\ntheoretical overview is followed by a brief presentation of the software used for the handson modules; FAT Forensics1 is an open source Python package designed for inspecting\nselected fairness, accountability and transparency aspects of data (and their features),\nmodels and predictions (Sokol et al., 2020, 2022). Having covered the basics, the practical\ncoding resources focus on the three building blocks of surrogate explainers for tabular data\nidentified by the bLIMEy - build LIME yourself (Sokol et al., 2019) - meta-algorithm:\n\n• interpretable (data) representation composition;\n• data sampling; and\n• explanation generation (interpretable feature selection, data sample weighting, surrogate model training and explanation extraction).\n\nThese learning modules review some of the interoperable algorithmic components available at each step, discuss their pros and cons for a range of applications, guide through\ntheir optimal selection strategies and propose suitable evaluation criteria - see Figure 1.\nIn particular, interpretable representations are built with quartile discretisation and decision trees (Sokol & Flach, 2020b); data are generated with Gaussian and mixup sampling\n(Sokol et al., 2019; Zhang et al., 2018); and explanations are extracted from linear and\ntree-based surrogate models (Sokol & Flach, 2020a). Notably, these choices determine the\ntype, role and quality of the resulting explanations composed for black-box predictions.\nTherefore, these hands-on materials illustrate how such interoperable algorithmic building\nblocks behave in various scenarios and demonstrate how to use these components to configure robust explainers with well-known properties and failure modes based on first-hand\nobservations and a collection of quantitative evaluation metrics and validation techniques.\n\nEvaluation\n\nr\n\nInterpretable\nQuartile Discretisation\ne\nRepresentation\nn\nTree-based Partition\nai\npl\nx\nE\nData\nGaussian\ne\nSampling\nat\n\nmixup\ng\no\nr\nr\nu\nExplanation\nDecision Tree\nS\nGeneration\nLinear Model\n\nFigure 1: Overview of surrogate explainers modularity listing components specific to tabular data.\n\nThe introduction to algorithmic explainability; the theoretical overview of surrogate explainers for text, image and tabular data; and the outline of FAT Forensics are presented\nin a collection of slides and instructional video recordings. The hands-on materials are\ndelivered with Jupyter Notebooks that interweave textual guidance, code examples and\ninformative plots. All the insights learnt throughout the practical exercises enable the\ntutees to create robust surrogate explainers for an arbitrary black-box predictive model\nbuilt for their own tabular data set. The training resources are designed to appeal and be\naccessible to an audience with a wide range of backgrounds and experiences. Active participation in the practical part requires basic familiarity with Python programming and\naccess to a computer connected to the Internet, which enables execution of the Jupyter\nNotebooks online without installing any software on a personal machine.\n\n1https://fat-forensics.org/",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6168,
+   "char_end": 10104,
+   "text": "These training materials were used to deliver a hands-on tutorial - of the same title -\nat the 2020 European Conference on Machine Learning and Principles and Practice of\nKnowledge Discovery in Databases (ECML-PKDD)2, the recordings of which are available\non YouTube3. Moreover, they inspired a number of interactive sessions at various summer\nschools aimed at doctoral students in artificial intelligence and machine learning, as well\nas undergraduate lectures, academic presentations and invited talks. The slides, extra\nhands-on resources and video recordings of some of these events are available on the FAT\nForensics Events website4. The new teaching materials5 additionally cover surrogates for\nimage data - focusing on the influence of segmentation granularity and occlusion colour on\nthe trustworthiness of the resulting explanations (Sokol & Flach, 2020b) - and touch upon\nother explainers such as permutation importance (Breiman, 2001), individual conditional\nexpectation (Goldstein et al., 2015) and partial dependence (Friedman, 2001).\nNotably, these sessions propelled the improvement, evolution and expansion of the training resources. In particular, the programming-focused exercises have been complemented\nby no-code Jupyter Notebooks that enable interactive experimentation with the explainers\nthrough intuitive Jupyter Widgets, thus allowing to better engage with the audience in a\nlimited time. The same strategy has been employed for the slides - by embedding interactive examples based on widgets - to which end they have been built with RISE6. From our\nexperience, the teaching became much more effective when the ubiquitous PDF slides and\nJupyter Notebook programming exercises were replaced with and/or enriched by formats\nsupporting seamless interaction with the taught material (in our case achieved through\nwidgets). This exploration of alternative technologies for building training resources has\nalso inspired a prototype of a new publishing workflow, where multiple artefacts such as\nonline documents, slides and computational notebooks can be composed from a unified\ncollection of source materials (Sokol & Flach, 2021b).\n\nStatement of Need\n\nThe training resources described by this paper introduce a novel learning paradigm for\nalgorithmic explainability of data-driven predictive systems based on artificial intelligence\nand machine learning techniques. Instead of treating these tools as end-to-end, monolithic\nentities whose configuration is only facilitated through the parameters exposed by their\ndevelopers, these educational materials look into their modularity to identify atomic and\nfunctionally interoperable building blocks. By decomposing explainers into their core\nelements we can better understand their role and configure them for the application\nat hand. Within this purview, such techniques are diagnostic tools that only become\nexplainers when their properties and interpretation of their outputs are well understood\nand designed accordingly. Therefore, to engender trust in data-driven predictive systems,\nthe employed explainability approaches must be trustworthy themselves in the first place -\nthe learning objective underlying the interactive coding exercises. The training materials\nachieve these goals by supporting the following learning outcomes specifically for surrogate\nexplainers (which were chosen because of their flexibility and popularity):\n\n• identify self-contained algorithmic components of the explainer and understand their\nfunctions;\n• connect these building blocks to the explainability requirements unique to the investigated predictive system;\n• select appropriate algorithmic components and tune them to the problem at hand;\n\n2https://events.fat-forensics.org/2020_ecml-pkdd/\n3https://www.youtube.com/playlist?list=PLgdhPOmeUNm0H2XTQECK3wabnDohZURLK\n4https://events.fat-forensics.org/\n5https://github.com/fat-forensics/resources/\n6https://rise.readthedocs.io/",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10106,
+   "char_end": 13271,
+   "text": "• evaluate these building blocks (in this specific context) independently and when\njoined together to form the final explainer; and\n• interpret the resulting explanations in view of the uncovered properties and limitations of the bespoke explainability algorithm.\n\nThe modularity and diversity of these training materials - slides, video recordings and\nJupyter Notebooks - allow them to be adapted or directly incorporated into a course on\nexplainable artificial intelligence and interpretable machine learning, or form the basis of a\nrange of educational resources such as practical training sessions and conference tutorials.\nThe module can be taught as is - reusing the slides and computational notebooks - with\neither bespoke tuition or by following the prerecorded videos. Alternatively, the narration, figures and results presented within the notebooks may be shaped into tailor-made\nteaching materials. The hands-on resources can also become a standalone case study\nsupplementing relevant explainability and interpretability courses. The comprehensive\nand in-detail presentation of the topic, covering both the underlying theory and practical\naspects, is suitable for and accessible to undergraduate and postgraduate students, researchers as well as engineers and data scientists interested in the subject. This module\nfills a gap in educational materials dealing with artificial intelligence and machine learning\ntransparency by focusing on understanding of the inner workings of these techniques and\nthe influence of their building blocks on the robustness, veracity and comprehensibility of\nexplanatory insights into black-box predictive models.\n\nAcknowledgements\n\nThis work was partially supported by TAILOR (Trustworthy AI through Integrating\nLearning, Optimisation and Reasoning), a project funded by EU Horizon 2020 research\nand innovation programme under GA No 952215; the UKRI Turing AI Fellowship\nEP/V024817/1; and the ARC Centre of Excellence for Automated Decision-Making and\nSociety, funded by the Australian Government through the Australian Research Council\n(project number CE200100005).\n\nReferences\n\nBreiman, L. (2001). Random forests. Machine Learning, 45(1), 5-32. https://doi.org/\n10.1023/A:1010933404324\nFriedman, J. H. (2001). Greedy function approximation: A gradient boosting machine.\nAnnals of Statistics, 1189-1232. https://doi.org/10.1214/aos/1013203451\nGoldstein, A., Kapelner, A., Bleich, J., & Pitkin, E. (2015). Peeking inside the black\nbox: Visualizing statistical learning with plots of individual conditional expectation.\nJournal of Computational and Graphical Statistics, 24(1), 44-65. https://doi.org/10.\n1080/10618600.2014.907095\nRibeiro, M. T., Singh, S., & Guestrin, C. (2016). “Why should I trust you?”: Explaining\nthe predictions of any classifier. Proceedings of the 22nd ACM SIGKDD International\nConference on Knowledge Discovery and Data Mining, 1135-1144. https://doi.org/\n10.1145/2939672.2939778\nRudin, C. (2019). Stop explaining black box machine learning models for high stakes\ndecisions and use interpretable models instead. Nature Machine Intelligence, 1(5),\n206-215. https://doi.org/10.1038/s42256-019-0048-x",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13273,
+   "char_end": 15229,
+   "text": "Sokol, K., & Flach, P. (2020a). LIMEtree: Interactively customisable explanations based\non local surrogate multi-output regression trees. arXiv Preprint arXiv:2005.01427.\nhttps://doi.org/10.48550/arXiv.2005.01427\nSokol, K., & Flach, P. (2020b). Towards faithful and meaningful interpretable representations. arXiv Preprint arXiv:2008.07007. https://doi.org/10.48550/arXiv.2008.07007\nSokol, K., & Flach, P. (2021a). Explainability is in the mind of the beholder: Establishing\nthe foundations of explainable artificial intelligence. arXiv Preprint arXiv:2112.14466.\nhttps://doi.org/10.48550/arXiv.2112.14466\nSokol, K., & Flach, P. (2021b). You only write thrice: Creating documents, computational\nnotebooks and presentations from a single source. Beyond Static Papers: Rethinking\nHow We Share Scientific Understanding in Machine Learning - ICLR 2021 Workshop.\nhttps://doi.org/10.48550/arXiv.2107.06639\nSokol, K., Hepburn, A., Poyiadzi, R., Clifford, M., Santos-Rodriguez, R., & Flach, P.\n(2020). FAT Forensics: A Python toolbox for implementing and deploying fairness,\naccountability and transparency algorithms in predictive systems. Journal of Open\nSource Software, 5(49), 1904. https://doi.org/10.21105/joss.01904\nSokol, K., Hepburn, A., Santos-Rodriguez, R., & Flach, P. (2019). bLIMEy: Surrogate\nprediction explanations beyond LIME. Workshop on Human-Centric Machine Learning (HCML 2019) at the 33rd Conference on Neural Information Processing Systems\n(NeurIPS). https://doi.org/10.48550/arXiv.1910.13016\nSokol, K., Santos-Rodriguez, R., & Flach, P. (2022). FAT Forensics: A Python toolbox for\nalgorithmic fairness, accountability and transparency. Software Impacts, 14, 100406.\nhttps://doi.org/10.1016/j.simpa.2022.100406\nZhang, H., Cisse, M., Dauphin, Y. N., & Lopez-Paz, D. (2018). mixup: Beyond empirical risk minimization. Proceedings of the 6th International Conference on Learning\nRepresentations (ICLR). https://doi.org/10.48550/arXiv.1710.09412",
+   "margin_text": ""
+  }
+ ]
+}

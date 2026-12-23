@@ -1,0 +1,280 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P294",
+ "doi": "10.21105/joss.08775",
+ "title": "search-query: An open source Python library for academic search queries",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.08775.pdf",
+ "pdf_sha256": "5fba7f4d1265639b7e01eadd2891e34bb1c68b914335275e2fe6f1ab9184f051",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 8,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 286,
+   "doc_offset": 286,
+   "heading_end": 293,
+   "bbox": [
+    166.9,
+    271.2,
+    223.2,
+    285.1
+   ],
+   "section_end": 1102
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1102,
+   "doc_offset": 1102,
+   "heading_end": 1119,
+   "bbox": [
+    166.9,
+    428.7,
+    283.6,
+    442.6
+   ],
+   "section_end": 1983
+  },
+  {
+   "heading": "Overview of search-query capabilities",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1983,
+   "doc_offset": 1983,
+   "heading_end": 2020,
+   "bbox": [
+    166.9,
+    592.2,
+    389.8,
+    606.1
+   ],
+   "section_end": 5256
+  },
+  {
+   "heading": "Example usage",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5256,
+   "heading_end": 5269,
+   "bbox": [
+    166.9,
+    102.0,
+    256.7,
+    115.9
+   ],
+   "section_end": 5271
+  },
+  {
+   "heading": "Load",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 15,
+   "doc_offset": 5271,
+   "heading_end": 5275,
+   "bbox": [
+    166.9,
+    129.6,
+    191.4,
+    141.2
+   ],
+   "section_end": 6013
+  },
+  {
+   "heading": "Save",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 757,
+   "doc_offset": 6013,
+   "heading_end": 6017,
+   "bbox": [
+    166.9,
+    427.0,
+    190.7,
+    438.6
+   ],
+   "section_end": 6300
+  },
+  {
+   "heading": "Lint",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1044,
+   "doc_offset": 6300,
+   "heading_end": 6304,
+   "bbox": [
+    166.9,
+    610.8,
+    186.9,
+    622.4
+   ],
+   "section_end": 11642
+  },
+  {
+   "heading": "Translate",
+   "number": "",
+   "level": 2,
+   "page": 6,
+   "page_offset": 0,
+   "doc_offset": 11642,
+   "heading_end": 11651,
+   "bbox": [
+    166.9,
+    101.0,
+    213.2,
+    112.6
+   ],
+   "section_end": 12311
+  },
+  {
+   "heading": "Related software packages",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 669,
+   "doc_offset": 12311,
+   "heading_end": 12336,
+   "bbox": [
+    166.9,
+    264.3,
+    326.2,
+    278.2
+   ],
+   "section_end": 14062
+  },
+  {
+   "heading": "Acknowledgments and outlook",
+   "number": "",
+   "level": 2,
+   "page": 6,
+   "page_offset": 2420,
+   "doc_offset": 14062,
+   "heading_end": 14089,
+   "bbox": [
+    166.9,
+    634.9,
+    320.5,
+    646.5
+   ],
+   "section_end": 14727
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 7,
+   "page_offset": 0,
+   "doc_offset": 14727,
+   "heading_end": 14737,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 18593
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2900,
+   "text": "search-query: An open source Python library for\nacademic search queries\nPeter Eckhardt 1, Katharina Ernst 1, Thomas Fleischmann 1, Anna\nGeßler 1, Karl Schnickmann 1, Laureen Thurner 1, and Gerit Wagner 2\n\n1 Otto-Friedrich-Universität Bamberg 2 Frankfurt School of Finance & Management\n\nSummary\nsearch-query is an open source Python library for academic literature search queries. Its\ncore capabilities include linting to detect syntactic and logical errors, translation to convert\nqueries across database-specific syntaxes, improvement to programmatically refine queries, and\nautomation to integrate searches into reproducible workflows. The library currently supports\nWeb of Science, PubMed, and EBSCOHost, with parsers validated against a comprehensive\nset of peer-reviewed queries from searchRxiv. Unlike existing proprietary and web-based\nsoftware, search-query offers programmatic access and thereby supports integration into\nresearch workflows, contributing to the automation of systematic literature reviews.\nKeywords: Python, search query, literature search, literature review, meta-analysis.\n\nStatement of Need\nResearchers conducting meta-analyses and other types of literature reviews rely on database\nsearches as the primary search technique (Hiebl, 2023). This involves the design of Boolean\nqueries, the translation for specific databases, and the execution. Requirements include: (1)\nquery translation, i.e., parsing a query in one database specific syntax and serializing it in\nanother syntax (e.g., Al-Zubidy & Carver, 2019; Sturm & Sunyaev, 2019), (2) query linting,\ni.e., identifying syntactical errors or warning of known database errors (e.g., Li & Rainer,\n2023; Singh & Singh, 2017), (3) query improvement, i.e., manipulation of query objects to\nunderstand and enhance performance (e.g., Scells et al., 2020), and (4) automation, i.e.,\noffering programmatic or API access to integrate with existing workflows (e.g., Beller et al.,\n2018; O’Connor et al., 2018).\n\nOverview of search-query capabilities\nsearch-query treats queries as objects rather than static strings. Query objects can be created\nprogrammatically or parsed from search strings, giving researchers access to the following\ncapabilities (illustrated in Figure 1):\n• Load: search-query provides parsing capabilities to ingest search queries from both raw\nstrings and JSON files. It parses database-specific query strings into internal, objectoriented representations of nested queries consisting of operators, search terms, and\nfield restrictions. Currently, parsers are available for Web of Science, PubMed, and\nEBSCOHost. The load capability is extensible, and the documentation outlines how to\ndevelop parsers for additional databases.\n• Save: Researchers can serialize the query object back into a standard string or JSON\nfile for reporting and reuse. This facilitates transparency and reproducibility by allowing",
+   "margin_text": "DOI: 10.21105/joss.08775\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Claudia Solis-Lemus\nReviewers:\n• @amcandio\n• @tnehezd\n\nSubmitted: 26 June 2025\nPublished: 19 February 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2902,
+   "char_end": 5254,
+   "text": "search strategies to be easily reported, shared or deposited.\n• Lint: search-query includes linters to detect syntactical errors or inconsistencies that\nmight compromise the search. It can check for issues such as unbalanced parentheses,\nlogical operator misuse, or database-specific syntax errors. The validation rules are\nbased on an analysis of a large corpus of real-world search strategies from the searchRxiv\nregistry, revealing that many published queries still contained errors even after peer\nreview. By identifying such problems early, linters can help researchers validate and\nrefine queries before execution. The linting component can be extended to cover more\ndatabases and incorporate new messages, such as warnings for database-specific quirks.\n• Translate: The library can convert a query from one database syntax into another,\nenabling cross-platform use of search strategies. Using a generic query object as an\nintermediate representation, search-query currently supports translations between Web\nof Science, PubMed, and EBSCOHost. Such query translation capability can eliminate\nmanual efforts for rewriting queries and reduce the risk of human error during translation.\nIn line with the vision of seamless cross-database literature searches, future development\nwill focus on adding more databases to the translation repertoire.\n• Improve: Beyond basic syntax checking and translation, search-query aims to support\nquery improvement to enhance recall and precision. When queries are represented as\nmanipulable objects, researchers can programmatically experiment with modifications -\nfor example, adding synonyms or adjusting field scopes - to observe how these changes\naffect the search results. In future work, this improvement capability may be augmented\nwith more automated suggestions and optimizations.\n• Automate: Automation primarily refers to the integration with systematic review\nmanagement systems, such as CoLRev (Wagner & Prester, 2025). The library offers\nprogrammatic access via its Python API, which means it can be embedded in scripts\nand pipelines to run searches automatically. It also provides a command-line interface\nand pre-commit hooks (Git), allowing researchers to incorporate query validation into\nversion control and continuous integration setups.\n\nFigure 1: Core capabilities of the search-query library",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5256,
+   "char_end": 7108,
+   "text": "Example usage\n\nLoad\n# Option 1: Parse query file\nfrom search_query.search_file import load_search_file\n\nsearch_file = load_search_file(\"search-file.json\")\nwos_query = parse(search_file.search_string, platform=search_file.platform)\n\n# Option 2: Parse query string\nfrom search_query.parser import parse\n\nwos_query = parse(\"digital AND work\", platform=\"wos\")\n\n# Option 3: Construct query programmatically\nfrom search_query import OrQuery, AndQuery\n\ndigital_synonyms = OrQuery([\"digital\", \"virtual\", \"online\"])\nwork_synonyms = OrQuery([\"work\", \"labor\", \"service\"])\nquery = AndQuery([digital_synonyms, work_synonyms], field=\"title\")\n\n# Option 4: Load query from database\nfrom search_query.database import load_query\n\nFT50_journals = load_query(\"journals_FT50\")\n\nSave\nWhen saving a query, the JSON format is based on the standard proposed by Haddaway et al.\n(2022).\nfrom search_query import SearchFile\n\nsearch_file = SearchFile(\nquery=pubmed_query,\nauthors=[{\"name\": \"Gerit Wagner\"}],\nrecord_info={},\ndate={}\n)\n\nsearch_file.save(\"search-file.json\")\n\nLint\nThe parser automatically emits linter messages that identify errors and provide suggestions for\nimprovement. This helps researchers maintain high-quality-even in complex search strategies.\nIn fact, search queries used in literature reviews are often long and complex: Peer-reviewed\nqueries from searchRxiv, for instance, average over 2,900 characters and include around 60\nparentheses. Such queries are difficult to analyze visually-both for researchers constructing\nthem and for reviewers assessing their validity. The linters identify six categories of errors,\nwhich are illustrated briefly in the following.\nParsing errors highlight critical syntax errors that prevent a query from being parsed. Typical\nexamples include unmatched parentheses, misplaced logical operators, or invalid token sequences.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7110,
+   "char_end": 9600,
+   "text": "These errors usually require correction before any further processing or database execution is\npossible.\n\n>>> from search_query.parser import parse\n>>> parse(\"((digital[ti] OR virtual[ti]) AND AND work[ti]\", platform=\"pubmed\")\nFatal: invalid-token-sequence (PARSE_0004)\n- Invalid operator position\nQuery: ((digital[ti] OR virtual[ti]) AND AND work[ti]\nFatal: unbalanced-parentheses (PARSE_0002)\n- Unbalanced opening parenthesis\nQuery: ((digital[ti] OR virtual[ti]) AND AND work[ti]\n\nFigure 2: Examples of parsing errors\n\nQuery structure errors highlight errors that affect the validity or clarity of a query’s logical\nstructure, such as implicit operator precedence or inconsistent capitalization of Boolean\noperators. These warnings help ensure that the intended logic is clear and that the query\nremains readable and easy to verify.\n\n>>> from search_query.parser import parse\n>>> parse(\"crowdwork[ti] or digital[ti] and work[ti]\", platform=\"pubmed\")\nWarning: implicit-precedence (STRUCT_0001)\n- The query uses multiple operators, but without parentheses to make the\nintended logic explicit. PubMed evaluates queries strictly from left to\nright without applying traditional operator precedence. This can lead to\nunexpected interpretations of the query.\n\nSpecifically:\n- or is evaluated first because it is the leftmost operator\n- and is evaluated last because it is the rightmost operator\n\nTo fix this, search-query adds artificial parentheses around\noperators based on their left-to-right position in the query.\nQuery: crowdwork[ti] or digital[ti] and work[ti]\nWarning: operator-capitalization (STRUCT_0002)\n- Operators should be capitalized\nQuery: crowdwork[ti] or digital[ti] and work[ti]\n\nFigure 3: Examples of query structure errors\n\nTerm errors identify suspicious or malformed search terms, such as non-standard quotes or\ninvalid date formats. These errors may cause databases to interpret the terms incorrectly or\nfail to return relevant results.\n\n>>> from search_query.parser import parse\n>>> parse('”crowdwork”[ti] AND 20122[pdat]', platform=\"pubmed\")\nWarning: non-standard-quotes (TERM_0001)\n- Non-standard quotes found: ”\nQuery: ”crowdwork”[ti] AND 20122[pdat]\nFatal: year-format-invalid (TERM_0002)\n- Invalid year format.\nQuery: ”crowdwork”[ti] AND 20122[pdat]\n\nFigure 4: Examples of term errors\n\nField errors point to missing, implicit, or unsupported field tags. These errors may lead to\nincorrect interpretations or cause the query to fail during execution in the database.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9602,
+   "char_end": 11640,
+   "text": ">>> from search_query.parser import parse\n>>> parse('crowdwork[ab]', platform=\"pubmed\")\nFatal: field-unsupported (FIELD_0001)\n- Search field [ab] is not supported.\nQuery: crowdwork[ab]\n\nFigure 5: Examples of field errors\n\nDatabase errors flag platform-specific quirks and limitations that may not be obvious to users.\nThese include constraints on wildcard usage, invalid characters, and limitations of proximity\noperators. These errors can cause queries to execute incorrectly or fail, despite appearing\nsyntactically valid.\n\n>>> from search_query.parser import parse\n>>> parse('AI*[tiab] OR \"industry 4.0\"[tiab]', platform=\"pubmed\")\nWarning: invalid-wildcard-use (PUBMED_0003)\n- Wildcards cannot be used for short strings (shorter than 4 characters).\nQuery: AI*[tiab] OR \"industry 4.0\"[tiab]\nWarning: character-replacement (PUBMED_0002)\n- Character '.' in search term will be replaced with whitespace.\nSee PubMed character conversions: https://pubmed.ncbi.nlm.nih.gov/help/)\nQuery: AI*[tiab] OR \"industry 4.0\"[tiab]\n\nFigure 6: Examples of database errors\n\nBest practice qualities include recommendations for constructing effective search queries. These\ninclude alerts about redundant terms, unnecessary parentheses or complex query structures.\n\n>>> from search_query.parser import parse\n>>> parse('(digital[ti] OR online[ti]) OR \"digital work\"[ti]',platform=\"pubmed\")\nWarning: unnecessary-parentheses (QUALITY_0004)\n- Unnecessary parentheses around OR block(s). A query with the structure\n(A OR B) OR C\ncan be simplified to\nA OR B OR C\nwith\nA: digital\nB: online\nC: \"digital work\".\nWarning: redundant-term (QUALITY_0005)\n- Results for term \"digital work\" are contained in the more general search for\ndigital.\nAs both terms are connected with OR, the term \"digital work\" is redundant.\nQuery: (digital[ti] OR online[ti]) OR \"digital work\"[ti]\n\nFigure 7: Examples of best practice qualities\n\nIn addition, it is possible to access linter messages programmatically:\n\nfrom search_query.linter import lint_file\n\nmessages = lint_file(search_file)",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11642,
+   "char_end": 14725,
+   "text": "Translate\nquery_string = '(\"dHealth\"[Title/Abstract]) AND (\"privacy\"[Title/Abstract])'\npubmed_query = parse(query_string, platform=\"pubmed\")\nwos_query = pubmed_query.translate(target_syntax=\"wos\")\nprint(wos_query.to_string())\n# Output:\n# (AB=\"dHealth\" OR TI=\"dHealth\") AND (AB=\"privacy\" OR TI=\"privacy\")\n\nCapability to improve and automate search queries focuses on the programmatic use of searchquery for custom logic and use cases (e.g., writing tailored functions). As these features are\ndesigned for flexible integration into code-based workflows, it is hard to illustrate them through\ngeneric examples; instead, guidance can be found in the online documentation.\n\nRelated software packages\nTable 1 provides an overview of related software packages and a comparison with search-query.\nThe leading query translators, Polyglot search and Litsonar, are proprietary and delivered\nthrough websites, i.e., without integration capabilities. Polyglot search supports a more\ncomprehensive selection of databases (15) and initial validation hints (Clark et al., 2020).\nLitsonar supports seven databases, but does not offer parsers (Sturm & Sunyaev, 2019).\nAs software packages available under open source licenses, Medline Transpose (Wanner &\nBaumann, 2019) is a JavaScript-based website that translates queries between three databases,\nand litsearchr (Grames, 2020) is an R library that supports semi-automated generation of\nqueries based on text-mining techniques.\n\ne\ne\nt\nt\na\ne\na\nsl\n\nv\nm\no\nd\ne\nt\nn\nr\no\na\nv\nn\na\np\nt\no\na\nTr\nm\nu\nSoftware package\nSetup\nLicense\nL\nS\nLi\nI\nA\nPolyglot search\nWebsite\nProprietary\n○\n•\n○\n•\n-\n○\nLitSonar\nWebsite\nProprietary\n○\n•\n-\n•\n-\n○\nMedline Transpose\nWebsite\nMIT\n○\n•\n-\n•\n-\n○\nlitsearchr\nR library\nGPL-3\n○\n•\n-\n-\n•\n•\nsearch-query\nPython\nMIT\n•\n•\n•\n•\n•\n•\n\nTable 1: Overview of related software packages (- no support, ○ limited support, • support)\n\nIn comparison to related software packages, search-query provides a Python library, released\nunder the MIT open source license. It is extensible and currently supports three databases\n(Web of Science, PubMed, EBSCOHost) for query translation and query validation. The query\nparsers were tested with a comprehensive selection of peer-reviewed queries from searchRxiv\n(White, 2024). Testing showed that a significant number of queries still contained errors after\npassing the peer-review process, further highlighting the need for linters like search-query.\n\nAcknowledgments and outlook\nThe development of search-query originated from a series of student thesis projects at the Digital\nWork Lab, Otto-Friedrich-Universität Bamberg (Eckhardt, 2025; Ernst, 2024; Fleischmann,\n2025; Geßler, 2025; Schnickmann, 2025). Looking forward, we envision search-query growing\nthrough both community and academic contributions. The developer documentation provides\nguidance on extending the library, for example, adding support for new databases or custom\nlinter rules. Our goal is to build an open platform and continually expand search-query’s\ncapabilities in line with the needs of researchers working on literature review projects.",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14727,
+   "char_end": 18042,
+   "text": "References\n\nAl-Zubidy, A., & Carver, J. C. (2019). Identification and prioritization of SLR search tool\nrequirements: An SLR and a survey. Empirical Software Engineering, 24, 139-169.\nhttps://doi.org/10.1007/s10664-018-9626-5\nBeller, E., Clark, J., Tsafnat, G., Adams, C., Diehl, H., Lund, H., Ouzzani, M., Thayer, K.,\nThomas, J., Turner, T., Xia, J., Robinson, K., & Glasziou, P. (2018). Making progress\nwith the automation of systematic reviews: Principles of the international collaboration\nfor the automation of systematic reviews (ICASR). Systematic Reviews, 7(1). https:\n//doi.org/10.1186/S13643-018-0740-7\nClark, J. M., Glasziou, P., Del Mar, C., Bannach-Brown, A., Stehlik, P., & Scott, A. (2020).\nPolyglot search. https://sr-accelerator.com/#/polygloT\nEckhardt, P. (2025). Advances in literature searches: Evaluation, analysis, and improvement\nof web of science queries [Thesis]. Otto-Friedrich-University of Bamberg.\nErnst, K. (2024). Towards more efficient literature search: Design of an open source query\ntranslator [Thesis]. Otto-Friedrich-University of Bamberg.\nFleischmann, T. (2025). Advances in literature search queries: Validation and translation of\nsearch strings for EBSCO host [Thesis]. Otto-Friedrich-University of Bamberg.\nGeßler, A. (2025). Design of an emulator for API-based academic literature searches [Thesis].\nOtto-Friedrich-University of Bamberg.\nGrames, E. (2020). Litsearchr. https://elizagrames.github.io/litsearchr/\nHaddaway, N. R., Rethlefsen, M. L., Davies, M., Glanville, J., Mcgowan, B., Nyhan, K., &\nYoung, S. (2022). A suggested data structure for transparent and repeatable reporting of\nbibliographic searching. Campbell Systematic Reviews, 18(4), 1-12. https://doi.org/10.\n1002/CL2.1288\nHiebl, M. R. W. (2023). Sample selection in systematic literature reviews of management\nresearch. Organizational Research Methods, 26(2), 229-261. https://doi.org/10.1177/\n1094428120986851\nLi, Z., & Rainer, A. (2023). Reproducible searches in systematic reviews: An evaluation\nand guidelines. IEEE Access, 11, 84048-84060. https://doi.org/10.1109/ACCESS.2023.\n3299211\nO’Connor, A. M., Tsafnat, G., Gilbert, S. B., Thayer, K. A., & Wolfe, M. S. (2018). Moving\ntoward the automation of the systematic review process: A summary of discussions at the\nsecond meeting of international collaboration for the automation of systematic reviews\n(ICASR). Systematic Reviews, 7(1). https://doi.org/10.1186/S13643-017-0667-4\nScells, H., Zuccon, G., Koopman, B., & Clark, J. (2020). Automatic boolean query formulation\nfor systematic review literature search. WWW ’20: Proceedings of the Web Conference\n2020. https://doi.org/10.1145/3366423.3380185\nSchnickmann, K. (2025). Validating and parsing academic search queries: A design science\napproach [Thesis]. Otto-Friedrich-University of Bamberg.\nSingh, P., & Singh, K. (2017). Exploring automatic search in digital libraries -a caution\nguide for systematic reviewers. International Conference on Evaluation and Assessment in\nSoftware Engineering. https://doi.org/10.1145/3084226.3084275\nSturm, B., & Sunyaev, A. (2019). Design principles for systematic search systems: A holistic\nsynthesis of a rigorous multi-cycle design science research journey. Business & Information\nSystems Engineering, 61(1), 91-111. https://doi.org/10.1007/S12599-018-0569-6",
+   "margin_text": ""
+  },
+  {
+   "page": 8,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 18044,
+   "char_end": 18593,
+   "text": "Wagner, G., & Prester, J. (2025). CoLRev: An open-source environment for collaborative\nreviews (Version 0.14.0). https://doi.org/10.5281/zenodo.11668338\nWanner, A., & Baumann, N. (2019). Design and implementation of a tool for conversion\nof search strategies between PubMed and ovid MEDLINE. Research Synthesis Methods,\n10(2), 154-160. https://doi.org/10.1002/jrsm.1314\nWhite, J. (2024). searchRxiv: A resource for sharing database search strategies. Medical\nReference Services Quarterly, 43(1), 72-79. https://doi.org/10.1080/02763869.2024.\n2286856",
+   "margin_text": ""
+  }
+ ]
+}

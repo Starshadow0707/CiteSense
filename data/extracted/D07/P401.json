@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P401",
+ "doi": "10.21105/joss.04484",
+ "title": "MNE-ICALabel: Automatically annotating ICA components with ICLabel in Python",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.04484.pdf",
+ "pdf_sha256": "dd7ff49530610af9c7687e555c97264b0e4ae88077aed357794ac0698276babe",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 710,
+   "doc_offset": 710,
+   "heading_end": 717,
+   "bbox": [
+    166.9,
+    326.3,
+    223.2,
+    340.2
+   ],
+   "section_end": 2088
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2088,
+   "doc_offset": 2088,
+   "heading_end": 2105,
+   "bbox": [
+    166.9,
+    568.3,
+    279.9,
+    582.2
+   ],
+   "section_end": 4189
+  },
+  {
+   "heading": "Future Directions",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 934,
+   "doc_offset": 4189,
+   "heading_end": 4206,
+   "bbox": [
+    166.9,
+    251.9,
+    272.4,
+    265.8
+   ],
+   "section_end": 4931
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1676,
+   "doc_offset": 4931,
+   "heading_end": 4947,
+   "bbox": [
+    166.9,
+    409.8,
+    281.3,
+    423.7
+   ],
+   "section_end": 5338
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2083,
+   "doc_offset": 5338,
+   "heading_end": 5348,
+   "bbox": [
+    166.9,
+    519.9,
+    231.8,
+    533.8
+   ],
+   "section_end": 6922
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3253,
+   "text": "MNE-ICALabel: Automatically annotating ICA\ncomponents with ICLabel in Python\nAdam Li 1, Jacob Feitelberg 2, Anand Prakash Saini 3, Richard\nHöchenberger 6, and Mathieu Scheltienne 3,4,5\n\n1 Department of Computer Science, Columbia University, New York, United States 2 Department of\nBiomedical Engineering, Johns Hopkins University, Baltimore, United States 3 Human Neuroscience\nPlatform, Fondation Campus Biotech Geneva, Geneva, Switzerland 4 Institute of Bioengineering, Center\nfor Neuroprosthetics, EPFL, Geneva, Switzerland 5 Department of Radiology and Medical Informatics,\nUniversity of Geneva (UNIGE), Geneva, Switzerland 6 Institute of Neuroscience and Medicine (INM-3),\nResearch Center Jülich, Germany\n\nSummary\n\nScalp electroencephalography (EEG) and magnetoencephalography (MEG) analysis is typically\nvery noisy and contains various non-neural signals, such as heartbeat artifacts. Independent\ncomponent analysis (ICA) is a common procedure to remove these artifacts (Bell & Sejnowski,\n1995). However, removing artifacts requires manual annotation of ICA components, which\nis subject to human error and very laborious when operating on large datasets. This work\nmakes the popular ICLabel model (Pion-Tonachini et al., 2019) available in Python by creating\na software package compatible with the MNE-Python [from v1.1; Gramfort et al. (2013)]\nsoftware toolkit in a modern PyTorch format (Paszke et al., 2019). The ICLabel model was\npreviously only available in an outdated version of TensorFlow that was no longer supported,\nand migrating the model now to an updated PyTorch version will ensure the model will not\nbreak due to unmaintained versions of software. This enables the automatic labeling of ICA\ncomponents, improving the preprocessing and analysis pipeline of electrophysiological data.\nThe Python ICLabel model is fully tested against and matches exactly the output produced in\nits MATLAB counterpart (Pion-Tonachini et al., 2019). Moreover, this work builds the API on\ntop of the robust MNE-Python ecosystem, enabling a seamless integration of automatic ICA\nanalysis.\n\nStatement of need\nTypically EEG and MEG data have many artifacts due to a variety of signal sources, such\nas heartbeats, eye blinks, line noise, channel noise, or muscle artifacts. A common signal\nprocessing technique for assisting in separating true brain signals from noise sources is ICA\n(Bell & Sejnowski, 1995). ICA performs blind-source separation decomposing the observed\nnoisy electrophysiological signals into maximally independent sources. For example, it allows\nresearchers to decompose EEG signals into brain signals and a heartbeat signal. Then by\nmanually annotating a component time-series as a heartbeat, one can remove the heartbeat\nsource from the signal and obtain their signals without the heartbeat. This process is typically\nmanually carried out and requires a human to label each component that comes out from an\nICA decomposition. This process is subject to human error and is difficult to scale up when\ndealing with high-dimensional EEG or MEG recordings.\nICLabel is a proposed statistical model that uses neural networks and a crowdsourced training\ndataset to automatically label ICA components (Pion-Tonachini et al., 2019). However, this",
+   "margin_text": "DOI: 10.21105/joss.04484\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Elizabeth DuPre\nReviewers:\n• @TomDonoghue\n• @adswa\n\nSubmitted: 24 May 2022\nPublished: 26 August 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3255,
+   "char_end": 6558,
+   "text": "package was previously only available in MATLAB, limiting its usage among neuroscientists\npreferring Python-based tools. Moreover, the package relied on an outdated version of\nTensorflow (Abadi et al., 2016), which makes the model difficult to build on. PyTorch is the\nmost common Python deep-learning framework among researchers. Replicating the model in\nPyTorch enables future automatic ICA annotation research to easily build upon the model.\nMNE-Python is a general-purpose electrophysiology analysis package in Python that has a\nlarge core group of developers. Integration into MNE makes it likely that MNE-ICALabel will\nbe maintained and continue to be improved. MNE-Python also has stability due to the funding\nit receives directly for development from institutions such as National Institutes of Health, the\nChan Zuckerberg open-source initiative, the European Research Council and Agence Nationale\nde la Recherche in France.\n\nFuture Directions\nIn future versions, we plan on building on top of the ICLabel model to improve its robustness\nwhen operating on different types of recording hardware, sensor type, and sensor count.\nMoreover, we plan on building new types of models that improve their overall accuracy and\nperformance with respect to auto-labeling neural and non-neural signals. The availability of a\nsimple API for ICLabel will facilitate a strong benchmark to build future models and bring in\nnew developers and contributors.\nThe developer team is excited to improve the state of the art in data handling for ICA\npreprocessing and looking forward to welcoming new contributors and users from the broader\nMNE, neuroscience and electrophysiology community.\n\nAcknowledgements\nMNE-ICALabel development is partly supported by the National Science Foundation under\nGrant # 2030859 to the Computing Research Association for the CIFellows Project and by the\nHuman Neuroscience Platform, Fondation Campus Biotech Geneva, Geneva, Switzerland.\nWe acknowledge the work of (Pion-Tonachini et al., 2019), which was originally produced in\nMATLAB in the popular EEGLab package.\n\nReferences\nAbadi, M., Barham, P., Chen, J., Chen, Z., Davis, A., Dean, J., Devin, M., Ghemawat, S.,\nIrving, G., Isard, M., Kudlur, M., Levenberg, J., Monga, R., Moore, S., Murray, D. G.,\nSteiner, B., Tucker, P., Vasudevan, V., Warden, P., … Zheng, X. (2016). TensorFlow: A\nsystem for large-scale machine learning. 12th USENIX Symposium on Operating Systems\nDesign and Implementation (OSDI 16), 265-283. https://www.usenix.org/system/files/\nconference/osdi16/osdi16-abadi.pdf\nBell, A. J., & Sejnowski, T. J. (1995). An Information-Maximization Approach to Blind\nSeparation and Blind Deconvolution. Neural Computation, 7(6), 1129-1159. https:\n//doi.org/10.1162/neco.1995.7.6.1129\nGramfort, A., Luessi, M., Larson, E., Engemann, D. A., Strohmeier, D., Brodbeck, C., Goj,\nR., Jas, M., Brooks, T., Parkkonen, L., & Hämäläinen, M. (2013). MEG and EEG data\nanalysis with MNE-python. Frontiers in Neuroscience, 7, 267. https://doi.org/10.3389/\nfnins.2013.00267\nPaszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin, Z.,\nGimelshein, N., Antiga, L., Desmaison, A., Köpf, A., Yang, E. Z., DeVito, Z., Raison,\nM., Tejani, A., Chilamkurthy, S., Steiner, B., Fang, L., … Chintala, S. (2019). PyTorch:",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6560,
+   "char_end": 6922,
+   "text": "An imperative style, high-performance deep learning library. CoRR, abs/1912.01703.\nhttps://doi.org/10.48550/ARXIV.1912.01703\nPion-Tonachini, L., Kreutz-Delgado, K., & Makeig, S. (2019). ICLabel: An automated electroencephalographic independent component classifier, dataset, and website. NeuroImage,\n198, 181-197. https://doi.org/10.1016/j.neuroimage.2019.05.026",
+   "margin_text": ""
+  }
+ ]
+}

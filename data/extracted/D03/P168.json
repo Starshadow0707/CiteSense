@@ -1,0 +1,231 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P168",
+ "doi": "10.21105/joss.06310",
+ "title": "Imbalance: A comprehensive multi-interface Julia toolbox to address class imbalance",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.06310.pdf",
+ "pdf_sha256": "ffc53789b973d2a5e731e0903e175dd085b72357cbbcbd2090500854e55f5ce2",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 223,
+   "doc_offset": 223,
+   "heading_end": 230,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 1981
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1981,
+   "doc_offset": 1981,
+   "heading_end": 1998,
+   "bbox": [
+    166.9,
+    546.9,
+    283.6,
+    560.9
+   ],
+   "section_end": 5043
+  },
+  {
+   "heading": "Imbalance.jl",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1719,
+   "doc_offset": 5043,
+   "heading_end": 5055,
+   "bbox": [
+    166.9,
+    365.5,
+    238.9,
+    379.4
+   ],
+   "section_end": 7053
+  },
+  {
+   "heading": "Imbalance.jl Design Principles",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 283,
+   "doc_offset": 7053,
+   "heading_end": 7083,
+   "bbox": [
+    166.9,
+    218.0,
+    318.0,
+    229.6
+   ],
+   "section_end": 7270
+  },
+  {
+   "heading": "Implemented Techniques",
+   "number": "",
+   "level": 3,
+   "page": 3,
+   "page_offset": 500,
+   "doc_offset": 7270,
+   "heading_end": 7292,
+   "bbox": [
+    166.9,
+    275.6,
+    270.9,
+    285.3
+   ],
+   "section_end": 7924
+  },
+  {
+   "heading": "Interface Support",
+   "number": "",
+   "level": 3,
+   "page": 3,
+   "page_offset": 1154,
+   "doc_offset": 7924,
+   "heading_end": 7941,
+   "bbox": [
+    166.9,
+    421.6,
+    240.5,
+    431.2
+   ],
+   "section_end": 8644
+  },
+  {
+   "heading": "Developer Experience and Testing",
+   "number": "",
+   "level": 3,
+   "page": 3,
+   "page_offset": 1874,
+   "doc_offset": 8644,
+   "heading_end": 8676,
+   "bbox": [
+    166.9,
+    579.4,
+    310.6,
+    589.1
+   ],
+   "section_end": 9534
+  },
+  {
+   "heading": "User Experience",
+   "number": "",
+   "level": 3,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 9534,
+   "heading_end": 9549,
+   "bbox": [
+    166.9,
+    102.4,
+    234.8,
+    112.0
+   ],
+   "section_end": 10388
+  },
+  {
+   "heading": "Author Contributions",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 854,
+   "doc_offset": 10388,
+   "heading_end": 10408,
+   "bbox": [
+    166.9,
+    296.8,
+    273.1,
+    308.4
+   ],
+   "section_end": 10671
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 1137,
+   "doc_offset": 10671,
+   "heading_end": 10681,
+   "bbox": [
+    166.9,
+    367.0,
+    221.0,
+    378.6
+   ],
+   "section_end": 14480
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3322,
+   "text": "Imbalance: A comprehensive multi-interface Julia\ntoolbox to address class imbalance\nEssam Wisam 1* and Anthony Blaom 2*\n\n1 Cairo University, Egypt 2 University of Auckland, New Zealand * These authors contributed equally.\n\nSummary\nGiven a set of observations that each belong to a certain class, supervised classification aims\nto learn a classification model that can predict the class of a new, unlabeled observation\n(Cunningham et al., 2008). This modeling process finds extensive application in real-life\nscenarios, including but not limited to medical diagnostics, recommendation systems, credit\nscoring, and sentiment analysis.\nIn various real-world scenarios where supervised classification is employed, such as those\npertaining to the detection of particular conditions like fraud, faults, pollution, or rare diseases,\na severe discrepancy between the number of observations in each class can occur. This is known\nas class imbalance. This poses a problem if assumptions inherent in the classification model\nimply hindered performance when the model is trained on imbalanced data as is commonly\nthe case (Ali et al., 2015). Two prevalent strategies for mitigating class imbalance, when it\nposes a problem to the classification model, involve either increasing the representation of less\nfrequently occurring classes through oversampling or reducing instances of more frequently\noccurring classes through undersampling. It may be also possible to achieve even greater\nperformance by combining both approaches in a sequential pipeline (Zeng et al., 2016) or by\nundersampling the data multiple times and training the classification model on each resampled\ndataset to form an ensemble model that aggregates results from different model instances (Liu\net al., 2009). Contrary to undersampling, oversampling, or their combination, the ensemble\napproach possesses the ability to address class imbalance while making use of the entire dataset\nand without generating synthetic data.\n\nStatement of Need\nA substantial body of literature in the field of machine learning and statistics is devoted to\naddressing the class imbalance issue. This predicament has often been aptly labeled the “curse\nof class imbalance,” as noted in (Picek et al., 2018) and (Kubát & Matwin, 1997) which\nfollows from the pervasive nature of the issue across diverse real-world applications and its\npronounced severity; a classifier may incur an extraordinarily large performance penalty in\nresponse to training on imbalanced data.\nThe literature encompasses a myriad of oversampling and undersampling techniques to approach\nthe class imbalance issue. These include SMOTE (Chawla et al., 2002) which operates by\ngenerating synthetic examples along the lines joining existing ones, SMOTE-N and SMOTE-NC\n(Chawla et al., 2002) which are variants of SMOTE that can handle categorical data. The sheer\nnumber of SMOTE variants makes them a body of literature on their own. Notably, the most\nwidely cited variant of SMOTE is BorderlineSMOTE (Han et al., 2005). Other well-established\noversampling techniques include RWO (Zhang & Li, 2014) and ROSE (Menardi & Torelli, 2012)\nwhich operate by estimating probability densities and sampling from them to generate synthetic\npoints. On the other hand, the literature also encompasses many undersampling techniques.",
+   "margin_text": "DOI: 10.21105/joss.06310\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mehmet Hakan Satman\n\nReviewers:\n• @sylvaticus\n• @ArneTillmann\n\nSubmitted: 17 October 2023\nPublished: 18 March 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3324,
+   "char_end": 6768,
+   "text": "Cluster undersampling (Lin et al., 2016) and condensed nearest neighbors (Hart, 1968) are two\nprominent examples that attempt to reduce the number of points while preserving the structure\nor classification boundary of the data. Furthermore, methods that combine oversampling and\nundersampling such as SMOTETomek (Zeng et al., 2016) are also present. The motivation\nbehind these methods is that when undersampling is not random, it can filter out noisy or\nirrelevant oversampled data. Lastly, resampling with ensemble learning has also been presented\nin the literature with EasyEnsemble being the most well-known approach of that type (Liu et\nal., 2009).\nThe existence of a toolbox with techniques that harness this wealth of research is imperative to\nthe development of novel approaches to the class imbalance problem and for machine learning\nresearch broadly. Aside from addressing class imbalance in a general machine learning research\nsetting, such a toolbox can help in class imbalance research settings by making it possible to\njuxtapose different methods, compose them together, or form variants of them without having\nto reimplement them from scratch. In prevalent programming languages, such as Python, a\nvariety of such toolboxes already exist, such as imbalanced-learn (Lemaître et al., 2016) and\nSMOTE-variants (Kovács, 2019). Meanwhile, Julia (Bezanson et al., 2017), a well-known\nprogramming language with over 40M downloads (Tuychiev, 2023), has been lacking a similar\ntoolbox to address the class imbalance issue in general multi-class and heterogeneous data\nsettings. This has served as the primary motivation for the creation of the Imbalance.jl\ntoolbox, which we introduce in the subsequent section.\n\nImbalance.jl\nIn this work, we present, Imbalance.jl, a software toolbox implemented in the Julia programming language that offers over 10 well-established techniques that help address the class\nimbalance issue. Additionally, we present a companion package, MLJBalancing.jl, which:\n(i) facilitates the inclusion of resampling methods in pipelines with classification models via\nthe BalancedModel construct; and (ii) implements a general version of the EasyEnsemble\nalgorithm presented in (Liu et al., 2009).\nThe toolbox offers a pure functional interface for each method implemented. For example,\nSMOTE can be used in the following fashion:\nXover, yover = smote(X, y)\n\nHere Xover, yover are X, y after oversampling.\nA ratios hyperparameter or similar is always present to control the degree of oversampling or\nundersampling to be done for each class. All hyperparameters for a resampling method have\ndefault values that can be overridden.\nThe set of resampling techniques implemented in either Imbalance.jl or MLJBalancing.jl\nare shown in the table below. Note that although no combination resampling techniques\nare explicitly presented, they are easy to form using the BalancedModel wrapper found in\nMLJBalancing.jl which can wrap an arbitrary number of resamplers in sequence.\n\nTable 1: Resampling techniques implemented in Imbalance.jl and MLJBalancing.jl.\n\nTechnique\nType\nSupported Data Types\nBalancedBaggingClassifier\nEnsemble\nContinuous and/or nominal\nBorderline SMOTE1\nOversampling\nContinuous\nCluster Undersampler\nUndersampling\nContinuous\nEdited Nearest Neighbors\nUndersampling\nContinuous\nUndersampler\nRandom Oversampler\nOversampling\nContinuous and/or nominal\nRandom Undersampler\nUndersampling\nContinuous and/or nominal",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6770,
+   "char_end": 9532,
+   "text": "Technique\nType\nSupported Data Types\nRandom Walk Oversampler\nOversampling\nContinuous and/or nominal\nROSE\nOversampling\nContinuous\nSMOTE\nOversampling\nContinuous\nSMOTE-N\nOversampling\nNominal\nSMOTE-NC\nOversampling\nContinuous and nominal\nTomek Links Undersampler\nUndersampling\nContinuous\n\nImbalance.jl Design Principles\nThe toolbox implementation follows a specific set of design principles in terms of the implemented techniques, interface support, developer experience and testing, and user experience.\n\nImplemented Techniques\n• Should support all four major types of resampling approaches (oversampling, undersampling, combination, ensemble)\n• Should be generally compatible with multi-class settings\n• Should offer solutions to heterogeneous data settings (continuous and nominal data)\n• When possible, preference should be given to techniques that are more common in the\nliterature or industry\nMethods implemented in the Imbalance.jl toolbox indeed meet all aforementioned design\nprinciples for the implemented techniques. The one-vs-rest scheme as proposed in (Fernández\net al., 2013) was used to generalize binary technique to multi-class when needed.\n\nInterface Support\n• Should support both matrix and table type inputs\n• Target variable may or may not be given as a separate column\n• Should expose a pure functional implementation, but also support popular Julia machine\nlearning interfaces\n• Should be possible to wrap an arbitrary number of resampler models with a classification\nmodel to behave as a unified model\nMethods implemented in the Imbalance.jl toolbox meet all the interface design principles\nabove. It particularly implements the MLJ (Blaom et al., 2020) and TableTransforms interface\nfor each method. BalancedModel from MLJBalancing.jl also allows fusing an arbitrary number\nof resampling models and a classifier together to behave as one unified model.\n\nDeveloper Experience and Testing\n• There should exist a developer guide to encourage and guide contribution\n• Functions should be implemented in smaller units to aid in testing\n• Testing coverage should be maximized; even the most basic functions should be tested\n• Features commonly used by multiple resampling techniques should be implemented in a\nsingle function and reused\n• Should document all functions, including internal ones\n• Comments should be included to justify or simplify written implementations when needed\nThis set of design principles is also satisfied by Imbalance.jl. Implemented techniques are\ntested by testing smaller units that form them. Aside from that, end-to-end tests are performed\nfor each technique by testing properties and characteristics of the technique or by using the\nimbalanced-learn toolbox (Lemaître et al., 2016) from Python and comparing outputs.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9534,
+   "char_end": 12554,
+   "text": "User Experience\n• Functional documentation should be comprehensive and clear\n• Examples (with shown output) that work after copy-pasting should accompany each\nmethod\n• An illustrative visual example that presents a plot or animation should preferably accompany each method\n• A practical example that uses the method with real data should preferably accompany\neach method\n• If an implemented method lacks an online explanation, an article that explains the\nmethod after it is implemented should be preferably written\nThe Imbalance.jl documentation indeed satisfies this set of design principles. Methods are\neach associated with an example that can be copy-pasted, a visual example that demonstrates\nthe operation of the technique, and possibly, an example that utilizes it with a real-world\ndataset to improve the performance of a classification model.\n\nAuthor Contributions\nDesign: E. Wisam, A. Blaom. Implementation, tests and documentation: E. Wisam. Code\nand documentation review: A. Blaom. The authors would like to acknowledge the financial\nsupport provided by the Google Summer of Code program, which made this project possible.\n\nReferences\nAli, A., Shamsuddin, S. M. Hj., & Ralescu, A. L. (2015). Classification with class imbalance\nproblem: A review. Soft Computing Models in Industrial and Environmental Applications.\nhttps://api.semanticscholar.org/CorpusID:26644563\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A fresh approach to\nnumerical computing. SIAM Review, 59(1), 65-98. https://doi.org/10.1137/141000671\nBlaom, A. D., Király, F. J., Lienart, T., Simillides, Y., Arenas, D., & Vollmer, S. J. (2020).\nMLJ: A julia package for composable machine learning. J. Open Source Softw., 5, 2704.\nhttps://doi.org/10.21105/joss.02704\nChawla, N., Bowyer, K., Hall, L. O., & Kegelmeyer, W. P. (2002). SMOTE: Synthetic minority\nover-sampling technique. ArXiv, abs/1106.1813. https://doi.org/10.1613/jair.953\nCunningham, P., Cord, M., & Delany, S. J. (2008). Supervised learning. In M. Cord &\nP. Cunningham (Eds.), Machine learning techniques for multimedia: Case studies on\norganization and retrieval (pp. 21-49). Springer Berlin Heidelberg. https://doi.org/10.\n1007/978-3-540-75171-7_2\nFernández, A., López, V., Galar, M., Jesús, M. J. del, & Herrera, F. (2013). Analysing the\nclassification of imbalanced data-sets with multiple classes: Binarization techniques and\nad-hoc approaches. Knowl. Based Syst., 42, 97-110. https://doi.org/10.1016/J.KNOSYS.\n2013.01.018\nHan, H., Wang, W., & Mao, B. (2005). Borderline-SMOTE: A new over-sampling method\nin imbalanced data sets learning. International Conference on Intelligent Computing.\nhttps://doi.org/10.1007/11538059_91\nHart, P. E. (1968). The condensed nearest neighbor rule (corresp.). IEEE Trans. Inf. Theory,\n14, 515-516. https://doi.org/10.1109/TIT.1968.1054155\nKovács, G. (2019). Smote-variants: A Python implementation of 85 minority oversampling\ntechniques. Neurocomputing, 366, 352-354. https://doi.org/10.1016/j.neucom.2019.06.\n100",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12556,
+   "char_end": 14480,
+   "text": "Kubát, M., & Matwin, S. (1997). Addressing the curse of imbalanced training sets: One-sided\nselection. International Conference on Machine Learning. https://api.semanticscholar.org/\nCorpusID:18370956\nLemaître, G., Nogueira, F., & Aridas, C. K. (2016). Imbalanced-learn: A Python toolbox\nto tackle the curse of imbalanced datasets in machine learning. ArXiv, abs/1609.06570.\nhttps://api.semanticscholar.org/CorpusID:1426815\nLin, W.-C., Tsai, C.-F., Hu, Y.-H., & Jhang, J.-S. (2016). Clustering-based undersampling in\nclass-imbalanced data. Inf. Sci., 409, 17-26. https://doi.org/10.1016/j.ins.2017.05.008\nLiu, X.-Y., Wu, J., & Zhou, Z.-H. (2009). Exploratory undersampling for class-imbalance\nlearning. IEEE Transactions on Systems, Man, and Cybernetics, Part B (Cybernetics), 39,\n539-550. https://doi.org/10.1109/TSMCB.2008.2007853\nMenardi, G., & Torelli, N. (2012). Training and assessing classification rules with imbalanced\ndata. Data Mining and Knowledge Discovery, 28, 92-122. https://doi.org/10.1007/\ns10618-012-0295-5\nPicek, S., Heuser, A., Jović, A., Bhasin, S., & Regazzoni, F. (2018). The curse of class\nimbalance and conflicting metrics with machine learning for side-channel evaluations. IACR\nTrans. Cryptogr. Hardw. Embed. Syst., 2019, 209-237. https://doi.org/10.13154/tches.\nv2019.i1.209-237\nTuychiev, B. (2023). The rise of Julia. https://www.datacamp.com/blog/the-rise-of-julia-is-it-worth-learning-in-2022\nZeng, M., Zou, B., Wei, F., Liu, X., & Wang, L. (2016). Effective prediction of three common\ndiseases by combining SMOTE with tomek links technique for imbalanced medical data.\n2016 IEEE International Conference of Online Analysis and Computing Science (ICOACS),\n225-228. https://doi.org/10.1109/ICOACS.2016.7563084\nZhang, H., & Li, M. (2014). RWO-sampling: A random walk over-sampling approach to\nimbalanced data classification. Inf. Fusion, 20, 99-116. https://doi.org/10.1016/j.inffus.\n2013.12.003",
+   "margin_text": ""
+  }
+ ]
+}

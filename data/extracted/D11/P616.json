@@ -1,0 +1,70 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P616",
+ "doi": "10.21105/joss.00400",
+ "title": "ResumableFunctions: C# sharp style generators for Julia.",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.00400.pdf",
+ "pdf_sha256": "4f09250c3dcafbd945fe851d66715ad19249bacdc3f41dfed1453fe776630007",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 116,
+   "doc_offset": 116,
+   "heading_end": 123,
+   "bbox": [
+    166.9,
+    226.3,
+    228.2,
+    240.7
+   ],
+   "section_end": 2378
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2378,
+   "doc_offset": 2378,
+   "heading_end": 2388,
+   "bbox": [
+    166.9,
+    652.6,
+    237.5,
+    667.0
+   ],
+   "section_end": 3010
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2666,
+   "text": "ResumableFunctions: C# sharp style generators for Julia.\nBen Lauwens1\n\n1 Royal Military Academy, Brussels, Belgium\n\nSummary\n\nC# has a convenient way to create iterators (Microsoft 2017) using the yield return\nstatement. The package (Lauwens 2017a) provides the same functionality for the Julia\nlanguage (Bezanson et al. 2017) by introducing the @resumable and the @yield macros.\nThese macros can be used to replace the Task switching functions produce and consume\nwhich were deprecated in Julia v0.6. Channels are the preferred way for inter-task communication in julia v0.6+, but their performance is subpar for iterator applications.\nThe macro @resumable transform a function definition into a finite state-machine, i.e. a\ncallable type holding the state and references to the internal variables of the function and\na constructor for this new type respecting the method signature of the original function\ndefinition. When calling the new type a modified version of the body of the original\nfunction definition is executed: - a dispatch mechanism is inserted at the start to allow\na non local jump to a label inside the body; - the @yield statement is replaced by a\nreturn statement and a label placeholder as endpoint of a non local jump; - for loops\nare transformed in while loops and - try-catch-finally-end expressions are converted\nin a sequence of try-catch-end expressions with at the end of the catch part a non local\njump to a label that marks the beginning of the expressions in the finally part. The\ntwo last transformations are needed to overcome the limitations of the non local jump\nmacros @goto and @label.\nStraightforward two-way communication between the caller and the callable type is possible by calling the callable type with an extra argument. The value of this argument is\npassed to the left side of an arg = @yield ret expression.\nThe iterator interface is implemented so that a @resumable function can be used\ntransparently.\nBenchmarks show that this macro based implementation of semi-coroutines is an order\nof magnitude faster than both the original Task switching with produce and consume\nand the newer Channel based approach for inter-task communication. A context switch\nis more expensive than a function call.\nThe next generation of process-driven simulations in the discrete-event simulation framework (Lauwens 2017b) is based on this package.\n\nReferences\n\nBezanson, Jeff, Alan Edelman, Stefan Karpinski, and Viral B. Shah. 2017. “Julia:\nA Fresh Approach to Numerical Computing.” SIAM Review, no. 59. SIAM: 65-98.\ndoi:https://doi.org/10.1137/141000671.\nLauwens, Ben. 2017a. “ResumableFunctions: C# Sharp Style Generators A.k.a. Semi-",
+   "margin_text": "DOI: 10.21105/joss.00400\nSoftware\n• Review\n• Repository\n• Archive\n\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2668,
+   "char_end": 3010,
+   "text": "Coroutines for Julia.” https://github.com/BenLauwens/ResumableFunctions.jl.git.\n---. 2017b. “SimJulia: Discrete Event Process Oriented Simulation Framework Written in Julia.” https://github.com/BenLauwens/SimJulia.jl.git.\nMicrosoft. 2017. “Iterators (c#).” https://docs.microsoft.com/en-us/dotnet/csharp/\nprogramming-guide/concepts/iterators.",
+   "margin_text": ""
+  }
+ ]
+}

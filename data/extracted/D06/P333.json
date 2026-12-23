@@ -1,0 +1,162 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P333",
+ "doi": "10.21105/joss.04306",
+ "title": "OpenPelt: Python Framework for Thermoelectric Temperature Control System Development",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.04306.pdf",
+ "pdf_sha256": "1835b4e9afe851f70d2d6e9eff535a07db4ae9d04dd867b3d638dc083d0d308d",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 155,
+   "doc_offset": 155,
+   "heading_end": 162,
+   "bbox": [
+    166.9,
+    257.3,
+    228.2,
+    271.6
+   ],
+   "section_end": 1096
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1096,
+   "doc_offset": 1096,
+   "heading_end": 1113,
+   "bbox": [
+    166.9,
+    432.9,
+    289.7,
+    447.3
+   ],
+   "section_end": 3394
+  },
+  {
+   "heading": "Object-Oriented SPICE-based Thermoelectric Cooler Model",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 169,
+   "doc_offset": 3394,
+   "heading_end": 3449,
+   "bbox": [
+    166.9,
+    144.0,
+    552.8,
+    158.3
+   ],
+   "section_end": 7174
+  },
+  {
+   "heading": "Sample Results",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 7174,
+   "heading_end": 7188,
+   "bbox": [
+    166.9,
+    101.7,
+    267.0,
+    116.0
+   ],
+   "section_end": 8630
+  },
+  {
+   "heading": "Bibliography",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 447,
+   "doc_offset": 8630,
+   "heading_end": 8642,
+   "bbox": [
+    166.9,
+    584.9,
+    248.4,
+    599.2
+   ],
+   "section_end": 10317
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3223,
+   "text": "OpenPelt: Python Framework for Thermoelectric\nTemperature Control System Development\nRoman Parise1 and Georgios Is. Detorakis1\n\n1 Bessel Technologies LLC\n\nSummary\nThermoelectric coolers are semiconductor heat pumps that can be used in precision temperature\ncontrol applications. After designing a thermoelectric temperature control system, the primary\nchallenge is tuning and testing control algorithms. For instance, developing proportionalintegral-derivative controllers involves tuning gains until the desired characteristic is observed,\na tedious, time-consuming process. Furthermore, experimenting with new algorithms not\nonly takes a long time, but may also run the risk of damaging the hardware. We propose\na faster-than-real-time temperature control simulation library, called OpenPelt. OpenPelt\ncontains utilities for developing and verifying temperature control algorithms as well as a model\nof a thermoelectric cooler to act as the plant. OpenPelt also enables exporting simulation\nresults to Fenics to simulate the control system’s impact on three-dimensional heat diffusion\nmodels.\n\nStatement of need\nThermoelectric coolers (TECs) are semiconductor heat pumps used in various applications\n(Chein & Huang, 2004). For instance, when heat sinking and fans will not suffice in electronics\ncooling applications, a TEC can be used as an alternative. Similarly, TECs can be used to cool\ndown components in lasers and volatile organic compound detectors (Mansour et al., 2006;\nMosier-Boss & Lieberman, 2003).\nDesigning TEC-based temperature control systems involves overcoming two primary challenges.\nOne of these is hardware design. The other is control algorithm development, such as the\ntuning of proportional-integral-derivative controllers. The latter is particularly time-consuming.\nThe time to reach a target temperature with a thermoelectric cooler can be on the order\nof a minute. To observe an oscillatory temperature characteristic fully settle can take a few\nadditional minutes. In order to fully understand the performance of a control algorithm with\nparticular parameters, one may need to endure these several-minute delays repeatedly. The\nresult is a very arduous process. Self-tuning algorithms exist in the literature that partially\nresolve these issues. However, it is wise to prototype any control algorithm in a simulation\nbeforehand for faster-than-real-time result acquisition and to avoid potentially damaging the\nTEC hardware with overdrive scenarios.\nFurthermore, traditional control theory is undergoing a revolution in light of developments\nin machine learning and artificial intelligence. In recent years, neural networks and even\nreinforcement learning algorithms have been applied to temperature controllers (Degrave et al.,\n2022). OpenPelt currently includes rudimentary support for developing such control algorithms.\nThe repo contains an example randomized neural network test, which is included as a proof of\nconcept for using neural networks in OpenPelt. Training the network is out of the scope of the\npresent work. Furthermore, OpenPelt offers support for training reinforcement learning control\nalgorithms. We have an example test case of a naive agent consuming random actions to",
+   "margin_text": "DOI: 10.21105/joss.04306\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Rachel Kurchin\nReviewers:\n• @tpurcell90\n• @danaraujocr\n\nSubmitted: 14 March 2022\nPublished: 04 May 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3225,
+   "char_end": 7172,
+   "text": "control the TEC plate’s temperature. These capabilities in OpenPelt can enable future neural\ncontrol theory research, using a thermoelectric cooler as a test actuator.\n\nObject-Oriented SPICE-based Thermoelectric Cooler Model\nTo our knowledge, no out-of-the-box, open-source solution for TEC controller simulation exists.\nThis is partly due to the lack of a usable open source model of a thermoelectric cooler and\nthe lack of open source software to simulate it. We investigated the literature and found an\nelectro-thermal circuit model of a TEC (Chavez et al., 2000). Though the SPICE netlist is\npublicly available, there is no straightforward approach for simulating a traditional, let alone\nnovel, control algorithm.\nWe wrote a circuit netlist for the TEC model and buried the implementation details in a\ntec_plant class. We then developed test and controller objects that enable rapid testing of\ncontrol algorithms on instances of this tec_plant class. Firstly, one needs access to an open\nsource SPICE simulator, ngspice in our case. The simulator then needs to support external\ncurrent/voltage sources, so that a user’s Python function can generate the driving value to the\nsimulator on each timestep given the temperatures measured in previous timesteps. Prior to\nour development effort, the external current source functionality in ngspice was broken. We\nfixed the bug, thereby enabling such sources.\nWe felt it was critical that users be able to write high-level, object-oriented code and use it to\ninteract with the TEC model. We used the PySpice library as a wrapper around ngspice to\nexport the simulator’s shared library functionality to Python (Salvaire, n.d.).\nWe default the tec_plant model parameters, such as thermal capacitance and resistance\nvalues, to the values in the original paper. However, users are able to modify them with their\nexperimental results or theoretical approximations. In the future, we would like to provide\ndetailed models of circuit component values and have the class infer those parameters based\non the geometric and material properties of the TEC described. We would also like to be able\nto provide a physical model of the temperature sensor and its coupling to the TEC. Currently,\ncontrollers have no overshoot due to the ideality of the sensor and its coupling to the TEC.\nFurthermore, the model is useful for relatively low-power control of the TEC. However, at\nhigher power levels, the TEC heats up and thermal drift affects the circuit parameters. This is\nalso a desirable future feature, but there are unlikely to be very many applications in which\nthis is useful.\nWe ultimately chose a circuit model for two reasons. Firstly, circuit models are computationally\nsimple and efficient since they are solved using iterative methods for systems of differential\nequations. However, a more subtle advantage is that electrical, thermal, hydraulic, mechanical,\netc. systems can all be modeled using circuits. Thus, the library could in principle be extended\nto support control systems with a variety of actuators without the simulator becoming any\nmore complicated and without the use of additional simulators. Users need only develop a\ncircuit model for the actuator of interest. This also enables reuse of controller algorithms and\ntest code for systems of diverse control parameters, such as a cell incubator requiring various\ngas concentrations, humidity levels, and temperature to be controlled.\nThe tec_plant model supports preliminary three-dimensional finite element simulation as well.\nClass methods enable the user to incorporate the results of the controller simulation into a\nthree-dimensional model described using the\nFenics library (A. Logg, 2012; Logg & Wells, 2010). For the time being OpenPelt supports only\nlegacy Fenics. However, it’s up to end-users if they would like to use the most modern Fenics\nimplementation. Thus, users can see how the TEC interacts with more complex systems.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7174,
+   "char_end": 7716,
+   "text": "Sample Results\nWe reproduced figure 11 from the original paper using OpenPelt and a controller that drives a\nconstant 2.1A current (Chavez et al., 2000).\n\nplate_select = OpenPelt.TECPlate.HOT_SIDE\npC = OpenPelt.tec_plant(”Detector”,\nlambda t , Th_arr : 2.1@u_A,\nOpenPelt.Signal.CURRENT,\nplate_select)\npC.run_sim()\npC.plot_th_tc(OpenPelt.IndVar.TIME)\nplt.show()\n\nWe have also developed proportional temperature controllers using OpenPelt. OpenPelt\nprovides functionality for cycling through different reference temperatures in a test sequence.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7718,
+   "char_end": 8181,
+   "text": "plate_select = OpenPelt.TECPlate.HOT_SIDE\npC = OpenPelt.tec_plant(”Detector”,\nNone,\nOpenPelt.Signal.VOLTAGE,\nplate_select=plate_select,\nsteady_state_cycles = 400)\ncbs = OpenPelt.circular_buffer_sequencer([30.00, 40.00, 50.00], pC.get_ncs())\npidc = OpenPelt.pid_controller(cbs, 15.00, 0.00, 0.00, plate_select=plate_select)\npC.set_controller_f(pidc.controller_f)\n\npC.run_sim()\npC.plot_th_tc(OpenPelt.IndVar.TIME, plot_driver = False, include_ref = True)\nplt.show()",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8183,
+   "char_end": 9486,
+   "text": "plate_select = OpenPelt.TECPlate.COLD_SIDE\npC = OpenPelt.tec_plant(”Detector”,\nNone,\nOpenPelt.Signal.VOLTAGE,\nplate_select=plate_select)\ncbs = OpenPelt.circular_buffer_sequencer([10.00, 15.00,\n20.00, 25.00],\npC.get_ncs())\npidc = OpenPelt.pid_controller(cbs, -150.00, 0.00, 0.00,\nplate_select=plate_select)\npC.set_controller_f(pidc.controller_f)\npC.run_sim()\npC.plot_th_tc(OpenPelt.IndVar.TIME, plot_driver = False, include_ref = True)\nplt.show()\n\nBibliography\nA. Logg, G. N. W. et al, K.-A. Mardal. (2012). Automated solution of differential equations\nby the finite element method. Springer. https://doi.org/10.1007/978-3-642-23099-8\nChavez, J. A., Ortega, J. A., Salazar, J., Turo, A., & Garcia, M. J. (2000). SPICE model of\nthermoelectric elements including thermal effects. Proceedings of the 17th IEEE Instrumentation and Measurement Technology Conference [Cat. No. 00ch37066], 2, 1019-1023\nvol.2. https://doi.org/10.1109/IMTC.2000.848895\nChein, R., & Huang, G. (2004). Thermoelectric cooler application in electronic cooling. Applied\nThermal Engineering, 24(14), 2207-2217. https://doi.org/10.1016/j.applthermaleng.2004.\n03.001\nDegrave, J., Felici, F., Buchli, J., Neunert, M., Tracey, B., Carpanese, F., Ewalds, T.,\nHafner, R., Abdolmaleki, A., Las Casas, D. de, & others. (2022). Magnetic control",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9488,
+   "char_end": 10317,
+   "text": "of tokamak plasmas through deep reinforcement learning. Nature, 602(7897), 414-419.\nhttps://doi.org/10.1038/s41586-021-04301-9\nLogg, A., & Wells, G. N. (2010). DOLFIN: Automated finite element computing. ACM\nTransactions on Mathematical Software, 37. https://doi.org/10.1145/1731022.1731030\nMansour, K., Qiu, Y., Hill, C., Soibel, A., & Yang, R. (2006). Mid-infrared interband\ncascade lasers at thermoelectric cooler temperatures. Electronics Letters, 42, 1034-1035.\nhttps://doi.org/10.1049/el:20062442\nMosier-Boss, P. A., & Lieberman, S. H. (2003). Detection of volatile organic compounds\nusing surface enhanced raman spectroscopy substrates mounted on a thermoelectric cooler.\nAnalytica Chimica Acta, 488(1), 15-23. https://doi.org/10.1016/S0003-2670(03)00676-7\nSalvaire, F. (n.d.). PySpice. https://pyspice.fabrice-salvaire.fr",
+   "margin_text": ""
+  }
+ ]
+}

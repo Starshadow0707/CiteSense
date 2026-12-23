@@ -1,0 +1,151 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P221",
+ "doi": "10.21105/joss.05459",
+ "title": "Olaf: a lightweight, portable audio search system",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.05459.pdf",
+ "pdf_sha256": "d0daf9f615a2bab11f9a6bae3e11b2b121d5fae1491478c5bda66fb15c16f308",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 98,
+   "doc_offset": 98,
+   "heading_end": 105,
+   "bbox": [
+    166.9,
+    235.7,
+    223.2,
+    249.6
+   ],
+   "section_end": 2102
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2102,
+   "doc_offset": 2102,
+   "heading_end": 2119,
+   "bbox": [
+    166.9,
+    677.4,
+    279.9,
+    691.3
+   ],
+   "section_end": 4625
+  },
+  {
+   "heading": "Design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2121,
+   "doc_offset": 4625,
+   "heading_end": 4631,
+   "bbox": [
+    166.9,
+    443.2,
+    208.1,
+    457.1
+   ],
+   "section_end": 7714
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1221,
+   "doc_offset": 7714,
+   "heading_end": 7730,
+   "bbox": [
+    166.9,
+    311.7,
+    281.3,
+    325.6
+   ],
+   "section_end": 7816
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1323,
+   "doc_offset": 7816,
+   "heading_end": 7826,
+   "bbox": [
+    166.9,
+    368.0,
+    231.8,
+    381.9
+   ],
+   "section_end": 13689
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2502,
+   "text": "Olaf: a lightweight, portable audio search system\nJoren Six 1\n\n1 IPEM, Ghent University, Belgium\n\nSummary\nOlaf stands for Overly Lightweight Acoustic Fingerprinting and solves the problem of finding\nshort audio fragments in large digital audio archives. The content-based audio search algorithm\nimplemented in Olaf can identify a short audio query in a large database of thousands of hours\nof audio using an acoustic fingerprinting technique.\nThe dataflow in Olaf closely resembles the flow depicted in Figure 1. Audio is transformed to\nfeatures, which are grouped in recognizable fingerprints. The fingerprints are compared with\na database of reference fingerprints. If a match is found, it is reported or, in case of a true\nnegative, the system reports that the audio is not present in the database. The properties of\nthe acoustic fingerprinting system mainly depend on the selection of features, the information\ncaptured by the fingerprints, and the performance of the matching step.\n\nFigure 1: A general acoustic fingerprinting system. Features are extracted from audio and combined into\nfingerprints. The fingerprints are matched with fingerprints in a reference database. Finally, a match is\nreported.\n\nThe fingerprints of Olaf are based on peaks in a spectral representation of audio, an audio\nfeature which has been proven to be a good candidate for audio matching (Six, 2020, 2022;\nSix & Leman, 2014; Avery L. Wang, 2003; A. Li-chun Wang & Culbert, 2003). Olaf combines\neither two or three spectral peaks into a fingerprint. Two-peak fingerprints allow matching\nshorter queries and improves matching noisy queries. The limited information in two peaks\nbecomes a problem if the reference dataset becomes larger and false positive matches -\nfingerprint hash collisions - become more common. Three-peak fingerprints contain more bits\nof information, which makes false positives much less common. Matches become more reliable\nbut shorter, or more distorted queries, might be missed. Three-peak fingerprints work well for\nlonger or ‘cleaner’ queries in combination with larger reference datasets.\n\nStatement of need\n\nAudio search algorithms have been described for decades (Cano et al., 2005; Fenet et al., 2011;\nHaitsma & Kalker, 2002; Herre et al., 2002; Sonnleitner & Widmer, 2014; Avery L. Wang, 2003)\nbut have not been accessible for researchers due to the lack of proper, scalable, freely-available\nimplementations. Olaf solves this problem by providing an acoustic fingerprinting system that",
+   "margin_text": "DOI: 10.21105/joss.05459\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Brian McFee\nReviewers:\n• @liscio\n• @ebezzam\n\nSubmitted: 13 March 2023\nPublished: 03 July 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2504,
+   "char_end": 6491,
+   "text": "can be used by researchers for digital music archive management, audio-to-audio alignment on\nembedded devices, or other uses.\nSix et al. (2018) and Six et al. (2023) describe the applications of acoustic fingerprints for\ndigital music archive management. These range from meta-data quality verification - through\nthe identification of duplicates - to merging archives with potential duplicate material. A less\nstraightforward application of Olaf is audio-to-audio alignment and synchronization (Six &\nLeman, 2015, 2017). In that case the matching fingerprints are used to align, e.g., multiple\nvideo recordings of the same event, by aligning the audio attached to each video.\nOn a more meta-level Olaf also facilitates Music Information Retrieval (MIR) and acoustic\nfingerprinting research. Audio duplicate detection can be used to clean up and evaluate machine\nlearning datasets (Weck & Serra, 2023). Olaf can also serve as a baseline for specific acoustic\nfingerprinting cases such as broadcast audio monitoring (Cortès et al., 2022).\nThe portability and low memory usage of Olaf allow it to run on microcontrollers such as\nthe ESP32, RP2040, or similar chips with at least 250 kB memory. The memory usage to\nrun a 20-second query on an index containing one hour of audio is less than 512 kB1. The\nembedded variant takes considerably less memory since it does not need the key-value store\nand has a smaller index. This unique feature facilitates innovative IoT music recognition and\nmusic synchronization applications. Olaf also runs in the browser. A compilation emits a\nWebAssembly binary, which, together with the Web Audio API, enables browser based acoustic\nfingerprinting applications.\nAlternative systems with available implementations are by Chang et al. (2021), Panako2 by Six\n(2022), audfprint by Ellis (2014), PeakFP by Cortès et al. (2022), ChromaPrint by Lalinský &\ncontributors (2023), SpectroMap by López-García et al. (2022) and Dejavu by Drevo (2020).\nAll have a different focus and trade-offs but none offer the portability to target browsers or\nhave the low memory usage to target microcontrollers.\n\nDesign\nSimplicity and maintainability are two keywords in the design of Olaf. The code aims to be\nas readable and simple as possible. The code uses an object-oriented inspired approach to\norganize the ANSI C11 (ISO, 2011) code. Opaque structs are used to store and encapsulate\nstate information. Polymorphism is implemented by having a header file defining an interface\nwhich is then implemented in different ways in source files. The choice of implementation\nis done at compile time. For example, the database used by Olaf can be a key-value store\nor an in-memory database. To provide this functionality, the interface olaf_db.h has two\nimplementations which provide either the key-value store or the in-memory database. The\nmodularity of Olaf makes it relatively straightforward to stack Olaf’s building blocks for use on\nembedded devices, browsers and traditional computers.\nC has a long history, which should allow Olaf to stand the test of time. Arguably C is the\nmost portable programming language and has been around for decades and will be available\nfor decades to come. Boring technology enables longevity. Developing bug-free code in the C\nprogramming language is notoriously challenging. However, many bugs have been found by\nrunning Olaf on different platforms / contexts - Windows, browsers, embedded devices, musl -\nand, thanks to continuous integration. Each time Olaf is updated a battery of functional tests\nare executed automatically.\nFor traditional computers, file handling and transcoding are governed by a companion Ruby\n\n1A script to measure memory use can be found here:\nhttps://github.com/JorenSix/Olaf/blob/master/eval/olaf_memory_use.rb\n2Panako and Olaf implement similar algorithms, one in Java and the other in C. A direct comparison shows\nthat Olaf is more than twice as fast as Panako:\nhttps://github.com/JorenSix/Olaf/tree/master/eval",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6493,
+   "char_end": 9811,
+   "text": "script. This script expands lists of incoming audio files, transcodes audio files, checks incoming\naudio, checks for duplicate material, and validates arguments and input. The Ruby script\nessentially makes Olaf an easy-to-use CLI application and keeps the C parts of Olaf simple.\nThe C core it is not concerned with, e.g., transcoding. Crucially, the C core trusts input and\ndoes not do much input validation and does not provide many guardrails. Since the interface\nis the Ruby script, this seems warranted.\nOlaf depends on two C libraries: a key-value store and an FFT library. LMDB (Chu, 2022)\nserves as a high performance key-value store. PFFFT (Pommier, 2022) is used to speed up\nFFT calculations. Additionally a hash table and a dequeue data structure are included from\nc-algorithms (Howard, 2020). Internal documentation follows the DoxyGen (Heesch, 2023)\nstandards. Two papers give the rationale behind the algorithms (Six & Leman, 2014; Avery L.\nWang, 2003). Olaf can be compiled and installed using the make tool or with Zig (Kelley &\ncontributors, 2023) cross-compiler.\nTo try Olaf yourself or adapt Olaf for your needs, the code and documentation of Olaf is\nhosted in a publicly-available GitHub repository.\n\nAcknowledgements\nDevelopment of Olaf is partially funded by the Ghent University BOF Project PaPiOM.\n\nReferences\n\nCano, P., Batlle, E., Kalker, T., & Haitsma, J. (2005). A review of audio fingerprinting. The Journal of VLSI Signal Processing, 41, 271-284. https://doi.org/10.1007/\ns11265-005-4151-3\nChang, S., Lee, D., Park, J., Lim, H., Lee, K., Ko, K., & Han, Y. (2021). Neural audio\nfingerprint for high-specific audio retrieval based on contrastive learning. IEEE International\nConference on Acoustics, Speech and Signal Processing (ICASSP 2021), 3025-3029.\nhttps://doi.org/10.1109/ICASSP39728.2021.9414337\nChu, H. (2022). LMDB: A general-purpose programming language and toolchain for maintaining\nrobust, optimal, and reusable software. In OpenLDAP repository. OpenLDAP. https:\n//git.openldap.org/openldap/openldap/tree/mdb.master\nCortès, G., Ciurana, A., Molina, E., Miron, M., Meyers, O., Six, J., & Serra, X. (2022).\nBAF: an audio fingerprinting dataset for broadcast monitoring. Proceedings of the 23rd\nInternational Society for Music Information Retrieval Conference (ISMIR 2022), 908-916.\nhttps://doi.org/10.5281/zenodo.7343030\nDrevo, W. (2020). Dejavu: Audio fingerprinting and recognition algorithm implemented in\npython. In GitHub repository. Github. https://github.com/worldveil/dejavu\nEllis, D. (2014). The 2014 LabROSA audio fingerprint system. MIREX abstracts of the 15th\nInternational Symposium on Music Information Retrieval (ISMIR 2014).\nFenet, S., Richard, G., & Grenier, Y. (2011). A Scalable Audio Fingerprint Method with\nRobustness to Pitch-Shifting. Proceedings of the 12th International Symposium on Music\nInformation Retrieval (ISMIR 2011), 121-126. https://doi.org/10.5281/zenodo.1417593\nHaitsma, J., & Kalker, T. (2002). A highly robust audio fingerprinting system. Proceedings\nof the 3th International Symposium on Music Information Retrieval (ISMIR 2002). https:\n//doi.org/10.5281/zenodo.1417973\nHeesch, D. van. (2023). Doxygen: The de facto standard tool for generating documentation\nfrom annotated c++ sources. In Doxygen website. Doxygen. https://www.doxygen.nl/",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9813,
+   "char_end": 13172,
+   "text": "Herre, J., Hellmuth, O., & Cremer, M. (2002). Scalable robust audio fingerprinting using\nMPEG-7 content description. Multimedia Signal Processing, 2002 IEEE Workshop on,\n165-168. https://doi.org/10.1109/MMSP.2002.1203273\nHoward, S. (2020). C algorithms: A collection of common computer science algorithms. In\nGitHub repository. GitHub. https://github.com/fragglet/c-algorithms\nISO. (2011). ISO/IEC 9899:1999 Information technology - Programming languages - C.\nInternational Organization for Standardization.\nKelley, A., & contributors. (2023). Zig: A general-purpose programming language and\ntoolchain for maintaining robust, optimal, and reusable software. In GitHub repository.\nGitHub. https://github.com/ziglang/zig\nLalinský, L., & contributors. (2023). Chromaprint: An audio fingerprint library developed for the\nAcoustID project. In GitHub repository. Github. https://github.com/acoustid/chromaprint\nLópez-García, A., Martínez-Rodríguez, B., & Liern, V. (2022). A proposal to compare the\nsimilarity between musical products. One more step for automated plagiarism detection?\nIn M. Montiel, O. A. Agustín-Aquino, F. Gómez, J. Kastine, E. Lluis-Puebla, & B. Milam\n(Eds.), Mathematics and computation in music (pp. 192-204). Springer International\nPublishing. https://doi.org/10.1007/978-3-031-07015-0_16\nPommier, J. (2022). PFFFT: A pretty fast FFT. In BitBucket repository. BitBucket. https:\n//bitbucket.org/jpommier/pffft/src/master/\nSix, J. (2020). OLAF: Overly lightweight acoustic fingerprinting. Extended abstracts for\nthe Late-Breaking Demo Session of the 21st International Society for Music Information\nConference (ISMIR 2020) .\nSix, J. (2022). Panako: A scalable audio search system. Journal of Open Source Software,\n7(78). https://doi.org/10.21105/joss.04554\nSix, J., Bressan, F., & Leman, M. (2018). Applications of duplicate detection in music\narchives: From metadata comparison to storage optimisation. In G. Serra & C. Tasso\n(Eds.), Digital libraries and multimedia archives (pp. 101-113). Springer International\nPublishing. https://doi.org/10.1007/978-3-319-73165-0_10\nSix, J., Bressan, F., & Renders, K. (2023). Duplicate detection for for digital audio archive\nmanagement: Two case studies. In A. Biswas, E. Wennekes, A. Wieczorkowska, & R.\nH. Laskar (Eds.), Advances in speech and music technology: Computational aspects and\napplications (pp. 311-329). Springer International Publishing. https://doi.org/10.1007/\n978-3-031-18444-4_16\nSix, J., & Leman, M. (2014). Panako - A scalable acoustic fingerprinting system handling\ntime-scale and pitch modification. Proceedings of the 15th ISMIR Conference (ISMIR\n2014), 1-6. https://doi.org/10.5281/zenodo.1416190\nSix, J., & Leman, M. (2015). Synchronizing multimodal recordings using audio-to-audio\nalignment: An application of acoustic fingerprinting to facilitate music interaction research. Journal on Multimodal User Interfaces, 9, 223-229. https://doi.org/10.1007/\ns12193-015-0196-1\nSix, J., & Leman, M. (2017). A framework to provide fine-grained time-dependent context for\nactive listening experiences. Audio Engineering Society Conference: 2017 AES International\nConference on Semantic Audio.\nSonnleitner, R., & Widmer, G. (2014). Quad-based audio fingerprinting robust to time and\nfrequency scaling. Proceedings of the 17th International Conference on Digital Audio\nEffects (DAFx-14).",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13174,
+   "char_end": 13689,
+   "text": "Wang, Avery L. (2003). An industrial-strength audio search algorithm. Proceedings of\nthe 4th International Symposium on Music Information Retrieval (ISMIR 2003), 7-13.\nhttps://doi.org/10.5281/zenodo.1416340\nWang, A. Li-chun, & Culbert, D. (2003). Robust and invariant audio pattern matching (Patent\nNo. US7627477 B). In Patent US7627477 B (US7627477 B).\nWeck, B., & Serra, X. (2023). Data leakage in cross-modal retrieval training: A case study.\narXiv e-Prints, arXiv-2302. https://doi.org/10.48550/arXiv.2302.12258",
+   "margin_text": ""
+  }
+ ]
+}

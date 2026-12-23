@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P282",
+ "doi": "10.21105/joss.05149",
+ "title": "PyExperimenter: Easily distribute experiments and track results",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.05149.pdf",
+ "pdf_sha256": "91abe9488549233192d8bf9abe08d0ffa7e027542bb91e5a05725e76a545e8e7",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 402,
+   "doc_offset": 402,
+   "heading_end": 409,
+   "bbox": [
+    166.9,
+    307.4,
+    223.2,
+    321.3
+   ],
+   "section_end": 3260
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1240,
+   "doc_offset": 3260,
+   "heading_end": 3277,
+   "bbox": [
+    166.9,
+    284.4,
+    264.1,
+    295.9
+   ],
+   "section_end": 6445
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6445,
+   "heading_end": 6461,
+   "bbox": [
+    166.9,
+    102.0,
+    281.3,
+    115.9
+   ],
+   "section_end": 6740
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 295,
+   "doc_offset": 6740,
+   "heading_end": 6750,
+   "bbox": [
+    166.9,
+    194.1,
+    231.8,
+    208.0
+   ],
+   "section_end": 8936
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2018,
+   "text": "PyExperimenter: Easily distribute experiments and\ntrack results\nTanja Tornede 1¶, Alexander Tornede 1, Lukas Fehring 1, Lukas\nGehring1, Helena Graf 1, Jonas Hanselle 1, Felix Mohr 2, and Marcel\nWever 3\n\n1 Department of Computer Science, Paderborn University, Germany 2 Universidad de La Sabana, Chia,\nCundinamarca, Colombia 3 MCML, Institut for Informatics, LMU Munich, Germany ¶ Corresponding\nauthor\n\nSummary\nPyExperimenter is a tool to facilitate the setup, documentation, execution, and subsequent\nevaluation of results from an empirical study of algorithms and in particular is designed to\nreduce the involved manual effort significantly. It is intended to be used by researchers in the\nfield of artificial intelligence, but is not limited to those.\nThe empirical analysis of algorithms is often accompanied by the execution of algorithms for\ndifferent inputs and variants of the algorithms, specified via parameters, and the measurement\nof non-functional properties. Since the individual evaluations are usually independent, the\nevaluation can be performed in a distributed manner on an HPC system. However, setting\nup, documenting, and evaluating the results of such a study is often file-based. Usually, this\nrequires extensive manual work to create configuration files for the inputs or to read and\naggregate measured results from a report file. In addition, monitoring and restarting individual\nexecutions is tedious and time-consuming.\nPyExperimenter adresses theses challenges by means of a single well defined configuration file\nand a central database for managing massively parallel evaluations, as well as collecting and\naggregating their results. Thereby, PyExperimenter alleviates the aforementioned overhead\nand allows experiment executions to be defined and monitored with ease.\n\nFigure 1: General schema of PyExperimenter.\n\nA general schema of PyExperimenter can be found in Figure 1. PyExperimenter is designed\nbased on the assumption that an experiment is uniquely defined by certain inputs, i.e.,",
+   "margin_text": "DOI: 10.21105/joss.05149\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Tim Tröndle\nReviewers:\n• @ArsamAryandoust\n• @schnorr\n\nSubmitted: 22 November 2022\nPublished: 20 April 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2020,
+   "char_end": 6443,
+   "text": "parameters, and a function computing the results of the experiment based on these parameters.\nThe set of experiments to be executed can be defined through a configuration file listing the\ndomains of each parameter, or manually through code. Those parameters define the experiment\ngrid, based on which PyExperimenter sets up the table in the database featuring all experiments\nwith their input parameter values and additional information such as the execution status.\nOnce this table has been created, a PyExperimenter instance can be run on any machine,\nincluding a distributed system. Each instance automatically pulls open experiments from\nthe database, executes the function provided by the user with the corresponding parameters\ndefining the experiment and writes back the results computed by the function. Errors arising\nduring the execution are logged in the database. In case of failed experiments or if desired\notherwise, a subset of the experiments can be reset and restarted easily. After all experiments\nare done, results can be jointly exported as a Pandas DataFrame (The pandas development\nteam, 2020) for further processing, such as generating a LaTeX table averaging results of\nrandomized computations over different seeds.\n\nStatement of Need\nThe recent advances in artificial intelligence have uncovered a need for experiment tracking\nfunctionality, leading to the emergence of several tools addressing this issue. Prominent\nrepresentatives include Weights and Biases (Biewald, 2020), MLFlow (Zaharia et al., 2018),\nTensorBoard (Abadi et al., 2015), neptune.ai (neptune.ai, 2022), Comet.ML (Comet ML\nInc., 2021), Aim (Arakelyan et al., 2022), Data Version Control (Kuprieiev et al., 2022),\nSacred (Greff et al., 2017), and Guild.AI (Smith, 2019). These tools largely assume that\nusers define the configuration of an experiment together with the experiment run itself. In\ncase of the evaluation of different hyperparameter configurations, this process is suboptimal,\nsince it requires to communicate the hyperparameters through scripts. This task can become\ncumbersome to manage as the number of configuration options and desired combinations\ngrows and becomes more complex. Weights and Biases (Biewald, 2020), Polyaxon (Mourafiq,\n2018), and Comet.ML (Comet ML Inc., 2021) allow so-called sweeps, i.e., hyperparameter\noptimization, albeit in a limited way. For a sweep, usually hyperparameters that should be\noptimized are specified along with the desired search domains, and an optimizer can be selected\nfrom a pre-defined list to carry out the optimization. However, the implementation of this\nfunctionality usually imposes several restrictions on the way the sweep can be carried out.\nIn contrast, PyExperimenter follows an inverted workflow. Instead of experiment runners\nregistering experiments to a tracking entity such as a tracking server or database, the experiments are predefined and runners are pulling open experiments from a database. Similarly,\nClearML (ClearML, 2019) and Polyaxon (Mourafiq, 2018) support a more generic workflow\nwhere experiments are first enqueued in a central orchestration server and agents can then\npull tasks from the queue to execute them. However, both are much more heavyweight\nthan PyExperimenter regarding the implementation of both the agents and backend-features.\nMoreover, they are neither completely free nor completely open-source.\nIn addition to the inverted workflow, a core property of PyExperimenter is that the user has\ndirect access to the experiment database, which is usually not the case for alternative tools.\nThis allows users to view, analyze and modify both the experiment inputs and results directly\nin the database, although not having to deal with the setup of the database itself. Sticking to\navailable database technology further does not force the user to learn new query languages\njust to be able to retrieve files from a database. Furthermore, PyExperimenter offers some\nconvenience functionality like logging errors and the possibility to reset experiments with a\nspecific status such as experiments that failed.\nPyExperimenter was designed to be used by researchers in the field of artificial intelligence,\nbut is not limited to those. The general structure of the project allows using PyExperimenter\nfor many kinds of experiments as long as they can be defined in terms of input parameters\nand a correspondingly parameterized function.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6445,
+   "char_end": 8936,
+   "text": "Acknowledgements\nThis work was partially supported by the German Federal Ministry for Economic Affairs and\nClimate Action (FLEMING project no. 03E16012F) and the German Research Foundation\n(DFG) within the Collaborative Research Center “On-The-Fly Computing” (SFB 901/3 project\nno. 160364472).\n\nReferences\nAbadi, M., Agarwal, A., Barham, P., Brevdo, E., Chen, Z., Citro, C., Corrado, G. S., Davis,\nA., Dean, J., Devin, M., Ghemawat, S., Goodfellow, I., Harp, A., Irving, G., Isard, M., Jia,\nY., Jozefowicz, R., Kaiser, L., Kudlur, M., … Zheng, X. (2015). TensorFlow: Large-scale\nmachine learning on heterogeneous systems. https://www.tensorflow.org/\nArakelyan, G., Torosyan, A., Alkamyan, A., mihran113, Hovhannisyan, V., Karapetyan, R.,\nGev, Karo, Aprikyan, R., Arthur, Hambardzumyan, K., Hambardzumyan, H., Manukyan,\nM., aramaim, Wu, J., Galstyan, K., Jiao, J., Tatevv, Yu, X., … Ulhaq, M. (2022). Aim\n(Version v3.9.3). Zenodo. https://doi.org/10.5281/zenodo.6536395\nBiewald, L. (2020). Experiment tracking with weights and biases. https://www.wandb.com/\nClearML. (2019). ClearML - your entire MLOps stack in one open-source tool. https://clear.ml/\nComet ML Inc. (2021). Comet.ML. https://www.comet.com/\nGreff, K., Klein, A., Chovanec, M., Hutter, F., & Schmidhuber, J. (2017). The sacred\ninfrastructure for computational research. Proceedings of the 16th Python in Science\nConference, 28, 49-56. https://doi.org/10.25080/shinma-7f4c6e7-008\nKuprieiev, R., skshetry, Petrov, D., Redzyński, P., Rowlands, P., Costa-Luis, C. da, Schepanovski, A., Shcheklein, I., Gao, Taskaya, B., Orpinel, J., Iglesia Castro, D. de la, Santos,\nF., Lamy, R., Sharma, A., daniele, Berenbaum, D., Zhanibek, Hodovic, D., … Mangal,\nS. (2022). DVC: Data version control - git for data & models (Version 2.33.0). Zenodo.\nhttps://doi.org/10.5281/zenodo.7264816\nMourafiq, M. (2018). Polyaxon: Cloud native machine learning platform. Web page. https:\n//github.com/polyaxon/polyaxon\nneptune.ai. (2022). Neptune: Experiment tracking and model registry. https://neptune.ai\nSmith, G. (2019). GuildAI: Simple reproducibility in machine learning. SysML Conference.\nhttps://guild.ai/\nThe pandas development team. (2020). Pandas (latest). Zenodo. https://doi.org/10.5281/\nzenodo.3509134\nZaharia, M., Chen, A., Davidson, A., Ghodsi, A., Hong, S. A., Konwinski, A., Murching, S.,\nNykodym, T., Ogilvie, P., Parkhe, M., & others. (2018). Accelerating the machine learning\nlifecycle with MLflow. IEEE Data Eng. Bull., 41(4), 39-45.",
+   "margin_text": ""
+  }
+ ]
+}

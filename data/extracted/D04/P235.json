@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P235",
+ "doi": "10.21105/joss.09144",
+ "title": "Plaquette: An Object-Oriented Framework for Embedded Signal Processing in Interactive Media",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.09144.pdf",
+ "pdf_sha256": "11a68fae2dc47cd2305687df254cf46d58280d246df7915b082ab83ba8ccf9b9",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 253,
+   "doc_offset": 253,
+   "heading_end": 260,
+   "bbox": [
+    166.9,
+    274.5,
+    223.2,
+    288.4
+   ],
+   "section_end": 1190
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1190,
+   "doc_offset": 1190,
+   "heading_end": 1207,
+   "bbox": [
+    166.9,
+    456.3,
+    283.6,
+    470.2
+   ],
+   "section_end": 5433
+  },
+  {
+   "heading": "Functionality and Design Overview",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2226,
+   "doc_offset": 5433,
+   "heading_end": 5466,
+   "bbox": [
+    166.9,
+    449.2,
+    377.5,
+    463.1
+   ],
+   "section_end": 7147
+  },
+  {
+   "heading": "Examples",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 143,
+   "doc_offset": 7147,
+   "heading_end": 7155,
+   "bbox": [
+    166.9,
+    144.3,
+    223.4,
+    158.2
+   ],
+   "section_end": 8719
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1715,
+   "doc_offset": 8719,
+   "heading_end": 8735,
+   "bbox": [
+    166.9,
+    660.8,
+    281.3,
+    674.7
+   ],
+   "section_end": 9202
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 9202,
+   "heading_end": 9212,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 10904
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3205,
+   "text": "Plaquette: An Object-Oriented Framework for\nEmbedded Signal Processing in Interactive Media\n\nSofian Audry 1* and Thomas Ouellet Fredericks 2*\n\n1 Université du Québec à Montréal, Canada\n2 Collège Montmorency, Canada\n* These authors\ncontributed equally.\n\nSummary\nPlaquette is an object-oriented C++ framework for interactive media on embedded systems,\nsupporting a wide range of platforms including AVR, ARM, ESP32, SAMD, and STM32. It\nprovides a signal-centric architecture and a suite of modular abstractions (oscillators, filters,\nunits, and scheduling engines) that simplify the design of time-based behaviors. Its expressive\nsyntax allows fast prototyping with multiple sensors, actuators, and real-time processes, enabling\nresearchers as well as creative practitioners to experiment with and design complex physical\ncomputing systems.\nBeyond its technical contributions, Plaquette serves as a bridge between scientific research and\ncreative practice. Its application to interdisciplinary projects involving affective biofeedback\nand robotic behaviors demonstrates how the framework’s flexible and robust infrastructure\nsupports creativity and experimentation across interactive media.\n\nStatement of Need\n\nPlaquette is designed for research-specifically, practice-based research (Candy & Edmonds,\n2018) and research-creation (Loveless, 2019)-in embedded interactive media, with applications\nranging from affective computing and digital lutherie to robotic art, interactive installation,\nconnected objects, and performance. The Arduino (Banzi & Shiloh, 2022) open-source platform\nfor physical computing anchors a large and active ecosystem; it remains the go-to environment\nfor artists, makers, and researchers working with embedded interactive media. Its accessibility,\ncommunity, libraries, and hardware options have made it the most popular microcontroller\nplatform worldwide. Yet, Arduino’s core library is not optimized for real-time signal processing:\nit lacks an object-oriented design, provides limited abstractions for managing concurrent events,\nand often requires manipulating raw numerical values, making interaction design unintuitive\nand hindering expressive experimentation.\nIn contrast, dataflow software popular within scientific and creative communities working\nwith real-time media (such as Pure Data, Max, and TouchDesigner) provide powerful models\nfor composing with signals, but are too memory- and CPU-intensive to run on constrained\nhardware. Similarly, scientific tools such as Python’s NumPy/SciPy, Matlab, or R, offer rich\nsignal analysis tools, but are not designed for real-time processing on embedded devices.\nSeveral Arduino libraries specialize in particular aspects of real-time signal processing such as\nfiltering (e.g., arduinoFFT, DataTome, FIR-filter), generating waveforms (e.g., FunctionGenerator, SyncWaveformsLib), or timing (e.g., arduino-timer, Chrono, SoftTimer). While these\ntools are effective within their domains, they address isolated functionalities and do not share\na common programming model. Finally, Arduino’s hardware timers provide precise low-level\ncontrol but require complex configuration of prescalers, registers, and interrupt handlers. These",
+   "margin_text": "DOI: 10.21105/joss.09144\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Daniel S. Katz\nReviewers:\n• @WarmCyan\n• @timonmerk\n\nSubmitted: 30 September 2025\nPublished: 10 November 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3207,
+   "char_end": 7002,
+   "text": "limitations of existing Arduino libraries and hardware timers hamper creative expression and\nexperimentation.\nPlaquette addresses these gaps by bringing the expressive power of dataflow signal-based\nprogramming into a lightweight object-oriented framework optimized for microcontrollers\n(i.e., requiring minimal CPU and memory usage). It enables intuitive handling of signals,\nproviding efficient implementations of core data processing functions such as peak detection,\nnormalization, scaling, and smoothing (low-pass), all under a unified framework. This enables\nresearchers in art and science to focus on experimentation and expressivity while ensuring\naccurate and reliable real-time performance on resource-constrained platforms. Additional\nfunctionalities that expand on Plaquette’s core, such as advanced data filtering and event\nmanagement, can be implemented as external Plaquette libraries.\nThe framework provides a strong foundation for workshop-based research-creation projects,\nwhere participants often have diverse levels of technical skills. Its accessibility ensures that\nbeginners can quickly grasp and apply core concepts, while its efficient, expressive, and\nextensible architecture supports the needs of advanced users. This makes it particularly wellsuited for collaborative prototyping in media arts, design, and human-computer interaction,\nwhere embodied and situated practices require adaptable tools.\nPlaquette has already supported a number of public research projects. It was used to improve\nreal-time physiological signal processing as part of the BioData library for affective biofeedback,\nsupporting creative applications in music and performance (Gee, 2023), and in studies of\nelectrodermal activity (Hagler et al., 2022). It was integrated at the core of the MisBKit,\na robotic kit enabling research on object behaviors (Bianchini et al., 2015). It was also\nemployed for signal processing and robotic expression in Morphosis, an installation featuring\nthree spheroid robots that learn in real-time using reinforcement learning (Audry et al., 2020;\nAudry, 2023). These examples illustrate the framework’s role not only as a technical tool but\nalso as a catalyst for interdisciplinary research.\n\nFunctionality and Design Overview\nThe core of Plaquette is organized around two interdependent abstractions called units and\nengines that provide a coherent structure for building complex, real-time interactive systems on\nmicrocontrollers. Units are modular building blocks that encapsulate behaviors such as sensing,\ngenerating, filtering, or actuating. Engines operate as conductors, managing initialization and\ntiming of units so that they execute consistently without blocking or interruptions.\nAll units implement a unified interface consisting of a single input and a single output function.\nThis design makes it possible to chain units together in a dataflow-like manner using a special\noperator (>>), where the output of one unit is sent as input to another. This signal-centric\napproach allows developers to work with flows of information rather than low-level procedural\ncode.\nThe framework includes a set of core unit types:\n• Base units: basic analog and binary inputs and outputs\n• Generators: generative source signals such as square, triangle, and sine waves, as well as\nramps\n• Timing units: scheduling and temporal control units such as timers and metronomes\n• Filters: real-time signal transformations such as min-max scaling, normalizing, and\ndetecting peaks\n• Fields: spatial functions sampled at fractional positions to plot, shape, or transform\nsignals across space\nEngines and units have a low memory footprint, with static allocation at compile time that\nprevents dynamic allocation and fragmentation. In particular, signal-processing units such",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7004,
+   "char_end": 9200,
+   "text": "as min-max scaling and normalization use exponential moving averages rather than circular\nbuffers, ensuring low and predictable memory usage.\n\nExamples\nThe following program chains an analog input through a min-max scaling filter to bring it to\nfull range, then uses the input value to influence the period of oscillation of an LED using a\nsine wave.\n#include <Plaquette.h>\n\nAnalogIn input{A0};\n// analog input on pin A0\nAnalogOut led{9};\n// PWM-controlled LED on pin 9\nMinMaxScaler scaler{};\n// min-max scaler\nWave oscillator{SINE};\n// sine wave\n\nvoid begin() {}\n\nvoid step() {\ninput >> scaler;\n// rescale input to full range [0, 1]\noscillator.period(scaler.mapTo(1, 10)); // set period from 1 to 10 seconds\noscillator >> led;\n// send oscillator value to LED\n}\n\nThis program reacts to peaks in the incoming signal by triggering a sudden movement (ramp)\nin a servo motor. The peak detector triggers in response to outliers after signal normalization,\nusing an event callback to start the ramp. The normalization is calibrated over a sliding time\nwindow, smoothly re-calibrating itself in response to changes in the input signal over time.\n#include <Plaquette.h>\n\nAnalogIn input{A0};\n// analog input on pin A0\nServoOut servo{9};\n// servomotor connected on pin 9\nNormalizer normalizer{0, 1};\n// normalizes to N(0, 1)\nPeakDetector peak{1.5};\n// detects outliers at 1.5 times stddev\nRamp ramp{2.0};\n// ramp with 2 seconds duration\n\nvoid begin() {\nnormalizer.timeWindow(60);\n// 60 seconds calibration sliding time window\npeak.onBang([](){ ramp.start(); }); // on peak detection: restart ramp\n}\n\nvoid step() {\ninput >> normalizer >> peak; // chain-process input signal\nramp >> servo;\n// send ramp value to servo motor\n}\n\nAcknowledgements\nThis work was partially supported by the Natural Sciences and Engineering Research Council\nof Canada, the Social Sciences and Humanities Research Council of Canada, the Fonds de\nRecherche du Québec - Société et Culture, the Canada Council for the Arts, MITACS, and\nthe Society for Arts and Technology. We thank our collaborators and colleagues for supporting\nthe project, in particular Luana Belinsky, Marianne Fournier, Erin Gee, Matthew Loewen, and\nChris Salter.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9202,
+   "char_end": 10904,
+   "text": "References\n\nAudry, S. (2023). Choreomata. In R. A. Trillo & M. Poliks, Choreomata (1st ed., pp. 283-307).\nChapman and Hall/CRC. https://doi.org/10.1201/9781003312338-16\nAudry, S., Dumont-Gagné, R., & Scurto, H. (2020, December). Behaviour aesthetics of\nreinforcement learning in a robotic art installation. 4th NeurIPS Workshop on Machine\nLearning for Creativity and Design. https://hal.archives-ouvertes.fr/hal-03100907\nBanzi, M., & Shiloh, M. (2022). Getting started with Arduino: The open source electronics\nprototyping platform. Make Community, LLC. ISBN: 978-1-68045-693-6\nBianchini, S., Bourganel, R., Quinz, E., Levillain, F., & Zibetti, E. (2015). MisBehavioral\nobjects. In D. Bihanic (Ed.), Empowering users through design: Interdisciplinary studies\nand combined approaches for technological products and services (pp. 129-152). Springer\nInternational Publishing. https://doi.org/10.1007/978-3-319-13018-7_8\nCandy, L., & Edmonds, E. (2018). Practice-based research in the creative arts: Foundations\nand futures from the front line. Leonardo, 51(1, 1), 63-69. https://doi.org/10.1162/\nLEON_a_01471\nGee, E. M. (2023). The BioSynth-an affective biofeedback device grounded in feminist\nthought. 479-485. https://doi.org/10.5281/zenodo.11189254\nHagler, J., Kim, C., Kateb, P., Yeu, J., Gagnon-Lafrenais, N., Gee, E., Audry, S., & Cicoira,\nF. (2022). Flexible and stretchable printed conducting polymer devices for electrodermal\nactivity measurements. Flexible and Printed Electronics, 7(1), 014008. https://doi.org/10.\n1088/2058-8585/ac4d0f\nLoveless, N. (2019). How to make art at the end of the world: A manifesto for research-creation.\nDuke University Press. https://doi.org/10.1215/9781478004646",
+   "margin_text": ""
+  }
+ ]
+}

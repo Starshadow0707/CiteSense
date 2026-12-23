@@ -1,0 +1,97 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P500",
+ "doi": "10.21105/joss.01361",
+ "title": "SMACT: Semiconducting Materials by Analogy and Chemical Theory",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.01361.pdf",
+ "pdf_sha256": "71859e2bb2364548641fb581804b871d143c2b65b0c53784ac05c21c27dc60f7",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Author contributions",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 527,
+   "doc_offset": 4363,
+   "heading_end": 4383,
+   "bbox": [
+    166.9,
+    195.7,
+    302.2,
+    210.0
+   ],
+   "section_end": 4817
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 981,
+   "doc_offset": 4817,
+   "heading_end": 4833,
+   "bbox": [
+    166.9,
+    310.6,
+    291.7,
+    325.0
+   ],
+   "section_end": 5049
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1213,
+   "doc_offset": 5049,
+   "heading_end": 5059,
+   "bbox": [
+    166.9,
+    401.7,
+    237.6,
+    416.0
+   ],
+   "section_end": 7954
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3834,
+   "text": "SMACT: Semiconducting Materials by Analogy and\nChemical Theory\nDaniel W. Davies1, Keith T. Butler2, Adam J. Jackson3, Jonathan M.\nSkelton4, Kazuki Morita1, and Aron Walsh1, 5\n\n1 Department of Materials, Imperial College London, London, UK 2 SciML, STFC Scientific\nComputing Division, Rutherford Appleton Laboratories, UK 3 Department of Chemistry, University\nCollege London, London, UK 4 School of Chemistry, University of Manchester, Manchester, UK 5\nDepartment of Materials Science and Engineering, Yonsei University, Seoul, Korea\n\nThe paradigm of data-driven science is revolutionising the materials discovery process. There\nare now many databases containing experimental and calculated materials properties and\nextensive codes available for applying data mining, machine learning, and other statistical\napproaches (a well-maintained list is available here). While we use these tools to push forward\nin the quest to learn as much as we can from existing materials, it is becoming clear that the\nsearch space for new materials remains relatively uncharted.\nThe discovery of new chemical compounds (combinations of elements arranged in a particular\nway in space) underpins materials discovery. The smact Python library is designed to facilitate\na top-down approach where sets of element combinations are generated then screened using\nchemical filters. It is possible to screen for candidates that make “chemical sense” according\nto the well-established principles of electron valence and charge neutrality. The methodology\nis inspired by the seminal work of Goodman and Pamplin who carried out similar procedures\nby hand, predicting the existence of new semiconductors by analogy with existing compounds\n(Goodman, 1958; Pamplin, 1964).\nOnce a set of compositions is generated, further functions built into smact can be used to\nfilter for candidates with target properties using data-driven models. These functions can\npredict key electronic structure properties such as the optical band gap using the solid-state\nenergy scale (Pelatt, Ravichandran, Wager, & Keszler, 2011), evaluate sustainability metrics\nusing the Herfidahl-Hirschman Index of resource availability (Gaultois et al., 2013), and predict\nstability using a statistical oxidation states model (D. W. Davies, Butler, Isayev, & Walsh,\n2018).\nCore components: The element and species classes are at the heart of smact. Elements\nare elements of the periodic table. Species are elements in a particular oxidation state and\n(optionally) coordination environment. These classes provide access to tabulated data and\nthe properties of these objects are leveraged by the screening functions. For example, atomic\nradii can be used in the application of radius-ratio rules (Goldschmidt, 1929) and electronegativities can be used to estimate electronic properties (Nethercot, 1974). In a typical workflow,\nscreening functions are applied to lists of elements or species sets. While other chemistry\ntoolkits such as OpenBabel (O’Boyle et al., 2011), the Atomic Simulation Environment (ASE)\n(Larsen et al., 2017) and Pymatgen (Ong et al., 2013) can also be used to access tabulated\nelement data, smact is distinctive in that it primarily deals with chemical composition and\nassociated properties, as opposed to molecular or crystal structure.\nHigh-throughput workflows: The number of possible element combinations is enormous,\nexceeding 4×1012 for four-component compounds (D. W. Davies et al., 2016). For this reason,\nfunctions from smact can be applied at low computational cost to facilitate the screening of\nvast areas of chemical space rapidly on a desktop computer. This is made possible by (i) a\ndata_loader module which implements a data-caching system to avoid a large amount of I/O\nand (ii) using Python’s built-in multiprocessing library, as shown in the example workflows.",
+   "margin_text": "DOI: 10.21105/joss.01361\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 28 March 2019\nPublished: 10 June 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3836,
+   "char_end": 6783,
+   "text": "Interfacing to machine learning: Materials design is begining to benefit from the development of powerful machine learning techniques, with many supervised learning models being\nbuilt to predict important properties (K. T. Butler, Davies, Cartwright, Isayev, & Walsh,\n2018). The smact library can provide a large, unseen chemical space to which trained models\ncan be applied. The compositions generated by smact can be featurised using the matminer\nPython library (Ward et al., 2018) or converted to objects used in Pymatgen.\n\nAuthor contributions\n\nDWD, AJJ and KTB contributed equally to the primary code base of the smact package and,\nalong with AW, made the majority of decisions about which features should be available and\nhow they should be implemented. JMS improved the code performance by implementing the\ndata_loader module. KM implemented atomic polarizability and associated tests. The first\ndraft of this manuscript was written by DWD with input from all co-authours.\n\nAcknowledgements\n\nThe development of this code has benefited through discussions with and contributions from\nmany members of the Walsh research group including Andrew Morris, Timothy Gaunlett,\nJarvist M. Frost, Suzanne K. Wallace.\n\nReferences\n\nButler, K. T., Davies, D. W., Cartwright, H., Isayev, O., & Walsh, A. (2018). Machine\nlearning for molecular and materials science. Nature, 559(7715), 547-555. doi:10.1038/\ns41586-018-0337-2\nDavies, D. W., Butler, K. T., Isayev, O., & Walsh, A. (2018). Materials discovery by chemical\nanalogy: Role of oxidation states in structure prediction. Faraday Discuss., 211(0), 553-568.\ndoi:10.1039/C8FD00032H\nDavies, D. W., Butler, K. T., Jackson, A. J., Morris, A., Frost, J. M., Skelton, J. M., &\nWalsh, A. (2016). Computational Screening of All Stoichiometric Inorganic Materials. Chem,\n1(4), 617-627. doi:10.1016/j.chempr.2016.09.010\nGaultois, M. W., Sparks, T. D., Borg, C. K. H., Seshadri, R., Bonificio, W. D., & Clarke,\nD. R. (2013). Data-driven review of thermoelectric materials: Performance and resource\nconsiderations. Chemistry of Materials, 25(15), 2911-2920. doi:10.1021/cm400893e\nGoldschmidt, V. M. (1929). Crystal structure and chemical constitution. Trans. Faraday\nSoc., 25(0), 253-283. doi:10.1039/TF9292500253\nGoodman, C. (1958). The prediction of semiconducting properties in inorganic compounds.\nJournal of Physics and Chemistry of Solids, 6(4), 305-314. doi:https://doi.org/10.1016/\n0022-3697(58)90050-7\nLarsen, A. H., Mortensen, J. J., Blomqvist, J., Castelli, I. E., Christensen, R., Dułak, M.,\nFriis, J., et al. (2017). The atomic simulation environment-a python library for working\nwith atoms. Journal of Physics: Condensed Matter, 29(27), 273002. Retrieved from http:\n//stacks.iop.org/0953-8984/29/i=27/a=273002\nNethercot, A. H. (1974). Prediction of fermi energies and photoelectric thresholds based on\nelectronegativity concepts. Phys. Rev. Lett., 33(18), 1088-1091. doi:10.1103/PhysRevLett.\n33.1088",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6785,
+   "char_end": 7954,
+   "text": "Ong, S. P., Richards, W. D., Jain, A., Hautier, G., Kocher, M., Cholia, S., Gunter, D., et\nal. (2013). Python materials genomics (pymatgen): A robust, open-source python library for\nmaterials analysis. Computational Materials Science, 68, 314-319. doi:https://doi.org/10.\n1016/j.commatsci.2012.10.028\nO’Boyle, N. M., Banck, M., James, C. A., Morley, C., Vandermeersch, T., & Hutchison, G.\nR. (2011). Open babel: An open chemical toolbox. Journal of Cheminformatics, 3(1), 33.\ndoi:10.1186/1758-2946-3-33\nPamplin, B. (1964). A systematic method of deriving new semiconducting compounds by\nstructural analogy. Journal of Physics and Chemistry of Solids, 25(7), 675-684. doi:https:\n//doi.org/10.1016/0022-3697(64)90176-3\nPelatt, B. D., Ravichandran, R., Wager, J. F., & Keszler, D. A. (2011). Atomic solid state\nenergy scale. Journal of the American Chemical Society, 133(42), 16852-16860. doi:10.\n1021/ja204670s\nWard, L., Dunn, A., Faghaninia, A., Zimmermann, N. E., Bajaj, S., Wang, Q., Montoya, J.,\net al. (2018). Matminer: An open source toolkit for materials data mining. Computational\nMaterials Science, 152, 60-69. doi:https://doi.org/10.1016/j.commatsci.2018.05.018",
+   "margin_text": ""
+  }
+ ]
+}

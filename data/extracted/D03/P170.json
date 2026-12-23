@@ -1,0 +1,210 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P170",
+ "doi": "10.21105/joss.06533",
+ "title": "IKPLS: Improved Kernel Partial Least Squares and Fast Cross-Validation Algorithms for Python with CPU and GPU Implementations Using NumPy and JAX",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.06533.pdf",
+ "pdf_sha256": "864c97dce847ff97eb059f15cf19b674c0e1294a3b126a00deddf5964a878f60",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 582,
+   "doc_offset": 582,
+   "heading_end": 589,
+   "bbox": [
+    166.9,
+    326.1,
+    223.2,
+    340.0
+   ],
+   "section_end": 2266
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2266,
+   "doc_offset": 2266,
+   "heading_end": 2283,
+   "bbox": [
+    166.9,
+    639.7,
+    279.9,
+    653.6
+   ],
+   "section_end": 5347
+  },
+  {
+   "heading": "Implementations",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2343,
+   "doc_offset": 5347,
+   "heading_end": 5362,
+   "bbox": [
+    166.9,
+    455.1,
+    266.3,
+    469.1
+   ],
+   "section_end": 6103
+  },
+  {
+   "heading": "NumPy",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 3099,
+   "doc_offset": 6103,
+   "heading_end": 6108,
+   "bbox": [
+    166.9,
+    610.0,
+    205.2,
+    621.6
+   ],
+   "section_end": 6388
+  },
+  {
+   "heading": "JAX",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 3384,
+   "doc_offset": 6388,
+   "heading_end": 6391,
+   "bbox": [
+    166.9,
+    680.2,
+    189.9,
+    691.8
+   ],
+   "section_end": 6782
+  },
+  {
+   "heading": "Benchmarks",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6782,
+   "heading_end": 6792,
+   "bbox": [
+    166.9,
+    102.0,
+    239.9,
+    115.9
+   ],
+   "section_end": 9429
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 616,
+   "doc_offset": 9429,
+   "heading_end": 9445,
+   "bbox": [
+    166.9,
+    586.9,
+    281.3,
+    600.8
+   ],
+   "section_end": 9600
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 787,
+   "doc_offset": 9600,
+   "heading_end": 9610,
+   "bbox": [
+    166.9,
+    655.5,
+    231.8,
+    669.5
+   ],
+   "section_end": 14053
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3002,
+   "text": "IKPLS: Improved Kernel Partial Least Squares and\nFast Cross-Validation Algorithms for Python with CPU\nand GPU Implementations Using NumPy and JAX\nOle-Christian Galbo Engstrøm 1,2,3¶, Erik Schou Dreier 1, Birthe Møller\nJespersen 4, and Kim Steenstrup Pedersen 2,5\n\n1 FOSS Analytical A/S, Denmark 2 Department of Computer Science (DIKU), University of\nCopenhagen, Denmark 3 Department of Food Science (UCPH FOOD), University of Copenhagen,\nDenmark 4 UCL University College, Denmark 5 Natural History Museum of Denmark (NHMD),\nUniversity of Copenhagen, Denmark ¶ Corresponding author\n\nSummary\n\nThe ikpls software package provides fast and efficient tools for PLS (Partial Least Squares)\nmodeling. This package is designed to help researchers and practitioners handle PLS modeling\nfaster than previously possible - particularly on large datasets. The PLS implementations in\nikpls use the fast IKPLS (Improved Kernel PLS) algorithms (Dayal & MacGregor, 1997),\nproviding a substantial speedup compared to scikit-learn’s (Pedregosa et al., 2011) PLS\nimplementation, which is based on NIPALS (Nonlinear Iterative Partial Least Squares) (H.\nWold, 1966). The ikpls package also offers an implementation of IKPLS combined with\nthe fast cross-validation algorithm by O.-C. G. Engstrøm (2024), significantly accelerating\ncross-validation of PLS models - especially when using a large number of cross-validation splits.\nikpls offers NumPy-based CPU and JAX-based CPU/GPU/TPU implementations. The\nJAX implementations are also differentiable, allowing seamless integration with deep learning\ntechniques. This versatility enables users to handle diverse data dimensions efficiently.\nIn conclusion, ikpls empowers researchers and practitioners in machine learning, chemometrics,\nand related fields with efficient, scalable, and end-to-end differentiable tools for PLS modeling,\nfacilitating optimal component selection and preprocessing decisions by offering implementations\nof\n1. both variants of IKPLS for CPUs;\n2. both variants of IKPLS for GPUs, both of which are end-to-end differentiable, allowing\nintegration with deep learning models;\n3. IKPLS combined with a cross-validation algorithm that yields a substantial speedup\ncompared to the classical cross-validation algorithm.\n\nStatement of need\n\nPLS (H. Wold, 1966) is a standard method in machine learning and chemometrics. PLS\ncan be used as a regression model, PLS-R (PLS regression) (S. Wold et al., 1983, 2001), or\na classification model, PLS-DA (PLS discriminant analysis) (Barker & Rayens, 2003). PLS\ntakes as input a matrix X with dimension (𝑁, 𝐾) of predictor variables and a matrix Y with\ndimension (𝑁, 𝑀) of response variables. PLS decomposes X and Y into 𝐴 latent variables\n(also called components), which are linear combinations of the original X and Y. Choosing\nthe optimal number of components, 𝐴, depends on the input data and varies from task to task.\nAdditionally, selecting the optimal preprocessing method is challenging to assess before model",
+   "margin_text": "DOI: 10.21105/joss.06533\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Sébastien Boisgérault\nReviewers:\n• @parmentelat\n• @basileMarchand\n\nSubmitted: 25 January 2024\nPublished: 23 July 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3004,
+   "char_end": 6780,
+   "text": "validation Sørensen et al. (2021) but is required for achieving optimal performance (Du et al.,\n2022). The optimal number of components and the optimal preprocessing method are typically\nchosen by cross-validation, which may be very computationally expensive. The implementations\nof the fast cross-validation algorithm (O.-C. G. Engstrøm, 2024) will significantly reduce the\ncomputational cost of cross-validation.\nThis work introduces the Python software package, ikpls, with novel, fast implementations of\nIKPLS Algorithm #1 and Algorithm #2 by Dayal & MacGregor (1997), which have previously\nbeen compared with other PLS algorithms and shown to be fast (Alin, 2009) and numerically\nstable (Andersson, 2009). The implementations introduced in this work use NumPy (Harris et\nal., 2020) and JAX (Bradbury et al., 2018). The NumPy implementations can be executed\non CPUs, and the JAX implementations can be executed on CPUs, GPUs, and TPUs. The\nJAX implementations are also end-to-end differentiable, allowing integration into deep learning\nmethods. This work compares the execution time of the implementations on input data\nof varying dimensions. It reveals that choosing the implementation that best fits the data\nwill yield orders of magnitude faster execution than the common NIPALS (H. Wold, 1966)\nimplementation of PLS, which is the one implemented by scikit-learn (Pedregosa et al., 2011),\nan extensive machine learning library for Python. With the implementations introduced in this\nwork, choosing the optimal number of components and the optimal preprocessing becomes\nmuch more feasible than previously. Indeed, derivatives of this work have previously been\napplied to do this precisely (O.-C. G. Engstrøm et al., 2023a, 2023b).\nOther implementations of other PLS algorithms with NumPy and scikit-learn exist, even for more\nspecialized tasks such as multiblock PLS (Baum & Vermue, 2019). These implementations,\nhowever, are not as fast as IKPLS (Alin, 2009). Implementations of IKPLS exist in R and\nMATLAB. To the best of the authors’ knowledge, however, there are no Python implementations\nof IKPLS that simultaneously correctly handle all possible dimensions of X and Y. To the\nbest of the authors’ knowledge, no other PLS algorithms exist in JAX, nor do implementations\nof IKPLS in other frameworks with automatic differentiation.\n\nImplementations\n\nIKPLS (Dayal & MacGregor, 1997) comes in two variants: Algorithm #1 and Algorithm #2.\nThe implementations compute internal matrices W (X weights) of dimension (K, A), P (X\nloadings) of dimension (K, A), Q (Y loadings) of dimension (M, A), R (X rotations) of\ndimension (K, A) and a tensor B (regression coefficients) of dimension (A, K, M). Algorithm\n#1 also computes T (X scores) of dimension (𝑁, 𝐴).\nThe ikpls package has been rigorously tested for equivalence against scikit-learn’s NIPALS\nusing NIR spectra data from Dreier et al. (2022) and scikit-learn’s PLS test-suite. Examples\nare provided for core functionalities, demonstrating fitting, predicting, cross-validating on CPU\nand GPU, and gradient propagation through PLS fitting.\n\nNumPy\nikpls includes a Python class implementing both NumPy-based CPU IKPLS algorithms. It subclasses scikit-learn’s BaseEstimator, facilitating integration with functions like cross_validate.\nAnother class with IKPLS and fast cross-validation (O.-C. G. Engstrøm, 2024) is available.\n\nJAX\nFor GPU/TPU acceleration, ikpls provides Python classes for each IKPLS algorithm using\nJAX. JAX combines Autograd (Maclaurin et al., 2015) with XLA (Accelerated Linear Algebra)\nfor high-performance computation on various hardware. Automatic differentiation in forward\nand backward modes enables seamless integration with deep learning techniques, supporting\nuser-defined metric functions.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6782,
+   "char_end": 8811,
+   "text": "Benchmarks\nBenchmarks compare ikpls implementations with scikit-learn’s NIPALS across varying data\ndimensions and component numbers. Single fits and leave-one-out cross-validation (LOOCV)\nscenarios are explored. To estimate execution time in a realistic scenario, the reported execution\ntimes for LOOCV include calibration of the PLS models and computation of the root mean\nsquared error on the validation sample for all components from 1 to A.\nThe benchmarks use randomly generated data with fixed seeds for consistency. Default\nparameters are 𝑁 = 10, 000, 𝐾 = 500, and 𝐴 = 30, testing both single-target (PLS1) and\nmulti-target (PLS2) scenarios.\nThe results in Figure 1 suggest CPU IKPLS for single fits, with a preference for IKPLS #2\nif 𝑁 ≫ 𝐾. GPU usage is advised for larger datasets. In cross-validation, IKPLS options\nconsistently outperform scikit-learn’s NIPALS, with CPU IKPLS #2 (fast cross-validation)\nexcelling, especially for large datasets. GPU IKPLS #1 is optimal in specific cases, considering\npreprocessing constraints. Fast cross-validation delivers significant speedup, more pronounced\nfor IKPLS #2, especially when dealing with a larger number of target variables (𝑀) (O.-C. G.\nEngstrøm, 2024).\nIn an attempt to give guidelines for algorithm choice for the most common use cases, we report\nthe execution time of the implementations with varying values for each of the parameters\nabove. Specifically, we define a list of values for each parameter to take while the rest of the\nparameters maintain their default settings. We use\n𝑁 ∈ [101, 102, 103, 104, 105, 106], 𝐾 ∈ [30, 50, 102, 5 ⋅ 102, 103, 5 ⋅ 103, 104], 𝐴 ∈\n[10, 20, 30, 50, 100, 200, 500], and 𝑀 ∈ [1, 10].\nAll the experiments are executed on the hardware shown in Table 1 on a machine running\nUbuntu 22.04 Jammy Jellyfish.\n\nTable 1: Hardware used in the execution time experiments.\n\nComponent\nName\nMotherboard\nASUS PRO WS X570-ACE\nCPU\nAMD Ryzen 9 5950X\nCPU Cooler\nNZXT Kraken X73\nGPU\nNVIDIA GeForce RTX3090 Ti, CUDA 11.8\nRAM\n4x32GB, DDR4, 3.2GHz, C16",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8813,
+   "char_end": 9970,
+   "text": "Figure 1: Results of our timing experiments. We vary 𝑁, 𝐾, and 𝐴 in the first, second, and third\ncolumns. The first two rows are PLS1. The last two rows are PLS2. The first and third rows are single-fit.\nThe second and fourth rows are leave-one-out cross-validation, computing the mean squared error and\nbest number of components for each validation split. A circle indicates that the experiment was run until\nthe end, and the time reported is exact. A square means that the experiment was run until the time per\niteration had stabilized and used to forecast the time usage if the experiment was run to completion.\n\nAcknowledgements\n\nThis work is part of an industrial Ph.D. project receiving funding from FOSS Analytical A/S\nand The Innovation Fund Denmark. Grant Number: 1044-00108B.\n\nReferences\n\nAlin, A. (2009). Comparison of PLS algorithms when number of objects is much larger\nthan number of variables. Statistical Papers, 50(4), 711. https://doi.org/10.1007/\ns00362-009-0251-7\nAndersson, M. (2009). A comparison of nine PLS1 algorithms. Journal of Chemometrics: A\nJournal of the Chemometrics Society, 23(10), 518-529. https://doi.org/10.1002/cem.1248",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9972,
+   "char_end": 13606,
+   "text": "Barker, M., & Rayens, W. (2003). Partial least squares for discrimination. Journal of\nChemometrics: A Journal of the Chemometrics Society, 17(3), 166-173. https://doi.org/\n10.1002/cem.785\nBaum, A., & Vermue, L. (2019). Multiblock PLS: Block dependent prediction modeling for\npython. Journal of Open Source Software, 4(34), 1190. https://doi.org/10.21105/joss.\n01190\nBradbury, J., Frostig, R., Hawkins, P., Johnson, M. J., Leary, C., Maclaurin, D., Necula, G.,\nPaszke, A., VanderPlas, J., Wanderman-Milne, S., & Zhang, Q. (2018). JAX: Composable\ntransformations of Python+NumPy programs (Version 0.3.13). http://github.com/google/\njax\nDayal, B. S., & MacGregor, J. F. (1997). Improved PLS algorithms. Journal of Chemometrics:\nA Journal of the Chemometrics Society, 11(1), 73-85. https://doi.org/10.1002/(SICI)\n1099-128X(199701)11:1%3C73::AID-CEM435%3E3.0.CO;2-%23\nDreier, E. S., Sørensen, K. M., Lund-Hansen, T., Jespersen, B. M., & Pedersen, K. S. (2022).\nHyperspectral imaging for classification of bulk grain samples with deep convolutional\nneural networks. Journal of Near Infrared Spectroscopy, 30(3), 107-121. https://doi.org/\n10.1177/09670335221078356\nDu, Z., Tian, W., Tilley, M., Wang, D., Zhang, G., & Li, Y. (2022). Quantitative assessment\nof wheat quality using near-infrared spectroscopy: A comprehensive review. Comprehensive\nReviews in Food Science and Food Safety, 21(3), 2956-3009. https://doi.org/10.1111/\n1541-4337.12958\nEngstrøm, O.-C. G. (2024). Shortcutting cross-validation: Efficiently deriving column-wise\ncentered and scaled training set XTX and XTY without full recomputation of matrix\nproducts or statistical moments. https://doi.org/10.48550/arXiv.2401.13185\nEngstrøm, O.-C. G., Dreier, E. S., Jespersen, B. M., & Pedersen, K. S. (2023a). Improving\ndeep learning on hyperspectral images of grain by incorporating domain knowledge from\nchemometrics. Proceedings of the IEEE/CVF International Conference on Computer Vision,\n485-494. https://doi.org/10.1109/iccvw60793.2023.00055\nEngstrøm, O.-C. G., Dreier, E. S., Jespersen, B. M., & Pedersen, K. S. (2023b). Analyzing near-infrared hyperspectral imaging for protein content regression and grain variety\nclassification using bulk references and varying grain-to-background ratios. arXiv Preprint\narXiv:2311.04042. https://doi.org/10.48550/arXiv.2311.04042\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau, D.,\nWieser, E., Taylor, J., Berg, S., Smith, N. J., & others. (2020). Array programming with\nNumPy. Nature, 585(7825), 357-362. https://doi.org/10.1038/s41586-020-2649-2\nMaclaurin, D., Duvenaud, D., & Adams, R. P. (2015). Autograd: Effortless gradients in numpy.\nICML 2015 AutoML Workshop, 238, 5.\nPedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M.,\nPrettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D.,\nBrucher, M., Perrot, M., & Duchesnay, E. (2011). Scikit-learn: Machine learning in Python.\nJournal of Machine Learning Research, 12, 2825-2830.\nRinnan, Å., Berg, F. van den, & Engelsen, S. B. (2009). Review of the most common\npre-processing techniques for near-infrared spectra. TrAC Trends in Analytical Chemistry,\n28(10), 1201-1222. https://doi.org/10.1016/j.trac.2009.07.007\nSørensen, K. M., Berg, F. van den, & Engelsen, S. B. (2021). NIR data exploration and regression by chemometrics-a primer. Near-Infrared Spectroscopy: Theory, Spectral Analysis, Instrumentation, and Applications, 127-189. https://doi.org/10.1007/978-981-15-8648-4_7\nWold, H. (1966). Estimation of principal components and related models by iterative least",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13608,
+   "char_end": 14053,
+   "text": "squares. Multivariate Analysis, 391-420.\nWold, S., Albano, C., Dunn, W. J., Esbensen, K., Hellberg, S., Johansson, E., Sjöström,\nM., Martens, H., & Russwurm, J. (1983). Food research and data analysis. London: H.\nMartens and H. Russwurn Jr.\nWold, S., Sjöström, M., & Eriksson, L. (2001). PLS-regression: A basic tool of chemometrics.\nChemometrics and Intelligent Laboratory Systems, 58(2), 109-130. https://doi.org/10.\n1016/s0169-7439(01)00155-1",
+   "margin_text": ""
+  }
+ ]
+}

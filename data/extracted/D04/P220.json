@@ -1,0 +1,162 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P220",
+ "doi": "10.21105/joss.05435",
+ "title": "APECSS: A software library for cavitation bubble dynamics and acoustic emissions",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.05435.pdf",
+ "pdf_sha256": "1ca7ae9e8881cf451dbf47dfcbc2384258ee1ab060c8c90cfa19d2c4440b7e37",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 326,
+   "doc_offset": 326,
+   "heading_end": 333,
+   "bbox": [
+    166.9,
+    279.5,
+    223.2,
+    293.4
+   ],
+   "section_end": 1382
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1382,
+   "doc_offset": 1382,
+   "heading_end": 1399,
+   "bbox": [
+    166.9,
+    467.2,
+    279.9,
+    481.1
+   ],
+   "section_end": 5014
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1549,
+   "doc_offset": 5014,
+   "heading_end": 5022,
+   "bbox": [
+    166.9,
+    341.6,
+    218.1,
+    355.5
+   ],
+   "section_end": 11443
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 616,
+   "doc_offset": 11443,
+   "heading_end": 11459,
+   "bbox": [
+    166.9,
+    204.1,
+    281.3,
+    218.0
+   ],
+   "section_end": 11757
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 930,
+   "doc_offset": 11757,
+   "heading_end": 11767,
+   "bbox": [
+    166.9,
+    296.2,
+    231.8,
+    310.1
+   ],
+   "section_end": 20526
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3463,
+   "text": "APECSS: A software library for cavitation bubble\ndynamics and acoustic emissions\nFabian Denner 1 and Sören Schenke 2\n\n1 Department of Mechanical Engineering, Polytechnique Montréal, Montréal, H3T 1J4, Québec, Canada\n2 Chair of Mechanical Process Engineering, Otto-von-Guericke-Universität Magdeburg, 39106\nMagdeburg, Germany\n\nSummary\nThe dynamics of cavitation bubbles and the acoustic emissions they produce are important in\na broad range of engineering applications and natural phenomena, either because the strong\nenergy focusing of the bubble collapse is to be avoided, as it may cause damage to surfaces, or\nto be exploited, such as in emerging medical applications. APECSS (Acoustic Pulse Emitted by\nCavitation in Spherical Symmetry) is a software library to simulate the dynamic behavior and\nacoustic emissions of cavitation bubbles using an efficient state-of-the-art numerical framework.\nAPECSS supports different Rayleigh-Plesset models for bubble dynamics in incompressible\nand compressible media with Newtonian or viscoelastic rheology, considering clean or coated\nbubbles. Acoustic emissions may be modeled under different modeling assumptions using\na tailored Lagrangian wave tracking method, including the formation and attenuation of\nshock waves. APECSS can be extended easily to include custom functionality and may be\nincorporated into other software frameworks.\n\nStatement of need\nThe pressure-driven dynamics of bubbles, a process commonly referred to as cavitation, and\nthe acoustic emissions these bubbles produce play a central role in a large variety of engineering\napplications and natural phenomena (Lauterborn & Kurz, 2010; Plesset & Prosperetti, 1977).\nCavitation drives material erosion of propellers and hydro turbines (Blake & Gibson, 1987;\nReuter et al., 2022), can be used to improve the fatigue strength of materials by peening (Gu\net al., 2021; Soyama & Korsunsky, 2022) or to clean surfaces and membranes (Reuter et al.,\n2017), and is utilized as a building block of smart materials (Athanassiadis et al., 2022) as well\nas in emerging diagnostic and therapeutic medical applications (Kooiman et al., 2020; Wan et\nal., 2015). The extreme conditions produced during a violent bubble collapse, with pressures\nof 𝒪(1010) Pa and gas temperatures in excess of 104 K, in reproducible benchtop experiments\npromotes cavitation as a microlaboratory for the study of high-pressure and high-temperature\nfluid dynamics (Brenner et al., 2002; Liang et al., 2022), and attracts interest as a microfluidic\nfacility for sonochemistry (Meroni et al., 2022; Tandiono et al., 2011) and material synthesis\n(Barcikowski et al., 2019). Cavitation is also key to understanding many natural phenomena,\nsuch as the hunting behavior of pistol shrimps, which generate collapsing cavitation bubbles to\nstun their prey (Koukouvinis et al., 2017), or the proliferation of ferns, where cavitation bubbles\ncatapult the spores into the air (Llorens et al., 2016). Furthermore, the dynamic behavior of\nbubbles subject to pressure changes is highly nonlinear and exhibits routes to chaos (Behnia\net al., 2009). The acoustic emissions produced by such oscillating or collapsing bubbles are\nsimilarly complex (Denner & Schenke, 2023; Liang et al., 2022), being highly nonlinear and\nadmitting the formation of shock fronts. These emissions are, for instance, used in medical\napplications to enhance the contrast of ultrasound imaging of the vasculature (Tang et al.,",
+   "margin_text": "DOI: 10.21105/joss.05435\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kyle Niemeyer\nReviewers:\n• @jmansour\n• @svchb\n\nSubmitted: 05 April 2023\nPublished: 15 June 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3465,
+   "char_end": 7874,
+   "text": "2011) or to monitor and control high-intensity focused ultrasound cancer treatments (O’Reilly\n& Hynynen, 2012), and are studied in the context of material damage from cavitation bubbles\n(Gonzalez-Avila et al., 2021), geological exploration using seismic airguns (MacGillivray, 2019)\nand the controlled perforation or lysis of biological cells (Helfield et al., 2016; Tandiono et\nal., 2012). Although by no means exhaustive, this versatile list of applications illustrates the\nimportance of a comprehensive understanding of cavitation bubble dynamics and its acoustic\nemissions.\nAPECSS fills a gap in the open-source software domain by combining established models\nfor bubble dynamics with a state-of-the-art numerical framework for the acoustic emissions\nthat supports different modeling assumptions in a portable software library and with minimal\ncomputational overhead. APECSS is written in C and, aside from the standard math library,\nhas no external dependencies. Compared to the Python and Matlab implementations we\nused previously for research and teaching, we observe a speed-up of more than 100× with\nAPECSS for representative examples, enabling, for instance, large-scale parameter studies. The\nflexible and modular design of APECSS allows to easily extend and change its functionality,\nand integrate it into other software frameworks. Because of its straightforward installation and\nease of use, APECSS is also attractive for undergraduate and postgraduate education, as a\nvirtual laboratory for nonlinear mechanics, chaos and acoustics.\n\nFeatures\nAt the heart of APECSS lies a numerical solver for the pressure-driven radial dynamics of a\nbubble described by a Rayleigh-Plesset-type equation, such as the standard Rayleigh-Plesset\nequation for bubbles in incompressible media (Plesset, 1949; Rayleigh, 1917), the Keller-Miksis\nequation for bubbles in weakly-compressible media (Keller & Miksis, 1980), or the Gilmore\nequation for bubbles in compressible media (Denner, 2021; Gilmore, 1952). In addition, models\nfor viscoelastic media, e.g. Oldroyd-B (Jiménez-Fernández & Crespo, 2005), Kelvin-Voigt (Yang\n& Church, 2005) and Zener (Hua & Johnsen, 2013) models, and for lipid monolayer coatings\nof the bubble (Gümmer et al., 2021; Marmottant et al., 2005) are available in APECSS. The\nradial bubble dynamics are solved using a custom implementation of the embedded Runge-\nKutta RK5(4) scheme of Dormand & Prince (1980). The numerical framework underpinning\nAPECSS is agnostic to the applied equations of state (EoS) for the gas and, if applicable,\nthe compressible liquid (Denner & Schenke, 2023), whereby the ideal-gas EoS (gas), with or\nwithout van-der-Waals hard-core radius, the Tait EoS (liquid) (Cole, 1948; Gilmore, 1952), the\nNoble-Abel EoS (gas) (Denner, 2021; Toro, 1999), and the Noble-Abel-stiffened-gas EoS (gas\nand liquid) (Denner, 2021; Le Métayer & Saurel, 2016) are readily supported.\nThe acoustic emissions of an oscillating or collapsing bubble can be simulated assuming the\nsurrounding medium is incompressible, with 𝑐 → ∞, or compressible, with 𝑐 = constant or\n𝑐 = 𝑓(𝑝), where 𝑐 is the speed of sound and 𝑝 is the pressure of the medium surrounding\nthe bubble. For cases in which acoustic waves are emitted into a compressible medium\nwith finite speed of sound, the information associated with the emissions is tracked in the\nradial direction by a Lagrangian wave tracking method (Denner & Schenke, 2023), which\nwe developed specifically for the acoustic emissions of cavitation bubbles and which is, at\npresent, a unique feature of APECSS. Explicit expressions for the radial position, local velocity\nand pressure are available for small and moderate Mach numbers, assuming constant fluid\nproperties (quasi-acoustic assumption) (Gilmore, 1952; Trilling, 1952) or pressure-dependent\nfluid properties (Denner & Schenke, 2023). For large Mach numbers, including trans- and\nsupersonic flows, ordinary differential equations are solved for the radial coordinate and the\nlocal velocity, whereby the velocity is determined by either integrating its spatial (Gilmore,\n1952) or temporal (Hickling & Plesset, 1963) derivative along the outgoing characteristic, with\nthe enthalpy and pressure readily obtained by explicit expressions (Denner & Schenke, 2023).\nThe formation and attenuation of shock fronts, should they occur, is accounted for by treating\nmultivalued solutions at runtime.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7876,
+   "char_end": 10825,
+   "text": "60\n0.5\n11\n(a)\n(b)\n10\n(c)\n\n40\n0.0\n7\n10\n\n20\n0.5\n3\n10\n\n0\n1.0\n1\n10\n0 10\n20 30\n40\n0 10\n20 30\n40\n0 10\n20 30\n40\nt [ s]\nt [ s]\nt [ s]\n\n10 4\n(d)\n(e)\n12\n(f)\n2\n9\n3\n10\n10\n2\n6\n10\n1\n3\n10\n1\n10\n0\n0\n0\n3\n10\n10\n6\n5\n4\n3\n6\n5\n4\n3\n0 10\n20 30\n40\n10 10\n10 10\n10 10\n10 10\nr [m]\nr [m]\nt [ s]\n\n4\n900\nt 0 0 . 2 n s\n10\n(g)\n(h)\nt\n0 . 2 n s\n0\nt0 0.1 ns\n3\n0\nt0\n10\nt0 +0.1 ns\nt0 +0.2 ns\n2\n900\nt0 +0.5 ns\n10\nt0 +1.0 ns\nt0 +2.0 ns\n1\nt0 +5.0 ns\n10\n1800\nt0 +10.0 ns\n6\n5\n6\n5\n10\n10\n10\n10\nr [m]\nr [m]\n\nFigure 1: Results of an argon bubble with initial radius 𝑅 0 = 5 𝜇m in water, driven by ultrasound with\na frequency of 23.5 kHz and a pressure amplitude of 145 kPa, as previously considered by (Holzfuss,\n2010) in the context of sonoluminescence. (a)-(c) The bubble radius 𝑅(𝑡), bubble-wall Mach number\n𝑀(𝑡) = 𝑅̇(𝑡)/𝑐 L (𝑡), where 𝑐 L (𝑡) is the speed of sound of the liquid at the bubble wall, and gas pressure\n𝑝 G (𝑡) as a function of time 𝑡. (d)-(e) The pressure amplitude Δ𝑝(𝑟, 𝑡) and velocity 𝑢(𝑟, 𝑡) of the acoustic\nwave generated by the primary collapse of the bubble as a function of the radial coordinate 𝑟. (f) The\npressure amplitude Δ𝑝(𝑟, 𝑡) emitted by the bubble at a fixed radial distance 𝑟 = 100 𝜇m from the\nbubble center as a function of time 𝑡. (g)-(h) Spatial profiles of the pressure amplitude Δ𝑝(𝑟, 𝑡) and\nthe velocity 𝑢(𝑟, 𝑡) at selected time instances, where 𝑡 0 is the time at which the bubble assumes its\nminimum radius. The radial bubble dynamics are simulated using the Gilmore-NASG model (Denner,\n2021) and the acoustic emissions are simulated using the in-built Lagrangian wave tracking method\n(Denner & Schenke, 2023), integrating ordinary differential equations for 𝑟(𝑡) and 𝑢(𝑟, 𝑡) along the\noutgoing characteristic and treating the multivalued solutions associated with the formed shock front at\nruntime. Argon is modeled by the ideal-gas EoS with a polytropic exponent of 1.666 and a van-der-Waals\nhard-core radius of 𝑅 0 /8.86 (Holzfuss, 2010), and water is modeled using the Noble-Abel-stiffened-gas\nEoS with a polytropic exponent of 1.11, a Tait pressure constant of 6.48 × 108 Pa, a co-volume of\n6.8 × 10−4 m3/kg\n997 kg/m 3\nand a reference density of\n(Denner & Schenke, 2023). The ambient and\nreference pressure is 105 Pa.\n\nAPECSS provides a compact and efficient simulation tool for the prediction of bubble dynamics\nand its acoustic emissions for research, as demonstrated by the studies that have driven and\naccompanied the development of APECSS (Denner, 2021; Denner & Schenke, 2023; Gümmer\net al., 2021), and higher education. A variety of results of the bubble dynamics and the\nacoustic emissions can be readily written into text files at the end of a simulation or at\npredefined intervals, as illustrated by the examples shown in Figure 1. The APECSS repository\nincludes representative examples that introduce the capabilities of the software library and serve\nto test the correct functionality of APECSS. The examples also demonstrate how APECSS",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10827,
+   "char_end": 14086,
+   "text": "may be extended with additional functionality or be used to build models for more complex\nscenarios, such as incorporating an energy model for the gas temperature or modeling the\nacoustic interaction of multiple bubbles. Designed as a software library, the capabilities of\nAPECSS can be adopted in other software frameworks, and its modular design enables a\nstraightforward extension with custom functionality. A software tool for the simulation of\nbubble dynamics, cavitation processes and the associated acoustic emissions with features and\nattributes comparable to APECSS is currently not available open source.\n\nAcknowledgements\nWe thank Jonas Gümmer for his help with the Python scripts during the initial development\nstages and Rishav Saha for his efforts on testing early implementations of APECSS. This research\nwas funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation),\ngrant number 441063377.\n\nReferences\nAthanassiadis, A. G., Ma, Z., Moreno-Gomez, N., Melde, K., Choi, E., Goyal, R., & Fischer, P.\n(2022). Ultrasound-Responsive Systems as Components for Smart Materials. Chemical\nReviews, 122(5), 5165-5208. https://doi.org/10.1021/acs.chemrev.1c00622\nBarcikowski, S., Plech, A., Suslick, K. S., & Vogel, A. (2019). Materials synthesis in a bubble.\nMRS Bulletin, 44(5), 382-391. https://doi.org/10.1557/mrs.2019.107\nBehnia, S., Jafari, A., Soltanpoor, W., & Jahanbakhsh, O. (2009). Nonlinear transitions\nof a spherical cavitation bubble. Chaos, Solitons & Fractals, 41(2), 818-828. https:\n//doi.org/10.1016/j.chaos.2008.04.011\nBlake, J. R., & Gibson, D. C. (1987). Cavitation Bubbles Near Boundaries. Annual Review of\nFluid Mechanics, 19(1), 99-123. https://doi.org/10.1146/annurev.fl.19.010187.000531\nBrenner, M. P., Hilgenfeldt, S., & Lohse, D. (2002). Single-bubble sonoluminescence. Reviews\nof Modern Physics, 74(2), 425-484. https://doi.org/10.1103/RevModPhys.74.425\nCole, R. H. (1948). Underwater explosions. Princeton University Press. https://doi.org/10.\n5962/bhl.title.48411\nDenner, F. (2021). The Gilmore-NASG model to predict single-bubble cavitation in compressible\nliquids. Ultrasonics Sonochemistry, 70, 105307. https://doi.org/10.1016/j.ultsonch.2020.\n105307\nDenner, F., & Schenke, S. (2023). Modeling acoustic emissions and shock formation of\ncavitation bubbles. Physics of Fluids, 35(1), 012114. https://doi.org/10.1063/5.0131930\nDormand, J. R., & Prince, P. J. (1980). A family of embedded Runge-Kutta formulae.\nJournal of Computational and Applied Mathematics, 6(1), 19-26. https://doi.org/10.\n1016/0771-050X(80)90013-3\nGilmore, F. R. (1952). The growth or collapse of a spherical bubble in a viscous compressible\nliquid (No. 26-4). California Institute of Technology. https://resolver.caltech.edu/\nCaltechAUTHORS:Gilmore_fr_26-4\nGonzalez-Avila, S. R., Denner, F., & Ohl, C.-D. (2021). The acoustic pressure generated by\nthe cavitation bubble expansion and collapse near a rigid wall. Physics of Fluids, 33(3),\n032118. https://doi.org/10.1063/5.0043822\nGu, J., Luo, C., Lu, Z., Ma, P., Xu, X., & Ren, X. (2021). Bubble dynamic evolution,\nmaterial strengthening and chemical effect induced by laser cavitation peening. Ultrasonics\nSonochemistry, 72, 105441. https://doi.org/10.1016/j.ultsonch.2020.105441",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14088,
+   "char_end": 17742,
+   "text": "Gümmer, J., Schenke, S., & Denner, F. (2021). Modelling Lipid-Coated Microbubbles in\nFocused Ultrasound Applications at Subresonance Frequencies. Ultrasound in Medicine &\nBiology, 47(10), 2958-2979. https://doi.org/10.1016/j.ultrasmedbio.2021.06.012\nHelfield, B., Chen, X., Watkins, S. C., & Villanueva, F. S. (2016). Biophysical insight into\nmechanisms of sonoporation. Proceedings of the National Academy of Sciences, 113(36),\n9983-9988. https://doi.org/10.1073/pnas.1606915113\nHickling, R., & Plesset, M. S. (1963). The collapse of a spherical cavity in a compressible\nliquid (No. 85-24). California Institute of Technology. https://resolver.caltech.edu/\nCaltechAUTHORS:DivEngAppSciRpt85-24\nHolzfuss, J. (2010). Acoustic energy radiated by nonlinear spherical oscillations of strongly\ndriven bubbles. Proceedings of the Royal Society A: Mathematical, Physical and Engineering\nSciences, 466(2118), 1829-1847. https://doi.org/10.1098/rspa.2009.0594\nHua, C., & Johnsen, E. (2013). Nonlinear oscillations following the Rayleigh collapse of a\ngas bubble in a linear viscoelastic (tissue-like) medium. Physics of Fluids, 25(8), 083101.\nhttps://doi.org/10.1063/1.4817673\nJiménez-Fernández, J., & Crespo, A. (2005). Bubble oscillation and inertial cavitation in\nviscoelastic fluids. Ultrasonics, 43(8), 643-651. https://doi.org/10.1016/j.ultras.2005.03.\n010\nKeller, J. B., & Miksis, M. (1980). Bubble oscillations of large amplitude. The Journal of the\nAcoustical Society of America, 68(2), 628-633. https://doi.org/10.1121/1.384720\nKooiman, K., Roovers, S., Langeveld, S. A. G., Kleven, R. T., Dewitte, H., O’Reilly, M. A.,\nEscoffre, J.-M., Bouakaz, A., Verweij, M. D., Hynynen, K., Lentacker, I., Stride, E., &\nHolland, C. K. (2020). Ultrasound-Responsive Cavitation Nuclei for Therapy and Drug\nDelivery. Ultrasound in Medicine & Biology, 46(6), 1296-1325. https://doi.org/10.1016/j.\nultrasmedbio.2020.01.002\nKoukouvinis, P., Bruecker, C., & Gavaises, M. (2017). Unveiling the physical mechanism\nbehind pistol shrimp cavitation. Scientific Reports, 7(1), 13994. https://doi.org/10.1038/\ns41598-017-14312-0\nLauterborn, W., & Kurz, T. (2010). Physics of bubble oscillations. Reports on Progress in\nPhysics, 73(10), 106501. https://doi.org/10.1088/0034-4885/73/10/106501\nLe Métayer, O., & Saurel, R. (2016). The Noble-Abel Stiffened-Gas equation of state. Physics\nof Fluids, 28(4), 046102. https://doi.org/10.1063/1.4945981\nLiang, X.-X., Linz, N., Freidank, S., Paltauf, G., & Vogel, A. (2022). Comprehensive analysis\nof spherical bubble oscillations and shock wave emission in laser-induced cavitation. Journal\nof Fluid Mechanics, 940, A5. https://doi.org/10.1017/jfm.2022.202\nLlorens, C., Argentina, M., Rojas, N., Westbrook, J., Dumais, J., & Noblin, X. (2016). The\nfern cavitation catapult: Mechanism and design principles. Journal of The Royal Society\nInterface, 13(114), 20150930. https://doi.org/10.1098/rsif.2015.0930\nMacGillivray, A. O. (2019). An Airgun Array Source Model Accounting for High-Frequency\nSound Emissions During Firing-Solutions to the IAMW Source Test Cases. IEEE Journal\nof Oceanic Engineering, 44(3), 582-588. https://doi.org/10.1109/JOE.2018.2853199\nMarmottant, P., van der Meer, S., Emmer, M., Versluis, M., de Jong, N., Hilgenfeldt, S., &\nLohse, D. (2005). A model for large amplitude oscillations of coated bubbles accounting\nfor buckling and rupture. The Journal of the Acoustical Society of America, 118(6),\n3499-3505. https://doi.org/10.1121/1.2109427\nMeroni, D., Djellabi, R., Ashokkumar, M., Bianchi, C. L., & Boffito, D. C. (2022). Sonoprocessing: From Concepts to Large-Scale Reactors. Chemical Reviews, 122(3), 3219-3258.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 17744,
+   "char_end": 20526,
+   "text": "https://doi.org/10.1021/acs.chemrev.1c00438\nO’Reilly, M. A., & Hynynen, K. (2012). Blood-Brain Barrier: Real-time Feedback-controlled\nFocused Ultrasound Disruption by Using an Acoustic Emissions-based Controller. Radiology,\n263(1), 96-106. https://doi.org/10.1148/radiol.11111417\nPlesset, M. S. (1949). The Dynamics of Cavitation Bubbles. Journal of Applied Mechanics,\n16, 277-282. https://doi.org/10.1115/1.4009975\nPlesset, M. S., & Prosperetti, A. (1977). Bubble Dynamics and Cavitation. Annual Review of\nFluid Mechanics, 9(1), 145-185. https://doi.org/10.1146/annurev.fl.09.010177.001045\nRayleigh, L. (1917). On the pressure developed in a liquid during the collapse of a spherical cavity. Philosophical Magazine, 34(200), 94-98. https://doi.org/10.1080/14786440808635681\nReuter, F., Deiter, C., & Ohl, C.-D. (2022). Cavitation erosion by shockwave self-focusing of a\nsingle bubble. Ultrasonics Sonochemistry, 90, 106131. https://doi.org/10.1016/j.ultsonch.\n2022.106131\nReuter, F., Lauterborn, S., Mettin, R., & Lauterborn, W. (2017). Membrane cleaning with\nultrasonically driven bubbles. Ultrasonics Sonochemistry, 37, 542-560. https://doi.org/10.\n1016/j.ultsonch.2016.12.012\nSoyama, H., & Korsunsky, A. M. (2022). A critical comparative review of cavitation peening\nand other surface peening methods. Journal of Materials Processing Technology, 305,\n117586. https://doi.org/10.1016/j.jmatprotec.2022.117586\nTandiono, T., Siak-Wei Ow, D., Driessen, L., Sze-Hui Chin, C., Klaseboer, E., Boon-Hwa Choo,\nA., Ohl, S.-W., & Ohl, C.-D. (2012). Sonolysis of Escherichia coli and Pichia pastoris in\nmicrofluidics. Lab Chip, 12(4), 780-786. https://doi.org/10.1039/C2LC20861J\nTandiono, Ohl, S.-W., Ow, D. S. W., Klaseboer, E., Wong, V. V., Dumke, R., & Ohl, C.-D.\n(2011). Sonochemistry and sonoluminescence in microfluidics. Proceedings of the National\nAcademy of Sciences, 108(15), 5996-5998. https://doi.org/10.1073/pnas.1019623108\nTang, M.-X., Mulvana, H., Gauthier, T., Lim, A. K. P., Cosgrove, D. O., Eckersley, R. J., &\nStride, E. (2011). Quantitative contrast-enhanced ultrasound imaging: A review of sources\nof variability. Interface Focus, 1(4), 520-539. https://doi.org/10.1098/rsfs.2011.0026\nToro, E. F. (1999). Riemann Solvers and Numerical Fluid Dynamics: A Practical Introduction\n(Second). Springer.\nTrilling, L. (1952). The Collapse and Rebound of a Gas Bubble. Journal of Applied Physics,\n23(1), 14-17. https://doi.org/10.1063/1.1701962\nWan, M., Feng, Y., & Haar, G. ter (Eds.). (2015). Cavitation in Biomedicine. Springer\nNetherlands. https://doi.org/10.1007/978-94-017-7255-6\nYang, X., & Church, C. C. (2005). A model for the dynamics of gas bubbles in soft tissue.\nThe Journal of the Acoustical Society of America, 118(6), 3595-3606. https://doi.org/10.\n1121/1.2118307",
+   "margin_text": ""
+  }
+ ]
+}

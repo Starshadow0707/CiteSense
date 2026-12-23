@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P256",
+ "doi": "10.21105/joss.01533",
+ "title": "Translational Informatics Management System (TIMS): Towards OMICS based clinical data management for long term curation of clinical studies",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.01533.pdf",
+ "pdf_sha256": "4a87ac0b54c255af63cc6c1c25b2d440e7b256167bf79b47d323c45bec3e7583",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 301,
+   "doc_offset": 301,
+   "heading_end": 308,
+   "bbox": [
+    166.9,
+    294.7,
+    228.2,
+    309.0
+   ],
+   "section_end": 2675
+  },
+  {
+   "heading": "Functionality and Implementation",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2675,
+   "doc_offset": 2675,
+   "heading_end": 2707,
+   "bbox": [
+    166.9,
+    685.6,
+    388.1,
+    700.0
+   ],
+   "section_end": 5334
+  },
+  {
+   "heading": "Availability",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 214,
+   "doc_offset": 5334,
+   "heading_end": 5346,
+   "bbox": [
+    166.9,
+    478.8,
+    238.1,
+    493.1
+   ],
+   "section_end": 5737
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 617,
+   "doc_offset": 5737,
+   "heading_end": 5753,
+   "bbox": [
+    166.9,
+    594.8,
+    291.7,
+    609.1
+   ],
+   "section_end": 5879
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 759,
+   "doc_offset": 5879,
+   "heading_end": 5889,
+   "bbox": [
+    166.9,
+    675.0,
+    237.6,
+    689.4
+   ],
+   "section_end": 6721
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2979,
+   "text": "Translational Informatics Management System (TIMS):\nTowards OMICS based clinical data management for\nlong term curation of clinical studies\n\nWeihong Tay1, Erwin Tantoso1, Frank Eisenhaber1, and Wing-Cheong\nWong1\n\n1 Bioinformatics Institute (BII), Agency for Science, Technology and Research (A*STAR)\n\nSummary\n\nWith the maturation of sequencing technology over the past decade, the cost associated to an\nOMICS based clinical study is no longer a limiting factor even for large cohorts, e.g., the UK’s\n100K genomes project (Samuel & Farsides, 2017). However, the real cost of such a study\ngoes beyond sequencing or data generation in general (Muir et al., 2016); the amount of raw\nsequencing data per sample can be quite sizable and quickly amass to quite a collection even\nfor a modest cohort in contrast to the array based technology that it has inevitably displaced.\nOften, a poorly tackled area in the post data production of cohort studies is the concerted\nmanagement of the clinical meta-information (e.g., subjects’ demographics, multiple records of\ndomain specific clinical measures and other information) and the associated OMICS datasets\nover the course of these studies and eventually their long-term curation after their publication. In particular, these voluminous OMICS datasets require heavy preprocessing to obtain\nanalysis-ready format (e.g., gene count quantification, genetic variants and mutations) prior to\nany phenotype genotype analysis. Another important consideration is the ability to re-process\nthe OMICS datasets with alternative or updated algorithms where multiple datasets may be\naggregated to perform analysis to test new hypotheses or to simply affirm the reproducibility\n(Fanelli, 2018) of the clinical results in a larger set. Although heavier systems (e.g., SysMO\nSEEK, DIPSBC, openBIS, Gaggle/BRM) do exist, they are not necessarily open source freeware and they often require complex deployment and distributed IT infrastructure (Wruck,\nPeuker, & Regenbrecht, 2014).\nSpecifically, we refer to an OMICS-based clinical data management open-source software\nthat curates study-related clinical information, manages the raw processing of diverse OMICS\ndatasets to a preprocessed analysis ready state and finally visualizes the clinical information\nand processed output in a single access-controlled and audit trailed environment. Most importantly, this data management system should provide a skeletal open-source software framework\nfor which any appropriate OMICS pipelines and visualizers can be integrated seamlessly in a\nscaleable fashion. For this purpose, the Translational Informatics Management System (TIMS)\nsoftware suite was built.\n\nFunctionality and Implementation\n\nThe Translational Informatics Management System (TIMS) describes a server-side clinical data\nmanagement and OMICS production system for human research. From a technical overview,\nits central design is based on a Model-View-Controller (MVC) design pattern and implemented",
+   "margin_text": "DOI: 10.21105/joss.01533\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 19 June 2019\nPublished: 03 August 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2981,
+   "char_end": 5118,
+   "text": "Figure 1: Figure 1. Java libraries used in TIMS\n\nin Java server Faces (JSF) supplemented by general open source software packages as listed\nin Figure 1. In particular, GNU trove library and Ominfaces offer higher performance data\nstructures (e.g., map, set, trees) and additional utilities compared with the native Java libraries.\nMeanwhile, the overall graphical user interface (GUI) is written in JSF with enhanced graphical\nmodules from the PrimeFaces.\nTIMS implements four main functions: audit trail (activity tracking), access control (accounts/group management, study management), and workflow tracking (job management)\nand tools (pipeline, visualization); see Figure 2.\nFirstly, the audit trail function captures all users’ activities in the system, which includes job\nsubmissions, data processing, and any system activities. These information are pushed onto\nthe backend relational database (PostgresSQL) as the system’s data store.\nSecondly, the access control function manages the users’ access privilege based on a hierarchical structure of role/work unit (e.g., Director/Institute, Head/Department, Principal Investigator/Group, User/Group) through the accounts/group management module. Meanwhile,\nthe study management module organizes both clinical and OMICS data into individualized\ncohort studies which are then assigned to users; all study data sets (both subjects’ meta information and preprocessed OMICS datasets) are stored in the PostgresSQL database. Finally,\nthe level of data access is dependent on the specific user’s privilege set by the accounts/group\nmanagement module.\nThirdly, the workflow tracking function is implemented as a job management module to track\ndata production (i.e., from raw data to preprocessed/analysis ready data) of OMICS datasets.\nAny data production task submission via the appropriate OMICS pipeline will appear as a job\nunder this module with its status (complete, on going) appropriately reflected.\nLastly, the tools function contains tools for pipelines and visualizers. The current pipeline\ntools are OMICS-centric and convert RAW data to its preprocessed format (see Figure 3 for",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5120,
+   "char_end": 6067,
+   "text": "Figure 2: Figure 2. TIMS functionality, workflow and user/group structure\n\ncomplete list). Meanwhile, the current visualizer in TIMS (cBioPortal) allows for visualization\nand query of the preprocessed OMICS data.\n\nAvailability\n\nThe software, distributed under the GNU General Public License v3.0, is available at https:\n//github.com/bii-absd/tims, together with the installation guide and tutorials. The demo\ndatasets used in the tutorial are available for download at https://figshare.com/articles/\nTestData_tar/9083936. A live demo version of TIMS is available at https://tims.bii.a-star.\nedu.sg/TIMS/login.xhtml.\n\nAcknowledgements\n\nWe acknowledge contributions from Joanne Lee for the testing and documentation of TIMS\nduring the genesis of this project.\n\nReferences\n\nFanelli, D. (2018). Opinion: Is science really facing a reproducibility crisis, and do we need it\nto? Proc Natl Acad Sci U S A., 115(11), 2628-2631. doi:10.1073/pnas.1708272114",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6069,
+   "char_end": 6721,
+   "text": "Figure 3: Figure 3. OMICS pipeline tools available in TIMS\n\nMuir, P., Li, S., Lou, S., Wang, D., Spakowicz, D., Salichos, L., Zhang, J., et al. (2016).\nThe real cost of sequencing: scaling computation to keep pace with data generation. Genome\nBiol., 17, 53-61. doi:10.1186/s13059-016-0917-0\nSamuel, G., & Farsides, B. (2017). The UK’s 100,000 Genomes Project: manifesting policymakers’ expectations. New Genet Soc, 36(4), 336-353. doi:10.1080/14636778.2017.1370671\nWruck, W., Peuker, M., & Regenbrecht, C. (2014). Data management strategies for multinational large-scale systems biology projects. Brief Bioinform., 15(1), 65-78. doi:10.1093/bib/\nbbs064",
+   "margin_text": ""
+  }
+ ]
+}

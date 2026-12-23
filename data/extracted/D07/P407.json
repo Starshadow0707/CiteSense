@@ -1,0 +1,135 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P407",
+ "doi": "10.21105/joss.05627",
+ "title": "TAXPASTA: TAXonomic Profile Aggregation and STAndardisation",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.05627.pdf",
+ "pdf_sha256": "32f33fbfdf6f237122d3f1b3652c0cd54a11612d3a4bdf93027e9da8bee5f0ec",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 725,
+   "doc_offset": 725,
+   "heading_end": 732,
+   "bbox": [
+    166.9,
+    326.3,
+    223.2,
+    340.2
+   ],
+   "section_end": 2537
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2537,
+   "doc_offset": 2537,
+   "heading_end": 2554,
+   "bbox": [
+    166.9,
+    621.6,
+    279.9,
+    635.6
+   ],
+   "section_end": 7497
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1845,
+   "doc_offset": 7497,
+   "heading_end": 7513,
+   "bbox": [
+    166.9,
+    395.4,
+    281.3,
+    409.3
+   ],
+   "section_end": 7993
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2341,
+   "doc_offset": 7993,
+   "heading_end": 8003,
+   "bbox": [
+    166.9,
+    511.5,
+    231.8,
+    525.4
+   ],
+   "section_end": 14471
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3235,
+   "text": "TAXPASTA: TAXonomic Profile Aggregation and\nSTAndardisation\nMoritz E. Beber 1¶, Maxime Borry 2,3, Sofia Stamouli 4, and James A.\nFellows Yates 2,3,5\n\n1 Unseen Bio ApS, Copenhagen, Denmark 2 Microbiome Sciences Group, Department of\nArchaeogenetics, Max Planck Institute for Evolutionary Anthropology, Leipzig, Germany 3 Associated\nResearch Group of Archaeogenetics, Leibniz Institute for Natural Product Research and Infection Biology\nHans Knöll Institute, Jena, Germany 4 Department of Microbiology, Tumor and Cell Biology, Karolinska\nInstitute, Solna, Sweden 5 Department of Paleobiotechnology, Leibniz Institute for Natural Product\nResearch and Infection Biology Hans Knöll Institute, Jena, Germany ¶ Corresponding author\n\nSummary\nMetagenomic analysis is largely concerned with untargeted genetic characterisation of the\ntaxonomic and functional composition of whole communities of organisms. Researchers ask\nquestions from metagenomic sequencing such as ‘who is present’ (what organisms are present),\nand ‘what are they doing’ (which functions are they performing)? The nature of this field is\nsuch that it intersects with ecology, medicine, statistics, and bioinformatics. Facilitated by the\ndevelopment of Next-Generation Sequencing (NGS), the field often generates large datasets\nconsisting of many samples (hundreds) and many sequencing reads (tens of millions).\nIn part, due to the interdisciplinary nature of the field, but more importantly, due to the lack\nof a gold standard, the task of accurately identifying the taxonomic origin of each sequencing\nread is a popular and unresolved bioinformatics problem. Furthermore, the sizes of the datasets\npresent interesting challenges for computational efficiency, which may require trading off\naccuracy for speed and memory use. Thus, there exists a diverse number of bioinformatics\ntools in order to analyse metagenomic sequencing data and produce metagenomic profiles.\nHowever, most of those tools have invented their own (often tabular) result formats, which\ncomplicates downstream analysis and in particular comparison across tools.\nTAXPASTA is a standalone command-line tool written in Python (Van Rossum & Drake Jr,\n1995) that aims to standardise the diverse range of metagenomic profiler output formats to\nsimple tabular formats that are readily consumed in downstream applications. TAXPASTA\nfacilitates cross-comparison between taxonomic profiling tools without the need for external or\ndedicated modules or plugins needed of other ‘dedicated’ metagenomic profile formats.\n\nStatement of need\nTAXPASTA is a Python package for standardising and aggregating metagenomic profiles\ncoming from a wide range of tools and databases (Figure 1). It was developed as part of the\nnf-core/taxprofiler pipeline1 within the nf-core community (Ewels et al., 2020).\nAcross profilers, relative abundances can be reported in read counts, fractions, or percentages,\nas well as any number of additional columns with extra information. Taxa can be recorded\nusing taxonomic identifiers, taxonomic names and/or in some cases semi-colon-separated\ntaxonomic ‘paths’ (lineages). These can also be formatted in different ways, from typical\n\n1See nf-core/taxprofiler and at DOI 10.5281/zenodo.7728364.",
+   "margin_text": "DOI: 10.21105/joss.05627\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kevin M. Moerman\nReviewers:\n• @Kevin-Mattheus-Moerman\n\nSubmitted: 05 July 2023\nPublished: 11 July 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3237,
+   "char_end": 5650,
+   "text": "tables, to including ‘indented’ taxonomy trees such as in the Kraken (Wood et al., 2019) family\nof profilers. Manually parsing these for comparison can be an arduous, error-prone task, with\nresearchers often reverting to custom R (R Core Team, 2023) and Python scripting, or even\nmanual correction in spreadsheet software.\nWith TAXPASTA, all of those formats can be converted into a single, standardised output, that,\nat a minimum, contains taxonomic identifiers and their relative abundances as integer counts.\nIt can also be used to aggregate profiles across samples from the same profiler and merge them\ninto a single, standardised table. Having a singular format facilitates downstream analyses and\ncomparisons. TAXPASTA is not the first tool to attempt standardising metagenomic profiles,\nbut it is by far the most comprehensive in terms of supported profilers and output formats.\n\nFigure 1: A visual summary of TAXPASTA’s capabilities. Supported profilers are listed on the left and\noutput formats on the right.\n\nThere exists an initiative to benchmark and compare profilers, as well as provide guidance\non their fitness for purpose; the Critical Assessment of Metagenome Interpretation (CAMI)\nchallenges (Meyer et al., 2022; Sczyrba et al., 2017). For that initiative, the Open-community\nProfiling Assessment tooL (OPAL) (Meyer et al., 2019) was developed. Creating a community\nwide assessment faced many of the challenges presented here, however, the chosen solution was\nto mandate a single output format2 for all profilers participating in the challenge. Furthermore,\nOPAL is an integrated tool performing assessment and visualisation, whereas TAXPASTA\nfollows the UNIX philosophy3 of doing one thing and doing it well. The BIOM format\n(McDonald et al., 2012) was created with a similar intention of standardising a storage format\nfor microbiome analyses. However, transforming metagenomic profiles into that format is\nentirely left up to the user. The format also is not easily loadable into spreadsheet software,\nand external libraries are required for loading the format into data analysis languages such as\nR. The QIIME™2 next-generation microbiome bioinformatics platform (Bolyen et al., 2019)\nalso maintains internally consistent formats for storing and processing metagenomic data that\n\n2https://github.com/bioboxes/rfc/tree/master/data-format\n3https://en.wikipedia.org/wiki/Unix_philosophy#Origin",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5652,
+   "char_end": 9227,
+   "text": "new tools can plug into, however this suite of software was originally designed for the analysis\nof 16S rRNA amplicon sequencing data (Caporaso et al., 2010), and whole-genome, shotgun\nmetagenomic sequencing data is only supported via community plugins4. While some of the\ntaxonomic profilers also come with scripts to convert their output into another format and/or\nmerge multiple profiles into a single table, such as the Krakentools companion package (Lu et\nal., 2022), these are often focused on the specific tool or family of tools. Thus, users would\nhave to become proficient in yet another piece of software per tool or family of tools for the\nsake of consistent output files.\nTAXPASTA supports reading a wide range of formats of primarily shotgun-metagenomic\nprofiling tools and formats, and it is designed to be used as a building block in metagenomic\nanalysis workflows. At the time of writing, it is able to read profiles from nine different profilers,\nnamely Bracken (Lu et al., 2017), Centrifuge (Kim et al., 2016), DIAMOND (Buchfink et\nal., 2021), ganon (Piro et al., 2020), Kaiju (Menzel et al., 2016), Kraken2 (Wood et al.,\n2019), KrakenUniq (Breitwieser et al., 2018), MALT/MEGAN6 (Huson et al., 2016; Vågene\net al., 2018), MetaPhlAn (Blanco-Míguez et al., 2023),and mOTUs (Ruscheweyh et al., 2022).\nSupporting more profilers is already planned, and detailed documentation for community\ncontributions is provided5.\nFor maximum compatibility, TAXPASTA offers a wide range of familiar output file formats, such\nas text-based, tabular formats (CSV6, TSV7), spreadsheets (ODS8, XLSX9), optimised binary\nformats (Apache Arrow10 and Parquet11), and the HDF5-based12 BIOM format (McDonald et\nal., 2012). We hope that this will let researchers plug and play TAXPASTA into their existing\nanalysis workflows in a wide range of settings.\n\nAcknowledgements\nSS was supported by “Rapid establishment of comprehensive laboratory pandemic preparedness -\nRAPID-SEQ” (awarded to Prof. Jan Albert). MB and JAFY were supported by the Max Planck\nSociety. JAFY received funding from the Werner Siemens-Stiftung (“Paleobiotechnology”,\nawarded to Prof. Pierre Stallforth and Prof. Christina Warinner). MB received funding from\nthe Balance of Microverse Cluster of Excellence (EXC 2051 - project ID 390713860, awarded\nto Prof. Christina Warinner).\n\nReferences\nBlanco-Míguez, A., Beghini, F., Cumbo, F., McIver, L. J., Thompson, K. N., Zolfo, M.,\nManghi, P., Dubois, L., Huang, K. D., Thomas, A. M., Nickols, W. A., Piccinno, G.,\nPiperni, E., Punčochář, M., Valles-Colomer, M., Tett, A., Giordano, F., Davies, R., Wolf,\nJ., … Segata, N. (2023). Extending and improving metagenomic taxonomic profiling with\nuncharacterized species using MetaPhlAn 4. Nature Biotechnology. https://doi.org/10.\n1038/s41587-023-01688-w\nBolyen, E., Rideout, J. R., Dillon, M. R., Bokulich, N. A., Abnet, C. C., Al-Ghalith, G. A.,\nAlexander, H., Alm, E. J., Arumugam, M., Asnicar, F., Bai, Y., Bisanz, J. E., Bittinger,\nK., Brejnrod, A., Brislawn, C. J., Brown, C. T., Callahan, B. J., Caraballo-Rodríguez,\nA. M., Chase, J., … Caporaso, J. G. (2019). Reproducible, interactive, scalable and\n\n4https://library.qiime2.org/plugins/\n5https://taxpasta.readthedocs.io/en/latest/contributing/supporting_new_profiler/\n6https://en.wikipedia.org/wiki/Comma-separated_values\n7https://en.wikipedia.org/wiki/Tab-separated_values\n8https://en.wikipedia.org/wiki/OpenDocument\n9https://en.wikipedia.org/wiki/Office_Open_XML\n10https://arrow.apache.org/\n11https://parquet.apache.org/\n12https://www.hdfgroup.org/solutions/hdf5/",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9229,
+   "char_end": 12823,
+   "text": "extensible microbiome data science using QIIME 2. Nature Biotechnology, 37(8), 852-857.\nhttps://doi.org/10.1038/s41587-019-0209-9\nBreitwieser, F. P., Baker, D. N., & Salzberg, S. L. (2018). KrakenUniq: Confident and fast\nmetagenomics classification using unique k-mer counts. Genome Biology, 19(1), 198.\nhttps://doi.org/10.1186/s13059-018-1568-0\nBuchfink, B., Reuter, K., & Drost, H.-G. (2021). Sensitive protein alignments at tree-of-life scale using DIAMOND. Nature Methods, 18(4), 366-368. https://doi.org/10.1038/\ns41592-021-01101-x\nCaporaso, J. G., Kuczynski, J., Stombaugh, J., Bittinger, K., Bushman, F. D., Costello, E.\nK., Fierer, N., Peña, A. G., Goodrich, J. K., Gordon, J. I., Huttley, G. A., Kelley, S. T.,\nKnights, D., Koenig, J. E., Ley, R. E., Lozupone, C. A., McDonald, D., Muegge, B. D.,\nPirrung, M., … Knight, R. (2010). QIIME allows analysis of high-throughput community\nsequencing data. Nature Methods, 7(5), 335-336. https://doi.org/10.1038/nmeth.f.303\nEwels, P. A., Peltzer, A., Fillinger, S., Patel, H., Alneberg, J., Wilm, A., Garcia, M. U.,\nDi Tommaso, P., & Nahnsen, S. (2020). The nf-core framework for community-curated\nbioinformatics pipelines. Nature Biotechnology, 38(3), 276-278. https://doi.org/10.1038/\ns41587-020-0439-x\nHuson, D. H., Beier, S., Flade, I., Górska, A., El-Hadidi, M., Mitra, S., Ruscheweyh, H.-J., &\nTappu, R. (2016). MEGAN Community Edition - Interactive Exploration and Analysis of\nLarge-Scale Microbiome Sequencing Data. PLOS Computational Biology, 12(6), e1004957.\nhttps://doi.org/10.1371/journal.pcbi.1004957\nKim, D., Song, L., Breitwieser, F. P., & Salzberg, S. L. (2016). Centrifuge: Rapid and\nsensitive classification of metagenomic sequences. Genome Research, 26(12), 1721-1729.\nhttps://doi.org/10.1101/gr.210641.116\nLu, J., Breitwieser, F. P., Thielen, P., & Salzberg, S. L. (2017). Bracken: Estimating\nspecies abundance in metagenomics data. PeerJ Computer Science, 3, e104. https:\n//doi.org/10.7717/peerj-cs.104\nLu, J., Rincon, N., Wood, D. E., Breitwieser, F. P., Pockrandt, C., Langmead, B., Salzberg,\nS. L., & Steinegger, M. (2022). Metagenome analysis using the Kraken software suite.\nNature Protocols, 17(12), 2815-2839. https://doi.org/10.1038/s41596-022-00738-y\nMcDonald, D., Clemente, J. C., Kuczynski, J., Rideout, J. R., Stombaugh, J., Wendel, D.,\nWilke, A., Huse, S., Hufnagle, J., Meyer, F., Knight, R., & Caporaso, J. G. (2012). The\nBiological Observation Matrix (BIOM) format or: How I learned to stop worrying and love\nthe ome-ome. GigaScience, 1(1), 2047-217X-1-7. https://doi.org/10.1186/2047-217X-1-7\nMenzel, P., Ng, K. L., & Krogh, A. (2016). Fast and sensitive taxonomic classification for\nmetagenomics with Kaiju. Nature Communications, 7(1), 11257. https://doi.org/10.1038/\nncomms11257\nMeyer, F., Bremges, A., Belmann, P., Janssen, S., McHardy, A. C., & Koslicki, D. (2019).\nAssessing taxonomic metagenome profilers with OPAL. Genome Biology, 20(1), 51. https:\n//doi.org/10.1186/s13059-019-1646-y\nMeyer, F., Fritz, A., Deng, Z.-L., Koslicki, D., Lesker, T. R., Gurevich, A., Robertson, G.,\nAlser, M., Antipov, D., Beghini, F., Bertrand, D., Brito, J. J., Brown, C. T., Buchmann,\nJ., Buluç, A., Chen, B., Chikhi, R., Clausen, P. T. L. C., Cristian, A., … McHardy, A. C.\n(2022). Critical Assessment of Metagenome Interpretation: The second round of challenges.\nNature Methods, 19(4), 429-440. https://doi.org/10.1038/s41592-022-01431-4\nPiro, V. C., Dadi, T. H., Seiler, E., Reinert, K., & Renard, B. Y. (2020). Ganon: Precise\nmetagenomics classification against large and up-to-date sets of reference sequences.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12825,
+   "char_end": 14471,
+   "text": "Bioinformatics, 36(Supplement_1), i12-i20. https://doi.org/10.1093/bioinformatics/\nbtaa458\nR Core Team. (2023). R: A Language and Environment for Statistical Computing. R\nFoundation for Statistical Computing. https://www.R-project.org\nRuscheweyh, H.-J., Milanese, A., Paoli, L., Karcher, N., Clayssen, Q., Keller, M. I., Wirbel,\nJ., Bork, P., Mende, D. R., Zeller, G., & Sunagawa, S. (2022). Cultivation-independent\ngenomes greatly expand taxonomic-profiling capabilities of mOTUs across various environments. Microbiome, 10(1), 212. https://doi.org/10.1186/s40168-022-01410-z\nSczyrba, A., Hofmann, P., Belmann, P., Koslicki, D., Janssen, S., Dröge, J., Gregor, I., Majda,\nS., Fiedler, J., Dahms, E., Bremges, A., Fritz, A., Garrido-Oter, R., Jørgensen, T. S.,\nShapiro, N., Blood, P. D., Gurevich, A., Bai, Y., Turaev, D., … McHardy, A. C. (2017).\nCritical Assessment of Metagenome Interpretation-a benchmark of metagenomics software.\nNature Methods, 14(11), 1063-1071. https://doi.org/10.1038/nmeth.4458\nVågene, Å. J., Herbig, A., Campana, M. G., Robles García, N. M., Warinner, C., Sabin, S., Spyrou, M. A., Andrades Valtueña, A., Huson, D., Tuross, N., Bos, K. I., & Krause, J. (2018).\nSalmonella enterica genomes from victims of a major sixteenth-century epidemic in Mexico.\nNature Ecology & Evolution, 2(3), 520-528. https://doi.org/10.1038/s41559-017-0446-6\nVan Rossum, G., & Drake Jr, F. L. (1995). Python tutorial. Centrum voor Wiskunde en\nInformatica Amsterdam, The Netherlands.\nWood, D. E., Lu, J., & Langmead, B. (2019). Improved metagenomic analysis with Kraken 2.\nGenome Biology, 20(1), 257. https://doi.org/10.1186/s13059-019-1891-0",
+   "margin_text": ""
+  }
+ ]
+}

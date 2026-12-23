@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P334",
+ "doi": "10.21105/joss.04327",
+ "title": "NAIF PDS4 Bundler: A Python package to generate SPICE PDS4 archives",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.04327.pdf",
+ "pdf_sha256": "90498acc423912538c72f5a9b983d48115bea174102f2eb0f533425f3a32ff39",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 158,
+   "doc_offset": 158,
+   "heading_end": 165,
+   "bbox": [
+    166.9,
+    257.3,
+    228.2,
+    271.6
+   ],
+   "section_end": 2358
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2358,
+   "doc_offset": 2358,
+   "heading_end": 2375,
+   "bbox": [
+    166.9,
+    648.7,
+    289.7,
+    663.0
+   ],
+   "section_end": 3673
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 772,
+   "doc_offset": 3673,
+   "heading_end": 3691,
+   "bbox": [
+    166.9,
+    251.6,
+    279.2,
+    265.9
+   ],
+   "section_end": 4819
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1918,
+   "doc_offset": 4819,
+   "heading_end": 4835,
+   "bbox": [
+    166.9,
+    457.4,
+    291.7,
+    471.7
+   ],
+   "section_end": 5246
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2345,
+   "doc_offset": 5246,
+   "heading_end": 5256,
+   "bbox": [
+    166.9,
+    561.6,
+    237.6,
+    575.9
+   ],
+   "section_end": 7811
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2899,
+   "text": "NAIF PDS4 Bundler: A Python package to generate\nSPICE PDS4 archives\nMarc Costa Sitja 1\n\n1 Jet Propulsion Laboratory, California Institute of Technology, USA\n\nSummary\nnaif-pds4-bundler (NPB) is a Python package that enables SPICE kernels archive producers\nto become familiar with, design, and generate Planetary Data System (PDS) (Prockter et al.,\n2021) SPICE archives from end-to-end using the applicable PDS4 standards (NASA Planetary\nData System, 2021).\nA SPICE archive includes the complete set of SPICE data files (kernel files) for a given\nmission, which can be accessed using SPICE software. The SPICE data contain geometric\nand other ancillary information needed to recover the full value of science instrument data.\nIn particular, SPICE kernels provide spacecraft and planetary ephemerides, spacecraft and\ninstrument orientation, instrument mounting alignments, data specifying target body size,\nshape and orientation, and data needed for relevant time conversions. Data in SPICE kernel\nfiles must be accessed using the software called the SPICE Toolkit produced and distributed by\nthe Navigation and Ancillary Information Facility (NAIF) Node of the Planetary Data System\n(Acton, 1996; Acton et al., 2018).\nNPB is an open source software project led by the NAIF group at the Jet Propulsion Laboratory\n(JPL) with the support of the PDS Engineering Node (PDS-EN). NPB makes use of the\nSPICE Toolkit through the open source Python wrapper SpiceyPy (Annex et al., 2020). NPB\nis hosted at the NASA PDS GitHub repository and is easy to install since it is hosted in the\nPython Package Index and includes a number of ready-to-go examples that facilitate the task\nto set it up.\nNPB also includes documentation that describes the process to prepare SPICE archives and\ndescribes the NAIF approach to using PDS4 standards in great detail. Adhering to this\napproach is critical to the current and future use of archived SPICE data, especially to achieve\ninteroperability across national archives, and, to facilitate use of archived SPICE data in data\nsearch, retrieval and processing tools that are, or will be, part of archive systems.\nThe planetary data community and SPICE archive producers are encouraged to contribute to\nthe project following the NASA PDS Code of Conduct. The expected forum for discussions\nrelated to NPB is the OpenPlanetary community.\n\nStatement of need\nSPICE is widely used in the planetary data community and is the recommended ancillary data\nstandard by the International Planetary Data Alliance (IPDA). Most planetary science space\nmissions that use SPICE data normally intend to generate a PDS4 SPICE kernels archive; NPB\nis aimed to make things easier for those generating such archives.\nNPB is used in the day-to-day archiving activities of NAIF and is used to generate all the PDS4\narchives: Mars 2020 (Costa-Sitja, Semenov, et al., 2021), MAVEN (Semenov & Costa-Sitja,",
+   "margin_text": "DOI: 10.21105/joss.04327\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Monica Bobra\nReviewers:\n• @athulpg007\n• @SimonMolinsky\n\nSubmitted: 11 April 2022\nPublished: 07 July 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2901,
+   "char_end": 6194,
+   "text": "2021b), InSight (Semenov & Costa-Sitja, 2021a), OSIRIS-REx (Semenov & Costa-Sitja, 2021c),\nand LADEE (Costa-Sitja & Semenov, 2021).\nBoth the European Space Agency (ESA) SPICE Service (ESS) and the Japanese Space\nExploration Agency (JAXA) Data Archives and Transmission System (DARTS) have started\nusing it for their PDS4 SPICE Archives: ExoMars2016 (Costa-Sitja, Escalante, et al., 2021),\nBepiColombo (Escalante et al., 2021), Venus Climate Orbiter Akatsuki, and Hayabusa2.\nIn the future, in addition to supporting NASA’s, ESA’s and JAXA’s SPICE PDS4 archives, NPB\ncould also help the rising community of science small satellites and commercial science payloads\nthat could greatly benefit from such a package to reduce the effort spent on generating SPICE\nPDS4 archives.\n\nState of the field\nUnderstanding and generating the PDS4 artifacts required by PDS4 archives is a challenging\nendeavor. Because of this, PDS is making an effort to generate and gather training material\nand to provide a number of tools to assist archive producers. NPB is part of this effort and\nbenefits from NAIF’s terse usage of the PDS4 standards and enables archive producers to\ngenerate a PDS4 SPICE archive from end-to-end with minimal effort.\nDifferent nodes of the PDS offer a number of tools adequate for the data archived in their\nholdings. PDS-EN provides the Metadata Injector for PDS Labels (NASA Planetary Data\nSystem, 2010), a command-line interface for generating PDS4 Labels using a user provided\nPDS4 XML template and input (source) data products. The PDS Geosciences Node provides\nMakeLabels, a program that generates PDS4 labels using a label template and one or two\nExcel spreadsheets. The PDS Small Bodies Node (SBN) also provides a suite of tools to assist\nin label generation. In addition, SBN provides an end-to-end web-based tool to generate PDS4\narchives, but it only supports Images (FITS and 2-D arrays) and tables.\n\nAcknowledgements\nThe author would like to thank the NAIF group at JPL, especially Boris Semenov, the PDS-EN\nat JPL, and the colleagues of the ESA SPICE Service and the Planetary Science Archive at the\nEuropean Space and Astronomy Center. This project was carried out at the Jet Propulsion\nLaboratory, California Institute of Technology, under a contract with the National Aeronautics\nand Space Administration (80NM0018D0004).\n\nReferences\nActon, C. H. (1996). Ancillary data services of NASA’s Navigation and Ancillary Information Facility. Planetary and Space Science, 44(1), 65-70. https://doi.org/10.1016/0032-0633(95)\n00107-7\nActon, C. H., Bachman, N., Semenov, B. V., & Wright, E. (2018). A look towards the future\nin the handling of space science mission geometry. Planetary and Space Science, 150, 9-12.\nhttps://doi.org/10.1016/j.pss.2017.02.013\nAnnex, A. M., Pearson, B., Seignovert, B., Carcich, B. T., Eichhorn, H., Mapel, J. A.,\nForstner, J. L. F. von, McAuliffe, J., Rio, J. D. del, Berry, K. L., Aye, K.-M., Stefko,\nM., Val-Borro, M. de, Kulumani, S., & Murakami, S. (2020). SpiceyPy: a Pythonic\nWrapper for the SPICE Toolkit. Journal of Open Source Software, 5(46), 2050. https:\n//doi.org/10.21105/joss.02050\nCosta-Sitja, M., Escalante, A., & Valles, R. (2021).ExoMars 2016 SPICE Kernel Archive\nBundle . European Space Agency. https://doi.org/10.5270/esa-kfjsoi9",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6196,
+   "char_end": 7811,
+   "text": "Costa-Sitja, M., & Semenov, B. V. (2021).LADEE SPICE Kernel Archive Bundle . NASA\nPlanetary Data System. https://doi.org/10.17189/1522402\nCosta-Sitja, M., Semenov, B. V., & Barnes, M. J. (2021).Mars 2020 Perseverance Rover\nMission SPICE Kernel Archive Bundle . NASA Planetary Data System. https://doi.org/\n10.17189/1522854\nEscalante, A., Valles, R., & Costa-Sitja, M. (2021).BepiColombo SPICE Kernel Archive Bundle\n. European Space Agency. https://doi.org/10.5270/esa-m4c8r20\nNASA Planetary Data System. (2010). Metadata injector for PDS labels (Version 1.2.2)\n[Computer software]. https://doi.org/10.5281/zenodo.5756402\nNASA Planetary Data System. (2021). Planetary data system standards reference version\n1.17.0.\nProckter, L., Tiscareno, M. S., Grayzeck, E. J., Acton, C. H., Arvidson, R. E., Bauer, J.\nM., Beebe, R., Besse, S., Chanover, N., Crichton, D. J., Gaddis, L. R., Gordon, M. K.,\nHare, T. M., Baker, D. M. H., Hughes, J. S., Law, E. S., McAuley, M., McClanahan,\nT., Padams, J. H., … Walker, R. J. (2021). The Planetary Data System: A Vital\nComponent in NASA’s Science Exploration Program. Bulletin of the AAS, 53(4). https:\n//doi.org/10.3847/25c2cfeb.c3deebea\nSemenov, B. V., & Costa-Sitja, M. (2021a). InSight Mars Lander Mission SPICE Kernel\nArchive Bundle. NASA Planetary Data System. https://doi.org/10.17189/1520436\nSemenov, B. V., & Costa-Sitja, M. (2021b).MAVEN SPICE Kernel Archive Bundle . NASA\nPlanetary Data System. https://doi.org/10.17189/1520434\nSemenov, B. V., & Costa-Sitja, M. (2021c).OSIRIS-REx SPICE Kernel Archive Bundle . NASA\nPlanetary Data System. https://doi.org/10.17189/1520435",
+   "margin_text": ""
+  }
+ ]
+}

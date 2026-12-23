@@ -1,0 +1,210 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P466",
+ "doi": "10.21105/joss.05115",
+ "title": "The Generalized Green’s function Cluster Expansion: A Python package for simulating polarons",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.05115.pdf",
+ "pdf_sha256": "f5f3bd161da10812d14c688b66af68b93d3265fd2941bd970f6e77d474ad44de",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1035,
+   "doc_offset": 1035,
+   "heading_end": 1042,
+   "bbox": [
+    166.9,
+    365.2,
+    223.2,
+    379.1
+   ],
+   "section_end": 1778
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1778,
+   "doc_offset": 1778,
+   "heading_end": 1795,
+   "bbox": [
+    166.9,
+    505.1,
+    279.9,
+    519.0
+   ],
+   "section_end": 3194
+  },
+  {
+   "heading": "Software summary",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3194,
+   "heading_end": 3210,
+   "bbox": [
+    166.9,
+    102.0,
+    277.6,
+    115.9
+   ],
+   "section_end": 7380
+  },
+  {
+   "heading": "Models",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 9,
+   "doc_offset": 7380,
+   "heading_end": 7386,
+   "bbox": [
+    166.9,
+    128.9,
+    203.6,
+    140.5
+   ],
+   "section_end": 7952
+  },
+  {
+   "heading": "Systems",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 581,
+   "doc_offset": 7952,
+   "heading_end": 7959,
+   "bbox": [
+    166.9,
+    247.0,
+    208.0,
+    258.6
+   ],
+   "section_end": 9173
+  },
+  {
+   "heading": "Solvers",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1802,
+   "doc_offset": 9173,
+   "heading_end": 9180,
+   "bbox": [
+    166.9,
+    442.7,
+    202.4,
+    454.3
+   ],
+   "section_end": 10462
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 3091,
+   "doc_offset": 10462,
+   "heading_end": 10478,
+   "bbox": [
+    166.9,
+    665.8,
+    281.3,
+    679.7
+   ],
+   "section_end": 12656
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1730,
+   "doc_offset": 12656,
+   "heading_end": 12666,
+   "bbox": [
+    166.9,
+    365.5,
+    231.8,
+    379.4
+   ],
+   "section_end": 18757
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3192,
+   "text": "The Generalized Green’s function Cluster Expansion:\nA Python package for simulating polarons\n\nMatthew R. Carbone 1*¶, Stepan Fomichev 2,3*, Andrew J. Millis 4,5,\nMona Berciu 2,3, David R. Reichman 6, and John Sous 7,8¶\n\n1 Computational Science Initiative, Brookhaven National Laboratory, Upton, New York 11973, USA 2\nDepartment of Physics and Astronomy, University of British Columbia, Vancouver, British Columbia V6T\n1Z1, Canada 3 Stewart Blusson Quantum Matter Institute, University of British Columbia, Vancouver,\nBritish Columbia, V6T 1Z4 Canada 4 Department of Physics, Columbia University, New York, New York\n10027, USA 5 Center for Computational Quantum Physics, Flatiron Institute, New York, New York\n10010, USA 6 Department of Chemistry, Columbia University, New York, New York 10027, USA 7\nDepartment of Physics, Stanford University, Stanford, California 93405, USA 8 Geballe Laboratory for\nAdvanced Materials, Stanford University, Stanford, California 94305, USA ¶ Corresponding author *\nThese authors contributed equally.\n\nSummary\nWe present an efficient implementation of the Generalized Green’s function Cluster Expansion\n(GGCE), which is a new method for computing the ground-state properties and dynamics\nof polarons (single electrons coupled to lattice vibrations) in model electron-phonon systems.\nThe GGCE works at arbitrary temperature and is well suited for a variety of electron-phonon\ncouplings, including, but not limited to, site and bond Holstein and Peierls (Su-Schrieffer-\nHeeger) couplings, and couplings to multiple phonon modes with different energy scales and\ncoupling strengths. Quick calculations can be performed efficiently on a laptop using solvers\nfrom NumPy and SciPy, or in parallel at scale using the PETSc sparse linear solver engine.\n\nStatement of need\nThe electron-phonon problem is of both fundamental relevance and practical importance\nin materials science (Mahan, 2010; Peter & Cardona, 2010). Electron-phonon interactions\npromote a variety of states, low-temperature phases and high-temperature transport phenomena\nin quantum materials. For example, they are essential to the understanding of the behavior\nof solar cells (Schilcher et al., 2021) and semiconductors (Fratini et al., 2020). In the dilutecarrier-density limit, electron-phonon coupling gives rise to quasiparticles called polarons whose\nproperties encode the physics of materials in various temperature regimes.\nResearch on polarons has been divided into two thrusts: fundamental theoretical work focused\non qualitative physical aspects (Mahan, 2010) and applied research focused on obtaining\nquantitative properties relevant to specific materials (Giustino, 2017; Lee et al., 2018; Poncé\net al., 2016; Sio et al., 2019b, 2019a; Zhou et al., 2021; Zhou & Bernardi, 2016). This paper\npresents a new scientific software that aims to bridge this gap. It allows for the treatment\nof polaron statics and dynamics in models of electron-phonon coupling of almost arbitrary\nform provided that they are sufficiently short-ranged. It presents a self-contained first step in\nan ongoing effort to combine an ab initio understanding of materials and exact many-body\nanalysis of polaron states.",
+   "margin_text": "DOI: 10.21105/joss.05115\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Jarvist Moore Frost\nReviewers:\n• @Neutrino155\n• @st3r4g\n\nSubmitted: 21 October 2022\nPublished: 01 October 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3194,
+   "char_end": 7369,
+   "text": "Software summary\nThe GGCE method is a numerically exact extension of a family of variational approaches\nknown in the theoretical physics community as Momentum Average (MA) methods (Berciu,\n2006; Glen L. Goodvin et al., 2006). Details on the theoretical framework of GGCE can be\nfound in Carbone et al (Carbone, Reichman, et al., 2021; Carbone, Millis, et al., 2021). Our\ncode, named for the method, is a Python package meant to make implementing the GGCE\nframework as straightforward as possible. In addition, through only slight modifications to\nour standard API, the user can invoke powerful PETSc sparse solvers for massively parallel\ncomputations at scale (Balay et al., 1997, 2022a, 2022b; Zhang et al., 2022).\nA fundamental insight of the MA approximation is to utilize a variational space formed of\nclouds of spatially clustered phonon configurations with the electron allowed to be anywhere\nin the system. Through comparison with exact methods, this approximation was shown to\nyield quantitatively accurate results. In order to systematically converge MA to the limit\nof infinite Hilbert space dimension, the cloud size and total phonon number, which serve\nas control parameters, are taken to infinity (Glen L. Goodvin et al., 2006). This, however,\nrequires the derivation of a set of equations corresponding to a given cloud size for all cloud\nsizes smaller than a cutoff. This cutoff is then increased until convergence is achieved. The\never-increasing complexity of the structure of the system of equations at large cloud sizes\nmeans that this approach can very quickly become intractable to do by hand (Marchand et al.,\n2010; Sous et al., 2017, 2018), especially in the regime of small phonon energies where large\ncloud sizes are usually needed in order to converge to the numerically exact limit. Carbone et\nal proposed a generalized implementation of the MA method which automates the generation\nand solution of the systems of equations for arbitrary cloud sizes (Carbone, Reichman, et\nal., 2021). Benchmarks of GGCE on several model systems verified that convergence with\ncloud size is fast, rendering this an efficient and controlled numerically exact method even in\nchallenging parameter regimes.\nPrevious studies using GGCE focused on polarons at zero temperature. We also include a new\nfunctionality which allows the study of polarons at finite temperature. Here, we make use\nof the Thermofield Double formalism (Suzuki, 1985; Takahashi & Umezawa, 1996), which\nexactly maps any given model at finite temperature to one at zero temperature with couplings\nto real and fictitious phonons. This model can be solved naturally using the apparatus of the\nzero-temperature GGCE method. Benchmarks of this approach are ongoing, and preliminary\nresults suggest that the method may be competitive with state-of-the-art methods. A paper\nwith these results is currently in preparation.\nFormally, the GGCE functions as an on-the-fly generator of equations of motion for the\nsingle-particle Green’s function given a set of control parameters (cloud size, total phonon\nnumber, and their extensions to systems with multiple phonon modes) and input model\nparameters (energy scales, coupling strength, etc.). The generated system of equations is then\nsolved numerically in order to obtain the Green’s function of interest using a chosen solver.\nFurthermore, the equation of motion dictates how different Green’s functions or propagators\ncouple, and so one can use the solver to numerically obtain any one particular propagator or a\nset of them, which can be used to construct other quantities such as the optical conductivity\n(Glen L. Goodvin et al., 2011) or resonant inelastic X-ray scattering spectrum (Bieniasz et al.,\n2021).\nThe GGCE code consists of three components detailed in our documentation: models, systems\nand solvers.\n• Models completely describe the Hamiltonian system to solve, and the level of theory\n(specified by the control parameters) at which to solve it;\n• Systems construct all of the objects required to build the matrix to solve the system of\nequations;\n• Solvers utilize different back-ends to actually solve the constructed matrix in an efficient",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7371,
+   "char_end": 10924,
+   "text": "manner.\n\nModels\nThe choice of model completely defines the type of electron-phonon coupling used in the\nHamiltonian. Every model Hamiltonian implemented so far assumes a lattice with nearestneighbor hopping of electrons and Einstein (dispersionless) phonons. The user can set the\nelectron hopping, phonon frequency and type and strength of the electron-phonon coupling.\nCurrently, we have implemented the Holstein, site Peierls (site Su-Schrieffer-Heeger), bond\nPeierls (bond Su-Schrieffer-Heeger) and Edwards Fermion-boson models (as well as any arbitrary\ncombination of these).\n\nSystems\nThe Systems objects are a helpful intermediary for performing the sometimes expensive step of\nconstructing the Python objects required for building matrices of linear equations. Systems\nare instantiated from a Model. At creation, using the information in the Model about the\nelectron-phonon couplings, Systems automatically construct and store the equations-of-motion\nobject called the “basis”. The basis remains “un-evaluated”: it is passed into the Solver, where\nit can be used to obtain a matrix of equation coefficients at any values of momentum and\nfrequency. In this way, the basis is constructed only once, and then simply called repeatedly to\ndetermine the coefficients. Construction of the basis follows the scheme outlined in Carbone et\nal (Carbone, Reichman, et al., 2021). For relatively small clouds, the basis can be visualized\nfor sanity-checking the calculation, using a method that pretty-prints the equations’ structure.\nWhen provided a directory, the System will also automatically checkpoint the basis to disk\nusing pickle, allowing for a later restart of a failed computation or for restarting long jobs on\na cluster with time-limited jobs without the expensive re-computation of the basis.\n\nSolvers\nAt the heart of GGCE are the Solvers, which implement different approaches to solving the\nlinear systems of equations obtained by a System object. The simplest of these uses NumPy’s\ndense solver, which solves the equation-of-motion matrix using an efficient continued fraction\napproach (Glen L. Goodvin et al., 2006), or SciPy’s sparse solver. For truly large-scale\ncomputations with sizable phonon clouds and/or many different electron-phonon couplings\noperating simultaneously, GGCE interfaces with the powerful, massively parallel PETSc sparse\nsolver engine. All GGCE Solvers are MPI-enabled, and allow for a variety of parallelization\nschemes, all of which are detailed in our documentation. At the extreme, the PETSc interface\ncan parallelize calculations across momentum-frequency points and also parallelize the solving\nof a single large sparse matrix at each point, and thus allowing for straightforward use of all\navailable computational resources.\nThe Solver allows the user to quickly evaluate the Green’s function for a specified range of\nmomenta and frequencies. Like the System, it automatically checkpoints the solution (Green’s\nfunction value) at every momentum-frequency point using pickle, allowing for restart in case\nof failure or time limits on cluster jobs.\n\nAcknowledgements\nM. R. C. acknowledges the following support: This material is based upon work supported by\nthe U.S. Department of Energy, Office of Science, Office of Advanced Scientific Computing\nResearch, Department of Energy Computational Science Graduate Fellowship under Award\nNumber DE-FG02-97ER25308. This work also used theory and computational resources of the\nCenter for Functional Nanomaterials, which is a U.S. Department of Energy Office of Science",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10926,
+   "char_end": 14781,
+   "text": "User Facility, and the Scientific Data and Computing Center, a component of the Computational\nScience Initiative, at Brookhaven National Laboratory under Contract No. DE-SC0012704.\nS. F. and M. B. acknowledge support from the Natural Sciences and Engineering Research\nCouncil of Canada (NSERC) and the Stewart Blusson Quantum Matter Institute (SBQMI). A.\nJ. M., D. R. R. and J. S. acknowledge support from the National Science Foundation (NSF)\nMaterials Research Science and Engineering Centers (MRSEC) Program through Columbia\nUniversity in the Center for Precision Assembly of Superstratic and Superatomic Solids under\nGrant No. DMR-1420634. J. S. acknowledges support from the Gordon and Betty Moore\nFoundation’s EPiQS Initiative through Grant GBMF8686 at Stanford University. The Flatiron\nInstitute is a division of the Simons Foundation.\nDisclaimer: This report was prepared as an account of work sponsored by an agency of the\nUnited States Government. Neither the United States Government nor any agency thereof, nor\nany of their employees, makes any warranty, express or implied, or assumes any legal liability\nor responsibility for the accuracy, completeness, or usefulness of any information, apparatus,\nproduct, or process disclosed, or represents that its use would not infringe privately owned\nrights. Reference herein to any specific commercial product, process, or service by trade name,\ntrademark, manufacturer, or otherwise does not necessarily constitute or imply its endorsement,\nrecommendation, or favoring by the United States Government or any agency thereof. The\nviews and opinions of authors expressed herein do not necessarily state or reflect those of the\nUnited States Government or any agency thereof.\n\nReferences\nBalay, S., Abhyankar, S., Adams, M. F., Benson, S., Brown, J., Brune, P., Buschelman, K.,\nConstantinescu, E. M., Dalcin, L., Dener, A., Eijkhout, V., Faibussowitsch, J., Gropp, W.\nD., Hapla, V., Isaac, T., Jolivet, P., Karpeev, D., Kaushik, D., Knepley, M. G., … Zhang, J.\n(2022a). PETSc Web page. https://petsc.org/. https://petsc.org/\nBalay, S., Abhyankar, S., Adams, M. F., Benson, S., Brown, J., Brune, P., Buschelman, K.,\nConstantinescu, E., Dalcin, L., Dener, A., Eijkhout, V., Faibussowitsch, J., Gropp, W. D.,\nHapla, V., Isaac, T., Jolivet, P., Karpeev, D., Kaushik, D., Knepley, M. G., … Zhang, J.\n(2022b). PETSc/TAO users manual (ANL-21/39 - Revision 3.18). Argonne National\nLaboratory.\nBalay, S., Gropp, W. D., McInnes, L. C., & Smith, B. F. (1997). Efficient management of\nparallelism in object oriented numerical software libraries. In E. Arge, A. M. Bruaset, &\nH. P. Langtangen (Eds.), Modern software tools in scientific computing (pp. 163-202).\nBirkhäuser Press. https://doi.org/10.1007/978-1-4612-1986-6_8\nBerciu, M. (2006). Green’s function of a dressed particle. Physical Review Letters, 97, 036402.\nhttps://doi.org/10.1103/PhysRevLett.97.036402\nBieniasz, K., Johnston, S., & Berciu, M. (2021). Beyond the single-site approximation modeling\nof electron-phonon coupling effects on resonant inelastic X-ray scattering spectra. SciPost\nPhysics, 11, 062. https://doi.org/10.21468/SciPostPhys.11.3.062\nCarbone, M. R., Millis, A. J., Reichman, D. R., & Sous, J. (2021). Bond-peierls polaron:\nModerate mass enhancement and current-carrying ground state. Physical Review B,\n104(14), L140307. https://doi.org/10.1103/PhysRevB.104.L140307\nCarbone, M. R., Reichman, D. R., & Sous, J. (2021). Numerically exact generalized green’s\nfunction cluster expansions for electron-phonon problems. Physical Review B, 104(3),\n035106. https://doi.org/10.1103/PhysRevB.104.035106\nFratini, S., Nikolka, M., Salleo, A., Schweicher, G., & Sirringhaus, H. (2020). Charge transport\nin high-mobility conjugated polymers and molecular semiconductors. Nature Materials,\n19(5), 491-502. https://doi.org/10.1038/s41563-020-0647-2",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14783,
+   "char_end": 18173,
+   "text": "Giustino, F. (2017). Electron-phonon interactions from first principles. Reviews of Modern\nPhysics, 89(1), 015003. https://doi.org/10.1103/RevModPhys.89.015003\nGoodvin, Glen L., Berciu, M., & Sawatzky, G. A. (2006). Green’s function of the holstein\npolaron. Physical Review B, 74(24), 245104. https://doi.org/10.1103/PhysRevB.74.\n245104\nGoodvin, Glen L., Mishchenko, A. S., & Berciu, M. (2011). Optical conductivity of the holstein\npolaron. Physical Review Letters, 107, 076403. https://doi.org/10.1103/PhysRevLett.107.\n076403\nLee, N.-E., Zhou, J.-J., Agapito, L. A., & Bernardi, M. (2018). Charge transport in organic\nmolecular semiconductors from first principles: The bandlike hole mobility in a naphthalene\ncrystal. Physical Review B, 97(11), 115203. https://doi.org/10.1103/PhysRevB.97.115203\nMahan, G. D. (2010). Condensed matter in a nutshell. In Condensed matter in a nutshell.\nPrinceton University Press. https://doi.org/10.1515/9781400837021\nMarchand, D., De Filippis, G., Cataudella, V., Berciu, M., Nagaosa, N., Prokof’Ev, N.,\nMishchenko, A., & Stamp, P. (2010). Sharp transition for single polarons in the onedimensional su-schrieffer-heeger model. Physical Review Letters, 105(26), 266605. https:\n//doi.org/10.1103/PhysRevLett.105.266605\nPeter, Y., & Cardona, M. (2010). Fundamentals of semiconductors: Physics and materials\nproperties. Springer Science & Business Media. https://doi.org/10.1080/00107514.2012.\n661781\nPoncé, S., Margine, E. R., Verdi, C., & Giustino, F. (2016). EPW: Electron-phonon coupling,\ntransport and superconducting properties using maximally localized wannier functions.\nComputer Physics Communications, 209, 116-133. https://doi.org/10.1016/j.cpc.2016.07.\n028\nSchilcher, M. J., Robinson, P. J., Abramovitch, D. J., Tan, L. Z., Rappe, A. M., Reichman, D.\nR., & Egger, D. A. (2021). The significance of polarons and dynamic disorder in halide\nperovskites. ACS Energy Letters, 6(6), 2162-2173. https://doi.org/10.1021/acsenergylett.\n1c00506\nSio, W. H., Verdi, C., Poncé, S., & Giustino, F. (2019a). Ab initio theory of polarons:\nFormalism and applications. Physical Review B, 99(23), 235139. https://doi.org/10.1103/\nPhysRevB.99.235139\nSio, W. H., Verdi, C., Poncé, S., & Giustino, F. (2019b). Polarons from first principles,\nwithout supercells. Physical Review Letters, 122(24), 246403. https://doi.org/10.1103/\nPhysRevLett.122.246403\nSous, J., Chakraborty, M., Adolphs, C., Krems, R., & Berciu, M. (2017). Phonon-mediated\nrepulsion, sharp transitions and (quasi) self-trapping in the extended peierls-hubbard model.\nScientific Reports, 7(1), 1-7. https://doi.org/10.1038/s41598-017-01228-y\nSous, J., Chakraborty, M., Krems, R. V., & Berciu, M. (2018). Light bipolarons stabilized\nby peierls electron-phonon coupling. Physical Review Letters, 121(24), 247001. https:\n//doi.org/10.1103/PhysRevLett.121.247001\nSuzuki, M. (1985). Thermo field dynamics in equilibrium and non-equilibrium interacting\nquantum systems. Journal of the Physical Society of Japan, 54(12), 4483-4485. https:\n//doi.org/10.1143/JPSJ.54.4483\nTakahashi, Y., & Umezawa, H. (1996). Thermo field dynamics. International Journal of\nModern Physics B, 10(13n14), 1755-1805. https://doi.org/10.1142/S0217979296000817\nZhang, J., Brown, J., Balay, S., Faibussowitsch, J., Knepley, M., Marin, O., Mills, R. T.,\nMunson, T., Smith, B. F., & Zampini, S. (2022). The PetscSF scalable communication",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 18175,
+   "char_end": 18757,
+   "text": "layer. IEEE Transactions on Parallel and Distributed Systems, 33(4), 842-853. https:\n//doi.org/10.1109/TPDS.2021.3084070\nZhou, J.-J., & Bernardi, M. (2016). Ab initio electron mobility and polar phonon scattering in\nGaAs. Physical Review B, 94(20), 201201. https://doi.org/10.1103/PhysRevB.94.201201\nZhou, J.-J., Park, J., Lu, I.-T., Maliyov, I., Tong, X., & Bernardi, M. (2021). Perturbo: A\nsoftware package for ab initio electron-phonon interactions, charge transport and ultrafast\ndynamics. Computer Physics Communications, 264, 107970. https://doi.org/10.1016/j.\ncpc.2021.107970",
+   "margin_text": ""
+  }
+ ]
+}

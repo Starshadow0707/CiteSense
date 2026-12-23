@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P515",
+ "doi": "10.21105/joss.03039",
+ "title": "libecpint: A C++ library for the efficient evaluation of integrals over effective core potentials",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.03039.pdf",
+ "pdf_sha256": "323348f06ed621f6fdb3b64d8dcd48bc06dfd5adf3000e7573e2d1851689391c",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 209,
+   "doc_offset": 209,
+   "heading_end": 216,
+   "bbox": [
+    166.9,
+    258.8,
+    228.2,
+    273.1
+   ],
+   "section_end": 2077
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2077,
+   "doc_offset": 2077,
+   "heading_end": 2094,
+   "bbox": [
+    166.9,
+    572.5,
+    289.7,
+    586.9
+   ],
+   "section_end": 3868
+  },
+  {
+   "heading": "Functionalities",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 688,
+   "doc_offset": 3868,
+   "heading_end": 3883,
+   "bbox": [
+    166.9,
+    220.2,
+    261.4,
+    234.6
+   ],
+   "section_end": 5663
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2483,
+   "doc_offset": 5663,
+   "heading_end": 5679,
+   "bbox": [
+    166.9,
+    657.0,
+    291.7,
+    671.4
+   ],
+   "section_end": 5935
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5935,
+   "heading_end": 5945,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 9403
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3178,
+   "text": "libecpint: A C++ library for the efficient evaluation of\nintegrals over effective core potentials\n\nRobert A. Shaw1 and J. Grant Hill1\n\n1 Department of Chemistry, University of Sheffield, Sheffield S3 7HF, UK\n\nSummary\n\nEffective core potentials (ECPs) are widely-used in computational chemistry both to reduce\nthe computational cost of calculations,(M. Dolg, 2000) and include relevant physics that\nwould not otherwise be present (M. Dolg, 2002). In particular, for heavy main-group atoms\n(Wadt & Hay, 1985) and transition metals (Hay & Wadt, 1985), the number of core electrons\ngreatly outnumbers the number of valence electrons. It is generally considered that these will\nnot play a significant role in chemical reactivity, and thus can be frozen. Moreover, these\nelectrons show significant relativistic character (M. Dolg, 2002; M. Dolg & Cao, 2012). Both\nof these issues can be resolved with the introduction of an effective core, represented as a\nfixed electronic potential. This potential is typically represented as a linear combination of\ngaussians of varying angular momenta (M. Dolg, 2000).\nThe introduction of an ECP results in an additional term in the core Hamiltonian, over which\nnew electronic integrals must be computed. These three-center integrals are far from trivial,\nand they cannot in general be treated the same way as other electronic integrals (Flores-\nMoreno et al., 2006; McMurchie & Davidson, 1981). Several widely used computational\nchemistry codes lack the ability to calculate these integrals due to the difficulty involved in\ntheir computation. The present library, libecpint, provides an open-source solution to this.\nIt is a standalone library written in modern C++ capable of the highly efficient computation of\nintegrals over ECPs with gaussian orbitals of arbitrary angular momentum, along with their first\nand second geometric derivatives. The methods implemented are based on novel algorithms\nthat use automatic code generation and symbolic simplification of recursive expressions, along\nwith highly optimised Gauss-Chebyshev quadrature.\n\nStatement of need\n\nEffective core potentials are an essential part of modern computational chemistry. However,\nexisting implementations are typically unavailable or inaccessible for free use by the open source\ncommunity. Commonly used proprietary software, such as Gaussian (Frisch et al., 2016) or\nMolpro (Werner et al., 2019), do not make details of their implementations available, while the\nfew open-source computational chemistry packages either do not include ECP functionality\nor use outdated implementations that would not be compatible with modern codebases. A\nnotable example of this is the widely-used Psi4 package (Smith et al., 2020), in which a\nrudimentary version of libecpint was originally implemented. Prior to this, the inclusion of\nECPs was one of the most requested features by the user base.\nAdditionally, there has been a recent renaissance in the development of efficient algorithms for\nevaluating ECP integrals. In particular, multiple research groups have outlined new approaches\nto prescreening integrals,(McKenzie et al., 2018; Shaw & Hill, 2017; Song et al., 2015) greatly",
+   "margin_text": "DOI: 10.21105/joss.03039\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Jack Poulson\nReviewers:\n• @felipeZ\n• @lorenzo-rovigatti\n\nSubmitted: 02 February 2021\nPublished: 15 April 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3180,
+   "char_end": 5933,
+   "text": "reducing the computational expense. The libecpint library implements many of these new\nalgorithms, combining the recursive methods and fine-grained screening of Shaw et al. (Shaw\n& Hill, 2017) with the higher-level screening of other recent work (McKenzie et al., 2018;\nSong et al., 2015). The only known implementations of the latter papers are otherwise only\navailable in proprietary software. Therefore libecpint represents a necessary contribution to\nthe wider open-source computational chemistry community. It has already been adopted by\nmultiple packages, including Entos QCore and Serenity (Barton et al., 2020), and will be part\nof a future release of Psi4 (Smith et al., 2020).\n\nFunctionalities\n\nThe core functionality of libecpint is the evaluation of both type 1 and type 2 integrals over\nECP integrals parametrised in terms of contracted sets of primitive gaussians, as described in\nShaw et al. (Shaw & Hill, 2017). The component parts divide into the following functionalities:\n\n• a built-in library of parametrised ECPs, with generic containers for Gaussian-type ECPs;\n• a highly-optimised Bessel function evaluation routine;\n• screening of ECP integrals over shell pairs of orbital basis functions (McKenzie et al.,\n2018; Song et al., 2015), across all ECPs in a system;\n• fine-grained screening of the individual type 2 integrals over primitive gaussians; (Shaw\n& Hill, 2017)\n• recursive, automatically-generated radial integral code; (Shaw & Hill, 2017)\n• adaptive quadrature for integrals not covered by the recursive routines; (Flores-Moreno\net al., 2006)\n• first- and second-order geometric derivatives of ECP integrals over shell pairs of gaussians.\n\nThese features can be accessed via two levels of API:\n\n• a high-level interface, where the user provides a molecular geometry and basis set, then\ncalls routines that return the full tensor of integrals (or integral derivatives) across all\nshell pairs;\n• a low-level interface, where the user provides parameters and deals with the primitive\nintegrals directly.\n\nThis allows a great deal of flexibility for different use cases, potentially allowing for users to\nfurther develop or adapt the routines themselves.\nAll primitive integral routines have been designed to be thread safe, allowing users to readily\nparallelise their calculations. In addition, there is a built in testing and benchmarking suite,\nallowing for efficiency comparisons both with other codes, and when testing new algorithmic\ndevelopments.\n\nAcknowledgements\n\nThank you to Moritz Bensberg, Peter Bygraves, Thomas Dresselhaus, Christopher Junghans,\nPeter Kraus, Jan Unsleber, and Jens Wehner, for finding bugs and suggesting improvements\nto the initial release of libecpint, and often providing helpful solutions.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5935,
+   "char_end": 9403,
+   "text": "References\n\nBarton, D., Bensberg, M., Böckers, M., Dresselhaus, T., Eschenbach, P., Hellmann, L., Klahr,\nK., Massolle, A., Niemeyer, N., Schnieders, D., Tölle, J., Unsleber, J. P., & Neugebauer, J.\n(2020). Qcserenity/serenity: Release 1.3.1 (Version 1.3.1) [Computer software]. Zenodo.\nhttps://doi.org/10.5281/zenodo.4059510\nDolg, M. (2000). Effective Core Potentials. In J. Grotendorst (Ed.), Modern Methods and\nAlgorithms in Quantum Chemistry (Second, Vol. 3, pp. 507-540). John von Neumann\nInstitute for Computing. ISBN: 3-00-005834-6\nDolg, M. (2002). Chapter 14 Relativistic effective core potentials. In Theoretical and\nComputational Chemistry (Vol. 11, pp. 793-862). Elsevier. https://doi.org/10.1016/\nS1380-7323(02)80040-1\nDolg, M., & Cao, X. (2012). Relativistic Pseudopotentials: Their Development and Scope of\nApplications. Chemical Reviews, 112(1), 403-480. https://doi.org/10.1021/cr2001383\nFlores-Moreno, R., Alvarez-Mendez, R. J., Vela, A., & Köster, A. M. (2006). Half-numerical\nevaluation of pseudopotential integrals. Journal of Computational Chemistry, 27(9),\n1009-1019. https://doi.org/10.1002/jcc.20410\nFrisch, M. J., Trucks, G. W., Schlegel, H. B., Scuseria, G. E., Robb, M. A., Cheeseman, J. R.,\nScalmani, G., Barone, V., Petersson, G. A., Nakatsuji, H., Li, X., Caricato, M., Marenich,\nA. V., Bloino, J., Janesko, B. G., Gomperts, R., Mennucci, B., Hratchian, H. P., Ortiz, J.\nV., … Fox, D. J. (2016). Gaussian 16 Revision C.01.\nHay, P. J., & Wadt, W. R. (1985). Ab initio effective core potentials for molecular calculations.\nPotentials for the transition metal atoms Sc to Hg. The Journal of Chemical Physics,\n82(1), 270-283. https://doi.org/10.1063/1.448799\nMcKenzie, S. C., Epifanovsky, E., Barca, G. M. J., Gilbert, A. T. B., & Gill, P. M. W. (2018).\nEfficient Method for Calculating Effective Core Potential Integrals. The Journal of Physical\nChemistry A, 122(11), 3066-3075. https://doi.org/10.1021/acs.jpca.7b12679\nMcMurchie, L. E., & Davidson, E. R. (1981). Calculation of integrals over ab initio pseudopotentials. Journal of Computational Physics, 44(2), 289-301. https://doi.org/10.\n1016/0021-9991(81)90053-X\nShaw, R. A., & Hill, J. G. (2017). Prescreening and efficiency in the evaluation of integrals\nover ab initio effective core potentials. The Journal of Chemical Physics, 147(7), 074108.\nhttps://doi.org/10.1063/1.4986887\nSmith, D. G. A., Burns, L. A., Simmonett, A. C., Parrish, R. M., Schieber, M. C., Galvelis, R.,\nKraus, P., Kruse, H., Di Remigio, R., Alenaizan, A., James, A. M., Lehtola, S., Misiewicz,\nJ. P., Scheurer, M., Shaw, R. A., Schriber, J. B., Xie, Y., Glick, Z. L., Sirianni, D. A.,\n… Sherrill, C. D. (2020). Psi4 1.4: Open-source software for high-throughput quantum\nchemistry. The Journal of Chemical Physics, 152(18), 184108. https://doi.org/10.1063/\n5.0006002\nSong, C., Wang, L.-P., Sachse, T., Preiß, J., Presselt, M., & Martínez, T. J. (2015). Efficient\nimplementation of effective core potential integrals and gradients on graphical processing\nunits. The Journal of Chemical Physics, 143(1), 014114. https://doi.org/10.1063/1.\n4922844\nWadt, W. R., & Hay, P. J. (1985). Ab initio effective core potentials for molecular calculations.\nPotentials for main group elements Na to Bi. The Journal of Chemical Physics, 82(1),\n284-298. https://doi.org/10.1063/1.448800\nWerner, H.-J., Knowles, P. J., Knizia, G., Manby, F. R., Schütz, M., & others. (2019).\nMOLPRO, version 2019.2, a package of ab initio programs.",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P571",
+ "doi": "10.21105/joss.03634",
+ "title": "latentcor: An R Package for estimating latent correlations from mixed data types",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.03634.pdf",
+ "pdf_sha256": "2f6a679afe429df9ddb7c3fb6d3f6f6fff8a732a62c478cb9efb6ebeb72df93a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 407,
+   "doc_offset": 407,
+   "heading_end": 414,
+   "bbox": [
+    166.9,
+    277.9,
+    228.2,
+    292.2
+   ],
+   "section_end": 1607
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1607,
+   "doc_offset": 1607,
+   "heading_end": 1624,
+   "bbox": [
+    166.9,
+    489.1,
+    289.7,
+    503.4
+   ],
+   "section_end": 3777
+  },
+  {
+   "heading": "Estimation of latent correlations",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 335,
+   "doc_offset": 3777,
+   "heading_end": 3810,
+   "bbox": [
+    166.9,
+    172.4,
+    378.8,
+    186.8
+   ],
+   "section_end": 3812
+  },
+  {
+   "heading": "The general estimation workflow",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 370,
+   "doc_offset": 3812,
+   "heading_end": 3843,
+   "bbox": [
+    166.9,
+    206.3,
+    345.4,
+    218.3
+   ],
+   "section_end": 4692
+  },
+  {
+   "heading": "Efficient inversion of the bridge function",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1250,
+   "doc_offset": 4692,
+   "heading_end": 4734,
+   "bbox": [
+    166.9,
+    539.3,
+    387.3,
+    551.3
+   ],
+   "section_end": 6341
+  },
+  {
+   "heading": "Illustrative examples",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 305,
+   "doc_offset": 6341,
+   "heading_end": 6362,
+   "bbox": [
+    166.9,
+    278.5,
+    278.3,
+    290.5
+   ],
+   "section_end": 10113
+  },
+  {
+   "heading": "Basic Usage and Availability",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 10113,
+   "heading_end": 10141,
+   "bbox": [
+    166.9,
+    100.2,
+    352.1,
+    114.5
+   ],
+   "section_end": 10380
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 267,
+   "doc_offset": 10380,
+   "heading_end": 10395,
+   "bbox": [
+    166.9,
+    192.3,
+    284.4,
+    206.7
+   ],
+   "section_end": 10486
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 373,
+   "doc_offset": 10486,
+   "heading_end": 10496,
+   "bbox": [
+    166.9,
+    260.5,
+    237.6,
+    274.9
+   ],
+   "section_end": 12479
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 3440,
+   "text": "latentcor: An R Package for estimating latent\ncorrelations from mixed data types\nMingze Huang1, 2, Christian L. Müller3, 4, 5, and Irina Gaynanova1\n\n1 Department of Statistics, Texas A&M University, College Station, TX 2 Department of\nEconomics, Texas A&M University, College Station, TX 3 Ludwig-Maximilians-Universität\nMünchen, Germany 4 Helmholtz Zentrum München, Germany 5 Flatiron Institute, New York\n\nSummary\n\nWe present latentcor, an R package for correlation estimation from data with mixed variable\ntypes. Mixed variables types, including continuous, binary, ordinal, zero-inflated, or truncated\ndata are routinely collected in many areas of science. Accurate estimation of correlations\namong such variables is often the first critical step in statistical analysis workflows. Pearson\ncorrelation as the default choice is not well suited for mixed data types as the underlying\nnormality assumption is violated. The concept of semi-parametric latent Gaussian copula\nmodels, on the other hand, provides a unifying way to estimate correlations between mixed\ndata types. The R package latentcor comprises a comprehensive list of these models,\nenabling the estimation of correlations between any of continuous/binary/ternary/zero-inflated\n(truncated) variable types. The underlying implementation takes advantage of a fast multilinear interpolation scheme with an efficient choice of interpolation grid points, thus giving\nthe package a small memory footprint without compromising estimation accuracy. This makes\nlatent correlation estimation readily available for modern high-throughput data analysis.\n\nStatement of need\n\nNo R software package is currently available that allows accurate and fast correlation estimation from mixed variable data in a unifying manner. The popular cor function within\nR package stats (Team & others, 2013), for instance, allows to compute Pearson’s correlation, Kendall’s τ and Spearman’s ρ, and a faster algorithm for calculating Kendall’s τ\nis implemented in the R package pcaPP (Croux et al., 2013). Pearson’s correlation is not\nappropriate for skewed or ordinal data, and its use leads to invalid inference in those cases.\nWhile the rank-based Kendall’s τ and Spearman’s ρ are more robust measures of association,\nthey cannot directly be used as subsitutes for statistical methods that require Pearson correlation as input (a prominent example is, e.g., graphical model estimation (Xue & Zou, 2012;\nYoon et al., 2019)). The R package polycor (Fox, 2019) is designed for ordinal data and\nallows to computes polychoric (ordinal/ordinal) and polyserial (ordinal/continuous) correlations based on the latent Gaussian model. However, the package does not have functionality\nfor zero-inflated data, nor can it handle skewed continuous measurements as it does not allow for copula transformation. The R package correlation (Makowski et al., 2020) in the\neasystats collection provides 16 different correlation measures, including polychoric and polyserial correlations. However, functionality for correlation estimation from zero-inflated data is\nlacking. The R package mixedCCA (Yoon et al., 2020) is based on the latent Gaussian copula\nmodel and can compute latent correlations between continuous/binary/zero-inflated variable\ntypes as an intermediate step for canonical correlation analysis. However, mixedCCA does not\nallow for ordinal data types. The R package latentcor, introduced here, thus represents",
+   "margin_text": "DOI: 10.21105/joss.03634\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Chris Vernon\nReviewers:\n• @corybrunson\n• @rmflight\n\nSubmitted: 11 August 2021\nPublished: 21 September 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3442,
+   "char_end": 6034,
+   "text": "the first stand-alone R package for computation of latent correlation that takes into account\nall variable types (continuous/binary/ordinal/zero-inflated), comes with an optimized memory footprint, and is computationally efficient, essentially making latent correlation estimation\nalmost as fast as rank-based correlation estimation.\n\nEstimation of latent correlations\n\nThe general estimation workflow\n\nThe estimation of latent correlations consists of three steps:\n\n• computing Kendall’s τ between each pair of variables,\n• choosing the bridge function F(·) based on the types of variable pairs; the bridge function\nconnects the Kendall’s τ computed from the data, τb, to the true underlying correlation\nρ via moment equation E(τb) = F(ρ);\n• estimating latent correlation by calculating F−1(τb).\n\nWe summarize the references for the explicit form of F(·) for each variable combination as\nimplemented in latentcor below.\n\nzero-inflated\nType\ncontinuous\nbinary\nternary\n(truncated)\ncontinuous\nLiu et al. (2009)\n-\n-\n-\nbinary\nFan et al. (2017)\nFan et al.\n-\n-\n(2017)\nternary\nQuan et al. (2018)\nQuan et al.\nQuan et al. (2018)\n-\n(2018)\nzero-inflated\nYoon et al. (2020)\nYoon et al.\nSee latentcor\nYoon et al.\n(truncated)\n(2020)\nvignette for derivation\n(2020)\n\nEfficient inversion of the bridge function\n\nIn latentcor, the inversion of the bridge function F(·) can be computed in two ways. The\noriginal approach (method = \"original\") relies on numerical inversion for each pair of\nvariables based on uni-root optimization (Yoon et al., 2020). Since each pair of variables\nrequires a separate optimization run, the original approach is computationally expensive when\nthe number of variables is large. The second approach to invert F(·) is through fast multilinear interpolation of pre-calculated F−1 values at specific sets of interpolation grid points\n(method = \"approx\"). This construction has been proposed in (Yoon et al., 2021) and is\navailable for continuous/binary/truncated pairs in the current version of mixedCCA. However,\nthat implementation lacks the ternary variable case and relies on an interpolation grid with\na large memory footprint. latentcor includes the ternary case and provides an optimized\ninterpolation grid by redefining the bridge functions on a rescaled version of Kendall’s τ. Here,\nthe scaling adapts to the smoothness of the underlying type of variables by simultaneously\ncontrolling the approximation error at the same or lower level. As a result, latentcor\nhas significantly smaller memory footprint (see Table below) and smaller approximation error\ncompared to mixedCCA.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6036,
+   "char_end": 8233,
+   "text": "Memory footprints (in KB):\n\ncase\nmixedCCA\nlatentcor\nbinary/continuous\n10.08\n4.22\nbinary/binary\n303.04\n69.1\ntruncated/continuous\n20.99\n6.16\ntruncated/binary\n907.95\n92.25\ntruncated/truncated\n687.68\n84.33\nternary/continuous\n-\n125.83\nternary/binary\n-\n728.3\nternary/truncated\n-\n860.9\nternary/ternary\n-\n950.61\n\nIllustrative examples\n\nTo illustrate the excellent performance of latent correlation estimation on mixed data, we consider the simple example of estimating correlations between continuous and ternary variables.\nFirst, we use latentcor to generate synthetic data with two variables of sample size 500,\nand true latent correlation value of 0.5. We then estimate the correlation using the original\nmethod, the approximation method (default), and standard Pearson correlation.\n\nlibrary(latentcor)\n\n# The first variable is ternary\n# The second variable is continuous.\n# No copula transformation is applied.\nset.seed(2346)\nX = gen_data(n = 500, types = c(\"ter\", \"con\"), rhos = 0.5)$X\n# Estimate correlations\nlatentcor(X = X, types = c(\"ter\", \"con\"), method = \"original\")$R\nlatentcor(X = X, types = c(\"ter\", \"con\"))$R\ncor(X)\n\nThe original method estimates the latent correlation to be equal to 0.4766 (and the approximation method is very close with the value 0.4762). By contrast, applying Pearson correlation\ngives an estimate of 0.4224, which is further from the true value 0.5.\nTo illustrate the bias induced by Pearson correlation estimation, we consider the truncated/continuous case for different values of the true correlation. Figure 1A displays the\nvalues obtained by using standard Pearson correlation, revealing a significant estimation bias\nwith respect to the true correlations. Figure 1B displays the estimated latent correlations\nusing the original approach versus the true values of the underlying ternary/continuous\ncorrelations. The alignment of points around y = x line confirms that the estimation\nis empirically unbiased. Figure 1C displays the estimated latent correlations using the\napproximation approach (method = \"approx\") versus true values of underlying latent\ncorrelation. The results are almost indistinguishable from Figure 1B at a fraction of the\ncomputational cost.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8235,
+   "char_end": 10111,
+   "text": "A\nB\nC\n\nTernary vs. continuous\nTernary vs. continuous\nTernary vs. continuous\n\n1.0\n1.0\n1.0\n\n0.5\n0.5\n0.5\n\n0.0\n0.0\n0.0\n\n−0.5\n−0.5\n−0.5\n\n−1.0\n−1.0\n−1.0\n\n−1.0\n−0.5\n0.0\n0.5\n1.0\n−1.0\n−0.5\n0.0\n0.5\n1.0\n−1.0\n−0.5\n0.0\n0.5\n1.0\nTrue latent correlation\nTrue latent correlation\nTrue latent correlation\n\nFigure 1: Scatter plots of estimated Pearson correlation (panel A) and latent correlations (original\nin panel B, approx in panel C) vs. ground truth correlations\n\nThe script to reproduce the displayed results is available at latentcor_evaluation.\nWe next illustrate an application of latentcor to the mtcars dataset, available in standard\nR. The mtcars dataset comprises eleven variables of continuous, binary, and ternary data\ntype. The function get_types can be used to automatically extract these types from the\ndata. After the types are determined, the correlation matrix can be estimated using either the\noriginal method or the approximation method.\n\nlibrary(latentcor)\nX = mtcars\n# Extract variable types\ntype = get_types(X)\n# Estimate correlations\nlatentcor(mtcars, types = types, method = \"original\")$R\nlatentcor(mtcars, types = types)$R\n\nFigure 2 shows the 11 × 11 matrices with latent correlation estimates (with default approx\nmethod, left panel), Pearson correlation estimates (middle panel), and their difference in\nestimation (right panel). Even on this small dataset, we observe absolute differences exceeding\n0:2.\n\nFigure 2: Heatmap of latent correlations (approx, left panel), Pearson correlation (middle panel),\nand difference between the two estimators (latent correlation - Pearson correlation) on the mtcars\ndataset\n\nThe script to reproduce Figure 2 is available here. We also provide interactive heatmaps\nfor estimated latent correlations, Pearson correlations, and their differences (estimated latent\ncorrelations minus Pearson correlations) for the mtcars data set.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10113,
+   "char_end": 12479,
+   "text": "Basic Usage and Availability\n\nThe R package latentcor is available on Github. A getting started vignette with basic\nexamples is available here. A vignette with mathematical background of estimation process\nas well as effect of optional parameters is available here.\n\nAcknowledgments\n\nWe thank Dr. Grace Yoon for providing implementation details of the mixedCCA R package.\n\nReferences\n\nCroux, C., Filzmoser, P., & Fritz, H. (2013). Robust sparse principal component analysis.\nTechnometrics, 55(2), 202-214. https://doi.org/10.1080/00401706.2012.727746\nFan, J., Liu, H., Ning, Y., & Zou, H. (2017). High dimensional semiparametric latent graphical\nmodel for mixed data. Journal of the Royal Statistical Society. Series B: Statistical\nMethodology, 79(2), 405-421. https://doi.org/10.1111/rssb.12168\nFox, J. (2019). Polycor: Polychoric and polyserial correlations. https://CRAN.R-project.org/\npackage=polycor\nLiu, H., Lafferty, J., & Wasserman, L. (2009). The nonparanormal: Semiparametric estimation\nof high dimensional undirected graphs. Journal of Machine Learning Research, 10(10).\nMakowski, D., Ben-Shachar, M. S., Patil, I., & Lüdecke, D. (2020). Methods and algorithms\nfor correlation analysis in r. Journal of Open Source Software, 5(51), 2306. https://doi.\norg/10.21105/joss.02306\nQuan, X., Booth, J. G., & Wells, M. T. (2018). Rank-based approach for estimating correlations in mixed ordinal data. arXiv Preprint arXiv:1809.06255.\nTeam, R. C., & others. (2013). R: A language and environment for statistical computing.\nXue, L., & Zou, H. (2012). Regularized rank-based estimation of high-dimensional nonparanormal graphical models. The Annals of Statistics, 40(5), 2541-2571. https://doi.org/\n10.1214/12-aos1041\nYoon, G., Carroll, R. J., & Gaynanova, I. (2020). Sparse semiparametric canonical correlation\nanalysis for data of mixed types. Biometrika, 107(3), 609-625. https://doi.org/10.1093/\nbiomet/asaa007\nYoon, G., Gaynanova, I., & Müller, C. L. (2019). Microbial networks in SPRING-semi-parametric rank-based correlation and partial correlation estimation for quantitative microbiome data. Frontiers in Genetics, 10, 516. https://doi.org/10.3389/fgene.2019.00516\nYoon, G., Müller, C. L., & Gaynanova, I. (2021). Fast computation of latent correlations. Journal of Computational and Graphical Statistics, 1-8. https://doi.org/10.1080/\n10618600.2021.1882468",
+   "margin_text": ""
+  }
+ ]
+}

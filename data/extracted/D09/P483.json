@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P483",
+ "doi": "10.21105/jose.00045",
+ "title": "Aero Python: classical aerodynamics of potential flow using Python",
+ "pdf_file": "data/pdfs/D09/10.21105.jose.00045.pdf",
+ "pdf_sha256": "defd900b607e3d7f79c9d70b685ab5098f34991da1df9727cb8595aa6f7ed916",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 163,
+   "doc_offset": 163,
+   "heading_end": 170,
+   "bbox": [
+    166.9,
+    266.1,
+    228.2,
+    280.4
+   ],
+   "section_end": 3480
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 832,
+   "doc_offset": 3480,
+   "heading_end": 3497,
+   "bbox": [
+    166.9,
+    295.9,
+    289.7,
+    310.3
+   ],
+   "section_end": 5656
+  },
+  {
+   "heading": "Pedagogy and instructional design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3008,
+   "doc_offset": 5656,
+   "heading_end": 5689,
+   "bbox": [
+    166.9,
+    675.0,
+    391.3,
+    689.3
+   ],
+   "section_end": 6903
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 869,
+   "doc_offset": 6903,
+   "heading_end": 6913,
+   "bbox": [
+    166.9,
+    244.2,
+    237.6,
+    258.5
+   ],
+   "section_end": 8189
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2646,
+   "text": "Aero Python: classical aerodynamics of potential flow\nusing Python\nLorena A. Barba1 and Olivier Mesnard1\n\n1 The George Washington University (Washington DC, USA)\n\nSummary\n\nThe AeroPython set of lessons present a computational approach to an engineering\ncourse in classical aerodynamics. The audience of such a course would be advanced undergraduate students in mechanical or aerospace engineering (or master’s students), with\na fluid mechanics pre-requisite. Classical aerodynamics is a broad theoretical subjectthis learning module focuses on one topic: the use of potential flow for aerodynamic\nanalysis, via the panel method.\nThe series of lessons is the core of a university course (Aerodynamics-Hydrodynamics,\nMAE-6226) by Prof. Lorena A. Barba at the George Washington University. The first\nversion ran in Spring 2014 and these Jupyter Notebooks were prepared for that class, with\nOlivier Mesnard. In Spring 2015, we revised and extended the collection, adding student\nassignments to strengthen the learning experience. With added discussions of theoretical\ntopics, assigned readings, and assignments, the modules can span a full-semester course.\nAeroPython is a collection of Jupyter notebooks: one “lesson zero” introduction to\nPython and NumPy arrays; 11 lessons in potential flow using Python; three student\nassignments involving a coding mini-project; and one extra notebook with an exercise\nderiving the panel-method equations.\nThe list of lessons is:\n\n• Python crash course: quick introduction to Python, NumPy arrays and plotting\nwith Matplotlib.\n• Source & sink: introduction to potential-flow theory; computing and plotting a\nsource-sink pair.\n• Source & sink in a freestream: adds a freestream to a source to get a Rankine halfbody; then adds a freestream to a source-sink pair to get a Rankine oval; introduces\nPython functions.\n• Doublet: develops a doublet singularity from a source-sink pair, at the limit of zero\ndistance; adds a freestream to get flow around a cylinder.\n• Assignment 1: source distribution on an airfoil.\n• Vortex: a potential vortex, a vortex and sink; idea of irrotational flow.\n• Infinite row of vortices: superposition of many vortices to represent a vortex sheet.\n• Lift on a cylinder: superposition of a doublet, a freestream, and a vortex; computing\nlift and drag.\n• Assignment 2: the Joukowski transformation.\n• Method of images: source near a plane wall; vortex near a wall; vortex pair near a\nwall; doublet near a wall parallel to a uniform flow. Introduces Python classes.\n• Source sheet: a finite row of sources, then an infinite row of sources along one line.\nIntroduces SciPy for integration.",
+   "margin_text": "DOI: 10.21105/jose.00045\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 29 January 2019\nPublished: 17 May 2019\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2648,
+   "char_end": 6032,
+   "text": "• Flow over a cylinder with source panels: calculates the source-strength distribution\nthat can produce potential flow around a circular cylinder.\n• Source panel method: solves for the source-sheet strengths to get flow around a\nNACA0012 airfoil.\n• Vortex-source panel method: start with the source panel method of the previous\nlesson, and add circulation to get a lift force. Introduces the idea of the Kutta\ncondition.\n• Exercise: Derivation of the vortex-source panel method.\n• Assignment 3: 2D multi-component airfoil.\n\nThe design of the lessons follows the pattern of the CFD Python collection (Barba &\nForsyth, 2018), with step-by-step, incrementally worked-out examples, leading to a more\ncomplex computational solution. In this case, the final product is a panel-method solution\nof potential flow around a lifting airfoil.\n\nStatement of need\n\nClassical aerodynamics based on potential theory can be an arid subject when presented in\nthe traditional “pen-and-paper” approach. It is a fact that the mathematical framework\nof potential flow was the only tractable way to apply theoretical calculations in aeronautics through all the early years of aviation, including the development of commercial\naircraft into the 1980s and later. Yet, the only way to exercise the power of potential-flow\naerodynamics is through numerical computation. Without computing, the student can\nexplore only the simplest fundamental solutions of the potential equation: point sinks\nand sources, point vortex, doublet, uniform flow.\nThe essential tool for applying this theoretical framework to aerodynamics is the panel\nmethod, which obtains the strength of a distribution of singularities on a body that makes\nthe body a closed streamline. The addition of vortex singularities to satisfy a Kutta\ncondition allows treating lifting bodies (like airfoils). The AeroPython series begins with\nsimple point-singularity solutions of the potential equation, and applies the principle of\nsuperposition to show how to obtain streamline patterns corresponding to flow around\nobjects. Around the half-way point, the module presents the learner with the fundamental\nrelationship between circulation (via a point vortex) and the production of a lift force.\nUsing a distribution of many point singularities on an airfoil, finally, the module shows how\nwe can obtain pressure distributions, and the lift around an airfoil. With this foundation,\nthe student is ready to apply the panel method in authentic engineering situations.\nExercising the power of superposition-the hallmark of the linear potential equationvia numerical computing with Python, and immediately visualizing the resulting flow\npatterns, the student begins to quickly interpret and imagine the real applications of\nthis theory. At the end of the course, the student is ready to use panel methods for\naerodynamic design, and knowingly use other software packages such as XFOIL (http:\n//web.mit.edu/drela/Public/web/xfoil/) (Drela, 1989) and XFLR5 (http://www.xflr5.\ncom).\n\nPedagogy and instructional design\n\nAeroPython adopts the instructional design patterns used in the CFD Python learning\nmodule (Barba & Forsyth, 2018). It breaks down a rather complex numerical problemin this case, the panel method for lifting bodies-into small steps, it chunks these steps\ntogether logically, and adds narrative and context. The pedagogical strategy relies on",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6034,
+   "char_end": 8189,
+   "text": "the worked-example effect (Chen, Kalyuga, & Sweller, 2015; Sweller, 2006) and subgoals (Catrambone, 1998; Margulieux, Catrambone, & Guzdial, 2016). In the classroom,\nstudents are guided to re-write the worked examples in their own Jupyter notebooks, and\nannotate with their own reflections during class discussions. These discussions may take\nthe form of short introductions to a new section of the course, or a debrief after completing\na sub-goal. Classroom activity may also be peppered with “pair-share” exercises, and\nindividual inspection of student work by the instructor. Some assigned readings can also\nbe selected; see some examples in the syllabus for a course at the George Washington\nUniversity using these lessons (Barba, 2017). Barba has taught the semester-long course\nthere four times since 2014, and Mesnard is currently teaching its fifth iteration.\n\nReferences\n\nBarba, Lorena A. (2017). MAE-6226: Aerodynamics course syllabus. figshare, doi:10.\n6084/m9.figshare.4584328.v1.\nBarba, Lorena A., & Forsyth, G. F. (2018). CFD Python: The 12 steps to Navier-Stokes\nequations. Journal of Open Source Education, 1(9), 21. doi:10.21105/jose.00021\nCatrambone, R. (1998). The subgoal learning model: Creating better examples so that\nstudents can solve novel problems. Journal of Experimental Psychology: General, 127(4),\n355-376. doi:10.1037/0096-3445.127.4.355\nChen, O., Kalyuga, S., & Sweller, J. (2015). The worked example effect, the generation\neffect, and element interactivity. Journal of Educational Psychology, 107(3), 689. doi:10.\n1037/edu0000018\nDrela, M. (1989). XFOIL: An analysis and design system for low Reynolds number airfoils.\nIn T. Mueller (Ed.), Low reynolds number aerodynamics, Lecture notes in engineering (Vol.\n54, pp. 1-12). Berlin, Heidelberg: Springer. doi:10.1007/978-3-642-84010-4_1\nMargulieux, L. E., Catrambone, R., & Guzdial, M. (2016). Employing subgoals in computer programming education. Computer Science Education, 26(1), 44-67. doi:10.1080/\n08993408.2016.1144429\nSweller, J. (2006). The worked example effect and human cognition. Learning and instruction, 16(2), 165-169. doi:10.1016/j.learninstruc.2006.02.005",
+   "margin_text": ""
+  }
+ ]
+}

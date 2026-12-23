@@ -1,0 +1,225 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P257",
+ "doi": "10.21105/joss.01584",
+ "title": "SODAR Core: a Django-based framework for scientific data management and analysis web apps",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.01584.pdf",
+ "pdf_sha256": "d1373e0d08c9c100e05f4495a27d4b52653f75a05353c82f4938822099433d8e",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 256,
+   "doc_offset": 256,
+   "heading_end": 268,
+   "bbox": [
+    166.9,
+    272.7,
+    247.7,
+    287.1
+   ],
+   "section_end": 1434
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1434,
+   "doc_offset": 1434,
+   "heading_end": 1442,
+   "bbox": [
+    166.9,
+    508.3,
+    222.6,
+    522.7
+   ],
+   "section_end": 1601
+  },
+  {
+   "heading": "Projects and project-based access control",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 1601,
+   "doc_offset": 1601,
+   "heading_end": 1642,
+   "bbox": [
+    166.9,
+    585.4,
+    393.8,
+    597.4
+   ],
+   "section_end": 2163
+  },
+  {
+   "heading": "Common Projects in Separated Applications",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2163,
+   "heading_end": 2204,
+   "bbox": [
+    166.9,
+    99.5,
+    408.9,
+    111.5
+   ],
+   "section_end": 3183
+  },
+  {
+   "heading": "Auditing and Timelines",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1020,
+   "doc_offset": 3183,
+   "heading_end": 3205,
+   "bbox": [
+    166.9,
+    280.5,
+    293.6,
+    292.4
+   ],
+   "section_end": 3453
+  },
+  {
+   "heading": "Asynchronous Background Jobs",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1290,
+   "doc_offset": 3453,
+   "heading_end": 3481,
+   "bbox": [
+    166.9,
+    360.5,
+    340.2,
+    372.5
+   ],
+   "section_end": 3934
+  },
+  {
+   "heading": "Caching Infrastructure",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1771,
+   "doc_offset": 3934,
+   "heading_end": 3956,
+   "bbox": [
+    166.9,
+    464.5,
+    289.2,
+    476.4
+   ],
+   "section_end": 4181
+  },
+  {
+   "heading": "Miscellaneous Functionality",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2018,
+   "doc_offset": 4181,
+   "heading_end": 4208,
+   "bbox": [
+    166.9,
+    544.5,
+    316.8,
+    556.5
+   ],
+   "section_end": 4881
+  },
+  {
+   "heading": "Summary and Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2718,
+   "doc_offset": 4881,
+   "heading_end": 4903,
+   "bbox": [
+    166.9,
+    704.7,
+    332.7,
+    719.0
+   ],
+   "section_end": 5201
+  },
+  {
+   "heading": "License and Availability",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 117,
+   "doc_offset": 5201,
+   "heading_end": 5225,
+   "bbox": [
+    166.9,
+    148.5,
+    320.1,
+    162.8
+   ],
+   "section_end": 5612
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 528,
+   "doc_offset": 5612,
+   "heading_end": 5622,
+   "bbox": [
+    166.9,
+    265.0,
+    237.6,
+    279.3
+   ],
+   "section_end": 6571
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 157.0,
+   "char_start": 0,
+   "char_end": 2161,
+   "text": "SODAR Core: a Django-based framework for scientific\ndata management and analysis web apps\n\nMikko Nieminen1, Oliver Stolpe1, Franziska Schumann1, Manuel\nHoltgrewe1, and Dieter Beule1\n\n1 Berlin Institute of Health, Anna-Louisa-Karsch-Straße 2, 10178 Berlin\n\nIntroduction\n\nModern life science is generating large data sets at a unprecedented speed. A major source of\ndata are so-called omics (e.g., genomics, metabolomics, or proteomics) experiments. Consequently, management and analysis of scientific data has become a major challenge. Further,\nthe heterogeneity of projects makes “one size fits all” data analysis systems infeasible and calls\nfor specialized data analysis platforms.\nThe authors are actively developing applications for the FAIR (findable, accessible, interoperable, and reuseable, cf. Wilkinson et al. (2016) data management of omics data and their\nanalysis. In order to prevent duplication of work, we have extracted the commonly useful\ncomponents into SODAR Core, a Python framework on top of Django. It is used in our\nactively developed applications and also proved useful in internal web app prototypes.\nExamples for using SODAR Core in the development of scientific data management web apps\nis Digestiflow (Holtgrewe et al., 2019) and the Filesfolders module shipping with SODAR\nCore. An example for using SODAR Core in the development of scientific data analysis web\napps is VarFish (Holtgrewe et al., 2020).\n\nFeatures\n\nSODAR Core provides its features in the form of Django apps. This section lists the main\napplications at the time of writing and summarises their features.\n\nProjects and project-based access control\n\nAll SODAR Core features are grouped around projects that can be arranged in a tree structure.\nUsers can be assigned to projects and have different permission sets in each projects. This\nfeature is provided in the projectroles app. Further, SODAR Core allows for easy integration\nof more than one external LDAP authentication source.\nSODAR Core currently comes with a fixed set of roles that we found a appropriate for a\nnumber of projects. Making the role set configurable is a part of our future development\nroadmap.",
+   "margin_text": "DOI: 10.21105/joss.01584\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Lorena Pantano\nReviewers:\n• @rbatorsky\n• @olgabot\n\nSubmitted: 02 July 2019\nPublished: 15 November 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2163,
+   "char_end": 5082,
+   "text": "Common Projects in Separated Applications\n\nAs mentioned above, we found that the complexity of omics datasets requires specialized\ndata analysis applications. There are several advantages of separating and decoupling these\nspecialized apps from the main data management system. These include the ability for having\ndifferent rates of development and stability, e.g., having a separate core data management\nsystem and experimental and less well-tested data analysis platforms. We also found the\nability to reduce dependency of development teams from each other very useful.\nOn the other hand, project and authorization generally should be shared between the data\nmanagement and data analysis projects. To prevent users from having to manually replicate\nprojects and authorization configuration SODAR Core provides a remote site feature. An\napplication instance can either be a source or a target site. Target sites can be connected to\na source site and obtain project and authorization information from the source site.\n\nAuditing and Timelines\n\nThe timeline app provides an API for storing events in a project-specific timeline. This\nallows for implementing audit trails and a history or changelog. We have found this very\nuseful to track changes done by users and keep a provenance trail.\n\nAsynchronous Background Jobs\n\nIn many data analysis use cases, there will be a number of data processing tasks that take\na longer time, e.g., a complex database query, copying large volumes of data, or longer\nnumeric computation. In the context of web applications, it is important to implement them\nas asynchronous jobs as implemented in the bgjobs app. This allows the web app to render\nHTML documents to the client’s browser independently of completing the data analysis task.\n\nCaching Infrastructure\n\nIn many cases, data management and analysis applications will use data stored in external\nservices that might take a longer time to query. For this use case, the sodarcache app\nprovides features for caching query results.\n\nMiscellaneous Functionality\n\nFurther, there are a number of apps in SODAR core that help with various recurrent tasks.\nThe userprofile provide user profiles and together with projectroles it allows storing\nuser and/or project-specific settings. siteinfo allows to create a site-wide statistics view\nwhile adminalerts allows to display and schedule site-wide notifications, e.g., for announcing\nmaintenances.\nIn addition, we have found the management of files (in the range of several MB) useful for\nmany applications such as sharing documents or storing attachments to messages. The app\nfilesfolders provides the feature that allows users to upload files and manage them in a\nfolder tree structure.\n\nSummary and Conclusion\n\nSODAR Core addresses many recurring requirements for scientific data management and\nanalysis projects. The authors are actively using it in their projects. We believe that other",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5084,
+   "char_end": 6571,
+   "text": "people will find the components useful in their projects and are thus publishing them as free\nopen source software.\n\nLicense and Availability\n\nSODAR Core is distributed under the MIT license and available from Github at https://github.\ncom/bihealth/sodar_core. Each release is also stored to Zenodo. The current version 0.8.4 is\navailable with the DOI 10.5281/zenodo.4269347. An example Django site is contained in the\nSODAR Core Git repository and up-to date documentation is available at https://sodar-core.\nreadthedocs.org.\n\nReferences\n\nHoltgrewe, M., Messerschmidt, C., Nieminen, M., & Beule, D. (2019). Digestiflow: From BCL\nto FASTQ with ease. Bioinformatics. https://doi.org/10.1093/bioinformatics/btz850\nHoltgrewe, M., Stolpe, O., Nieminen, M., Mundlos, S., Knaus, A., Kornak, U., Seelow, D.,\nSegebrecht, L., Spielmann, M., Fischer-Zirnsak, B., Boschann, F., Scholl, U., Ehmke, N.,\n& Beule, D. (2020). VarFish: Comprehensive DNA variant analysis for diagnostics and\nresearch. Nucleic Acids Research, 48(W1), W162-W169. https://doi.org/10.1093/nar/\ngkaa241\nWilkinson, M. D., Dumontier, M., Aalbersberg, I. J., Appleton, G., Axton, M., Baak, A.,\nBlomberg, N., Boiten, J. W., Silva Santos, L. B. da, Bourne, P. E., Bouwman, J., Brookes,\nA. J., Clark, T., Crosas, M., Dillo, I., Dumon, O., Edmunds, S., Evelo, C. T., Finkers,\nR., … Mons, B. (2016). The FAIR Guiding Principles for scientific data management and\nstewardship. Sci Data, 3, 160018. https://doi.org/10.1038/sdata.2016.18",
+   "margin_text": ""
+  }
+ ]
+}

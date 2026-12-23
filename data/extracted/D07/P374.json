@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P374",
+ "doi": "10.21105/joss.00087",
+ "title": "Correlation Trait Loci (CTL) mapping: phenotype network inference subject to genotype",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.00087.pdf",
+ "pdf_sha256": "4c601188031060e89c71b747c86ba5b31dc2819cafce9efa758addf5ff29ca3b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 445,
+   "doc_offset": 445,
+   "heading_end": 452,
+   "bbox": [
+    166.9,
+    284.1,
+    228.2,
+    298.5
+   ],
+   "section_end": 5339
+  },
+  {
+   "heading": "Example datasets",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 226,
+   "doc_offset": 5339,
+   "heading_end": 5355,
+   "bbox": [
+    166.9,
+    159.4,
+    281.7,
+    173.8
+   ],
+   "section_end": 5788
+  },
+  {
+   "heading": "Future work",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 675,
+   "doc_offset": 5788,
+   "heading_end": 5799,
+   "bbox": [
+    166.9,
+    331.7,
+    245.7,
+    346.0
+   ],
+   "section_end": 6188
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1075,
+   "doc_offset": 6188,
+   "heading_end": 6198,
+   "bbox": [
+    166.9,
+    446.1,
+    237.5,
+    460.5
+   ],
+   "section_end": 8237
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2325,
+   "text": "Correlation Trait Loci (CTL) mapping: phenotype\nnetwork inference subject to genotype\nDanny Arends1,2, Yang Li2,3, Gudrun A. Brockmann1, Ritsert C.\nJansen2, Robert W. Williams4, and Pjotr Prins2,5,5\n\n1 Humboldt University, Berlin, Germany, 2 University of Groningen, The Netherlands 3 University\nMedical Center Groningen, The Netherlands 4 University of Tennessee Health Science Center, USA\n5 University Medical Center Utrecht, The Netherlands\n\nSummary\n\nThe CTLmapping repository contains an implementation of the Correlation Trait Loci\n(CTL) algorithm first presented in (Danny Arends 2014). CTL mapping allows geneticists to pursue network inference by discovering genetic loci associated with correlation\ndifference between phenotypes.\nCTL mapping is complementary to the proven quantitative trait locus (QTL) mapping\nmethod which maps/associates each separately observed phenotype against genotype.\nCTL mapping, in contrast, associates correlation differences observed between two phenotypes at a time, subject to the genotype. In other words, QTL mapping treats phenotypes\nindependently while CTL mapping connects phenotypes. CTL show very similar profiles\nto QTL, but get interesting when they differ (see figure 1).\nBy comparing differences between QTL and CTL and by connecting phenotypes CTL\nmapping provides a mechanism for inference and discovery of causality (see chapter 4\n(Danny Arends 2014)). This is particularly of interest when phenotype correlations change\nwith conditions, for example in pathways with highly correlated gene expression patterns\n(see figure 1). CTL mapping differs from existing correlation methods, such as set test\nmethods (e.g., (K. Wang, Li, and Hakonarson 2010)) in that CTL mapping does not\nrequire prior information on sets (e.g., pathways) and uses (existing) QTL information\nfor inference.\n\nFigure 1: Examples of colocated CTL and QTL profiles, as found in GeneNetwork dataset\nGN207 (BXD mouse eye mRNA). (a) CTL without a colocalizing QTL between the\nexpression St7 and Il18r1 genes, i.e., CTL changes at ~ 15 Mb at chromosome 2 from\n-0.39 B locus, to 0.86 D locus while both genes do not show a difference in mean\nexpression. (b) St7 gene shows a QTL at chromosome 6 and no CTL are detected\nbetween St7 and Il18r1 (possibly implying that the expression of this gene is regulated",
+   "margin_text": "DOI: 10.21105/joss.00087\nSoftware\n• Review\n• Repository\n• Archive\n\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2327,
+   "char_end": 5111,
+   "text": "by some variant at this locus). (c) Expression variation of Mtvr2 is linked to a CTL with\nC1qtnf5 (0.85 B locus to -0.46 D locus) and to a conventional QTL, both of which map\nto proximal chromosome 19.\nCTL analysis can be performed on combined phenotypes obtained from the whole spectrum of data types: i.e., from classical phenotypes, such as yield and disease susceptibility, to high-throughput experimental data, such as micro-arrays, RNA-seq and/or\nprotein abundance measurements. This is especially useful in combined datasets, e.g. a\ncombination of: classical phenotypes, protein abundance and gene expression (see figure\n2).\n\nFigure 2: By network inference CTL discover the genetic wiring of classical phenotypes\nand identify known and new key players in the genetic / protein network underlying\nclassical phenotypes using CTL and QTL information; as discovered without prior information in GeneNetwork BXD mouse datasets (again from GN207). Here we visualize\nsignificantly changed correlation between genes in different studies as edges between the\ngenes (nodes) with links showing the location (Chr:Position) at which correlation was\nlost.\nCTL mapping can be applied in model organism experimental crosses, such as mouse and\nthe plant Arabidopsis thaliana (see example datasets below); as well as outbred-crosses,\nsuch as the Mouse diversity outbred cross (Mouse-DO), the Rat heterogeneous stock (Rat\nHS) and in A. thaliana MAGIC; as well as in natural populations, such as human. For\nstatistical power, in general: the more individuals the better. But, as a rule of thumb\nit is about the same as for QTL, i.e., about 100 individuals for a recombinant inbred\nline (RIL), and 1,000 individuals for genome-wide association (GWA) in human (Danny\nArends 2014).\nThe CTL mapping software is provided as a free and open source (FOSS) package for the\nR Project for Statistical Computing (Team 2005). Data structures of the CTL mapping\nR package have been harmonized with the popular R/qtl package (D Arends et al. 2010),\nallowing users to quickly and efficiently re-analyze previous (R/)QTL experiments. Additional advantages of close integration with R/qtl are the many input formats supported\nby R/qtl, and access to all plot and helper functions provided by R/qtl.\nThe core CTL mapping algorithm is written in standalone C making it easy to integrate\nthe CTL mapping algorithm into other languages that support bindings to C functions.\nAs a proof of concept the CTL repository provides bindings for the D programming\nlanguage.\nCTL has been integrated into GeneNetwork (GN), a FOSS framework for web-based\ngenetics that can be deployed anywhere (Sloan et al. 2016). This allows results from CTL\nmapping to be interactively explored using the GeneNetwork web interface. Additionally",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5113,
+   "char_end": 7441,
+   "text": "results from CTL mapping can be visualized by plotting routines provided by the R\npackage and results can be exported to external tools (such as Cytoscape (Shannon et al.\n2003)) for visualization and interactive exploration.\n\nExample datasets\n\nCTL mapping comes with several example datasets (in Rdata format) for the user to\nexplore:\n• 301 gene expression traits measured on 109 Saccharomyces cerevisia (Brem et al.\n2002)\n• 9 Metabolite expression traits measured on 403 Arabidopsis Thaliana (Blair,\nKliebenstein, and Churchill 2012)\n• 24 Metabolite expression traits measured on 162 Arabidopsis Thaliana (Keurentjes\net al. 2006)\n(instructions can be found in the README).\n\nFuture work\n\nCTL is computationally very intensive, phenotypes O(n2), both in terms of RAM use and\nCPU. Future work includes research into improving the CTL algorithm for large scale\ncorrelations and inference, including the use of GPU/supercomputing. In the context of\nGeneNetwork we are also working on adding exploratory interactive visualization (such\nas Cytoscape and D3 interactive graphics).\n\nReferences\n\nArends, D, P Prins, R C Jansen, and K W Broman. 2010. “R/qtl: high-throughput\nmultiple QTL mapping.”\nBioinformatics (Oxford, England) 26 (23).\nGroningen\nBioinformatics Centre, University of Groningen, Groningen, The Netherlands.: 2990-2.\ndoi:10.1093/bioinformatics/btq565.\nArends, Danny. 2014. “High-Throughput Computational Methods and Software for\nQuantitative Trait Locus (Qtl) Mapping.” PhD thesis. http://hdl.handle.net/11370/\n29cf3cc5-6596-4d5a-a87c-490b31676a96.\nBlair, R H, D J Kliebenstein, and G A Churchill. 2012. “What can causal networks\ntell us about metabolic pathways?” PLoS Computational Biology 8 (4): e1002458.\ndoi:10.1371/journal.pcbi.1002458.\nBrem, R B, G Yvert, R Clinton, and L Kruglyak. 2002. “Genetic dissection of transcriptional regulation in budding yeast.” Science (New York, N.y.) 296 (5568): 752-5.\ndoi:10.1126/science.1069516.\nKeurentjes, J J B, J Fu, R C H de Vos, A Lommen, R D Hall, R J Bino, L H W van\nder Plas, R C Jansen, D Vreugdenhil, and M Koornneef. 2006. “The genetics of plant\nmetabolism.” Nature Genetics 38 (7): 842-9. doi:10.1038/ng1815.\nShannon, P, A Markiel, O Ozier, N S Baliga, J T Wang, D Ramage, N Amin, B\nSchwikowski, and T Ideker. 2003. “Cytoscape: a software environment for integrated",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7443,
+   "char_end": 8237,
+   "text": "models of biomolecular interaction networks.” Genome Research 13 (11): 2498-2504.\ndoi:10.1101/gr.1239303.\nSloan, Zachary, Danny Arends, Karl W. Broman, Arthur Centeno, Nicholas Furlotte,\nHarm Nijveen, Lei Yan, Xiang Zhou, Robert W. Williams, and Pjotr Prins. 2016.\n“GeneNetwork: Framework for Web-Based Genetics.” JOSS 1 (2). The Open Journal.\ndoi:10.21105/joss.00025.\nTeam, RDC. 2005. “R: A language and environment for statistical computing.” R\nFoundation for Statistical Computing 1. http://r-project.kr/sites/default/files/2/%EA/\n%B0/%95/%EA/%B0/%95/%EC/%A2/%8C/%EC/%86/%8C/%EA/%B0/%9C/_/\n%EC/%8B/%A0/%EC/%A2/%85/%ED/%99/%94.pdf.\nWang, K., M. Li, and H. Hakonarson. 2010. “Analysing biological pathways in genomewide association studies.” Nat Rev Genet 11 (12): 843-54. doi:10.1038/nrg2884.",
+   "margin_text": ""
+  }
+ ]
+}

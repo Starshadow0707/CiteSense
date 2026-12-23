@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P512",
+ "doi": "10.21105/joss.02768",
+ "title": "nap: A molecular dynamics package with parameter-optimization programs for classical and machine-learning potentials",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.02768.pdf",
+ "pdf_sha256": "28944d17f265c926fbce2b954189f780eba1f772821b1041c67fa8e7b76daadb",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 255,
+   "doc_offset": 255,
+   "heading_end": 262,
+   "bbox": [
+    166.9,
+    291.7,
+    228.2,
+    306.0
+   ],
+   "section_end": 1920
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1920,
+   "doc_offset": 1920,
+   "heading_end": 1937,
+   "bbox": [
+    166.9,
+    575.5,
+    289.7,
+    589.9
+   ],
+   "section_end": 4168
+  },
+  {
+   "heading": "Programs and functionalities",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1127,
+   "doc_offset": 4168,
+   "heading_end": 4196,
+   "bbox": [
+    166.9,
+    297.9,
+    354.7,
+    312.3
+   ],
+   "section_end": 6074
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3033,
+   "doc_offset": 6074,
+   "heading_end": 6090,
+   "bbox": [
+    166.9,
+    641.1,
+    291.7,
+    655.5
+   ],
+   "section_end": 6393
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6393,
+   "heading_end": 6403,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 10076
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 160.0,
+   "char_start": 0,
+   "char_end": 3039,
+   "text": "nap: A molecular dynamics package with\nparameter-optimization programs for classical and\nmachine-learning potentials\n\nRyo KOBAYASHI1\n\n1 Department of Physical Science and Engineering, Nagoya Institute of Technology, Gokiso, Showa,\nNagoya 466-8555, Japan\n\nSummary\n\nThe nap is a package for molecular dynamics (MD) simulation consisting of an MD program\n(pmd) that can perform large-scale simulation using a spatial-decomposition technique and\ntwo parameter-optimization programs: one for classical (CL) potentials (fp.py) and another for\nmachine-learning (ML) potentials (fitpot). Since the numbers of parameters to be optimized\nare much different between CL and ML potentials, optimization approaches for them are also\ndifferent; meta-heuristic global minimum-search algorithms for the CL potentials, in which the\nnumbers of parameters are usually much less than one hundred, and gradient-based methods\nfor the ML potentials. The parameters of CL potentials can be optimized to any target quantity\nthat can be computed using the potentials since meta-heuristic methods do not require the\nderivatives of the quantity with respect to parameters. On the other hand, ML-potential\nparameters can be optimized to only energies, forces on atoms and stress components of\nreference systems, mainly because gradient-based methods require the derivatives of other\nquantities with respect to parameters, and the analytical derivatives and the coding of them\nare usually painful and sometimes impossible. Potentials can be used in combination with any\nother potential, such as pair and angular potentials, short-range and long-range potentials,\nCL and ML potentials. With using the nap package, users can perform MD simulation of\nsolid-state materials with the choice of different levels of complexity (CL or ML) by creating\ninteratomic potentials optimized to quantum-mechanical calculation data even if no potential\nis available.\n\nStatement of need\n\nMD simulation is widely used in many research fields such as materials science, chemistry,\nphysics, etc., to study dynamics of atoms or molecules. In order to perform MD simulation\nof systems including large number of atoms, where quantum-mechanical calculations can not\nbe used due to their computational cost, empirical interatomic potentials between species are\nrequired. And the results of MD simulation are strongly dependent on the property or accuracy\nof the potentials used in the simulation. Hence, there are a lot of CL potential models have\nbeen proposed such as Lennard-Jones (LJ) potential for van der Waals interaction, Coulombic potential for ionic interaction, Morse potential for covalent interactions (Morse, 1929),\nangular-dependent models for angles between covalent bonds, bond-order models for more\ncomplex systems, etc. Recently ML potentials have been also actively studied because they\nare usually more flexible and can reproduce reference data more precisely than CL potentials.\nEven though the potential is flexible or suitable to problems considered, the parameters in the",
+   "margin_text": "DOI: 10.21105/joss.02768\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Bruce E. Wilson\nReviewers:\n• @richardjgowers\n• @foeroyingur\n\nSubmitted: 01 September 2020\nPublished: 20 January 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3041,
+   "char_end": 6391,
+   "text": "potential model still need to be optimized to well reproduce the properties or phenomena that\nare in focus.\nThere are already a lot of MD programs such as LAMMPS (Plimpton, 1995) and IMD (Stadler\net al., 1997), and some of them can use both CL and ML potentials. And also there are some\nparameter-optimization programs that can produce parameter sets available in the other MD\nprograms such as aenet (Artrith & Urban, 2016) for ML potentials and potfit (Brommer et\nal., 2015; Brommer & Gähler, 2007) for CL potentials. However, there is also a demand\nof combining ML potentials and simpler CL potentials, e.g., ML potential with Coulomb\ninteractions (Morawietz & Behler, 2013) and ML potential with core-core repulsions (Wang et\nal., 2019), since creating an ML potential that covers very short-range and/or very long-range\ninteractions is very inefficient. Thus it is beneficial if the programs of parameter-optimization\nfor both CL and ML potentials are in one package and highly connected to one MD program\nand it will be more efficient than using several different programs to optimize parameters of\nCL and ML potentials.\n\nPrograms and functionalities\n\n• pmd: A Fortran program to perform MD simulation. It can perform large-scale MD\nsimulation efficiently by using linked-cell list (Allen & Tildesley, 2017) and spatial decomposition with MPI parallelization. Several widely-used interatomic potentials for\nsolid-state materials are implemented, for example, pair potentials such as LJ, Morse,\nCoulomb and screened Coulomb; angular-dependent potentials such as Stillinger-Weber\n(Stillinger & Weber, 1985) and Tersoff (Tersoff, 1988); multi-body potentials such as\nFinnis-Sinclair (Finnis & Sinclair, 1984) and embeded-atom method (Daw & Baskes,\n1984); machine-learning potentials such as linear-regression (Seko et al., 2014) and\nneural-network (NN) (Behler & Parrinello, 2007).\n• fp.py: A Python program to optimize the parameters of classical potentials using metaheuristic algorithms such as cuckoo search (Yang & Deb, 2009). Meta-heuristic algorithms need to perform MD simulations and to evaluate the quantities to be compared\nwith target values of each individual representing a candidate parameter set. These\njobs by individuals are performed as child processes of the program by calling a shell\nscript that describes what to compute using given parameters. This program has a\nfunctionality of automatic update of the search range of parameters and it allows to\noptimize parameters efficiently and less dependent on the initial ranges of parameters\n(Kobayashi et al., 2020).\n• fitpot: A Fortran program to optimize the parameters of ML potentials, such as linear\nregression and NN, using gradient-based methods (Kobayashi et al., 2017). It can use\nhigh-performance computer resources to evaluate energies, forces and stresses of a huge\nnumber of sample systems in parallel using the MPI library, which is sometimes crucial\nsince in general ML models require a lot of sampling to avoid over-fitting and make\nthem robust.\n\nAcknowledgements\n\nThis work was supported in part by JSPS KAKENHI Grant Number JP20H05290 (Grantin-Aid for Scientific Research on Innovative Areas “Interface Ionics”) and by the “Materials\nResearch by Information Integration” Initiative (MI2I) project of the “Support Program for\nStarting Up Innovation Hub” from JST.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6393,
+   "char_end": 9678,
+   "text": "References\n\nAllen, M. P., & Tildesley, D. J. (2017). Computer simulation of liquids. Oxford University\nPress. https://doi.org/10.1093/oso/9780198803195.001.0001\nArtrith, N., & Urban, A. (2016). An implementation of artificial neural-network potentials for\natomistic materials simulations: Performance for TiO2. Comput. Mater. Sci., 114(C),\n135-150. https://doi.org/10.1016/j.commatsci.2015.11.047\nBehler, J., & Parrinello, M. (2007). Generalized Neural-Network representation of High-\nDimensional Potential-Energy surfaces. Phys. Rev. Lett., 98(14), 146401-146401. https:\n//doi.org/10.1103/PhysRevLett.98.146401\nBrommer, P., & Gähler, F. (2007). Potfit: Effective potentials from ab initio data. Modell.\nSimul. Mater. Sci. Eng., 15(3), 295-304. https://doi.org/10.1088/0965-0393/15/3/008\nBrommer, P., Kiselev, A., Schopf, D., Beck, P., Roth, J., & Trebin, H.-R. (2015). Classical\ninteraction potentials for diverse materials from ab initio data: A review of potfit. Modell.\nSimul. Mater. Sci. Eng., 23(7). https://doi.org/10.1088/0965-0393/23/7/074002\nDaw, M. S., & Baskes, M. I. (1984). Embedded-atom method: Derivation and application to\nimpurities, surfaces, and other defects in metals. Phys. Rev. B: Condens. Matter Mater.\nPhys., 29(12), 6443-6453. https://doi.org/10.1103/PhysRevB.29.6443\nFinnis, M. W., & Sinclair, J. E. (1984). A simple empirical n-body potential for transition\nmetals. Philos. Mag. A, 50(1), 45-55. https://doi.org/10.1080/01418618408244210\nKobayashi, R., Giofré, D., Junge, T., Ceriotti, M., & Curtin, W. A. (2017). Neural network\npotential for Al-Mg-Si alloys. Physical Review Materials, 1(5), 53604-53611. https:\n//doi.org/10.1103/PhysRevMaterials.1.053604\nKobayashi, R., Miyaji, Y., Nakano, K., & Nakayama, M. (2020). High-throughput production\nof force-fields for solid-state electrolyte materials. APL Materials, 8(8), 081111. https:\n//doi.org/10.1063/5.0015373\nMorawietz, T., & Behler, J. (2013). A density-functional theory-based neural network potential for water clusters including van der Waals corrections. J. Phys. Chem. A, 117(32),\n7356-7366. https://doi.org/10.1021/jp401225b\nMorse, P. M. (1929). Diatomic molecules according to the wave mechanics. II. Vibrational\nlevels. Phys. Rev., 34(1), 57-64. https://doi.org/10.1103/PhysRev.34.57\nPlimpton, S. (1995). Fast parallel algorithms for short-range molecular dynamics. J. Comput.\nPhys., 117(1), 1-19. https://doi.org/10.1006/jcph.1995.1039\nSeko, A., Takahashi, A., Takahashi, A., Tanaka, I., & Tanaka, I. (2014). Sparse representation\nfor a potential energy surface. Phys. Rev. B: Condens. Matter Mater. Phys., 90(2),\n24101-24101. https://doi.org/10.1103/PhysRevB.90.024101\nStadler, J., Mikulla, R., & Trebin, H.-R. (1997). IMD: A software package for molecular\ndynamics studies on parallel computers. Int. J. Mod. Phys. C, 08(05), 1131-1140.\nhttps://doi.org/10.1142/S0129183197000990\nStillinger, F. H., & Weber, T. A. (1985). Computer simulation of local order in condensed\nphases of silicon. Phys. Rev. B: Condens. Matter Mater. Phys., 31(8), 5262-5271.\nhttps://doi.org/10.1103/PhysRevB.31.5262\nTersoff, J. (1988). New empirical approach for the structure and energy of covalent systems.\nPhys. Rev. B: Condens. Matter Mater. Phys., 37(12), 6991-7000. https://doi.org/10.\n1103/PhysRevB.37.6991",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9680,
+   "char_end": 10076,
+   "text": "Wang, H., Guo, X., Zhang, L., Wang, H., & Xue, J. (2019). Deep learning inter-atomic\npotential model for accurate irradiation damage simulations. Appl. Phys. Lett., 114(24).\nhttps://doi.org/10.1063/1.5098061\nYang, X.-S., & Deb, S. (2009). Cuckoo search via levy flights. 2009 World Congress on\nNature & Biologically Inspired Computing (NaBIC), 210-214. https://doi.org/10.1109/\nNABIC.2009.5393690",
+   "margin_text": ""
+  }
+ ]
+}

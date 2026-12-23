@@ -1,0 +1,141 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P383",
+ "doi": "10.21105/joss.01461",
+ "title": "CSaransh : Software Suite to Study Molecular Dynamics Simulations of Collision Cascades",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.01461.pdf",
+ "pdf_sha256": "2b4fb3e12c420e1b14626c1ffcbf8e471405d94486de562b273231b3104a129d",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 7,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 223,
+   "doc_offset": 223,
+   "heading_end": 230,
+   "bbox": [
+    166.9,
+    251.8,
+    228.2,
+    266.2
+   ],
+   "section_end": 3978
+  },
+  {
+   "heading": "Screenshots",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 646,
+   "doc_offset": 3978,
+   "heading_end": 3989,
+   "bbox": [
+    166.9,
+    244.2,
+    244.5,
+    258.5
+   ],
+   "section_end": 6845
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 528,
+   "doc_offset": 6845,
+   "heading_end": 6855,
+   "bbox": [
+    166.9,
+    305.9,
+    237.6,
+    320.2
+   ],
+   "section_end": 9881
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 3330,
+   "text": "CSaransh : Software Suite to Study Molecular Dynamics\nSimulations of Collision Cascades\nUtkarsh Bhardwaj1, Harsh Hemani1, Manoj Warrier1, Nancy Semwal1,\nKawsar Ali1, and Ashok Arya1\n\n1 Bhabha Atomic Research Center, India\n\nSummary\n\nThe micro-structural properties of materials change due to irradiation. The defects formed\nduring the displacement cascades caused by irradiation are the primary source of radiation\ndamage (Björkas, Nordlund, & Caturla, 2012; Stoller, 2012). The number of primary defects\nproduced, defect cluster size distribution, and defect cluster structures after a collision cascade\ncan be studied using Molecular Dynamics simulations. These results determine the long term\nevolution of the micro-structural changes in the material (Becquart et al., 2006; Golubov,\nSingh, & Trinkaus, 2000; Osetsky, Bacon, Serra, Singh, & Golubov, 2000; Singh et al., 1997;\nStoller, 2012). The properties studied using Molecular Dynamics (MD) simulations can be\nused in higher scale radiation damage models like Monte Carlo methods and rate theories.\n(Becquart et al., 2006; Osetsky et al., 2000).\nCSaransh is a software suite to explore the Molecular Dynamics simulations of collision\ncascades. It includes post-processors to identify defects, characterize and classify clusterstructures, find number of sub-cascades etc. and a single page web-application (SPA) as GUI\nthat provides interactive visualizations and charts such as:\n• Different 3D-visualizations for a cascade including heat-maps, sub-cascades view,\nclusters-view.\n• Interactive tool for pattern matching of cluster structures across the database.\n• Charts for comparison of properties of cascades such as cluster size distribution, spatial\nand angular distribution of defects from primary knock-on position.\n• Statistical analysis over elements and energies and correlations for all the cascades for the\nproperties like number of defects, dimensionality of cascades, number of sub-cascades\netc.\n• Interactive tool for exploring the classes identified for the clusters found.\nWith the combination of efficient algorithms, unsupervised machine learning and modern\ninteractive GUI with 3D visualizations the application helps in exploring different aspects of\ncollision cascades qualitatively as well as quantitatively. Using the application many interesting\ncorrelations and patterns specific to different materials or energy ranges can be explored. We\ndeveloped an efficient algorithm to identify defects from big MD simulation files. We use\nstatistics and various unsupervised machine learning algorithms like HDBSCAN (Campello,\nMoulavi, & Sander, 2013), UMAP (McInnes & Healy, 2018), PCA to find various features\nsuch as identification of sub-cascades, characterization and classification of cluster structures\nbased on features we have developed, identifying dimensionality of cascades and clusters.\nThe suite uses different tools for various tasks according to suitability. C++14 is used to\nefficiently post-process big simulation outputs. Python is used to add properties found using\nmachine learning algorithms. HTML with React-js (Facebook, 2013) is used to develop the\nsingle page application. The charting libraries, chart-js (Chartjs, 2014) and plotly.js (Plotly,\n2013) are used for the different charts. JSON is used as the common data format between",
+   "margin_text": "DOI: 10.21105/joss.01461\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 05 May 2019\nPublished: 19 September 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3332,
+   "char_end": 4954,
+   "text": "post-processors and GUI.\nThe CSaransh application was an entry in the IAEA challenge on Materials For Fusion,\n2018 (IAEA, 2018). The description of the new algorithms for identification of defects and\nclassification of clusters can be found in the arXiv paper (Bhardwaj, Sand, & Warrier, 2018).\nA talk in MoD-PMI 2019 workshop (Bhardwaj, Sand, & Warrier, 2019) was presented on the\nsame topic.\nThe application shows results on data from the IAEA challenge as the default view, however\nany simulation data can be then loaded to study and explore. The application is planned to\nbe included for the exploration of CascadesDB database (Hill, 2018).\n\nScreenshots\n\nFigure 1: Main table with reactive filters, sorting and selection. The cascades of interest can be\nchosen here using the first (view) action button placed in first column of each row. Filters and sorting\ncan be applied using the sliders for energy, directions, defects count, etc. The statistics are shown for\nonly the filtered rows. To exclude a single row from the statistics, the second action button for that\nrow can be toggled.\n\nFigure 2: Section to choose and compare similar clusters. The cluster of interest can be chosen from\n\nthe cascade view or the list on the left. The right side shows the top five clusters from the complete\ndatabase of cascades that match the shape of the cluster on the left. There are different matching\ncriteria to choose from. Each of the matches can be separately viewed by clicking on the choices\ndisplayed on the bottom of the right section along with the (dis-)similarity metric from the cluster on\nleft and dimensionality.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4956,
+   "char_end": 5439,
+   "text": "Figure 3: A high energy cascade can be composed of different sub-cascades or fragments. The\nsub-cascades are found using the DBSCAN algorithm on the vacancies created in the cascade.\n\nFigure 4: Scatter view and heat-map view for the same cascade. Heat map can be viewed for the\n\nvacancies, interstitials and both. It represents the density of defects. The scatter view and specifically\nheat map for vacancies can give a qualitative idea of the sub-cascading and range of the cascade.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5441,
+   "char_end": 5800,
+   "text": "Figure 5: Cluster size distribution of the cascades selected from the main table.\n\nFigure 6: Number of defects over different energies in Fe. On mouse-over the boxes show mean,\n\nmedian, max and other statistics. Box plot for different properties can be plotted using the drop\ndown menu. The statistics are aggregated for the rows filtered from the main table.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5802,
+   "char_end": 6315,
+   "text": "Figure 7: The scatter plot of each parameter against every other is plotted that helps in checking\ncorrelations and trends between the parameters such as number of defects, number of sub-cascades,\nin cascade clustering fraction etc. The color coding is for number of defects, which helps to see if a\npair of parameters correlate to the number of defects.\n\nFigure 8: Shows the distance distribution of interstitials and vacancies from the PKA (primary\n\nknock-on atom) origin for Fe and W at two different energies.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6317,
+   "char_end": 9010,
+   "text": "Figure 9: The interactive plot shows the classification of cluster shapes on the left, each class\nhaving its own color. Each point represents a defect cluster. The two dimensional plot is generated\nusing the dimensionality reduction algorithms UMAP (McInnes & Healy, 2018) or t-SNE (Maaten &\nHinton, 2008) which place similar defect clusters nearby. The clusters are classified using HDBSCAN\n(Campello et al., 2013) unsupervised algorithm. Any cluster shape can be viewed on the right panel\nby clicking on a point on the left.\n\nReferences\n\nBecquart, C. S., Souidi, A., Domain, C., Hou, M., Malerba, L., & Stoller, R. E. (2006). Effect\nof displacement cascade structure and defect mobility on the growth of point defect clusters\nunder irradiation. Journal of Nuclear Materials, 351(1), 39-46. doi:10.1016/j.jnucmat.2006.\n02.022\nBhardwaj, U., Sand, A. E., & Warrier, M. (2018). Pattern matching and classification of\nclusters in collision cascades. arXiv preprint arXiv:1811.10923.\nBhardwaj, U., Sand, A. E., & Warrier, M. (2019). Classification of clusters in md simulations\nof collision cascades. http://dpc.nifs.ac.jp/dkato/MoD-PMI2019/. Retrieved July 7, 2019,\nfrom https://haptork.github.io/csaransh/presentation/index.html\nBjörkas, C., Nordlund, K., & Caturla, M. J. (2012). Influence of the picosecond defect\ndistribution on damage accumulation in irradiated α-fe. Phys. Rev. B, 85(2), 024105.\ndoi:10.1103/PhysRevB.85.024105\nCampello, R. J. G. B., Moulavi, D., & Sander, J. (2013). Density-based clustering based\non hierarchical density estimates. In J. Pei, V. S. Tseng, L. Cao, H. Motoda, & G. Xu\n(Eds.), Advances in knowledge discovery and data mining (pp. 160-172). Berlin, Heidelberg:\nSpringer Berlin Heidelberg. doi:10.1007/978-3-642-37456-2_14\nChartjs. (2014). Ceactjs. Retrieved October 9, 2018, from http://www.chartjs.org/\nFacebook. (2013). Reactjs. Retrieved October 9, 2018, from https://reactjs.org\nGolubov, S. I., Singh, B. N., & Trinkaus, H. (2000). Defect accumulation in fcc and bcc metals\nand alloys under cascade damage conditions - towards a generalisation of the production bias\nmodel. Journal of Nuclear Materials, 276(1), 78-89. doi:10.1016/S0022-3115(99)00171-3\nHill, C. (2018). Managing large atomic and molecular data sets: HITRAN, exomol and\ncascadesdb. IAEA. Retrieved October 9, 2018, from https://www-amdis.iaea.org/Workshops/\nICTP2018/Presentations/ICTP2018TalkHill.pdf\nIAEA. (2018). IAEA challenge on materials for fusion - 2018. Retrieved October 9, 2018,\nfrom https://challenge.iaea.org/challenges/2018-NA-Mat-Fusion\nMaaten, L. J. V., & Hinton, G. (2008). Visualizing high-dimensional data using t-sne. Journal\nof Machine Learning Research, 9, 2579-2605.",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9012,
+   "char_end": 9881,
+   "text": "McInnes, L., & Healy, J. (2018). Umap: Uniform manifold approximation and projection for\ndimension reduction. arXiv preprint arXiv:1802.03426.\nOsetsky, Y., Bacon, D. J., Serra, A., Singh, B. N., & Golubov, S. I. (2000). Stability and\nmobility of defect clusters and dislocation loops in metals. Journal of Nuclear Materials,\n276(1), 65-77. doi:10.1016/S0022-3115(99)00170-1\nPlotly. (2013). Plotly.js. Retrieved October 9, 2018, from https://plot.ly/javascript/\nSingh, B. N., Golubov, S. I., Trinkaus, H., Serra, A., Osetsky, Y., & Barashev, A. V. (1997).\nAspects of microstructure evolution under cascade damage conditions. Journal of Nuclear\nMaterials, 251, 107-122. doi:10.1016/S0022-3115(97)00244-4\nStoller, R. E. (2012). Primary radiation damage formation. In R. J. M. Konings (Ed.),\nComprehensive nuclear materials. Elsevier. doi:10.1016/b978-0-08-056033-5.00027-6",
+   "margin_text": ""
+  }
+ ]
+}

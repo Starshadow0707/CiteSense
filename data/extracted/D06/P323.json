@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P323",
+ "doi": "10.21105/joss.02388",
+ "title": "tidyfst: Tidy Verbs for Fast Data Manipulation",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.02388.pdf",
+ "pdf_sha256": "6b93f24b9edd6252b8257c4a70f17571ff9b36436303aaabba52a7bd7a6d9e1e",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 124,
+   "doc_offset": 124,
+   "heading_end": 131,
+   "bbox": [
+    166.9,
+    236.9,
+    228.2,
+    251.2
+   ],
+   "section_end": 3175
+  },
+  {
+   "heading": "Acknowledgement",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3175,
+   "heading_end": 3190,
+   "bbox": [
+    166.9,
+    100.2,
+    285.6,
+    114.5
+   ],
+   "section_end": 3425
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 250,
+   "doc_offset": 3425,
+   "heading_end": 3435,
+   "bbox": [
+    166.9,
+    192.3,
+    237.6,
+    206.7
+   ],
+   "section_end": 5401
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 159.0,
+   "char_start": 0,
+   "char_end": 3173,
+   "text": "tidyfst: Tidy Verbs for Fast Data Manipulation\n\nTian-Yuan Huang1 and Bin Zhao1\n\n1 School of Life Science, Fudan University\n\nSummary\n\nThe tidyfst package (Huang, 2020a) is an R package (R Core Team, 2020) for fast data\nmanipulation in tidy syntax. The top-level design is inherited from tidy data structure proposed\nby Hadley Wickham (Wickham, 2014), which are: (1) each variable is a column; (2) each\nobservation is a row; (3) each type of observational unit is a table. Moreover, the function\nnames as well as parameter settings are very much borrowed from dplyr (Wickham et al., 2020)\nand tidyr (Wickham & Henry, 2020), reducing the learning cost for tidyverse (Wickham et\nal., 2019) users. At the bottom, tidyfst is backed by the high performance package data.table\n(Dowle & Srinivasan, 2019), which is speedy, stable (with little dependency), memory efficient\nand feature rich.\nSharing similar goals, both data.table and dplyr have gained much popularity among R users.\nTheir features have been compared widely in the community, with pros and cons suggested\nin ideas and tested in examples (e.g. https://stackoverflow.com/questions/21435339/\ndata-table-vs-dplyr-can-one-do-something-well-the-other-cant-or-does-poorly/27840349#\n27840349). While some opinions might be subjective, consensus could be made on at least\ntwo points: (1) data.table could handle data manipulation in less time than dplyr; (2) dplyr\nhas a possibly more user-friendly syntax for learning and communication than data.table. The\ntidyfst package is designed to combine the merits of dplyr and data.table, so as to provide a\nsuite of tidy verbs for fast data manipulation.\nNote that tidyfst is neither the only nor the first package to make trade-offs between data.table\nand dplyr. Many similar works have been published on CRAN, including dtplyr (Henry,\n2020), maditr (Demin, 2019), table.express (Sarda-Espinosa, 2019), tidyfast (Barrett, 2020),\ntidytable (Fairbanks, 2020), etc. Nevertheless, tidyfst holds its unique features that no alternative compares so far. One important feature is the support of data manipulation on fst file\nsupported by fst package (Klik, 2020). It means the users could parse the data frames stored\nin disk first and load the minimum needed subsets to compute on. Other features include\nconvenient column selection in various forms (regular expression, index, etc.), more concise\nparameter settings and new verbs for frequently-used data operations.\nFurthermore, to save memory and lift speed to a higher level, tidyft (Huang, 2020b) has been\ndesigned, which utilizes modification by reference feature from data.table whenever possible.\nThe tidyfst and tidyft share similar parameter settings, but function names of tidyft are even\nsimpler (functions in tidyfst usually ends with “_dt”, which tidyft does not). Though tidyft\nhas better performance than tidyfst, it is less robust and demands the users to have deeper\nunderstanding on the concepts of modification by reference in data.table.\nHopefully, tidyfst could provide some reference for the design of dplyr and bring convenience\nto even data.table users by wrapping some complicated operations in concise steps.",
+   "margin_text": "DOI: 10.21105/joss.02388\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mikkel Meyer Andersen\n\nReviewers:\n• @tomsing1\n• @rcannood\n\nSubmitted: 02 June 2020\nPublished: 21 August 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3175,
+   "char_end": 5401,
+   "text": "Acknowledgement\n\nThe author of maditr, Gregory Demin and the author of fst, Marcus Klik have helped us a\nlot in the development of this work. It is so lucky to have them (and many other selfless\ncontributors) in the same open source community of R.\n\nReferences\n\nBarrett, T. (2020). Tidyfast: Fast tidying of data. Retrieved from https://CRAN.R-project.\norg/package=tidyfast\nDemin, G. (2019). Maditr: Fast data aggregation, modification, and filtering with pipes and\n’data.table’. Retrieved from https://CRAN.R-project.org/package=maditr\nDowle, M., & Srinivasan, A. (2019). Data.table: Extension of ‘data.frame‘. Retrieved from\nhttps://CRAN.R-project.org/package=data.table\nFairbanks, M. (2020). Tidytable: Tidy interface to ’data.table’. Retrieved from https://\nCRAN.R-project.org/package=tidytable\nHenry, L. (2020). Dtplyr: Data table back-end for ’dplyr’. Retrieved from https://CRAN.\nR-project.org/package=dtplyr\nHuang, T.-Y. (2020a). Tidyfst: Tidy verbs for fast data manipulation. Retrieved from\nhttps://CRAN.R-project.org/package=tidyfst\nHuang, T.-Y. (2020b). Tidyft: Tidy verbs for fast data operations by reference. Retrieved\nfrom https://CRAN.R-project.org/package=tidyft\nKlik, M. (2020). Fst: Lightning fast serialization of data frames for r. Retrieved from\nhttps://CRAN.R-project.org/package=fst\nR Core Team. (2020). R: A language and environment for statistical computing. Vienna,\nAustria: R Foundation for Statistical Computing. Retrieved from https://www.R-project.\norg/\nSarda-Espinosa, A. (2019). Table.express: Build ’data.table’ expressions with data manipulation verbs. Retrieved from https://CRAN.R-project.org/package=table.express\nWickham, H. (2014). Tidy data. Journal of Statistical Software, 59(10), 1-23. doi:10.18637/\njss.v059.i10\nWickham, H., Averick, M., Bryan, J., Chang, W., McGowan, L., François, R., Grolemund, G.,\net al. (2019). Welcome to the tidyverse. Journal of Open Source Software, 4(43), 1686.\ndoi:10.21105/joss.01686\nWickham, H., François, R., Henry, L., & Müller, K. (2020). Dplyr: A grammar of data\nmanipulation. Retrieved from https://CRAN.R-project.org/package=dplyr\nWickham, H., & Henry, L. (2020). Tidyr: Tidy messy data. Retrieved from https://CRAN.\nR-project.org/package=tidyr",
+   "margin_text": ""
+  }
+ ]
+}

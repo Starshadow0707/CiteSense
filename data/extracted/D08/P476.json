@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P476",
+ "doi": "10.21105/joss.06648",
+ "title": "ZodiPy: A Python package for zodiacal light simulations",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.06648.pdf",
+ "pdf_sha256": "04a768ce795802f891f7fc26104016b6c97d25471c378759c46582de9e6a7333",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 99,
+   "doc_offset": 99,
+   "heading_end": 106,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 756
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 756,
+   "doc_offset": 756,
+   "heading_end": 773,
+   "bbox": [
+    166.9,
+    385.5,
+    279.9,
+    399.4
+   ],
+   "section_end": 3400
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 413,
+   "doc_offset": 3400,
+   "heading_end": 3416,
+   "bbox": [
+    166.9,
+    180.2,
+    281.3,
+    194.1
+   ],
+   "section_end": 3836
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 849,
+   "doc_offset": 3836,
+   "heading_end": 3846,
+   "bbox": [
+    166.9,
+    302.2,
+    231.8,
+    316.1
+   ],
+   "section_end": 8372
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2985,
+   "text": "ZodiPy: A Python package for zodiacal light\nsimulations\nMetin San 1\n\n1 University of Oslo, Norway\n\nSummary\nZodiPy is an Astropy-affiliated Python package for zodiacal light simulations. Its purpose is to\nprovide the astrophysics and cosmology communities with an accessible and easy-to-use Python\ninterface to existing zodiacal light models, assisting in the analysis of infrared astrophysical\ndata and enabling quick and easy zodiacal light forecasting for future experiments. ZodiPy\nimplements the Kelsall et al. (1998) and the Planck Collaboration et al. (2014) interplanetary\n1.25−240𝜇m\n30−857GHz,\ndust models, which allow for zodiacal light simulations between\nand\nrespectively, with the possibility of extrapolating the models to other frequencies.\n\nStatement of need\nZodiacal light is the main source of diffuse radiation observed in the infrared sky between\n1 − 100𝜇m. The light comes from scattering and re-emission of sunlight by dust grains in the\ninterplanetary medium. Zodiacal light is one of the most challenging foregrounds to model in\ncosmological studies of the Extragalactic Background Light (EBL) in the infrared sky, primarily\ndue to its seasonal nature.\nTraditionally, observers of the infrared sky have had to build their own zodiacal light tools\n(see the LAMBDA foreground models page for a list of existing tools). However, these\nprograms are either only usable for specific experiments or otherwise difficult to access by\nrequiring licensed programming languages or usage of web interfaces. Modern astronomy\nand cosmology pipelines are commonly built in Python due to the wide range of available\nhigh-quality tools and open-source projects and communities, such as the Astropy project\n(Astropy Collaboration, 2013). The lack of a general-purpose zodiacal light tool in this space\nwas the primary motivation behind the development of the ZodiPy package.\nZodiPy can be used to simulate zodiacal light for arbitrary Solar system observers, meaning\nthat researchers no longer have to spend time developing their own tools from scratch. To use\nZodiPy, the user is required to provide the following data:\n1) A sequence of pointings, either in ecliptic or galactic coordinates. These can be specified\nas angles on the sky or as HEALPix (Górski et al., 2005) pixel indices.\n2) A center frequency or an instrument bandpass.\n3) Time of observation, corresponding to the pointing sequence.\n4) The heliocentric ecliptic position of the observer. If the observer is located at a major\nSolar system object, such as the Earth or the Sun-Earth-Moon barycenter L2, the position\nis instead queried through the astropy.coordinates Solar system ephemerides.\nThe predicted zodiacal light is then obtained by evaluating a sequence of line-of-sight integrals\nfrom the position of the observer and through a model of the three-dimensional interplanetary\ndust distribution. For implementation details and examples of how to apply ZodiPy to a\nreal-world dataset, see San et al. (2022).",
+   "margin_text": "DOI: 10.21105/joss.06648\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Dan Foreman-Mackey\nReviewers:\n• @dfm\n\nSubmitted: 20 April 2024\nPublished: 20 April 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2987,
+   "char_end": 6378,
+   "text": "ZodiPy has been rapidly adopted by the astronomy community, and the package has already\nbeen used by several research projects (see Aldering et al., 2023; Avitan et al., 2023; Hanzawa\net al., 2024; Rose et al., 2023; Tsumura et al., 2023), for instance, in assisting the coming\nNASA Roman Space Telescope in determining its observational fields or modeling the data\nobtained aboard the Hayabusa2 JAXA satellite.\n\nAcknowledgements\nThis work has received funding from the European Union’s Horizon 2020 research and innovation\nprogramme under grant agreement numbers 819478 (ERC; Cosmoglobe) and 772253 (ERC;\nbits2cosmology).\nThis project uses the following Python packages: Astropy (Astropy Collaboration, 2013),\nNumPy (Harris et al., 2020; Walt et al., 2011), healpy (Zonca et al., 2019), SciPy (Virtanen\net al., 2020), and jplephem (Rhodes, 2011).\n\nReferences\n\nAldering, G., Rubin, D., Rose, B., Hounsell, R., Perlmutter, S., & Deustua, S. (2023).\nRoman CCS White Paper: Balanced Prism Plus Filter Cadence in the High Latitude\nTime Domain Survey Core Community Survey. arXiv e-Prints, arXiv:2306.17219. https:\n//doi.org/10.48550/arXiv.2306.17219\nAstropy Collaboration. (2013). Astropy: A community Python package for astronomy.\nAstronomy and Astrophysics, 558. https://doi.org/10.1051/0004-6361/201322068\nAvitan, O., Schechner, Y. Y., & Behar, E. (2023). Using zodiacal light for spaceborne\ncalibration of polarimetric imagers. IEEE Transactions on Pattern Analysis and Machine\nIntelligence, 1-12. https://doi.org/10.1109/TPAMI.2023.3299526\nGórski, K. M., Hivon, E., Banday, A. J., Wandelt, B. D., Hansen, F. K., Reinecke, M., &\nBartelmann, M. (2005). HEALPix: A Framework for High-Resolution Discretization and\nFast Analysis of Data Distributed on the Sphere. Astrophysical Journal, 622(2), 759-771.\nhttps://doi.org/10.1086/427976\nHanzawa, M., Matsuura, S., Takahashi, A., Chary, R.-R., Sano, K., Takimoto, K., & Tome,\nY. (2024). Measurement of the zodiacal light absolute intensity through Fraunhofer line\nspectroscopy of the night sky with the Hale telescope. Publications of the Astronomical\nSociety of Japan, psae016. https://doi.org/10.1093/pasj/psae016\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau, D.,\nWieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Río, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nKelsall, T., Weiland, J. L., Franz, B. A., Reach, W. T., Arendt, R. G., Dwek, E., Freudenreich,\nH. T., Hauser, M. G., Moseley, S. H., Odegard, N. P., Silverberg, R. F., & Wright, E. L.\n(1998). The COBE Diffuse Infrared Background Experiment Search for the Cosmic Infrared\nBackground. II. Model of the Interplanetary Dust Cloud. Astrophysical Journal, 508(1),\n44-73. https://doi.org/10.1086/306380\nPlanck Collaboration, Ade, P. A. R., Aghanim, N., Armitage-Caplan, C., Arnaud, M., Ashdown,\nM., Atrio-Barandela, F., Aumont, J., Baccigalupi, C., Banday, A. J., Barreiro, R. B., Bartlett,\nJ. G., Battaner, E., Benabed, K., Benoıt̂ , A., Benoit-Lévy, A., Bernard, J.-P., Bersanelli,\nM., Bielewicz, P., … Zonca, A. (2014). Planck 2013 results. XIV. Zodiacal emission.\nAstronomy and Astrophysics, 571, A14. https://doi.org/10.1051/0004-6361/201321562",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6380,
+   "char_end": 8372,
+   "text": "Rhodes, B. C. (2011). PyEphem: Astronomical Ephemeris for Python. Astrophysics Source\nCode Library, record ascl:1112.014.\nRose, B., Aldering, G., Hounsell, R., Joshi, B., Rubin, D., Scolnic, D., Perlmutter, S., Deustua,\nS., & Sako, M. (2023). Roman CCS White Paper: Considerations for Selecting Fields\nfor the Roman High-latitude Time Domain Core Community Survey. arXiv e-Prints,\narXiv:2306.17226. https://doi.org/10.48550/arXiv.2306.17226\nSan, M., Herman, D., Erikstad, G. B., Galloway, M., & Watts, D. (2022). COSMOGLOBE:\nSimulating zodiacal emission with ZodiPy. Astronomy and Astrophysics, 666, A107.\nhttps://doi.org/10.1051/0004-6361/202244133\nTsumura, K., Matsuura, S., Sano, K., Iwata, T., Yano, H., Kitazato, K., Takimoto, K., Yamada,\nM., Morota, T., Kouyama, T., Hayakawa, M., Yokota, Y., Tatsumi, E., Matsuoka, M.,\nSakatani, N., Honda, R., Kameda, S., Suzuki, H., Cho, Y., … Sugita, S. (2023). Heliocentric\ndistance dependence of zodiacal light observed by Hayabusa2#. Earth, Planets and Space,\n75(1), 121. https://doi.org/10.1186/s40623-023-01856-x\nVirtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D.,\nBurovski, E., Peterson, P., Weckesser, W., Bright, J., van der Walt, S. J., Brett, M., Wilson,\nJ., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E., … SciPy\n1.0 Contributors. (2020). SciPy 1.0: Fundamental Algorithms for Scientific Computing in\nPython. Nature Methods, 17, 261-272. https://doi.org/10.1038/s41592-019-0686-2\nWalt, S. van der, Colbert, S. C., & Varoquaux, G. (2011). The NumPy array: A structure\nfor efficient numerical computation. Computing in Science & Engineering, 13(2), 22-30.\nhttps://doi.org/10.1109/MCSE.2011.37\nZonca, A., Singer, L. P., Lenz, D., Reinecke, M., Rosset, C., Hivon, E., & Gorski, K. M. (2019).\nHealpy: Equal area pixelization and spherical harmonics transforms for data on the sphere\nin python. Journal of Open Source Software, 4(35), 1298. https://doi.org/10.21105/joss.\n01298",
+   "margin_text": ""
+  }
+ ]
+}

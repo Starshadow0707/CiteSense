@@ -1,0 +1,145 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P454",
+ "doi": "10.21105/joss.02968",
+ "title": "Riroriro: Simulating gravitational waves and evaluating their detectability in Python",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.02968.pdf",
+ "pdf_sha256": "da8381253ec879ca70b993014388bea85274efee70434d56a1f5bcd24e89151c",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 217,
+   "doc_offset": 217,
+   "heading_end": 224,
+   "bbox": [
+    166.9,
+    258.8,
+    228.2,
+    273.1
+   ],
+   "section_end": 1178
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1178,
+   "doc_offset": 1178,
+   "heading_end": 1195,
+   "bbox": [
+    166.9,
+    452.5,
+    293.0,
+    466.9
+   ],
+   "section_end": 3726
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 565,
+   "doc_offset": 3726,
+   "heading_end": 3734,
+   "bbox": [
+    166.9,
+    214.3,
+    222.6,
+    228.6
+   ],
+   "section_end": 4830
+  },
+  {
+   "heading": "Research",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1669,
+   "doc_offset": 4830,
+   "heading_end": 4838,
+   "bbox": [
+    166.9,
+    493.7,
+    225.2,
+    508.0
+   ],
+   "section_end": 5680
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2519,
+   "doc_offset": 5680,
+   "heading_end": 5695,
+   "bbox": [
+    166.9,
+    657.5,
+    284.4,
+    671.8
+   ],
+   "section_end": 5840
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5840,
+   "heading_end": 5850,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 9071
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 3159,
+   "text": "Riroriro: Simulating gravitational waves and evaluating\ntheir detectability in Python\n\nWouter G. J. van Zeist1, Héloïse F. Stevance1, and J. J. Eldridge1\n\n1 Department of Physics, University of Auckland, New Zealand\n\nSummary\n\nRiroriro is a Python package to simulate the gravitational waveforms of binary mergers\nof black holes and/or neutron stars, and calculate several properties of these mergers and\nwaveforms, specifically relating to their observability by gravitational wave detectors.\nThe gravitational waveform simulation of Riroriro is based upon the methods of Buskirk\n& Babiuc-Hamilton (2019), a paper which describes a computational implementation of an\nearlier theoretical gravitational waveform model by Huerta et al. (2017), using post-Newtonian\nexpansions and an approximation called the implicit rotating source to simplify the Einstein\nfield equations and simulate gravitational waves. Riroriro’s calculation of signal-to-noise\nratios (SNR) of gravitational wave events is based on the methods of Barrett et al. (2018),\nwith the simpler gravitational wave model Findchirp (Allen et al., 2012) being used for\ncomparison and calibration in these calculations.\n\nStatement of Need\n\nThe field of gravitational wave astronomy has been especially active since the first observation\nof gravitational waves was announced in 2016 (Abbott et al., 2016). Observations of gravitational waves from binary mergers can provide unique information about their progenitors and\nstellar populations, especially when combined with electromagnetic observations in the field\ncalled multi-messenger astronomy. A major factor in the successful detection and analysis of\ngravitational wave signals is the creation of simulations of such signals which observed data\ncan be compared to. Because of this, multiple gravitational wave models have been created\nover the years. In particular, the gravitational wave observatories LIGO and Virgo have created\ntheir own models to use as templates in gravitational wave searches, with the main software\nfor this being LALSuite (LIGO Scientific Collaboration, 2018). Various research groups have\ncreated waveform models, with some examples of recent sophisticated waveform models being\nIMRPhenomXPHM (Pratten et al., 2020) and SEOBNRv4PHM (Ossokine et al., 2020), which are\nboth also available in LALSuite.\nWe have not tested if the waveform model of Riroriro that is based on Huerta et al. (2017)\nand Buskirk & Babiuc-Hamilton (2019) is accurate enough to use for parameter estimation\nof detected gravitational wave transients as this was not within the scope of our project; it\nis likely that accurate parameter estimation requires careful modelling of the ringdown phase,\nespecially for the most massive mergers. However, we use a level of accuracy adequate for\nour aim of modelling the detectability of gravitational wave transients predicted by stellar\npopulation syntheses. Furthermore, the code of Riroriro is structured and commented in\nsuch a way that each step in the process of the simulation is individually identifiable and\nmodifiable by users. Users could also substitute in functions from other algorithms or even",
+   "margin_text": "DOI: 10.21105/joss.02968\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Dan Foreman-Mackey\nReviewers:\n• @GregoryAshton\n• @katiebreivik\n\nSubmitted: 09 December 2020\nPublished: 10 March 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3161,
+   "char_end": 5838,
+   "text": "use the detectability modules on waveforms from other sources, as long as the user puts these\nin Riroriro’s format.\nRiroriro combines areas covered by previous models (such as gravitational wave simulation,\nSNR calculation, horizon distance calculation) into a single package with broader scope and\nversatility in Python, a programming language that is ubiquitous in astronomy. Aside from\nbeing a research tool, Riroriro is also designed to be easy to use and modify, and it can\nalso be used as an educational tool for students learning about gravitational waves.\n\nFeatures\n\nFeatures of Riroriro include:\n\n• Simulating the gravitational waveform signal from a binary merger of two black holes,\ntwo neutron stars or a black hole and a neutron star and outputting the data of this\nsignal in terms of frequency and strain amplitude.\n• Using a gravitational wave output and given a detector noise spectrum (such spectra\nare made publicly available by LIGO), calculating the signal-to-noise ratio (SNR) of the\nsignal at a given distance assuming optimal alignment.\n• Calculating the horizon distance (maximum distance at which an event could be observed) for a gravitational wave model and a given detector.\n• Given the optimal-alignment SNR of an event, evaluating its detectability, the probability\nthat the event would be detected with a SNR above the commonly used threshold of\n8, if the alignment would be arbitrary. These results could then be combined with\npopulation synthesis calculations to estimate how many of the predicted mergers would\nbe detected.\n\nIn addition, to help users get started with Riroriro, we have created Jupyter Notebook\ntutorials (see here).\n\nResearch\n\nRiroriro has been used for research in conjunction with BPASS, a suite of computer programs\nthat simulates the evolution of a population of binary and single-star systems from a wide\nrange of initial conditions and predicts their electromagnetic spectral emission (Eldridge et\nal., 2017; Stanway & Eldridge, 2018). There is also a Python interface for BPASS called Hoki\n(Stevance et al., 2020). This research took rates of formation of merging systems from BPASS\nand then evaluated the detectability of the gravitational wave signals from those systems using\nRiroriro. This was done to obtain predictions of the rates at which gravitational waves of\ndifferent types would be expected to be observed, which can then be directly compared to those\nevents found by the LIGO/Virgo gravitational wave observatories (Ghodla et al., forthcoming).\n\nAcknowledgments\n\nHFS and JJE acknowledge support from the University of Auckland and also the Royal Society\nof New Zealand Te Apārangi under the Marsden Fund.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5840,
+   "char_end": 9071,
+   "text": "References\n\nAbbott, B. P., Abbott, R., Abbott, T. D., Abernathy, M. R., Acernese, F., Ackley, K.,\nAdams, C., Adams, T., Addesso, P., Adhikari, R. X., Adya, V. B., Affeldt, C., Agathos,\nM., Agatsuma, K., Aggarwal, N., Aguiar, O. D., Aiello, L., Ain, A., Ajith, P., … Virgo\nCollaboration. (2016). Observation of gravitational waves from a binary black hole merger.\nPhys. Rev. Lett., 116(6), 061102. https://doi.org/10.1103/PhysRevLett.116.061102\nAllen, B., Anderson, W. G., Brady, P. R., Brown, D. A., & Creighton, J. D. E. (2012).\nFINDCHIRP: An algorithm for detection of gravitational waves from inspiraling compact\nbinaries. Phys. Rev. D, 85(12), 122006. https://doi.org/10.1103/PhysRevD.85.122006\nBarrett, J. W., Gaebel, S. M., Neijssel, C. J., Vigna-Gómez, A., Stevenson, S., Berry, C. P. L.,\nFarr, W. M., & Mandel, I. (2018). Accuracy of inference on the physics of binary evolution\nfrom gravitational-wave observations. MNRAS, 477(4), 4685-4695. https://doi.org/10.\n1093/mnras/sty908\nBuskirk, D., & Babiuc-Hamilton, M. C. (2019). A complete analytic gravitational wave\nmodel for undergraduates. European Journal of Physics, 40(2), 025603. https://doi.org/\n10.1088/1361-6404/aaf81e\nEldridge, J. J., Stanway, E. R., Xiao, L., McClelland, L. A. S., Taylor, G., Ng, M., Greis,\nS. M. L., & Bray, J. C. (2017). Binary Population and Spectral Synthesis Version 2.1:\nConstruction, observational verification, and new results. Publ. Astron. Soc. Aust., 34,\ne058. https://doi.org/10.1017/pasa.2017.51\nGhodla, S., van Zeist, W. G. J., Eldridge, J. J., Stevance, H. F., & Stanway, E. R. (forthcoming). Predicting the LIGO/VIRGO O3a GW transient mass distributions with BPASS.\nForthcoming.\nHuerta, E. A., Kumar, P., Agarwal, B., George, D., Schive, H.-Y., Pfeiffer, H. P., Haas, R.,\nRen, W., Chu, T., Boyle, M., Hemberger, D. A., Kidder, L. E., Scheel, M. A., & Szilagyi,\nB. (2017). Complete waveform model for compact binaries on eccentric orbits. Phys. Rev.\nD, 95(2), 024038. https://doi.org/10.1103/PhysRevD.95.024038\nLIGO Scientific Collaboration. (2018). LIGO Algorithm Library - LALSuite. Free software\n(GPL). https://doi.org/10.7935/GT1W-FZ16\nOssokine, S., Buonanno, A., Marsat, S., Cotesta, R., Babak, S., Dietrich, T., Haas, R.,\nHinder, I., Pfeiffer, H. P., Pürrer, M., Woodford, C. J., Boyle, M., Kidder, L. E., Scheel,\nM. A., & Szilágyi, B. (2020). Multipolar effective-one-body waveforms for precessing\nbinary black holes: Construction and validation. Phys. Rev. D, 102(4), 044055. https:\n//doi.org/10.1103/PhysRevD.102.044055\nPratten, G., García-Quirós, C., Colleoni, M., Ramos-Buades, A., Estellés, H., Mateu-Lucena,\nM., Jaume, R., Haney, M., Keitel, D., Thompson, J. E., & Husa, S. (2020). Let’s twist\nagain: Computationally efficient models for the dominant and sub-dominant harmonic\nmodes of precessing binary black holes. arXiv e-Prints, arXiv:2004.06503. http://arxiv.\norg/abs/2004.06503\nStanway, E. R., & Eldridge, J. J. (2018). Re-evaluating old stellar populations. MNRAS,\n479(1), 75-93. https://doi.org/10.1093/mnras/sty1353\nStevance, H. F., Eldridge, J. J., & Stanway, E. R. (2020). Hoki: Making BPASS accessible\nthrough Python. The Journal of Open Source Software, 5(45), 1987. https://doi.org/10.\n21105/joss.01987",
+   "margin_text": ""
+  }
+ ]
+}

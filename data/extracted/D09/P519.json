@@ -1,0 +1,135 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P519",
+ "doi": "10.21105/joss.04040",
+ "title": "Interface to high-performance periodic coupled-cluster theory calculations with atom-centered, localized basis functions",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.04040.pdf",
+ "pdf_sha256": "5bb9987e4243d76446f54576b23f03708cb4295eba3b23fc5ae2033f1e4603ef",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 370,
+   "doc_offset": 370,
+   "heading_end": 377,
+   "bbox": [
+    166.9,
+    304.1,
+    228.2,
+    318.4
+   ],
+   "section_end": 5853
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2454,
+   "doc_offset": 5853,
+   "heading_end": 5870,
+   "bbox": [
+    166.9,
+    448.9,
+    289.7,
+    463.2
+   ],
+   "section_end": 7683
+  },
+  {
+   "heading": "Acknowledgement",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 7683,
+   "heading_end": 7698,
+   "bbox": [
+    166.9,
+    101.7,
+    285.6,
+    116.0
+   ],
+   "section_end": 7891
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 208,
+   "doc_offset": 7891,
+   "heading_end": 7901,
+   "bbox": [
+    166.9,
+    181.8,
+    237.6,
+    196.2
+   ],
+   "section_end": 15431
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 3397,
+   "text": "Interface to high-performance periodic coupled-cluster\ntheory calculations with atom-centered, localized basis\nfunctions\nEvgeny Moerman1, Felix Hummel2, Andreas Grüneis2, Andreas Irmler2,\nand Matthias Scheffler1\n\n1 The NOMAD Laboratory at the Fritz Haber Institute of the Max Plank Society, Berlin, Germany 2\nInstitute for Theoretical Physics, TU Wien, Vienna, Austria\n\nSummary\nA major part of computational materials science and computational chemistry concerns calculations of total energy differences and electronic excitations of poly-atomic systems. Currently,\nthe most prevalent method for such computations is density-functional theory (Hohenberg &\nKohn, 1964) (DFT) based on the Kohn-Sham formalism (Kohn & Sham, 1965) (KS) together\nwith one of the numerous exchange-correlation (xc) approximations (Civalleri et al., 2012;\nSousa et al., 2007). The trade-off between comparably low computational cost and often\nreliably accurate results render it the dominant method in the field. Often, however, the\naccuracy of the xc approximations is not sufficent and uncertain, in particular when electronic\ncorrelations play a decisive role (Savin & Johnson, 2014; Zhang et al., 2016; Zhang & Grüneis,\n2019).\nCoupled-cluster (CC) methods (Čı́žek, 1966), while substantially more computationally expensive have proven to be significantly more accurate and reliable, at least for molecules\nand non-metallic solids. On these grounds, they allow for a systematic accuracy benchmark\nof other methods. Indeed, in molecular quantum chemistry the CC approach is considered\nthe gold standard for a theoretical description of binding energies and electronic properties\n(Chan, 2019). It is typically used (at least) for benchmark studies. While the original CC\nmethodology allows one to calculate the ground-state total energy of a system, it is also\npossible to compute properties of excited states using the equation-of-motion formalism of\nCC (EOM-CC) with comparable accuracy and reliability (Stanton & Bartlett, 1993). The\nconventional CC approach is limited, however, to systems with about 50 electrons (Feller &\nDixon, 2001; Gyevi-Nagy et al., 2019). By employing approximations, which exploit the locality\nof electronic correlation, materials with a couple of hundreds of electrons have been calculated\nvia local natural orbital CC (LNO-CC) (Nagy & Kállay, 2019) and explicitly correlated pair\nnatural orbital CC (PNO-CC-F12) (Ma & Werner, 2021). The extension of CC to periodic\nsystems (Hirata et al., 2004) has been explored to a great degree by the research groups of\nAndreas Grüneis and Garnet Chan.\nIn the work of Andreas Grüneis et al. the periodic formulation of CC was, for example, applied\nto study the adsorption behavior and surface chemistry of 2-dimensional materials including\ngraphene (Al-Hamdani et al., 2017), boron nitride (Brandenburg et al., 2019) and surfaces\n(Tsatsoulis et al., 2018). These studies showed that CC yields consistently accurate adsorption\nenergies and reaction energetics. The work of the groups of Garnet Chan and Timothy\nBerkelbach addressed the electronic properties of 2- and 3-dimensional materials. By applying\nthe periodic equation-of-motion (EOM) CC formalism, band paths, optical spectra and band\ngaps of various materials (diamond, silicon, nickel oxide and others)\nhave been investigated (Gao et al., 2020; McClain et al., 2017; Wang & Berkelbach, 2020).",
+   "margin_text": "DOI: 10.21105/joss.04040\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Rachel Kurchin\nReviewers:\n• @awvwgk\n• @wcwitt\n\nSubmitted: 24 December 2021\nPublished: 25 June 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3399,
+   "char_end": 7681,
+   "text": "It is important to note that all the periodic CC calculations published so far utilized pseudopotentials (Kresse & Joubert, 1999) to avoid explicit treatment of core electrons. One notable\ndistinction between the works of the two groups is the type of basis set used. While the CC4S\ncode of Andreas Grüneis et al. uses a plane-wave basis, the group of Garnet Chan performs\ntheir calculations using gaussian basis sets (McClain et al., 2017; Sun et al., 2018). Localized\natom-centred basis sets like gaussian orbitals or numerical atomic orbitals (NAO) (Blum et al.,\n2009) can potentially decrease the computational cost. This is mostly due to the locality of\nthe basis functions and their improved description of the atomic core region, which decreases\nthe number of basis functions necessary for accurate computations of the system.\nThis paper describes a generalizable interface, called CC-aims, to the Coupled-Cluster for\nsolids code (CC4S) developed by Andreas Grüneis et al. The interface is formulated in a\ngeneral way and demonstrated here for the all-electron FHI-aims code (Blum et al., 2009). A\ngeneralization to other codes with atom-centered basis functions should be straightforward.\nThis interface expands the power of electronic-structure theory codes to a variety of correlated methods. These include Møller-Plesset perturbation theory to second order (MP2),\ncoupled-cluster theory including single and double excitations (CCSD) and CCSD including\nthe perturbative treatment of triple excitations (CCSD(T)). Implementations of EOM-CC for\nneutral (EE-EOM-CC) and charged (IP-EOM-CC/EA-EOM-CC) excitations are currently under\ndevelopment. CC-aims can be used directly by any software package which uses a localized\nbasis set and employs a resolution-of-identity scheme (Ren et al., 2012) (RI). This also includes\nlocal RI schemes, which expand products of atomic orbital basis function (AOs) pairs only\nusing auxiliary basis functions that are localized on either of the atoms of the AOs. Primary\nexamples for this family of localized schemes is the RI-LVL approach employed by FHI-aims\n(Ihrig et al., 2015), ADF (Förster & Visscher, 2020) and ABACUS (Lin et al., 2020) and\nthe the pair-atomic RI (PARI) (Merlot et al., 2013). In addition to that, more conventional\nnon-local schemes, which are predominantly used in molecular calculations, like RI-V (Whitten,\n1973) and RI-SVS (Feyereisen et al., 1993) are recognized by CC-aims as well.\n\nStatement of need\nThe CC-aims interface constitutes a practical alternative to each ab initio code implementing\nits own set of quantum chemistry wave function methods. Instead, CC4S and, by extension,\nCC-aims merely requires the ab initio code to provide a number of input quantities, most of\nwhich are generated during a Hartree-Fock or a Kohn-Sham calculation anyway. In return, the\ninterfaced code gains access to an ever-growing number of wave function methods. The only\ninput quantity of CC4S that is not typically calculated in quantum chemistry or electronic\nstructure codes, but which is computed by CC-aims, is the Coulomb vertex (Hummel et al.,\n2017). The Coulomb vertex, a rank-3 tensor, constitutes a memory-saving approximation\nof the rank-4 tensor of Coulomb integrals. The storage of Coulomb integrals is the major\nmemory bottleneck in CC calculations, so that the utilization of the Coulomb vertex expands\nthe scope of system sizes which can be calculated. While in the case of localized orbitals\nthe herein presented CC-aims interface can be used, in the case of plane-wave basis sets a\ndifferent approach to calculate the Coulomb vertex has to be taken, which is described in\n(Hummel et al., 2017). For quantum chemistry programs employing a localized basis, an\nRI scheme is also needed (and thus may need to be implemented). CC-aims allows software\npackages which either lack certain quantum chemistry algorithms completely or which only\noffer insufficiently optimized implementations easy access to these methods. Interfaces like\nCC-aims will substantially accelerate the research done in areas where DFT is too inaccurate or\ntoo unreliable, by allowing many electronic structure codes to participate in these investigations\nwithout the time-consuming effort of implementing correlated wave-function methods.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7683,
+   "char_end": 10938,
+   "text": "Acknowledgement\nThis work received funding from the European Union’s Horizon 2020 Research and Innovation\nProgramme (grant agreement No. 951786, the NOMAD CoE), and the ERC Advanced Grant\nTEC1P (No. 740233)\n\nReferences\nAl-Hamdani, Y. S., Rossi, M., Alfe, D., Tsatsoulis, T., Ramberger, B., Brandenburg, J. G.,\nZen, A., Kresse, G., Grüneis, A., Tkatchenko, A., & others. (2017). Properties of the\nwater to boron nitride interaction: From zero to two dimensions with benchmark accuracy.\nThe Journal of Chemical Physics, 147(4), 044710. https://doi.org/10.1063/1.4985878\nBlum, V., Gehrke, R., Hanke, F., Havu, P., Havu, V., Ren, X., Reuter, K., & Scheffler, M.\n(2009). Ab initio molecular simulations with numeric atom-centered orbitals. Computer\nPhysics Communications, 180(11), 2175-2196. https://doi.org/10.1016/j.cpc.2009.06.022\nBrandenburg, J. G., Zen, A., Fitzner, M., Ramberger, B., Kresse, G., Tsatsoulis, T., Grüneis,\nA., Michaelides, A., & Alfè, D. (2019). Physisorption of water on graphene: Subchemical\naccuracy from many-body electronic structure methods. The Journal of Physical Chemistry\nLetters, 10(3), 358-368. https://doi.org/10.1021/acs.jpclett.8b03679\nChan, B. (2019). The CUAGAU set of coupled-cluster reference data for small copper, silver,\nand gold compounds and assessment of DFT methods. The Journal of Physical Chemistry\nA, 123(27), 5781-5788. https://doi.org/10.1021/acs.jpca.9b03976\nCivalleri, B., Presti, D., Dovesi, R., & Savin, A. (2012). On choosing the best density functional approximation. Chem. Modell, 9, 168-185. https://doi.org/10.1039/\n9781849734790-00168\nČı́žek, J. (1966). On the correlation problem in atomic and molecular systems. Calculation of\nwavefunction components in ursell-type expansion using quantum-field theoretical methods.\nThe Journal of Chemical Physics, 45(11), 4256-4266.\nFeller, D., & Dixon, D. A. (2001). Extended benchmark studies of coupled cluster theory\nthrough triple excitations. The Journal of Chemical Physics, 115(8), 3484-3496. https:\n//doi.org/10.1063/1.1388045\nFeyereisen, M., Fitzgerald, G., & Komornicki, A. (1993). Use of approximate integrals in\nab initio theory. An application in MP2 energy calculations. Chemical Physics Letters,\n208(5-6), 359-363. https://doi.org/10.1016/0009-2614(93)87156-w\nFörster, A., & Visscher, L. (2020). Low-order scaling g 0 w 0 by pair atomic density fitting.\nJournal of Chemical Theory and Computation, 16(12), 7381-7399.\nGao, Y., Sun, Q., Jason, M. Y., Motta, M., McClain, J., White, A. F., Minnich, A. J., &\nChan, G. K.-L. (2020). Electronic structure of bulk manganese oxide and nickel oxide from\ncoupled cluster theory. Physical Review B, 101(16), 165138. https://doi.org/10.1103/\nphysrevb.101.165138\nGyevi-Nagy, L., Kállay, M., & Nagy, P. R. (2019). Integral-direct and parallel implementation\nof the CCSD (t) method: Algorithmic developments and large-scale applications. Journal\nof Chemical Theory and Computation, 16(1), 366-384. https://doi.org/10.1021/acs.jctc.\n9b00957\nHirata, S., Podeszwa, R., Tobita, M., & Bartlett, R. J. (2004). Coupled-cluster singles and\ndoubles for extended systems. The Journal of Chemical Physics, 120(6), 2581-2592.\nHohenberg, P., & Kohn, W. (1964). Inhomogeneous electron gas. Physical Review, 136(3B),\nB864.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10940,
+   "char_end": 14652,
+   "text": "Hummel, F., Tsatsoulis, T., & Grüneis, A. (2017). Low rank factorization of the coulomb\nintegrals for periodic coupled cluster theory. The Journal of Chemical Physics, 146(12),\n124105. https://doi.org/10.1063/1.4977994\nIhrig, A. C., Wieferink, J., Zhang, I. Y., Ropo, M., Ren, X., Rinke, P., Scheffler, M., &\nBlum, V. (2015). Accurate localized resolution of identity approach for linear-scaling hybrid\ndensity functionals and for many-body perturbation theory. New Journal of Physics, 17(9),\n093020. https://doi.org/10.1088/1367-2630/17/9/093020\nKohn, W., & Sham, L. J. (1965). Self-consistent equations including exchange and correlation\neffects. Physical Review, 140(4A), A1133.\nKresse, G., & Joubert, D. (1999). From ultrasoft pseudopotentials to the projector augmentedwave method. Physical Review b, 59(3), 1758. https://doi.org/10.1103/physrevb.59.1758\nLin, P., Ren, X., & He, L. (2020). Accuracy of localized resolution of the identity in periodic\nhybrid functional calculations with numerical atomic orbitals. The Journal of Physical\nChemistry Letters, 11(8), 3082-3088. https://doi.org/10.1021/acs.jpclett.0c00481\nMa, Q., & Werner, H.-J. (2021). Scalable electron correlation methods. 8. Explicitly\ncorrelated open-shell coupled-cluster with pair natural orbitals PNO-RCCSD (t)-F12 and\nPNO-UCCSD (t)-F12. Journal of Chemical Theory and Computation, 17(2), 902-926.\nhttps://doi.org/10.1021/acs.jctc.0c01129\nMcClain, J., Sun, Q., Chan, G. K.-L., & Berkelbach, T. C. (2017). Gaussian-based coupledcluster theory for the ground-state and band structure of solids. Journal of Chemical\nTheory and Computation, 13(3), 1209-1218. https://doi.org/10.1021/acs.jctc.7b00049\nMerlot, P., Kjærgaard, T., Helgaker, T., Lindh, R., Aquilante, F., Reine, S., & Pedersen, T. B.\n(2013). Attractive electron-electron interactions within robust local fitting approximations.\nJournal of Computational Chemistry, 34(17), 1486-1496. https://doi.org/10.1002/jcc.\n23284\nNagy, P. R., & Kállay, M. (2019). Approaching the basis set limit of CCSD (t) energies for\nlarge molecules with local natural orbital coupled-cluster methods. Journal of Chemical\nTheory and Computation, 15(10), 5275-5298. https://doi.org/10.1021/acs.jctc.9b00511\nRen, X., Rinke, P., Blum, V., Wieferink, J., Tkatchenko, A., Sanfilippo, A., Reuter, K.,\n& Scheffler, M. (2012). Resolution-of-identity approach to hartree-fock, hybrid density\nfunctionals, RPA, MP2 and GW with numeric atom-centered orbital basis functions. New\nJournal of Physics, 14(5), 053020. https://doi.org/10.1088/1367-2630/14/5/053020\nSavin, A., & Johnson, E. R. (2014). Judging density-functional approximations: Some pitfalls\nof statistics. Density Functionals, 81-95. https://doi.org/10.1007/128_2014_600\nSousa, S. F., Fernandes, P. A., & Ramos, M. J. (2007). General performance of density\nfunctionals. The Journal of Physical Chemistry A, 111(42), 10439-10452.\nStanton, J. F., & Bartlett, R. J. (1993). The equation of motion coupled-cluster method. A\nsystematic biorthogonal approach to molecular excitation energies, transition probabilities,\nand excited state properties. The Journal of Chemical Physics, 98(9), 7029-7039. https:\n//doi.org/10.1063/1.464746\nSun, Q., Berkelbach, T. C., Blunt, N. S., Booth, G. H., Guo, S., Li, Z., Liu, J., McClain, J. D.,\nSayfutyarova, E. R., Sharma, S., & others. (2018). PySCF: The python-based simulations of\nchemistry framework. Wiley Interdisciplinary Reviews: Computational Molecular Science,\n8(1), e1340.\nTsatsoulis, T., Sakong, S., Groß, A., & Grüneis, A. (2018). Reaction energetics of hydrogen on\nsi (100) surface: A periodic many-electron theory study. The Journal of Chemical Physics,\n149(24), 244105. https://doi.org/10.1063/1.5055706",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14654,
+   "char_end": 15431,
+   "text": "Wang, X., & Berkelbach, T. C. (2020). Excitons in solids from periodic equation-of-motion\ncoupled-cluster theory. Journal of Chemical Theory and Computation, 16(5), 3095-3103.\nhttps://doi.org/10.1021/acs.jctc.0c00101\nWhitten, J. L. (1973). Coulombic potential energy integrals and approximations. The Journal\nof Chemical Physics, 58(10), 4496-4501. https://doi.org/10.1063/1.1679012\nZhang, I. Y., & Grüneis, A. (2019). Coupled cluster theory in materials science. Frontiers in\nMaterials, 6, 123. https://doi.org/10.3389/fmats.2019.00123\nZhang, I. Y., Rinke, P., Perdew, J. P., & Scheffler, M. (2016). Towards efficient orbitaldependent density functionals for weak and strong correlation. Physical Review Letters,\n117(13), 133002. https://doi.org/10.1103/physrevlett.117.133002",
+   "margin_text": ""
+  }
+ ]
+}

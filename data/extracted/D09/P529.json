@@ -1,0 +1,194 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P529",
+ "doi": "10.21105/joss.05999",
+ "title": "PyTASER: Simulating transient absorption spectroscopy (TAS) for crystals from first principles",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.05999.pdf",
+ "pdf_sha256": "867c5cb0ab235355ffe83988876f9e1d6d2f4548bdb363722d1dc992e1ed1ae1",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 599,
+   "doc_offset": 599,
+   "heading_end": 606,
+   "bbox": [
+    166.9,
+    310.6,
+    223.2,
+    324.5
+   ],
+   "section_end": 4547
+  },
+  {
+   "heading": "JDOS method",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1332,
+   "doc_offset": 4547,
+   "heading_end": 4558,
+   "bbox": [
+    166.9,
+    449.3,
+    240.6,
+    460.9
+   ],
+   "section_end": 6659
+  },
+  {
+   "heading": "Optics method",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 340,
+   "doc_offset": 6659,
+   "heading_end": 6672,
+   "bbox": [
+    166.9,
+    200.6,
+    241.5,
+    212.2
+   ],
+   "section_end": 7346
+  },
+  {
+   "heading": "Differential absorption",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1027,
+   "doc_offset": 7346,
+   "heading_end": 7369,
+   "bbox": [
+    166.9,
+    372.5,
+    279.0,
+    384.1
+   ],
+   "section_end": 8037
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1718,
+   "doc_offset": 8037,
+   "heading_end": 8054,
+   "bbox": [
+    166.9,
+    547.7,
+    279.9,
+    561.6
+   ],
+   "section_end": 10783
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1650,
+   "doc_offset": 10783,
+   "heading_end": 10799,
+   "bbox": [
+    166.9,
+    547.7,
+    281.3,
+    561.6
+   ],
+   "section_end": 11503
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 2370,
+   "doc_offset": 11503,
+   "heading_end": 11513,
+   "bbox": [
+    166.9,
+    699.4,
+    231.8,
+    713.4
+   ],
+   "section_end": 15733
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3213,
+   "text": "PyTASER: Simulating transient absorption\nspectroscopy (TAS) for crystals from first principles\n\nSavyasanchi Aggarwal 1,2, Seán R. Kavanagh 1,2, Young Won Woo1,3,\nLucas G. Verga 1, Alex M. Ganose 4, and Aron Walsh 1¶\n\n1 Thomas Young Centre and Department of Materials, Imperial College London, London, United\nKingdom 2 Thomas Young Centre and Department of Chemistry, University College London, London,\nUnited Kingdom 3 Department of Materials Science and Engineering, Yonsei University, Seoul, Korea 4\nDepartment of Chemistry, Imperial College London, London, United Kingdom ¶ Corresponding author\n\nSummary\n\nDifferential absorption (DA) concerns the varying absorption of electromagnetic radiation by\ndifferent substances, leading to distinctive spectral features used for identification or analysis.\nTransient absorption spectroscopy (TAS) is one such technique that optically probes short-lived\nexcited states.\nTAS is a powerful tool used to characterise the optical properties and time-evolution of\nelectronically excited states in materials. This is achieved by comparing the differences in\noptical absorption spectra between the ground ‘dark’ state and a photo-excited ‘light’ state,\nwith a variable time delay between the two measurements to incorporate the time evolution of\nthe excited state (Berera et al., 2009; Porter & Norrish, 1997). Equation 1 shows how this\ncan be calculated.\n\nΔ𝛼(Δ𝑡) = 𝛼\n(Δ𝑡) − 𝛼\n(1)\n𝑙𝑖𝑔ℎ𝑡\n𝑑𝑎𝑟𝑘\nHere, 𝛼 refers to the effective absorption of the material system at the specified light conditions.\nΔ𝑡 refers to the time-delay between initial photo-excitation and absorption measurement.\nThe approach is widely used to understand microscopic processes in photochemical and\nelectrochemical transformations, including complex phenomena such as electron trapping\nand carrier recombination (Clarke & Durrant, 2010; Kafizas et al., 2016), which dictate\nperformance across many optoelectronic applications, such as solar cells (Kavanagh et al.,\n2021), photocatalysts (Pastor et al., 2022) and LEDs (Huang et al., 2021). The drawback of\nmodern TAS is that the spectra are often difficult to interpret - especially for crystals, where\nspecific valence and conduction band structures can give rise to complex features. As a result,\nexperimental researchers are often bottlenecked by analysis and interpretation when testing for\noptical properties of materials using TAS. This is especially relevant when comparing between\noften-varying experimental setups.\nPyTASER is a Python package for simulating TAS spectra for crystalline materials from firstprinciples electronic structure calculations. This facilitates mapping from the electronic band\nstructure of a material to changes in its optical properties upon excitation. The code allows\ninput of local data from density functional theory (DFT) calculations, and is also interfaced\nwith the Materials Project database (Jain et al., 2013) to allow rapid or high-throughput\npredictions based on the pre-computed electronic structures found there. This will not only\nassist experimentalists in comparing their data with theoretical estimates, but also encourage\na wider understanding of complex materials and their associated optical properties.",
+   "margin_text": "DOI: 10.21105/joss.05999\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Jeff Gostick\nReviewers:\n• @obaica\n• @JosePizarro3\n\nSubmitted: 24 October 2023\nPublished: 14 February 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3215,
+   "char_end": 6317,
+   "text": "PyTASER identifies the allowed vertical optical transitions between the electronic bands of\nthe material to determine the possible excitations that can occur in the respective ground\n‘dark’ and excited ‘light’ stages. It does this by calculating the effective absorption for each\nstate; a product of the joint density of states (JDOS) in the material and the transition\nprobability for each band transition. These are based on post-processing of ground-state\ndensity functional theory calculations. Once calculated, PyTASER then compares the change in\nelectronic transitions between the dark and light states.\n\nDark\nProbe\nOptical absorption\nConduction\n(no pump)\nband\nEg\nEF\nAnp\nDifferential absorption\nValence\nband\nEnergy\nPhoto-induced\nabsorption\nk space\nk space\nΔA\nPump\nProbe\nGround-state\nOptical absorption\nbleach\n(pump)\nEF n\nEnergy\nQuasi\nEg\nFermi levels\nAp\n\nEF p\nEnergy\n\nk space\nk space\n\nFigure 1: Schematics of the ground and excited state electronic structures and optical profiles. The\nground ‘dark’ state is at the top, showing full occupancy and unoccupancy (blue, orange) for the\nconduction and valence bands respectively. The excited ‘light’ state shows partial occupancy in a similar\nplot at the bottom. The overall DA plot is displayed to the right, the difference between the dark and\nlight effective absorption plots.\n\nJDOS method\nJDOS is defined as the density of allowed vertical band-to-band transitions based on the energy\nseparation and occupancy of each band, formalised by the equation defined in Equation 2.\nThis is straightforward to resolve for dark states in insulating crystals (at low temperatures),\nas the fully occupied valence bands and unoccupied conduction bands of such states lead to\nwell-defined Fermi levels in the midgap. It has seen common use in packages such as AbiPy\n(Gonze et al., 2020) and OptaDOS (Morris et al., 2014).\n\n2\n𝜌(𝜀) =\n∑ ∑ ∫ 𝛿 [𝜀 𝑐,𝑘 − 𝜀 𝑣,𝑘 − 𝜀] 𝑑3𝑘\n(2)\n8𝜋3 𝑣\n𝑐\nHere, 𝑐 and 𝑣 refer to the conduction and valence bands respectively. 𝜀 refers to the energy of\nthe respective band at kpoint 𝑘.\nDetermining the JDOS for the light state is more difficult, as the initial ‘pump’ excitation leads\nto partial occupancies in both the valence and conduction bands, which can contribute to\nadditional optical transitions within these bands. PyTASER uses quasi-Fermi levels (Dresselhaus,\n2001; Nelson, 2003) to address such band transitions, deviating from specific valence-to-conduction band transitions to favour initial-to-final band transitions (Equation 3). The\npartial occupancies (𝑓 𝑖,𝑘 and 𝑓 𝑓,𝑘 in Equation 3) centred at these quasi-Fermi levels can\nbe estimated by using the Fermi-Dirac distribution (Dirac, 1926; Fermi, 1926) as the light\nexcitation introduces excess charge carriers (holes and electrons) into the material. The use of\nFermi-Dirac statistics introduces two variables; the effective temperature and concentration of\nfree carriers in the material. The latter is related to the strength of the initial pump, as well\nas the pump-probe time delay. These can be used to understand the time-evolution of the\nexcited state in the material.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6319,
+   "char_end": 9131,
+   "text": "2\n𝜌 (𝜀, 𝜀 𝐹,ℎ , 𝜀 𝐹,𝑒 , 𝑇) =\n∑ ∑ ∫ 𝛿 [𝜀 𝑓,𝑘 − 𝜀 𝑖,𝑘 − 𝜀] 𝑓 𝑖,𝑘 (1 − 𝑓 𝑓,𝑘 ) 𝑑3𝑘\n(3)\n8𝜋3 𝑖\n𝑓>𝑖\n\nHere, the subscripts 𝜀 𝐹,ℎ and 𝜀 𝐹,𝑒 refer to the quasi-hole and quasi-electron Fermi levels,\nrespectively. The subscripts 𝑖 and 𝑓 refer to the initial and final band states. The 𝑓 variable is\nthe occupancy at the respective band at k-point 𝑘.\n\nOptics method\nPyTASER can also compute the optical transition probability from the frequency-dependent\ndielectric functions. The transition dipole moment, Equation 4, is used to estimate the effective\nabsorption strength for each band-to-band transition.\n\n2\n𝜆 𝑖,𝑓 = [⟨𝜙 𝑖 |𝜇 𝑇 |𝜙 𝑓 ⟩]\n(4)\n\nThis naturally takes into account dipole selection rules, for example, forbidden 𝑔 → 𝑔 transitions\nat the Γ point in a centrosymmetric crystal. Spin selection rules are also enforced for open-shell\nmaterials. By directly comparing the ‘no pump’ and ‘pump’ optical absorption values, shown\nin Figure 1, this approach can offer a more realistic, albeit more computationally expensive,\nTAS profile.\n\nDifferential absorption\nBeyond TAS, we have also included a function to calculate a direct differential absorption\nspectrum (the difference between the ground-state optical absorption spectra of two systems),\ncalculated using Equation 5.\n\nΔ𝛼(𝜆) = 𝛼 𝑓𝑖𝑛𝑎𝑙 (𝜆) − 𝛼 𝑖𝑛𝑖𝑡𝑖𝑎𝑙 (𝜆)\n(5)\n\nHere, 𝛼 𝑓𝑖𝑛𝑎𝑙 could represent any change in the environment of the system such as de-lithiation\nin a battery or a transition state in a catalytic cycle. One caveat we emphasise is that the\nreliability of the predicted spectra depends on the quality of the underlying optical absorption\nspectra. There will certainly be cases where the inclusion of excitonic, thermal, and/or\nrelativistic effects is necessary.\n\nStatement of need\nPyTASER is a Python package for simulating spectral profiles of crystals in different temperature\nand time-delay conditions. This makes it a powerful tool to not only predict the transient\noptical response of new materials, but also to assign the origin of specific optical features.\nPyTASER is unique in providing detailed transient absorption spectra using pre-calculated DFT\ndata, with the ability to account for complex optical processes such as stimulated emission,\nground state bleaching, and photo-induced absorption (Berera et al., 2009; Kafizas et al.,\n2016).\nPyTASER is designed for users with moderate experience in computational methods and optical\ntechniques, enabled by the following features:\n• Use of Python as the programming language due to its low entry barrier, flexibility and\npopularity in the materials modelling field.\n• Documentation and easy-to-follow workflows with unit-test coverage.\n• Ability to produce publication-ready figures, with flexibility in plotting.\n• Interfaced with the popular materials analysis package pymatgen (Ong et al., 2013).",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9133,
+   "char_end": 11755,
+   "text": "• Currently compatible with VASP, the most popular electronic structure calculation code\n(Kresse & Furthmüller, 1996). Other codes can also be added with a small amount of\ncoding effort.\nA notable feature in PyTASER is the ability to decompose individual band transitions alongside\nthe overall spectrum (Figure 2). As a result, users can determine the band contributions to\ndifferent spectral features. In experiments, this is a difficult process, requiring numerous stages\nof analysis and a deep understanding of the electronic structure of the material (Kafizas et\nal., 2016; Wang et al., 2015). By identifying the key bands, this feature greatly simplifies the\nprocess of identifying atomistic origins of electronic states, which is important for identifying\nthe decay kinetics of such states. In addition to the overall spectrum, PyTASER can plot\nindividual contributions for the separate light and dark states, showcasing their respective\ncontributing transitions.\n\nFigure 2: A ‘decomposed’ TAS spectrum for GaAs, calculated using data from the Materials Project.\nThis plot indicates that the ‘-1,0’ (orange) and ‘-2,-1’ (pink) band transitions contribute most towards\nthe TAS spectrum in the bandgap (blue, dashed) region, in these conditions.\n\nFurthermore,PyTASER is interfaced with the Materials Project database. This allows users to\nproduce spectra for systems that they have not locally calculated and reduces the barrier for\nbeginners to utilise the package (within the JDOS approximation). The code has been tested\nfor a range of materials with differing electronic structures, using both locally calculated and\nMaterials Project data.\n\nAcknowledgements\nThe authors are grateful for feature suggestions and testing from Anahita Manchala, feedback\nfrom Liam Harnett-Caulfield, and advice from Artem Bakulin and James Durrant. This work\nreceived support from the Royal Society and the Leverhulme Trust. S.R.K. acknowledges the\nEPSRC Centre for Doctoral Training in the Advanced Characterisation of Materials (CDT-\nACM) (EP/S023259/1) for funding a Ph.D. studentship. Via membership of the UK’s HEC\nMaterials Chemistry Consortium, which is funded by the EPSRC (EP/L000202, EP/R029431,\nand EP/T022213), this work used the ARCHER2 UK National Supercomputing Service\n(www.archer2.ac.uk) and the UK Materials and Molecular Modelling (MMM) Hub (Young\nEP/T022213).\n\nReferences\n\nBerera, R., Grondelle, R. van, & Kennis, J. T. M. (2009). Ultrafast transient absorption spectroscopy: Principles and application to photosynthetic systems. Photosynthesis Research,\n101(2), 105-118. https://doi.org/10.1007/s11120-009-9454-y",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11757,
+   "char_end": 15395,
+   "text": "Clarke, T. M., & Durrant, J. R. (2010). Charge photogeneration in organic solar cells. Chemical\nReviews, 110(11), 6736-6767. https://doi.org/10.1021/cr900271s\nDirac, P. A. M. (1926). On the theory of quantum mechanics. Proceedings of the Royal\nSociety of London. Series A, Containing Papers of a Mathematical and Physical Character,\n112(762), 661-677. https://doi.org/10.1098/rspa.1926.0133\nDresselhaus, M. S. (2001). Solid state physics part ii optical properties of solids. Lecture\nNotes (Massachusetts Institute of Technology, Cambridge, MA), 17, 15-16.\nFermi, E. (1926). Sulla quantizzazione del gas perfetto monoatomico. Rendiconti Lincei, 145.\nGonze, X., Amadon, B., Antonius, G., Arnardi, F., Baguet, L., Beuken, J.-M., Bieder, J.,\nBottin, F., Bouchet, J., Bousquet, E., Brouwer, N., Bruneval, F., Brunin, G., Cavignac,\nT., Charraud, J.-B., Chen, W., Côté, M., Cottenier, S., Denier, J., … Zwanziger, J. W.\n(2020). The Abinitproject: Impact, environment and recent developments. Computer\nPhysics Communications, 248, 107042. https://doi.org/10.1016/j.cpc.2019.107042\nHuang, Y.-T., Kavanagh, S. R., Scanlon, D. O., Walsh, A., & Hoye, R. L. (2021). Perovskiteinspired materials for photovoltaics and beyond-from design to devices. Nanotechnology,\n32(13), 132004. https://doi.org/10.1088/1361-6528/abcf6d\nJain, A., Ong, S. P., Hautier, G., Chen, W., Richards, W. D., Dacek, S., Cholia, S., Gunter,\nD., Skinner, D., Ceder, G., & Persson, K. A. (2013). Commentary: The Materials Project:\nA materials genome approach to accelerating materials innovation. APL Materials, 1(1),\n011002. https://doi.org/10.1063/1.4812323\nKafizas, A., Wang, X., Pendlebury, S. R., Barnes, P., Ling, M., Sotelo-Vazquez, C., Quesada-\nCabrera, R., Li, C., Parkin, I. P., & Durrant, J. R. (2016). Where do photogenerated\nholes go in anatase:rutile TiO2? A transient absorption spectroscopy study of charge\ntransfer and lifetime. The Journal of Physical Chemistry A, 120(5), 715-723. https:\n//doi.org/10.1021/acs.jpca.5b11567\nKavanagh, S. R., Walsh, A., & Scanlon, D. O. (2021). Rapid recombination by cadmium\nvacancies in CdTe. ACS Energy Letters, 6(4), 1392-1398. https://doi.org/10.1021/\nacsenergylett.1c00380\nKresse, G., & Furthmüller, J. (1996). Efficient iterative schemes for ab initio total-energy\ncalculations using a plane-wave basis set. Physical Review B, 54(16), 11169-11186.\nhttps://doi.org/10.1103/PhysRevB.54.11169\nMorris, A. J., Nicholls, R. J., Pickard, C. J., & Yates, J. R. (2014). OptaDOS: A tool for\nobtaining density of states, core-level and optical spectra from electronic structure codes.\nComputer Physics Communications, 185(5), 1477-1485. https://doi.org/10.1016/j.cpc.\n2014.02.013\nNelson, J. A. (2003). The physics of solar cells. World Scientific Publishing Company.\nhttps://doi.org/10.1142/p276\nOng, S. P., Richards, W. D., Jain, A., Hautier, G., Kocher, M., Cholia, S., Gunter, D., Chevrier,\nV. L., Persson, K. A., & Ceder, G. (2013). Python Materials Genomics (pymatgen): A\nrobust, open-source python library for materials analysis. Computational Materials Science,\n68, 314-319. https://doi.org/10.1016/j.commatsci.2012.10.028\nPastor, E., Sachs, M., Selim, S., Durrant, J. R., Bakulin, A. A., & Walsh, A. (2022).\nElectronic defects in metal oxide photocatalysts. Nature Reviews Materials, 7(7), 503-521.\nhttps://doi.org/10.1038/s41578-022-00433-0\nPorter, G.-. N., & Norrish, R. G. W. (1997). Flash photolysis and spectroscopy. A new\nmethod for the study of free radical reactions. Proceedings of the Royal Society of\nLondon. Series A. Mathematical and Physical Sciences, 200(1061), 284-300. https:\n//doi.org/10.1098/rspa.1950.0018",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 15397,
+   "char_end": 15733,
+   "text": "Wang, X., Kafizas, A., Li, X., Moniz, S. J. A., Reardon, P. J. T., Tang, J., Parkin, I. P., &\nDurrant, J. R. (2015). Transient absorption spectroscopy of anatase and rutile: The impact\nof morphology and phase on photocatalytic activity. The Journal of Physical Chemistry C,\n119(19), 10439-10447. https://doi.org/10.1021/acs.jpcc.5b01858",
+   "margin_text": ""
+  }
+ ]
+}

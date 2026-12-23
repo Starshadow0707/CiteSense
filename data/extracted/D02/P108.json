@@ -1,0 +1,302 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P108",
+ "doi": "10.21105/joss.06425",
+ "title": "JeFaPaTo - A joint toolbox for blinking analysis and facial features extraction",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.06425.pdf",
+ "pdf_sha256": "2de7acd2add8748071434a6813286cfff50a60c25b815d0ffc15153f4a3ddc1f",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 10,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 352,
+   "doc_offset": 352,
+   "heading_end": 359,
+   "bbox": [
+    166.9,
+    282.5,
+    223.2,
+    296.4
+   ],
+   "section_end": 2617
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2617,
+   "doc_offset": 2617,
+   "heading_end": 2634,
+   "bbox": [
+    166.9,
+    637.6,
+    279.9,
+    651.5
+   ],
+   "section_end": 4396
+  },
+  {
+   "heading": "Overview of JeFaPaTo",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1005,
+   "doc_offset": 4396,
+   "heading_end": 4416,
+   "bbox": [
+    166.9,
+    248.5,
+    282.1,
+    260.1
+   ],
+   "section_end": 7610
+  },
+  {
+   "heading": "Functionality and Usage",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 768,
+   "doc_offset": 7610,
+   "heading_end": 7633,
+   "bbox": [
+    166.9,
+    378.5,
+    312.8,
+    392.4
+   ],
+   "section_end": 13797
+  },
+  {
+   "heading": "Extracted Medically Relevant Statistics",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 1140,
+   "doc_offset": 13797,
+   "heading_end": 13836,
+   "bbox": [
+    166.9,
+    284.4,
+    365.7,
+    295.9
+   ],
+   "section_end": 17404
+  },
+  {
+   "heading": "Platform Support",
+   "number": "",
+   "level": 1,
+   "page": 7,
+   "page_offset": 0,
+   "doc_offset": 17404,
+   "heading_end": 17420,
+   "bbox": [
+    166.9,
+    102.0,
+    272.4,
+    115.9
+   ],
+   "section_end": 18621
+  },
+  {
+   "heading": "Libraries",
+   "number": "",
+   "level": 2,
+   "page": 7,
+   "page_offset": 1217,
+   "doc_offset": 18621,
+   "heading_end": 18630,
+   "bbox": [
+    166.9,
+    310.2,
+    208.6,
+    321.8
+   ],
+   "section_end": 19777
+  },
+  {
+   "heading": "Extraction Parameter Recommendations",
+   "number": "",
+   "level": 2,
+   "page": 7,
+   "page_offset": 2373,
+   "doc_offset": 19777,
+   "heading_end": 19813,
+   "bbox": [
+    166.9,
+    708.5,
+    370.2,
+    720.1
+   ],
+   "section_end": 20575
+  },
+  {
+   "heading": "Ongoing Development",
+   "number": "",
+   "level": 1,
+   "page": 8,
+   "page_offset": 583,
+   "doc_offset": 20575,
+   "heading_end": 20594,
+   "bbox": [
+    166.9,
+    292.2,
+    302.3,
+    306.1
+   ],
+   "section_end": 21586
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 8,
+   "page_offset": 1594,
+   "doc_offset": 21586,
+   "heading_end": 21602,
+   "bbox": [
+    166.9,
+    467.9,
+    281.3,
+    481.9
+   ],
+   "section_end": 21955
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 8,
+   "page_offset": 1963,
+   "doc_offset": 21955,
+   "heading_end": 21965,
+   "bbox": [
+    166.9,
+    572.5,
+    231.8,
+    586.4
+   ],
+   "section_end": 26766
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3389,
+   "text": "JeFaPaTo - A joint toolbox for blinking analysis and\nfacial features extraction\nTim Büchner 1¶, Oliver Mothes 1, Orlando Guntinas-Lichius 2, and\nJoachim Denzler 1\n\n1 Computer Vision Group, Friedrich Schiller University Jena, 07743 Jena, Germany 2 Department of\nOtorhinolaryngology, Jena University Hospital, 07747 Jena, Germany ¶ Corresponding author\n\nSummary\nAnalyzing facial features and expressions is a complex task in computer vision. The human face\nis intricate, with significant shape, texture, and appearance variations. In medical contexts,\nfacial structures and movements that differ from the norm are particularly important to study\nand require precise analysis to understand the underlying conditions. Given that solely the\nfacial muscles, innervated by the facial nerve, are responsible for facial expressions, facial palsy\ncan lead to severe impairments in facial movements (Lou et al., 2020; Volk et al., 2017).\nOne affected area of interest is the subtle movements involved in blinking (Nuuttila et al.,\n2021; VanderWerf et al., 2003; VanderWerf et al., 2007). It is an intricate spontaneous process\nthat is not yet fully understood and needs high-resolution, time-specific analysis for detailed\nunderstanding (Cruz et al., 2011; Kwon et al., 2013). However, a significant challenge is\nthat many computer vision techniques demand programming skills for automated extraction\nand analysis, making them less accessible to medical professionals who may not have these\nskills. The Jena Facial Palsy Toolbox (JeFaPaTo) has been developed to bridge this gap. It\nutilizes cutting-edge computer vision algorithms and offers a user-friendly interface for those\nwithout programming expertise. This toolbox makes advanced facial analysis more accessible\nto medical experts, simplifying integration into their workflow.\nThis simple-to-use tool could enable medical professionals to quickly establish the blinking\nbehavior of patients, providing valuable insights into their condition, especially in the context\nof facial palsy or Parkinson’s disease (Nuuttila et al., 2021; VanderWerf et al., 2007). Due\nto facial nerve damage, the eye-closing process might be impaired and could lead to many\nundesirable side effects. Hence, more than a simple distinction between open and closed eyes\nis required for a detailed analysis. Factors such as duration, synchronicity, velocity, complete\nclosure, the time between blinks, and frequency over time are highly relevant. Such detailed\nanalysis could help medical experts better understand the blinking process, its deviations, and\npossible treatments for better eye care.\n\nStatement of need\nTo analyze the blinking behavior in detail, medical experts often use high-speed cameras to\nrecord the blinking process. Existing tools modeling the eye state based on the Eye-Aspect-\nRatio (EAR), such as Soukupova (2016), only classify the eye state as open or closed, requiring\na labeled dataset for training a suitable classifier. This approach neglects relevant information\nsuch as the blink intensity, duration, or partial blinks, which are crucial for a detailed analysis\nin a medical context. Moreover, this simple classification approach does not factor in high\ntemporal resolution video data, which is essential for a thorough analysis of the blinking process\nas most blinks are shorter than 100 ms. We developed JeFaPaTo to go beyond the simple",
+   "margin_text": "DOI: 10.21105/joss.06425\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Samuel Forbes\nReviewers:\n• @mprib\n• @draabe\n\nSubmitted: 22 January 2024\nPublished: 03 May 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3391,
+   "char_end": 6840,
+   "text": "eye state classification and offer a method to extract complete blinking intervals for detailed\nanalysis. We aim to provide a custom tool that is easy for medical experts, abstracting the\ncomplexity of the underlying computer vision algorithms and high-temporal processing and\nenabling them to analyze blinking behavior without requiring programming skills. An existing\napproach by Kwon et al. (2013) for high temporal videos uses only every frame 5 ms and\nrequires manual measuring of the upper and lower eyelid margins. Other methods require\nadditional sensors such as electromyography (EMG) or magnetic search coils to measure the\neyelid movement (VanderWerf et al., 2003; VanderWerf et al., 2007). Such sensors necessitate\nadditional human resources and are unsuitable for routine clinical analysis. JeFaPaTo is a novel\napproach that combines the advantages of high temporal resolution video data (Kwon et al.,\n2013) and computer vision algorithms (Soukupova, 2016) to analyze the blinking behavior.\n\nOverview of JeFaPaTo\nJeFaPaTo is a Python-based (Van Rossum & Drake, 2009) program to support medical and\npsychological experts in analyzing blinking and facial features for high temporal resolution video\ndata. We follow a two-way approach to encourage programmers and non-programmers to use\nthe tool. On the one hand, we provide a programming interface for efficiently processing hightemporal resolution video data, automatic facial feature extraction, and specialized blinking\nanalysis functions. This interface is extendable, allowing the easy addition of new or existing\nfacial feature-based processing functions (e.g., mouth movement analysis (Hochreiter et al.,\n2023) or MRD1/MRD2 (Chen et al., 2021)). On the other hand, we offer a graphical user\ninterface (GUI) entirely written in Python to enable non-programmers to use the full analysis\nfunctions, visualize the results, and export the data for further analysis. All functionalities of the\nprogramming interface are accessible through the GUI with additional input validations, making\nit easy for medical experts to use. JeFaPaTo is designed to be extendable and transparent and\nis under joint development by computer vision and medical experts to ensure high usability\nand relevance for the target group.\nJeFaPaTo leverages the mediapipe library (Kartynnik et al., 2019; Lugaresi et al., 2019) to\nextract facial landmarks and blend shape features from video data at 60 FPS (on modern\nhardware). With the landmarks, we compute the EAR (Eye-Aspect-Ratio) (Soukupova, 2016)\nfor both eyes over the videos. Additionally, JeFaPaTo detects blinks, matches the left and right\neye, and computes medically relevant statistics. Furthermore, a visual summary for the video\nis provided in the GUI, shown in Figure 1, and the data can be exported in various formats for\nfurther independent analysis. The visual summary lets medical experts quickly get an overview\nof the blinking behavior. As shown in Figure 1, the blinks per minute are shown as a histogram\nover time in the upper axis, and the delay between blinks is shown in the right axis. The main\nplot comprises the scatter plot of the EAR score for the left and right eye, and the dots indicate\nthe detected blinks, with the rolling mean and standard deviation shown as a line plot. This\nsummary creates a compact overview by summarizing the blinking behavior throughout the\nvideo, enabling a quick individualized analysis for each video.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6842,
+   "char_end": 9653,
+   "text": "Figure 1: The plot presents a visual summary of blinking patterns captured over 20 minutes, recorded at\n240 frames per second (FPS). It illustrates the temporal variation in paired blinks, quantifies the blink\nrate as blinks per minute, and characterizes the distribution of the time discrepancy between left and\nright eye closures.\n\nWe leverage PyQt6 (Riverbank Computing Limited, 2023; The Qt Componany, 2023) and\npyqtgraph (Campagnola, 2020) to provide a GUI on any platform for easy usage. To support\nand simplify the usage of JeFaPaTo, we provide a standalone executable for Windows, Linux,\nand MacOS. JeFaPaTo is currently used in three medical studies to analyze the blinking process\nof healthy probands and patients with facial palsy and Parkinson’s disease.\n\nFunctionality and Usage\nJeFaPaTo was developed to support medical experts in extracting, analyzing, and studying\nblinking behavior. Hence, the correct localization of facial landmarks is of high importance and\nthe first step in the analysis process of each frame. Once a user provides a video in the GUI,\nthe tool performs an automatic face detection, and the user can adapt the bounding box if\nnecessary. Due to the usage of mediapipe (Kartynnik et al., 2019; Lugaresi et al., 2019), the\ntool can extract 468 facial landmarks and 52 blend shape features. To describe the state of the\neye, we use the Eye-Aspect-Ratio (EAR) (Soukupova, 2016), a standard measure for blinking\nbehavior computed based on the 2D coordinates of the landmarks. The ratio ranges between\n0 and 1, where 0 indicates a fully closed eye and higher values indicate an open eye, while we\nobserved that most people have an EAR score between 0.2 and 0.4. This measure describes\nthe ratio between the vertical and horizontal distance between the landmarks, resulting in a\ndetailed motion approximation of the upper and lower eyelids. Please note that all connotations\nfor the left and right eye are based on the subject’s viewing perspective.\nWe denote this measure as EAR-2D-6, and the six facial landmarks are selected for both eyes,\nas shown in Figure 2. They are computed for each frame without any temporal smoothing.\nAs mediapipe (Kartynnik et al., 2019; Lugaresi et al., 2019) belongs to the monocular depth\nreconstruction approaches for faces, each landmark contains an estimated depth value. We\noffer the EAR-3D-6 feature as an alternative, computed from 3D coordinates of the landmarks,\nto leverage this information to minimize the influence of head rotation. However, the first\nexperiments indicated that the 2D approach is sufficient to analyze blinking behavior.\n\nFigure 2: Visualization of the Eye-Aspect-Ratio for the left (blue) and right (red) eye inside the face.\n\nJeFaPaTo optimizes io-read by utilizing several queues for loading and processing the video,",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9655,
+   "char_end": 12655,
+   "text": "assuring adequate RAM usage. The processing pipeline extracts the landmarks and facial\nfeatures, such as the EAR score for each frame, and includes a validity check ensuring that\nthe eyes have been visible. On completion, all values are stored in a CSV file for either\nexternal tools or for further processing by JeFaPaTo to obtain insights into the blinking\nbehavior of a person, shown in Figure 1. The blinking detection and extraction employ\nthe scipy.signal.find_peaks algorithm (Virtanen et al., 2020), and the time series can be\nsmoothed if necessary. We automatically match the left and right eye blinks based on the\ntime of apex closure. Additionally, we use the prominence of the blink to distinguish between\ncomplete and partial blinks based on a user-provided threshold (for each eye) or an automatic\nthreshold computed using Otsu’s method (Otsu, 1979). The automatic threshold detection\nuses all extracted blinks for each eye individually. Considering the personalized nature of\nblinking behavior, a graphical user interface (GUI) is provided, enabling experts to adjust the\nestimated blinking state as needed manually. Additional functions are included in calculating\nblinking statistics: the blink rate (blinks per minute), the mean and standard deviation of the\nEye Aspect Ratio (EAR) score, the inter-blink delay, and the blink amplitude. A graphical user\ninterface (GUI) for the JeFaPaTo codebase is provided, as depicted in Figure 3, to facilitate\nusage by individuals with limited programming expertise and to streamline data processing.\n\nFigure 3: The graphical user interface (GUI) designed for blinking analysis utilizes the Eye Aspect Ratio\n(EAR) metric. This interface comprises four primary components.\n\nIn Figure 3, we show the blinking analysis graphical user interface composed of four main areas.\nWe give a short overview of the functionality of each area to provide a better understanding of\nthe tool’s capabilities. The A-Area is the visualization of the selected EAR time series for the\nleft (drawn as a blue line) and right eye (drawn as a red line) over time. Additionally, after\nsuccessful blinking detection and extraction, the detected complete blinks (pupil not visible)\nare shown as dots, and partial blinks (pupil visible) as triangles. If the user selects a blink in\nthe table in the B-Area, the graph automatically highlights and zooms into the corresponding\narea to allow a detailed analysis.\nThe B-Area contains the main table for the blinking extraction results, and the user can select\nthe a blink to visualize the corresponding time range in the EAR plot. The table contains the\nmain properties of the blink: the EAR score at the blink apex, the prominence of the blink,\nthe internal width in frames, the blink height, and the automatically detected blinking state\n(none, partial, complete). If the user provides the original video, the user can drag and drop\nthe video into the GUI into the D-Area, and the video will jump to the corresponding frame to",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12657,
+   "char_end": 15540,
+   "text": "manually correct the blinking state. The content of the table is used to compute the blinking\nstatistics and the visual summary. These statistics are also shown in the B-Area at different\ntabs, and the user can export the data as a CSV or Excel file for further analysis.\nThe C-Area is the control area, where the user can load the extracted EAR scores from a file\nand select the corresponding columns for the left and right eye (an automatic pre-selection is\ndone). The user can choose the parameters for the blinking extraction, such as the minimum\nprominence, distance between blinks, and the minimum blink width. Additionally, users can\ndefine the decision threshold for estimating ‘partial’ blinks should the ‘auto’ mode prove\ninadequate. Upon data extraction, corrections to the blinking state can be made directly within\nthe table, following which the computation of blinking statistics and the generation of the\nvisual summary can be initiated.\nThe D-Area displays the current video frame, given that the user supplies the original video.\nWhile this feature is optional, it helps manually correct the blinking state when required.\n\nExtracted Medically Relevant Statistics\nWe provided a set of relevant statistics for medical analysis of blinking behavior, which are\nvaluable to healthcare experts. The JeFaPaTo software is being developed in partnership with\nmedical professionals to guarantee the included statistics are relevant. Future updates may\nincorporate new statistics based on expert medical feedback. A sample score file is available in\nthe examples/ directory within the repository, enabling users to evaluate the functionality of\nJeFaPaTo without recording a video.\n\nStatistic\nDescription\nUnit/Range\nEAR_Before_Blink_left_avg\nThe average left eye EAR score\n[0, 1]\nthree seconds before the first blink\nEAR_Before_Blink_right_avg\nThe average right eye EAR score\n[0, 1]\nthree seconds before the first blink\nEAR_left_min\nThe minimum left eye EAR score of\n[0, 1]\nthe time series\nEAR_right_min\nThe minimum right eye EAR score\n[0, 1]\nof the time series\nEAR_left_max\nThe maximum left eye EAR score of\n[0, 1]\nthe time series\nEAR_right_max\nThe maximum right eye EAR score\n[0, 1]\nof the time series\nPartial_Blink_threshold_left\nThe threshold to distinguish\n[0, 1]\npartial or complete state\nPartial_Blink_threshold_right\nThe threshold to distinguish\n[0, 1]\npartial or complete state\nProminence_min\nThe minimum prominence value of\n[0, 1]\nall blinks (left and right eye )\nProminence_max\nThe maximum prominence value of\n[0, 1]\nall blinks (left and right eye )\nProminence_avg\nThe average prominence value of all\n[0, 1]\nblinks (left and right eye )\nWidth_min\nThe minimum width value of all\n[0, 1]\nblinks (left and right eye )\nWidth_max\nThe maximum width value of all\n[0, 1]\nblinks (left and right eye )\nWidth_avg\nThe average width value of all\n[0, 1]\nblinks (left and right eye )",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 15542,
+   "char_end": 17402,
+   "text": "Statistic\nDescription\nUnit/Range\nHeight_min\nThe minimum height value of all\n[0, 1]\nblinks (left and right eye)\nHeight_max\nThe maximum height value of all\n[0, 1]\nblinks (left and right eye)\nHeight_avg\nThe average height value of all\n[0, 1]\nblinks (left and right eye)\nPartial_Blink_Total_left\nThe amount of partial blinks for\nℕ\nthe left eye\nPartial_Blink_Total_right\nThe amount of partial blinks for\nℕ\nthe right eye\nPartial_Frequency_left_bpm\nThe frequency per minute of\n1/min\npartial left blinks through out the\nvideo\nPartial_Frequency_right_bpm\nThe frequency per minute of\n1/min\npartial right blinks through out\nthe video\nBlink_Length_left_ms_avg\nThe mean value of the blink length\nTime in 𝑚𝑠\nof the left eye\nBlink_Length_left_ms_std\nThe standard deviation value of the\nTime in 𝑚𝑠\nblink length of the left eye\nBlink_Length_right_ms_avg\nThe mean value of the blink length\nTime in 𝑚𝑠\nof the right eye\nBlink_Length_right_ms_std\nThe standard deviation value of the\nTime in 𝑚𝑠\nblink length of right left eye\nPartial_Blinks_min[NN]_left\nThe amount of partial blinks in\nℕ\nthe left eye during minute 𝑁𝑁 of\nthe video\nPartial_Blinks_min[NN]_right\nThe amount of partial blinks in\nℕ\nthe right eye during minute 𝑁𝑁 of\nthe video\nComplete_Blink_Total_left\nThe amount of complete blinks in\nℕ\nthe left eye during minute 𝑁𝑁 of\nthe video\nComplete_Blink_Total_right\nThe amount of complete blinks in\nℕ\nthe right eye during minute 𝑁𝑁 of\nthe video\nComplete_Fre-\nThe frequency per minute of\n1/min\nquency_left_bpm\ncomplete left blinks through out\nthe video\nComplete_Fre-\nThe frequency per minute of\n1/min\nquency_right_bpm\ncomplete right blinks through out\nthe video\nCom-\nThe amount of complete blinks in\nℕ\nplete_Blinks_min[NN]_left\nthe left eye during minute 𝑁𝑁 of\nthe video\nCom-\nThe amount of complete blinks in\nℕ\nplete_Blinks_min[NN]_left\nthe right eye during minute 𝑁𝑁 of\nthe video",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 17404,
+   "char_end": 19990,
+   "text": "Platform Support\nAs JeFaPaTo is written in Python, it can be used on any platform that supports Python and the\nunderlying libraries. We recommend the usage of anaconda (“Anaconda Software Distribution,”\n2020) to create encapsulated Python environments to reduce the interference of already\ninstalled libraries and possible version mismatches. The script dev_init.sh automatically\ncreates the custom environment with all dependencies with the main.py as the entry point\nfor running the JeFaPaTo. The user can also use the requirements.txt file to install the\ndependencies manually, even though we recommend creating a virtual environment at the very\nleast. As JeFaPaTo is designed to be used by medical experts, we provide a graphical user\ninterface (GUI) to simplify usage during clinical studies and routine analysis. We give each\nrelease a standalone executable for Windows 11, Linux (Ubuntu 22.04), and MacOS (version\n13+ for Apple Silicon and Intel). We offer a separate branch for MacOS version pre-13 (Intel),\nwhich does not contain blend shape extraction, to support older hardware. The authors and\nmedical partners conduct all user interface and experience tests on Windows 11 and MacOS 13+\n(Apple Silicon).\n\nLibraries\nWe list the main libraries used in JeFaPaTo and their version used for the development.\n\nLibrary\nVersion\nCategory\nUsage\nnumpy\n>=1.19\nProcessing\nImage matrices and time series\nopencv-python-\n>=4.5\nProcessing\nImage processing\nheadless\nprotobuf\n>=3.11,<4\nProcessing\nLoading of precomputed models\npsutil\n~=5.8\nProcessing\nComputation of RAM\nrequirements\nmediapipe\n=0.10.8\nExtraction\nFacial Feature Extraction\nscipy\n~=1.11\nExtraction\nExtraction of blinks\npandas\n~=1.5\nFile Handling\nLoading and storing of files\nopenpyxl\n~=3.1\nFile Handling\nSupport for Excel Files\nmatplotlib\n~=3.7\nPlotting\nCreation of summary graphs\nqtpy\n~=2.3\nGUI\nSimplified Qt interface for Python\nqtawesome\n~=1.1\nGUI\nFontAwesome Icons Interface for\nQt\nPyQt6\n~=6.5.3\nGUI\nQt Interface for Python\nPyQt6-Qt6\n~=6.5.3\nGUI\nQt Library\npyqtgraph\n~=0.13\nGUI\nGraph Visualization\npyqtconfig\n~=0.9\nGUI\nSaving and loading of user change\nsettings\npluggy\n~=1.0\nGUI\nHook configuration between\nJeFaPaTo and GUI\nstructlog\n~=21.5\nLogging\nStructured logging of information\nfor development\nrich\n~=12.0\nLogging\nColored logging\nplyer\n~=2.1\nNotifications\nNotification for the user for\ncompleted processing\n\nExtraction Parameter Recommendations\nThe following parameters are recommended the blinking detection based on the current\nimplementation of JeFaPaTo. We list the settings for 30 FPS and 240 FPS videos and the time",
+   "margin_text": ""
+  },
+  {
+   "page": 8,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 19992,
+   "char_end": 22726,
+   "text": "based parameters are measured in frames. These settings can be adjusted in the GUI to adapt\nto the specific video data and the blinking behavior of the subject, if necessary.\n\nParameter\n30 FPS\n240 FPS\nMinimum Distance\n10 Frames\n50 Frames\nMinimum Prominence\n0.1 EAR Score\n0.1 EAR Score\nMinimum Internal Width\n4 Frames\n20 Frames\nMaximum Internal Width\n20 Frames\n100 Frames\nMaximum Matching Distance\n15 Frames\n30 Frames\nPartial Threshold Left\n0.18 EAR Score\n0.18 EAR Score\nPartial Threshold Right\n0.18 EAR Score\n0.18 EAR Score\nSmoothing Window Size\n7\n7\nSmoothing Polynomial Degree\n3\n3\n\nOngoing Development\nJeFaPaTo finished the first stable release and will continue to be developed to support the\nanalysis of facial features and expressions. Given the potential of high temporal resolution\nvideo data to yield novel insights into facial movements, we aim to incorporate standard 2D\nmeasurement-based features into our analysis. An issue frequently associated with facial palsy\nis synkinesis, characterized by involuntary facial muscle movements concurrent with voluntary\nmovements of other facial muscles, such as the eye closing involuntarily when the patient\nsmiles. Hence, a joint analysis of the blinking pattern and mouth movement could help better\nunderstand the underlying processes. The EAR is sensitive to head rotation. Care must be\ntaken when recording the video to reduce the influence of head rotation, but it is not always\npossible. To support the analysis of facial palsy patients, we plan to implement a 3D head\npose estimation to correct the future EAR score for head rotation.\n\nAcknowledgements\n\nSupported by Deutsche Forschungsgemeinschaft (DFG - German Research Foundation) project\n427899908 BRIDGING THE GAP: MIMICS AND MUSCLES (DE 735/15-1 and GU 463/12-\n1). We acknowledge the helpful feedback for the graphical user interface development and\nquality-of-life requests from Lukas Schuhmann, Elisa Furche, Elisabeth Hentschel, and Yuxuan\nXie.\n\nReferences\n\nAnaconda software distribution. (2020). In Anaconda Documentation (Vers. 2-2.4.0).\nAnaconda Inc. https://docs.anaconda.com/\nCampagnola, L. (2020). PyQtGraph: Scientific graphics and GUI library for python. In GitHub\nrepository. GitHub. https://github.com/pyqtgraph/pyqtgraph\nChen, H.-C., Tzeng, S.-S., Hsiao, Y.-C., Chen, R.-F., Hung, E.-C., & Lee, O. K. (2021).\nSmartphone-Based Artificial Intelligence-Assisted Prediction for Eyelid Measurements:\nAlgorithm Development and Observational Validation Study. JMIR mHealth and uHealth,\n9(10), e32444. https://doi.org/10.2196/32444\nCruz, A. A. V., Garcia, D. M., Pinto, C. T., & Cechetti, S. P. (2011). Spontaneous eyeblink\nactivity. The Ocular Surface, 9(1), 29-41. https://doi.org/10.1016/s1542-0124(11)\n70007-6",
+   "margin_text": ""
+  },
+  {
+   "page": 9,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 22728,
+   "char_end": 26384,
+   "text": "Hochreiter, J., Hoche, E., Janik, L., Volk, G. F., Leistritz, L., Anders, C., & Guntinas-Lichius,\nO. (2023). Machine-Learning-Based Detecting of Eyelid Closure and Smiling Using Surface\nElectromyography of Auricular Muscles in Patients with Postparalytic Facial Synkinesis: A\nFeasibility Study. Diagnostics, 13(3), 554. https://doi.org/10.3390/diagnostics13030554\nKartynnik, Y., Ablavatski, A., Grishchenko, I., & Grundmann, M. (2019). Real-time Facial\nSurface Geometry from Monocular Video on Mobile GPUs. ArXiv, abs/1907.06724.\nhttps://doi.org/10.48550/arXiv.1907.06724\nKwon, K.-A., Shipley, R. J., Edirisinghe, M., Ezra, D. G., Rose, G., Best, S. M., & Cameron, R.\nE. (2013). High-speed camera characterization of voluntary eye blinking kinematics. Journal\nof the Royal Society, Interface, 10(85), 20130227. https://doi.org/10.1098/rsif.2013.0227\nLou, J., Yu, H., & Wang, F.-Y. (2020). A Review on Automated Facial Nerve Function Assessment From Visual Face Capture. IEEE Transactions on Neural Systems and Rehabilitation\nEngineering, 28(2), 488-497. https://doi.org/10.1109/TNSRE.2019.2961244\nLugaresi, C., Tang, J., Nash, H., McClanahan, C., Uboweja, E., Hays, M., Zhang, F.,\nChang, C.-L., Yong, M., Lee, J., Chang, W.-T., Hua, W., Georg, M., & Grundmann, M.\n(2019). MediaPipe: A framework for perceiving and processing reality. Third Workshop on\nComputer Vision for AR/VR at IEEE Computer Vision and Pattern Recognition (CVPR)\n2019. https://doi.org/10.48550/arXiv.1906.08172\nNuuttila, S., Eklund, M., Joutsa, J., Jaakkola, E., Mäkinen, E., Honkanen, E. A., Lindholm,\nK., Noponen, T., Ihalainen, T., Murtomäki, K., Nojonen, T., Levo, R., Mertsalmi, T.,\nScheperjans, F., & Kaasinen, V. (2021). Diagnostic accuracy of glabellar tap sign for\nParkinson’s disease. Journal of Neural Transmission, 128(11), 1655-1661. https://doi.\norg/10.1007/s00702-021-02391-3\nOtsu, N. (1979). A threshold selection method from gray-level histograms. IEEE Transactions\non Systems, Man, and Cybernetics, 9(1), 62-66. https://doi.org/10.1109/TSMC.1979.\n4310076\nRiverbank Computing Limited. (2023). PyQt6. https://www.riverbankcomputing.com/\nsoftware/pyqt/\nSoukupova, T. (2016). Real-Time Eye Blink Detection using Facial Landmarks. 8. https:\n//api.semanticscholar.org/CorpusID:35923299\nThe Qt Componany. (2023). Qt. https://www.qt.io/\nVan Rossum, G., & Drake, F. L. (2009). Python 3 reference manual. CreateSpace.\nISBN: 1441412697\nVanderWerf, F., Brassinga, P., Reits, D., Aramideh, M., & Ongerboer de Visser, B. (2003).\nEyelid movements: Behavioral studies of blinking in humans under different stimulus\nconditions. Journal of Neurophysiology, 89(5), 2784-2796. https://doi.org/10.1152/jn.\n00557.2002\nVanderWerf, F., Reits, D., Smit, A. E., & Metselaar, M. (2007). Blink Recovery in Patients\nwith Bell’s Palsy: A Neurophysiological and Behavioral Longitudinal Study. Investigative\nOphthalmology & Visual Science, 48(1), 203-213. https://doi.org/10.1167/iovs.06-0499\nVirtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D.,\nBurovski, E., Peterson, P., Weckesser, W., Bright, J., van der Walt, S. J., Brett, M.,\nWilson, J., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E.,\n… Vázquez-Baeza, Y. (2020). SciPy 1.0: Fundamental algorithms for scientific computing\nin Python. Nature Methods, 17(3), 261-272. https://doi.org/10.1038/s41592-019-0686-2\nVolk, G. F., Granitzka, T., Kreysa, H., Klingner, C. M., & Guntinas-Lichius, O. (2017). Initial\nseverity of motor and non-motor disabilities in patients with facial palsy: An assessment\nusing patient-reported outcome measures. European Archives of Oto-Rhino-Laryngology:",
+   "margin_text": ""
+  },
+  {
+   "page": 10,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 26386,
+   "char_end": 26766,
+   "text": "Official Journal of the European Federation of Oto-Rhino-Laryngological Societies (EUFOS):\nAffiliated with the German Society for Oto-Rhino-Laryngology - Head and Neck Surgery,\n274(1), 45-52. https://doi.org/10.1007/s00405-016-4018-1\n\nBüchner et al. (2024). JeFaPaTo - A joint toolbox for blinking analysis and facial features extraction. Journal of Open Source Software, 9(97),10",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,243 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P641",
+ "doi": "10.21105/joss.05054",
+ "title": "PhaseTypeR: an R package for phase-type distributions in population genetics",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.05054.pdf",
+ "pdf_sha256": "c9e1088bb1357caebdd352dbfadd6b6d094769cd9efdade674f53ea88e38062d",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 9,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 329,
+   "doc_offset": 329,
+   "heading_end": 336,
+   "bbox": [
+    166.9,
+    288.5,
+    223.2,
+    302.4
+   ],
+   "section_end": 1776
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1776,
+   "doc_offset": 1776,
+   "heading_end": 1793,
+   "bbox": [
+    166.9,
+    542.0,
+    279.9,
+    555.9
+   ],
+   "section_end": 3019
+  },
+  {
+   "heading": "Overview",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3019,
+   "heading_end": 3027,
+   "bbox": [
+    166.9,
+    102.0,
+    222.2,
+    115.9
+   ],
+   "section_end": 6546
+  },
+  {
+   "heading": "Example 1: variance-covariance matrix of the SFS",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 695,
+   "doc_offset": 6546,
+   "heading_end": 6594,
+   "bbox": [
+    166.9,
+    286.6,
+    472.2,
+    300.5
+   ],
+   "section_end": 10625
+  },
+  {
+   "heading": "Example 2: the coalescent with recombination",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 130,
+   "doc_offset": 10625,
+   "heading_end": 10669,
+   "bbox": [
+    166.9,
+    144.3,
+    448.0,
+    158.2
+   ],
+   "section_end": 15416
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 7,
+   "page_offset": 956,
+   "doc_offset": 15416,
+   "heading_end": 15426,
+   "bbox": [
+    166.9,
+    535.0,
+    231.6,
+    548.9
+   ],
+   "section_end": 16105
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 7,
+   "page_offset": 1645,
+   "doc_offset": 16105,
+   "heading_end": 16121,
+   "bbox": [
+    166.9,
+    674.9,
+    281.3,
+    688.8
+   ],
+   "section_end": 16285
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 8,
+   "page_offset": 0,
+   "doc_offset": 16285,
+   "heading_end": 16295,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 19799
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3017,
+   "text": "PhaseTypeR: an R package for phase-type\ndistributions in population genetics\n\nIker Rivas-González 1*¶, Lars Nørvang Andersen 2*, and Asger\nHobolth 2*\n\n1 Bioinformatics Research Centre, Aarhus University, Denmark 2 Department of Mathematics, Aarhus\nUniversity, Denmark ¶ Corresponding author * These authors contributed equally.\n\nSummary\nPhase-type distributions describe the time until absorption of a continuous or discrete-time\nMarkov chain (Bladt & Nielsen, 2017). The probabilistic properties of phase-type distributions\n(i.e., the probability density function, cumulative distribution function, quantile function,\nmoments and generating functions) are well-described and analytically tractable using matrix\nmanipulations.\nPhase-type distributions have traditionally been used in actuarial sciences and queuing theory,\nand, more recently, in population genetics. In order to facilitate the use of phase-type theory\nin population genetics, we present PhaseTypeR, a general-purpose and user-friendly R (R Core\nTeam, 2021) package which contains all key functions -mean, (co)variance, probability density\nfunction, cumulative distribution function, quantile function and random sampling- for both\ncontinuous and discrete phase-type distributions. Importantly, univariate and multivariate\nreward transformations are implemented for continuous and discrete phase-type distributions.\nMultivariate reward transformations have great potential for applications in population genetics,\nand we have included two examples. The first is concerned with the easy calculation of the\nvariance-covariance matrix for the site frequency spectrum (SFS) of the 𝑛-coalescent, and\nthe second is concerned with the correlation between tree heights in the two-locus ancestral\nrecombination graph.\n\nStatement of need\nIn recent years, the usefulness of phase-type theory in population genetics has become evident.\nImportant quantities in population genetics such as the time until the most recent ancestor,\nthe total tree length, the total number of segregating sites, and the site frequency spectrum\nfollow phase-type distributions (Hobolth et al., 2019). There are already several other R\npackages that model phase-type distributions, such as actuar (Dutang et al., 2008), mapfit\n(Hiroyuki Okamura, 2015; Hiroyuki Okamura & Dohi, 2015; H. Okamura & Dohi, 2016) or\nmatrixdist (Albrecher et al., 2022; Albrecher & Bladt, 2019). However, these packages only\nmodel univariate continuous phase-type distributions, do not include reward transformations,\nand are tailored to actuarial sciences and queuing theory.\nTo overcome these limitations, we present PhaseTypeR, an R package with easy-to-use, generalpurpose phase-type functions, which is particularly well suited for population genetics. The\npackage has already been used in Hobolth et al. (2021) to model the site frequency spectrum\nusing multivariate phase-type theory, and we believe that its intuitive implementation will\nencourage more population geneticists to use phase-type theory.",
+   "margin_text": "DOI: 10.21105/joss.05054\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mark A. Jensen\nReviewers:\n• @tkchafin\n• @nhejazi\n\nSubmitted: 18 October 2022\nPublished: 21 February 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3019,
+   "char_end": 5849,
+   "text": "Overview\nPhaseTypeR contains general implementations of core functions for continuous and discrete\nphase-type distributions, for both the univariate and multivariate cases. These include the\nmean and (co)variance of phase-type distributions; their density, probability and quantile\nfunctions; functions for random draws; and functions for reward transformations.\nTable 1 provides an overview of the PhaseTypeR functions for a univariate continuous phase-type\ndistribution 𝜏 ∼ PH(𝛼, 𝑇), where 𝛼 is the initial distribution and 𝑇 the sub-intensity matrix.\nLet {𝑋(𝑡) ∶ 𝑡 ≥ 0} denote the corresponding continuous-time Markov chain (CTMC). The\n𝑌 = ∫ 𝜏 𝑟(𝑋(𝑡))𝑑𝑡,\n𝜏\nreward transformation is then given by\n0\nwhere is the time to absorption,\nand 𝑌 is also phase-type distributed (Bladt & Nielsen, 2017). If the CTMC has 𝑝 transient\nstates, then the reward function 𝑟(𝑖), 𝑖 = 1, … , 𝑝, is a vector of length 𝑝.\n\nTable 1: formulas and corresponding PhaseTypeR functions for univariate continuous phase-type distributions. The vector 𝑎 determines the initial probabilities, 𝑇 is the sub-intensity matrix, 𝑒 is a vector with 1\nin every entry, and r is the reward vector.\n\nQuantity\nFormula\nFunction\nPH object\n𝜏 ∼ PH(𝑎, 𝑇)\nPH(T, a)\nMean\nE[𝜏] = 𝑎(−𝑇)−1𝑒\nmean(PH)\nVariance\nV[𝜏] = E[𝜏2] − E[𝜏]2\nvar(PH)\nDensity\n𝑓(𝑥) = 𝑎 exp(𝑇𝑥)(−𝑇𝑒),\ndPH(x, PH)\n𝑥 ≥ 0\nCumulative distribution\n𝐹(𝑥) = 1 − 𝑎 exp(𝑇𝑥)𝑒,\npPH(x, PH)\n𝑥 ≥ 0\nQuantile function\nqPH(p, PH)\nRandom sampling\nrPH(n, PH)\nRandom sampling of full path\nrFullPH(n, PH)\n𝑌 = ∫ 𝜏 𝑟(𝑋(𝑡))𝑑𝑡\nReward transformation\n0\nreward_phase_type(PH, r)\n\nTable 2 provides an overview of the PhaseTypeR functions for the univariate discrete phase-type\ndistribution. Here, the reward transformation is given by Campillo Navarro (2018). Table 3\ngives an overview of the multivariate phase-type distribution. A multivariate phase-type\n(𝑌 , … , 𝑌 )\n𝑌 = ∫ 𝜏 𝑟 (𝑋(𝑡))𝑑𝑡\n𝑗 = 1, … , 𝑘.\ndistribution is the joint distribution of\n1\n𝑘 where 𝑗\n0 𝑗\nfor\nWe summarize the rewards 𝑟 𝑗 (𝑖) in a matrix 𝑅 with 𝑝 rows (corresponding to the transient\nstates) and 𝑘 columns (corresponding to the 𝑘 reward functions) with entries 𝑅 𝑖𝑗 = 𝑟 𝑗 (𝑖).\n\nTable 2: Formulas and corresponding PhaseTypeR functions for univariate discrete phase-type distributions.\nThe vector 𝑎 determines the initial probabilities, 𝑇 is the sub-transition matrix, 𝑒 is a vector with one in\nevery entry, 𝐼 is the identity matrix, and r is the reward vector.\n\nQuantity\nFormula\nFunction\nDPH object\n𝜏 ∼ DPH(𝑎, 𝑇)\nDPH(T, a)\nMean\nE[𝜏] = 𝜋(𝐼 − 𝑇)−1𝑒\nmean(DPH)\nVariance\nV[𝜏] = E[𝜏2] − E[𝜏]2\nvar(DPH)\nDensity\n𝑓(𝑥) = 𝜋𝑇𝑥−1𝑡, 𝑥 ≥ 1\ndDPH(x, DPH)\nCumulative distribution\n𝐹(𝑥) = 1 − 𝜋𝑇𝑥𝑒, 𝑥 ≥ 1\npDPH(x, DPH)\nQuantile function\nqDPH(p, DPH)\nRandom sampling\nrDPH(n, DPH)\nRandom sampling of full path\nrFullDPH(n, DPH)\nReward transformation\n𝑌 = ∑𝜏−1 𝑟(𝑋 𝑚 )\n\nreward_phase_type(DPH, r)\n𝑚=0",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5851,
+   "char_end": 8577,
+   "text": "Table 3: PhaseTypeR functions for multivariate continuous and multivariate discrete phase-type distributions. a is the vector of initial probabilities, T is the sub-intensity matrix and R is the reward matrix. For\ninformation about the formulas for calculating the covariances, please see Bladt & Nielsen (2017).\n\nQuantity\nContinuous\nDiscrete\nMultivariate PH object\nMPH(T, a, R)\nMDPH(T, a, R)\nMean\nmean(MPH)\nmean(MDPH)\n(Co)variance\nvar(MPH)\nvar(MDPH)\nDensity\ndMPH(x, MPH)\ndMDPH(x, MDPH)\nCumulative distribution\npMPH(x, MPH)\npMDPH(x, MDPH)\nQuantile function\nqMPH(p, MPH)\nqMDPH(p, MDPH)\nRandom sampling\nrMPH(n, MPH)\nrMDPH(n, MDPH)\nRandom sampling of full path\nrFullMPH(n, MPH)\nrFullMDPH(n, MDPH)\n\nExample 1: variance-covariance matrix of the SFS\n\nThis section concerns reproducing the table associated with Theorem 2.2 in Durrett (2008),\nwhich can be used to derive the variance of the elements of the site frequency spectrum (SFS)\nand the covariance between pairs of elements of the SFS.\nLet 𝜉 𝑖 be the 𝑖’th element of the site frequency spectrum, i.e., 𝜉 1 is the number of singletons,\n𝜉 2 is the number of doubletons, etc. Let’s also define 𝐿 𝑖 , which is the total branch length\nleading to 𝜉 𝑖 . Theorem 3.1 in Hobolth et al. (2019) states that the vector 𝐿 = (𝐿 1 , … , 𝐿 𝑛−1 )\nhas a multivariate phase-type distribution\n\n𝐿 ∼ MPH(𝑒 1 , 𝑇, 𝑅),\nwhere 𝑅 and 𝑇 are respectively the state-space and the sub-transition matrix of the so-called\n“block-counting process”, and 𝑒 1 = (1, 0, … , 0). Conditionally on 𝐿, the 𝜉 𝑖 ’s are independent\nand Poisson distributed, 𝜉 ∣ 𝐿 ∼ Poisson (𝐿 𝜃 ), where 𝜃 is the underlying mutation rate\n𝑖\n𝑖\n𝑖 2\n(Wakeley, 2009). By the law of total variance, we have\n𝜃2\n𝜃\nVar[𝜉] =\nΣ + diag(E[𝐿]).\n4 2\nwhere diag(⋅) is the diagonal matrix whose entries are given by E[𝐿]. It is well-known that\nE[𝐿 𝑖 ] = 1/𝑖, but the expressions for the entries of Σ are fairly complicated (Durrett, 2008; Fu,\n1995). However as seen below, numeric calculation of Σ is straightforward using phase-type\ntheory, since we just need to specify the subintensity matrix 𝑇 and the reward matrix 𝑅 for\nthe block-counting process.\nAccompanying our package are a number of vignettes, which illustrate the use of phase-type\ndistribution in population genetics. As part of one of these vignettes, we include a function\nthat calculates 𝑅 and 𝑇 for the block-counting process with sample size 𝑛, which is shown\nbelow:\n\nRateMAndStateSpace <- function(n){\n## --------- State space ---------\n# Size of the state space (number of states)\nnSt <- partitions::P(n)\n# Definition of the state space\nStSpM <- matrix(ncol=n,nrow=nSt)\n# Set of partitions of [n]\nx <- partitions::parts(n)\n# Rewriting the partitions as (a1,...,an)\nfor (i in 1:nSt) {",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8579,
+   "char_end": 10493,
+   "text": "st <- x[,i]\nStSpM[i,] <- tabulate(x[,i],nbins=n)\n}\n# Reordering\nStSpM <- StSpM[order(rowSums(StSpM),decreasing=TRUE),]\n# Below the diagonal the entries are always zero\n## --------- Intensity matrix ---------\nRateM <- matrix(0,ncol=nSt,nrow=nSt)\nfor (i in 1:(nSt-1)){\nfor (j in (i+1):nSt){\ncvec <- StSpM[i,]-StSpM[j,]\n# Two branches are merged, i.e. removed from state i\ncheck1 <- sum(cvec[cvec>0])==2\n# One new branch is created, i.e. added in state from j\ncheck2 <- sum(cvec[cvec<0])==-1\nif (check1 & check2){\n# Size(s) of the block(s) and the corresponding rates\ntmp <- StSpM[i,which(cvec>0)]\nRateM[i,j] <- ifelse(length(tmp)==1,tmp*(tmp-1)/2,prod(tmp))\n}\n}\n}\n# Diagonal part of the rate matrix\nfor (i in 1:nSt){\nRateM[i,i] <- -sum(RateM[i,])\n}\nlist(RateM=RateM,StSpM=StSpM)\n}\n\nWe can now define a multivariate phase-type distribution such that 𝐿 ∼ MPH(𝛼, 𝑇, 𝑅). This\nis straightforward to build in PhaseTypeR with the MPH() function. For 𝑛 = 8:\nn <- 8\nRMASS <- RateMAndStateSpace(n)\nm <- dim(RMASS$RateM)[1]\n# Obtain subintensity matrix\nsubintensity_matrix <- RMASS$RateM[1:(m-1),1:(m-1)]\n# The reward matrix is the state space matrix of the block counting process\nrew_mat <- RMASS$StSpM[1:(m-1),1:(n-1)]\n# The initial probability vector\ninit_probs <- c(1, rep(0, n-2))\n# Define MPH object\nph_rew_obj <- MPH(subintensity_matrix, init_probs, rew_mat)\n\nΣ/4 can now be directly calculated using var():\n\nvar_covar_mat <- var(ph_rew_obj)\nround(0.25*var_covar_mat, 4)\n\n[,1]\n[,2]\n[,3]\n[,4]\n[,5]\n[,6]\n[,7]\n[1,]\n0.3211 -0.0358 -0.0210 -0.0141 -0.0103 -0.0079\n0.1384\n[2,] -0.0358\n0.2495 -0.0210 -0.0141 -0.0103\n0.1328 -0.0356\n[3,] -0.0210 -0.0210\n0.2076 -0.0141\n0.1283 -0.0346 -0.0267\n[4,] -0.0141 -0.0141 -0.0141\n0.3173 -0.0359 -0.0275 -0.0216\n[5,] -0.0103 -0.0103\n0.1283 -0.0359\n0.1394 -0.0230 -0.0183\n[6,] -0.0079\n0.1328 -0.0346 -0.0275 -0.0230\n0.1310 -0.0159\n[7,]\n0.1384 -0.0356 -0.0267 -0.0216 -0.0183 -0.0159\n0.1224",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10495,
+   "char_end": 12961,
+   "text": "This yields the same variance-covariance matrix as in Theorem 2.2 in Durrett (2008) without\nthe need for analytical derivations.\n\nExample 2: the coalescent with recombination\nThe traditional procedure for deriving the correlation between the branch lengths in two loci\nfor a sample of size two is by a first-step analysis (e.g., section 7 in Wakeley, 2009). In this\nsection, we exemplify the easy use of PhaseTypeR to obtain the same result.\nThe state space and transition rates for the two-locus ancestral recombination graph is shown\nin Figure 1. The filled circles represent material ancestral to the sample, and the crosses\nindicate that the most recent common ancestor has been found. The lines between the circles\nor crosses indicate if the ancestral material is present on the same chromosome. The starting\nstate is state 1 at present day with two samples from the same chromosome.\nThe time 𝜏 when both loci have found their common ancestor is PH(𝑒 1 , 𝑆) distributed with\n𝑒 1 = (1, 0, … , 0) and\n\n−(1 + 2𝜌/2)\n2𝜌/2\n0 0\n0\n⎛ ⎜\n1\n−(3 + 𝜌/2) 𝜌/2\n1 1 ⎞ ⎟\n𝑆 = ⎜ ⎜\n0\n4\n−6\n1 1 ⎟ ⎟ ,\n⎜ ⎜\n⎟ ⎟\n0\n0\n0 −1\n0\n⎝\n0\n0\n0 0\n−1 ⎠\n\nwhere 𝜌 is the recombination rate.\nThe tree height 𝑇 left in the left locus is the first time the ancestral process {𝑋(𝑡) ∶ 𝑡 ≥ 0}\nenters state 4 or state 6 or, equivalently, the time spent in state 1, 2, 3 and 5 before absorption\nin state 6. We therefore have\n\n𝜏\n𝑇 left = min{𝑡 ≥ 0 ∶ 𝑋(𝑡) ∈ {4, 6}} = ∫ 𝑟 left (𝑋 𝑡 )𝑑𝑡\n0\n\nwith the reward vector 𝑟 left = (1, 1, 1, 0, 1). Similarly, the tree height 𝑇 right in the right locus\nis the first time the ancestral process enters state 5 or state 6 or, equivalently, the time spent\nin state 1, 2, 3 and 4 before absorption in state 6. We therefore have\n\n𝜏\n𝑇 right = min{𝑡 ≥ 0 ∶ 𝑋(𝑡) ∈ {5, 6}} = ∫ 𝑟 right (𝑋 𝑡 )𝑑𝑡\n0\n\nwith the reward vector 𝑟 right = (1, 1, 1, 1, 0). A classical result in population genetics gives the\ncovariance between the two tree heights\n\n𝜌 + 18\nCov(𝑇 left , 𝑇 right ) =\n,\n𝜌2 + 13𝜌 + 18\n\nand we note that for large recombination rates Cov(𝑇 left , 𝑇 right ) is close to zero, and for small\nrecombination rates it is close to one. Also note that 𝑇 left and 𝑇 right are both exponentially distributed with a rate of 1, so Var(𝑇 left ) = Var(𝑇 right ) = 1, and, consequently, Cor(𝑇 left , 𝑇 right ) =\nCov(𝑇 left , 𝑇 right ) (see also equation 3.10 in Wakeley, 2009). Moreover, as shown by a simple\nproof in Wilton et al. (2015), we have that 𝑃(𝑇 left = 𝑇 right ) = Cov(𝑇 left , 𝑇 right ).",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12963,
+   "char_end": 14458,
+   "text": "➌\n➍\n1\n1\n➎\n\n4\nρ/2\n➋\n1\n1\n\n1\n2ρ/2\n➊\n\n1\n1\n1\n➏\n\nFigure 1: Two-locus ancestral recombination graph. Filled circles represent uncoalesced sites, while\ncrosses represent coalesced sites. 𝜌 is the recombination rate.\n\nAn implementation using PhaseTypeR simply consists of specifying the initial distribution, rate\nmatrix for the ancestral process, rewards for the two tree heights, and calling the variance\nfunction var() for the multivariate phase-type distribution.\nrecomb_rate <- 0.3\nARG_subint_mat <- function(recomb_rate) {\nmatrix(\nc(-(1+2*recomb_rate/2),\n2*recomb_rate/2,\n0,\n0,\n0,\n1,\n-(3+recomb_rate/2),\nrecomb_rate/2, 1,\n1,\n0,\n4,\n-6,\n1,\n1,\n0,\n0,\n0,\n-1,\n0,\n0,\n0,\n0,\n0, -1),\nnrow=5, byrow=TRUE)\n}\nsubintensity_matrix <- ARG_subint_mat(recomb_rate)\ninitial_probabilities <- c(1, 0, 0, 0, 0)\n# T_left: T_MRCA in left locus\nreward_left <- c(1, 1, 1, 0, 1)\n# T_right: T_MRCA in right locus\nreward_right <- c(1, 1, 1, 1, 0)\n# Joint distribution T_joint of T_left and T_right\nT_joint <- MPH(subintensity_matrix,\ninitial_probabilities,\nmatrix(c(reward_left, reward_right), nrow = 5))\nvar(T_joint)[1, 2]\n\n[1] 0.8321965\n\nWe can see that the phase-type result is equal to the classical formula provided above when\n𝜌 = 0.3.\nFrom this multivariate phase-type representation of the ancestral recombination graph (ARG),\nwe can simulate, for example, 1,000 samples from the joint distribution of (𝑇 left , 𝑇 right ) using\nrMPH(1000, T_joint) in PhaseTypeR. If the recombination rate 𝜌 is set to a small value, then",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14460,
+   "char_end": 16283,
+   "text": "most of the samples will result in 𝑇 left = 𝑇 right , and the joint density will concentrate along\nthe diagonal, as shown in Figure 2, left (Simonsen & Churchill, 1997). If instead 𝜌 is large,\nthen most of the samples will result in 𝑇 left ≠ 𝑇 right (Figure 2, right).\n# Simulation from the joint distribution\nsubintensity_matrix_09 <- ARG_subint_mat(0.166)\nTab_09 <- MPH(subintensity_matrix_09, initial_probabilities,\nmatrix(c(reward_left, reward_right), nrow=5))\nsubintensity_matrix_01 <- ARG_subint_mat(11.316)\nTab_01 <- MPH(subintensity_matrix_01, initial_probabilities,\nmatrix(c(reward_left, reward_right), nrow=5))\nset.seed(3)\nrTab_09 <- rMPH(1000, Tab_09)\nrTab_01 <- rMPH(1000, Tab_01)\n\n0 1\n2 3\n4 5\n6 7\n0 1\n2 3\n4 5\n6 7\n\nT right\nT right\n\nFigure 2: Random samples from the two-locus ancestral recombination graph. Left: recombination rate\n𝜌 = 0.166 and 𝑃(𝑇 left = 𝑇 right ) = 0.9. Right: recombination rate 𝜌 = 11.316 and 𝑃(𝑇 left = 𝑇 right ) = 0.1.\n\nConclusion\nWe have described PhaseTypeR, an easy-to-use package for the analysis of time-homogeneous\nevolutionary models in population genetics. We have included two examples: (1) the mean and\nvariance for the SFS of the 𝑛-coalescent with mutation, and (2) the correlation for the tree\nheight in the two-locus coalescent with recombination. The multiple merger coalescent (Birkner\n& Blath, 2021), the two-island model (Legried & Terhorst, 2022) and the seed bank coalescent\n(Casanova et al., 2022) constitute other coalescent models where phase-type analyses have\nbeen useful. We hope that population geneticists will take advantage of PhaseTypeR in future\nanalyses of coalescent models.\n\nAcknowledgements\nWe are grateful to Emil Dare, Moisès Coll Macià, Kasper Munch and Mikkel Heide Schierup\nfor valuable comments and suggestions that helped improve the manuscript.",
+   "margin_text": ""
+  },
+  {
+   "page": 8,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 16285,
+   "char_end": 19486,
+   "text": "References\n\nAlbrecher, H., & Bladt, M. (2019). Inhomogeneous phase-type distributions and heavy tails.\nJournal of Applied Probability, 56(4), 1044-1064. https://doi.org/10.1017/jpr.2019.60\nAlbrecher, H., Bladt, M., & Yslas, J. (2022). Fitting inhomogeneous phase-type distributions\nto data: The univariate and the multivariate case. Scandinavian Journal of Statistics,\n49(1), 44-77. https://doi.org/10.1111/sjos.12505\nBirkner, M., & Blath, J. (2021). Genealogies and inference for populations with highly skewed\noffspring distributions. In E. Baake & A. Wakolbinger (Eds.), Probabilistic structures in\nevolution (pp. 151--178). EMS Press. https://doi.org/10.4171/ECR/17-1/8\nBladt, M., & Nielsen, B. F. (2017). Matrix-exponential distributions in applied probability\n(Vol. 81). Springer-Verlag. https://doi.org/10.1007/978-1-4939-7049-0\nCampillo Navarro, A. (2018). Order statistics and multivariate discrete phase-type distributions.\n[PhD thesis]. Technical University of Denmark (Copenhagen, Denmark). Department of\nApplied Mathematics; Computer Science. DTU Compute.\nCasanova, A. G., Peñaloza, L., & Siri-Jégousse, A. (2022). The shape of a seed bank tree.\nJournal of Applied Probability, 59(3), 631-651. https://doi.org/10.1017/jpr.2021.79\nDurrett, R. (2008). Probability models for DNA sequence evolution (Vol. 2). Springer.\nhttps://doi.org/10.1007/978-0-387-78168-6\nDutang, C., Goulet, V., & Pigeon, M. (2008). Actuar: An r package for actuarial science.\nJournal of Statistical Software, 25, 1-37. https://doi.org/10.18637/jss.v025.i07\nFu, Y.-X. (1995). Statistical properties of segregating sites. Theoretical Population Biology,\n48(2), 172-197. https://doi.org/10.1006/tpbi.1995.1025\nHobolth, A., Bladt, M., & Andersen, L. N. (2021). Multivariate phase-type theory for\nthe site frequency spectrum. Journal of Mathematical Biology, 83(6), 1-28. https:\n//doi.org/10.1007/s00285-021-01689-w\nHobolth, A., Siri-Jegousse, A., & Bladt, M. (2019). Phase-type distributions in population\ngenetics. Theoretical Population Biology, 127, 16-32. https://doi.org/10.1016/j.tpb.2019.\n02.001\nLegried, B., & Terhorst, J. (2022). Rates of convergence in the two-island and isolation-with-migration models. Theoretical Population Biology, 147, 16-27. https://doi.org/10.1016/j.\ntpb.2022.08.001\nOkamura, Hiroyuki. (2015). Mapfit: A tool for PH/MAP parameter estimation. https:\n//CRAN.R-project.org/package=mapfit\nOkamura, Hiroyuki, & Dohi, T. (2015). Mapfit: An r-based tool for PH/MAP parameter\nestimation. In J. Campos & B. R. Haverkort (Eds.), Quantitative evaluation of systems (pp.\n105-112). Springer International Publishing. https://doi.org/10.1007/978-3-319-22264-6_\n7\nOkamura, H., & Dohi, T. (2016). PH fitting algorithm and its application to reliability\nengineering. Journal of the Operations Research Society of Japan, 59(1), 72-109. https:\n//doi.org/10.15807/jorsj.59.72\nR Core Team. (2021). R: A language and environment for statistical computing. R Foundation\nfor Statistical Computing. https://www.R-project.org/\nSimonsen, K. L., & Churchill, G. A. (1997). A markov chain model of coalescence with\nrecombination. Theoretical Population Biology, 52(1), 43-59. https://doi.org/10.1006/\ntpbi.1997.1307",
+   "margin_text": ""
+  },
+  {
+   "page": 9,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 19488,
+   "char_end": 19799,
+   "text": "Wakeley, J. (2009). Coalescent Theory: An Introduction. W. H. Freeman. https://doi.org/10.\n1093/schbul/syp004\nWilton, P. R., Carmi, S., & Hobolth, A. (2015). The SMC’ is a highly accurate approximation\nto the ancestral recombination graph. Genetics, 200(1), 343-355. https://doi.org/10.\n1534/genetics.114.173898",
+   "margin_text": ""
+  }
+ ]
+}

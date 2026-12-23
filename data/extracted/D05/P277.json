@@ -1,0 +1,151 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P277",
+ "doi": "10.21105/joss.04563",
+ "title": "netrankr: An R package for total, partial, and probabilistic rankings in networks",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.04563.pdf",
+ "pdf_sha256": "718b552786084711fbcd4f68616668f55feefc690159b1c0dc4745601f2c8154",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 151,
+   "doc_offset": 151,
+   "heading_end": 158,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 1298
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1298,
+   "doc_offset": 1298,
+   "heading_end": 1315,
+   "bbox": [
+    166.9,
+    457.4,
+    279.9,
+    471.3
+   ],
+   "section_end": 3142
+  },
+  {
+   "heading": "Background",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 203,
+   "doc_offset": 3142,
+   "heading_end": 3152,
+   "bbox": [
+    166.9,
+    174.2,
+    238.6,
+    188.1
+   ],
+   "section_end": 4254
+  },
+  {
+   "heading": "Example usage",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1315,
+   "doc_offset": 4254,
+   "heading_end": 4267,
+   "bbox": [
+    166.9,
+    444.3,
+    256.7,
+    458.2
+   ],
+   "section_end": 7647
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1429,
+   "doc_offset": 7647,
+   "heading_end": 7657,
+   "bbox": [
+    166.9,
+    658.6,
+    231.8,
+    672.5
+   ],
+   "section_end": 10159
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2937,
+   "text": "netrankr: An R package for total, partial, and\nprobabilistic rankings in networks\nDavid Schoch 1\n\n1 GESIS - Leibniz Institute for the Social Sciences\n\nSummary\nOne of the key concepts in network science is network centrality. Centrality seeks to provide\nthe answer to the question of who (or what) is important in a network depending on the\nunderlying process forming the network and the empirical phenomenon in question. In a\nnutshell, an actor in a network is more central if they have better relations, where the definition\nof better relations depends on the conceptualization of structural importance. Applications of\ncentrality can be found in any field where networks arise. In social networks, we may simply\nbe interested in finding the most popular user. In bioinformatics, centrality is used to detect\nessential proteins in protein-protein interaction networks (Jeong et al., 2001). Even in sports,\ncentrality is applied to rank athletes or teams (Radicchi, 2011). A myriad of indices have\nbeen proposed, all with differing interpretations of what constitutes a central position within a\nnetwork. Although netrankr offers this traditional approach to network centrality, its main\nfocus lies on alternative assessments of centrality based on partial and probabilistic rankings in\nnetworks.\n\nStatement of need\n\nGeneral purpose packages for network analysis such as igraph (Csardi & Nepusz, 2006) and\nsna (Butts, 2008) implement methods for the most frequently used centrality indices.\nHowever, there also exist dedicated centrality packages, such as centiserve (Jalili et al.,\n2015), CINNA (Ashtiani et al., 2019), and influenceR (Simon & Aditya, 2015). The biggest in\nterms of implemented indices is centiserve which includes 33 indices. The primary purpose\nof CINNA is to facilitate the choice of indices by visual and statistical tools. influenceR is a\nrelatively tiny package which implements only a few specialized measures.\nThe netrankr package also offers the opportunity to apply more than 30 indices, but the\nmain focus lies on alternative assessment methods. Recent results suggest that a variety of\npartial rankings exists in networks which are preserved by many index based centrality rankings\n(Schoch et al., 2017; Schoch & Brandes, 2015, 2016). These partial rankings can be leveraged\nto assess centrality on a more general level, without necessarily resorting to indices. Some of\nthese methods and key functionalities of the package are listed below.\n• Compute partial rankings based on neighborhood-inclusion and other dominance relations\nin networks (Brandes, 2016; Schoch & Brandes, 2015)\n• Analyze the partial rankings using rank intervals (Patil & Taillie, 2004)\n• Calculate rank probabilities to assess the likelihood of certain ranks (e.g. How likely is a\nnode the most central one?) (Schoch, 2018)\n• Calculate mutual rank probabilities (e.g. How likely is a node more central than another\none?)(Schoch, 2018)",
+   "margin_text": "DOI: 10.21105/joss.04563\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mehmet Hakan Satman\n\nReviewers:\n• @akbaritabar\n• @corybrunson\n\nSubmitted: 04 July 2022\nPublished: 26 September 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2939,
+   "char_end": 4875,
+   "text": "• Compute expected ranks of nodes (e.g. How central do we expect a node to be?)(Schoch,\n2018)\nNote that the most of the tools can also be applied in other empirical settings where partial\norders arise.\n\nBackground\nIn an undirected graph 𝐺 = (𝑉 , 𝐸) with vertex set 𝑉 (with cardinality 𝑛 = |𝑉 |) and edge set\n𝐸 (with cardinality 𝑚 = |𝐸|), the neighborhood of a node 𝑢 ∈ 𝑉 is defined as\n\n𝑁(𝑢) = {𝑤 ∶ {𝑢, 𝑤} ∈ 𝐸}\n\nand its closed neighborhood as 𝑁[𝑣] = 𝑁(𝑣) ∪ {𝑣}. If the neighborhood of the node 𝑢\nis a subset of the closed neighborhood of the node 𝑣, 𝑁(𝑢) ⊆ 𝑁[𝑣], than it is called a\nneighborhood inclusion. This concept defines a binary relation among nodes in a network and\nconsequently 𝑢 is dominated by 𝑣 if 𝑁(𝑢) ⊆ 𝑁[𝑣]. Neighborhood-inclusion thus induces a\npartial ranking on the vertices of a network.\nSchoch & Brandes (2016) showed that if 𝑐 ∶ 𝑉 → ℝ is a centrality index, then\n\n𝑁(𝑢) ⊆ 𝑁[𝑣] ⟹ 𝑐(𝑢) ≤ 𝑐(𝑣)\n\nthat is, neighborhood inclusion is preserved by indices and the ranking can be viewed as\nlinear extensions of the partial ranking induced by neighborhood-inclusion. Analyzing this\npartial ranking thus means that all possible centrality rankings can be analyzed at once. More\ntechnical details can be found in the dedicated literature (Brandes, 2020, 2016; Schoch et al.,\n2017; Schoch & Brandes, 2015).\n\nExample usage\nThis example briefly explains some of the functionality of the package and the difference to an\nindex driven approach. For more detailed applications see the package vignettes.\nWe work with a small graph included in the package which was specifically crafted to highlight\nextreme differences in centrality rankings (see Figure 1).\n\nlibrary(igraph)\nlibrary(netrankr)\n\ndata(”dbces11”)\ng <- dbces11\n\n# Code to reproduce Figure 1\nlibrary(ggraph)\nggraph(g, ”stress”) +\ngeom_edge_link0(edge_color = ”grey66”) +\ngeom_node_point(shape = 21, fill = ”grey25”, size = 8) +\ngeom_node_text(label = 1:11, color = ”white”)",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4877,
+   "char_end": 6216,
+   "text": "1\n\n6\n\n2\n11\n4\n8\n10\n7\n\n3\n\n9\n5\n\nFigure 1: Toy graph included in netrankr used to illustrate the functionality of the package.\n\nSay we are interested in the most central node of the graph and simply compute some standard\ncentrality scores with the igraph package.\ncent_scores <- data.frame(\ndegree = degree(g),\nbetweenness = round(betweenness(g), 4),\ncloseness = round(closeness(g), 4),\neigenvector = round(eigen_centrality(g)$vector, 4),\nsubgraph = round(subgraph_centrality(g), 4))\n\n# What are the most central nodes for each index?\napply(cent_scores, 2, which.max)\n#>\ndegree betweenness\ncloseness eigenvector\nsubgraph\n#>\n11\n8\n6\n7\n10\n\nEach index assigns the highest value to a different vertex and it is not clear which one is the\ncorrect choice.\nA more general assessment using netrankr starts by calculating the neighborhood inclusion\npreorder.\nP <- neighborhood_inclusion(g)\nP\n#>\n1 2 3 4 5 6 7 8 9 10 11\n#> 1\n0 0 1 0 1 1 1 0 0\n0 1\n#> 2\n0 0 0 1 0 0 0 1 0\n0 0\n#> 3\n0 0 0 0 1 0 0 0 0\n0 1\n#> 4\n0 0 0 0 0 0 0 0 0\n0 0\n#> 5\n0 0 0 0 0 0 0 0 0\n0 0\n#> 6\n0 0 0 0 0 0 0 0 0\n0 0\n#> 7\n0 0 0 0 0 0 0 0 0\n0 0\n#> 8\n0 0 0 0 0 0 0 0 0\n0 0\n#> 9\n0 0 0 0 0 0 0 0 0\n0 0\n#> 10 0 0 0 0 0 0 0 0 0\n0 0\n#> 11 0 0 0 0 0 0 0 0 0\n0 0\n\nP[u,v]=1 if 𝑁(𝑢) ⊆ 𝑁[𝑣]. Hence, 𝑢 is always ranked below 𝑣. If P[u,v]=0, then there may\nbe indices that rank 𝑢 above 𝑣 and vice versa.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6218,
+   "char_end": 8040,
+   "text": "We can examine the minimal and maximal possible rank of each node for rankings that extend\nthe preorder to a total order using rank intervals. The bigger the intervals are, the more\nfreedom exists for indices to rank nodes differently (see Figure 2).\nplot(rank_intervals(P), cent_scores = cent_scores,ties.method = ”average”)\n\ndegree\nbetweenness\ncloseness\neigenvector\nsubgraph\n\n1 2\n3 9\n10 4\n6 7\n8 5\n11\n\nFigure 2: Rank intervals for the toy graph showing the range of potential centrality ranks including the\nrankings of five indices.\n\nNote that the ranks of nodes are not uniformly distributed in the intervals. The exact\nprobabilities, can be obtained with exact_rank_prob().\nres <- exact_rank_prob(P)\n\nres$rank.prob contains the probabilities for each node to occupy a certain rank. For instance,\nthe probability for each node to be the most central one is as follows:\nround(res$rank.prob[,11], 2)\n#>\n1 2\n3 4\n5 6\n7 8\n9 10\n11\n#> 0.00 0.00 0.00 0.14 0.16 0.11 0.11 0.14 0.09 0.09 0.16\n\nThe entry res$relative.rank[u, v] indicates how likely it is that v is more central than u.\n# How likely is it, that 6 is more central than 3?\nround(res$relative.rank[3, 6], 2)\n#> [1] 0.75\n\nres$expected.ranks contains the expected centrality ranks for all nodes.\nround(res$expected.rank, 2)\n#>\n1 2\n3 4\n5 6\n7 8\n9 10\n11\n#> 1.71 3.00 4.29 7.50 8.14 6.86 6.86 7.50 6.00 6.00 8.14\n\nThe higher the value, the more central a node is expected to be.\n\nReferences\n\nAshtiani, M., Mirzaie, M., & Jafari, M. (2019). CINNA: An R/CRAN package to decipher\ncentral informative nodes in network analysis. Bioinformatics, 35(8), 1436-1437. https:\n//doi.org/10.1093/bioinformatics/bty819\nBrandes, U. (2020). Central Positions in Social Networks. In H. Fernau (Ed.), Computer\nScience - Theory and Applications (pp. 30-45). Springer International Publishing.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8042,
+   "char_end": 10159,
+   "text": "Brandes, U. (2016). Network positions. Methodological Innovations, 9, 2059799116630650.\nhttps://doi.org/10.1177/2059799116630650\nButts, C. T. (2008). Social Network Analysis with SNA. Journal of Statistical Software, 24(6).\nhttps://doi.org/10.18637/jss.v024.i06\nCsardi, G., & Nepusz, T. (2006). The igraph software package for complex network research.\nInterJournal, Complex Systems, 1695(5), 1-9.\nJalili, M., Salehzadeh-Yazdi, A., Asgari, Y., Arab, S. S., Yaghmaie, M., Ghavamzadeh, A.,\n& Alimoghaddam, K. (2015). CentiServer: A Comprehensive Resource, Web-Based\nApplication and R Package for Centrality Analysis. PLOS ONE, 10(11), e0143111. https:\n//doi.org/10.1371/journal.pone.0143111\nJeong, H., Mason, S. P., Barabási, A.-L., & Oltvai, Z. N. (2001). Lethality and centrality in\nprotein networks. Nature, 411(6833), 41-42. https://doi.org/10.1038/35075138\nPatil, G., & Taillie, C. (2004). Multiple indicators, partially ordered sets, and linear extensions:\nMulti-criterion ranking and prioritization. Environmental and Ecological Statistics, 11(2),\n199-228. https://doi.org/10.1023/b:eest.0000027209.93218.d9\nRadicchi, F. (2011). Who Is the Best Player Ever? A Complex Network Analysis of the History\nof Professional Tennis. PLOS ONE, 6(2), e17249. https://doi.org/10.1371/journal.pone.\n0017249\nSchoch, D. (2018). Centrality without indices: Partial rankings and rank probabilities in\nnetworks. Social Networks, 54, 50-60. https://doi.org/10.1016/j.socnet.2017.12.003\nSchoch, D., & Brandes, U. (2015). Stars, neighborhood inclusion, and network centrality.\nSIAM Workshop on Network Science.\nSchoch, D., & Brandes, U. (2016). Re-conceptualizing centrality in social networks. European Journal of Applied Mathematics, 27(6), 971-985. https://doi.org/10.1017/\nS0956792516000401\nSchoch, D., Valente, T. W., & Brandes, U. (2017). Correlations among centrality indices\nand a class of uniquely ranked graphs. Social Networks, 50(Supplement C), 46-54.\nhttps://doi.org/10.1016/j.socnet.2017.03.010\nSimon, J., & Aditya, K. (2015). influenceR: Software tools to quantify structural importance\nof nodes in a network [Manual].",
+   "margin_text": ""
+  }
+ ]
+}

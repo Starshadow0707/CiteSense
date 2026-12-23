@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P258",
+ "doi": "10.21105/joss.01857",
+ "title": "lightr: import spectral data and metadata in R",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.01857.pdf",
+ "pdf_sha256": "365911b9662c6e007b6909711bb64caa04455c6e75d4c17b37c14e3406a6d60b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 388,
+   "doc_offset": 388,
+   "heading_end": 395,
+   "bbox": [
+    166.9,
+    248.8,
+    228.2,
+    263.2
+   ],
+   "section_end": 2633
+  },
+  {
+   "heading": "Package design",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2633,
+   "doc_offset": 2633,
+   "heading_end": 2647,
+   "bbox": [
+    166.9,
+    634.3,
+    267.7,
+    648.6
+   ],
+   "section_end": 3933
+  },
+  {
+   "heading": "Recommended workflow",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 770,
+   "doc_offset": 3933,
+   "heading_end": 3953,
+   "bbox": [
+    166.9,
+    268.1,
+    325.3,
+    282.4
+   ],
+   "section_end": 4638
+  },
+  {
+   "heading": "Usage and future directions",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1475,
+   "doc_offset": 4638,
+   "heading_end": 4665,
+   "bbox": [
+    166.9,
+    437.9,
+    348.3,
+    452.2
+   ],
+   "section_end": 6056
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 897,
+   "doc_offset": 6056,
+   "heading_end": 6072,
+   "bbox": [
+    166.9,
+    634.7,
+    291.7,
+    649.0
+   ],
+   "section_end": 6271
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 6271,
+   "heading_end": 6281,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 7898
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 157.0,
+   "char_start": 0,
+   "char_end": 3161,
+   "text": "lightr: import spectral data and metadata in R\nHugo Gruson1, Thomas White2, and Rafael Maia3\n\n1 CEFE, University Montpellier, CNRS, University Paul Valery Montpellier 3, EPHE, IRD,\nMontpellier, France 2 School of Life and Environmental Sciences, University of Sidney, Sidney,\nNSW, Australia 3 Department of Ecology, Evolution and Environmental Biology, Columbia\nUniversity, New York, NY\n\nSummary\n\nLiving organisms wildly differ in their ability to see colours (Osorio & Vorobyev, 2008). For this\nreason, colour science relies on the use of objective measurements of reflectance, transmittance,\nor aborbance spectra rather than human vision (Bennett, Cuthill, & Norris, 1994; Cuthill,\nBennett, Partridge, & Maier, 1999; Eaton, 2005). These spectra are then used in vision\nmodels that allow scientists to predict how a given object is seen through the eyes of a given\nspecies (e.g., how a male bird is seen by a potential mate). This is the basis of all studies\nin for example the study of the evolution of colours of animals and plants as communication\nsignals\nSpectrometers record the amount of captured photons at different wavelengths (usually between 300-700 nm for colour science, as many species are sensitive to ultraviolet radiations).\nHowever, there is no standard file format for spectrometry data and different scientific instrumentation companies use wildly different formats to store spectral data. This use of nonstandard file formats jeopardises scientific reproducibility (Peng, 2009) as other researchers\nmight not have the (paid) tools to open these files, and it makes us dependent on a third-party\nwhich might vanish anytime, leaving a trove of scientific data impossible to access. Vendors’\nproprietary software sometimes have an option to convert those formats into human readable\nfiles such as csv but such software are often expensive and they discard most metadata in\nthe process. Yet, those metadata are critical to ensure reproducibility of the measurements,\nand ultimately of the scientific findings (White, Zeil, & Kemp, 2015).\nIn this article, we present lightr, an R package that aims at offering a unified user-friendly\ninterface for users to read reflectance, transmittance, and absorbance spectra files from various\nformats in a single line of code. Additionally, it provides for the first time a fully free and open\nsource solution to read proprietary spectra file formats on all operating systems.\nlightr started as a fork from the popular R package pavo, which provides a large suite of\ncolour analysis tools (Maia, Eliason, Bitton, Doucet, & Shawkey, 2013; Maia, Gruson, Endler,\n& White, 2019).\n\nPackage design\n\nlightr has been designed to provide two levels on the complexity / customability trade-off:\n• Spectral data and metadata for each file format are extracted using specialized parsers.\nParsers are also aliased with many different names so that users can often use lr_pa\nrse_$extension() where $extension is the file extension of the file to parse. For\nconvenience, we also provide a generic fallback, named lr_parse_generic() that\nworks for many “simple” formats, often derived from csv or tsv. Specialized parsers",
+   "margin_text": "DOI: 10.21105/joss.01857\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 31 October 2019\nPublished: 01 November 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3163,
+   "char_end": 5157,
+   "text": "should usually be preferred to lr_parse_generic() because lr_parse_generic() is\nnot able to parse metadata.\n• Because spectrometers store each measurement in a separate file, the number of files\nfor a single study can quickly increase. To ensure easy and efficient processing of those\nfiles, lightr also provides three high-levels functions that can recursively find files and\nprocess them with a parallelized loop using the parallel R package: lr_get_spec()\nand lr_get_metadata(), which import respectively spectral data and metadata as\ndata.frame in R, as well as lr_convert_tocsv(), which converts all spectra files in\na given folder as csv, with the same filename (minus the file extension).\nlibrary(lightr)\nlr_convert_tocsv(where = \"yourfolder\", ext = \"ProcSpec\")\n\nRecommended workflow\n\nAs mentioned earlier, proprietary spectrometry software can also export spectral data into a\nhuman-readable format (usually a kind of tabulation separated values, or tsv, with a complex header). lightr can read files generated by this export step. We however do not\nrecommend you use the software’s built-in export function, because it will apply possibly unwanted transformation to your data (interpolation and subsetting) and may discard\nimportant metadata.\nInstead, we recommend you keep the files in the proprietary format (such as Avantes ABS, ROH\nand TRM, or OceanOptics ProcSpec and jdx) and that you use lightr to convert them into\nyour preferred file format (such as csv).\n\nUsage and future directions\n\nlightr can serve as a basis for colour analysis R packages to deal with the file import step.\nMost of them can only read a limited variety of file formats currently. Future versions of pavo,\nfor example, will include lightr as a dependency. Below is an illustration of a workflow where\nlightr is used to import the spectral data, which is then analysed with pavo:\nlibrary(lightr)\nspecs <- lr_get_spec(where = \"yourfolder\", ext = \"ProcSpec\")\n\nlibrary(pavo)\nplot(specs, col = spec2rgb(specs))",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5159,
+   "char_end": 6269,
+   "text": "300\n400\n500\n600\n700\n\nWavelength (nm)\n\nsummary(specs, subset = TRUE)\n\nB2\nS8\nH1\n9.31682\n1.915661\n561\n11.26643\n2.156246\n551\n12.78053\n2.128401\n557\n13.41558\n2.123076\n551\n13.44852\n2.118632\n562\n12.14774\n2.210931\n557\n11.76633\n2.076845\n547\n10.62519\n2.204452\n551\n10.14280\n2.272771\n547\n\nThe first column indicates the brightness (in % relative to a white reference), the second is\nthe saturation (also called spectral purity) and the last contains the hue (in nm).\nlightr can also prove useful for developers of other programming languages, providing a free\nand open source template that can easily be translated to such other languages. We also plan\non providing a web application based on shiny (https://github.com/rstudio/shiny), which uses\nlightr in the background, and provides users with limited R or technical knowledge with a\nsimple and convenient way to convert all their proprietary files to csv.\n\nAcknowledgements\n\nWe thank the two rOpenSci reviewers, Jeroen Ooms and Karthik Ram, for their helpful feedback that improved this package, as well as JOSS editor Daniel S. Katz for his comments on\nthis manuscript.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6271,
+   "char_end": 7898,
+   "text": "References\n\nBennett, A. T. D., Cuthill, I. C., & Norris, K. J. (1994). Sexual selection and the mismeasure\nof color. The American Naturalist, 144(5), 848-860. doi:10.1086/285711\nCuthill, I. C., Bennett, A. T. D., Partridge, J. C., & Maier, E. J. (1999). Plumage reflectance\nand the objective assessment of avian sexual dichromatism. The American Naturalist, 153(2),\n183-200. doi:10.1086/303160\nEaton, M. D. (2005). Human vision fails to distinguish widespread sexual dichromatism among\nsexually “monochromatic” birds. Proceedings of the National Academy of Sciences, 102(31),\n10942-10946. doi:10.1073/pnas.0501891102\nMaia, R., Eliason, C. M., Bitton, P.-P., Doucet, S. M., & Shawkey, M. D. (2013). Pavo: An R\npackage for the analysis, visualization and organization of spectral data. Methods in Ecology\nand Evolution, 4(10), 906-913. doi:10.1111/2041-210X.12069\nMaia, R., Gruson, H., Endler, J. A., & White, T. E. (2019). Pavo 2: New tools for the\nspectral and spatial analysis of colour in R. Methods in Ecology and Evolution, 10(7), 1097-\n1107. doi:10.1111/2041-210X.13174\nOsorio, D. C., & Vorobyev, M. (2008). A review of the evolution of animal colour vision and\nvisual communication signals. Vision Research, Vision Research Reviews, 48(20), 2042-2051.\ndoi:10.1016/j.visres.2008.06.018\nPeng, R. D. (2009). Reproducible research and biostatistics. Biostatistics, 10(3), 405-408.\ndoi:10.1093/biostatistics/kxp014\nWhite, T. E., Zeil, J., & Kemp, D. J. (2015). Signal design and courtship presentation\ncoincide for highly biased delivery of an iridescent butterfly mating signal. Evolution, 69(1),\n14-25. doi:10.1111/evo.12551",
+   "margin_text": ""
+  }
+ ]
+}

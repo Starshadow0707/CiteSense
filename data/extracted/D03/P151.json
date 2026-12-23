@@ -1,0 +1,248 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P151",
+ "doi": "10.21105/joss.03293",
+ "title": "fitgrid: A Python package for multi-channel event-related time series regression modeling",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.03293.pdf",
+ "pdf_sha256": "f7a372bd8a564a04684e753032d0451ebaba223c4048777e859ce0e0c95dafda",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 8,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 204,
+   "doc_offset": 204,
+   "heading_end": 211,
+   "bbox": [
+    166.9,
+    231.9,
+    228.2,
+    246.2
+   ],
+   "section_end": 2408
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2408,
+   "doc_offset": 2408,
+   "heading_end": 2425,
+   "bbox": [
+    166.9,
+    570.4,
+    289.7,
+    584.8
+   ],
+   "section_end": 5708
+  },
+  {
+   "heading": "fitgrid",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2265,
+   "doc_offset": 5708,
+   "heading_end": 5715,
+   "bbox": [
+    166.9,
+    442.4,
+    206.0,
+    456.7
+   ],
+   "section_end": 7630
+  },
+  {
+   "heading": "Documentation",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 226,
+   "doc_offset": 7630,
+   "heading_end": 7643,
+   "bbox": [
+    166.9,
+    595.9,
+    268.2,
+    610.2
+   ],
+   "section_end": 10310
+  },
+  {
+   "heading": "Source, Continuous Integration, Packaging and Deployment",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 210,
+   "doc_offset": 10310,
+   "heading_end": 10366,
+   "bbox": [
+    166.9,
+    152.3,
+    495.5,
+    164.3
+   ],
+   "section_end": 11898
+  },
+  {
+   "heading": "Implementation",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 1798,
+   "doc_offset": 11898,
+   "heading_end": 11912,
+   "bbox": [
+    166.9,
+    437.7,
+    252.5,
+    449.7
+   ],
+   "section_end": 13331
+  },
+  {
+   "heading": "Limitations",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 3231,
+   "doc_offset": 13331,
+   "heading_end": 13342,
+   "bbox": [
+    166.9,
+    693.2,
+    227.6,
+    705.2
+   ],
+   "section_end": 15239
+  },
+  {
+   "heading": "Acknowledgments and Contributions",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 1533,
+   "doc_offset": 15239,
+   "heading_end": 15272,
+   "bbox": [
+    166.9,
+    322.8,
+    406.9,
+    337.1
+   ],
+   "section_end": 16088
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 2382,
+   "doc_offset": 16088,
+   "heading_end": 16098,
+   "bbox": [
+    166.9,
+    486.6,
+    237.6,
+    501.0
+   ],
+   "section_end": 21888
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3441,
+   "text": "fitgrid: A Python package for multi-channel\nevent-related time series regression modeling\nThomas P. Urbach∗1 and Andrey S. Portnoy1\n\n1 Department of Cognitive Science, University of California, San Diego\nSummary\nElectrical brain activity related to external stimulation and internal mental events can be\nmeasured at the scalp as tiny time-varying electric potential waveforms (electroencephalogram;\nEEG), typically a few tens of microvolts peak to peak (Berger, 1930). Even tinier brain\nresponses, too small to be seen by naked eye in the EEG, can be detected by repeating the\nstimulation, aligning the EEG recordings to the triggering event and averaging them at each\ntime point (Dawson, 1951, 1954). Under assumptions that the brain response (signal) is the\nsame in each recording and the ongoing background EEG (noise) varies randomly, averaging\nimproves the estimate of the “true” brain response at each time point as the random variation\ncancels. The average event-related brain potential (ERP) and its counterpart for event-related\nmagnetic fields (ERFs) are cornerstones of experimental brain research in human sensation,\nperception, and cognition (Luck & Kappenman, 2013).\nSmith and Kutas pointed out that the average ERP at each time t is mathematically identical\nto the estimated constant βˆ 0 (t) for the regression model y(t) = β 0 (t)+ε(t), fit by minimizing\nsquared error (Smith & Kutas, 2015a). The average ERP can be viewed as a time series of\nmodel parameter estimates. Generalizing to more complex models such as multiple regression\ny = β 0 + β 1 X 1 + . . . + β p X p + ε, likewise produces time series of estimates for the constant\nand each regressor coefficient, the βˆ 0 (t), βˆ 1 (t), . . . , βˆ p (t) dubbed regression ERP (rERP) waveforms (see Smith & Kutas, 2015a, 2015b for discussion of related approaches). This holds for\nstraight-line fits (“slope” rERPs) as well as models of curvilinear relationships such as spline\nregression (Smith & Kutas, 2015b). Besides the estimated coefficient rERPs, the approach\nalso produces time series for all the basic and derived quantities of the fitted model: coefficient standard errors, residuals, likelihood, Akaike information criterion (AIC), and so forth.\nWith the shift from averaging to regression modeling, however, comes a new problem: fitting,\ndiagnosing, comparing, evaluating and interpreting large numbers of regression models.\n\nStatement of need\nInterpreting recordings of brain responses and drawing inferences from patterns of systematic\nvariation is based on statistical comparison and evaluation of candidate models. Whereas\nfitting a regression model is straightforward on current scientific computing platforms, informative modeling, by contrast, is a laborious process that iterates cycles of data quality\ncontrol, fitting, data diagnosis, model evaluation, comparison, selection, and interpretation\nwith numerous decision points that require thought and judgment.\nModeling digitized multichannel EEG data as regression ERPs at each time point and data\nchannel multiplies the iterative cycles in a combinatorial explosion of times × channels ×\nmodels × comparisons. For instance, at a digital sampling rate of 250 samples per second,\nin 3 seconds of 32-channel EEG data there are 24,000 data sets (= 3 × 250 × 32). To fit\na set of three candidate models requires 72,000 separate model fits, where the size of each\n\n∗corresponding author, turbach@ucsd.edu",
+   "margin_text": "DOI: 10.21105/joss.03293\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Marie E. Rognes\nReviewers:\n• @AJQuinn\n• @sappelhoff\n\nSubmitted: 03 April 2021\nPublished: 19 July 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3443,
+   "char_end": 7402,
+   "text": "data set might range anywhere from a few dozens of observations for a single subject to tens\nof thousands of observations for a large scale experiment.\nThe combinatorial explosion of model fits is unavoidable; fitgrid contains it by gathering the\nrich fit objects in a regular Time x Channel grid that provides users with approachable access\nto corresponding grids of the fit objects’ attributes. There are various Python implementations that use matrix operations operations to efficiently estimate ordinary linear regression\ncoefficients en masse for N-D arrays of 1-D vectors such as numpy.linalg.lstsq (Harris et al.,\n2020) or sklearn.linear_model.LinearRegression (Pedregosa et al., 2011). By capturing the\nstatsmodels and pymer4.Lmer model fit objects on tidy grids, fitgrid provides users with\nequally approachable access to the estimated coefficients and, crucially, the other quantities\nbaked into the fit result objects such as coefficient standard errors, residuals, likelihood, and\ngoodness of fit measures required for evaluating, comparing, and interpreting models and,\nultimately, drawing inferences about the estimated coefficients.\nThe rERP approach is attracting growing attention in the field but to date the open-source\nEEG and magnetoencephalography (MEG) data analysis landscape has been dominated by\ntoolboxes written for MATLAB such as EEGLAB (Delorme & Makeig, 2004), FieldTrip (Oostenveld et al., 2011), and Brainstorm (Tadel et al., 2011), and this holds for rERP modeling\n(e.g., Ehinger & Dimigen (2019)). Like open-source scientific computing generally, Python\nand R have been gaining traction for EEG and MEG analysis, as in MNE-Python Gramfort et\nal. (2013), and for regression ERPs in R Tremblay & Newman (2015). Nevertheless, widely\naccessible implementations for rERP modeling in Python remain limited. Development of\nN. J. Smith’s promising rERPy Python package for ERP and rERP analysis appears to have\nhalted in Python 2, which reached its end of life in January 2020. MNE-Python implements\na linear_regression function for computing rERP coefficients on continuous data as described in Smith & Kutas (2015b) but not time series of OLS or mixed-effects model fits.\nfitgrid is intended to fill this gap in the Python ecosystem.\n\nfitgrid\n\nfitgrid makes the rERP modeling described in Smith & Kutas (2015a) accessible to researchers with a working knowledge of scripted data analysis in Python and the symbolic\nformulae such as ∼ 1 + a + b + a : b and ∼ 1 + a ∗ b + (a|s) + (a|i) currently in wide use\nto specify ordinary and mixed-effects models in Python and R (patsy Smith, 2011-2015;\nlme4::lmer Bates et al., 2015; lm R Core Team, 2020).\nThe fitgrid user interface launches what are routinely hundreds to tens of thousands of\nmodel fits with one line of code (computed in parallel if supported by hardware). The fit\nresults across times and channels are available on demand with the same syntax used to access\nresults in a single fit object and the results are returned as tidy indexed pandas.DataFrames\n(McKinney, 2010) for further analysis, visualization, and interpretation.\nfitgrid provides routines for generating simulated data and downloading sample EEG data\nfrom a public Zenodo companion archive (Urbach, 2020). The documentation includes executable Python vignettes that illustrate their use. While the origins of fitgrid are in EEG\ndata analysis, fitgrid can also be used with other neuroimaging data such as MEG and more\ngenerally with synchronized sensor array time-series data from other domains for which eventrelated regression modeling is appropriate. fitgrid enables researchers to conduct this type\nof computationally-intensive modeling flexibly, efficiently, informatively, and reproducibly with\nfamiliar scientific computing tools and minimal programming. These features make fitgrid\nwell-suited for general use in exploratory data analysis (EDA; e.g., Urbach et al. (2020) and\nTroyer et al. (2020)).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7404,
+   "char_end": 8305,
+   "text": "Figure 1: fitgrid Overview. The left column shows the four basic steps to set up and compute regression models for single-trial data epochs with fitgrid. The right column shows example visualizations\nof the modeling results.\n\nDocumentation\n\nThe fitgrid documentation is available online: https://kutaslab.github.io/fitgrid.\n• Installation gives instructions, options, and examples for installing and fitgrid in conda\nvirtual environments. Installation with pip is not supported because of the numerous R\ndependencies.\nInstallation of the stable release into a fresh conda virtual environment along with\nother compatible packages, such as Jupyter or JupyterLab for running Example Gallery\nnotebooks, is recommended. To install fitgrid in a conda environment named fg_env\nwith the additional package dependencies downloaded primarily from the conda-forge\nchannel run this:\n$ conda create --name fg_env \\",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8307,
+   "char_end": 10098,
+   "text": "fitgrid jupyter \\\n-c kutaslab -c ejolly -c conda-forge \\\n--strict-channel-priority\nTo install fitgrid with dependencies downloaded primarily from the Anaconda default\nchannels (main, r), run this:\n$ conda create --name fg_env \\\nfitgrid jupyter \\\n-c kutaslab -c ejolly -c defaults -c conda-forge\n• Quick Start gives an overview of the fitgrid workflow with notes, matplotlib figures\n(Hunter, 2007), and downloadable and executable code.\n• The User Guide provides information about usage and specific topics including how the\nOLS models are fit in Python statsmodels (Seabold & Perktold, 2010) and the LMER\nmodels are fit in R (lme4::lmer, lmerTest Kuznetsova et al., 2017) via pymer4 (Jolly,\n2018) and rpy2 (Gautier, 2021).\n• The API is a complete listing of fitgrid classes, methods, attributes, and functions\nauto-generated with numpy-style docstrings and links to the source code generated by\nsphinx-apidoc (Brandl & others, 2007-2021).\n• The Examples Gallery contains annotated fitgrid vignettes with simulated data, experimental EEG recordings, and NOAA tide and atmospheric observations. The examples\nillustrate how to prepare data for modeling, fit ordinary least squares and linear mixedeffects models, summarize, and visualize the results. All the examples can be downloaded\nas executable Python scripts or Jupyter notebooks thanks to Sphinx-Gallery.\n\nFigure 2: Examples such as those shown here can be downloaded as Python scripts or Jupyter\nnotebooks and run on the user’s local machine after installing fitgrid.\n\n• The Bibliography includes references to relevant experimental and technical literature.\n• The Contributing section encourages users and developers to post field reports and ideas\nlarge and small for improving fitgrid in the GitHub Issues in accordance with the Code",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10100,
+   "char_end": 13704,
+   "text": "of Conduct. It also gives an overview for developers and instructions for configuring a\nconda development environment and installing fitgrid from source for the purpose of\nmodifying the code or documentation.\n\nSource, Continuous Integration, Packaging and Deployment\nfitgrid has been developed and tested locally on 48-core x86_64 CentOS 7 and 144-core\nx86_64 Ubuntu 20.04 servers with Intel Xeon CPUs.\nThe source code is hosted in the public GitHub repository github.com/kutaslab/fitgrid.\nThe latest stable release of fitgrid and the bleeding edge pre-release development version\nare packaged for Python 3.7, and 3.8 on x86_64 linux and Intel OSX platforms and distributed\non anaconda.org/kutaslab.\nThe continuous integration and deployment (CID) is implemented in a single-pass GitHub\nAction workflow, figrid-cid.yml. The continuous integration builds and installs the conda\npackage in a conda virtual environment, and runs pytests and generates the sphinx documentation with the conda package as installed. The deploy phase automatically uploads the conda\npackages and documentation for development version pre-releases and stable releases and synchronizes the stable release source code across the GitHub repository, the conda packages\nat anaconda.org/kutaslab/fitgrid, the online sphinx documentation kutaslab/github.io/fitgrid,\nand the Zenodo source code archive at 10.5281/zenodo.3581496.\nThe continuous integration workflow for the latest stable release on the main code\nbranch runs nightly on GitHub Action hosted runners. Pre-release packages also pass the\nCI conda build, install, pytest, and document generation phases before deployment to\nanaconda.org/kutaslab/fitgrid/label/pre-release. Python 3.7 and 3.8 64-bit Windows conda\npackages are also distributed but not routinely tested.\n\nImplementation\nThe core function of fitgrid is to apply a linear regression or a linear mixed effects model to\ndatasets encapsulated in an input Epochs object. The output is a FitGrid which maintains\na 2D grid of fit objects, each representing the results of fitting the model on the dataset\nassociated with the grid point.\nThe FitGrid object exposes the same attributes and methods that the individual fit objects\nprovide. Attribute accesses and method calls are broadcast to each cell in the grid with results\nreturned in a form that mirrors the shape of the original grid, eliminating the need for explicit\niteration over the elements. NumPy array slicing syntax is supported for indexing on the grid\ndimensions (time and channels when applied to EEG data). This functionality is achieved by\nimplementing some of Python’s special methods like __getitem__, __getattr__, __call__,\n__dir__ in the FitGrid class.\nAs a result, the cognitive load on the researcher is lightened since the familiar interfaces of a\nfit object (used to examine model fit characteristics) and of a 2D NumPy array (used to index\non the space and time dimensions) are combined in a single entity.\nWhen multiple model formulations are used, the resulting FitGrid objects can be used to\ncompare goodness of fit measures and carry out mass model comparison and selection. This\nis one of the main applications enabled by the framework described in this section.\n\nLimitations\nIn addition to straight-line fits, the fitgrid framework can fit OLS models of curvilinear\nrelations between predictors and EEG with model formulas because patsy supports column\nvariable transformation by arbitrary Python code. Polynomial regression ERPs for U-shaped\nrelations can be computed with, for example, x + pow(x, 2) if this seems like a good idea. If",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13706,
+   "char_end": 17423,
+   "text": "spline regression as described in Smith & Kutas (2015b) seems like a better idea, patsy also\nprovides built-in functions for generating families of spline bases, although the researcher is\nresponsible for ensuring that the data epochs are appropriately mapped to the spline regression\nvariables which may require additional programming. Smith & Kutas (2015b) also generalizes\nrERP estimation from iteratively fitting fixed-length epochs of length L at each time point\nto fitting continuous data with a single model. For a design with P predictor variables, this\nconceptually elegant approach unstacks the L times (rows) of the epoch into L × P predictor\nvariables (columns) and codes the observation row values as zeros or non-zeros according to\nthe value of the predictor at the time. The coefficients estimated by a single OLS fit are\nidentical to segmenting the data and fitting models with the P predictors iteratively at each\nof the L time points. In principle fitgrid can ingest and fit the continuous data prepared\nfor the wide L × P design matrix as a corner case of single-sample epochs but it is not a\nnatural act and at cross-purposes in some respects. In fitgrid, models are fit separately\nat each time and channel in order to track the time course of all the fit attributes, not just\nthe estimated regression coefficients. For fitting the wide L × P models to continuous data,\nimplementations specifically designed for that approach such as the rERPy package or the\nimplementation in MNE-Python may be a better choice.\n\nAcknowledgments and Contributions\nThis project was developed in the Kutas Cognitive Electrophysiology Laboratory, Department\nof Cognitive Science, University of California, San Diego. ASP designed, implemented, and\nnamed the fitgrid package, user interface, classes and core routines. TPU initiated the\nproject and contributed prototypes and utility routines. Both authors contributed to this\nreport and fitgrid documentation. We gratefully acknowledge contributions by Lauren Liao\n(prototype coding and testing), Nathaniel J. Smith (binary EEG file I/O), and testing and\nfeedback by Wen-Hsuan Chan, Emily Provenzano, Anna Stoermann, and Melissa Troyer. We\nthank Marta Kutas and Melissa Troyer for valuable comments on the fitgrid documentation\nand earlier drafts of this report. This work was supported by grant NICHD 5R01HD022614\nto Marta Kutas.\n\nReferences\n\nBates, D., Mächler, M., Bolker, B., & Walker, S. (2015). Fitting Linear Mixed-Effects Models\nUsing lme4 [Journal Article]. 2015, 67(1), 48. https://doi.org/10.18637/jss.v067.i01\nBerger, H. (1930). Electroencephalogram of man [Book Section]. In P. Gloor (Ed.), Hans\nberger on the electroencephalogram of man. The fourteen original reports on the human\nelectroencephalogram. Elsevier.\nBrandl, G., & others. (2007-2021). Sphinx - Python documentation generator [Computer\nSoftware]. https://www.sphinx-doc.org/\nDawson, G. D. (1951). A summation technique for detecting small signals in a large irregular\nbackground [Journal Article]. Journal of Physiology, 115, P2-P3.\nDawson, G. D. (1954). A summation technique for the detection of small evoked potentials [Journal Article]. Electroencephalography and Clinical Neurophysiology, 6(1), 65-84.\nhttps://doi.org/10.1016/0013-4694(54)90007-3\nDelorme, A., & Makeig, S. (2004). EEGLAB: An open-source toolbox for analysis of singletrial EEG dynamics including independent component analysis [Journal Article]. Journal\nof Neuroscience Methods, 134, 9-21. https://doi.org/10.1016/j.jneumeth.2003.10.009\nEhinger, B. V., & Dimigen, O. (2019). Unfold: An integrated toolbox for overlap correction,\nnon-linear modeling, and regression-based EEG analysis [Journal Article]. PeerJ, 7, e7838.",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 17425,
+   "char_end": 20771,
+   "text": "https://doi.org/10.7717/peerj.7838\nGautier, L. (2021). rpy2 - r in python [Computer Software]. https://rpy2.github.io\nGramfort, A., Luessi, M., Larson, E., Engemann, D., Strohmeier, D., Brodbeck, C., Goj, R.,\nJas, M., Brooks, T., Parkkonen, L., & Hämäläinen, M. (2013). MEG and EEG data\nanalysis with MNE-Python [Journal Article]. Frontiers in Neuroscience, 7, 267. https:\n//doi.org/10.3389/fnins.2013.00267\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau,\nD., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Río, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nHunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing in Science &\nEngineering, 9(3), 90-95. https://doi.org/10.1109/MCSE.2007.55\nJolly, E. (2018). Pymer4: Connecting R and Python for Linear Mixed Modeling [Journal\nArticle]. Journal of Open Source Software, 3(31). https://doi.org/10.21105/joss.00862\nKuznetsova, A., Brockhoff, P. B., & Christensen, R. H. B. (2017). lmerTest Package: Tests\nin Linear Mixed Effects Models [Journal Article]. Journal of Statistical Software, 82(13),\n1-26. https://doi.org/10.18637/jss.v082.i13\nLuck, S. J., & Kappenman, E. S. (2013). The Oxford handbook of event-related potential\ncomponents [Book]. https://doi.org/10.1093/oxfordhb/9780195374148.001.0001\nMcKinney, Wes. (2010). Data Structures for Statistical Computing in Python [Journal Article].\nIn Stéfan van der Walt & Jarrod Millman (Eds.), Proceedings of the 9th Python in Science\nConference (pp. 56-61). https://doi.org/10.25080/Majora-92bf1922-00a\nOostenveld, R., Fries, P., Maris, E., & Schoffelen, J. M. (2011). FieldTrip: Open Source\nSoftware for Advanced Analysis of MEG, EEG, and Invasive Electrophysiological Data\n[Journal Article]. Computational Intelligence and Neuroscience. https://doi.org/10.1155/\n2011/156869\nPedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel,\nM., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau,\nD., Brucher, M., Perrot, M., & Duchesnay, E. (2011). Scikit-learn: Machine learning in\nPython. Journal of Machine Learning Research, 12, 2825-2830. https://doi.org/10.5555/\n1953048.2078195\nR Core Team. (2020). R: A Language and Environment for Statistical Computing [Computer\nSoftware]. R Foundation for Statistical Computing. http://www.R-project.org/\nSeabold, Skipper, & Perktold, Josef. (2010). Statsmodels: Econometric and Statistical\nModeling with Python. In Stéfan van der Walt & Jarrod Millman (Eds.), Proceedings of the 9th Python in Science Conference (pp. 92-96). https://doi.org/10.25080/\nMajora-92bf1922-011\nSmith, N. J. (2011-2015). patsy - Describing statistical models in Python [Computer Software].\nhttps://patsy.readthedocs.io\nSmith, N. J., & Kutas, M. (2015a). Regression-based estimation of ERP waveforms: I.\nThe rERP framework [Journal Article]. Psychophysiology. https://doi.org/10.1111/psyp.\n12317\nSmith, N. J., & Kutas, M. (2015b). Regression-based estimation of ERP waveforms: II.\nNonlinear effects, overlap correction, and practical considerations [Journal Article]. Psychophysiology. https://doi.org/10.1111/psyp.12320",
+   "margin_text": ""
+  },
+  {
+   "page": 8,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 20773,
+   "char_end": 21888,
+   "text": "Tadel, F., Baillet, S., Mosher, J. C., Pantazis, D., & Leahy, R. M. (2011). Brainstorm: A userfriendly application for MEG/EEG analysis [Journal Article]. Computational Intelligence\nand Neuroscience, 2011. https://doi.org/10.1155/2011/879716\nTremblay, A., & Newman, A. J. (2015). Modeling nonlinear relationships in ERP data using\nmixed-effects regression with R examples [Journal Article]. Psychophysiology, 52(1), 124-\n139. https://doi.org/https://doi.org/10.1111/psyp.12299\nTroyer, M., Urbach, T. P., & Kutas, M. (2020). Toward dissociating general reading experience and domain-specific knowledge sources during RSVP reading: An exploratory rERP\nanalysis [Conference Poster]. https://doi.org/10.17605/OSF.IO/YNV9K\nUrbach, T. P. (2020). eeg-workshops/mkpy_data_examples/data (Version 0.0.3) [Data Set].\nZenodo. https://doi.org/10.5281/zenodo.3968485\nUrbach, T. P., DeLong, K. A., Chan, W. H., & Kutas, M. (2020). An exploratory data analysis\nof word form prediction during word-by-word reading [Journal Article]. Proceedings of the\nNational Academy of Sciences, 201922028. https://doi.org/10.1073/pnas.1922028117",
+   "margin_text": ""
+  }
+ ]
+}

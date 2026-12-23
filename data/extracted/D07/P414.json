@@ -1,0 +1,172 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P414",
+ "doi": "10.21105/joss.06515",
+ "title": "Pybehave: a hardware agnostic, Python-based framework for controlling behavioral neuroscience experiments",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.06515.pdf",
+ "pdf_sha256": "d3bc9669610024511313cd87e07dde75d70c3bc69ef11a3c49a7ece90ff6ba31",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 456,
+   "doc_offset": 456,
+   "heading_end": 463,
+   "bbox": [
+    166.9,
+    318.3,
+    223.2,
+    332.2
+   ],
+   "section_end": 1199
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1199,
+   "doc_offset": 1199,
+   "heading_end": 1216,
+   "bbox": [
+    166.9,
+    458.3,
+    279.9,
+    472.2
+   ],
+   "section_end": 3823
+  },
+  {
+   "heading": "Benefits",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 625,
+   "doc_offset": 3823,
+   "heading_end": 3831,
+   "bbox": [
+    166.9,
+    204.1,
+    216.7,
+    218.0
+   ],
+   "section_end": 4441
+  },
+  {
+   "heading": "Software Design Principles",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1243,
+   "doc_offset": 4441,
+   "heading_end": 4467,
+   "bbox": [
+    166.9,
+    332.1,
+    328.4,
+    346.0
+   ],
+   "section_end": 5360
+  },
+  {
+   "heading": "Tutorials and ongoing usage",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2162,
+   "doc_offset": 5360,
+   "heading_end": 5387,
+   "bbox": [
+    166.9,
+    711.8,
+    336.6,
+    725.7
+   ],
+   "section_end": 5988
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 402,
+   "doc_offset": 5988,
+   "heading_end": 6004,
+   "bbox": [
+    166.9,
+    180.2,
+    281.3,
+    194.1
+   ],
+   "section_end": 6531
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 945,
+   "doc_offset": 6531,
+   "heading_end": 6541,
+   "bbox": [
+    166.9,
+    308.1,
+    231.8,
+    322.1
+   ],
+   "section_end": 9582
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3196,
+   "text": "Pybehave: a hardware agnostic, Python-based\nframework for controlling behavioral neuroscience\nexperiments\nEvan M. Dastin-van Rijn 1, Joel Nielsen1, Elizabeth M. Sachse 1,\nChristina Li1, Megan E. Mensinger1, Stefanie G. Simpson1, Michelle C.\nBuccini1, Francesca A. Iacobucci1, David J. Titus 1, and Alik S. Widge 1\n\n1 Department of Psychiatry and Behavioral Sciences, University of Minnesota Medical Center,\nMinneapolis, MN 55454, United States of America\n\nSummary\nThis work presents our pybehave framework for developing behavioral tasks for use in experimental animal neuroscience. In contrast to other platforms, pybehave is built around a\nhardware-agnostic and highly object-oriented design philosophy. Pybehave separates code for\ntask design from specific hardware implementations to streamline development, accessibility,\nand data sharing. This approach, combined with task-specific graphical user interfaces, expedites and simplifies the creation and visualization of complex behavioral tasks. User created\ntask definition files can interact with hardware-specific source files, both written in Python.\nAny and all local configuration can be handled separately from the underlying task code.\n\nStatement of need\nOperant animal behavior training and monitoring is fundamental to scientific inquiry across\nfields (Krakauer et al., 2017). In many cases, a behavior of relevance, or its neural substrate, is\nbest studied through a controlled laboratory task. These tasks require tight integration of the\nhardware components with which animals interact (IR beams, levers, lights, food dispensers,\netc.) and the overarching software that coordinates these components to elicit desired behaviors.\nThere are a plethora of options for systems to facilitate behavioral tasks, from commercial\nsolutions (Panlab, Lafayette Instruments, Med Associates) to open-source packages (Akam\net al., 2022; Dastin-van Rijn et al., 2023; Hwang et al., 2019) enabling a large variety of\nbehavioral paradigms. Many of these systems are designed for the same behavioral paradigms\nwith only slight differences in hardware, sensory modalities, or geometry. However, while the\nactual mechanics of these paradigms remain relatively similar, different solutions will often rely\non vastly different software interfaces (Cardinal & Aitken, 2010; Lopes et al., 2015). Especially\nwith commercial systems, behavioral tasks are often programmed in proprietary formats. This\napproach significantly raises the barrier to entry, leads to outdated software, and prevents\nsharing of tasks across labs.\nResearch in human behavior does not suffer from many of the aforementioned issues. Human\nbehavioral tasks are generally run through a graphical interface implemented in a standard\nprogramming language like Python (Peirce et al., 2019), Javascript (Leeuw, 2015), or Matlab\n(Brainard, 1997). These tasks are readily compatible with most machines and are frequently\nshared between labs and used across multiple studies (Provenza et al., 2021). Protocols,\ndata, and task code can be easily included in a manuscript and accessed and modified by\nfuture researchers. However, unlike experiments in animal behavior, human experiments rarely",
+   "margin_text": "DOI: 10.21105/joss.06515\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Stefan Appelhoff\nReviewers:\n• @tuliofalmeida\n• @alustig3\n\nSubmitted: 16 February 2024\nPublished: 05 June 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3198,
+   "char_end": 5584,
+   "text": "require hardware beyond a monitor and standard input device (keyboard/mouse). Instead,\nmost animal platforms, even from open source developers, restrict their software to certain\ntypes of hardware (Akam et al., 2022; Hwang et al., 2019). For example, pycontrol is only\ncompatible with their companion microcontroller and input devices and MonkeyLogic can only\ncommunicate with DAQs manufactured by National Instruments. To address these limitations,\nwe developed pybehave as a framework for abstracting standard hardware components to\nenable an implementation-independent format for developing and running behavioral tasks.\n\nBenefits\nPybehave is a complete framework for building and running behavioral neuroscience experiments.\nIt offers the following benefits: (1) hardware independence; (2) a flexible, programmatic\nsystem for developing tasks; (3) a highly extensible graphical interface for configuring and\nexecuting tasks; (4) options for task-specific visualization; (5) simultaneous control of multiple\nexperiments; (6) options for locally configuring task variables and protocols; and (5) an\nextensive developer API, which allows users to extend the platform with tie-ins for custom\nhardware, event logging, or software connections.\n\nSoftware Design Principles\nTo ensure flexibility while maintaining low-latency, pybehave is optimized through a combination\nof multiprocessing and multithreading along with separation of its features (events, hardware\nsources, tasks, etc.) into a modular software architecture. Additionally, pybehave uses two\ndifferent GUI frameworks (QT and pygame) for user interfacing and task visualization/stimulus\ndisplay respectively (Figure 1).\n\nFigure 1: Framework diagram showing the information exchange between the pybehave threads and\nprocesses. The workstation process handles the interface and task GUIs. When Tasks are added from\nthe workstation, they are initialized in the task process. Each Source with a connection to an external\nhardware or software system communicates with their pybehave equivalent in the Task process. All\nevents sent between processes are mediated via inter-process communication over Pipes.\n\nTutorials and ongoing usage\nA variety of tutorials are included in the repository aimed at all levels of usage, from technicians\nrunning tasks or analyzing behavioral data to developers aiming to build new tasks or integrate",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5586,
+   "char_end": 8842,
+   "text": "additional hardware. Pybehave has already been applied to implement a variety of behavioral\ntasks which have been included in a separate repository for users to pull from directly or\nmodify. These tasks are being run in a number of ongoing studies spanning standard operant\nconditioning (Dastin-van Rijn et al., 2023; Mensinger et al., 2023), evoked responses (Sachse\net al., 2023), and video assays.\n\nAcknowledgements\nTesting of pybehave was carried out with substantial support from many members of the\nTranslational Neuroengineering lab. Evan Dastin-van Rijn was supported by a National\nScience Foundation Graduate Research Fellowship under award number 2237827. Aspects\nof the research were supported by grants R01MH123634, R01NS120851, R01NS113804 and\nR01MH119384, as well as by the Minnesota Medical Discovery Team on Addiction and the\nMnDRIVE Brain Conditions Initiative. The opinions presented herein are not those of any\nfunding body.\n\nReferences\nAkam, T., Lustig, A., Rowland, J. M., Kapanaiah, S. K., Esteve-Agraz, J., Panniello, M.,\nMárquez, C., Kohl, M. M., Kätzel, D., Costa, R. M., & Walton, M. E. (2022). Open-source,\nPython-based, hardware and software for controlling behavioural neuroscience experiments.\neLife, 11, e67846. https://doi.org/10.7554/eLife.67846\nBrainard, D. H. (1997). The Psychophysics Toolbox. Spatial Vision, 10(4), 433-436. https:\n//doi.org/10.1163/156856897X00357\nCardinal, R. N., & Aitken, M. R. F. (2010). Whisker: A client-server high-performance\nmultimedia research control system. Behavior Research Methods, 42(4), 1059-1071.\nhttps://doi.org/10.3758/BRM.42.4.1059\nDastin-van Rijn, E. M., Sachse, E., Iacobucci, F., Mensinger, M., & Widge, A. S. (2023).\nOSCAR: An open-source controller for animal research. bioRxiv. https://doi.org/10.1101/\n2023.02.03.527033\nHwang, J., Mitz, A. R., & Murray, E. A. (2019). NIMH MonkeyLogic: Behavioral control\nand data acquisition in MATLAB. Journal of Neuroscience Methods, 323, 13-21. https:\n//doi.org/10.1016/j.jneumeth.2019.05.002\nKrakauer, J. W., Ghazanfar, A. A., Gomez-Marin, A., MacIver, M. A., & Poeppel, D. (2017).\nNeuroscience Needs Behavior: Correcting a Reductionist Bias. Neuron, 93(3), 480-490.\nhttps://doi.org/10.1016/j.neuron.2016.12.041\nLeeuw, J. R. de. (2015). jsPsych: A JavaScript library for creating behavioral experiments\nin a Web browser. Behavior Research Methods, 47(1), 1-12. https://doi.org/10.3758/\ns13428-014-0458-y\nLopes, G., Bonacchi, N., Frazão, J., Neto, J. P., Atallah, B. V., Soares, S., Moreira, L., Matias,\nS., Itskov, P. M., Correia, P. A., Medina, R. E., Calcaterra, L., Dreosti, E., Paton, J. J., &\nKampff, A. R. (2015). Bonsai: An event-based framework for processing and controlling\ndata streams. Frontiers in Neuroinformatics, 9. https://doi.org/10.3389/fninf.2015.00007\nMensinger, M., Wald, A., Sachse, E. M., Rijn, E. M. D., Reimer, A. E., & Widge, A.\nS. (2023). 462. Deep Brain Stimulation Does Not Affect Impulsivity in a Rodent 5-\nChoice Serial Reaction Time Task. Biological Psychiatry, 93(9), S281-S282. https:\n//doi.org/10.1016/j.biopsych.2023.02.702\nPeirce, J., Gray, J. R., Simpson, S., MacAskill, M., Höchenberger, R., Sogo, H., Kastman,\nE., & Lindeløv, J. K. (2019). PsychoPy2: Experiments in behavior made easy. Behavior",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8844,
+   "char_end": 9582,
+   "text": "Research Methods, 51(1), 195-203. https://doi.org/10.3758/s13428-018-01193-y\nProvenza, N. R., Gelin, L. F. F., Mahaphanit, W., McGrath, M. C., Dastin-van Rijn, E.\nM., Fan, Y., Dhar, R., Frank, M. J., Restrepo, M. I., Goodman, W. K., & Borton,\nD. A. (2021). Honeycomb: A template for reproducible psychophysiological tasks for\nclinic, laboratory, and home use. Brazilian Journal of Psychiatry, 44, 147-155. https:\n//doi.org/10.1590/1516-4446-2020-1675\nSachse, E., Rijn, E. M. D., Mensinger, M. E., Iacobucci, F. A., Reimer, A. E., & Widge, A.\nS. (2023). 534. Optogenetic Deep Brain Stimulation of mPFC Axons in Mid-Striatum\nImproves Cognitive Flexibility. Biological Psychiatry, 93(9), S310. https://doi.org/10.\n1016/j.biopsych.2023.02.774",
+   "margin_text": ""
+  }
+ ]
+}

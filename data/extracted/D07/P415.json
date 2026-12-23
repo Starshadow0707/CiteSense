@@ -1,0 +1,199 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P415",
+ "doi": "10.21105/joss.07881",
+ "title": "CADET-Core 5.0: High-Performance Solver for Advanced Biotechnology Process Modeling",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.07881.pdf",
+ "pdf_sha256": "16d75ffc7d58e2176bc86226c171e776873620007621230ebc4e57bfe006f328",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 580,
+   "doc_offset": 580,
+   "heading_end": 587,
+   "bbox": [
+    166.9,
+    332.3,
+    223.2,
+    346.2
+   ],
+   "section_end": 1617
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1617,
+   "doc_offset": 1617,
+   "heading_end": 1634,
+   "bbox": [
+    166.9,
+    526.0,
+    283.6,
+    539.9
+   ],
+   "section_end": 5929
+  },
+  {
+   "heading": "State of the Field",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 536,
+   "doc_offset": 5929,
+   "heading_end": 5947,
+   "bbox": [
+    166.9,
+    482.5,
+    274.8,
+    496.4
+   ],
+   "section_end": 7018
+  },
+  {
+   "heading": "Use Examples",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1625,
+   "doc_offset": 7018,
+   "heading_end": 7030,
+   "bbox": [
+    166.9,
+    687.9,
+    251.3,
+    701.8
+   ],
+   "section_end": 8219
+  },
+  {
+   "heading": "Community and Contributions",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 882,
+   "doc_offset": 8219,
+   "heading_end": 8246,
+   "bbox": [
+    166.9,
+    275.8,
+    348.7,
+    289.7
+   ],
+   "section_end": 8661
+  },
+  {
+   "heading": "License and Citation",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1324,
+   "doc_offset": 8661,
+   "heading_end": 8681,
+   "bbox": [
+    166.9,
+    379.9,
+    291.0,
+    393.8
+   ],
+   "section_end": 8821
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1484,
+   "doc_offset": 8821,
+   "heading_end": 8837,
+   "bbox": [
+    166.9,
+    448.1,
+    281.3,
+    462.0
+   ],
+   "section_end": 8988
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1651,
+   "doc_offset": 8988,
+   "heading_end": 8998,
+   "bbox": [
+    166.9,
+    516.4,
+    231.8,
+    530.3
+   ],
+   "section_end": 11293
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3133,
+   "text": "CADET-Core 5.0: High-Performance Solver for\nAdvanced Biotechnology Process Modeling\nSamuel Leweke 1, Jan Breuer 1, Johannes Schmölder 1, Ronald\nJäpel 1, Hannah Lanzrath 1,2, Jayghosh Rao 1, Jazib Hassan 1, Wendi\nZhang 3, Antonia Berger 1,2, William Heymann 1, and Eric von\nLieres 1,2\n\n1 Forschungszentrum Jülich, IBG-1: Biotechnology, Jülich, 52428, Germany\n2 RWTH Aachen\nUniversity, Computational Systems Biotechnology, Aachen, 52074, Germany\n3 Rensselaer\nPolytechnic Institute, Department of Chemical and Biological Engineering, Troy, 12180, New York,\nUnited States of America\n\nSummary\nBiotechnology process modeling integrates detailed scientific insight into mass transfer phenomena and phase transitions with the practical demands of industrial process design and\noptimization. CADET-Core is an open-source software platform offering powerful tools for\ncomprehensive modeling and simulation of biotechnology processes, powered by state-of-the-art\nnumerical algorithms. Originally developed in 2004 at Forschungszentrum Jülich for chromatography simulation (von Lieres & Andersson, 2010), CADET-Core has since evolved into a\nversatile tool serving a wide range of biotechnology applications.\nCADET-Core supports unit operations such as chromatography, filtration, and crystallization,\nalong with auxiliary components such as hold tanks, tubes, valves, and detectors. These\nelements can be interconnected to form complex networks, supporting closed-loop feedback\nand flexible structures. The modular design and computational efficiency of CADET-Core\nenable simulation and advanced optimization of such processes.\n\nStatement of Need\nThe development and optimization of modern biotechnology processes are increasingly driven\nby in silico methods. Mechanistic modeling and simulation are important tools in this field, yet\nthey face substantial challenges. One key challenge is selecting models that satisfy practical\nrequirements and constraints, necessitating software that supports both a broad variety of\nmodels and their combinatorial complexity for process design. The implementation of stateof-the-art numerical methods and their advancement is equally important: Computational\nefficiency and numerical stability are essential to provide accurate approximations to the exact\nsolutions, which in most practical cases cannot be derived analytically. These numerical aspects\nare particularly relevant as models become more complex in capturing intricate phenomena and\nsince estimation and optimization algorithms for solving inverse problems require numerous\nforward simulations.\nCADET-Core addresses these challenges with a high-performance C++ solver for domainspecific partial differential-algebraic equations that supports an extensive range of established\nbiotechnology process models. This includes a hierarchical family of transport models, which\ncan be combined with various adsorption and reaction models to describe physicochemical\nprocesses in biotechnological unit operations. CADET-Core supports strongly coupled networks\nof these unit operations, including cyclic systems. Its modular design provides flexibility in",
+   "margin_text": "DOI: 10.21105/joss.07881\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Jed Brown\nReviewers:\n• @bdice\n• @goxberry\n\nSubmitted: 20 November 2024\nPublished: 03 July 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3135,
+   "char_end": 5391,
+   "text": "customizing and connecting models to meet specific user requirements while automatically\nassembling the spatially discretized governing and constitutive equations in a numerically\nefficient manner.\nThe latest major release, version 5.0, introduces several key advancements. Numerical improvements substantially enhance computational performance, particularly through the development\nand implementation of a spatial discontinuous Galerkin discretization method (Breuer et al.,\n2023). Further, a modular family of crystallization models is implemented that are solved with\nspecifically designed size-based finite volume (FV) methods (Zhang et al., 2024), ensuring\ncompatibility across all unit operations. Moreover, the existing axial transport models are\nextended to support radial transport in cylindrical confinements and parallel transport in\nmultiple channels (Lanzrath et al., 2025).\nAs a feature-complete tool, CADET-Core offers a comprehensive platform for modeling and\nsimulating biotechnology processes, while ongoing active development targets emerging needs\nin a rapidly evolving field. Continuous integration, automated testing, and delivery pipelines\nensure the reliability and robustness of CADET-Core. Computation results are documented\nwith comprehensive metadata, including model configurations and commit hashes, to maintain\nfull reproducibility and compliance with FAIR standards.\nCADET-Core is the central module within the broader CADET software framework (Figure 1).\nIt seamlessly integrates with other modules, such as CADET-Process, which provides a Python\ninterface for model configuration and supports computational engineering tasks such as model\ncalibration and process optimization. CADET-Verification enables rigorous testing based on\norder analysis and arbitrary precision reference solutions supplied by CADET-Semi-analytic.\nCADET-RDM introduces an electronic lab notebook specifically tailored to manage research\ndata in digital twin applications. Finally, the CADET framework defines unified interface\nspecifications to enable interoperability of different front-end software (e.g., CADET-Process,\nCADET-Python), back-end solvers (e.g., CADET-Core, CADET-Julia) and custom tools,\naiming at establishing community standards.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5393,
+   "char_end": 7335,
+   "text": "Figure 1: CADET-Core is the central module within the broader CADET framework (adapted from\nFigure 1 in Leweke & von Lieres (2018)).\n\nCADET-Core is readily accessible through the Conda-Forge package manager. The CADET\nteam is committed to sustainable research software engineering practices and encourages\nexternal contributions to further expand the platform. Through reliable, high-quality software\nand an ever-growing community, CADET has become a widely adopted tool, driving research\nand innovation in both academia and industry.\n\nState of the Field\nSeveral commercial tools, including Aspen Chromatography, GoSilico by Cytiva, and Ypso-Ionic\nby YpsoFacto, offer user-friendly platforms for chromatographic simulation. Designed primarily\nfor experimentalists or process engineers without a background in programming or numerical\nmodeling, these tools emphasize accessibility through graphical user interfaces. However,\nthey constrain users to predefined workflows and models, without access to the underlying\nimplementation. This limits flexibility for non-standard process configurations and detailed\nmechanistic extensions.\nIn contrast, CADET-Core is a freely available open-source tool, featuring a domain-specific\nnumerical solver tailored for the in silico development of complex biotechnological processes.\nIt enables efficient mechanistic modeling, is highly extensible, and integrates smoothly into\ndiverse engineering workflows. Transparency, sustainable development practices, and an active\nuser community further distinguish CADET-Core as a versatile platform for both research and\noperational applications.\n\nUse Examples\nTo date, CADET has been mentioned in more than 250 articles as highlighted in the Helmholtz\nSoftware Directory. These studies demonstrate the relevance of CADET-Core as a versatile\ntool for biotechnology process modeling and optimization across a wide range of applications.\nMost recent examples include:",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7337,
+   "char_end": 10215,
+   "text": "LeBarre et al. (2024) used CADET-Core to optimize a mixed-mode size-exclusion chromatography method for polishing human antibodies in flow-through mode. By improving mass transfer\nand interaction effects within the chromatography column, antibody purification could be\nenhanced.\nLorenz-Cristea et al. (2024) utilized CADET-Core to estimate adsorption parameters for\ncolloidal particle interactions in chromatography. This application involved the development\nand validation of adsorption models to improve parameter estimation techniques for colloidal\nbehavior.\nAltern et al. (2024) incorporated CADET-Core into a high-throughput in silico workflow\nto optimize multimodal chromatography in monoclonal antibody purification. This enabled\nrapid simulation of chromatographic conditions to support process optimization and accelerate\ndevelopment cycles for large-scale bioprocessing.\n\nCommunity and Contributions\nCADET-Core is an open-source project that welcomes community contributions. Participation\nis encouraged through issue submission or pull requests via the GitHub repository. A developer\nguide provides direction for contributors, and the CADET forum offers active support for both\nusers and developers. To foster a welcoming and supportive environment, the project follows\nthe contributor covenant code of conduct.\n\nLicense and Citation\nCADET-Core is distributed under the GPL 3.0 license. For publications, CADET-Core should\nbe cited following the citation recommendations.\n\nAcknowledgements\nWe gratefully acknowledge Joel Andersson, Andreas Püttmann and Sebastian Schnittert for\nsubstantial contributions to earlier versions of CADET-Core.\n\nReferences\nAltern, S. H., Lyall, J. Y., Welsh, J. P., Burgess, S., Kumar, V., Williams, C., Lenhoff, A.\nM., & Cramer, S. M. (2024). High-throughput in silico workflow for optimization and\ncharacterization of multimodal chromatographic processes. Biotechnology Progress, e3483.\nhttps://doi.org/10.1002/btpr.3483\nBreuer, J., Leweke, S., Schmölder, J., Gassner, G., & von Lieres, E. (2023). Spatial discontinuous galerkin spectral element method for a family of chromatography models in\nCADET. Computers and Chemical Engineering, 177, 108340. https://doi.org/10.1016/j.\ncompchemeng.2023.108340\nLanzrath, H., von Lieres, E., Metzner, R., & Huber, G. J. (2025). Analyzing time activity\ncurves from spatio-temporal tracer data to determine tracer transport velocity in plants.\nMathematical Biosciences, 383, 109430. https://doi.org/10.1016/j.mbs.2025.109430\nLeBarre, J. P., Chu, W., Altern, S. H., Kocot, A. J., Bhandari, D., Barbieri, E., Sly, J.,\nCrapanzano, M., Cramer, S. M., Phillips, M., Roush, D., Carbonell, R., Boi, C., &\nMenegatti, S. (2024). Mixed-mode size-exclusion silica resin for polishing human antibodies\nin flow-through mode. Journal of Chromatography A, 1720, 464772. https://doi.org/10.\n1016/j.chroma.2024.464772",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10217,
+   "char_end": 11293,
+   "text": "Leweke, S., & von Lieres, E. (2018). Chromatography analysis and design toolkit (CADET).\nComputers and Chemical Engineering, 113, 274-294.\nhttps://doi.org/10.1016/j.\ncompchemeng.2018.02.025\nLorenz-Cristea, O., Wiebe, A., Thoma, J., Veelders, M., Briskot, T., Kluters, S., Wang,\nG., Saleh, D., & Rischawy, F. (2024). A systematic approach for estimating colloidal\nparticle adsorption model parameters. Journal of Chromatography A, 1720, 465512.\nhttps://doi.org/10.1016/j.chroma.2024.465512\nvon Lieres, E., & Andersson, J. (2010). A fast and accurate solver for the general rate model\nof column liquid chromatography. Computers and Chemical Engineering, 34(8), 1180-1191.\nhttps://doi.org/10.1016/j.compchemeng.2010.03.008\nZhang, W., Przybycien, T., Schmölder, J., Leweke, S., & von Lieres, E. (2024). Solving\ncrystallization/precipitation population balance models in CADET, part I: Nucleation growth\nand growth rate dispersion in batch and continuous modes on nonuniform grids. Computers\nand Chemical Engineering, 183, 108612. https://doi.org/10.1016/j.compchemeng.2024.\n108612",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P437",
+ "doi": "10.21105/jose.00278",
+ "title": "DIVAnd training: producing ocean climatologies with Jupyter notebooks",
+ "pdf_file": "data/pdfs/D08/10.21105.jose.00278.pdf",
+ "pdf_sha256": "3df432cca1c99653ec1cbdd70e74e3ce05b08cf9468ca41427a443fba2781dd7",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 222,
+   "doc_offset": 222,
+   "heading_end": 229,
+   "bbox": [
+    166.9,
+    258.2,
+    221.6,
+    271.8
+   ],
+   "section_end": 1126
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1126,
+   "doc_offset": 1126,
+   "heading_end": 1143,
+   "bbox": [
+    166.9,
+    446.1,
+    276.6,
+    459.6
+   ],
+   "section_end": 4053
+  },
+  {
+   "heading": "The DIVAnd learning module",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1533,
+   "doc_offset": 4053,
+   "heading_end": 4079,
+   "bbox": [
+    166.9,
+    613.3,
+    340.8,
+    626.8
+   ],
+   "section_end": 4081
+  },
+  {
+   "heading": "The story",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1561,
+   "doc_offset": 4081,
+   "heading_end": 4090,
+   "bbox": [
+    166.9,
+    640.9,
+    214.0,
+    652.1
+   ],
+   "section_end": 5509
+  },
+  {
+   "heading": "Goal of the module",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 752,
+   "doc_offset": 5509,
+   "heading_end": 5527,
+   "bbox": [
+    166.9,
+    230.8,
+    261.8,
+    242.0
+   ],
+   "section_end": 6258
+  },
+  {
+   "heading": "Instructional design",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1501,
+   "doc_offset": 6258,
+   "heading_end": 6278,
+   "bbox": [
+    166.9,
+    390.7,
+    261.7,
+    401.9
+   ],
+   "section_end": 7934
+  },
+  {
+   "heading": "Users and applications",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 3177,
+   "doc_offset": 7934,
+   "heading_end": 7956,
+   "bbox": [
+    166.9,
+    711.9,
+    276.1,
+    723.2
+   ],
+   "section_end": 8518
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 378,
+   "doc_offset": 8518,
+   "heading_end": 8534,
+   "bbox": [
+    166.9,
+    186.4,
+    277.9,
+    199.9
+   ],
+   "section_end": 9159
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1019,
+   "doc_offset": 9159,
+   "heading_end": 9169,
+   "bbox": [
+    166.9,
+    332.4,
+    229.9,
+    345.9
+   ],
+   "section_end": 13780
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2518,
+   "text": "DIVAnd training: producing ocean climatologies with\nJupyter notebooks\nCharles Troupin 1, Alexander Barth 1, and Jean-Marie Beckers 1\n\n1 GHER, Freshwater and Oceanic sCiences Unit of reSearch, University of Liège, Belgium\n\nSummary\n\nThe DIVA-workshops project consists of a set of Jupyter notebooks, focused on the creation\nof gridded fields from in-situ observations using DIVAnd. DIVAnd is a software tool, written\nin Julia, which performs interpolation in an arbitrary number of dimensions.\nThe notebooks address the different stages of oceanographic climatology generation: data\nreading and preparation, extraction of the topography and creation of a land-sea mask,\nsetting of the spatial resolution and the time periods, estimation of the analysis parameters,\nanalysis and creation of the metadata.\nThe target audience is broad as it includes: data analysts, who wish to create climatologies;\nphysical oceanographers, who want to grid their observations for visualisation and\npotentially for quality control, and programmers, who want to include DIVAnd\ninterpolation in a larger workflow involving other processing steps.\n\nStatement of need\n\nThe gridding of in-situ measurements is a common task in oceanography. It consists of the\ngeneration of one or several fields on a regular grid, using the information contained in a set\nof observations, generally sparsely distributed. The combination of such fields, produced\nat different depths and for different time periods, is often referred to as a climatology.\nThis gridding problem is not new and many methods have been developed in recent\ndecades. One of the most widespread methods is Optimal Interpolation (Bretherton et\nal., 1976; Gandin, 1966), where analytical functions are used to specify a first guess error\ncovariance. Since then, the method has been adapted and improved, yet it cannot easily\naddress the decoupling of water masses separated by a physical obstacle.\nDIVA (Data-Interpolating Variational Analysis; Troupin et al. (2012)) is comparable\nto optimal interpolation, but it takes coastlines, sub-basins and advection into account.\nMathematically, the method is based on the minimization of a cost function which\nincludes different constraints, typically the closeness to observations and the regularity\n(or smoothness) of the gridded field. DIVA, written in Fortran, was based on a finiteelement solver and limited to two-dimensional applications. Climatologies were obtained\nby assembling 2D fields produced at specified depths and time periods.",
+   "margin_text": "DOI: 10.21105/jose.00278\n\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 28 January 2025\nPublished: 20 May 2026\n\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2520,
+   "char_end": 4755,
+   "text": "Figure 1: Example of salinity measurements and the corresponding analysed field.\n\nDIVAnd (DIVA in n dimensions) is based on the same mathematical idea (the minimization\nof a cost function) but extended to an arbitrary number of dimensions, typically longitude,\nlatitude, depth and time (Barth et al., 2014). The code was first rewritten so that it could\nrun on MATLAB and GNU Octave. Its performance was further improved thanks to the\ntransition to the Julia language (Bezanson et al., 2017).\nWithout reviewing the full development history of the gridding and interpolation algorithms,\nwe highlight two specific aspects that are adequately addressed by DIVAnd (and DIVA)\nwith respect to existing techniques:\n1. The management of large datasets: the computation time is almost independent of\nthe number of observations, making it possible to perform gridding with millions of data\npoints.\n2. The consideration of natural boundaries (coastlines, bottom topography) during the\ninterpolation: the artificial mixing of water masses that are geographically close but\nseparated by a physical obstacle is avoided.\nThe DIVAnd code is published on GitHub along with its documentation and examples,\nand the underlying theory has been published in Barth et al. (2014). However, in order\nto ensure that users are able to create their own climatologies, with a relatively new\nprogramming language, additional teaching resources were necessary. This is the main\nmotivation behind the creation and the maintenance of the Diva-Workshops repository.\n\nThe DIVAnd learning module\n\nThe story\nThe first DIVA workshop was organized in Liège, Belgium, in 2006, as part of the European\nproject Seadatanet (Schaap & Lowry, 2010). The goal was to teach users how to create\nclimatologies by applying the DIVA (the two-dimensional, Fortran version) on their\nown dataset. Those training sessions were organized yearly until 2016 and allowed for\nthe creation of regional climatologies, published as part of European initiatives such as\nSeaDataNet or EMODnet (Martín Míguez et al., 2019).\nTaking advantage of the Jupyter interface (Kluyver et al., 2016) and the transition to Julia\nfor the new version of DIVAnd, a set of notebooks was created as the primary resource",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4757,
+   "char_end": 8138,
+   "text": "for the user training. The first DIVAnd workshop took place in April 2018 in Liège. Since\nthen, other training events were organised and the training material is regularly used as\nthe basis for the creation of gridded products for EMODnet Chemistry (Giorgetti et al.,\n2018). The choice of the Jupyter notebooks format was motivated by the interactivity and\nthe step-by-step, documented approach.\nParticipant feedback is particularly valuable. It not only guides the development of new\nfunctionalities in the DIVAnd source code, but also the creation of new notebooks describing\nspecific workflows (for instance the consideration of geostrophy) or the use of particular\nfunctions (for instance the use of an advection constraint in the interpolation).\n\nGoal of the module\nThe goal of the training material module is twofold:\n1. to provide users with a basic knowledge of Julia, meaning they are not only capable\nof reading the code presented in the notebooks, but also able install new modules, write\nbasic functions for processing or create basic plots.\n2. to ensure that users are able to create their own products (i.e., climatologies) by\ncombining their own datasets with those from other sources (for instance the World Ocean\nDatabase) and setting the analysis parameters according to their region of interest.\nJulia syntax is similar to other widespread languages, for instance MATLAB, yet some\npeculiarities have to be explained to make sure users can take advantage of its full\nfunctionality.\n\nInstructional design\nThe notebooks have been organized by sub-folders according to their objectives:\n1. Introduction: brief introduction to the Julia language and to the Jupyter notebooks,\nhow to deal with netCDF files (reading and writing) and how to generate figures (maps,\nsections, …).\n2. Pre-processing: preparation of the input required by DIVAnd (grid, time periods,\nbathymetry, observations) and estimation of the main analysis parameters (correlation\nlength and noise-to-signal ratio). Code fragments dealing with various file formats (CSV,\nnetCDF, TIFF, …) are also provided to help users work with the most frequent types of\ndata.\n3. Analysis: creating of gridded fields with DIVAnd, the influence of the analysis\nparameters, and interpolation with different coordinate systems.\n4. Advanced topics: this folder contains less frequently used notebooks, dealing with the\ngeneration of density maps, relative correlation length, background fields, and advection\nconstraints.\nSince the notebooks require input data files (mainly bathymetry and observations) to\nbe executed, we ensure that those files are available from a public file server and can be\ndownloaded locally whenever necessary.\nFollowing our experience with users, for the creation of plots, the Makie module (Danisch\n& Krumbiegel, 2021) (along with GeoMakie for the maps) was selected to replace PyPlot\nalong with Cartopy (Met Office, 2010 - 2015) for the maps, which is based on the Python\nMatplotlib module (Hunter, 2007). Indeed, the import of PyPlot in the notebooks often\ngenerated errors on user machines, due to the sensitivity to the operating system and the\npre-existing Python installation(s).\n\nUsers and applications\nThe user community mainly consists of scientists, data analysts and experts. This diversity\nimplies that the content has to be comprehensive and tailored to ensure users without any",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8140,
+   "char_end": 11334,
+   "text": "prior experience with Julia or Jupyter are able to run and modify the notebooks.\nAmong the applications, we highlight de EMODnet products (Webb et al., 2025). Other\nrecent applications include the creation of climatologies and gridded fields for sea surface\nheight (Doglioni et al., 2023) temperature and salinity (Shahzadi et al., 2021) and nutrients\n(Belgacem et al., 2021).\n\nAcknowledgements\n\nWe acknowledge contributions from European Union’s Horizon 2020 SeaDataCloud\nproject (grant agreement No. 730960), from Horizon Europe research and innovation\nFAIR-EASE project (grant agreement No. 101058785, DOI: 10.3030/101058785), Blue-\nCloud 2026 (grant agreement No. 101094227, DOI: 10.3030/101094227), IRISCC (grant\nagreement No. 101131261, DOI: 10.3030/101131261) and AQUARIUS (grant agreement\nNo. 101130915, DOI: 10.3030/101130915).\nWe wish to acknowledge the participants of the different offerings of the DIVA workshops,\nas their feedback was essential to build and improve the content of the training sessions.\n\nReferences\n\nBarth, A., Beckers, J.-M., Troupin, C., Alvera-Azcárate, A., & Vandenbulcke, L.\n(2014). Divand-1.0: N-dimensional variational data analysis for ocean observations.\nGeoscientific Model Development, 7(1), 225-241. https://doi.org/10.5194/gmd-7-225-\n2014\nBelgacem, M., Schroeder, K., Barth, A., Troupin, C., Pavoni, B., Raimbault, P., Garcia, N.,\nBorghini, M., & Chiggiato, J. (2021). Climatological distribution of dissolved inorganic\nnutrients in the western Mediterranean Sea (1981-2017). Earth System Science Data,\n13(12), 5915-5949. https://doi.org/10.5194/essd-13-5915-2021\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A fresh approach to\nnumerical computing. SIAM Review, 59(1), 65-98. https://doi.org/10.1137/141000671\nBretherton, F. P., Davis, R. E., & Fandry, C. B. (1976). A technique for objective analysis\nand design of oceanographic experiments applied to MODE-73. Deep Sea Research and\nOceanographic Abstracts, 23(7), 559-582. https://doi.org/10.1016/0011-7471(76)90001-\n2\nDanisch, S., & Krumbiegel, J. (2021).\nMakie.jl:\nFlexible high-performance\ndata visualization for julia.\nJournal of Open Source Software, 6(65), 3349.\nhttps://doi.org/10.21105/joss.03349\nDoglioni, F., Ricker, R., Rabe, B., Barth, A., Troupin, C., & Kanzow, T. (2023). Sea\nsurface height anomaly and geostrophic current velocity from altimetry measurements\nover the arctic ocean (2011-2020). Earth System Science Data, 15(1), 225-263.\nhttps://doi.org/10.5194/essd-15-225-2023\nGandin, L. S. (1966). Objective analysis of meteorological fields. By L. S. Gandin.\nTranslated from the Russian. Jerusalem (Israel Program for Scientific Translations),\n1965. Pp. vi, 242: 53 Figures; 28 Tables. Quarterly Journal of the Royal Meteorological\nSociety, 92(393), 447-447. https://doi.org/10.1002/qj.49709239320\nGiorgetti, A., Partescano, E., Barth, A., Buga, L., Gatti, J., Giorgi, G., Iona, A., Lipizer,\nM., Holdsworth, N., Larsen, M. M., Schaap, D., Vinci, M., & Wenzer, M. (2018).\nEMODnet chemistry spatial data infrastructure for marine observations and related\ninformation. Ocean & Coastal Management, 166, 9-17. https://doi.org/10.1016/j.\nocecoaman.2018.03.016",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11336,
+   "char_end": 13780,
+   "text": "Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing in Science &\nEngineering, 9(3), 90-95. https://doi.org/10.1109/MCSE.2007.55\nKluyver, T., Ragan-Kelley, B., Pérez, F., Granger, B., Bussonnier, M., Frederic, J., Kelley,\nK., Hamrick, J., Grout, J., Corlay, S., Ivanov, P., Avila, D., Abdalla, S., Willing,\nC., & team, J. development. (2016). Jupyter notebooks - a publishing format for\nreproducible computational workflows. In F. Loizides & B. Scmidt (Eds.), Positioning\nand power in academic publishing: Players, agents and agendas (pp. 87-90). IOS\nPress. https://doi.org/10.3233/978-1-61499-649-1-87\nMartín Míguez, B., Novellino, A., Vinci, M., Claus, S., Calewaert, J.-B., Vallius, H.,\nSchmitt, T., Pititto, A., Giorgetti, A., Askew, N., Iona, S., Schaap, D., Pinardi,\nN., Harpham, Q., Kater, B. J., Populus, J., She, J., Palazov, A. V., McMeel, O., …\nHernandez, F. (2019). The european marine observation and data network (EMODnet):\nVisions and roles of the gateway to marine data in europe. Frontiers in Marine Science,\n6. https://doi.org/10.3389/fmars.2019.00313\nMet Office. (2010 - 2015). Cartopy: A cartographic python library with a matplotlib\ninterface. https://doi.org/10.5281/zenodo.1182735\nSchaap, D. M. A., & Lowry, R. K. (2010). SeaDataNet - pan-european infrastructure\nfor marine and ocean data management: Unified access to distributed data sets.\nInternational Journal of Digital Earth, 3(sup1), 50-69. https://doi.org/10.1080/\n17538941003660974\nShahzadi, K., Pinardi, N., Barth, A., Troupin, C., Lyubartsev, V., & Simoncelli, S.\n(2021). A new global ocean climatology. Frontiers in Environmental Science, 9.\nhttps://doi.org/10.3389/fenvs.2021.711363\nTroupin, C., Barth, A., Sirjacobs, D., Ouberdous, M., Brankart, J.-M., Brasseur, P.,\nRixen, M., Alvera-Azcárate, A., Belounis, M., Capet, A., Lenartz, F., Toussaint, M.-E.,\n& Beckers, J.-M. (2012). Generation of analysis and consistent error fields using\nthe data interpolating variational analysis (DIVA). Ocean Modelling, 52-53, 90-101.\nhttps://doi.org/10.1016/j.ocemod.2012.05.002\nWebb, T. J., Beja, J., Bejarano, S. J. F., Ramos, E., Sainz-Villegas, S., Soetaert, K.,\nStolte, W., Troupin, C., & Weigel, B. (2025). Realising the potential of interoperable\ndata products to improve the outlook for marine biodiversity: Lessons from the\neuropean marine observation and data network. Marine Policy, 173, 106578. https:\n//doi.org/10.1016/j.marpol.2024.106578",
+   "margin_text": ""
+  }
+ ]
+}

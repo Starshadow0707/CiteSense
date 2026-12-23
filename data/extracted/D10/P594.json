@@ -1,0 +1,215 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P594",
+ "doi": "10.21105/joss.09092",
+ "title": "Scikit-Topt: A Python Library for Algorithm Development in Topology Optimization",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.09092.pdf",
+ "pdf_sha256": "2f6e6133585fe233a54aacdfc1524d8d8710184f5706d7416e2e012b96a45b0b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 135,
+   "doc_offset": 135,
+   "heading_end": 142,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 1304
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1304,
+   "doc_offset": 1304,
+   "heading_end": 1321,
+   "bbox": [
+    166.9,
+    481.2,
+    283.6,
+    495.1
+   ],
+   "section_end": 2396
+  },
+  {
+   "heading": "Purpose and Prior Art",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2396,
+   "doc_offset": 2396,
+   "heading_end": 2417,
+   "bbox": [
+    166.9,
+    680.9,
+    302.7,
+    694.8
+   ],
+   "section_end": 3927
+  },
+  {
+   "heading": "Physics & Analysis",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1240,
+   "doc_offset": 3927,
+   "heading_end": 3945,
+   "bbox": [
+    166.9,
+    343.5,
+    246.6,
+    353.1
+   ],
+   "section_end": 4156
+  },
+  {
+   "heading": "Density-Based Topology Optimization",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1469,
+   "doc_offset": 4156,
+   "heading_end": 4191,
+   "bbox": [
+    166.9,
+    447.6,
+    326.9,
+    457.2
+   ],
+   "section_end": 4585
+  },
+  {
+   "heading": "Optimization Algorithms",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1898,
+   "doc_offset": 4585,
+   "heading_end": 4608,
+   "bbox": [
+    166.9,
+    563.6,
+    269.8,
+    573.3
+   ],
+   "section_end": 4681
+  },
+  {
+   "heading": "Usage Example",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1994,
+   "doc_offset": 4681,
+   "heading_end": 4694,
+   "bbox": [
+    166.9,
+    623.9,
+    260.0,
+    637.8
+   ],
+   "section_end": 6554
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 223,
+   "doc_offset": 6554,
+   "heading_end": 6570,
+   "bbox": [
+    166.9,
+    339.5,
+    281.3,
+    353.4
+   ],
+   "section_end": 6663
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 332,
+   "doc_offset": 6663,
+   "heading_end": 6673,
+   "bbox": [
+    166.9,
+    395.8,
+    231.8,
+    409.7
+   ],
+   "section_end": 8979
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2685,
+   "text": "Scikit-Topt: A Python Library for Algorithm\nDevelopment in Topology Optimization\nKohei Watanabe 1\n\n1 JTEKT Corporation, Kariya, Japan\n\nSummary\nTopology optimization is a computational method for optimizing the shape and material\nlayout of structures and components, typically using the finite element method (FEM). It\nautomatically generates optimal structural configurations by adjusting the distribution of\nmaterial to achieve target performance-for example, minimizing compliance under a volume\nconstraint. Specifically, the method optimizes an objective function by adjusting design\nvariables that represent the presence or absence of material in each region.\nThis technique can be applied to a wide range of physical simulations, including structural\nanalysis, heat conduction, fluid dynamics, and electromagnetic field analysis, making it a\npowerful tool for optimal design.\nScikit-Topt is a Python library that implements topology optimization algorithms. It provides\ntools for visualizing parameter transitions and optimization results, thereby facilitating algorithm\ntuning and comparative analysis of optimization strategies. The library is tested via GitHub\nActions and includes documentation generated with Sphinx. Installation and usage instructions\nare available in the GitHub repository.\n\nStatement of Need\nThere is a growing demand for accessible and flexible tools for topology optimization that\nsupport unstructured meshes and can be easily integrated into Python-based workflows.\nWhile many existing libraries focus on specific problems with rigid architectures or heavy\ndependencies, Scikit-Topt offers a lightweight, modular, and fully Pythonic framework suitable\nfor both academic research and industrial applications.\nIn topology optimization, the evolution of material density fields and the scheduling of\nalgorithmic parameters (e.g., via continuation methods) play a crucial role in achieving highquality results. However, most existing libraries provide limited or no support for managing\nand visualizing such transitions, making it difficult to interpret the optimization process.\nScikit-Topt addresses this gap by enabling users to track and visualize the progression of density\ndistributions and parameter schedules throughout the optimization process. This feature is\nparticularly valuable for algorithm development, comparative studies, and educational purposes.\n\nPurpose and Prior Art\nThere are numerous open-source projects for topology optimization. Examples include FEniTop\n(Jia et al., 2024), TopOpt.jl (Tarek, 2019), Topology optimization using PETSc (Smit et al.,\n2021), DL4TO(Erzmann et al., 2023), and pytopo3d (Kim & Kang, 2025). However, many",
+   "margin_text": "DOI: 10.21105/joss.09092\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mojtaba Barzegari\nReviewers:\n• @aslan-ng\n• @HaoLI-KU\n\nSubmitted: 11 June 2025\nPublished: 26 December 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2687,
+   "char_end": 5374,
+   "text": "projects are specialized implementations targeted at specific problems and are not well-suited\nfor solving general topology optimization tasks. Common limitations include:\n• Parameters and problem settings are hard-coded, limiting flexibility.\n• They rely on grid- or voxel-based finite element analysis, making it difficult to handle\narbitrary geometries.\n• They are not packaged properly or depend on outdated software, making installation\nand usage difficult.\n• They are not designed as standard experimental platforms, making it hard to compare\nalgorithms across different parameters and case studies.\nScikit-Topt avoids these issues by not including compiled code and depending only on SciPy\n(Virtanen et al., 2020), a widely used and stable Python library, making packaging and\ninstallation straightforward. For finite element matrix assembly, it uses scikit-fem (Gustafsson\n& McBain, 2020), which also contains no compiled components.\nFurthermore, Scikit-Topt visualizes parameter transitions and material density evolution through\nMatplotlib (Hunter, 2007) and PyVista (Sullivan & Kaszynski, 2019).\nScikit-Topt implements topology optimization algorithms based on the density method, and\ncurrently supports the following features:\n\nPhysics & Analysis\n• Structural analysis and heat conduction on unstructured 2D/3D meshes\n• Finite element solvers powered by:\n- SciPy (Virtanen et al., 2020)\n- PyAMG (Bell et al., 2023)\n- scikit-fem (Gustafsson & McBain, 2020)\n\nDensity-Based Topology Optimization\n• SIMP and RAMP material interpolation\n• Heaviside projection for binarization acceleration\n• Helmholtz filtering for density smoothing\n• Sensitivity analysis via adjoint-based backpropagation through SIMP, the Helmholtz\nfilter, and the Heaviside projection\n• Optimization under multiple load cases\n• Continuation strategies for scheduling parameters (e.g., β in Heaviside, penalization (p))\n\nOptimization Algorithms\n• Optimality Criteria Method (OC)\n• Modified Optimality Criteria (MOC)\n\nUsage Example\nThe following example demonstrates how to use Scikit-Topt to perform topology optimization\non an unstructured mesh using the Optimality Criteria (OC) method. First, a mesh is loaded\nusing scikit-fem, and a LinearElasticity object is defined with material properties and\nboundary conditions. Next, a configuration object for the optimizer is created, and the\noptimization process is launched. In this example, a LinearElasticity is created from a\nmesh file using scikit-fem, which defines the FEM model, material properties, and boundary\nconditions. Then, OC_Config sets the optimization parameters such as volume fraction and\niteration limits. Finally, the optimizer is executed.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5376,
+   "char_end": 6329,
+   "text": "import skfem, sktopt\n\nmesh_path = \"./data/model.msh\"\nbasis = sktopt.mesh.loader.basis_from_file(mesh_path, intorder=1)\n\ntask = sktopt.mesh.task.LinearElasticity.from_facets(\nbasis, dirichlet_facets...\n)\ncfg = sktopt.core.OC_Config(\ndst_path=\"./result\",\nvol_frac=vol_frac=sktopt.tools.SchedulerConfig(\ntarget_value=0.6, scheduler_type=\"Step\"\n),\nmax_iter=100...\n)\n\noptimizer = sktopt.core.OC_Optimizer(cfg, task)\n\noptimizer.parameterize()\noptimizer.optimize()\n\nDuring the optimization process, intermediate density fields are automatically visualized and\nsaved using PyVista and Matplotlib. This enables users to monitor the convergence behavior\nand spatial evolution of the material distribution. An example is shown below. The left figure\nshows the boundary conditions, while the right shows the optimized density distribution:\n\nFigure 1: Topology optimization setup under multiple load cases (left) and resulting optimized density\n\ndistribution (right)",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6331,
+   "char_end": 8541,
+   "text": "Figure 2: Parameter progression during optimization\n\nAs an extensible and open framework, Scikit-Topt aims to facilitate reproducible experimentation\nand accelerate the development of new topology optimization strategies.\n\nAcknowledgements\nI acknowledge the use of open-source tools and libraries that made this research possible.\n\nReferences\n\nBell, N., Olson, L. N., Schroder, J., & Southworth, B. (2023). PyAMG: Algebraic Multigrid\nSolvers in Python. Journal of Open Source Software, 8(87), 5495. https://doi.org/10.\n21105/joss.05495\nErzmann, D., Dittmer, S., Harms, H., & Maaß, P. (2023). DL4TO : A Deep Learning Library\nfor Sample-Efficient Topology Optimization. In Geometric science of information (pp.\n543-551). Springer Nature Switzerland. https://doi.org/10.1007/978-3-031-38271-0_54\nGustafsson, T., & McBain, G. D. (2020). kinnala/scikit-fem: Simple finite element assemblers\nfor Python (Version 1.1.0). Zenodo. https://doi.org/10.5281/zenodo.3862391\nHunter, J. D. (2007). Matplotlib: A 2D Graphics Environment. Computing in Science &Amp;\nEngineering, 9(3), 90-95. https://doi.org/10.1109/mcse.2007.55\nJia, Y., Wang, C., & Zhang, X. S. (2024). FEniTop: A simple FEniCSx implementation\nfor 2D and 3D topology optimization supporting parallel computing. Structural and\nMultidisciplinary Optimization, 67(8). https://doi.org/10.1007/s00158-024-03818-7\nKim, J., & Kang, N. (2025). PyTopo3D: A Python Framework for 3D SIMP-based Topology\nOptimization. arXiv Preprint arXiv:2504.05604.\nSmit, T., Aage, N., Ferguson, S. J., & Helgason, B. (2021). Topology optimization using\nPETSc: A Python wrapper and extended functionality. Structural and Multidisciplinary\nOptimization, 64(6), 4343-4353. https://doi.org/10.1007/s00158-021-03018-7\nSullivan, C., & Kaszynski, A. (2019). PyVista: 3D plotting and mesh analysis through a\nstreamlined interface for the Visualization Toolkit (VTK). Journal of Open Source Software,\n4(37), 1450. https://doi.org/10.21105/joss.01450\nTarek, M. (2019). TopOpt.jl: An efficient and high-performance package for topology\noptimization of continuum structures in the Julia programming language. Proceedings of\nthe 13th World Congress of Structural and Multidisciplinary Optimization.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8543,
+   "char_end": 8979,
+   "text": "Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D.,\nBurovski, E., Peterson, P., Weckesser, W., Bright, J., Walt, S. J. van der, Brett, M.,\nWilson, J., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E.,\n… Vázquez-Baeza, Y. (2020). SciPy 1.0: Fundamental algorithms for scientific computing\nin Python. Nature Methods, 17(3), 261-272. https://doi.org/10.1038/s41592-019-0686-2",
+   "margin_text": ""
+  }
+ ]
+}

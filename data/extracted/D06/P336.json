@@ -1,0 +1,151 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P336",
+ "doi": "10.21105/joss.05087",
+ "title": "FAME-Core: An open Framework for distributed Agent-based Modelling of Energy systems",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.05087.pdf",
+ "pdf_sha256": "74d4b7e1b25f6dc5ae295f8c15ded7f746b9d05e50e9dfdca159783d2aac36a3",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 480,
+   "doc_offset": 480,
+   "heading_end": 487,
+   "bbox": [
+    166.9,
+    307.4,
+    223.2,
+    321.3
+   ],
+   "section_end": 2868
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 54,
+   "doc_offset": 2868,
+   "heading_end": 2885,
+   "bbox": [
+    166.9,
+    331.0,
+    279.9,
+    344.9
+   ],
+   "section_end": 9341
+  },
+  {
+   "heading": "Use Case",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 9341,
+   "heading_end": 9349,
+   "bbox": [
+    166.9,
+    102.0,
+    223.6,
+    115.9
+   ],
+   "section_end": 10739
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1398,
+   "doc_offset": 10739,
+   "heading_end": 10755,
+   "bbox": [
+    166.9,
+    349.5,
+    281.3,
+    363.4
+   ],
+   "section_end": 10820
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1479,
+   "doc_offset": 10820,
+   "heading_end": 10830,
+   "bbox": [
+    166.9,
+    406.2,
+    231.8,
+    420.1
+   ],
+   "section_end": 12763
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2812,
+   "text": "FAME-Core: An open Framework for distributed\nAgent-based Modelling of Energy systems\nChristoph Schimeczek 1¶, Marc Deissenroth-Uhrig 1,2, Ulrich Frey 1,\nBenjamin Fuchs 1, A. Achraf El Ghazi 1, Manuel Wetzel 1, and Kristina\nNienhaus 1\n\n1 German Aerospace Center (DLR), Institute of Networked Energy Systems, Curiestr. 4, 70563\nStuttgart, Germany 2 School of Engineering, University of Applied Sciences Saarbrücken, Goebenstr. 40,\n66117 Saarbrücken, Germany ¶ Corresponding author\n\nSummary\nIn this paper we introduce FAME-Core, a Java library supporting development and execution\nof agent-based simulation models (ABM). It is a main component of the open Framework for\ndistributed Agent-based Models of Energy systems. FAME-Core offers rapid development and\nfast simulation execution capabilities while reducing required programming skills and efforts for\ncreating and running complex ABM.\nWithin the domain of energy systems, ABMs are employed to investigate the dynamics of these\nsystems and their emerging variables, e.g., electricity prices. Designing such models requires\nin-depth domain knowledge, e.g., of relevant actors, their interactions, and decision-making\nprocesses. In addition, enhanced programming skills are necessary to ensure numeric integrity\nand fast execution of the models’ implementations. However, if models require parallelisation\nto keep computation times within acceptable limits, highly specialised programming skills are\nrequired and program complexity rises tremendously. FAME-Core removes the need for these\nspecialised programming skills by providing parallelisation capability out of the box. It makes\nthe code base of ABMs less complex by managing common tasks like reading inputs, gathering\noutputs, and scheduling of agents. Thus, FAME-Core eases the burden of ABM development\nand maintenance.\nFAME-Core is one of two main components of FAME, a software suite to support creators and\nusers of ABM simulations. Hence, the FAME repository1 is split into several components. Each\ncomponent addresses one aspect within FAME’s model development and usage workflow, see\nFigure 1. Of these, FAME-Core and FAME-Io (Nitsch et al., 2023) are the most important ones.\nWhile the first is a Java library supporting development and execute ABM simulations, the\nlatter is a Python package2 to configure complex simulations and manage files associated with\nFAME. Other FAME components, like FAME-Mpi, FAME-Protobuf, and FAME-Prepare are\nsupporting tools used by either FAME-Io or FAME-Core. In addition, FAME-Gui - a graphical\nuser interface to FAME-Io - is currently under development. Lastly, the demonstration model\nFAME-Demo introduces the most important features of FAME-Core and FAME-Io and their\ncombined workflow.\n\n1https://gitlab.com/fame-framework/\n2https://pypi.org/project/fameio/",
+   "margin_text": "DOI: 10.21105/joss.05087\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Frauke Wiese\nReviewers:\n• @xtruan\n• @pgranato\n\nSubmitted: 23 September 2022\nPublished: 17 April 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2814,
+   "char_end": 5384,
+   "text": "Figure 1: Components of FAME and their interactions.\n\nStatement of need\n\nIn the field of energy systems analysis (ESA), optimisation-based models are by far the most\ncommon (Hoekstra et al., 2017). However, this type of modelling is not ideally suited to\ncapture real-world market imperfections, as was pointed out by, e.g., Trutnevyte (2016). The\nsocial-planner approach employed in optimisation models often disregards, e.g., restricted\nforesight, complex (and maybe non-rational) actor behaviour, and market distortions due to\npolicy instruments. Thus, results from such models may significantly deviate from outcomes\nof ABM simulations that consider such aspects, see Torralba-Díaz et al. (2020).\nYet, ABMs are not new to the field of ESA. Many research questions were addressed with this\nmodelling technique (Ringler et al., 2016; Zhou et al., 2007). However, most models are not\nactively developed over a longer period. One possible cause might be the high effort of keeping\nmodels up to date to an ever-evolving energy system with diverse actors ranging from power\nplant owners over policymakers to household customers. A framework to design ABM in ESA\nthat reduces coding overhead could help with both keeping existing models up-to date more\neasily and creating new models more quickly. Such a framework, however, must be flexible\nenough to consider highly diverse actors that, e.g., decide on different time scales, ranging\nfrom seconds (e.g., grid-stabilisation) to decades (e.g., investment decisions) and must also\nconsider that some decisions might be addressed with computationally cheap rule sets, whereas\nother decisions might require complex and demanding numerical algorithms (e.g., dynamic\nprogramming).\nMany platforms, languages, and libraries already exist for the development of ABM, see the\nCoMSES Network3. We assessed 42 candidate ABM frameworks for the purpose of modelling\nenergy systems. However, it was difficult to find frameworks that are both actively developed\nand open source, support diverse actors of inhomogeneous numerical complexity, and are\nable to execute code in parallel for high performance computing applications. An additional\nrequirement was that the framework should use Java as programming language since it offers\nhigh performance. The most promising candidates regarding these criteria were:\n• Akka4: a powerful and concurrent actor-model framework,\n• DEVS-Suite5: a modelling framework for discrete event simulations and cellular automata,\n\n3https://www.comses.net/\n4https://akka.io/\n5https://acims.asu.edu/devs-suite/",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5386,
+   "char_end": 9339,
+   "text": "• Jade6: a wide-spread peer-to-peer platform for agent-based modelling,\n• Jadex7: a framework to create applications using a service-oriented architecture,\n• JIAC8: a multi-agent framework for distributed applications,\n• MASS9: a parallel computing library for multi-agent simulations,\n• OMS10: a simulation framework for connected components, and\n• Repast11: a mature and well-known ABM suite.\nA close inspection of these most promising candidates, however, revealed some drawbacks.\nNone of the frameworks supports agent scheduling with discrete events (except for DEVS-suite).\nThis scheduling approach might be significantly faster compared to a linear time progression if\nagents act on different time scales. DEVS-Suite, however, offered almost no documentation\non its functionalities and its examples included but a selection of screenshots. We deemed\nAkka inappropriate for scientific modelling, as it does not guarantee the delivery of messages\nbetween agents. Repast offered parallelisation only with the C++ language, which is not\nwide-spread in the ESA community - Python support was added only recently. Jadex was\nlicensed under GPL v3.0, and was thus not suitable for our research institute. MASS required\nspatial assignment of agents and organised parallelisation around their spatial distribution. For\nmarket models in ESA like AMIRIS (Schimeczek et al., 2023), this seemed unfitting as their\nagents are often unrelated to spatial coordinates. The linear data-flow driven design of OMS\nseemed not suited for depicting autonomous acting agents and their complex interactions.\nJIAC’s syntax for defining agents is complex, the XML configuration files are bloated, and\nit relies on physical time intervals for agent scheduling. In conclusion, we deemed Jade the\nbest candidate. However, it is designed around the FIPA12 specifications which, after a close\nexamination, seemed to not benefit the design of scientific models in ESA, but to add additional\ncomplexity to the model code.\nWe therefore developed FAME to feature discrete-event scheduling and guaranteed message\ndelivery without the need of spatial assignment for agents. In addition, we aimed at supporting\nheavy-duty simulations with slim configuration files and simple model code under a non-copy left\nlicense. Furthermore, we wanted to provide easy setup procedures and extensive documentation.\nIn our view, this combination of features could facilitate the development of new ABM in ESA\nand improve their longevity and interoperability.\nIn essence, FAME addresses management of data input, simulation output, scheduling of agent\nactions, and agent-to-agent communication. Java model code created with FAME-Core defines\nthe structure of input and output files in YAML and CSV format and enable FAME-Io and\nFAME-Gui to easily configure such models. FAME supports flexible scheduling of agents, i.e.,\nthe order of agent actions can be configured instead of hard-coded. Actions are either triggered\nvia configured contracts that represent repeated actions, or alternatively, upon receiving of\nmessages.\nAll FAME-Core models are ready for parallel execution by default and can be run either in\nsingle-core or multicore mode. Hence, model developers do not need to consider any aspects\nof parallelisation when using FAME. FAME’s multicore mode is based on the Message Passing\nInterface13 and automatically coordinates agent scheduling and message exchange across\ncomputing nodes. It enables fast execution of computationally intense simulation models\nfeaturing inhomogeneous agents with regard to time and complexity. For small to medium-sized\nsimulations, however, single-core execution is recommended to avoid parallelisation overhead.\n\n6https://jade.tilab.com\n7https://github.com/actoron/jadex\n8https://www.jiac.de/\n9http://depts.washington.edu/dslab/MASS\n10https://alm.engr.colostate.edu/cb/project/oms\n11https://repast.github.io\n12http://www.fipa.org/\n13https://www.mpi-forum.org/",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9341,
+   "char_end": 12560,
+   "text": "Use Case\nFAME was designed to support modelling of energy systems. However, it is not restricted\nto this domain and may be employed for ABM simulations of other domains with similarly\nstructured problems. Albeit FAME-Core is intended to drive numerically complex simulations,\nits rapid-prototyping features also support designing simpler or less demanding models.\nFor a first experience with FAME-Core, we recommend to inspect the code of the FAME-Demo14\nproject. It may serve as a convenient starting point for any new model developments.\nA full-fledged example of a FAME-Core based simulation is AMIRIS (Deissenroth et al., 2017;\nSchimeczek et al., 2023). It was ported to FAME in 2020. This did not only reduce the\nrequired lines of code in AMIRIS, but also opened new configuration options to the model,\nwhich weren’t possible before. FAME-Core proved to be numerically efficient introducing only\nminor overhead in comparison to its previous implementation. In single-core mode, FAME-Core\nexecutes the AMIRIS model with low overhead - performing a simulation of the German\nwholesale electricity market for one year in hourly resolution on a desktop computer within\nabout 20 seconds. In multicore mode, FAME demonstrated high parallelisation efficiency for a\nsetup of 16 computationally heavy agents: Computation wall time was roughly proportional to\n1/𝑛 as 𝑛 ∈ 1, 2, 4, 8 cores were utilised.\n\nAcknowledgements\n\nThis project was funded by the German Aerospace Center (DLR).\n\nReferences\n\nDeissenroth, M., Klein, M., Nienhaus, K., & Reeg, M. (2017). Assessing the Plurality of Actors\nand Policy Interactions: Agent-Based Modelling of Renewable Energy Market Integration.\nComplexity, 2017, 1-24. https://doi.org/10.1155/2017/7494313\nHoekstra, A., Steinbuch, M., & Verbong, G. (2017). Creating agent-based energy transition\nmanagement models that can uncover profitable pathways to climate change mitigation.\nComplexity, 2017, 1-23. https://doi.org/10.1155/2017/1967645\nNitsch, F., Schimeczek, C., Frey, U., & Fuchs, B. (2023). FAME-Io: Configuration tools for\ncomplex agent-based simulations. Journal of Open Source Software. https://doi.org/10.\n21105/joss.04958\nRingler, P., Keles, D., & Fichtner, W. (2016). Agent-based modelling and simulation of smart\nelectricity grids and markets - A literature review. Renewable and Sustainable Energy\nReviews, 57, 205-215. https://doi.org/10.1016/j.rser.2015.12.169\nSchimeczek, C., Nienhaus, K., Frey, U., Sperber, E., Sarfarazi, S., Nitsch, F., Kochems,\nJ., & El Ghazi, A. A. (2023). AMIRIS: Agent-based market model for the investigation\nof renewable and integrated energy systems. Journal of Open Source Software. https:\n//doi.org/10.21105/joss.05041\nTorralba-Díaz, L., Schimeczek, C., Reeg, M., Savvidis, G., Deissenroth-Uhrig, M., Guthoff, F.,\nFleischer, B., & Hufendiek, K. (2020). Identification of the Efficiency Gap by Coupling a\nFundamental Electricity Market Model and an Agent-Based Simulation Model. Energies,\n13(15), 3920. https://doi.org/10.3390/en13153920\nTrutnevyte, E. (2016). Does cost optimization approximate the real-world energy transition?\nEnergy, 106, 182-193. https://doi.org/10.1016/j.energy.2016.03.038\n\n14https://gitlab.com/fame-framework/fame-demo",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12562,
+   "char_end": 12763,
+   "text": "Zhou, Z., Chan, W. K., & Chow, J. H. (2007). Agent-based simulation of electricity markets:\nA survey of tools. Artificial Intelligence Review, 28(4), 305-342. https://doi.org/10.1007/\ns10462-009-9105-x",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P508",
+ "doi": "10.21105/joss.02160",
+ "title": "PyZFS: A Python package for first-principles calculations of zero-field splitting tensors",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.02160.pdf",
+ "pdf_sha256": "cc491250b86c65d8e9f52d37460385a862b77771939076aa673c2838cbf7a9ea",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 422,
+   "doc_offset": 422,
+   "heading_end": 429,
+   "bbox": [
+    166.9,
+    278.9,
+    228.2,
+    293.2
+   ],
+   "section_end": 5637
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2415,
+   "doc_offset": 5637,
+   "heading_end": 5653,
+   "bbox": [
+    166.9,
+    477.3,
+    291.7,
+    491.6
+   ],
+   "section_end": 6125
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2903,
+   "doc_offset": 6125,
+   "heading_end": 6135,
+   "bbox": [
+    166.9,
+    605.4,
+    237.6,
+    619.7
+   ],
+   "section_end": 7800
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3220,
+   "text": "PyZFS: A Python package for first-principles calculations\nof zero-field splitting tensors\nHe Ma1,3, Marco Govoni3,2, and Giulia Galli1,2,3\n\n1 Department of Chemistry, University of Chicago, Chicago, IL 60637, USA 2 Pritzker School of\nMolecular Engineering, University of Chicago, Chicago, IL 60637, USA 3 Materials Science Division\nand Center for Molecular Engineering, Argonne National Laboratory, Lemont, IL 60439, USA\n\nSummary\n\nElectron spins in molecules and materials may be manipulated and used to store information,\nand hence they are interesting resources for quantum technologies. A way to understand the\nphysical properties of electron spins is to probe their interactions with electromagnetic fields.\nSuch interactions can be described by using a so-called spin Hamiltonian, with parameters\nderived from either experiments or calculations. For a single electron spin (e.g., associated to\na point-defect in a semiconductor or insulator), the leading terms in the spin Hamiltonian are\n\nH = µ B B · g · S + S · D · S\n\nwhere µ B is the Bohr magneton, S is the electron spin operator, B is an external magnetic\nfield, g and D are rank-2 tensors that characterize the strength of the Zeeman interaction,\nand the zero-field splitting (ZFS), respectively. Experimentally, the spin Hamiltonian parameters g and D may be obtained by electron paramagnetic resonance (EPR). The ZFS tensor\ndescribes the lifting of degeneracy of spin sublevels in the absence of external magnetic fields,\nand is an important property of open-shell molecules and spin defects in semiconductors with\nspin quantum number S ≥ 1. The ZFS tensor can be predicted from first-principles calculations, thus complementing experiments and providing valuable insight into the design of\nnovel molecules and materials with desired spin properties. Furthermore, the comparison of\ncomputed and measured ZFS tensors may provide important information on the atomistic\nstructure and charge state of defects in solids, thus helping to identify the defect configuration present in experimental samples. Therefore, the development of robust methods for\nthe calculation of the ZFS tensor is an interesting topic in molecular chemistry and materials\nscience.\nIn this work we describe the code PyZFS for the calculation of the ZFS tensor D of molecules\nand solids, based on wavefunctions obtained from density functional theory (DFT) calculations.\nFor systems without heavy elements, i.e., where spin-orbit coupling is negligible, magnetic spinspin interactions are the dominant ones in the determination of the ZFS tensor. For molecules\nand materials with magnetic permeability close to the vacuum permeability µ 0 , the spin-spin\nZFS tensor evaluated using the DFT Kohn-Sham wavefunctions, is given by Harriman (1978):\n\n1 µ\n∑occ:\nr2δ − 3r r\nD =\n0 (γ ℏ)2\nχ ⟨Φ j\nab\na b jΦ ⟩\nab\n2S(2S − 1) 4π e\nij\nij\nr5\nij\ni<j\n\nwhere a; b = x; y; z are Cartesian indices; γ e is the gyromagnetic ratio of electrons; the\nsummation runs over all pairs of occupied Kohn-Sham orbitals; χ ij = ±1 for parallel and\nantiparallel spins, respectively; Φ i[j (r; r′) are 2 × 2 determinants formed from Kohn-Sham\norbitals ϕ i and ϕ j , Φ ij (r; r′) = p1\nϕ i (r)ϕ j (r′) − ϕ i (r′)ϕ j (r)].\n\n2",
+   "margin_text": "DOI: 10.21105/joss.02160\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Dan Foreman-Mackey\nReviewers:\n• @xwang862\n• @malramsay64\n\nSubmitted: 02 March 2020\nPublished: 30 March 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3222,
+   "char_end": 6848,
+   "text": "Several quantum chemistry codes (for example, ORCA (Neese, 2012)) include the implementation of ZFS tensor calculations for molecules, where electronic wavefunctions are represented\nusing Gaussian basis sets. However, few open-source codes are available to compute ZFS tensors using plane-wave basis sets, which are usually the basis sets of choice to study condensed\nsystems. In PyZFS we implement the evaluation of spin-spin ZFS tensors using plane-wave basis sets. The double integration in real space is reduced to a single summation over reciprocal\nlattice vectors through the use of Fast Fourier Transforms (Rayson & Briddon, 2008).\nWe note that a large-scale DFT calculations can yield wavefunction files occupying tens of\ngigbytes. Therefore, proper distribution and management of data is critical. In PyZFS, the\nsummation over pairs of Kohn-Sham orbitals is distributed into a square grid of processors\nthrough the use of the Message Passing Interface (MPI), which significantly reduces the CPU\ntime and memory cost per processor.\nPyZFS can use wavefunctions generated by various plane-wave DFT codes as input. For\ninstance, it can directly read wavefunctions from Quantum Espresso (Giannozzi et al., 2009)\nin the HDF5 format and from Qbox (Gygi, 2008) in the XML format. The standard cube\nfile format is also supported. PyZFS features a modular design and utilizes abstract classes\nfor extensibility. Support for new wavefunction format may be easily implemented by defining\nsubclasses of the relevant abstract class and overriding corresponding abstract methods.\nSince its development, PyZFS has been adopted to predict ZFS tensors for spin defects in\nsemiconductors, and facilitated the discovery of novel spin defects (Seo, Ma, Govoni, & Galli,\n2017) and the study of spin-phonon interactions in solids (Whiteley et al., 2019). PyZFS has\nalso been adopted to generate benchmark data for the development of methods to compute\nthe ZFS tensor using all electron calculations on finite element basis sets (Ghosh, Ma, Gavini,\n& Galli, 2019). Thanks to the parallel design of the code, PyZFS can perform calculations for\ndefects embedded in large supercells. For example, the calculations performed by Whiteley\net al. (2019) used supercells that contain more than 3000 valence electrons, and are among\nthe largest first-principles calculations of ZFS tensors reported at the time this document was\nwritten.\n\nAcknowledgements\n\nWe thank Hosung Seo and Viktor Ivády for helpful discussions. We thank Malcolm Ramsay\nand Xiao Wang for reviewing this paper and providing helpful comments and suggestions. This\nwork was supported by MICCoM, as part of the Computational Materials Sciences Program\nfunded by the U.S. Department of Energy, Office of Science, Basic Energy Sciences, Materials Sciences and Engineering Division through Argonne National Laboratory, under contract\nnumber DE-AC02-06CH11357.\n\nReferences\n\nGhosh, K., Ma, H., Gavini, V., & Galli, G. (2019). All-electron density functional calculations for electron and nuclear spin interactions in molecules and solids. Physical Review\nMaterials, 3(4), 043801. doi:10.1103/physrevmaterials.3.043801\nGiannozzi, P., Baroni, S., Bonini, N., Calandra, M., Car, R., Cavazzoni, C., Ceresoli, D.,\net al. (2009). QUANTUM ESPRESSO: A modular and open-source software project for\nquantum simulations of materials. Journal of Physics: Condensed Matter, 21(39), 395502.\ndoi:10.1088/0953-8984/21/39/395502\nGygi, F. (2008). Architecture of Qbox: A scalable first-principles molecular dynamics code.\nIBM Journal of Research and Development, 52(1.2), 137-144. doi:10.1147/rd.521.0137",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6850,
+   "char_end": 7800,
+   "text": "Harriman, J. E. (1978). Theoretical foundations of electron spin resonance. Academic Press.\ndoi:10.1016/c2013-0-06187-7\nNeese, F. (2012). The ORCA program system. Wiley Interdisciplinary Reviews: Computational Molecular Science, 2(1), 73-78. doi:10.1002/wcms.81\nRayson, M. J., & Briddon, P. R. (2008). First principles method for the calculation of zerofield splitting tensors in periodic systems. Physical Review B, 77(3), 035119. doi:10.1103/\nPhysRevB.77.035119\nSeo, H., Ma, H., Govoni, M., & Galli, G. (2017). Designing defect-based qubit candidates\nin wide-gap binary semiconductors for solid-state quantum technologies. Physical Review\nMaterials, 1(7), 075002. doi:10.1103/physrevmaterials.1.075002\nWhiteley, S. J., Wolfowicz, G., Anderson, C. P., Bourassa, A., Ma, H., Ye, M., Koolstra, G.,\net al. (2019). Spin-phonon interactions in silicon carbide addressed by Gaussian acoustics.\nNature Physics, 15(5), 490-495. doi:10.1038/s41567-019-0420-0",
+   "margin_text": ""
+  }
+ ]
+}

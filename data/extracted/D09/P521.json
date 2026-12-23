@@ -1,0 +1,227 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P521",
+ "doi": "10.21105/joss.04172",
+ "title": "FEM_2D: A Rust Package for 2D Finite Element Method Computations with Extensive Support for hp-refinement",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.04172.pdf",
+ "pdf_sha256": "8571631a841a2108b69350b89d677516e93ca2c4e309f573952af27a78121e92",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 9,
+ "sections": [
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 340,
+   "doc_offset": 340,
+   "heading_end": 352,
+   "bbox": [
+    166.9,
+    304.4,
+    240.7,
+    318.3
+   ],
+   "section_end": 3961
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 579,
+   "doc_offset": 3961,
+   "heading_end": 3978,
+   "bbox": [
+    166.9,
+    210.1,
+    283.6,
+    224.0
+   ],
+   "section_end": 7778
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 7778,
+   "heading_end": 7786,
+   "bbox": [
+    166.9,
+    102.0,
+    218.1,
+    115.9
+   ],
+   "section_end": 7788
+  },
+  {
+   "heading": "hp-Refinement API:",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 10,
+   "doc_offset": 7788,
+   "heading_end": 7806,
+   "bbox": [
+    166.9,
+    129.6,
+    270.1,
+    141.2
+   ],
+   "section_end": 14640
+  },
+  {
+   "heading": "Problem Formulation and Solution",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 1763,
+   "doc_offset": 14640,
+   "heading_end": 14672,
+   "bbox": [
+    166.9,
+    672.9,
+    340.6,
+    684.5
+   ],
+   "section_end": 19228
+  },
+  {
+   "heading": "Field Visualization",
+   "number": "",
+   "level": 2,
+   "page": 7,
+   "page_offset": 1235,
+   "doc_offset": 19228,
+   "heading_end": 19247,
+   "bbox": [
+    166.9,
+    338.1,
+    258.9,
+    349.7
+   ],
+   "section_end": 21987
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 9,
+   "page_offset": 0,
+   "doc_offset": 21987,
+   "heading_end": 21997,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 24612
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3380,
+   "text": "FEM_2D: A Rust Package for 2D Finite Element\nMethod Computations with Extensive Support for\nhp-refinement\nJeremiah Corrado 1, Jake J. Harmon1, Milan M. Ilic1,2, and Branislav M.\nNotaroš1\n\n1 Department of Electrical and Computer Engineering, Colorado State University, USA 2 School of\nElectrical Engineering, University of Belgrade, Serbia\n\nIntroduction\n\nThe Finite Element Method (FEM) is a powerful computation framework used to solve Partial\nDifferential Equations (PDEs) on arbitrary geometries. While physical systems behave in a\ncontinuous manner (both in space and time), FEM solvers are able to model these dynamics\nwith a high fidelity by decomposing a physical model into a finite set of elements. Each element\nsupports a finite number of degrees of freedom, which are used to describe the behavior of the\nsystem. This way, other mathematical tools, such as linear solvers, can be used to compute\nhighly accurate approximations of the continuous dynamics. Solutions are constructed such\nthat the PDE is satisfied along with some boundary conditions (on the border of the domain)\nand some continuity conditions (between neighboring elements).\nSome common PDEs include the Navier-Stokes equations, which characterize the behavior\nof fluids, Schrödinger’s equation, which governs the evolution of quantum systems, and\nMaxwell’s Equations, which are a macroscopic description of essentially all electromagnetic\nphenomena. The ability to accurately and efficiently model these differential equations and\nothers is imperative to the success of many engineering projects and scientific endeavors. Most\nof the technology that engineers are interested in developing has far exceeded the reach of\ndirect mathematical analysis, and thus computational tools such as FEM are used ubiquitously\nto drive technological development forward.\nAs such, innovations in FEM have a direct impact on essentially all engineering disciplines. The\nmore efficient, accurate, and feature-rich we can make simulation tools, the more beneficial\nthey will be to industrial and scientific applications. This is the motivation behind academic\nwork in the field of FEM. The FEM_2D library is a Rust package that aims to enable further\nresearch into a particular FEM innovation called Refinement-by-Superposition (RBS). The\nrelated research papers (Corrado et al., 2021; Harmon et al., 2021) explore benefits of RBS\nusing the 2D Maxwell Eigenvalue Problem as an experimental test case.\nFEM codes based on RBS differ from more traditional FEM codes in two primary ways: (1)\nThe discretization data structure supports a set of hierarchical trees of elements (a “forest”\ndata structure) rather than a “flat” set of elements. FEM_2D’s Mesh data structure aims to\nexpose a wide array of functionality for instantiating and manipulating a tree of elements\nboth with h- and p-refinements. Here, h-refinement refers to the improvement of the spatial\ndiscretization by superimposing smaller elements over existing elements, and p-refinement\nrefers to the process of increasing the polynomial expansion order of the basis set associated\nwith a particular element. (2) The integration API, used to populate the system matrices,\nsupports inter-layer integration that can handle integrals of overlapping basis functions defined\non different layers of element trees. In traditional implementations, integrals are computed",
+   "margin_text": "DOI: 10.21105/joss.04172\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Jed Brown\nReviewers:\n• @jeremylt\n• @YohannDudouit\n\nSubmitted: 13 February 2022\nPublished: 21 April 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3382,
+   "char_end": 7776,
+   "text": "strictly on individual elements. FEM_2D contains all the necessary integration functionality to\nsolve the Maxwell Eigenvalue Problem or other H(curl) conforming problems.\nIn addition to the centrally important hp-refinement functionality, FEM_2D is supported by a\nrich set of surrounding features. This includes two eigensolvers: a dense solver that is entirely\nnative to Rust, and a sparse solver implemented using an external C++ library. There is also\na solution plotting API, and an external Mesh plotting tool to assist in future research work\nbased on the FEM_2D Library.\n\nStatement of Need\nIn some application domains such as high-frequency structure analysis, efficiently computing\nFEM solutions over geometries with sharp edges or stark material discontinuities necessitates\nhp-refinement (whether isotropic or anisotropic) because these situations tend to introduce\nmulti-scale solution behavior that is challenging to model with pure p- or pure h-refinements.\nThis motivates the use of solvers with combined hp-refinements where an initially coarse mesh\nis progressively refined both spatially and in terms of polynomial expansion order. Within this\nframework, at each refinement step, small-scale behavior is localized into smaller elements using\nh-refinement, and modelling of higher-order behavior is improved using p-refinements. When\nintelligently applied to problems with sharp or singular solutions, combined hp-refinements can\nachieve exponential rates of convergence, where h- or p-refinements alone would only be able\nto achieve algebraic convergence. FEM_2D exposes an hp-refinement API that can be used to\nachieve such results (Harmon et al., 2021).\nWithin the class of hp-refinements, the addition of anisotropic hp-refinements (over isotropic\nones) presents a larger capacity for solution efficiency, as small-scale behavior can be targeted\nmore directly and ineffectual Degrees of Freedom (DoFs) can be left out of the system (Corrado\net al., 2021). In other words, these directionally specific refinements can reduce the introduction\nof superfluous entropy into the system by directly targeting inaccuracies that are specific to\nonly one direction. The resultant improvement in per-DoF efficiency can be used to reduce\nthe memory requirements for a given solution accuracy or to increase the accuracy achievable\nwith a given amount of memory. Thus, providing a feature-rich anisotropic hp-refinement API\nis an additional goal of the FEM_2D library.\nFEM_2D aims to expose some features similar to those in other FEM libraries such as Deal.II\n(Arndt et al., 2021) and MFEM (Anderson et al., 2021) that are designed to be general\npurpose frameworks for implementing FEM codes. Although it is not nearly as feature-rich as\nthese libraries, FEM_2D’s hp-refinement API aims to provide the basic functionality needed to\niteratively solve challenging 2D FEM problems as described in the associated work (Corrado\net al., 2021, 2022; Harmon et al., 2021). These features will be discussed in detail in the\nfollowing sections. Additionally, FEM_2D differs from other common FEM libraries in that its\nh-refinement functionality is built on a Refinement by Superposition (RBS) framework, whereas\nmost FEM libraries with support for h-refinement use Refinement by Replacement (RBR).\nFor research purposes, it can also be helpful to design software libraries that are straightforward\nto use and understand. As such, we note that FEM_2D is available on Rust’s package manager\nCargo, making it straightforward to download, compile, and run using only a few commands.\nIt can also be included as a dependency in any Rust project in order to develop new code\non top of the library. Additionally, the RBS approach that underpins FEM_2D lends itself to a\ndesirable level of simplicity with respect to its h-refinement implementation. This is because\nRBS is designed such that continuity conditions between neighboring elements are enforced by\nconstruction: no explicit handling of hanging nodes is required. As such, some of the typical\ndifficulties with implementing h-refinements over quadrilateral elements for H(curl) or H(div)\nconforming boundary conditions are avoided entirely. Our hope is that the straightforward\nnature of the RBS approach will allow other researchers to easily contribute to FEM_2D, or to\nuse it as a starting point for software development in adjacent research.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7778,
+   "char_end": 10818,
+   "text": "Features\n\nhp-Refinement API:\nFEM_2D’s most notable feature is its highly dynamic and expressive hp-refinement API. Notably,\nFEM_2D supports n-irregular anisotropic h-refinement, meaning that elements can be refined\nin each direction individually, and there is no limitation on the number of hanging nodes\nintroduced along an edge. As such, refinement algorithms built on top of FEM_2D do not have\nto check that an h-refinement is valid before applying it, and no transition elements are needed\nbetween regions of coarse and dense h-refinement. This level of freedom is facilitated by the\nunderlying RBS methodology. FEM_2D also supports anisotropic p-refinements, meaning that\nthe polynomial expansion orders of the Basis Functions associated with each element can be\nmodified separately in each direction. Lastly, there are various methods for querying properties\nof individual elements and the relationships between them (adjacency/descendancy). Overall,\nthe Mesh Refinement API is intended to provide enough abstraction and feature-richness to\nmake the implementation of refinement algorithms, like those used in Corrado et al. (2022),\nas straightforward and unencumbered as possible.\n\nh-refinement:\nIt is important to note that there are three primary h-refinement types that are designated by\nthe HRef enum:\n• T - isotropic: produces 4 child elements\n• U - anisotropic in the u-direction: produces 2 child elements\n• V - anisotropic in the v-direction: produces 2 child elements\nThere are also two sub-types associated with the U and V refinements that invoke a subsequent anisotropic refinement on one of the two child elements in the opposite direction.\nThese are constructed by passing an additional optional index to the relevant constructors:\nHRef::U(Some(child_index)) and HRef::V(Some(child_index)), where child_index must\nbe either 0 or 1.\nNote that u and v represent the parametric x and y dimensions. Curvilinear elements are not\nyet supported; thus these symbols can generally be considered to by synonymous with x and y\nrespectively.\nIt is also important to note that the global_h_refinement and h_refine_with_filter methods will only apply refinements to elements that are eligible for h-refinement (i.e., they must\nbe leaf elements and the length of each of their edges must be above a minimum threshold). Alternatively, the methods that expose more explicit control (h_refine_elems and\nexecute_h_refinements) can return an error if one of the specified elements is not eligible for h-refinement. A detailed explanation of the possible error types is provided in the\ndocumentation.\nThe following example depicts a variety of h-refinement methods that could be used to\nmanipulate a Mesh data structure:\n\nuse fem_2d::prelude::*;\nuse std::error::Error;\n\nfn do_some_h_refinements(mesh_file_path: &str) -> Result<Mesh, Box<dyn Error>> {\nlet mut mesh = Mesh::from_file(mesh_file_path)?;\n\n// isotropically h-refine all elems\nmesh.global_h_refinement(HRef::T);\n\n// anisotropically h-refine all elems connected to some target node",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10820,
+   "char_end": 12875,
+   "text": "let target_node_id = 5;\nmesh.h_refine_with_filter(|elem| {\nif elem.nodes.contains(&target_node_id) {\nSome(HRef::u())\n} else {\nNone\n}\n});\n\n// anisotropically h-refine a list of elems by id\nmesh.h_refine_elems(vec![3, 4, 8, 12], HRef::v())?;\n\n// directly apply a list of refinements to the mesh\nmesh.execute_h_refinements(vec![\n(1, HRef::T),\n(5, HRef::U(Some(0))),\n(6, HRef::U(Some(1))),\n(10, HRef::V(None)),\n])?;\n\nOk(mesh)\n}\n\np-refinement:\nThe following example shows how some of the p-refinement methods may be used. Here, the\nMesh is provided as an argument to the function rather than being loaded from a file. The\np-refinement objects are constructed from a static method on PRef using a pair of i8’s (8-bit\nsigned integers). As such, any element’s u- and v-directed expansion orders can be modified\nindependently in either the positive or negative direction.\nThe behavior of these methods is straightforward with the slight caveat that the\nglobal_p_refinement and p_refine_with_filter methods will guard against any refinement\npushing an element outside of its valid expansion order range. Specifically, refinements are\nclamped element-wise to ensure that the final expansion order is in the range [1, 20]. The\np-refinement methods that can return an error (those followed by a ? in the example) do not\nexhibit this behavior. This is in keeping with the design of the h-refinement API in the sense\nthat methods with less explicit control are safer-and are intended for simpler use cases-while\nthe more explicit methods allow for failure and are intended for more advanced use.\n\nuse fem_2d::prelude::*;\n\nfn do_some_p_refinements(mesh: &mut Mesh) -> Result<(), PRefError> {\n// isotropically p-refine all elems (with a magnitude-2 refinement)\nmesh.global_p_refinement(PRef::from(2, 2));\n\n// positively p-refine all \"leaf\" elems (with a magnitude 1 refinement)\n// negatively p-refine all other elems (with a magnitude -1 refinement)\nmesh.p_refine_with_filter(|elem| {\nif elem.has_children() {\nSome(PRef::from(-1, -1))\n} else {\nSome(PRef::from(1, 1))\n}\n});",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12877,
+   "char_end": 15056,
+   "text": "// anisotropically p-refine a list of elems by id\nmesh.p_refine_elems(vec![3, 4, 8, 12], PRef::from(4, 2))?;\n\n// directly apply a list of refinements to the mesh\nmesh.execute_p_refinements(vec![\n(1, PRef::from(3, 2)),\n(5, PRef::from(0, 1)),\n(6, PRef::from(-1, -1)),\n(10, PRef::from(4, -2)),\n])?;\n\nOk(())\n}\n\nThe Mesh data structure also has an alternative set of methods to modify expansion orders by\nsetting them directly rather than additively. These methods can be very useful in scenarios\nwhere the current expansion orders are irrelevant, and elements require a specific expansion\norder which is either known beforehand or computed ad-hoc. The following shows how this\nAPI may be used in practice.\nHere, both methods take an Orders object that specifies the expansion order in the u and v\ndirections. In the first method, try_new is used to construct an Orders. This can fail if the\nexpansion order specified is either 0 or greater than the maximum allowed expansion order:\nMAX_POLYNOMIAL_ORDER. The second interface takes a closure which creates an Option<Orders>\nfor each element (in this example, the closure uses Orders::new which will panic when provided\nwith invalid expansion orders).\nuse fem_2d::prelude::*;\n\nfn set_some_expansion_orders(mesh: &mut Mesh, order: u8) -> Result<(), PRefError> {\n// set the expansion order on all elems to 'order'\nmesh.set_global_expansion_orders(Orders::try_new(order, order)?);\n\n// set the expansion orders to (4, 4) on all \"leaf\" elems\n// set the expansion orders to (2, 2) on all base layer elems\n// leave all other elems unchanged\nmesh.set_expansions_with_filter(|elem| {\nif !elem.has_children() {\nSome(Orders::new(4, 4))\n} else if elem.parent_id().is_none() {\nSome(Orders::new(2, 2))\n} else {\nNone\n}\n});\n\nOk(())\n}\n\nProblem Formulation and Solution\nThe following example shows how a simplified formulation of the Maxwell Eigenvalue Problem\nmaps to the corresponding code in the library. This is intended provide a general overview of\nthe libraries available functionality. It is not comprehensive, but does aim to provide a good\nstarting point.\nThe Maxwell eigenvalue problem has the following Continuous-Galerkin formulation for an",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 15058,
+   "char_end": 17991,
+   "text": "arbitrary Domain terminated with Dirichlet boundary conditions, (constraining the solution to\nTE modes only):\nFind a solution:\nU = {u, 𝜆} ∈ 𝐵 ℎ𝑝 × ℝ\n(1)\nwhich satisfies:\n𝑏(u, 𝜙) = 𝜆𝑎(u, 𝜙) ∀𝜙 ∈ 𝐵 ℎ𝑝\n(2)\n⎧ 𝐵 ℎ𝑝 ⊂ 𝐻 0 (curl; Ω)\n{\nwhere: ⎨ 𝑎(u, 𝜙) = ⟨∇ 𝑡 × u, ∇ 𝑡 × 𝜙⟩\n(3)\n{ ⎩ 𝑏(u, 𝜙) = ⟨u, 𝜙⟩\n\nThe Generalized Eigenvalue Problem is built from a Mesh with the following code. This example\nassumes that mesh has already been refined to the desired state.\nuse fem_2d::prelude::*;\nuse rayon::prelude::*;\n\nfn problem_from_mesh(mesh: Mesh) -> Result<GEP, GalerkinSamplingError> {\n// Setup a global thread-pool for parallelizing Galerkin Sampling\nrayon::ThreadPoolBuilder::new().num_threads(8).build_global().unwrap();\n\n// Generate a Domain (Ω) from a Mesh with H(curl) Continuity Conditions\nlet domain = Domain::from(mesh, ContinuityCondition::HCurl);\n\n// Compute a Generalized Eigenvalue Problem\nlet gep = galerkin_sample_gep_hcurl::<\nHierPoly, // Basis Space\nCurlCurl, // Stiffness Integral\nL2Inner,\n// Mass Integral\n>(&domain, Some([8, 8]))\n}\n\nThe Domain structure represents the entire FEM domain, including the discretization and the\nbasis space that conforms to the provided continuity condition. (Only H(curl) is currently\nimplemented but a framework is in place for implementing H(div) and other continuity\nconditions.)\nGalerkin sampling is then executed in parallel over the Domain, yielding a Generalized Eigenvalue\nProblem composed of two sparse matrices. The Domain and a Gauss-Legendre-Quadrature\ngrid size are provided as arguments. This function may also return an Error if the Galerkin\nSampling fails due to an ill-posed problem.\nThe three generic arguments - designated with the turbofish operator (::<>) - correspond to the\nthree lines of Equation 3. The basis space can be swapped for any other space that implements\nthe HierCurlBasisFnSpace Trait. HierPoly is a relatively simple implementation composed\nof products of polynomial functions. A more sophisticated basis space: HierMaxOrtho can be\nincluded using the max_ortho_basis Feature Flag. Custom Basis Spaces can also be created\nby implementing the same Trait.\nThe CurlCurl and L2Inner integrals, which correspond to the Stiffness and Mass matrices\nrespectively, can be swapped for any other structure that implements the HierCurlIntegral\nTrait. This generic interface allows users to leverage the Galerkin Sampling functionality\nagainst other curl-conforming problems.1\n\n1The provided functionality is obviously somewhat incomplete, as only Curl Conforming problems can be\nsolved; however, the library’s module-structure and trait-hierarchy provide a clear template for the analogous\nH(div) implementation. There is also room for other Galerkin sampling and integration functionality associated\nwith alternate continuity conditions. These methods, structures, and traits would require additions to the Domain\nstructure, and few changes to the Mesh structure if any.",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 17993,
+   "char_end": 20491,
+   "text": "The Generalized Eigenvalue Problem, can then be solved using one of the available solvers:\n// Dense solution (not recommended for large problems)\nlet eigenpair = nalgebra_solve_gep(gep, target_eigenvalue).unwrap();\n\n// OR: Sparse solution (requires external SLEPc solver)\nlet eigenpair = slepc_solve_gep(gep, target_eigenvalue).unwrap();\n\nThe dense solver, implemented using Nalgebra (“Nalgebra,” 2021), converts the eigenproblem’s\nsparse matrices into dense matrices. This is an expensive operation, and should be avoided\nfor large problems. The sparse solver, implemented using SLEPc (Balay et al., 1997, 2021a,\n2021b; Hernandez et al., 2005), is a direct interface to a generalized eigensolver. This is a\nrelatively fast operation, but requires an external solver to be installed and compiled. It also\navoids directly inverting the B-matrix, which is numerically advantageous for ill-conditioned\nproblems.\nBoth solvers look for the eigenvalue closest to the provided target_eigenvalue. They can\nreturn errors if the solution does not converge. Upon success, the returned eigenpair contains\nthe eigenvalue nearest to the target, and the corresponding eigenvector with length equal to\nthe number of degrees of freedom in the domain.\n\nField Visualization\nThe Fields API exposes functionality to generate a solution-field using an eigenvector and\nassociated domain. It also allows functions of field solutions to be computed using basic\nmathematical operations. The following example shows how electric field solutions are generated\nand exported to a VTK file.\nuse fem_2d::prelude::*;\nuse std::error::Error;\n\nfn compute_some_solution_fields(\neigenpair: EigenPair,\ndomain: &Domain\n) -> Result<(), Box<dyn Error>> {\n// build a solution field space\nlet mut field_space = UniformFieldSpace::new(domain, [16, 16]);\n\n// compute the x and y directed electric fields\nlet [ex_name, ey_name] =\nfield_space.xy_fields::<HierPoly>(\"E\", eigenpair.vector)?;\n\n// compute the magnitude of the electric field\nfield_space.expression_2arg([&ex_name, &ey_name], \"E_mag\", |ex, ey| {\n(ex.powi(2) + ey.powi(2)).sqrt()\n})?;\n\n// compute the absolute value of the x and y directed electric fields\nfield_space.map_to_quantity(ex_name, \"E_x_abs\", |e| e.abs())?;\nfield_space.map_to_quantity(ey_name, \"E_y_abs\", |e| e.abs())?;\n\n// print E_x, E_y, E_x_abs, E_y_abs, and E_mag to a VTK file\nfield_space.print_all_to_vtk(\"path/to/file.vtk\")\n}\n\nHere, we are using a UniformFieldSpace to define our solution space over the domain. This",
+   "margin_text": ""
+  },
+  {
+   "page": 8,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 20493,
+   "char_end": 21985,
+   "text": "structure defines a grid of points such that the density is uniform across leaf-elements.2 Here,\nwe use a 16x16 grid. The parent elements will have a larger density because the leaf-element’s\npoints are projected “downwards” onto their ancestors. So, in this case, an element that has\nfour children (who are all leafs) would evaluate its local solution using a 32x32 point grid such\nthat the points align with the grids on its descendants.\nOn the following line, we compute the X- and Y-directed fields using the eigenvector (and the\nsame basis-space as before). The UniformFieldSpace maintains an internal table of solution\ncomponents designated by name. The names for the fields are returned from the xy_fields\nmethod.\nThe next line uses the X- and Y-components to compute the magnitude of the electric field\nusing a two-argument expression. This solution component is stored in the provided name\n\"E_mag\". We also compute the absolute value of both components.\nFinally, the fields are exported to a VTK file for plotting. Multiple external tools are available\nto generate high-quality plots from the VTK data. Figure 1 shows an electric field magnitude\ngenerated using FEM_2D and VISIT.\n\nFigure 1: Example of an Electric Field Magnitude of an Eigenfunction\n\n2There is also a need for an implementation with densities proportional to the size of the elements. This\nwould be useful for generating images of the fields, as the overall point-density would be globally uniform across\nthe domain.",
+   "margin_text": ""
+  },
+  {
+   "page": 9,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 21987,
+   "char_end": 24612,
+   "text": "References\nAnderson, R., Andrej, J., Barker, A., Bramwell, J., Camier, J.-S., Dobrev, J. C. V., Dudouit, Y.,\nFisher, A., Kolev, Tz., Pazner, W., Stowell, M., Tomov, V., Akkerman, I., Dahm, J., Medina,\nD., & Zampini, S. (2021). MFEM: A modular finite element methods library. Computers &\nMathematics with Applications, 81, 42-74. https://doi.org/10.1016/j.camwa.2020.06.009\nArndt, D., Bangerth, W., Blais, B., Fehling, M., Gassmöller, R., Heister, T., Heltai, L., Köcher,\nU., Kronbichler, M., Maier, M., Munch, P., Pelteret, J.-P., Proell, S., Simon, K., Turcksin,\nB., Wells, D., & Zhang, J. (2021). The deal.II library, version 9.3. Journal of Numerical\nMathematics, 29(3), 171-186. https://doi.org/10.1515/jnma-2021-0081\nBalay, S., Abhyankar, S., Adams, M. F., Benson, S., Brown, J., Brune, P., Buschelman, K.,\nConstantinescu, E. M., Dalcin, L., Dener, A., Eijkhout, V., Gropp, W. D., Hapla, V., Isaac,\nT., Jolivet, P., Karpeev, D., Kaushik, D., Knepley, M. G., Kong, F., … Zhang, J. (2021a).\nPETSc Web page. https://petsc.org/\nBalay, S., Abhyankar, S., Adams, M. F., Benson, S., Brown, J., Brune, P., Buschelman, K.,\nConstantinescu, E., Dalcin, L., Dener, A., Eijkhout, V., Gropp, W. D., Hapla, V., Isaac,\nT., Jolivet, P., Karpeev, D., Kaushik, D., Knepley, M. G., Kong, F., … Zhang, J. (2021b).\nPETSc/TAO users manual (ANL-21/39 - Revision 3.16). Argonne National Laboratory.\nBalay, S., Gropp, W. D., McInnes, L. C., & Smith, B. F. (1997). Efficient management of\nparallelism in object oriented numerical software libraries. In E. Arge, A. M. Bruaset, &\nH. P. Langtangen (Eds.), Modern software tools in scientific computing (pp. 163-202).\nBirkhäuser Press. https://doi.org/10.1007/978-1-4612-1986-6_8\nCorrado, J., Harmon, J., & Notaros, B. (2021). A refinement-by-superposition approach to\nfully anisotropic hp-refinement for improved efficiency in CEM. https://doi.org/10.36227/\ntechrxiv.16695163.v1\nCorrado, J., Harmon, J., & Notaros, B. (2022). An adaptive anisotropic hp-refinement algorithm\nfor the 2D Maxwell eigenvalue problem. https://doi.org/10.36227/techrxiv.19636770.v1\nHarmon, J., Corrado, J., & Notaros, B. (2021). A refinement-by-superposition hp-method\nfor H(curl)- and H(div)-conforming discretizations. https://doi.org/10.36227/techrxiv.\n14807895.v1\nHernandez, V., Roman, J. E., & Vidal, V. (2005). SLEPc: A scalable and flexible toolkit\nfor the solution of eigenvalue problems. ACM Trans. Math. Software, 31(3), 351-362.\nhttps://doi.org/10.1145/1089014.1089019\nNalgebra: Linear algebra library for the Rust programming language. (2021). In GitHub\nrepository. GitHub. https://github.com/dimforge/nalgebra",
+   "margin_text": ""
+  }
+ ]
+}

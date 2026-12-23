@@ -1,0 +1,172 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P479",
+ "doi": "10.21105/joss.08582",
+ "title": "Gyselalib++: A Portable C++ Library for Semi-Lagrangian Kinetic and Gyrokinetic Simulations",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.08582.pdf",
+ "pdf_sha256": "094800e77602995b598d25791dc7a3ce5381915deca6830559f0394f81a043f1",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 669,
+   "doc_offset": 669,
+   "heading_end": 676,
+   "bbox": [
+    166.9,
+    331.9,
+    213.8,
+    343.4
+   ],
+   "section_end": 1577
+  },
+  {
+   "heading": "Gyrokinetic Simulations",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1577,
+   "doc_offset": 1577,
+   "heading_end": 1600,
+   "bbox": [
+    166.9,
+    485.8,
+    285.6,
+    497.3
+   ],
+   "section_end": 3325
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3325,
+   "heading_end": 3342,
+   "bbox": [
+    166.9,
+    101.0,
+    264.1,
+    112.6
+   ],
+   "section_end": 5127
+  },
+  {
+   "heading": "State of the Field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1802,
+   "doc_offset": 5127,
+   "heading_end": 5145,
+   "bbox": [
+    166.9,
+    380.4,
+    256.8,
+    392.0
+   ],
+   "section_end": 5791
+  },
+  {
+   "heading": "Contents",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2466,
+   "doc_offset": 5791,
+   "heading_end": 5799,
+   "bbox": [
+    166.9,
+    498.5,
+    212.2,
+    510.1
+   ],
+   "section_end": 7213
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 7213,
+   "heading_end": 7229,
+   "bbox": [
+    166.9,
+    101.0,
+    262.2,
+    112.6
+   ],
+   "section_end": 8214
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1001,
+   "doc_offset": 8214,
+   "heading_end": 8224,
+   "bbox": [
+    166.9,
+    278.8,
+    221.0,
+    290.4
+   ],
+   "section_end": 14008
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3323,
+   "text": "Gyselalib++: A Portable C++ Library for\nSemi-Lagrangian Kinetic and Gyrokinetic Simulations\nEmily Bourne 1, Virginie Grandgirard 2, Yuuichi Asahi 3, Julien\nBigot 3, Peter Donnel 2, Alexander Hoffmann 4, Abdelhadi Kara 2,\nPhilipp Krah 2, Baptiste Legouix 2, Etienne Malaboeuf 5, Yann\nMunschy 1,2, Kevin Obrejan 2, Thomas Padioleau 3, Matthieu\nProtais 2, and Pauline Vidal 4\n\n1 SCITAS, EPFL, CH-1015 Lausanne, Switzerland 2 CEA, IRFM, 13108 Saint-Paul-lez-Durance Cedex,\nFrance 3 Université Paris-Saclay, UVSQ, CNRS, CEA, Maison de la Simulation, 91191, Gif-sur-Yvette,\nFrance 4 Max-Planck-Institut für Plasmaphysik, Garching, Germany 5 CINES, 34000 Montpellier, France\n\nSummary\nGyselalib++ provides the mathematical building blocks to construct kinetic or gyrokinetic\nplasma simulation codes in C++, simulating a distribution function discretised in phase space\non a fixed grid. It relies on the Discrete Domain Computation (DDC) library (Padioleau et\nal., 2025) to statically type the discretisation dimensions, thus preventing many common\nsources of errors. Via DDC, Gyselalib++ also leverages the Kokkos framework (Trott et al.,\n2022), ensuring performance portability across various CPU and GPU architectures. The library\nprovides a variety of tools including semi-Lagrangian advection operators, quadrature rules,\nand solvers for elliptic and hyperbolic partial differential equations (PDEs). The majority of\nthe operators are designed to work on non-orthonormal coordinate systems; those that don’t\nuse the static typing to raise compiler errors preventing their misuse.\n\nGyrokinetic Simulations\nPlasma simulations are essential for the development of magnetic confinement fusion devices\nfor energy production. The low collisionality of such plasmas makes kinetic models a judicious\nchoice. In particular, gyrokinetic theory (Brizard & Hahm, 2007; Krommes, 2012), which\nreduces the 6D problem to a 5D problem by removing high-frequency gyromotion, is a popular\nframework for plasma simulation (Garbet et al., 2010). Despite the reduction in dimensionality,\nsuch simulations still require massively powerful high-performance computing (HPC) resources.\nFor ITER1-sized simulations, exascale resources would still be required.\nThe pre-existing GYSELA code (Grandgirard et al., 2016), written in Fortran, originally aimed\nto simulate plasma in the core region of a tokamak using semi-Lagrangian advection with a\ndistribution function discretised in phase space on a uniform grid. This approach was shown to\nwork well, and it allowed the study of many interesting physical phenomena (Dif-Pradalier et\nal., 2022; Estève et al., 2018; Sarazin et al., 2021). However, expanding this code to use more\ncomplex mathematical methods such as non-uniform points (vital for handling the different\nmagnitudes of physical quantities in the core and edge regions), and increasingly complex\ngeometries (such as D-shape geometries, geometries including both open and closed field lines,\nX-points, and potentially stellarator geometries) has proved to be challenging and sometimes\nerror-prone. These complexities are further amplified when trying to port such a code to GPU\narchitectures, which are necessary for exascale simulations. This is a challenge shared by other\ngyrokinetic codes (Trilaksono et al., 2025).\n\n1https://www.iter.org/",
+   "margin_text": "DOI: 10.21105/joss.08582\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Pi-Yueh Chuang\nReviewers:\n• @paulwilhelmvlasov\n• @pratikvn\n\nSubmitted: 28 May 2025\nPublished: 09 September 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3325,
+   "char_end": 7211,
+   "text": "Statement of Need\nIn the case of GYSELA, the changes necessary to add non-uniform points and simplify\nthe implementation of other new features, would have required an effort comparable to a\ncomplete rewrite, whereas actually performing such a rewrite brings additional benefits for\ndesign and portability. For example, we have been able to capitalise on C++’s strengths\nby using template programming to enforce the correctness of the implemented equations. A\ncommon source of error is writing equations with implicit assumptions, such as assuming an\northonormal coordinate system, or specific properties like those of a circular coordinate system.\nIn Gyselalib++, equations are either expressed in tensor notation, so that they are either\naccurate for all geometries or do not compile, or they explicitly state their dependencies. C++\nfurther enables us to add static assertions for cases with restricted applicability to prevent their\nmisuse. Additionally, DDC is used to encode grid information directly in the type of each field,\nallowing the compiler to catch indexing errors at compile time. This is particularly useful when\nworking with multiple grids along the same dimension, or when assigning different memory\nlayouts to different fields.\nIn contrast to GYSELA, Gyselalib++ was conceived of and developed as a library, similar to\nthe SeLaLib Fortran library (The SeLaLib project team, 2023), whose independent elements\nare each unit-tested and can be combined to build a final simulation. This design makes the\nlibrary more versatile, enabling users to rapidly assemble a wide range of simulations, including\nhigh-dimensional test cases. The shared elements also provide more confidence in the reliability\nof the implementation, as they can prove their validity across multiple applications.\n\nState of the Field\nMost established gyrokinetic simulations, such as GENE-X (Michels et al., 2021) and GT5D\n(Idomura et al., 2009), are written in Fortran as stand-alone codes. This limits code sharing\nand reuse between projects. In contrast, many particle-in-cell codes, such as WarpX (Vay et\nal., 2018) and XGC (Ku et al., 2018), are now developed around reusable libraries like AMReX\n(Zhang et al., 2019) and Cabana (Slattery et al., 2022). To our knowledge, Gyselalib++ is the\nfirst such C++ library capable of Eulerian or semi-Lagrangian gyrokinetic applications. The\nFortran library SeLaLib (The SeLaLib project team, 2023) plays a similar role in Fortran.\n\nContents\nGyselalib++ includes a range of reusable mathematical operators for plasma simulations. These\ninclude, but are not limited to, semi-Lagrangian advection schemes, numerical quadrature,\ndifferential operators (e.g. finite difference methods), solvers for common PDEs, and a multispecies collision operator (Donnel et al., 2019). A complete list of operators is available in the\ndocumentation2. Many of these tools are designed to work on a variety of grids, including\nnon-uniform grids, which are especially important in edge-region simulations. The library\nalso supports MPI-based parallelism, either with distributed operators or with transpositions\nbetween different multi-rank storage layouts.\nThe VOICE code (Bourne et al., 2023) has already been rewritten in C++ using the mathematical tools provided by Gyselalib++. Several common simulations including Landau damping\n(in 2D or in 4D MPI-parallelised Cartesian phase-space coordinates), a bump-on-tail instability\n(in 2D Cartesian phase-space coordinates), and a guiding-centre model (in polar coordinates)\nhave also been implemented. While these examples are included primarily for illustration, they\nalso serve as valuable testbeds for developing and validating new numerical methods. As\nsuch, these examples are ideal for mathematicians looking to validate new methods in realistic,\npublication-ready test cases.\n\n2https://gyselax.github.io/gyselalibxx/",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7213,
+   "char_end": 10844,
+   "text": "Acknowledgements\nThis project has received funding from the EoCoE-III project (Energy-oriented Centre of\nExcellence for Exascale HPC applications). This work has been carried out within the framework\nof the EUROfusion Consortium, funded by the European Union via the Euratom Research and\nTraining Program (Grant Agreement No. 101052200 - EUROfusion). Views and opinions\nexpressed are those of the author(s) only and do not necessarily reflect those of the European\nUnion or the European Commission. Neither the European Union nor the European Commission\ncan be held responsible for them. Emily Bourne’s salary was paid for by the EUROfusion\nAdvanced Computing Hub (ACH). This project was provided with computer and storage\nresources by GENCI CINES thanks to the grant 2024-A0160502224 on the supercomputer\nAdastra’s GENOA partition. We acknowledge the financial support of the Cross-Disciplinary\nProgram on “Numerical simulation” of CEA, the French Alternative Energies and Atomic\nEnergy Commission.\n\nReferences\nBourne, E., Munschy, Y., Grandgirard, V., Mehrenberger, M., & Ghendrih, P. (2023). Nonuniform splines for semi-Lagrangian kinetic simulations of the plasma sheath. Journal of\nComputational Physics, 488, 112229. https://doi.org/10.1016/j.jcp.2023.112229\nBrizard, A. J., & Hahm, T. S. (2007). Foundations of nonlinear gyrokinetic theory. Rev. Mod.\nPhys., 79, 421-468. https://doi.org/10.1103/RevModPhys.79.421\nDif-Pradalier, G., Ghendrih, P., Sarazin, Y., Caschera, E., Clairet, F., Camenen, Y., Donnel, P.,\nGarbet, X., Grandgirard, V., Munschy, Y., Vermare, L., & Widmer, F. (2022). Transport\nbarrier onset and edge turbulence shortfall in fusion plasmas. Communications Physics,\n5(1), 229. https://doi.org/10.1038/s42005-022-01004-z\nDonnel, P., Garbet, X., Sarazin, Y., Grandgirard, V., Asahi, Y., Bouzat, N., Caschera, E.,\nDif-Pradalier, G., Ehrlacher, C., Ghendrih, P., Gillot, C., Latu, G., & Passeron, C. (2019).\nA multi-species collisional operator for full-f global gyrokinetics codes: Numerical aspects\nand verification with the GYSELA code. Computer Physics Communications, 234, 1-13.\nhttps://doi.org/10.1016/j.cpc.2018.08.008\nEstève, D., Sarazin, Y., Garbet, X., Grandgirard, V., Breton, S., Donnel, P., Asahi, Y.,\nBourdelle, C., Dif-Pradalier, G., Ehrlacher, C., Emeriau, C., Ghendrih, Ph., Gillot, C.,\nLatu, G., & Passeron, C. (2018). Self-consistent gyrokinetic modeling of neoclassical and\nturbulent impurity transport. Nuclear Fusion, 58(3), 036013. https://doi.org/10.1088/\n1741-4326/aa6ebb\nGarbet, X., Idomura, Y., Villard, L., & Watanabe, T. H. (2010). Gyrokinetic simulations of\nturbulent transport. Nuclear Fusion, 50(4), 043002. https://doi.org/10.1088/0029-5515/\n50/4/043002\nGrandgirard, V., Abiteboul, J., Bigot, J., Cartier-Michaud, T., Crouseilles, N., Dif-Pradalier,\nG., Ehrlacher, Ch., Esteve, D., Garbet, X., Ghendrih, Ph., Latu, G., Mehrenberger,\nM., Norscini, C., Passeron, Ch., Rozar, F., Sarazin, Y., Sonnendrücker, E., Strugarek,\nA., & Zarzoso, D. (2016). A 5D gyrokinetic full-f global semi-Lagrangian code for\nflux-driven ion turbulence simulations. Computer Physics Communications, 207, 35-68.\nhttps://doi.org/10.1016/j.cpc.2016.05.007\nIdomura, Y., Urano, H., Aiba, N., & Tokuda, S. (2009). Study of ion turbulent transport and\nprofile formations using global gyrokinetic full-f Vlasov simulation. Nuclear Fusion, 49(6),\n065029. https://doi.org/10.1088/0029-5515/49/6/065029\nKrommes, J. A. (2012). The gyrokinetic description of microturbulence in magnetized\nplasmas. Annual Review of Fluid Mechanics, 44(Volume 44, 2012), 175-201. https:\n//doi.org/10.1146/annurev-fluid-120710-101223",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10846,
+   "char_end": 14008,
+   "text": "Ku, S.-H., Hager, R., Scheinberg, A., Dominski, J., Sharma, A., Churchill, M., Choi, J.,\nSturdevant, B., Mollén, A., Wilkie, G., Chang, C.-S., Yoon, E., Adams, M., Seo, J.,\nKoh, S., D’Azevedo, E., Abbott, S., Worley, P. H., Ethier, S., … Chowdhury, J. (2018).\nXGC. [Computer Software] https://doi.org/10.11578/dc.20180627.11. https://doi.org/10.\n11578/dc.20180627.11\nMichels, D., Stegmeir, A., Ulbl, P., Jarema, D., & Jenko, F. (2021). GENE-X: A full-f\ngyrokinetic turbulence code based on the flux-coordinate independent approach. Computer\nPhysics Communications, 264, 107986. https://doi.org/10.1016/j.cpc.2021.107986\nPadioleau, T., Bigot, J., & Bourne, E. (2025). DDC: The Discrete Domain Computation\nlibrary. https://doi.org/10.5281/zenodo.17078914\nSarazin, Y., Dif-Pradalier, G., Garbet, X., Ghendrih, P., Berger, A., Gillot, C., Grandgirard, V.,\nObrejan, K., Varennes, R., Vermare, L., & Cartier-Michaud, T. (2021). Key impact of phase\ndynamics and diamagnetic drive on Reynolds stress in magnetic fusion plasmas. Plasma\nPhysics and Controlled Fusion, 63(6), 064007. https://doi.org/10.1088/1361-6587/abf673\nSlattery, S., Reeve, S. T., Junghans, C., Lebrun-Grandié, D., Bird, R., Chen, G., Fogerty, S.,\nQiu, Y., Schulz, S., Scheinberg, A., Isner, A., Chong, K., Moore, S., Germann, T., Belak,\nJ., & Mniszewski, S. (2022). Cabana: A performance portable library for particle-based\nsimulations. Journal of Open Source Software, 7(72), 4115. https://doi.org/10.21105/\njoss.04115\nThe SeLaLib project team. (2023). SeLaLib. https://github.com/selalib/selalib\nTrilaksono, J., Ulbl, P., Williams, J., Pfeiler, C.-M., Finkbeiner, M., Dannert, T., Laure, E.,\nMarkidis, S., & Jenko, F. (2025). OpenACC and OpenMP-Accelerated Fortran/C++\ngyrokinetic fusion code GENE-X for heterogeneous architectures. Proceedings of the\nPlatform for Advanced Scientific Computing Conference, 1-12. https://doi.org/10.1145/\n3732775.3733587\nTrott, C. R., Lebrun-Grandié, D., Arndt, D., Ciesko, J., Dang, V., Ellingwood, N., Gayatri,\nR., Harvey, E., Hollman, D. S., Ibanez, D., Liber, N., Madsen, J., Miles, J., Poliakoff, D.,\nPowell, A., Rajamanickam, S., Simberg, M., Sunderland, D., Turcksin, B., & Wilke, J.\n(2022). Kokkos 3: Programming model extensions for the exascale era. IEEE Transactions\non Parallel and Distributed Systems, 33(4), 805-817. https://doi.org/10.1109/TPDS.\n2021.3097283\nVay, J.-L., Almgren, A., Bell, J., Ge, L., Grote, D. P., Hogan, M., Kononenko, O., Lehe,\nR., Myers, A., Ng, C., Park, J., Ryne, R., Shapoval, O., Thévenet, M., & Zhang, W.\n(2018). Warp-X: A new exascale computing platform for beam-plasma simulations. Nuclear\nInstruments and Methods in Physics Research Section A: Accelerators, Spectrometers,\nDetectors and Associated Equipment, 909, 476-479. https://doi.org/10.1016/j.nima.2018.\n01.035\nZhang, W., Almgren, A., Beckner, V., Bell, J., Blaschke, J., Chan, C., Day, M., Friesen, B.,\nGott, K., Graves, D., Katz, M., Myers, A., Nguyen, T., Nonaka, A., Rosso, M., Williams, S.,\n& Zingale, M. (2019). AMReX: A framework for block-structured adaptive mesh refinement.\nJournal of Open Source Software, 4(37), 1370. https://doi.org/10.21105/joss.01370",
+   "margin_text": ""
+  }
+ ]
+}

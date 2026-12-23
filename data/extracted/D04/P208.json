@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P208",
+ "doi": "10.21105/joss.03784",
+ "title": "EDO.js: A comprehensive JavaScript library for interaction with musical set theory in any tuning",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.03784.pdf",
+ "pdf_sha256": "06ec6e4ca7a8c67327ad301486433b3f0b3440b6b066f7b31a6458f2086df47f",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 189,
+   "doc_offset": 189,
+   "heading_end": 196,
+   "bbox": [
+    166.9,
+    256.6,
+    228.2,
+    270.9
+   ],
+   "section_end": 2350
+  },
+  {
+   "heading": "The EDO Class",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 2350,
+   "doc_offset": 2350,
+   "heading_end": 2363,
+   "bbox": [
+    166.9,
+    601.8,
+    237.6,
+    611.8
+   ],
+   "section_end": 3305
+  },
+  {
+   "heading": "The Scale Class",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 278,
+   "doc_offset": 3305,
+   "heading_end": 3320,
+   "bbox": [
+    166.9,
+    168.1,
+    239.2,
+    178.0
+   ],
+   "section_end": 4698
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1671,
+   "doc_offset": 4698,
+   "heading_end": 4715,
+   "bbox": [
+    166.9,
+    530.4,
+    289.7,
+    544.8
+   ],
+   "section_end": 5197
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2170,
+   "doc_offset": 5197,
+   "heading_end": 5207,
+   "bbox": [
+    166.9,
+    662.7,
+    237.6,
+    677.0
+   ],
+   "section_end": 6587
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 160.0,
+   "char_start": 0,
+   "char_end": 3025,
+   "text": "EDO.js: A comprehensive JavaScript library for\ninteraction with musical set theory in any tuning\nMichael Seltenreich1\n\n1 Department of Music, New York University, New York, New York 10003\n\nSummary\n\nEDO.js is a JavaScript library for generating, analyzing, and visualizing pitch-collections within\nany tuning system of Equal Divisions of an Octave (EDO). The current focus is on psychological experiments pertaining to musical scale perception and pitch-centric music research\nmore broadly. EDO.js implements major algorithms presented in the music theory and music\ncognition literature (e.g., Balzano, 1982; Carey, 2007; Carey & Clampitt, 1989; Lerdahl, 2001;\nRahn, 1991; Vassilakis, 2001), alongside a wide array of additional tools for analyzing and\nmanipulating midi-data and melodies in the framework of musical set theory (Forte, 1973)\nand diatonic set theory. EDO.js sets itself apart from existing music analysis libraries (such as,\nmusic21 (Cuthbert & Ariza, 2010)), in that while most libraries are centered around engaging\nwith the canon of Western music through the lens of applied (and adopted) music-theoretical\nconcepts (e.g., figured bass, roman numerals, etc.), EDO.js is approaching music from a\nmore fundamental level and is aimed at engaging with music’s primitives from a cognitive\nand psycho-acoustical point of view. As such, EDO.js provides analytical tools that can be\napplied also to non-Western music, making the library more exploratory in nature. Most critically, EDO.js is, to the best of our knowledge, the most comprehensive library to support\nnon-standard tuning to date.\nTwo classes are at the core of the package. The EDO class, and a daughter class, the Scale\nclass. The EDO class and the Scale class conceptually diverge only on a single aspect: pitches\nin the Scale class are regarded as pitch-classes (exist only within an octave) and they have an\nenharmonic meaning. However, in the EDO class pitches are regarded as specific, and are not\nconfined to a single octave. That is to say, while the Scale class treats C3 and C4 simply as\n“C,” the EDO class would regard them as separate entities. As such, the Scale class is better\nsuited to engage with scales, their properties, and their structures, while the EDO class is an\nimplementation of useful functions for engaging with more abstract musical structures.\n\nThe EDO Class\n\nThe class contains eight sets of functions:\n\n• Functions used for converting between equivalent representations of the input in various\nformats (cents, ratios, pitches, intervals, frequencies, etc.)\n• Functions used for quantifying various parameters of a given input (e.g., the number of\ncommon tones between two inputs).\n• Boolean assertations on input data (e.g., is a set of pitches a transposition of another?)\n• Functions used for visualization (e.g., contours, fractal trees, necklaces, fractal necklaces, nested necklaces, etc.).\n• Functions used for importing and processing of midi files.\n• Functions used for importing and processing MusicXml files.",
+   "margin_text": "DOI: 10.21105/joss.03784\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Brian McFee\nReviewers:\n• @napulen\n• @albincorreya\n\nSubmitted: 23 September 2021\nPublished: 17 November 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3027,
+   "char_end": 5556,
+   "text": "• Functions used for exporting data in various formats (e.g., images).\n• Other functions for analysis, and manipulation (e.g., extracting motives, extracting contour, generating harmonic progressions, extracting pitch distribution, generating pseudorandom melodies, and more).\n\nThe Scale Class\n\nThe class contains six sets of functions:\n\n• Functions for converting between equivalent representations of the scale (e.g., for converting pitches to step sizes).\n• Functions for quantifying various parameters of a given scale (cardinality, trichords,\ndissonance, coherence, and others).\n• Boolean assertations about the scale (e.g., is it invertible? Is it a mode-of-limited-transposition?)\n• Functions used for exporting (e.g., Scala files).\n• Functions used for scale structure visualization (e.g., scalar fractal trees).\n• Analysis, manipulation, and generation functions (e.g., calculating the coherence quotient, extracting diatonic motives, returning the Rothernberg Propriety, calculating Vassilakis Roughness, retrieving available n-chords, etc.).\n\nIn addition to the sets of functions described above, the Scale class also contains five chainable\nmethods commonly used in set-theory.\n\n• Scale.invert() returns the inversion of the original set.\n• Scale.mode(n) returns the nth mode of the original set.\n• Scale.normal() returns the set in normal order.\n• Scale.prime() returns the set in its prime form.\n• Scale.complement() returns the complement of the set in the current EDO.\n\nFor instance, Scale.mode(3).invert().complement() will return an instance of a Scale\nthat is equivalent to the complement scale of the inversion of the 3rd mode of the original\nscale.\n\nStatement of need\n\nEdo.js is written in JavaScript for deployment on a Node.js server or in a web-browser. The\nfull documentation for the package is available here, and the package is available on GitHub\nor in Node Package Manager (NPM).\nThis library is aimed at music theorists, musicologists, and cognitive scientists working on\npitch-centric musical research, for the creation of stimuli for experiments, and for the analysis\nof musical structures within and outside of standard tuning systems.\n\nReferences\n\nBalzano, J. G. (1982). The Pitch Set as a Level of Description for Studying Musical Pitch\nPerception. Springer, Boston, MA. https://doi.org/10.1007/978-1-4684-8917-0_17\nCarey, N. (2007).\nCoherence and sameness in well-formed and pairwise well-formed\nscales. Journal of Mathematics and Music, 1(2), 79-98. https://doi.org/10.1080/\n17459730701376743",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5558,
+   "char_end": 6587,
+   "text": "Carey, N., & Clampitt, D. (1989). Aspects of Well-Formed Scales. Music Theory Spectrum,\n11(2), 187-206. https://doi.org/10.2307/745935\nCuthbert, M. S., & Ariza, C. (2010). Music21: A toolkit for computer-aided musicology and\nsymbolic music data. In J. S. Downie & R. C. Veltkamp (Eds.), ISMIR (pp. 637-642).\nInternational Society for Music Information Retrieval. https://doi.org/10.5281/zenodo.\n1416114\nForte, A. (1973). The structure of atonal music (Vol. 304). Yale University Press.\nISBN: 9780300021202\nLerdahl, F. (2001). Tonal pitch space. Oxford University Press, USA. https://doi.org/10.\n1093/acprof:oso/9780195178296.001.0001\nRahn, J. (1991). Coordination of interval sizes in seven-tone collections. Journal of Music\nTheory, 35(1/2), 33-60. https://doi.org/10.2307/843809\nVassilakis, P. (2001). Auditory roughness estimation of complex spectra-roughness degrees\nand dissonance ratings of harmonic intervals revisited. The Journal of the Acoustical\nSociety of America, 110(5), 2755-2755. https://doi.org/10.1121/1.4777600",
+   "margin_text": ""
+  }
+ ]
+}

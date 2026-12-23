@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P176",
+ "doi": "10.21105/joss.08382",
+ "title": "baysc: An R package for Bayesian survey clustering",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.08382.pdf",
+ "pdf_sha256": "297dfa38e5cac6440054c57fb93d875a50b9d22482aa65e8f9d9db73ef62302a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 479,
+   "doc_offset": 479,
+   "heading_end": 486,
+   "bbox": [
+    166.9,
+    282.5,
+    223.2,
+    296.4
+   ],
+   "section_end": 2947
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2947,
+   "doc_offset": 2947,
+   "heading_end": 2964,
+   "bbox": [
+    166.9,
+    691.4,
+    283.6,
+    705.3
+   ],
+   "section_end": 4900
+  },
+  {
+   "heading": "Acknowledgement",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1665,
+   "doc_offset": 4900,
+   "heading_end": 4915,
+   "bbox": [
+    166.9,
+    353.5,
+    275.8,
+    367.4
+   ],
+   "section_end": 5204
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1969,
+   "doc_offset": 5204,
+   "heading_end": 5214,
+   "bbox": [
+    166.9,
+    445.6,
+    231.8,
+    459.5
+   ],
+   "section_end": 7835
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3233,
+   "text": "baysc: An R package for Bayesian survey clustering\nStephanie M. Wu 1¶, Matthew R. Williams 2, Terrance D. Savitsky 3,\nand Briana J. K. Stephenson 4\n\n1 Division of Psychiatry, UCL, London, U.K. 2 RTI International, Research Triangle Park, North\nCarolina, U.S.A 3 Office of Survey Methods Research, U.S. Bureau of Labor Statistics, Washington, DC,\nU.S.A 4 Department of Biostatistics, Harvard T.H. Chan School of Public Health, Boston,\nMassachusetts, U.S.A ¶ Corresponding author\n\nSummary\nModel-based clustering methods allow a large number of correlated variables to be summarized\ninto underlying patterns, where each pattern describes a cluster and each individual is assigned\nto a cluster. Example applications include identifying dietary patterns from dietary intake data\n(Stephenson et al., 2020) and creating profiles of health and development among children\n(Lanza & Cooper, 2016). Bayesian formulations of such analyses allow the number of clusters\nto be determined by the data rather than through researcher post-hoc analyses.\nInterest may also lie in relating the identified clusters to an outcome, either through a secondary\nregression step or an all-in-one “supervised” approach that uses information from the outcome\nto inform the clustering process. When such clustering methods are applied to survey data,\nfailure to account for the complex survey design and incorporate survey weights into the\nestimation leads to biased estimation and inference when the results are generalized to the\npopulation outside of the survey data.\nThe baysc R package implements the methods proposed in Stephenson, Wu, & Dominici\n(2023) and Wu, Williams, Savitsky, & Stephenson (2024), providing functionality to allow\nfor Bayesian clustering analyses - both unsupervised and supervised - to be performed while\nincorporating survey weights and design features that account for complex survey sampling\ndesigns. Asymptotically correct point estimates and credible intervals are produced with respect\nto the underlying population from which the observed sample was generated. This novel\nfeature allows for application of latent class analysis (LCA) to datasets realized from surveys\nadministered by government statistical agencies. The package uses methods derived from\nthe LCA literature and focuses on clustering in the setting where the correlated variables are\ncategorical and the outcome, where applicable, is binary. The package includes additional\nfunctions for plotting and summarizing output, as well as an example dataset from the\nNational Health and Nutrition Examination Survey (NHANES) containing dietary intake and\nhypertension data among low-income women in the United States (National Center for Health\nStatistics, 2023).\nDetailed information regarding package usage and functionality can be found in the vignette\ntitled, “An introduction to the baysc package,” available on the package GitHub repo located\nat https://github.com/smwu/baysc/.\n\nStatement of Need\nA number of R packages provide functionality for model-based clustering in R. Frequentist\napproaches include poLCA (Linzer & Lewis, 2011) for classical LCA, randomLCA (Beath, 2017)\nfor LCA with individual-specific random effects, and mclust (Scrucca, Fraley, Murphy, &",
+   "margin_text": "DOI: 10.21105/joss.08382\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Sehrish Kanwal\nReviewers:\n• @CalebAbhulimhen\n• @larryshamalama\n\nSubmitted: 09 April 2025\nPublished: 11 March 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3235,
+   "char_end": 6799,
+   "text": "Raftery, 2023) and tidyLPA (Rosenberg, Beymer, Anderson, Van Lissa, & Schmidt, 2019)\nfor clustering of continuous variables. BayesLCA (White & Murphy, 2014) and BayesBinMix\n(Papastamoulis & Rattray, 2017) use Bayesian approaches for categorical and binary data,\nrespectively. PReMiuM (Liverani, Hastie, Azizi, Papathomas, & Richardson, 2015) fits a wide\nvariety of supervised models that handle various types of discrete and continuous exposure and\noutcome data. However, these packages do not allow for survey weights and complex survey\ndesign to be incorporated to ensure valid estimation and inference when using survey data.\nThe baysc package implements a weighted pseudo-likelihood approach proposed in Stephenson\net al. (2023) and Wu et al. (2024) that can integrate survey sampling weights when performing\ncluster analysis using categorical or binary data. The models adjust for stratification, clustering,\nand informative sampling to provide accurate point and variance estimation. When interest\nlies in how clusters are related to additional variables, such as a binary outcome, users can\neither: 1) adopt a two-step approach where unsupervised clustering is performed and then a\nsecondary regression is fit, or 2) use the all-in-one supervised approach that jointly models\nall variables, precisely propagating measurement error from the clustering analysis into the\noutcome regression model. The supervised approach also uses a mixture reference coding\nscheme to allow interaction effects between the clusters and the outcome to be captured.\nStatistical details can be found in the vignette, “An introduction to the baysc package,” and\nWu et al. (2024).\n\nAcknowledgement\nThis work was supported in part by the National Institute of Allergy and Infectious Diseases\n(NIAID: T32 AI007358), the National Heart, Lung, and Blood Institute (NHLBI: R25\nHL105400), and the Harvard Data Science Initiative Bias 2 Program. The authors declare no\nconflicts of interest.\n\nReferences\n\nBeath, K. J. (2017). randomLCA: An R package for latent class with random effects analysis.\nJournal of Statistical Software, 81, 1-25. doi:10.18637/jss.v081.i13\nLanza, S. T., & Cooper, B. R. (2016). Latent class analysis for developmental research. Child\nDevelopment Perspectives, 10(1), 59-64. doi:10.1111/cdep.12163\nLinzer, D. A., & Lewis, J. B. (2011). poLCA: An R package for polytomous variable latent\nclass analysis. Journal of Statistical Software, 42, 1-29. doi:10.18637/jss.v042.i10\nLiverani, S., Hastie, D. I., Azizi, L., Papathomas, M., & Richardson, S. (2015). PReMiuM:\nAn R package for profile regression mixture models using Dirichlet processes. Journal of\nStatistical Software, 64(7), 1. doi:10.18637/jss.v064.i07\nNational Center for Health Statistics. (2023). National health and nutrition examination\nsurvey home page. Centers for Disease Control; Prevention, National Center for Health\nStatistics, Atlanta, GA. Retrieved from https://www.cdc.gov/nchs/nhanes.htm\nPapastamoulis, P., & Rattray, M. (2017). BayesBinMix: An R package for model based\nclustering of multivariate binary data. R J., 9(1), 403. doi:10.32614/RJ-2017-022\nRosenberg, J. M., Beymer, P. N., Anderson, D. J., Van Lissa, C., & Schmidt, J. A.\n(2019). tidyLPA: An R package to easily carry out latent profile analysis (LPA) using\nopen-source or commercial software. Journal of Open Source Software, 3(30), 978.\ndoi:10.21105/joss.00978\nScrucca, L., Fraley, C., Murphy, T. B., & Raftery, A. E. (2023). Model-based clustering,\nclassification, and density estimation using mclust in R. Chapman; Hall/CRC.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6801,
+   "char_end": 7835,
+   "text": "doi:10.1201/9781003277965\nStephenson, B. J., Sotres-Alvarez, D., Siega-Riz, A.-M., Mossavar-Rahmani, Y., Daviglus, M.\nL., Van Horn, L., Herring, A. H., et al. (2020). Empirically derived dietary patterns using\nrobust profile clustering in the hispanic community health study/study of latinos. The\nJournal of Nutrition, 150(10), 2825-2834. doi:10.1093/jn/nxaa208\nStephenson, B. J., Wu, S. M., & Dominici, F. (2023). Identifying dietary consumption patterns\nfrom survey data: a Bayesian nonparametric latent class model. Journal of the Royal\nStatistical Society Series A: Statistics in Society, qnad135. doi:10.1093/jrsssa/qnad135\nWhite, A., & Murphy, T. B. (2014). BayesLCA: An R package for Bayesian latent class\nanalysis. doi:10.18637/jss.v061.i13\nWu, S. M., Williams, M. R., Savitsky, T. D., & Stephenson, B. J. (2024). Derivation of\noutcome-dependent dietary patterns for low-income women obtained from survey data\nusing a supervised weighted overfitted latent class analysis. Biometrics, 80(4), ujae122.\ndoi:10.1093/biomtc/ujae122",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P213",
+ "doi": "10.21105/joss.04738",
+ "title": "py2lispIDyOM: A Python package for the information dynamics of music (IDyOM) model",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.04738.pdf",
+ "pdf_sha256": "e684af2d393a00ba8e5d4035c54b0f6885dc28e22507d14eaf87979fb0ec53a3",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 348,
+   "doc_offset": 348,
+   "heading_end": 365,
+   "bbox": [
+    166.9,
+    286.0,
+    279.9,
+    299.9
+   ],
+   "section_end": 3520
+  },
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3520,
+   "heading_end": 3527,
+   "bbox": [
+    166.9,
+    102.0,
+    223.2,
+    115.9
+   ],
+   "section_end": 6037
+  },
+  {
+   "heading": "Figures",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6037,
+   "heading_end": 6044,
+   "bbox": [
+    166.9,
+    102.0,
+    210.4,
+    115.9
+   ],
+   "section_end": 6656
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 102,
+   "doc_offset": 6656,
+   "heading_end": 6666,
+   "bbox": [
+    166.9,
+    343.0,
+    231.8,
+    356.9
+   ],
+   "section_end": 9018
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3518,
+   "text": "py2lispIDyOM: A Python package for the information\ndynamics of music (IDyOM) model\n\nXinyi Guan 1¶, Zeng Ren 2, and Claire Pelofi 1\n\n1 Max Planck NYU Center for Language, Music and Emotion, New York, NY 10003 USA 2 Digital and\nCognitive Musicology Lab, École Polytechnique Fédérale de Lausanne, Lausanne, VD 1015 Switzerland ¶\nCorresponding author\n\nStatement of need\nMusic is a complex, multi-layered signal that displays structures along a variety of dimensions -\namong which melodic and rhythmic sequences play a crucial role across styles and cultures\n(Pearce & Wiggins, 2006). Empirical studies have consistently demonstrated that listeners have\nstrong and well-defined musical predictions that reflect the long-range statistical regularities\npresent in the music they have heard across their lifespan (Margulis, 2005; Morgan et al.,\n2019). These statistics are learned through passive exposure to the music in everyday life\n(Bigand & Poulin-Charronnat, 2006; Eerola et al., 2009; Rohrmeier et al., 2011).\nThe Information Dynamics of Music (IDyOM) has been a well-established computational model\nfor melodic expectation in the music cognition community and has been empirically tested\nin various behavioral and neural studies (Di Liberto et al., 2020; Pearce & Wiggins, 2012;\nPolitimou et al., 2021). IDyOM models listeners’ online expectations of musical events using\npredictions from variable-order Markov chains (Pearce, 2005, 2018). Its long-term component\nis pre-trained on a large musical corpus and its short-term component dynamically learns the\nlocal statistics of a melody, simulating long-term learning of musical statistics and short-term\nlearning of musical patterns respectively.\nFor each note in a melody, IDyOM outputs a probability derived by merging the long-term\nand short-term distributions. From this distribution, two information-theoretic measures\ncharacterize the predictions of the model. Surprisal (or Information Content) represents the\nexpectedness (i.e. the note predicted matched the note heard) of each note given the long\nterm (corpus statistics) and short term (melody statistics) context. Entropy corresponds to\nthe degree of uncertainty of the prediction being made. Entropy and surprisal are intended to\nsimulate listeners’ dynamical updating expectations-their predictions-when listening to music.\nAlthough the model has been firmly established as a powerful tool to model listener’s experience,\nthe Common Lisp ecosystem, in which the IDyOM model is built in, entails a significant entry\nbarrier for researchers who intend to use the model. On the one hand, Common Lisp is a\nfairly niche programming language for data analysis and gathers a rather small community of\nusers in music psychology and music cognition in this day and age. On the other hand, to\nuse the IDyOM model, it is assumed that users, who are often new to the Lisp language, are\nfamiliar with Emacs and SLIME, which themselves can take up a lot of time and energy to\nlearn. Therefore, obtaining the IDyOM outputs can be discouraging and time-consuming.\nTo help researchers further bring insights in the music cognition domain, we introduce the\npy2lispIDyOM package which aims to fill this gap by providing an easy-to-use Python-based\ninterface to run IDyOM model and harness the extensive support libraries in Python to conduct\nIDyOM-based analysis. With py2lispIDyOM, we circumvent the challenge of writing Lisp codes\nand hide the complexities of the necessary interactions with Lisp in Emacs from the users.",
+   "margin_text": "DOI: 10.21105/joss.04738\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Fabian-Robert Stöter\nReviewers:\n• @AoifeHughes\n• @hayesall\n\nSubmitted: 17 June 2022\nPublished: 11 November 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3520,
+   "char_end": 6035,
+   "text": "Summary\npy2lispIDyOM is an open-source Python package that serves as a unifying Python interface that\nsimplifies and streamlines the research workflow for running the IDyOM model and analyzing\noutput data. It is broadly aimed at researchers conducting IDyOM-based analysis in Python.\nThis package makes it easier to do the following two tasks: (i) configuring and running the\nIDyOM model, and (ii) processing and analyzing the IDyOM output data.\nUsers can now configure the IDyOM experiments in Python using the IDyOMExperiment object\nand, based on it, py2lispIDyOM will generate a Lisp script to run the IDyOM. To encourage an\norganized workflow and to improve the reproducibility of data, all data related to an experiment\nwill be logged in a structured folder, which can be shared with other researchers to verify\nand replicate the experiment results. The logged data includes, but is not limited to, the\ndatasets used for the experiment, the generated Lisp script, and the IDyOM output file (in\n.dat format).\nFor the processing and analysis of the IDyOM outputs, we implemented three functionalities\nas modules: extract, export, and visualization. Each module contains methods that we\nfrequently used in our previous research projects. In the current version, we provided several\ncommon types of figures as shown below in the visualization module. For example, for each\ntest melody, we can show the piano roll plots for pitch prediction distribution (Figure 1, upper\npanel) and visually compare it to the ground truth (Figure 1, lower panel) for this particular\nmelody. The surprisal values can be visualized along with the corresponding piano roll, as\nillustrated in Figure 2. The model’s output for distinct viewpoints can be visualized in Figure 3\n(upper panel: pitch only, middle panel: onset only, lower panel: pitch and onset combined).\nFigure 4 displays the predicted surprisal and entropy values (based on the pitch and onset\ncombined model). All plotting functions in this package follow the same syntax, and therefore\nusers can easily customize their own figures by using the provided examples. The package\nincludes tutorials in the form of Jupyter notebooks on the GitHub repository. These tutorials\npresent examples using the aforementioned functionalities.\nThe package has been used in several ongoing research projects at the Max Planck - NYU\nCenter for Language, Music and Emotion. Therefore, we hope this package can bring similar\nvalues to other research groups working on IDyOM-based analysis.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6037,
+   "char_end": 6207,
+   "text": "Figures\n\nFigure 1: Upper panel: Model’s prediction of pitch distribution for melody “chor-003”. Lower panel:\ndisplay of the ground truth piano roll for melody “chor-003”.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6209,
+   "char_end": 6552,
+   "text": "Figure 2: Upper panel: Display of ground truth piano roll plot of for melody “chor-003”. Lower panel:\nmodel’s surprisal output plot for melody “chor-003” is aligned.\n\nFigure 3: Model’s surprisal outputs of each target viewpoints for melody “chor-003” is displayed: pitch\n\n(upper panel), onset (middle panel) and overall/combined (lower panel).",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6554,
+   "char_end": 8823,
+   "text": "Figure 4: Model’s overall/combined surprisal and entropy outputs for melody “chor-003” is displayed.\n\nReferences\n\nBigand, E., & Poulin-Charronnat, B. (2006). Are we “experienced listeners”? A review of\nthe musical capacities that do not depend on formal musical training. Cognition, 100(1),\n100-130. https://doi.org/10.1016/j.cognition.2005.11.007\nDi Liberto, G. M., Pelofi, C., Bianco, R., Patel, P., Mehta, A. D., Herrero, J. L., Cheveigné, A.\nde, Shamma, S., & Mesgarani, N. (2020). Cortical encoding of melodic expectations in\nhuman temporal cortex. Elife, 9, e51784. https://doi.org/10.7554/eLife.51784\nEerola, T., Louhivuori, J., & Lebaka, E. (2009). Expectancy in sami yoiks revisited: The\nrole of data-driven and schema-driven knowledge in the formation of melodic expectations.\nMusicae Scientiae, 13(2), 231-272. https://doi.org/10.1177/102986490901300203\nMargulis, E. H. (2005). A model of melodic expectation. Music Perception, 22(4), 663-714.\nhttps://doi.org/10.1525/mp.2005.22.4.663\nMorgan, E., Fogel, A., Nair, A., & Patel, A. D. (2019). Statistical learning and gestalt-like\nprinciples predict melodic expectations. Cognition, 189, 23-34. https://doi.org/10.1016/j.\ncognition.2018.12.015\nPearce, M. T. (2005). The construction and evaluation of statistical models of melodic\nstructure in music perception and composition [PhD thesis, City University London].\nhttps://openaccess.city.ac.uk/id/eprint/8459/\nPearce, M. T. (2018). Statistical learning and probabilistic prediction in music cognition:\nMechanisms of stylistic enculturation. Annals of the New York Academy of Sciences,\n1423(1), 378-395. https://doi.org/10.1111/nyas.13654\nPearce, M. T., & Wiggins, G. A. (2006). Expectation in melody: The influence of context and\nlearning. Music Perception, 23(5), 377-405. https://doi.org/10.1525/mp.2006.23.5.377\nPearce, M. T., & Wiggins, G. A. (2012). Auditory expectation: The information dynamics\nof music perception and cognition. Topics in Cognitive Science, 4(4), 625-652. https:\n//doi.org/10.1111/j.1756-8765.2012.01214.x\nPolitimou, N., Douglass-Kirk, P., Pearce, M., Stewart, L., & Franco, F. (2021). Melodic\nexpectations in 5-and 6-year-old children. Journal of Experimental Child Psychology, 203,\n105020. https://doi.org/10.1016/j.jecp.2020.105020",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8825,
+   "char_end": 9018,
+   "text": "Rohrmeier, M., Rebuschat, P., & Cross, I. (2011). Incidental and online learning of melodic\nstructure. Consciousness and Cognition, 20(2), 214-222. https://doi.org/10.1016/j.\nconcog.2010.07.004",
+   "margin_text": ""
+  }
+ ]
+}

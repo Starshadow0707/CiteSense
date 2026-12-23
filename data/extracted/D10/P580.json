@@ -1,0 +1,183 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P580",
+ "doi": "10.21105/joss.05979",
+ "title": "GECo: A collection of solvers for the self-gravitating Vlasov equations",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.05979.pdf",
+ "pdf_sha256": "69bc734944f6a3156b8f49e4fe5a7f5403a2135a088ed6eb21c4666a51c4a05f",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 197,
+   "doc_offset": 197,
+   "heading_end": 204,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 840
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 840,
+   "doc_offset": 840,
+   "heading_end": 857,
+   "bbox": [
+    166.9,
+    386.0,
+    279.9,
+    399.9
+   ],
+   "section_end": 1767
+  },
+  {
+   "heading": "Method and implementation",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1767,
+   "doc_offset": 1767,
+   "heading_end": 1792,
+   "bbox": [
+    166.9,
+    549.8,
+    339.0,
+    563.7
+   ],
+   "section_end": 2998
+  },
+  {
+   "heading": "Functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2998,
+   "heading_end": 3011,
+   "bbox": [
+    166.9,
+    102.0,
+    244.1,
+    115.9
+   ],
+   "section_end": 4765
+  },
+  {
+   "heading": "Documentation",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 83,
+   "doc_offset": 4765,
+   "heading_end": 4778,
+   "bbox": [
+    166.9,
+    430.4,
+    259.8,
+    444.3
+   ],
+   "section_end": 4846
+  },
+  {
+   "heading": "Limitations and future work",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 164,
+   "doc_offset": 4846,
+   "heading_end": 4873,
+   "bbox": [
+    166.9,
+    486.6,
+    334.3,
+    500.5
+   ],
+   "section_end": 6328
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 6328,
+   "heading_end": 6338,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 7380
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2996,
+   "text": "GECo: A collection of solvers for the self-gravitating\nVlasov equations\nEllery Ames 1* and Anders Logg 2*\n\n1 Flax and Teal 2 Chalmers University of Technology * These authors contributed equally.\n\nSummary\n\nGothenburgh Einstein solver Collection (GECo) is a collection of solvers for stationary selfgravitating collisionless kinetic (Vlasov) matter. The gravitational interaction may be taken\nto be either Newtonian or general relativistic. GECo is focused on the solutions which are\naxisymmetric, meaning that the gravitational and matter fields have a rotational symmetry.\nIn this setting stationary solutions may be generated with the choice of a particular ansatz\nfunction for the Vlasov distribution function. GECo allows users to easily introduce new ansatz\nfunctions and explore the properties of the resulting stationary solutions.\n\nStatement of need\nIn understanding a physical model one usually starts with a simplified setting, such as by\nimposing symmetry assumptions. In the case of self-gravitating kinetic matter, stationary\nsolutions in the spherically symmetric setting are well understood (Andréasson, 2011; Binney\n& Tremaine, 2008). However, many of the physical systems of interest such as accretion\ndisks, galaxies, galaxy clusters and so on, require models beyond spherical symmetry. When\ngoing beyond spherical symmetry, the coupled and nonlinear PDE systems in high dimensions\n- such as the self-gravitating Vlasov equations - are difficult to investigate analytically, and\nnumerical approaches are essential to understand behavior of solutions and to answer questions\nof physical and mathematical interest. The GECo code started with the desire to understand\nproperties of stationary and axisymmetric solutions of the Einstein-Vlasov system.\n\nMethod and implementation\nTo construct stationary solutions, the code relies on a reduction method in which the distribution\nfunction for the matter is assumed to depend on the position and momentum phase-space\ncoordinates solely through conserved quantities, such as the particle energy and angular\nmomentum about the axis of symmetry. With this ansatz the Einstein-Vlasov or Vlasov-Poisson\nsystem (depending on the gravitational model used) forms a semi-linear integro-differential\nsystem of equations. In GECo, the form of the ansatz is called a MaterialModel and several\ndifferent choices are implemented as subclasses of the FEniCS/DOLFIN Expression class. The\nsemi-linear integro-differential system is solved via a mass-preserving fixed point scheme using\nAnderson acceleration (Walker & Ni, 2011). At each step of the fixed point method, the\nlinear system of equations is solved using finite elements implemented with the FEniCS toolkit\n(Logg et al., 2012). The computational domain is taken to be the half-meridional plane\n{(𝑟, 𝑧) ∶ 𝑟 > 0, 𝑧 > 0} in cylindrical coordinates, with a semi-circular outer boundary; see\nFigure 1. Details of the mathematical formulation and implementation can be found in (Ames\net al., 2016)",
+   "margin_text": "DOI: 10.21105/joss.05979\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Dan Foreman-Mackey\nReviewers:\n• @michellegurevich\n• @pmocz\n\nSubmitted: 20 September 2023\nPublished: 11 December 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2998,
+   "char_end": 4516,
+   "text": "Functionality\nThe entrypoint for GECo is a run script written in Python. In this file, the user selects the solver\nclass (EinsteinVlasovSolver or VlasovPoisson) that specifies the model for the gravitational\ninteraction, a MaterialModel to specify the particular form of the reduction ansatz, and several\nparameters related to the model and discretization. Calling the solve method within the script\ninvokes the solver to construct a stationary solution via the fixed point scheme mentioned\nabove, which runs until convergence within a specified tolerance. Gravitational fields and\nmatter quantities are saved in XMDF and XML format that can be consumed by visualization\nsoftware like Paraview and VisIT, as well as postprocessing scripts. Multi-component solutions\nmay be constructed from multiple MaterialModels by combining models in a weighted sum.\nGECo includes several postprocessing routines that:\n• generate additional scalar data not computed during the fixed point iteration;\n• represent the matter density as well as an ergoregion (if present) in ℝ2 (i.e. reflected\nabout the reflection plane and symmetry axis), as shown in Figure 2;\n• represent the matter density as well as an ergoregion (if present) as a volume in ℝ3,\nfacilitating visualization of contours, as shown in Figure 3;\n• represent the density as a three-dimensional point cloud, as shown in Figure 4;\n• compute the Kretschmann curvature scalar.\n\nFigure 1: Computed spatial density of torus solution on the quarter plane computational domain.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4518,
+   "char_end": 4680,
+   "text": "Figure 2: Computed spatial density of torus solution extended to 𝑥𝑦-plane.\n\nFigure 3: Computed spatial density of torus solution visualized as iso surfaces in 3D.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4682,
+   "char_end": 6326,
+   "text": "Figure 4: Computed spatial density of torus solution visualized as a point cloud.\n\nDocumentation\nThe documentation for GECo is published on the GECo GitHub pages.\n\nLimitations and future work\nWe briefly list a few directions of interest for future work.\n• GECo currently uses a uniform mesh. However, in axisymmetry (unlike spherical symmetry) the solution is not uniquely defined outside the support of the matter, and\nasymptotically flat boundary conditions must be applied sufficiently far from the matter.\nAn adaptive mesh refinement algorithm was developed and used in (Ames et al., 2019)\nto investigate properties of extreme rotating toroidal solutions. It remains however to\nintegrate such an adaptive mesh refinement scheme into the core of GECo.\n• Currently the particles only interact via the gravitational field generated by the particle\ndistribution. An exciting area at the frontier of astrophysics currently is the study of\naccretion disks, where both central black holes and electromagnetic fields play important\nroles. To lay groundwork for this area in fundamental relativity, it is thus highly desirable\nto extend GECo to the Einstein-Vlasov-Maxwell system and allow the inclusion of central\nblack holes.\n• While multi-species solutions can be generated in which the different species follow\ndifferent distribution ansatzes, the particle properties are otherwise taken to be the same.\nAstrophysical systems however often consist of particle-like entities with very different\nproperties (such as stars and dust). We thus propose to allow different particle species\nto have different particle properties such as mass and charge.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6328,
+   "char_end": 7380,
+   "text": "References\n\nAmes, E., Andréasson, H., & Logg, A. (2016). On axisymmetric and stationary solutions\nof the self-gravitating Vlasov system. Class. Quantum Grav., 33(15), 155008. https:\n//doi.org/10.1088/0264-9381/33/15/155008\nAmes, E., Andréasson, H., & Logg, A. (2019). Cosmic string and black hole limits of\ntoroidal Vlasov bodies in general relativity. Physical Review D, 99(2), 024012. https:\n//doi.org/10.1103/PhysRevD.77.124044\nAndréasson, H. (2011). The Einstein-Vlasov System/Kinetic Theory. Living Reviews in\nRelativity, 14. https://doi.org/10.12942/lrr-2011-4\nBinney, J., & Tremaine, S. (2008). Galactic Dynamics: Second Edition. Princeton University\nPress. ISBN: 0691130264\nLogg, A., Mardal, K.-A., & Wells, G. (Eds.). (2012). Automated Solution of Differential\nEquations by the Finite Element Method (Vol. 84). Springer Berlin Heidelberg. https:\n//doi.org/10.1007/978-3-642-23099-8\nWalker, H. F., & Ni, P. (2011). Anderson acceleration for fixed-point iterations. SIAM Journal\nof Numerical Analysis, 49, 1715. https://doi.org/10.1137/10078356X",
+   "margin_text": ""
+  }
+ ]
+}

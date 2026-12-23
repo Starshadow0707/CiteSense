@@ -1,0 +1,145 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P426",
+ "doi": "10.21105/jose.00179",
+ "title": "ParFlow Sand Tank: A tool for groundwater exploration",
+ "pdf_file": "data/pdfs/D08/10.21105.jose.00179.pdf",
+ "pdf_sha256": "54eded5540513a8ecd647324797d60473d6dcae4fb776e70ba49b34af7766bd7",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 451,
+   "doc_offset": 451,
+   "heading_end": 458,
+   "bbox": [
+    166.9,
+    288.0,
+    228.2,
+    302.4
+   ],
+   "section_end": 2740
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2740,
+   "doc_offset": 2740,
+   "heading_end": 2757,
+   "bbox": [
+    166.9,
+    688.1,
+    293.0,
+    702.5
+   ],
+   "section_end": 3321
+  },
+  {
+   "heading": "Uses and Functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 366,
+   "doc_offset": 3321,
+   "heading_end": 3343,
+   "bbox": [
+    166.9,
+    184.4,
+    315.7,
+    198.7
+   ],
+   "section_end": 4543
+  },
+  {
+   "heading": "Resources and Documentation:",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1588,
+   "doc_offset": 4543,
+   "heading_end": 4571,
+   "bbox": [
+    166.9,
+    670.9,
+    371.9,
+    685.2
+   ],
+   "section_end": 5105
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 388,
+   "doc_offset": 5105,
+   "heading_end": 5121,
+   "bbox": [
+    166.9,
+    192.3,
+    291.7,
+    206.7
+   ],
+   "section_end": 5473
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 756,
+   "doc_offset": 5473,
+   "heading_end": 5483,
+   "bbox": [
+    166.9,
+    308.5,
+    237.6,
+    322.8
+   ],
+   "section_end": 7230
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2953,
+   "text": "ParFlow Sand Tank: A tool for groundwater exploration\nLaura E. Condon∗1, Abram Farley1, Sebastien Jourdain5, Patrick\nO’leary5, Patrick Avery5, Lisa Gallagher3, 4, Calla Chennault2, and\nReed M. Maxwell2, 3, 4\n\n1 University of Arizona, Department of Hydrology and Atmospheric Sciences 2 Princeton University,\nDepartment of Civil and Environmental Engineering 3 Princeton Environmental Institute 4\nIntegrated Groundwater Modeling Center 5 Kitware, Inc.\n\nSummary\n\nThe ParFlow Sand Tank model is an open source application designed to allow users\nto interactively simulate and visualize groundwater movement through the subsurface.\nThe app is designed for both research and education; teaching hydrogeology concepts\nand making it easy explore and run sophisticated groundwater simulations. Our goal\nis to support increased accessibility and usability of research grade hydrology tools for\nresearch and teaching.\nThe Sand Tank application simulates groundwater and surface water fluxes as well as\ncontaminant transport in real time using the integrated physical hydrology model ParFlow\n(Kollet & Maxwell, 2006; Maxwell & Miller, 2005; Osei-Kuffuor et al., 2014) and the\nparticle tracking code EcoSlim (Maxwell et al., 2019). ParFlow is a numerical hydrology\nmodel that simulates spatially distributed groundwater and surface water flow. It is a well\nestablished research tool with more than 90 publications documenting its development use\nto advance our understanding of groundwater dynamics and groundwater surface water\ninteractions from the hillslope to the continental scale e.g. (Condon et al., 2020; Condon &\nMaxwell, 2019; Maxwell & Condon, 2016). It is designed for efficient parallel computation\nand has been run on many platforms spanning from laptops to supercomputers. However,\none of the challenges of ParFlow is that it requires significant training and hydrologic\nexpertise to develop simulations.\nThe Sand Tank application makes this model accessible to anyone for education and exploration. Our application uses ParFlow for its simulation backend and ParaView for\nthe data loading and processing. The communication infrastructure relies on the ParaViewWeb framework. We use model templates deployed in Docker images to setup the\nSand Tank framework. Users can build the application locally or interact with it through\nour web deployment. When interacting with a template users can interactively change\nmodel parameters like subsurface processes or pump/inject water into the subsurface and\nwatch the system respond to their changes in real time as the simulation runs. Additionally, our template setup will allow more advanced users to build custom templates of\nincreasing complexity for both research and educational purposes.\n\nStatement of Need\n\nThe traditional method for demonstrating groundwater flow in the classroom is with a\nphysical sand tank model. These physical models are excellent teaching tools; however,\n\n∗Corresponding Author",
+   "margin_text": "DOI: 10.21105/jose.00179\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 24 July 2020\nPublished: 23 March 2023\nLicense\nAuthors of papers retain copyright and release the work under\na Creative Commons Attribution\n4.0 International License (CC BY\n4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2955,
+   "char_end": 4715,
+   "text": "they are expensive and require some training to operate. As a result, their application\nis limited. The virtual Sand Tank we have developed makes this teaching tool broadly\naccessible to anyone with internet access. Furthermore, the lesson plans and help that we\ninclude make it easy for teachers without a background in hydrology to pick this up with\nno training.\n\nUses and Functionality\n\nThe Sand Tank is designed for real time exploration of groundwater flow. We have a web\napplication which facilitates easy use by students and teachers, but the framework is also\nvery flexible and can accommodate much more complex templates that can be customized\nby users for research.\nThe default Sand Tank template shown in Figure 1, simulates a cross section of the\nsubsurface that includes multiple subsurface units with different physical properties that\ncan be adjusted by the users. It also includes a series of groundwater wells that can be\nused to pump or inject water into the subsurface. Injected water is traced through the\nsystem using particle tracking so the user can visualize flow paths.\n\nFigure 1: View of the ParFlow Sandtank, with labeled elements showing interactive features.\n\nIn addition to the web application, the Sand Tank may be deployed locally. Instructions\nfor building and running locally are included in the repo. The default template is the\nSand Tank model shown in Figure 1; however this template can be easily adjusted for\nadditional research or educational purposes. Additional templates can be used by simply\nappending the template name to the sand tank call.\n\nResources and Documentation:\n\nFull documentation of the application can be found Here.\n\n• Users can access a live version of web application directly without any setup here",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4717,
+   "char_end": 7230,
+   "text": "• For users of the web application we have a User Manual which details the main\nparts of the web application and the options available to the user. As well as lesson\nPlans and instructional videos for classroom activities.\n\n• For more advanced users and developers we have instructions for building and running the application locally as well as instructions for building new templates.\n\nAcknowledgements\n\nThis material is based upon work supported by the Department of Energy under Award\nNumber(s) DE-SC0019609 - Cloud/Web-based Advanced Modeling and Simulation\nTurnkey High-Performance Computing Environment for Surface and Subsurface Science\nand the US National Science Foundation Office of Advanced Cyberinfrastructure under\nAward number OAC-1835855.\n\nReferences\n\nCondon, L. E., Atchley, A. L., & Maxwell, R. M. (2020). Evapotranspiration depletes\ngroundwater under warming over the contiguous united states [Journal Article]. Nature Communications, 11(1), 873. https://doi.org/10.1038/s41467-020-14688-0\nCondon, L. E., & Maxwell, R. M. (2019). Simulating the sensitivity of evapotranspiration and streamflow to large-scale groundwater depletion [Journal Article]. Science\nAdvances, 5(6), eaav4574. https://doi.org/10.1126/sciadv.aav4574\nKollet, S. J., & Maxwell, R. M. (2006). Integrated surface‐groundwater flow modeling:\nA free‐surface overland flow boundary condition in a parallel groundwater flow model\n[Journal Article]. Advances in Water Resources, 29(7), 945-958. https://doi.org/10.\n1016/j.advwatres.2005.08.006\nMaxwell, R. M., & Condon, L. E. (2016). Connections between groundwater flow and\ntranspiration partitioning [Journal Article]. Science, 353(6297), 377-380. https://doi.\norg/DOI:%2010.1126/science.aaf7891\nMaxwell, R. M., Condon, L. E., Danesh-Yazdi, M., & Bearup, L. A. (2019). Exploring\nsource water mixing and transient residence time distributions of outflow and evapotranspiration with an integrated hydrologic model and lagrangian particle tracking\napproach [Journal Article]. Ecohydrology, 12(1), e2042. https://doi.org/10.1002/eco.\n2042\nMaxwell, R. M., & Miller, N. L. (2005). Development of a coupled land surface and\ngroundwater model [Journal Article]. Joural of Hydrometerology, 6(3), 233-247. https:\n//doi.org/10.1175/JHM422.1\nOsei-Kuffuor, D., Maxwell, R. M., & Woodward, C. S. (2014). Improved numerical solvers\nfor implicit coupling of subsurface and overland flow [Journal Article]. Advances in\nWater Resources, 74, 185-195. https://doi.org/10.1016/j.advwatres.2014.09.006",
+   "margin_text": ""
+  }
+ ]
+}

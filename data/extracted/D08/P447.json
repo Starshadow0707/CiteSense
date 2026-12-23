@@ -1,0 +1,215 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P447",
+ "doi": "10.21105/joss.02281",
+ "title": "ExoTiC-ISM: A Python package for marginalised exoplanet transit parameters across a grid of systematic instrument models",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.02281.pdf",
+ "pdf_sha256": "8ad451cb16b12295446c4495e2a212f9edaea7483efc6788429e28ee463adcb3",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Science background",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 457,
+   "doc_offset": 457,
+   "heading_end": 475,
+   "bbox": [
+    166.9,
+    313.6,
+    296.8,
+    327.9
+   ],
+   "section_end": 477
+  },
+  {
+   "heading": "Transit spectroscopy of exoplanets",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 477,
+   "doc_offset": 477,
+   "heading_end": 511,
+   "bbox": [
+    166.9,
+    347.5,
+    355.8,
+    359.5
+   ],
+   "section_end": 2344
+  },
+  {
+   "heading": "Calibration of instrument systematics with marginalisation",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 2344,
+   "doc_offset": 2344,
+   "heading_end": 2402,
+   "bbox": [
+    166.9,
+    650.9,
+    485.1,
+    662.8
+   ],
+   "section_end": 4275
+  },
+  {
+   "heading": "The ExoTiC-ISM package",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1220,
+   "doc_offset": 4275,
+   "heading_end": 4297,
+   "bbox": [
+    166.9,
+    309.9,
+    331.6,
+    324.6
+   ],
+   "section_end": 4299
+  },
+  {
+   "heading": "Functionality",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1244,
+   "doc_offset": 4299,
+   "heading_end": 4312,
+   "bbox": [
+    166.9,
+    343.8,
+    237.1,
+    355.8
+   ],
+   "section_end": 7305
+  },
+  {
+   "heading": "Dependencies and usage",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 250,
+   "doc_offset": 7305,
+   "heading_end": 7327,
+   "bbox": [
+    166.9,
+    157.3,
+    301.1,
+    169.3
+   ],
+   "section_end": 8591
+  },
+  {
+   "heading": "Outlook",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1536,
+   "doc_offset": 8591,
+   "heading_end": 8598,
+   "bbox": [
+    166.9,
+    388.9,
+    210.8,
+    400.9
+   ],
+   "section_end": 9085
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2030,
+   "doc_offset": 9085,
+   "heading_end": 9101,
+   "bbox": [
+    166.9,
+    510.1,
+    291.7,
+    524.4
+   ],
+   "section_end": 9693
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2638,
+   "doc_offset": 9693,
+   "heading_end": 9703,
+   "bbox": [
+    166.9,
+    650.0,
+    237.6,
+    664.4
+   ],
+   "section_end": 14740
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3053,
+   "text": "ExoTiC-ISM: A Python package for marginalised\nexoplanet transit parameters across a grid of systematic\ninstrument models\n\nIva Laginja1, 2, 3 and Hannah R. Wakeford4\n\n1 Space Telescope Science Institute, Baltimore, USA 2 DOTA, ONERA, Université Paris Saclay,\nF-92322 Châtillon, France 3 Aix Marseille Université, CNRS, CNES, LAM, Marseille, France 4\nSchool of Physics, University of Bristol, HH Wills Physics Laboratory, Tyndall Avenue, Bristol BS8\n1TL, UK\n\nScience background\n\nTransit spectroscopy of exoplanets\n\nThere have been a slew of planet detections outside our own solar system over the past two\ndecades and several characterisation methods can be used to determine their chemical compositions. One of them is transit spectroscopy. With this technique, astronomers measure\nthe star light passing through an exoplanet’s atmosphere while it is transiting in front of\nits host star. Imprinted on this light are the absorption signatures of different materials -\natoms and molecules in the gas phase, or solid or liquid aerosols - in the transiting planet’s\natmosphere. Using a spectrograph the flux is recorded as a function of wavelength, allowing scientists to construct absorption/transmission spectra, with the goal of identifying the\nchemical composition of the atmosphere.\nThere are many different chemical components that transit spectroscopy can reveal in an\nexoplanet, but a majority of the exoplanets studied via transmission spectroscopy are on\nclose-in orbits around their stars lasting only several days, most of them giant Jupiter- or\nNeptune-sized worlds. For these giant, close-in exoplanets, the most dominant source of\nabsorption will be from water vapour, which is expected to be well-mixed throughout their\natmosphere. H 2 O has strong absorption in the near-infrared (IR) with broad peaks at 0.9, 1.4,\n1.9, and 2.7 µm. However, these absorption features cannot be measured from the ground\nas the Earth’s atmosphere, filled with water vapour, gets in the way. To measure H 2 O in the\natmospheres of exoplanets, astronomers use the Hubble Space Telescope’s Wide Field Camera\n3 (HST WFC3) infrared capabilities to detect the absorption signatures of H 2 O at 0.9 µm\nwith the G102 grism, and at 1.4 µm with the G141 grism (e.g. Kreidberg et al., 2015; Sing\net al., 2016; Spake et al., 2018; Wakeford et al., 2018, 2017).\n\nCalibration of instrument systematics with marginalisation\n\nWhile all telescopes aim at recording the light of distant worlds as accurately as possible,\nevery instrument will have its own signature that it superimposes on the collected signal.\nThese effects that contaminate our data are called “instrument systematics” and need to be\ncalibrated out before an observation can be interpreted truthfully. All the different systematics\nthat influence the result recorded by an instrument are combined into a systematic instrument\nmodel to be used during the calibration. These models are not always obvious and different\nauthors often suggest differing systematic instrument models being applied to data from the",
+   "margin_text": "DOI: 10.21105/joss.02281\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Juanjo Bazán\nReviewers:\n• @hayesla\n• @mattpitkin\n\nSubmitted: 22 May 2020\nPublished: 05 July 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3055,
+   "char_end": 7053,
+   "text": "same instrument, often favouring models that work particularly well for any given data set.\nThis makes it hard to compare data sets to each other, yielding moderately different results\nfor the parameters of a transiting planet when a different systematic model was applied to the\ndata.\nThe solution that was applied to WFC3 data in Wakeford, Sing, Evans, Deming, & Mandell\n(2016) performs a marginalisation across a grid of systematic models that take different\ncorrections across an exoplanet transit data set into account. Following the method proposed\nby Gibson (2014), a Levenberg-Marquardt least-squares minimisation is performed across\nall systematic models, which yields a set of fitted transit parameters for each systematic\nmodel. We then use the resulting Akaike Information Criterion (AIC) to calculate each model’s\nevidence (marginal likelihood) and normalised weight. These weights are then used to calculate\nthe marginalised fit parameters, leading to results that will not depend as heavily on the\nindividual choice of systematic model. Finally, performing this for each lightcurve constructed\nat each wavelength from the measured spectrum results in the measured transmission spectrum\nof the exoplanet.\n\nThe ExoTiC-ISM package\n\nFunctionality\n\nExoTiC-ISM (Exoplanet Timeseries Characterisation - Instrument Systematic Marginalisation)\nis an open-source Python package that computes the transit depth from a timeseries lightcurve,\nwhile sampling a grid of pseudo-stochastic models to account for instrument based systematics\nthat may impact the measurement, following the method proposed by Gibson (2014) and\nimplemented by Wakeford et al. (2016). While there are a number of Python solutions\nto create and fit transiting planet light curves, ExoTiC-ISM is a lightcurve fitting tool that\nfocuses particularly on the statistical method of marginalisation. It allows for a transparent\nmethod of data analysis of systematics impacting a measurement. While other methods,\nsuch as Gaussian processes (GP), can account for the likelyhood of systematics impacting\nyour measurement, these methods can typically not easily determine which systematics are\nthe most important, and which combination of systematics is specifically affecting your data\nset. ExoTiC-ISM allows you to evaluate a grid of instrument systematic models to obtain the\nneeded information on the dominant systematics enabling you to design the next observation to\nbe more efficient and precise. As the authors of the original method paper state (Wakeford et\nal., 2016): “The use of marginalisation allows for transparent interpretation and understanding\nof the instrument and the impact of each systematic [model] evaluated statistically for each\ndata set, expanding the ability to make true and comprehensive comparisons between exoplanet\natmospheres.”\nThe currently implemented instrument systematic grid is composed of a series of 49 polynomial functions that are specifically designed to account for systematics associated with the\ndetectors on HST WFC3 (Wakeford et al., 2016). However, this can be adapted to other instruments. The package performs the Levenberg-Marquardt least-squares minimisation across\nall models with the sherpa package (Burke et al., 2019; Doe et al., 2007; Freeman, Doe,\n& Siemiginowska, 2001) for modeling and fitting data, and then calculates the AIC and normalised weight to marginalise over the fit parameters (e.g. transit depth rl, inclination i, a/R∗,\ncenter of transit time) using each systematic model. This method is different from evaluating\neach systematic model independently and selecting the “best” one purely by minimising the\nscatter of its residuals as that would not include a penalisation for increased model complexity\nnor information from similarly likely systematic corrections.\nThe original code was written in IDL, which was used to publish marginalised transit parameters\nfor five different exoplanets (Wakeford et al., 2016) observed in the IR with the G141 grism on",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7055,
+   "char_end": 10136,
+   "text": "HST’s WFC3. The ExoTiC-ISM package described in this paper implements a marginalisation\nfor that same grism and extends its functionality to the G102 grism, which uses the same grid\nof systematic models (see results by Wakeford et al., 2017, 2018).\n\nDependencies and usage\n\nExoTiC-ISM is written in Python with support for Python 3.6 and 3.7 on MacOS and Linux.\nIt makes use of the packages numpy (Oliphant, 2006; van der Walt, Colbert, & Varoquaux,\n2011), astropy (Astropy Collaboration et al., 2013; Price-Whelan et al., 2018), pandas\n(McKinney, 2010; Reback et al., 2019), matplotlib (Caswell et al., 2019; Hunter, 2007),\nsherpa (Burke et al., 2019; Doe et al., 2007; Freeman et al., 2001), as well as some custom\nfunctions, like an implementation of the transit function by Mandel & Agol (2002). It applies\na 4-parameter limb darkening law as outlined in Claret (2000) and Sing (2010), using either\nthe 1D Kurucz stellar models or the 3D stellar atmosphere models by Magic, Chiavassa, Collet,\n& Asplund (2015).\nThe required inputs for the analysis are two text files that contain the uncorrected lightcurve\nof the observed object, and a wavelength array. Input parameters are rendered from a confi\ng.ini file and we provide an environment.yml file to build a conda environment to run the\npackage in. Development in Python and hosting the repository on GitHub will facilitate the\nusage of the package by researchers, as well as further functional development; an introductory\ntutorial is provided in the form of a Jupyter Notebook.\n\nOutlook\n\nWhile its current capabilities are limited to WFC3 data taken with the G141 and G102 grism,\nthe package’s functionality will be extended to the UVIS G280 grism (Wakeford et al., 2020)\nand the G430L and G750L gratings of the Space Telescope Imaging Spectrograph (STIS) on\nHST. This will lay the groundwork for the envisioned future extension to implement systematic\ngrids for select instruments on the James Webb Space Telescope (JWST) and obtain robust\ntransit spectra for JWST data.\n\nAcknowledgements\n\nThe authors would like to acknowledge Matthew Hill who translated the first part of the IDL\nversion of this code to Python. We also acknowledge contributions by Tom J. Wilson to\nthe statistical testing of the code. We also thank the Sherpa team for their fast and detailed\nresponses to questions we had during the implementation of their package. This work is based\non observations made with the NASA/ESA Hubble Space Telescope, HST-GO-14918, that\nwere obtained at the Space Telescope Science Institute, which is operated by the Association\nof Universities for Research in Astronomy, Inc.\n\nReferences\n\nAstropy Collaboration, Robitaille, T. P., Tollerud, E. J., Greenfield, P., Droettboom, M., Bray,\nE., Aldcroft, T., et al. (2013). Astropy: A community Python package for astronomy.\nAstronomy and Astrophysics, 558, A33. doi:10.1051/0004-6361/201322068\nBurke, D., Laurino, O., Nguyen, D. T., Budynkiewicz, J., Aldcroft, T., Siemiginowska, A.,\nDeil, C., et al. (2019). Sherpa/sherpa: Sherpa 4.11.0. Zenodo. doi:10.5281/zenodo.\n2573885",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10138,
+   "char_end": 13544,
+   "text": "Caswell, T. A., Droettboom, M., Hunter, J., Firing, E., Lee, A., Klymak, J., Stansby, D., et\nal. (2019). Matplotlib/matplotlib v3.1.0. doi:10.5281/zenodo.2893252\nClaret, A. (2000). A new non-linear limb-darkening law for LTE stellar atmosphere models.\nCalculations for -5.0 ≤ log[M/H] ≤ +1, 2000 K ≤ T eff ≤ 50000 K at several surface\ngravities. Astronomy and Astrophysics, 363, 1081-1190.\nDoe, S., Nguyen, D., Stawarz, C., Refsdal, B., Siemiginowska, A., Burke, D., Evans, I., et\nal. (2007). Developing Sherpa with Python. In R. A. Shaw, F. Hill, & D. J. Bell (Eds.),\nAstronomical Data Analysis Software and Systems XVI, Astronomical Society of the Pacific\nConference Series (Vol. 376, p. 543).\nFreeman, P., Doe, S., & Siemiginowska, A. (2001). Sherpa: a mission-independent data\nanalysis application. In J.-L. Starck & F. D. Murtagh (Eds.), Astronomical Data Analysis,\nSociety of Photo-Optical Instrumentation Engineers (SPIE) Conference Series (Vol. 4477,\npp. 76-87). doi:10.1117/12.447161\nGibson, N. P. (2014). Reliable inference of exoplanet light-curve parameters using deterministic and stochastic systematics models. Monthly Notices of the Royal Astronomical\nSociety, 445(4), 3401-3414. doi:10.1093/mnras/stu1975\nHunter, J. D. (2007). Matplotlib: A 2D Graphics Environment. Computing in Science and\nEngineering, 9(3), 90-95. doi:10.1109/MCSE.2007.55\nKreidberg, L., Line, M. R., Bean, J. L., Stevenson, K. B., Désert, J.-M., Madhusudhan, N.,\nFortney, J. J., et al. (2015). A Detection of Water in the Transmission Spectrum of the\nHot Jupiter WASP-12b and Implications for Its Atmospheric Composition. Astrophysical\nJournal, 814(1), 66. doi:10.1088/0004-637X/814/1/66\nMagic, Z., Chiavassa, A., Collet, R., & Asplund, M. (2015). The Stagger-grid: A grid of 3D\nstellar atmosphere models. IV. Limb darkening coefficients. Astronomy and Astrophysics,\n573, A90. doi:10.1051/0004-6361/201423804\nMandel, K., & Agol, E. (2002). Analytic Light Curves for Planetary Transit Searches. Astrophysical Journal Letters, 580(2), L171-L175. doi:10.1086/345520\nMcKinney. (2010). Data Structures for Statistical Computing in Python. In Stéfan van der\nWalt & Jarrod Millman (Eds.), Proceedings of the 9th Python in Science Conference (pp.\n56-61). doi:10.25080/Majora-92bf1922-00a\nOliphant, T. E. (2006). A guide to NumPy (Vol. 1). Trelgol Publishing USA.\nPrice-Whelan, A. M., Sipőcz, B. M., Günther, H. M., Lim, P. L., Crawford, S. M., Conseil,\nS., Shupe, D. L., et al. (2018). The Astropy Project: Building an Open-science Project\nand Status of the v2.0 Core Package. Astronomical Journal, 156, 123. doi:10.3847/\n1538-3881/aabc4f\nReback, J., McKinney, W., jbrockmendel, Bossche, J. V. den, Augspurger, T., Cloud, P.,\ngfyoung, et al. (2019). Pandas-dev/pandas: Pandas 0.24.2. Zenodo. doi:10.5281/\nzenodo.3509134\nSing, D. K. (2010). Stellar limb-darkening coefficients for CoRot and Kepler. Astronomy and\nAstrophysics, 510, A21. doi:10.1051/0004-6361/200913675\nSing, D. K., Fortney, J. J., Nikolov, N., Wakeford, H. R., Kataria, T., Evans, T. M., Aigrain,\nS., et al. (2016). A continuum from clear to cloudy hot-Jupiter exoplanets without\nprimordial water depletion. Nature, 529(7584), 59-62. doi:10.1038/nature16068\nSpake, J. J., Sing, D. K., Evans, T. M., Oklopčić, A., Bourrier, V., Kreidberg, L., et al.\n(2018). Helium in the eroding atmosphere of an exoplanet. Nature, 557(7703), 68-70.\ndoi:10.1038/s41586-018-0067-5",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13546,
+   "char_end": 14740,
+   "text": "van der Walt, S., Colbert, S. C., & Varoquaux, G. (2011). The NumPy Array: A Structure for\nEfficient Numerical Computation. Computing in Science and Engineering, 13(2), 22-30.\ndoi:10.1109/MCSE.2011.37\nWakeford, H. R., Sing, D. K., Deming, D., Lewis, N. K., Goyal, J., Wilson, T. J., Barstow, J.,\net al. (2018). The Complete Transmission Spectrum of WASP-39b with a Precise Water\nConstraint. Astronomical Journal, 155(1), 29. doi:10.3847/1538-3881/aa9e4e\nWakeford, H. R., Sing, D. K., Evans, T., Deming, D., & Mandell, A. (2016). Marginalizing Instrument Systematics in HST WFC3 Transit Light Curves. Astrophysical Journal,\n819(1), 10. doi:10.3847/0004-637X/819/1/10\nWakeford, H. R., Sing, D. K., Kataria, T., Deming, D., Nikolov, N., Lopez, E. D., Tremblin,\nP., et al. (2017). HAT-P-26b: A Neptune-mass exoplanet with a well-constrained heavy\nelement abundance. Science, 356(6338), 628-631. doi:10.1126/science.aah4668\nWakeford, H. R., Sing, D. K., Stevenson, K. B., Lewis, N. K., Pirzkal, N., Wilson, T. J.,\nGoyal, J., et al. (2020). Into the UV: A Precise Transmission Spectrum of HAT-P-41b\nUsing Hubble’s WFC3/UVIS G280 Grism. Astronomical Journal, 159(5), 204. doi:10.\n3847/1538-3881/ab7b78",
+   "margin_text": ""
+  }
+ ]
+}

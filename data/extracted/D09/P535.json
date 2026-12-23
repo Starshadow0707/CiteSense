@@ -1,0 +1,264 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P535",
+ "doi": "10.21105/joss.08106",
+ "title": "fastatomstruct: A High-Performance Library for Structural and Dynamical Analysis of Atomic Systems",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.08106.pdf",
+ "pdf_sha256": "63d1efd07cbaa438aac7a47125fd3822586990fd8032c019490faca3d8d92c68",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 8,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 275,
+   "doc_offset": 275,
+   "heading_end": 282,
+   "bbox": [
+    166.9,
+    271.5,
+    223.2,
+    285.4
+   ],
+   "section_end": 1438
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1438,
+   "doc_offset": 1438,
+   "heading_end": 1455,
+   "bbox": [
+    166.9,
+    477.2,
+    279.9,
+    491.1
+   ],
+   "section_end": 5581
+  },
+  {
+   "heading": "Features and background",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5581,
+   "heading_end": 5604,
+   "bbox": [
+    166.9,
+    102.0,
+    318.7,
+    115.9
+   ],
+   "section_end": 9749
+  },
+  {
+   "heading": "Literature",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 1326,
+   "doc_offset": 9749,
+   "heading_end": 9759,
+   "bbox": [
+    461.5,
+    286.6,
+    502.6,
+    296.3
+   ],
+   "section_end": 9791
+  },
+  {
+   "heading": "Structural Quantities",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 1368,
+   "doc_offset": 9791,
+   "heading_end": 9812,
+   "bbox": [
+    166.9,
+    327.6,
+    255.1,
+    337.3
+   ],
+   "section_end": 10900
+  },
+  {
+   "heading": "Literature",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 10900,
+   "heading_end": 10910,
+   "bbox": [
+    461.5,
+    102.8,
+    502.6,
+    112.5
+   ],
+   "section_end": 10942
+  },
+  {
+   "heading": "Dynamical Quantities",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 42,
+   "doc_offset": 10942,
+   "heading_end": 10962,
+   "bbox": [
+    166.9,
+    143.8,
+    257.2,
+    153.5
+   ],
+   "section_end": 14524
+  },
+  {
+   "heading": "Applications in Research",
+   "number": "",
+   "level": 1,
+   "page": 7,
+   "page_offset": 0,
+   "doc_offset": 14524,
+   "heading_end": 14548,
+   "bbox": [
+    166.9,
+    102.0,
+    314.8,
+    115.9
+   ],
+   "section_end": 15169
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 7,
+   "page_offset": 645,
+   "doc_offset": 15169,
+   "heading_end": 15184,
+   "bbox": [
+    166.9,
+    230.0,
+    274.6,
+    243.9
+   ],
+   "section_end": 15743
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 7,
+   "page_offset": 1219,
+   "doc_offset": 15743,
+   "heading_end": 15753,
+   "bbox": [
+    166.9,
+    358.4,
+    231.8,
+    372.3
+   ],
+   "section_end": 19785
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3373,
+   "text": "fastatomstruct: A High-Performance Library for\nStructural and Dynamical Analysis of Atomic Systems\nNils Holle 1, Sebastian Walfort 1, Riccardo Mazzarello 2, and Martin\nSalinga 1\n\n1 University of Münster, Institute of Materials Physics, Germany\n2 Sapienza Università di Roma\n\nSummary\nfastatomstruct is a Python library, implemented primarily in Rust, designed to efficiently\ncalculate a wide range of atomic structural and dynamical parameters. Using thread-based\nparallelization via Rust’s rayon crate, the package provides fast and scalable performance for\nanalyzing atomic configurations. In particular, many functions in this library are targeted at the\nstructural and dynamical analysis of large liquid, supercooled-liquid, and amorphous systems.\nIts primary audience includes researchers in computational materials physics, materials science,\nand chemistry, though it is also broadly applicable to any field requiring detailed structural\nanalysis of atomic systems.\nThe library provides a comprehensive suite of tools for analyzing atomic configurations,\nsupporting the calculation of radial distribution functions, static structure factors, bondorientational parameters, and vibrational density of states, among others. By leveraging MPIbased parallelization (mpi4py) alongside Rust’s rayon crate for thread-based parallelization,\nfastatomstruct achieves high efficiency, making it particularly useful for large-scale simulations.\n\nStatement of need\nUnderstanding atomic structure and dynamics is fundamental in many scientific disciplines,\nincluding the study of phase transitions, the behavior of supercooled liquids, and the exploration\nof molecular interactions. Answering many questions in these fields requires simulations of\nlarge systems. Today, this is possible with quantum mechanical accuracy using machine-learned\npotentials (Friederich et al., 2021). However, efficiently calculating structural quantities from\nlarge atomic simulations can be computationally expensive. Existing tools often lack support\nfor high-performance parallelization or the ability to integrate seamlessly with Python-based\nanalysis workflows, such as those built around the widely used Atomic Simulation Environment\n(ASE) (Hjorth Larsen et al., 2017).\nfastatomstruct addresses this gap by offering a Rust-backed implementation with efficient\nparallelization techniques that exploit multicore processors and thread-based parallelization.\nThis allows researchers to investigate a wide range of atomic-scale phenomena. In materials\nscience, the library facilitates the study of phase transitions, e.g., crystallization or melting, by\ntracking bond-orientational parameters and radial distribution functions, providing insights into\nhow atomic structures evolve under changing conditions. In condensed matter physics and\nengineering, it enables the characterization of atomic defects, local structural distortions, and\nvibrational properties, aiding in the design of materials with specific desired properties. The\nlibrary is particularly useful in the study of soft matter and supercooled liquids, where non-\nGaussian transport behavior, mean squared displacement, and velocity autocorrelation functions\nhelp uncover the fundamental mechanisms of glassy dynamics. Furthermore, fastatomstruct\nprovides tools for analyzing molecular structure through three-body correlations and other",
+   "margin_text": "DOI: 10.21105/joss.08106\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Christoph Junghans\nReviewers:\n• @tukss\n• @markcmiller86\n\nSubmitted: 24 February 2025\nPublished: 30 June 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3375,
+   "char_end": 5579,
+   "text": "structural parameters that go beyond the traditional two-body quantities like pair radial\ndistribution functions.\nThe library’s scalability makes it particularly suited for analyzing large datasets. For instance,\ncomputing the coordination numbers of a bulk structure containing half a million atoms can\nbe completed in approximately 0.3 seconds on 96 cores (see Figure 2), demonstrating its\nability to handle high-throughput simulations efficiently. Figure 1 shows a comparison of a\nradial distribution function calculation using fastatomstruct and the widely used MDAnalysis\nPython library. The calculations yield equivalent results, but fastatomstruct is approximately\n20 times faster due to its parallelized implementation. In comparison to other commonly used\npackages such as MDAnalysis (Gowers et al., 2016; Michaud-Agrawal et al., 2011), pymatgen\n(Ong et al., 2013), or functions built into ASE, fastatomstruct distinguishes itself through\nits high-performance design and scalability. Its Rust-based core leverages advanced thread\nand MPI parallelization strategies to achieve substantially faster processing of large datasets,\nwhile ensuring memory and thread safety. Easy installation and direct integration with Python\nworkflows and established tools like ASE further streamline its usage, avoiding the complexity\noften encountered with other codes.\n\nFigure 1: Comparison of radial distribution function calculation between fastatomstruct and MDAnalysis\n\nshows a 20× speedup with the parallelized implementation in fastatomstruct. The RDF was calculated\nfor a copper crystal with 108, 000 atoms. Calculations were performed on two Intel Xeon Gold 6140\nprocessors with a total of 36 cores and threads. The speedup is mainly due to the parallelization of\ndistance calculations. Note that we do not observe an ideal 36× speedup as a) the simple distance\ncalculations required for the computation of the radial distribution function do not scale as well as the\ncalculation of more complex quantities like bond order correlation parameters (see Figure 3), b) some\ncalculation time is spent on the non-parallelized creation of the histogram, and c) there is overhead due\nto the dual-processor setup.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5581,
+   "char_end": 8421,
+   "text": "Features and background\nThe fastatomstruct library calculates a variety of structural quantities that provide insights\ninto atomic arrangements. Distances between atoms are calculated using a linear scaling\nmethod (see Figure 2), which also allows for fast calculations of quantities like coordination\nnumbers. Spatial hashing enables efficient neighbor finding and distance calculations with\n𝒪(𝑁) scaling instead of the 𝒪(𝑁2) complexity of naive all-pairs approaches. This algorithm\ndivides the simulation box into a regular grid of cells, where each cell has dimensions larger\nthan the maximum interaction cutoff radius. Each atom’s coordinates are converted into a\ncell index using a hash function based on discretized spatial coordinates-hence the term\n“spatial hashing”. Atoms are assigned to cells based on these hashed coordinates, and neighbor\nsearches only consider atoms within the same cell and its neighboring cells. For large systems,\nthis dramatically reduces the number of pairwise distance calculations required.\n\nFigure 2: Linear scaling of distance calculations in fastatomstruct allows for efficient computation of\nstructural quantities. The distance between atoms is calculated using spatial hashing, which divides the\nsimulation box into cells and only considers atoms within neighboring cells. The calculations have been\nperformed on an AMD EPYC Genoa 9654 processor with 96 cores and threads.\n\nThe implemented structural quantities range from basic coordination analysis to more sophisticated higher-order correlation functions that capture complex geometric motifs. Bondorientational parameters (Steinhardt et al., 1983) and bond-order correlation parameters\n(Ronneberger et al., 2016) use spherical harmonics with smooth cutoff functions to distinguish\nbetween liquid and crystalline phases, while three-body correlations and their angular-limited\nvariants (Bichara et al., 1993) are particularly effective for identifying Peierls-like distortions in\ndisordered systems.\nFor dynamical analysis, the library provides tools to study both diffusive and vibrational\nmotion. Mean squared displacement calculations leverage the efficient tidynamics library\n(Buyl, 2018), while non-Gaussian parameters quantify deviations from normal diffusion that\nindicate dynamical heterogeneities. Intermediate scattering functions (both coherent and\nincoherent) probe density fluctuations and single-particle motion, respectively. The overlap\nparameter and four-point susceptibility measure spatial correlations in dynamics (Lačević\net al., 2003) and help identify dynamically correlated regions. Vibrational properties are\naccessible through velocity autocorrelation functions and vibrational density of states, while\ntransport properties like viscosity can be calculated via Green-Kubo relations from stress tensor\nautocorrelations.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8423,
+   "char_end": 10898,
+   "text": "Table 1 provides a complete overview of all supported quantities, their mathematical definitions,\nand relevant literature references.\n\nTable 1: Summary of structural and dynamical quantities supported by fastatomstruct. Structural\nquantities include basic measures like coordination numbers and radial distribution functions, as well\nas sophisticated tools for phase identification such as bond-orientational parameters (𝑞 𝑙 ) computed\nvia spherical harmonics, and bond order correlation parameters (𝑞dot) 𝑙\nthat distinguish crystalline from\namorphous environments. Three-body correlations (TBC) and angular-limited variants (ALTBC) capture\ngeometric motifs and Peierls-like distortions, while tetrahedral order parameters quantify local tetrahedral coordination. Dynamical quantities encompass diffusive properties (mean squared displacement,\nnon-Gaussian parameters), density fluctuation probes (intermediate scattering functions), dynamical\ncorrelation measures (overlap parameters, four-point susceptibility), and vibrational properties (velocity\nautocorrelation, vibrational density of states). Transport coefficients like viscosity are accessible through\nGreen-Kubo relations. All calculations employ efficient algorithms with spatial hashing for neighbor\nfinding and support both thread-based and MPI parallelization.\n\nLiterature\nQuantity\nFormula\nreference(s)\n\nStructural Quantities\n\nCoordination Number\nCN = ∑ Θ(𝑟 cut − ‖r 𝑖 − r 𝑗 ‖)\nStandard structural\n𝑗\nanalysis\n\n𝑔(𝑟) =\n𝑑𝑛 𝑟\nRadial Distribution\n4𝜋𝜌𝑟2𝑑𝑟\nStandard statistical\nFunction\nmechanics\n\n𝑆(𝑞) = 1 + 4𝜋𝜌 ∫ ∞ 𝑟2[𝑔(𝑟) − 1]sin(𝑞𝑟) 𝑑𝑟\nStatic Structure\n0\n𝑞𝑟\nStandard scattering\nFactor\ntheory\n\n𝜃\n= r𝑖𝑗 ⋅r𝑖𝑘\nBond Angle\ncos 𝑖𝑗𝑘\n𝑟 𝑟\nStandard geometric\n𝑖𝑗 𝑖𝑘\nDistribution\nanalysis\n\nThree-Body\n𝑔(3)(𝑟 1 , 𝑟 2 ) =\nRonneberger et al.\nCorrelation\n𝑉\n∑\n⟨𝛿(𝑟 − 𝑟\n)𝛿(𝑟 −\n(2016)\n𝜌(𝑁−1)(𝑁−2)\n𝑖 ,𝑖 ,𝑖\n1 𝑖 1 𝑖 2\n2\n1 2 3\n𝑟 𝑖 𝑖 )⟩\n2 3\n\nAngular-Limited TBC\n𝑔(3)(𝑟 AL\n1 , 𝑟 2 ) =\nBichara et al. (1993)\n𝑉\n∑\n⟨𝛿(𝑟 − 𝑟\n)𝛿(𝑟 −\n𝜌(𝑁−1)(𝑁−2)\n𝑖 ,𝑖 ,𝑖\n1 𝑖 1 𝑖 2\n2\n1 2 3\n𝑟 𝑖 𝑖 )Θ(𝛽 − 𝛿)⟩\n2 3\n∑ max(𝑟12,𝑟23) Θ(𝛽−𝛿)Θ̄ (𝑟 )Θ̄ (𝑟 )\n=\nmin(𝑟12,𝑟23)\n12\n23\nBond Length Ratio\nALBLR\n∑ Θ(𝛽−𝛿)Θ̄ (𝑟 )Θ̄ (𝑟 )\nHolle et al. (2025)\n12\n23\n\nBond-Orientational\n𝑞 𝑙 = √ 2𝑙+1 4𝜋 ∑𝑙\n‖𝑞 𝑙𝑚 ‖2\nSteinhardt et al.\n𝑚=−𝑙\nParameters\n(1983)\n\nBond Order\n𝑞dot(𝑖) = 1 ∑ 𝑓(𝑟 )𝐶\nRonneberger et al.\n𝑙\n𝑁eff\n𝑗\n𝑖𝑗\n𝑖𝑗\n𝑖\nCorrelation\n(2016), ten Wolde et\nal. (1995)\n\n3\n(1\n2\nTetrahedral Order\n𝑞 tetrahedral = 1 − 8 ∑\n3 + 𝜃 𝑖𝑗𝑘 )\nLee et al. (1993),\n𝑖>𝑘\nParameter\nDuboué-Dijon &\nLaage (2015)",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10900,
+   "char_end": 13566,
+   "text": "Literature\nQuantity\nFormula\nreference(s)\n\nDynamical Quantities\n\nMean Squared\nMSD(𝑡) = 𝑁 1 ∑𝑁 ⟨‖r 𝑖 (𝑡) − r 𝑖 (0)‖2⟩\nStandard diffusion\n𝑖=1\nDisplacement\nanalysis, Buyl (2018)\n1 ∑𝑁 ⟨‖r𝑖 (𝑡)−r𝑖 (0)‖4⟩\nNon-Gaussian\n𝛼 2 (𝑡) = 𝑁\n𝑖=1\n2 − 1\nStandard diffusion\n( 1 ∑𝑁 ⟨‖r𝑖 (𝑡)−r𝑖 (0)‖2⟩)\nParameter\n𝑁\n𝑖=1\nanalysis\n\nIntermediate\n𝐹(𝑞, 𝑡) = 𝑁 1 ∑𝑁 ⟨exp[𝑖𝑞⋅(𝑟 𝑖 (𝑡)−𝑟 𝑗 (0))]⟩\nStandard scattering\n𝑖,𝑗\nScattering Function\ntheory\n\nIncoherent ISF\n𝐹 incoh (𝑞, 𝑡) =\nStandard scattering\n𝑁 1 ∑𝑁⟨exp[𝑖𝑞 𝑖\n⋅ (𝑟 𝑖 (𝑡) − 𝑟 𝑖 (0))]⟩\ntheory\n\nOverlap Parameter\n𝑄(𝑡) = ∑𝑁\n𝑤(‖r 𝑖 (0) − r 𝑗 (𝑡)‖)\nLačević et al. (2003)\n𝑖,𝑗=1\n\n𝜒 (𝑡) = 𝛽𝑉 ⟨𝑄2(𝑡)⟩ − ⟨𝑄(𝑡)⟩2\nFour-Point\n4\n𝑁2\nLačević et al. (2003)\nSusceptibility\n\nVelocity\n𝐶 𝑣 (𝑡) = 𝑁 1 ∑𝑁 ⟨v 𝑖 (0) ⋅ v 𝑖 (𝑡)⟩\nStandard vibrational\n𝑖=1\nAutocorrelation\nanalysis\n\nVibrational Density of\nFourier transform of VACF or direct FFT of\nSchmerler (2025)\nStates\nvelocities\n\n𝜂 = 𝑉\n∫ 𝑇 ⟨𝜎 (𝑡′)𝜎 (0)⟩𝑑𝑡′\nViscosity\n𝑘 𝑇 lim 𝑇→∞\n𝑥𝑦\n𝑥𝑦\nCui et al. (1996)\nB\n0\n\nFinally, we would like to note that parallelization is a core strength of the library. Threadbased parallelization using Rust’s rayon library ensures efficient use of multicore processors,\nwhile image-based parallelization with MPI enables scalability to datasets with many different snapshots. Figure 3 shows the scaling behavior of different functions implemented in\nfastatomstruct. The library’s compatibility with ASE and other Python-based tools further\nsimplifies integration and usability for researchers. The Rust implementation has several\nadvantages over more traditional approaches like combining Python with C or Fortran (Perkel,\n2020). By design, Rust guarantees both memory and thread safety, which excludes entire\nclasses of bugs that are common in other languages. In particular, Rust’s ownership concept\nprevents race conditions, which makes it straightforward to write parallel code that is both\nfast and correct. The Rust compiler provides extensive static analysis, which can catch many\nbugs at compile time. As a result, fastatomstruct is a very robust and reliable library for\nstructural and dynamical analysis of atomic systems. We hope that our approach using a\nrather non-traditional language for scientific computing can inspire other works to adopt Rust\nfor high-performance computing tasks. Besides the advantages over languages like C/C++ or\nFortran mentioned above, Rust also offers modern tooling and easy integration with Python\nthrough the PyO3 crate, and it can be interfaced with existing C/C++ or Fortran code. Increased usage of Rust should also improve the overall quality of scientific software by finding\nand eliminating common bugs very early in the development process.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13568,
+   "char_end": 14522,
+   "text": "Figure 3: Scaling behavior of exemplary calculations with fastatomstruct. Relative speed-ups compared\nto a single thread (top) and total calculation times (bottom) are shown for calculations of coordination\nnumbers, bond order correlation, and the incoherent intermediate scattering function. Tests have been performed on an AMD EPYC Genoa 9654 processor with 96 cores and threads. A system with 32, 000 atoms\nwas used for the calculation of the bond order correlation parameter 𝑞dot. 4\n256, 000 atoms were used for\ncoordination number calculations. The incoherent intermediate scattering function was calculated for 600\nsnapshots from a molecular dynamics simulation with 32, 000 atoms. Scalability for large thread counts is\n\nlimited because the calculations are memory bound, which particularly holds for the intermediate scattering\nfunction calculations. The repository contains an example (examples/perf_intermediate_scattering)\nto demonstrate this.",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14524,
+   "char_end": 17804,
+   "text": "Applications in Research\nThe fastatomstruct package enables the study of a wide range of structural and dynamical\nphenomena, while integrating well into many existing workflows based on the Atomic Simulation\nEnvironment (Hjorth Larsen et al., 2017). For instance, researchers can analyze phase transitions\nin amorphous materials by calculating bond-orientational parameters, which provide insights\ninto changes in local atomic order. The library is particularly suited for studying the dynamics of\nsupercooled liquids and glasses. This has been exploited in recent studies of liquid, supercooledliquid and glassy antimony (Holle et al., 2025).\n\nAcknowledgments\n\nWe acknowledge support from the German Research Foundation (DFG) through the collaborative research centers Nanoswitches (SFB 917) and Intelligent Matter (SFB 1459) as well as\nthe European Research Council (ERC-Grant No. 640003). RM acknowledges funding from the\nPRIN 2020 project “Neuromorphic devices based on chalcogenide heterostructures” funded by\nthe Italian Ministry for University and Research (MUR). Calculations for this publication were\nperformed on the HPC cluster PALMA II of the University of Münster, subsidized by the DFG\n(INST 211/667-1).\n\nReferences\n\nBichara, C., Pellegatti, A., & Gaspard, J.-P. (1993). Properties of liquid group-V elements:\nA numerical tight-binding simulation. Physical Review B, 47(9), 5002-5007. https:\n//doi.org/10.1103/PhysRevB.47.5002\nBuyl, P. de. (2018). Tidynamics: A tiny package to compute the dynamics of stochastic and\nmolecular simulations. Journal of Open Source Software, 3(28), 877. https://doi.org/10.\n21105/joss.00877\nCui, S. T., Cummings, P. T., & Cochran, H. D. (1996). The calculation of the viscosity from\nthe autocorrelation function using molecular and atomic stress tensors. Molecular Physics,\n88(6), 1657-1664. https://doi.org/10.1080/00268979609484542\nDuboué-Dijon, E., & Laage, D. (2015). Characterization of the Local Structure in Liquid Water\nby Various Order Parameters. The Journal of Physical Chemistry B, 119(26), 8406-8418.\nhttps://doi.org/10.1021/acs.jpcb.5b02936\nFriederich, P., Häse, F., Proppe, J., & Aspuru-Guzik, A. (2021). Machine-learned potentials\nfor next-generation matter simulations. Nature Materials, 20(6), 750-761. https://doi.\norg/10.1038/s41563-020-0777-6\nGowers, R. J., Linke, M., Barnoud, J., Reddy, T. J. E., Melo, M. N., Seyler, S. L., Domański,\nJ., Dotson, D. L., Buchoux, S., Kenney, I. M., & Beckstein, O. (2016). MDAnalysis:\nA Python Package for the Rapid Analysis of Molecular Dynamics Simulations. Scipy.\nhttps://doi.org/10.25080/Majora-629e541a-00e\nHjorth Larsen, A., Jørgen Mortensen, J., Blomqvist, J., Castelli, I. E., Christensen, R., Dułak,\nM., Friis, J., Groves, M. N., Hammer, B., Hargus, C., Hermes, E. D., Jennings, P. C., Bjerre\nJensen, P., Kermode, J., Kitchin, J. R., Leonhard Kolsbjerg, E., Kubal, J., Kaasbjerg, K.,\nLysgaard, S., … Jacobsen, K. W. (2017). The atomic simulation environment-a Python\nlibrary for working with atoms. Journal of Physics: Condensed Matter, 29(27), 273002.\nhttps://doi.org/10.1088/1361-648X/aa680e\nHolle, N., Walfort, S., Ballmaier, J., Mazzarello, R., & Salinga, M. (2025). Importance of\nDensity for Phase-Change Materials Demonstrated by Ab Initio Simulations of Amorphous",
+   "margin_text": ""
+  },
+  {
+   "page": 8,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 17806,
+   "char_end": 19785,
+   "text": "Antimony. Physical Review Letters, 134(4), 046101. https://doi.org/10.1103/PhysRevLett.\n134.046101\nLačević, N., Starr, F. W., Schrøder, T. B., & Glotzer, S. C. (2003). Spatially heterogeneous\ndynamics investigated via a time-dependent four-point density correlation function. The\nJournal of Chemical Physics, 119(14), 7372-7387. https://doi.org/10.1063/1.1605094\nLee, C., Vanderbilt, D., Laasonen, K., Car, R., & Parrinello, M. (1993). Ab initio studies\non the structural and dynamical properties of ice. Physical Review B, 47(9), 4863-4872.\nhttps://doi.org/10.1103/PhysRevB.47.4863\nMichaud-Agrawal, N., Denning, E. J., Woolf, T. B., & Beckstein, O. (2011). MDAnalysis:\nA toolkit for the analysis of molecular dynamics simulations. Journal of Computational\nChemistry, 32(10), 2319-2327. https://doi.org/10.1002/jcc.21787\nOng, S. P., Richards, W. D., Jain, A., Hautier, G., Kocher, M., Cholia, S., Gunter, D., Chevrier,\nV. L., Persson, K. A., & Ceder, G. (2013). Python Materials Genomics (pymatgen): A\nrobust, open-source python library for materials analysis. Computational Materials Science,\n68, 314-319. https://doi.org/10.1016/j.commatsci.2012.10.028\nPerkel, J. M. (2020). Why scientists are turning to Rust. Nature, 588(7836), 185-186.\nhttps://doi.org/10.1038/d41586-020-03382-2\nRonneberger, I., Mazzarello, R., & Wuttig, M. (2016). Computational Study of Crystallization\nKinetics of Phase Change Materials [PhD thesis, RWTH Aachen University]. https:\n//doi.org/10.18154/RWTH-2017-00376\nSchmerler, S. (2025). Elcorto/pwtools. https://doi.org/10.5281/zenodo.13128303\nSteinhardt, P. J., Nelson, D. R., & Ronchetti, M. (1983). Bond-orientational order in liquids and\nglasses. Physical Review B, 28(2), 784-805. https://doi.org/10.1103/PhysRevB.28.784\nten Wolde, P. R., Ruiz-Montero, M. J., & Frenkel, D. (1995). Numerical Evidence for\nbcc Ordering at the Surface of a Critical fcc Nucleus. Physical Review Letters, 75(14),\n2714-2717. https://doi.org/10.1103/PhysRevLett.75.2714",
+   "margin_text": ""
+  }
+ ]
+}

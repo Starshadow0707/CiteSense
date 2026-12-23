@@ -1,0 +1,162 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P211",
+ "doi": "10.21105/joss.04185",
+ "title": "Synaptus: A Matlab/Octave toolbox for synthetic aperture ultrasound imaging",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.04185.pdf",
+ "pdf_sha256": "22fd0e4189b2d3a29e47ee2bae7a66801b3c3677700e0f5f446e20546755114a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 220,
+   "doc_offset": 220,
+   "heading_end": 227,
+   "bbox": [
+    166.9,
+    268.2,
+    228.2,
+    282.6
+   ],
+   "section_end": 3357
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 268,
+   "doc_offset": 3357,
+   "heading_end": 3374,
+   "bbox": [
+    166.9,
+    156.0,
+    289.7,
+    170.3
+   ],
+   "section_end": 7698
+  },
+  {
+   "heading": "Example use",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 672,
+   "doc_offset": 7698,
+   "heading_end": 7709,
+   "bbox": [
+    166.9,
+    215.7,
+    249.0,
+    230.1
+   ],
+   "section_end": 10130
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 143,
+   "doc_offset": 10130,
+   "heading_end": 10146,
+   "bbox": [
+    166.9,
+    455.3,
+    291.7,
+    469.6
+   ],
+   "section_end": 10349
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 362,
+   "doc_offset": 10349,
+   "heading_end": 10359,
+   "bbox": [
+    166.9,
+    535.6,
+    237.6,
+    549.9
+   ],
+   "section_end": 13427
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3087,
+   "text": "Synaptus: A Matlab/Octave toolbox for synthetic\naperture ultrasound imaging\nMartin H. Skjelvareid 1\n\n1 Department of Computer Science and Computational Engineering, UiT - the Arctic University of\nNorway, Narvik, Norway\n\nSummary\nSynaptus is a toolbox made for focusing ultrasound images. It can, however, also be used on\ndata acquired using similar imaging principles, e.g. sonar and radar images.\nUltrasonic imaging is performed by transmitting sound waves into an object and recording\nhow the waves are scattered. In many applications, transmission and recording are performed\nwith the same unit, a transducer. If a single transducer is used, each measurement produces a\nvector representing the backscattered waves at a given location. By moving the transducer\nrelative to the object of interest, a 2D or 3D map of reflections can be created.\nTransducer elements can be stacked along a line or on a grid to create transducer arrays. By\nmanipulating how signals are transmitted by each individual element, different shaped waves\ncan be created, e.g. a plane wave, or a wave focused at a point. The spatial distribution of\nthe elements also enables recording of a 2D or 3D map of reflections without moving the array\nas a whole.\nThe recordings of scattered waves represent raw data, both for single-transducer and array\nimaging setups. This data often suffers from poor resolution, making it hard (if not impossible)\nto interpret directly. The data needs to be focused in order to create an image resembling the\nphysical structure of an object. This process - creating focused images from raw pulse-echo\nultrasound data - is the purpose of the Synaptus toolbox.\nSonic imaging is used in many different applications, such as geophysical imaging, sonar\nimaging, medical imaging, and non-destructive testing (NDT) of industrial components. The\nmethods and algorithms used in these fields are similar in many ways, but there are also\nsignificant differences in hardware, scale, and physical properties of the objects that are imaged.\nThe software presented here was originally written as part of a PhD thesis on ultrasound\nimaging for non-destructive testing (Skjelvareid, 2012).\nThe thesis focused on three main points:\n• Processing data in the Fourier domain (faster and sometimes simpler than processing in\nthe time-space domain)\n• Adapting single-layer algorithms to multi-layered media, e.g. water and metal\n• Adapting algorithms originally made for Cartesian coordinates to cylindrical coordinates\n(better suited for imaging pipes from the inside)\nThe thesis is included in the repository and contains a full list of references. However, the\nmost important ones will be highlighted here: Synaptus was greatly inspired by previous\nwork by Tomas Olofsson and Tadeusz Stepinski at Uppsala University Stepinski (2007). The\nunderlying theory (mainly phase shift migration and Stolt migration) was originally developed\nfor geophysical imaging (Gazdag, 1978; Stolt, 1978), and the free book and software on\nexploration seismology available through CREWES (Margrave, 2021) was also very helpful",
+   "margin_text": "DOI: 10.21105/joss.04185\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kevin M. Moerman\nReviewers:\n• @emanuelhuber\n• @Kevin-Mattheus-\nMoerman\n\nSubmitted: 04 August 2021\nPublished: 08 August 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3089,
+   "char_end": 7024,
+   "text": "during software development. An extended (not free) version of the book is also available\n(Margrave & Lamoureux, 2019). Finally, the book “Fourier Acoustics” by E.G. Williams\n(Williams, 1999) was essential in developing the theory for cylindrical imaging geometries.\n\nStatement of need\nSynaptus is a Matlab / Octave toolbox for creating focused images from raw ultrasonic data\nusing the concept of synthetic aperture. The core algorithms have been written as a small\nset of functions that can handle many different types of datasets (2D / 3D data, singleor multilayered media, Cartesian or cylindrical geometries). The code is highly vectorized,\ntaking advantage of optimized libraries for linear algebra in Matlab / Octave. In addition,\nthe algorithms operate in the Fourier domain, which in many cases is more computationally\nefficient than operating in the time-space domain (“delay-and-sum”).\nThe toolbox includes a number of scripts that test the core algorithms by running them on a\nset of relevant datasets. The datasets represent a valuable resource in themselves, given that\nthere are very few publicly available NDT ultrasound datasets. The datasets can e.g. be used\nas benchmarks by researchers working on new algorithms.\nThe core algorithms are written to be efficient and flexible. However, the code may not be\neasy to understand for researchers who are not yet familiar with the theory. To accommodate\nthose wanting to better understand the concepts, a set of scripts with simplified algorithms\nhave been included. These scripts also produce figures showing raw data, intermediate steps\nand final focused images.\nSynaptus has been available on GitHub and Mathworks File Exchange (MFE) since 2016.\nAt the time of writing it has been downloaded over 1000 times from MFE, and 9 out of\n10 reviewers have rated it 5 out of 5 stars. The author has also been contacted directly by\nresearchers who have found the toolbox useful, including:\n• Alain Plattner at California State University (Fresno, USA), who adapted the Stolt FK\nmigration algorithm in learn_stolt.m for use in a course on ground penetrating radar.\nHis adapted code is now part of the “Near Surface Geophysics” repository on GitHub\n(Plattner, 2017).\n• Shiwei Wu at Zhejiang University (Hangzhou, China), who built on code from Synaptus\nin his work on imaging cylindrical objects (e.g. pipes) using an external rotating transducer\n(Wu et al., 2015).\n• Reza Zahiri at DarkVision who wanted to use the algorithms in Synaptus to process\narray data, and who inspired the addition of an algorithm for processing array data.\n• Drew Taylor and Prasad Gogineni at the Remote Sensing Center, University of Alabama,\nwho have used code from Synaptus to focus radar measurements of ice layering in\nAntarctica (part of the “Beyond EPICA” project (Barbante, 2021)).\nA number of open source toolboxes related to ultrasound imaging are publicly available,\nincluding e.g. Field II (Jensen, 2021), K-wave (Nikolov, 2020) and the UltraSound ToolBox\n(Rodriguez-Molares et al., 2017). However, most such toolboxes focus on medical applications,\nand none (to my knowledge) have implementations of the algorithms in the Synaptus toolbox.\nThe concept of synthetic aperture focusing used in Synaptus can be used for several modes of\nimaging, but the most well-known is probably synthetic aperture radar (SAR) satellite imaging.\nThis is a huge field, both commercially and academically, and there are multiple open source\nsoftware packages related to processing of SAR data available, e.g. OSARIS (Loibl et al.,\n2019) and SNAP (Zuhlke et al., 2015). However, such packages are often highly specialized\nfor processing of radar data, making them hard to apply to other types of pulse-echo data\n(e.g. ultrasonic). SAR imaging is also limited to the case of a single propagating medium\n(vacuum/air), and SAR processors can therefore not be applied to the multilayer case that\nSynaptus addresses.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7026,
+   "char_end": 9728,
+   "text": "Although the toolbox was first published as a collection of algorithms and datasets developed\nduring a PhD program, the repository is intended to be an open and live development project.\nContributions in the form of datasets from new imaging geometries (e.g. differently shaped\narrays or layered media) are particularly welcome, as they provide the foundation for developing\nalgorithms for these geometries. However, contributions in the form of code, feature requests\nor issue reports are all very much appreciated. Given the popularity and availability of Python,\na Python implementation of the toolbox algorithms is also seen as a natural continuation of\nthe project.\n\nExample use\nThe following example was originally presented in (Skjelvareid et al., 2012), and is included\nhere to give a more visual and intuitive sense of how Synaptus can create a focused image\nfrom raw ultrasonic data. For the sake of brevity, only a short description is given here, but\nthe full details of the experiment can be found in (Skjelvareid, 2012).\nTest blocks made of acrylic glass and aluminum were manufactured for the experiment. Each\nblock had four flat-bottom holes with 3 mm diameter, spaced 20 mm apart. Such holes\nconstitute point-like scatterers during ultrasonic imaging, and enable direct evaluation of the\nperformance of focusing algorithms. The blocks were immersed in water, and the imaging\ngeometry as a whole thus consisted of three layers with distinct sound wave velocities; 1480\nm/s, 2730 m/s and 6320 m/s for water, acrylic glass and aluminum, respectively. The test\nblocks were imaged using a single 2.25 MHZ, 6 mm transducer, with a 1 mm spatial sampling\ninterval. The imaging geometry is shown in Figure 1 and 2.\nThe raw data from the ultrasonic scan is shown in Figure 3, with isosurfaces generated based on\nthe responses from the flat-bottom holes. The image shows how the response from each hole\nis fairly broad, especially in the lowest layer. This effect is due to the width of the ultrasonic\nbeam increasing with depth.\nFigure 4 shows the focused image after processing the raw data with the PSM algorithm in\nSynaptus, visualized in the same way as the raw data. The image shows how the responses\nfrom flat-bottom holes are much narrower, indicating a higher lateral resolution in the focused\nimage. The resolution is also independent of depth. This is a well-known feature of synthetic\naperture focusing, of which the PSM algorithm is an example.\n\nFigure 1: Overview of the experimental setup, showing acrylic glass and aluminum blocks\nwith bottom-drilled holes, stacked on top of each other and immersed in water. (a) Seen\nfrom the side. (b) Seen from above. All dimensions are in mm.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9730,
+   "char_end": 9985,
+   "text": "Figure 2: 3D rendering of flat-bottom holes in stacked blocks.\n\nFigure 3: 3D rendering of raw ultrasonic data (envelope). Reflections from bottom drilled\nholes are visualized by creating isosurfaces drawn at 1/5 of the maximum amplitude within\neach layer.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9987,
+   "char_end": 11342,
+   "text": "Figure 4: Focused image of the flat-bottom holes in the acrylic glass and aluminum layers,\ncreated by the PSM algorithm included in Synaptus.\n\nAcknowledgements\nThe Synaptus toolbox was developed as part of PhD work by Martin H. Skjelvareid, financed\nin equal parts by Breivoll Inspection Technologies and the Norwegian Research Council (project\nnumber 189624).\n\nReferences\nBarbante, C. (2021). Beyond EPICA - oldest ice. In Beyond EPICA website. https://www.\nbeyondepica.eu/en/\nGazdag, J. (1978). Wave equation migration with the phase-shift method. Geophysics, 43(7),\n1342-1351. https://doi.org/10.1190/1.1440899\nJensen, J. A. (2021). Field II simulation program. In Field II website. Technical University of\nDenmark. https://field-ii.dk/\nLoibl, D., Bookhagen, B., Valade, S., & Schneider, C. (2019). OSARIS, the “open source\nSAR investigation system” for automatized parallel InSAR processing of sentinel-1 time\nseries data with special emphasis on cryosphere applications. Frontiers in Earth Science, 7.\nhttps://doi.org/10.3389/feart.2019.00172\nMargrave, G. F. (2021). CREWES matlab toolbox and textbook. In CREWES wabsite.\nCREWES. https://www.crewes.org/ResearchLinks/FreeSoftware/\nMargrave, G. F., & Lamoureux, M. P. (2019). Numerical methods of exploration seismology:\nWith algorithms in MATLAB®. Cambridge University Press. https://doi.org/10.1017/",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11344,
+   "char_end": 13427,
+   "text": "9781316756041\nNikolov, S. I. (2020). Beamformation toolbox. In K-wave website. K-wave team. http:\n//www.k-wave.org\nOlofsson, T. (2010). Phase shift migration for imaging layered objects and objects immersed\nin water. IEEE Trans. Ultrason., Ferroelectr., Freq. Control, 57(11), 2522-2530. https:\n//doi.org/10.1109/TUFFC.2010.1718\nPlattner, A. (2017). Stolt_fk_mig. In GitHub repository. GitHub. https://github.com/\nNSGeophysics/GPR-O/blob/master/tools/stolt_fk_mig.m\nRodriguez-Molares, A., Rindal, O. M. H., Bernard, O., Nair, A., Bell, M. A. L., Liebgott,\nH., Austeng, A., & others. (2017). The ultrasound toolbox. 2017 IEEE International\nUltrasonics Symposium (IUS), 1-4. https://doi.org/10.1109/ULTSYM.2017.8092389\nSkjelvareid, M. H. (2012). Synthetic aperture ultrasound imaging with application to interior\npipe inspection [PhD thesis, UiT - the Arctic University of Norway]. https://hdl.handle.\nnet/10037/4649\nSkjelvareid, M. H., Olofsson, T., & Birkelund, Y. (2012). Three-dimensional ultrasonic\nimaging in multilayered media. AIP Conference Proceedings, 1433(1), 169-172. https:\n//doi.org/10.1063/1.3703163\nStepinski, T. (2007). An implementation of synthetic aperture focusing technique in frequency\ndomain. IEEE Trans. Ultrason., Ferroelectr., Freq. Control, 54(7), 1399-1408. https:\n//doi.org/10.1109/TUFFC.2007.400\nStolt, R. H. (1978). Migration by Fourier transform. Geophysics, 43(1), 23-48. https:\n//doi.org/10.1190/1.1440826\nWilliams, E. G. (1999). Fourier acoustics: Sound radiation and nearfield acoustical holography.\nAcademic Press.\nWu, S., Skjelvareid, M. H., Yang, K., & Chen, J. (2015). Synthetic aperture imaging for\nmultilayer cylindrical object using an exterior rotating transducer. Review of Scientific\nInstruments, 86(8), 083703. https://doi.org/10.1063/1.4928118\nZuhlke, M., Fomferra, N., Brockmann, C., Peters, M., Veci, L., Malik, J., & Regner, P. (2015).\nSNAP (Sentinel Application Platform) and the ESA Sentinel 3 Toolbox. In L. Ouwehand\n(Ed.), Sentinel-3 for science workshop (Vol. 734, p. 21). https://ui.adsabs.harvard.edu/\nabs/2015ESASP.734E..21Z",
+   "margin_text": ""
+  }
+ ]
+}

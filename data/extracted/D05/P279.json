@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P279",
+ "doi": "10.21105/joss.05028",
+ "title": "ALNS: a Python implementation of the adaptive large neighbourhood search metaheuristic",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.05028.pdf",
+ "pdf_sha256": "4f4dd409718bea5e88fa001a069707fc62a73d8f2abb76ad4007657a66d5a35f",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 311,
+   "doc_offset": 311,
+   "heading_end": 318,
+   "bbox": [
+    166.9,
+    279.0,
+    223.2,
+    292.9
+   ],
+   "section_end": 1463
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1463,
+   "doc_offset": 1463,
+   "heading_end": 1480,
+   "bbox": [
+    166.9,
+    478.3,
+    279.9,
+    492.2
+   ],
+   "section_end": 3680
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 311,
+   "doc_offset": 3680,
+   "heading_end": 3688,
+   "bbox": [
+    166.9,
+    168.2,
+    218.1,
+    182.1
+   ],
+   "section_end": 6334
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2965,
+   "doc_offset": 6334,
+   "heading_end": 6344,
+   "bbox": [
+    166.9,
+    649.0,
+    231.8,
+    662.9
+   ],
+   "section_end": 10387
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3367,
+   "text": "ALNS: a Python implementation of the adaptive large\nneighbourhood search metaheuristic\nNiels A. Wouda 1¶ and Leon Lan 2\n\n1 Department of Operations, University of Groningen, Groningen, The Netherlands\n2 Department of Mathematics, Vrije Universiteit Amsterdam, Amsterdam, The Netherlands\n¶ Corresponding author\n\nSummary\nThe alns Python package provides a complete implementation of the adaptive large neighbourhood search (ALNS) metaheuristic algorithm (Pisinger & Røpke, 2010; Røpke & Pisinger,\n2006). ALNS has quickly become a favourite in the field of operations research for solving\ndifficult combinatorial problems, including the vehicle routing problem and various scheduling\nproblems. Our package has an easy-to-use API and includes various stopping criteria, a large set\nof acceptance criteria based on Santini et al. (2018), and multiple operator selection schemes.\nFurthermore, it supports many other single-trajectory neighbourhood search algorithms as\nspecial cases, including iterated local search (ILS), variable neighbourhood search (VNS), and\nthe greedy randomised adaptive search procedure (GRASP). The package has already been\nsuccessfully used for research into methodological improvements of ALNS itself (Reijnen et\nal., 2022), and for the development of a high-quality ALNS metaheuristic solving an industry\nproblem (Wouda et al., 2023). Because of this success, we expect the package to be useful to\nthe wider operations research community.\n\nStatement of need\n\nSeveral software libraries exist that facilitate the implementation of metaheuristics (Parejo et\nal., 2012). The most widely-used libraries generally focus on population-based evolutionary\nalgorithms and multi-objective optimization, for example DEAP (Fortin et al., 2012), ECJ\n(Scott & Luke, 2019), jMetal (Durillo & Nebro, 2011), Metaheuristics.jl (Mejía-de-Dios\n& Mezura-Montes, 2022), and PySwarms (Miranda, 2018). As such, these libraries provide\nlimited functionality for single-trajectory algorithms like ALNS. Among libraries that focus on\nsingle-trajectory algorithms are Paradiseo (Dreo et al., 2021), and Chips-n-Salsa (Cicirello,\n2020). Neither provides an implementation of the ALNS algorithm out of the box. Finally, the\nALNS library by Santini (2019) is a problem-agnostic implementation of ALNS in C++. This\nlibrary provides a number of acceptance criteria, but supports only the roulette wheel operator\nselection scheme of Røpke & Pisinger (2006).\nDespite the existence of these software libraries, it remains common in the operations research\ncommunity to re-implement heuristics (Swan et al., 2022). Such implementations are relatively\nlimited, are typically tied tightly to one particular problem domain, and often implement just a\nsingle acceptance criterion and operator selection scheme. The survey of Windras Mara et\nal. (2022) corroborates these claims: 205 out of the 251 papers they survey only consider\na simulated annealing acceptance criterion, and only one paper uses an operator selection\nscheme that is not based on the roulette wheel mechanism of Røpke & Pisinger (2006). This\ninhibits experimentation with different aspects of the algorithm, and makes re-use by others\nor in other problem domains difficult. Our alns package, by contrast, offers a clear and\nproblem-agnostic API for using the ALNS algorithm, and provides many acceptance criteria and",
+   "margin_text": "DOI: 10.21105/joss.05028\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Hugo Ledoux\nReviewers:\n• @skadio\n• @kenohori\n\nSubmitted: 08 November 2022\nPublished: 20 January 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3369,
+   "char_end": 6857,
+   "text": "operator selection schemes. Additionally, we provide diagnostic statistics, plotting methods,\nlogging, and the ability to register custom callbacks at various points of the search. These\nallow researchers and practitioners to rapidly develop state-of-the-art metaheuristics in a wide\nrange of problem domains.\n\nFeatures\nAt its core, ALNS is an iterative ruin-and-recreate algorithm that runs until some stopping\ncriterion is met. The algorithm starts with some initial solution. In each iteration, the current\nsolution is transformed into a new candidate solution using problem-specific destroy and repair\noperators, which are selected via an operator selection scheme. The candidate solution is then\nevaluated by an acceptance criterion, and possibly replaces the current solution. Based on\nthe outcome of that evaluation, the operator selection scheme updates the likelihood that the\napplied operators are selected again in the next iteration.\nThe alns Python package offers:\n• A complete ALNS implementation, supported by an extensive test suite. This implementation supports user-defined callbacks whenever a new solution is found, including\nwhen that new solution is a new global best, which could be used to support additional\nintensification methods. Furthermore, it can be supplied with arbitrary user-defined\ndestroy and repair operators that are tailored to the user’s problem domain.\n• Multiple acceptance criteria in alns.accept. These include standard ones like hillclimbing and simulated annealing, and several variants of record-to-record travel and the\ngreat deluge criteria (Dueck, 1993).\n• Several operator selection schemes in alns.select. These include the original (segmented) roulette wheel mechanism of Røpke & Pisinger (2006), and an upper confidence\nbound bandit algorithm adapted from Hendel (2022).\n• Various stopping criteria in alns.stop based on maximum run-times or iterations. This\nincludes a criterion that stops after a fixed number of iterations without improvement,\nwhich could be used to restart the search.\n• Diagnostic statistics collection and plotting methods that can be accessed after solving.\nThe package can easily be installed through pip, and our detailed documentation is available\nhere. To get started using alns, a user must provide:\n• A solution state for their problem that implements an objective() function.\n• An initial solution using this solution state.\n• One or more destroy and repair operators tailored to the problem.\nWe provide a quickstart template in our documentation, where these elements are listed\nas ‘TODO’. The documentation also provides several complete implementations of ALNS\nmetaheuristics solving instances of the travelling salesman problem, capacitated vehicle routing\nproblem, cutting stock problem, permutation flow shop problem, and the resource-constrained\nproject scheduling problem. These implementations will help users quickly get started solving\ntheir own problems using alns.\n\nReferences\n\nCicirello, V. A. (2020). Chips-n-Salsa: A Java library of customizable, hybridizable, iterative,\nparallel, stochastic, and self-adaptive local search algorithms. Journal of Open Source\nSoftware, 5(52), 2448. https://doi.org/10.21105/joss.02448\nDreo, J., Liefooghe, A., Verel, S., Schoenauer, M., Merelo, J. J., Quemy, A., Bouvier, B., &\nGmys, J. (2021). Paradiseo: From a modular framework for evolutionary computation to\nthe automated design of metaheuristics: 22 years of Paradiseo. Proceedings of the Genetic",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6859,
+   "char_end": 10132,
+   "text": "and Evolutionary Computation Conference Companion, 1522-1530. https://doi.org/10.\n1145/3449726.3463276\nDueck, G. (1993). New optimization heuristics: The great deluge algorithm and the record-to-record travel. Journal of Computational Physics, 104(1), 86-92. https://doi.org/10.1006/\njcph.1993.1010\nDurillo, J. J., & Nebro, A. J. (2011). jMetal: A Java framework for multi-objective optimization.\nAdvances in Engineering Software, 42(10), 760-771. https://doi.org/10.1016/j.advengsoft.\n2011.05.014\nFortin, F.-A., Rainville, F.-M. D., Gardner, M.-A., Parizeau, M., & Gagné, C. (2012). DEAP:\nEvolutionary algorithms made easy. Journal of Machine Learning Research, 13(70),\n2171-2175.\nHendel, G. (2022). Adaptive large neighborhood search for mixed integer programming.\nMathematical Programming Computation, 14(2), 185-221. https://doi.org/10.1007/\ns12532-021-00209-7\nMejía-de-Dios, J.-A., & Mezura-Montes, E. (2022). Metaheuristics: A Julia package for\nsingle- and multi-objective optimization. Journal of Open Source Software, 7(78), 4723.\nhttps://doi.org/10.21105/joss.04723\nMiranda, L. J. (2018). PySwarms: A research toolkit for particle swarm optimization in Python.\nJournal of Open Source Software, 3(21), 433. https://doi.org/10.21105/joss.00433\nParejo, J. A., Ruiz-Cortés, A., Lozano, S., & Fernandez, P. (2012). Metaheuristic optimization\nframeworks: A survey and benchmarking. Soft Computing, 16(3), 527-561. https:\n//doi.org/10.1007/s00500-011-0754-8\nPisinger, D., & Røpke, S. (2010). Large neighborhood search. In M. Gendreau (Ed.),\nHandbook of metaheuristics (2nd ed., pp. 399-420). Springer. https://doi.org/10.1007/\n978-1-4419-1665-5_13\nReijnen, R., Zhang, Y., Lau, H. C., & Bukhsh, Z. (2022). Operator selection in adaptive large\nneighborhood search using deep reinforcement learning. arXiv. https://doi.org/10.48550/\narxiv.2211.00759\nRøpke, S., & Pisinger, D. (2006). An adaptive large neighborhood search heuristic for the\npickup and delivery problem with time windows. Transportation Science, 40(4), 455-472.\nhttps://doi.org/10.1287/trsc.1050.0135\nSantini, A. (2019). Adaptive large neighbourhood search. In GitHub repository. https:\n//github.com/alberto-santini/adaptive-large-neighbourhood-search.\nSantini, A., Røpke, S., & Hvattum, L. M. (2018). A comparison of acceptance criteria for the\nadaptive large neighbourhood search metaheuristic. Journal of Heuristics, 24(5), 783-815.\nhttps://doi.org/10.1007/s10732-018-9377-x\nScott, E. O., & Luke, S. (2019). ECJ at 20: Toward a general metaheuristics toolkit. Proceedings of the Genetic and Evolutionary Computation Conference Companion, 1391-1398.\nhttps://doi.org/10.1145/3319619.3326865\nSwan, J., Adriaensen, S., Brownlee, A. E. I., Hammond, K., Johnson, C. G., Kheiri, A., Krawiec,\nF., Merelo, J. J., Minku, L. L., Özcan, E., Pappa, G. L., García-Sánchez, P., Sörensen, K.,\nVoß, S., Wagner, M., & White, D. R. (2022). Metaheuristics “in the large.” European\nJournal of Operational Research, 297(2), 393-406. https://doi.org/10.1016/j.ejor.2021.\n05.042\nWindras Mara, S. T., Norcahyo, R., Jodiawan, P., Lusiantoro, L., & Rifai, A. P. (2022). A\nsurvey of adaptive large neighborhood search algorithms and applications. Computers &\nOperations Research, 146, 105903. https://doi.org/10.1016/j.cor.2022.105903",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10134,
+   "char_end": 10387,
+   "text": "Wouda, N. A., Aslan, A., & Vis, I. F. A. (2023). An adaptive large neighbourhood search\nmetaheuristic for hourly learning activity planning in personalised learning. Computers &\nOperations Research, 151, 106089. https://doi.org/10.1016/j.cor.2022.106089",
+   "margin_text": ""
+  }
+ ]
+}

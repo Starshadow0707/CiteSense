@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P154",
+ "doi": "10.21105/joss.03465",
+ "title": "nnde: A Python package for solving differential equations using neural networks",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.03465.pdf",
+ "pdf_sha256": "c751cf9b81260074ad29919d262652d6166c019d79ca0c7dcdf7a92d67e506fc",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 199,
+   "doc_offset": 199,
+   "heading_end": 206,
+   "bbox": [
+    166.9,
+    254.7,
+    228.2,
+    269.0
+   ],
+   "section_end": 588
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 588,
+   "doc_offset": 588,
+   "heading_end": 605,
+   "bbox": [
+    166.9,
+    370.0,
+    289.7,
+    384.4
+   ],
+   "section_end": 4215
+  },
+  {
+   "heading": "Description",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1021,
+   "doc_offset": 4215,
+   "heading_end": 4226,
+   "bbox": [
+    166.9,
+    268.1,
+    241.1,
+    282.4
+   ],
+   "section_end": 5282
+  },
+  {
+   "heading": "Software repository",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 193,
+   "doc_offset": 5282,
+   "heading_end": 5301,
+   "bbox": [
+    166.9,
+    657.1,
+    293.5,
+    671.4
+   ],
+   "section_end": 5593
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 5593,
+   "heading_end": 5603,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 6468
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3192,
+   "text": "nnde: A Python package for solving differential\nequations using neural networks\nEric Winter1 and R.S. Weigel1\n\n1 Department of Physics and Astronomy, George Mason University, Fairfax, Virginia, USA\n\nSummary\n\nNeural networks have been shown to have the ability to solve differential equations\n(Chakraverty & Mall, 2017; Yadav et al., 2015). nnde is a pure-Python package for the\nsolution of ordinary and partial differential equations of up to second order. We present the\nresults of sample runs showing the effectiveness of the software in solving the two-dimensional\ndiffusion problem.\n\nStatement of need\n\nThe nnde package provides a pure-Python implementation of one of the earliest approaches to\nusing neural networks to solve differential equations - the trial function method (Lagaris et al.,\n1998). The nnde package was initially developed as a vehicle for understanding the internal\nworkings of feedforward neural networks, without the constraints imposed by an existing neural\nnetwork framework. It has since been enhanced to provide the capability to solve differential\nequations of scientific interest, such as the diffusion equation described here. The ultimate\ngoal of the package is to provide the capability to solve systems of coupled partial differential\nequations, such as the equations of magnetohydrodynamics.\nDevelopment of the nnde package began before the widespread adoption of modern neural network software frameworks. In the Python ecosystem, the most popular packages are\nTensorFlow (https://tensorflow.org) and PyTorch (https://pytorch.org). These\nframeworks are designed to be application-neutral - they can be used to develop neural networks with arbitrary architectures for arbitrary learning objectives. The primary advantages\nof these frameworks are autodifferentiation and distributed computing. By recording the\nsequence of mathematical operations performed in the forward pass through the network, autodifferentiation can automatically compute the gradients of the loss function with respect to\neach of the network parameters, as well as the network inputs. The latter capability is central\nto solving differential equations. Autodifferentiation also greatly reduces the volume of code\nthat must be developed to solve a given problem. The distributed computing capability allows\na network to take advantage of GPU-enabled hardware, and multiple compute nodes, to speed\nthe calculation, with little or no code changes required. The nnde package uses a more direct\nmethod - precomputed derivative functions for the components of the differential equations\nof interest and the trial solution. This code is typically faster than TensorFlow or PyTorch,\nbut requires more hand-crafted code to solve a given problem.\nThe most commonly used methods for solving differential equations are the Finite Element\nMethod (FEM) and Finite Difference Method (FDM). However, these methods can be difficult\nto parallelize due to the need for communication between computational elements at the\nboundaries of the allocated subgrids. These models can also have large storage requirements\nfor model outputs. The neural network method is straightforward to parallelize due to the",
+   "margin_text": "DOI: 10.21105/joss.03465\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Patrick Diehl\nReviewers:\n• @taless474\n• @hayesall\n\nSubmitted: 22 May 2021\nPublished: 14 February 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3194,
+   "char_end": 5087,
+   "text": "independent characteristics of the computational nodes in each network layer. Additionally,\nthe trained network solution is more compact than an FDM or FEM solution because storage\nof only the network weights and biases is required. The neural network solution is meshfree and does not require interpolation to retrieve the solution at a non-grid point, as is the\ncase with FDM or FEM. Once the network is trained, computing a solution at any spatial or\ntemporal scale requires only a series of matrix multiplications, one per network layer. The\ntrained solution is a sum of arbitrary differentiable basis functions, and therefore the trained\nsolution is also differentiable, which is particularly useful when computing derived quantities\nsuch as gradients and fluxes. This approach has led to several different classes of methods\nfor solving ODEs and PDEs with neural networks. The recent surge in interest in “physicsinformed neural networks” (Raissi et al., 2019) is an indication of the dynamic nature of the\nfield.\n\nDescription\n\nnnde implements a version of the trial function algorithm described by Lagaris et al. (1998).\nThis software also incorporates a modification of the trial function algorithm to automatically\nincorporate arbitrary Dirichlet boundary conditions of the problem directly into the neural\nnetwork solution.\nAs a concrete example of the sort of problem that can be solved using nnde, consider the\ndiffusion equation in two dimensions:\n(\n)\n@ −\n@2\n@2\nD\n+\n= 0\n@t\n@x2\n@y2\n\nWith all boundaries fixed at 0 and with an initial condition of\n\n(x; y; 0) = sin(πx) sin(πy)\n\nthe analytical solution is\n\n(x; y; t) = e −2π2Dt sin(πx) sin(πy)\na\n\nThe nnde package was used to create a neural network with a single hidden layer and 10\nhidden nodes and trained to solve this problem. The error in the trained solution for the case\nof D = 0:1 is shown as a function of time in Figure 1.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5089,
+   "char_end": 5591,
+   "text": "Figure 1: Difference between the trained neural network solution t (x; y; t) and the analytical solution\na (x; y; t) of the diffusion problem in 2 spatial dimensions using nnde with 10 nodes.\n\nSoftware repository\n\nThe nnde software is available at https://github.com/elwinter/nnde.\nA collection of example python scripts using nnde is available at https://github.com/elwinter/\nnnde_demos.\nA collection of example Jupyter notebooks using nnde is available at https://github.com/\nelwinter/nnde_notebooks.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5593,
+   "char_end": 6468,
+   "text": "References\n\nChakraverty, S., & Mall, S. (2017). Artificial neural networks for engineers and scientists:\nSolving ordinary differential equations. CRC Press. ISBN: 1498781381\nLagaris, I. E., Likas, A., & Fotiadis, D. I. (1998). Artificial neural networks for solving ordinary\nand partial differential equations. IEEE Transactions on Neural Networks, 9(5), 987-1000.\nhttps://doi.org/10.1109/72.712178\nRaissi, M., Perdikaris, P., & Karniadakis, G. E. (2019). Physics-informed neural networks:\nA deep learning framework for solving forward and inverse problems involving nonlinear\npartial differential equations. Journal of Computational Physics, 378, 686-707. https:\n//doi.org/10.1016/j.jcp.2018.10.045\nYadav, N., Yadav, A., & Kumar, M. (2015). An introduction to neural network methods for\ndifferential equations. Springer Netherlands. https://doi.org/10.1007/978-94-017-9816-7",
+   "margin_text": ""
+  }
+ ]
+}

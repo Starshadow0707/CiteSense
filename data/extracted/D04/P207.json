@@ -1,0 +1,151 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P207",
+ "doi": "10.21105/joss.03740",
+ "title": "beamshapes: a Python package to generate directivity patterns for various sound source models",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.03740.pdf",
+ "pdf_sha256": "76fdc6e1c82ffa225a559e2c03451a6984975da3097888edccaf4be891260b0f",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 347,
+   "doc_offset": 347,
+   "heading_end": 354,
+   "bbox": [
+    166.9,
+    253.8,
+    228.2,
+    268.2
+   ],
+   "section_end": 2957
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 648,
+   "doc_offset": 2957,
+   "heading_end": 2974,
+   "bbox": [
+    166.9,
+    525.4,
+    289.7,
+    539.8
+   ],
+   "section_end": 7115
+  },
+  {
+   "heading": "Software packages used in this work",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2555,
+   "doc_offset": 7115,
+   "heading_end": 7150,
+   "bbox": [
+    166.9,
+    484.2,
+    404.4,
+    498.6
+   ],
+   "section_end": 7391
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2831,
+   "doc_offset": 7391,
+   "heading_end": 7407,
+   "bbox": [
+    166.9,
+    564.8,
+    291.7,
+    579.1
+   ],
+   "section_end": 7831
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 3271,
+   "doc_offset": 7831,
+   "heading_end": 7841,
+   "bbox": [
+    166.9,
+    668.9,
+    237.6,
+    683.2
+   ],
+   "section_end": 12721
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2307,
+   "text": "beamshapes: a Python package to generate directivity\npatterns for various sound source models\nThejasvi Beleyur1, 2, 3\n\n1 Centre for the Advanced Study of Collective Behaviour, University of Konstanz, Konstanz 2\nAcoustic and Functional Ecology, Max Planck Institute for Ornithology, Seewiesen 3 Max Planck\nInstitute for Animal Behavior, Radolfzell\nSummary\nSound sources such as human beings or loudspeakers often exhibit a ‘directionality’ in how\nloud they sound at different angles. A listener or microphone placed at various angles at a\nfixed radius will often pick up sometimes drastically different sound levels. The same sound\nsource may however sometimes produce omnidirectional sound fields. The directionality of a\nsound source can be modelled as a combination of the frequency of the emitted sound and\nthe geometry of the vibrating and non-vibrating parts of the sound source itself. The resulting\npattern of sound radiation with angular location is called the directivity of the source (Beranek\n& Mellow, 2012).\nDirectivity (D) describes the relative sound levels at a given angle D(θ) with relation to the\nlevel on-axis (D(0), and thus directivity = Dθ ). Directivity functions exist for a wide variety\nD0\nof sound sources that can be modelled analytically. A well-known example of a directivity\nfunction is of the piston in an infinite baffle. The piston is a circular surface of radius a,\nvibrating back and forth about a hole in an infinite wall or baffle. The directivity is described\nby 2J1(ka×sinθ) , where J is the Bessel’s function of the first kind, k is the wavenumber, where\nka×sinθ\n1\nk = 2πf , where f is the frequency of the sound, and c is the speed of sound. The angle of\nc\nthe receiver is θ, which varies from 0-2π radians in the azimuth. The beamshapes package\naims to provide an easy interface to generate direcitivities of various sound sources.\nDirectivity functions can be used in a two-fold manner: 1) to deliberately engineer devices to\nsuit particular specifications, e.g., loudspeaker sound fields (Beranek & Mellow, 2012) and 2)\nto infer parameters of a sound source itself having assumed a relevant model, e.g., estimating\nthe direction of call emission (Guarato et al., 2011) and mouth aperture of bat echolocation\ncalls (Jakobsen et al., 2013; Kounitsky et al., 2015).",
+   "margin_text": "DOI: 10.21105/joss.03740\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Fabian-Robert Stöter\nReviewers:\n• @nils-werner\n• @hagenw\n\nSubmitted: 09 August 2021\nPublished: 10 January 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2309,
+   "char_end": 4558,
+   "text": "Figure 1: Directivity patterns (Dθ D0 ) of the currently implemented sound sources for a common set\nof ka values for comparison, where k is the wavenumber (2π c f ) and a is the piston radius - or its\nequivalent. The directivity pattern shows the ratio between the off-axis sound level at (θ◦) to the\non-axis level at (0◦) in decibels. A) piston in an infinite baffle B) piston in a sphere with the halfangle aperture α = 30◦, and where the piston radius a = R sin α C) oscillating cap of a sphere with\nα = 30◦, and the equivalent piston radius is a = R sin α D) vibrating point on a sphere, here the\nkR = ka for comparison with the other models.\n\nStatement of need\nA host of published directivity functions exist in the literature, but it is my experience that\ntheir computational implementations remain as in-house scripts that are often in proprietary\nlanguage platforms. To my knowledge, there are no computational implementations of multiparameter sound source directivities. For instance, the levitate package (Andersson, 2018)\nimplements directivities of ‘simple’ sound sources that can be defined with one parameter (e.g.,\npiston in a baffle, circular ring). Since analytical solutions are available, the directivities of\nsimple source models can be rapidly implemented and computed. In contrast to simple source\nmodels, the directivities of other models (as in this package) involve more parameters (e.g.,\npiston in a sphere, oscillating cap of a sphere) and do not have analytical solutions. Their\ndirectivity calculations require numerical routines and run-time optimisation. The advantage of\nmore involved source models is however their ability to capture aspects of experimental sound\nsources. In this paper, I present beamshapes, a Python package that currently implements\ndirectivity patterns for two ‘simple’ and two ‘involved’ sound source models. As of this\npublication, beamshapes version 0.2.0 implements four sound sources: 1) piston in an infinite\nbaffle, 2) point source on a sphere 3) oscillating cap of a sphere, and 4) piston in a sphere.\nComputational implementations of directivity functions often require long run-times due to\nthe intensive numerical routines and arbitrary precision math involved. Long run-times hinder",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4560,
+   "char_end": 8093,
+   "text": "scientific projects in reducing the number of models and parameter space that can be explored.\nbeamshapes boasts parallelised code to generate significant speed-ups in run-times.\nThe availability of openly-available directivity functions will hopefully stir the acoustics, and\nspecifically the bio-acoustics community to rigorously test and compare sound radiation with\nmodels. The availability of multiple implementations allows comparison of data with multiple\nmodels. Until recently, computational power has perhaps been a limiting factor in calculating\ndirectivity functions. Models with easily calculable outputs have thus been favoured (e.g.,\npiston in an infinite baffle), especially in the field of bioacoustics (Mogensen & Møhl, 1979;\nStrother & Mogus, 1970).\nDespite the recent availability of computational power, older, simpler models with limited\nbiological relevance continue to dominate the field of bio-acoustics. For instance, the piston\nin an infinite baffle only predicts the beam-shape for a ±90◦ range off-axis, and assumes\nfront-back symmetry (Figure 1 A). This is unrealistic for most vocalising animals, especially\necholocating bats and odontocetes. However, the piston in an infinite baffle continues to be\na standard reference model for multiple studies ranging over the past decade (Jakobsen et al.,\n2013; Kounitsky et al., 2015; Macaulay et al., 2020). The piston in a sphere, for instance,\nrecreates many of the highly directional central and side lobes and that is seen in bats, while\nalso predicting sound radiation behind the source (Figure 1 B). In contrast to the echolocation\nliterature, the bird (Brumm, 2002; Larsen & Dabelsteen, 1990; Patricelli et al., 2007, 2008;\nWitkin, 1977; Yorzinski & Patricelli, 2010) and frog call literature (Gerhardt, 1975; Rodrı́guez\n& Hödl, 2020) for instance has been dominated by quantitative characterisations of sound\nradiation with no attempts at directly comparing measurements to model predictions. Using\nmodel-based directivity patterns to infer source parameters allows the discovery of common\nparameter spaces that birds occupy and facilitates cross-species comparisons. The oscillating\ncap of a sphere and vibrating point on a sphere (Figure 1 C,D) are two other models of\npotential relevance to bioacousticians attempting to describe the sound radiation of bird and\nfrog calls for instance.\nFuture releases of beamshapes are scheduled to include directivity patterns for additional\nmodels of interest such as rectangular cap of a sphere or piston in a closed finite baffle.\n\nSoftware packages used in this work\n\nbeamshapes relies on the Python open-source ecosystem and is built on the numpy (Harris et\nal., 2020), scipy (Virtanen et al., 2020), sympy (Meurer et al., 2017), mpmath (Johansson\n& others, 2021) and flint (Hart et al., 2011) libraries.\n\nAcknowledgements\nTB thanks Gaurav Dhariwal for his continual math advice and inputs, and Tim Mellow for\nstrong support through sharing his Mathematica code and timely clarifications. TB thanks\nLasse Jakobsen and Holger Goerlitz for productive discussions leading to this project. This\nwork was executed through a combination of TB’s private time, a DAAD stipend, the IMPRS\nfor Organismal Biology, and then finally by a CASCB Medium grant.\n\nReferences\n\nAndersson, C. (2018). Levitate. In GitHub repository. https://github.com/AppliedAcousticsChalmers/\nlevitate; GitHub.\nBeranek, L. L., & Mellow, T. (2012). Acoustics: Sound fields and transducers. Academic\nPress. https://doi.org/10.1016/c2011-0-05897-0",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8095,
+   "char_end": 11660,
+   "text": "Brumm, H. (2002). Sound radiation patterns in nightingale (Luscinia megarhynchos) songs.\nJournal für Ornithologie, 143(4), 468-471. https://doi.org/10.1046/j.1439-0361.2002.\n02045.x\nGerhardt, H. C. (1975). Sound pressure levels and radiation patterns of the vocalizations of\nsome North American frogs and toads. Journal of Comparative Physiology, 102(1), 1-12.\nhttps://doi.org/10.1007/bf00657481\nGuarato, F., Jakobsen, L., Vanderelst, D., Surlykke, A., & Hallam, J. (2011). A method\nfor estimating the orientation of a directional sound source from source directivity and\nmulti-microphone recordings: Principles and application. The Journal of the Acoustical\nSociety of America, 129(2), 1046-1058. https://doi.org/10.1121/1.3519408\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau,\nD., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Fernández del Río, J., Wiebe, M., Peterson, P.,\n… Oliphant, T. E. (2020). Array programming with NumPy. Nature, 585, 357-362.\nhttps://doi.org/10.1038/s41586-020-2649-2\nHart, W., Johansson, F., & Pancratz, S. (2011). FLINT-fast library for number theory.\nCiteseer.\nJakobsen, L., Ratcliffe, J. M., & Surlykke, A. (2013). Convergent acoustic field of view in\necholocating bats. Nature, 493(7430), 93-96. https://doi.org/10.1038/nature11664\nJohansson, F., & others. (2021). Mpmath: A Python library for arbitrary-precision floatingpoint arithmetic (version 1.2.1).\nKounitsky, P., Rydell, J., Amichai, E., Boonman, A., Eitan, O., Weiss, A. J., & Yovel, Y.\n(2015). Bats adjust their mouth gape to zoom their biosonar field of view. Proceedings of\nthe National Academy of Sciences, 112(21), 6724-6729. https://doi.org/10.1073/pnas.\n1422843112\nLarsen, O. N., & Dabelsteen, T. (1990). Directionality of blackbird vocalization. Implications\nfor vocal communication and its further study. Ornis Scandinavica, 37-45. https://doi.\norg/10.2307/3676376\nMacaulay, J. D., Malinka, C. E., Gillespie, D., & Madsen, P. T. (2020). High resolution\nthree-dimensional beam radiation pattern of harbour porpoise clicks with implications for\npassive acoustic monitoring. The Journal of the Acoustical Society of America, 147(6),\n4175-4188. https://doi.org/10.1121/10.0001376\nMeurer, A., Smith, C. P., Paprocki, M., Čertı́k, O., Kirpichev, S. B., Rocklin, M., Kumar, A.,\nIvanov, S., Moore, J. K., Singh, S., & others. (2017). SymPy: Symbolic computing in\npython. PeerJ Computer Science, 3, e103. https://doi.org/10.7717/peerj-cs.103\nMogensen, F., & Møhl, B. (1979). Sound radiation patterns in the frequency domain of\ncries from a vespertilionid bat. Journal of Comparative Physiology, 134(2), 165-171.\nhttps://doi.org/10.1007/bf00610475\nPatricelli, G. L., Dantzker, M. S., & Bradbury, J. W. (2007). Differences in acoustic directionality among vocalizations of the male red-winged blackbird (Agelaius pheoniceus)\nare related to function in communication. Behavioral Ecology and Sociobiology, 61(7),\n1099-1110. https://doi.org/10.1007/s00265-006-0343-5\nPatricelli, G. L., Dantzker, M. S., & Bradbury, J. W. (2008). Acoustic directionality of redwinged blackbird (Agelaius phoeniceus) song relates to amplitude and singing behaviours.\nAnimal Behaviour, 76(4), 1389-1401. https://doi.org/10.1016/j.anbehav.2008.07.005\nRodrı́guez, C., & Hödl, W. (2020). Sound radiation pattern of the advertisement call of\nthe highly territorial poison frog Allobates femoralis. Behavioural Processes, 170, 103996.\nhttps://doi.org/10.1016/j.beproc.2019.103996",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11662,
+   "char_end": 12721,
+   "text": "Strother, G., & Mogus, M. (1970). Acoustical beam patterns for bats: Some theoretical\nconsiderations. The Journal of the Acoustical Society of America, 48(6B), 1430-1432.\nhttps://doi.org/10.1121/1.1912304\nVirtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D.,\nBurovski, E., Peterson, P., Weckesser, W., Bright, J., van der Walt, S. J., Brett, M.,\nWilson, J., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson,\nE., … SciPy 1.0 Contributors. (2020). SciPy 1.0: Fundamental Algorithms for Scientific Computing in Python. Nature Methods, 17, 261-272. https://doi.org/10.1038/\ns41592-019-0686-2\nWitkin, S. R. (1977). The importance of directional sound radiation in avian vocalization.\nThe Condor, 79(4), 490-493. https://doi.org/10.2307/1367730\nYorzinski, J. L., & Patricelli, G. L. (2010). Birds adjust acoustic directionality to beam\ntheir antipredator calls to predators and conspecifics. Proceedings of the Royal Society B:\nBiological Sciences, 277(1683), 923-932. https://doi.org/10.1098/rspb.2009.1519",
+   "margin_text": ""
+  }
+ ]
+}

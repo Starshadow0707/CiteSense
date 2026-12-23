@@ -1,0 +1,258 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P161",
+ "doi": "10.21105/joss.05027",
+ "title": "pytorch-widedeep: A flexible package for multimodal deep learning",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.05027.pdf",
+ "pdf_sha256": "da3d2e2b971466936bbfe080f72ff51fe77573c288c770d59b5fbcd3e842c74a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 231,
+   "doc_offset": 231,
+   "heading_end": 238,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 1749
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1749,
+   "doc_offset": 1749,
+   "heading_end": 1766,
+   "bbox": [
+    166.9,
+    545.9,
+    279.9,
+    559.8
+   ],
+   "section_end": 5563
+  },
+  {
+   "heading": "The Model Hub",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 326,
+   "doc_offset": 5563,
+   "heading_end": 5576,
+   "bbox": [
+    166.9,
+    168.2,
+    265.5,
+    182.1
+   ],
+   "section_end": 5799
+  },
+  {
+   "heading": "The wide component",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 562,
+   "doc_offset": 5799,
+   "heading_end": 5817,
+   "bbox": [
+    166.9,
+    244.9,
+    274.3,
+    256.5
+   ],
+   "section_end": 6041
+  },
+  {
+   "heading": "The deeptabular component",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 804,
+   "doc_offset": 6041,
+   "heading_end": 6066,
+   "bbox": [
+    166.9,
+    315.1,
+    315.2,
+    326.7
+   ],
+   "section_end": 6683
+  },
+  {
+   "heading": "The deepimage component",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1446,
+   "doc_offset": 6683,
+   "heading_end": 6706,
+   "bbox": [
+    166.9,
+    433.2,
+    303.5,
+    444.8
+   ],
+   "section_end": 7472
+  },
+  {
+   "heading": "The deeptext component",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 2235,
+   "doc_offset": 7472,
+   "heading_end": 7494,
+   "bbox": [
+    166.9,
+    575.1,
+    297.7,
+    586.7
+   ],
+   "section_end": 7980
+  },
+  {
+   "heading": "Forms of model training:",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2743,
+   "doc_offset": 7980,
+   "heading_end": 8004,
+   "bbox": [
+    166.9,
+    684.6,
+    316.5,
+    698.5
+   ],
+   "section_end": 8287
+  },
+  {
+   "heading": "Contribution",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 8287,
+   "heading_end": 8299,
+   "bbox": [
+    166.9,
+    102.0,
+    242.4,
+    115.9
+   ],
+   "section_end": 8421
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 134,
+   "doc_offset": 8421,
+   "heading_end": 8437,
+   "bbox": [
+    166.9,
+    170.1,
+    281.3,
+    184.0
+   ],
+   "section_end": 9385
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1098,
+   "doc_offset": 9385,
+   "heading_end": 9395,
+   "bbox": [
+    166.9,
+    399.7,
+    231.8,
+    413.6
+   ],
+   "section_end": 16256
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3026,
+   "text": "pytorch-widedeep: A flexible package for multimodal\ndeep learning\nJavier Rodriguez Zaurin 1 and Pavol Mulinka 2\n\n1 Independent Researcher, Spain 2 Centre Tecnologic de Telecomunicacions de Catalunya\n(CTTC/CERCA), Catalunya, Spain\n\nSummary\nIn recent years datasets have grown in size and diversity, combining different data types.\nMultimodal machine learning projects involving tabular data, images and/or text are gaining\npopularity (e.g. Garg et al. (2022)). Traditional approaches involved independent feature\ngeneration from every data type and their combination in the later stage before passing them\nto an algorithm for classification or regression.\nHowever, with the advent of “easy-to-use” Deep Learning (DL) frameworks such as Tensorflow\n(Abadi et al., 2015) or PyTorch (Paszke et al., 2019), and the subsequent advances in the\nfields of Computer Vision, Natural Language Processing or Deep Learning for Tabular data, it\nis now possible to use state-of-the-art DL models and combine all datasets early in the process.\nThis has two main advantages: (i) we can partially or entirely skip the feature engineering\nstep, and (ii) the representations of each data type are learned jointly. This means that such\nrepresentations contain information: (i) related to the target if the problem is supervised; and\n(ii) how the different data types relate to each other.\nFurthermore, the flexibility inherent to DL approaches allows the usage of techniques primarily\ndesigned only for text and/or images to tabular data, e.g., transfer learning or self-supervised\npre-training.\nWith that in mind, we introduce pytorch-widedeep, a flexible package for multimodal deep\nlearning designed to facilitate the combination of tabular data with text and images.\n\nStatement of need\n\nThere is a small number of packages available to use DL for tabular data alone (e.g., pytorchtabular (Joseph, 2021), pytorch-tabnet or autogluon-tabular (Erickson et al., 2020)) or that\nfocus mainly on combining text and images (e.g., MMF (Singh et al., 2020)). With that in\nmind, our goal is to provide a modular, flexible, and “easy-to-use” framework that allows the\ncombination of a wide variety of models for all data types.\npytorch-widedeep is based on Google’s Wide and Deep Algorithm (Cheng et al., 2016), hence\nits name. The original algorithm is heavily adjusted for multimodal datasets and intended to\nfacilitate the combination of text and images with corresponding tabular data. As opposed\nto Google’s “Wide and Deep” and “Deep and Cross” (R. Wang et al., 2017) architecture\nimplementations in Keras/Tensorflow, we use the wide/cross and deep model design as an\ninitial building block of PyTorch deep learning models to provide the basis for a plethora of\nstate-of-the-art models and architecture implementations that can be seamlessly assembled\nwith just a few lines of code. Additionally, the individual components do not necessarily have\nto be a part of the final architecture. The main components of those architectures are shown\nin Figure 1.",
+   "margin_text": "DOI: 10.21105/joss.05027\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Øystein Sørensen\nReviewers:\n• @siboehm\n• @makoeppel\n\nSubmitted: 13 November 2022\nPublished: 24 June 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3028,
+   "char_end": 5235,
+   "text": "Figure 1: Main components of the pytorch-widedeep architecture. The blue and green boxes in the figure\nrepresent the main data types and their corresponding model components, namely wide, deeptabular,\ndeeptext and deepimage. The yellow boxes represent so-called fully-connected (FC) heads, simply MLPs\nthat one can optionally add on top of the main components. These are referred to in the figure as\nTextHead and ImageHead. The dashed-line rectangles indicate that the outputs from the components\ninside are concatenated if a final FC head (referred to as DeepHead in the figure) is used. The faded-green\ndeeptabular box aims to indicate that the output of the deeptabular component will be concatenated\ndirectly with the output of the deeptext or deepimage components or with the FC heads if these are\nused. Finally, the arrows indicate the connections, which of course, depend on the final architecture that\nthe user chooses to build.\n\nFollowing the notation of (Cheng et al., 2016), the expression for the architecture without a\ndeephead component can be formulated as:\n\n𝜎(𝑊𝑇\n𝑊𝑇𝑎 𝑙 𝑓\n𝑝𝑟𝑒𝑑 =\n𝑤𝑖𝑑𝑒 [𝑥, 𝜙(𝑥)] + ∑ 𝑖\n𝑖 + 𝑏)\n𝑖∈ℐ\n\nWhere ℐ = {𝑑𝑒𝑒𝑝𝑡𝑎𝑏𝑢𝑙𝑎𝑟, 𝑑𝑒𝑒𝑝𝑡𝑒𝑥𝑡, 𝑑𝑒𝑒𝑝𝑖𝑚𝑎𝑔𝑒}, 𝜎 is the sigmoid function, 𝑊 are the\nweight matrices applied to the wide model and to the final activations of the deep models, 𝑎\nare these final activations, 𝜙(𝑥) are the cross-product transformations of the original features\n𝑥, and 𝑏 is the bias term.\nIf there is a deephead component, the previous expression turns into:\n\n𝜎(𝑊𝑇\n𝑊𝑇\n𝑙 𝑓\n𝑝𝑟𝑒𝑑 =\n𝑤𝑖𝑑𝑒 [𝑥, 𝜙(𝑥)] +\n𝑑𝑒𝑒𝑝ℎ𝑒𝑎𝑑 𝑎 𝑑𝑒𝑒𝑝ℎ𝑒𝑎𝑑 + 𝑏)\n\nAt this stage, it is worth mentioning that the library has been built with a special emphasis on\nflexibility. That is, we want users to easily run as many different models as possible and/or\nuse their custom components if they prefer. With that in mind, each and every data type\ncomponent in the figure above can be used independently and in isolation. For example, if the\nuser wants to use a ResNet model to perform classification in an image-only dataset, that is\nperfectly possible using this library. In addition, following some minor adjustments described\nin the documentation, the user can use any custom model for each data type - mainly, a",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5237,
+   "char_end": 8285,
+   "text": "custom model is a standard PyTorch model class that must have a property or attribute called\noutput_dim. This way, the WideDeep collector class knows the size of the incoming activations\nand is able to construct the multimodal model. Examples of how to use custom components\ncan be found in the repository and documentation.\n\nThe Model Hub\nThis section will briefly introduce the current model components available for each data type\nin the library. Remember that the library is constantly under development, and models are\nconstantly added to the “model-hub”.\n\nThe wide component\nThis is a linear model for tabular data where the non-linearities are captured via cross-product\ntransformations. This is the simplest of all components, and we consider it very useful as a\nbenchmark when used on its own.\n\nThe deeptabular component\nCurrently, pytorch-widedeep offers the following models for the so-called deeptabular component:(i) TabMlp, (ii) TabResnet, (iii) TabNet (Arik & Pfister, 2021), (iv) ContextAttentionMLP\n(Z. Yang et al., 2016), (v) SelfAttentionMLP (X. Huang et al., 2020), (vi) TabTransformer (X.\nHuang et al., 2020), (vii) SAINT (Somepalli et al., 2021), (viii) FT-Transformer (Gorishniy\net al., 2021), (ix) TabFastFormer: our adaptation of the FastFormer (Wu et al., 2021), (x)\nTabPerceiver: our adaptation of the Perceiver (Jaegle et al., 2021), (xi) BayesianWide and\n(xii) BayesianTabMlp (both based on Blundell et al. (2015)).\n\nThe deepimage component\nThe image-related component is fully integrated with the newest version of torchvision (TorchVision maintainers & contributors, 2016) (0.13 at the time of writing). This version has Multi-\nWeight Support. Therefore, a variety of model variants are available to use with pre-trained\nweights obtained with different datasets. Currently, the model variants supported by pytorchwidedeep are (i) Resnet (He et al., 2016), (ii) Shufflenet (Zhang et al., 2018), (iii) Resnext\n(Xie et al., 2017), (iv) Wide Resnet (Zagoruyko & Komodakis, 2016), (v) Regnet (Xu et al.,\n2022), (vi) Densenet (G. Huang et al., 2017), (vii) Mobilenet (A. G. Howard et al., 2017), (viii)\nMNasnet (Tan et al., 2019), (ix) Efficientnet (Tan & Le, 2019) and (x) Squeezenet (Iandola\net al., 2016).\n\nThe deeptext component\nCurrently, pytorch-widedeep offers the following models for the deeptext component: (i)\nBasicRNN, (ii) AttentiveRNN and (iii) StackedAttentiveRNN. The library will be integrated\nwith the Huggingface transformers library (Wolf et al., 2019) in the near future. However, it is\nworth mentioning that although transformer-based models are not natively supported by our\nlibrary, these can be used easily with pytorch-widedeep as a custom model (please, see the\ndocumentation for details).\n\nForms of model training:\nTraining single or multi-mode models in pytorch-widedeep is handled by the different training\nclasses. Currently, pytorch-widedeep offers the following training options: (i) “Standard”\nSupervised training, (ii) Supervised Bayesian training, and (iii) Self-supervised pre-training.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8287,
+   "char_end": 11128,
+   "text": "Contribution\npytorch-widedeep is being developed and used by many active community members. Anyone\ncan join the discussion on Slack.\n\nAcknowledgements\nWe acknowledge the work of other researchers, engineers, and programmers from the following\nprojects and libraries:\n• the Callbacks and Initializers structure and code is inspired by the torchsample\nlibrary (TorchSample maintainers & contributors, 2017), which in itself partially inspired\nby Keras (Chollet & others, 2015)\n• the TextProcessor class in this library uses the fastai (J. Howard & Gugger, 2020)\nTokenizer and Vocab; the code at utils.fastai_transforms is a minor adaptation of\ntheir code, so it functions within this library; to our experience, their Tokenizer is the\nbest in class\n• the ImageProcessor class in this library uses code from the fantastic Deep Learning for\nComputer Vision (DL4CV) (Adrian, 2017) book by Adrian Rosebrock\n• we adjusted and integrated ideas of Label and Feature Distribution Smoothing (Y. Yang\net al., 2021)\n• we adjusted and integrated ZILNloss code written in Tensorflow/Keras (X. Wang et al.,\n2019)\n\nReferences\nAbadi, M., Agarwal, A., Barham, P., Brevdo, E., Chen, Z., Citro, C., Corrado, G. S., Davis,\nA., Dean, J., Devin, M., Ghemawat, S., Goodfellow, I., Harp, A., Irving, G., Isard, M., Jia,\nY., Jozefowicz, R., Kaiser, L., Kudlur, M., … Zheng, X. (2015). TensorFlow: Large-scale\nmachine learning on heterogeneous systems. https://www.tensorflow.org/\nAdrian, R. (2017). Deep learning for computer vision with python. PyImageSearch.com.\nArik, S. Ö., & Pfister, T. (2021). Tabnet: Attentive interpretable tabular learning. Proceedings\nof the AAAI Conference on Artificial Intelligence, 35, 6679-6687.\nBlundell, C., Cornebise, J., Kavukcuoglu, K., & Wierstra, D. (2015). Weight uncertainty in\nneural network. International Conference on Machine Learning, 1613-1622.\nCheng, H.-T., Koc, L., Harmsen, J., Shaked, T., Chandra, T., Aradhye, H., Anderson, G.,\nCorrado, G., Chai, W., Ispir, M., & others. (2016). Wide & deep learning for recommender\nsystems. Proceedings of the 1st Workshop on Deep Learning for Recommender Systems,\n7-10. https://doi.org/10.48550/arXiv.1606.07792\nChollet, F., & others. (2015). Keras. https://keras.io.\nErickson, N., Mueller, J., Shirkov, A., Zhang, H., Larroy, P., Li, M., & Smola, A. (2020).\nAutoGluon-tabular: Robust and accurate AutoML for structured data. arXiv. https:\n//doi.org/10.48550/ARXIV.2003.06505\nGarg, M., Wazarkar, S., Singh, M., & Bojar, O. (2022). Multimodality for NLP-centered\napplications: Resources, advances and frontiers. Proceedings of the Thirteenth Language\nResources and Evaluation Conference, 6837-6847.\nGorishniy, Y., Rubachev, I., Khrulkov, V., & Babenko, A. (2021). Revisiting deep learning models for tabular data. Advances in Neural Information Processing Systems, 34,\n18932-18943.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11130,
+   "char_end": 14542,
+   "text": "He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition.\nProceedings of the IEEE Conference on Computer Vision and Pattern Recognition, 770-778.\nhttps://doi.org/10.1109/cvpr.2016.90\nHoward, A. G., Zhu, M., Chen, B., Kalenichenko, D., Wang, W., Weyand, T., Andreetto, M.,\n& Adam, H. (2017). Mobilenets: Efficient convolutional neural networks for mobile vision\napplications. arXiv Preprint arXiv:1704.04861.\nHoward, J., & Gugger, S. (2020). Fastai: A layered API for deep learning. Information, 11(2).\nhttps://doi.org/10.3390/info11020108\nHuang, G., Liu, Z., Van Der Maaten, L., & Weinberger, K. Q. (2017). Densely connected\nconvolutional networks. Proceedings of the IEEE Conference on Computer Vision and\nPattern Recognition, 4700-4708.\nHuang, X., Khetan, A., Cvitkovic, M., & Karnin, Z. (2020). Tabtransformer: Tabular data\nmodeling using contextual embeddings. arXiv Preprint arXiv:2012.06678.\nIandola, F. N., Han, S., Moskewicz, M. W., Ashraf, K., Dally, W. J., & Keutzer, K. (2016).\nSqueezeNet: AlexNet-level accuracy with 50x fewer parameters and< 0.5 MB model size.\narXiv Preprint arXiv:1602.07360.\nJaegle, A., Gimeno, F., Brock, A., Vinyals, O., Zisserman, A., & Carreira, J. (2021). Perceiver:\nGeneral perception with iterative attention. International Conference on Machine Learning,\n4651-4664.\nJoseph, M. (2021). PyTorch tabular: A framework for deep learning with tabular data.\nhttps://arxiv.org/abs/2104.13638\nmaintainers, TorchVision, & contributors. (2016). TorchVision: PyTorch’s computer vision\nlibrary. In GitHub repository. https://github.com/pytorch/vision; GitHub.\nmaintainers, TorchSample, & contributors. (2017). TorchSample: Lightweight pytorch\nfunctions for neural network featuremap sampling. In GitHub repository. https://github.\ncom/ncullen93/torchsample; GitHub.\nPaszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin, Z.,\nGimelshein, N., Antiga, L., Desmaison, A., Kopf, A., Yang, E., DeVito, Z., Raison, M.,\nTejani, A., Chilamkurthy, S., Steiner, B., Fang, L., … Chintala, S. (2019). PyTorch: An\nimperative style, high-performance deep learning library. In Advances in neural information\nprocessing systems 32 (pp. 8024-8035). Curran Associates, Inc. http://papers.neurips.cc/\npaper/9015-pytorch-an-imperative-style-high-performance-deep-learning-library.pdf\nSingh, A., Goswami, V., Natarajan, V., Jiang, Y., Chen, X., Shah, M., Rohrbach, M., Batra,\nD., & Parikh, D. (2020). MMF: A multimodal framework for vision and language research.\nhttps://github.com/facebookresearch/mmf.\nSomepalli, G., Goldblum, M., Schwarzschild, A., Bruss, C. B., & Goldstein, T. (2021). Saint:\nImproved neural networks for tabular data via row attention and contrastive pre-training.\narXiv Preprint arXiv:2106.01342.\nTan, M., Chen, B., Pang, R., Vasudevan, V., Sandler, M., Howard, A., & Le, Q. V. (2019).\nMnasnet: Platform-aware neural architecture search for mobile. Proceedings of the\nIEEE/CVF Conference on Computer Vision and Pattern Recognition, 2820-2828. https:\n//doi.org/10.1109/CVPR.2019.00293\nTan, M., & Le, Q. (2019). Efficientnet: Rethinking model scaling for convolutional neural\nnetworks. International Conference on Machine Learning, 6105-6114.\nWang, R., Fu, B., Fu, G., & Wang, M. (2017). Deep & cross network for ad click predictions.\nIn Proceedings of the ADKDD’17 (pp. 1-7). https://doi.org/10.48550/arXiv.1708.05123",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14544,
+   "char_end": 16256,
+   "text": "Wang, X., Liu, T., & Miao, J. (2019). A deep probabilistic model for customer lifetime value\nprediction. arXiv Preprint arXiv:1912.07753.\nWolf, T., Debut, L., Sanh, V., Chaumond, J., Delangue, C., Moi, A., Cistac, P., Rault, T.,\nLouf, R., Funtowicz, M., & others. (2019). Huggingface’s transformers: State-of-the-art\nnatural language processing. arXiv Preprint arXiv:1910.03771.\nWu, C., Wu, F., Qi, T., Huang, Y., & Xie, X. (2021). Fastformer: Additive attention can be\nall you need. arXiv Preprint arXiv:2108.09084.\nXie, S., Girshick, R., Dollár, P., Tu, Z., & He, K. (2017). Aggregated residual transformations\nfor deep neural networks. Proceedings of the IEEE Conference on Computer Vision and\nPattern Recognition, 1492-1500. https://doi.org/10.1109/CVPR.2017.634\nXu, J., Pan, Y., Pan, X., Hoi, S., Yi, Z., & Xu, Z. (2022). RegNet: Self-regulated network\nfor image classification. IEEE Transactions on Neural Networks and Learning Systems.\nhttps://doi.org/10.1109/TNNLS.2022.3158966\nYang, Y., Zha, K., Chen, Y., Wang, H., & Katabi, D. (2021). Delving into deep imbalanced\nregression. International Conference on Machine Learning, 11842-11851.\nYang, Z., Yang, D., Dyer, C., He, X., Smola, A., & Hovy, E. (2016). Hierarchical attention\nnetworks for document classification. 1480-1489. https://doi.org/10.18653/v1/N16-1174\nZagoruyko, S., & Komodakis, N. (2016).\nWide residual networks.\narXiv Preprint\narXiv:1605.07146. https://doi.org/10.5244/c.30.87\nZhang, X., Zhou, X., Lin, M., & Sun, J. (2018). Shufflenet: An extremely efficient convolutional\nneural network for mobile devices. Proceedings of the IEEE Conference on Computer Vision\nand Pattern Recognition, 6848-6856. https://doi.org/10.1109/CVPR.2018.00716",
+   "margin_text": ""
+  }
+ ]
+}

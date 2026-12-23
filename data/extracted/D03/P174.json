@@ -1,0 +1,189 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P174",
+ "doi": "10.21105/joss.07944",
+ "title": "AquaCrop.jl: A Process-Based Model of Crop Growth",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.07944.pdf",
+ "pdf_sha256": "37dd60c4e93c9f15ad167598e8ea9a166ebdf6e53bb5aedb337792316c7613ad",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 7,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 333,
+   "doc_offset": 333,
+   "heading_end": 340,
+   "bbox": [
+    166.9,
+    260.6,
+    223.2,
+    274.5
+   ],
+   "section_end": 1235
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1235,
+   "doc_offset": 1235,
+   "heading_end": 1252,
+   "bbox": [
+    166.9,
+    442.3,
+    279.9,
+    456.2
+   ],
+   "section_end": 3891
+  },
+  {
+   "heading": "Comparison to original implementation",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 616,
+   "doc_offset": 3891,
+   "heading_end": 3928,
+   "bbox": [
+    166.9,
+    204.1,
+    400.8,
+    218.0
+   ],
+   "section_end": 6009
+  },
+  {
+   "heading": "Examples",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2734,
+   "doc_offset": 6009,
+   "heading_end": 6017,
+   "bbox": [
+    166.9,
+    553.2,
+    223.4,
+    567.1
+   ],
+   "section_end": 8470
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 437,
+   "doc_offset": 8470,
+   "heading_end": 8486,
+   "bbox": [
+    166.9,
+    540.3,
+    281.3,
+    554.2
+   ],
+   "section_end": 8972
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 939,
+   "doc_offset": 8972,
+   "heading_end": 8982,
+   "bbox": [
+    166.9,
+    656.4,
+    231.8,
+    670.3
+   ],
+   "section_end": 13380
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3273,
+   "text": "AquaCrop.jl: A Process-Based Model of Crop Growth\nGabriel Díaz Iturry 1,2, Marco C. Matthies 1,2, Guy Pe’er 1,2, and Daniel\nVedder 1,2,3¶\n\n1 Helmholtz Centre for Environmental Research - UFZ\n2 German Centre for Integrative Biodiversity\nResearch (iDiv) Halle-Jena-Leipzig\n3 Friedrich-Schiller-Universität Jena\n¶ Corresponding author\n\nSummary\nAquaCrop is a simulation model that forecasts the growth and yield of crop plants under\ndifferent environmental and management conditions (Steduto et al., 2009). As a process-based\nmodel, it can be used to optimise farm management, forecast regional yields, or study climate\nchange impacts and sustainable farming practices. Originally developed by the Food and\nAgricultural Organization of the United Nations (FAO), it has been widely applied in agricultural\nresearch.\nHere, we present an expanded reimplementation of the model, translating it from Fortran to\nJulia (Bezanson et al., 2017) and focussing on improving its interoperability with other software\nand models. With AquaCrop.jl, we want to make AquaCrop available to the growing number\nof environmental modellers working in Julia, and contribute to the creation of integrated,\ninterdisciplinary models in the environmental sciences.\n\nStatement of need\nAll agriculture is dependent on the growth of plants, which provide food, fodder, fibre, and\nother resources. Forecasting and optimising crop growth is therefore vital to address global\nfood system challenges, including widespread malnutrition, agriculture-related environmental\ndegradation, and global impacts of climate change (Foley et al., 2011). In this context,\npredictive crop models can be used to inform decision-making. These models use information\nabout environmental parameters (e.g. temperature, rainfall, soil quality) and knowledge of\nplant biology to simulate crop growth over time and estimate yield.\nCrop models range from simple statistical regression approaches to highly complex numerical\nsimulations (Pan & Chen, 2021). Some concentrate on modelling the growth of the plant\nitself (e.g. EPIC, Williams et al., 1989), while others provide submodels for many different\naspects of agricultural systems, such as farm management, livestock, soil processes, or water\nquality (e.g. APSIM, Holzworth et al., 2014).\nAquaCrop is an intermediate-complexity crop model. Its aim is to be complex enough to\nbe accurate but simple enough to be widely usable (Steduto et al., 2009). Indeed, over the\npast years, it has been used to model numerous crops worldwide (Mialyk et al., 2024), and\nhas been shown to produce reliable estimates of crop phenology and yield for multiple crop\nspecies (Kostková et al., 2021). First implemented in Delphi, it was later open-sourced in a\nFortran version (de Roos et al., 2021; Remote Sensing and Data Assimilation Research Group,\n2021/2024). There are also versions available in Matlab, Python, and R, although currently\nthese are not up-to-date with the most recent version (7.2) of the original Fortran model\n(Camargo Rodriguez & Ober, 2019; Foster et al., 2017; Kelly & Foster, 2021).\nAquaCrop.jl expands this portfolio to contribute to the emerging ecosystem of environmental\nresearch software in Julia. To our knowledge, this is the first process-based crop model available",
+   "margin_text": "DOI: 10.21105/joss.07944\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Ethan White\nReviewers:\n• @julienmalard\n• @tonyewong\n\nSubmitted: 21 January 2025\nPublished: 03 June 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3275,
+   "char_end": 6541,
+   "text": "in this language. Our purpose is also to provide a package that can be readily integrated\ninto other scientific software, in order to facilitate the creation of multidisciplinary models of\nsocio-environmental systems (Cabral et al., 2023; Vedder, Fischer, et al., 2024). Specifically,\nwe developed the package to use it as a component within Persefone.jl, a process-based\nmodel of agricultural ecosystems (Vedder, Matthies, et al., 2024). The aim of this model is to\nstudy the impact that agricultural management and policy has on biodiversity, for which the\ngrowth of crop plants is an important mediating factor.\n\nComparison to original implementation\nWe decided to reimplement the full source code of the model rather than simply providing\na wrapper to the original software (though we do this too, see below). The most important\nreason was that we needed to modify the structure to enable better interoperability when\ncoupling the model to other software. In addition, a native Julia implementation allows a\nbetter integration with other Julia libraries, as well as allowing researchers who are familiar\nwith Julia but not with Fortran to work with the model code. In our reimplementation, we\nfollowed a two-layered approach:\nThe core code of AquaCrop.jl was translated verbatim from the original Fortran implementation,\nwhich allows us to quickly integrate changes and updates to the original AquaCrop code.\nAquaCrop.jl supports the original input file formats, and is tested to ensure its output\nconforms to that of the original software (using the data files in the extended-tests branch).\nOn top of this core code, we developed a wrapper layer with an API that improves the\ninteroperability of AquaCrop.jl when used as a package with other software. First, we added\nsupport for standardised input and output file formats (TOML and CSV), and for loading\ninput data from memory rather than disk (for example using output from a coupled model).\nSecond, we bundled all state variables for a simulation in one struct (AquaCropField), thereby\neliminating global state and allowing multiple simulations to be carried out in parallel, as\nwell as making serialisation and data transfer easier. Third, we enabled the model to be\nupdated one day at a time, rather than being executed as a singe batch job. This allows state\nvariables to be inspected and changed on the go, which makes it possible to use the package\nfor bidirectional model coupling as well as interactively.\nOverall, we leave the scientific core of the model unchanged, but make it easier for environmental\nmodellers using Julia to integrate the model into their own work, interface with other libraries\nfor the Julia ecosystem, or adapt the model to suit their needs.\n\nExamples\nMultiple tutorials for different use cases are provided in the documentation. A simple demonstration of a basic run using the data from the AquaCrop.jl/test/testcase directory is shown\nhere:\n\nusing AquaCrop\nusing CairoMakie\nusing Unitful\n\n# First, we specify the input file format:\n# NormalFileRun(): use the original AquaCrop file format\n# TomlFileRun(): use TOML and CSV formatting\n# NoFileRun(): provide input data via the API\nruntype = NormalFileRun();\n\n# Then specify the directory containing the necessary input files",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6543,
+   "char_end": 7255,
+   "text": "parentdir = AquaCrop.test_dir;\n\n# Now we can do a simulation run and plot the results\noutputs = basic_run(; runtype=runtype, parentdir=parentdir);\nfunction plot_basic_out(cropfield, cols)\nx = cropfield[!, \"Date\"]\naux_sz = round(Int, sqrt(length(cols)))\nf = Figure()\nfor (i, coli) in enumerate(keys(cols))\nii, jj = divrem(i-1, aux_sz)\nax = Axis(f[ii, jj],\ntitle = cols[coli][1],\nxlabel = \"Date\",\nylabel = cols[coli][2]\n)\nlines!(ax, x, ustrip.(cropfield[!, coli]))\nax.xticklabelrotation = π/4\nax.xticklabelsize = 8\nax.yticklabelsize = 8\nend\nreturn f\nend\n\nf = plot_basic_out(outputs[:dayout],\nDict(\"CC\"=>[\"Canopy Cover\",\"%\"],\n\"Tavg\"=>[\"Temperature\",\"K\"],\n\"Biomass\"=>[\"Biomass\",\"ton/ha\"],\n\"Rain\"=>[\"Rainfall\",\"mm\"]))",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7257,
+   "char_end": 8031,
+   "text": "Figure 1: Simulated canopy cover and biomass of an alfalfa crop over time, together with daily temperature\nand rainfall.\n\nThe resulting graph is shown in Figure 1. Canopy cover increases during the growing season,\nwith regular harvests taking place. Biomass is shown accumulated over the whole season.\nFigure 2 shows a simulation of the growth of beans (Vicia faba) based on environmental data\nfrom Thuringia, Germany, with historical yield data shown for comparison. This showcases\nthat when well parameterised, AquaCrop.jl forecasts the development of yields over time quite\nreliably (cf. Kostková et al., 2021). As the issue of parameterisation is a complex one, we\nprovide a separate tutorial for this here, using publicly available crop data from Germany as an\nexample.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8033,
+   "char_end": 9429,
+   "text": "Figure 2: Simulated yield of beans (Vicia faba) compared to observed yields in Thuringia, Germany.\n\nTo facilitate comparisons between the Fortran and Julia versions, we made the original version\navailable as a compiled binary using a Julia library package (JLL). This can be called as follows:\nimport Pkg\nPkg.add(\"AquaCrop_jll\")\nimport AquaCrop_jll\n# setup AquaCrop Fortran code input directories and files\nrun(AquaCrop_jll.aquacrop())\n\nAcknowledgements\nGDI, MM, and DV are funded through the project CAP4GI by the Federal Ministry of Education\nand Research (BMBF), within the framework of the Strategy, Research for Sustainability\n(FONA, www.fona.de/en) as part of its Social-Ecological Research funding priority, funding\nno. 01UT2102A. Responsibility for the content of this publication lies with the authors. MM,\nGP, and DV gratefully acknowledge the support of iDiv, funded by the German Research\nFoundation (DFG-FZT 118, 202548816).\n\nReferences\n\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A fresh approach to\nnumerical computing. SIAM Review, 59(1), 65-98. https://doi.org/10.1137/141000671\nCabral, J. S., Mendoza-Ponce, A., da Silva, A. P., Oberpriller, J., Mimet, A., Kieslinger, J.,\nBerger, T., Blechschmidt, J., Brönner, M., Classen, A., Fallert, S., Hartig, F., Hof, C.,\nHoffmann, M., Knoke, T., Krause, A., Lewerentz, A., Pohle, P., Raeder, U., … Zurell, D.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9431,
+   "char_end": 13111,
+   "text": "(2023). The road to integrate climate change projections with regional land-use-biodiversity\nmodels. People and Nature, 6(5), 1716-1741. https://doi.org/10.1002/pan3.10472\nCamargo Rodriguez, A. V., & Ober, E. S. (2019). AquaCropR: Crop Growth Model for R.\nAgronomy, 9(7, 7), 378. https://doi.org/10.3390/agronomy9070378\nde Roos, S., De Lannoy, G. J. M., & Raes, D. (2021). Performance analysis of regional\nAquaCrop (v6.1) biomass and surface soil moisture simulations using satellite and in situ\nobservations. Geoscientific Model Development, 14(12), 7309-7328. https://doi.org/10.\n5194/gmd-14-7309-2021\nFoley, J. A., Ramankutty, N., Brauman, K. A., Cassidy, E. S., Gerber, J. S., Johnston, M.,\nMueller, N. D., O’Connell, C., Ray, D. K., West, P. C., Balzer, C., Bennett, E. M.,\nCarpenter, S. R., Hill, J., Monfreda, C., Polasky, S., Rockström, J., Sheehan, J., Siebert, S.,\n… Zaks, D. P. M. (2011). Solutions for a cultivated planet. Nature, 478(7369), 337-342.\nhttps://doi.org/10.1038/nature10452\nFoster, T., Brozović, N., Butler, A. P., Neale, C. M. U., Raes, D., Steduto, P., Fereres,\nE., & Hsiao, T. C. (2017). AquaCrop-OS: An open source version of FAO’s crop water\nproductivity model. Agricultural Water Management, 181, 18-22. https://doi.org/10.\n1016/j.agwat.2016.11.015\nHolzworth, D. P., Huth, N. I., deVoil, P. G., Zurcher, E. J., Herrmann, N. I., McLean,\nG., Chenu, K., van Oosterom, E. J., Snow, V., Murphy, C., Moore, A. D., Brown, H.,\nWhish, J. P. M., Verrall, S., Fainges, J., Bell, L. W., Peake, A. S., Poulton, P. L.,\nHochman, Z., … Keating, B. A. (2014). APSIM - Evolution towards a new generation\nof agricultural systems simulation. Environmental Modelling & Software, 62, 327-350.\nhttps://doi.org/10.1016/j.envsoft.2014.07.009\nKelly, T. D., & Foster, T. (2021). AquaCrop-OSPy: Bridging the gap between research\nand practice in crop-water modeling. Agricultural Water Management, 254, 106976.\nhttps://doi.org/10.1016/j.agwat.2021.106976\nKostková, M., Hlavinka, P., Pohanková, E., Kersebaum, K. C., Nendel, C., Gobin, A., Olesen,\nJ. E., Ferrise, R., Dibari, C., Takáč, J., Topaj, A., Medvedev, S., Hoffmann, M. P., Stella,\nT., Balek, J., Ruiz-Ramos, M., Rodríguez, A., Hoogenboom, G., Shelia, V., … Trnka,\nM. (2021). Performance of 13 crop simulation models and their ensemble for simulating\nfour field crops in Central Europe. The Journal of Agricultural Science, 159(1-2), 69-89.\nhttps://doi.org/10.1017/S0021859621000216\nMialyk, O., Schyns, J. F., Booij, M. J., Su, H., Hogeboom, R. J., & Berger, M. (2024). Water\nfootprints and crop water use of 175 individual crops for 1990-2019 simulated with a global\ncrop model. Scientific Data, 11(1), 206. https://doi.org/10.1038/s41597-024-03051-3\nPan, H., & Chen, Z. (2021). Crop Growth Modeling and Yield Forecasting. In L. Di & B.\nÜstündağ (Eds.), Agro-geoinformatics: Theory and Practice (pp. 205-220). Springer\nInternational Publishing. https://doi.org/10.1007/978-3-030-66387-2_11\nRemote Sensing and Data Assimilation Research Group. (2024). AquaCrop repository (Version\n7.2). KU Leuven. https://github.com/KUL-RSDA/AquaCrop (Original work published\n2021)\nSteduto, P., Hsiao, T. C., Raes, D., & Fereres, E. (2009). AquaCrop-The FAO Crop Model\nto Simulate Yield Response to Water: I. Concepts and Underlying Principles. Agronomy\nJournal, 101(3), 426-437. https://doi.org/10.2134/agronj2008.0139s\nVedder, D., Fischer, S. M., Wiegand, K., & Pe’er, G. (2024). Developing multidisciplinary\nmechanistic models: Challenges and approaches. Socio-Environmental Systems Modelling,\n6, 18701. https://doi.org/10.18174/sesmo.18701\nVedder, D., Matthies, M., & Pe’er, G. (2024). Persefone.jl (Version 0.6.0). German Centre of",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13113,
+   "char_end": 13380,
+   "text": "Integrative Biodiversity Research (iDiv) Halle-Jena-Leipzig. https://persefone-model.eu/\nWilliams, J. R., Jones, C. A., Kiniry, J. R., & Spanel, D. A. (1989). The EPIC Crop Growth\nModel. Transactions of the ASAE, 32(2), 0497-0511. https://doi.org/10.13031/2013.\n31032",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P567",
+ "doi": "10.21105/joss.02523",
+ "title": "causal-curve: A Python Causal Inference Package to Estimate Causal Dose-Response Curves",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.02523.pdf",
+ "pdf_sha256": "b2327996ce571d3998fdec910fc23c2267db766f8a9993fc1b922c9163cd6e90",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 277,
+   "doc_offset": 277,
+   "heading_end": 284,
+   "bbox": [
+    166.9,
+    263.3,
+    228.2,
+    277.6
+   ],
+   "section_end": 3462
+  },
+  {
+   "heading": "Methods",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 599,
+   "doc_offset": 3462,
+   "heading_end": 3469,
+   "bbox": [
+    166.9,
+    224.2,
+    224.5,
+    238.6
+   ],
+   "section_end": 6012
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 957,
+   "doc_offset": 6012,
+   "heading_end": 6029,
+   "bbox": [
+    166.9,
+    274.0,
+    293.0,
+    288.4
+   ],
+   "section_end": 6580
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1525,
+   "doc_offset": 6580,
+   "heading_end": 6596,
+   "bbox": [
+    166.9,
+    402.0,
+    291.7,
+    416.4
+   ],
+   "section_end": 6734
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1679,
+   "doc_offset": 6734,
+   "heading_end": 6744,
+   "bbox": [
+    166.9,
+    482.1,
+    237.6,
+    496.5
+   ],
+   "section_end": 7652
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2861,
+   "text": "causal-curve: A Python Causal Inference Package to\nEstimate Causal Dose-Response Curves\nRoni W. Kobrosly1, 2\n\n1 Department of Environmental Medicine and Public Health, Icahn School of Medicine at Mount\nSinai, New York, NY, USA 2 Flowcast, 44 Tehama St, San Francisco, CA, USA\n\nSummary\n\nIn academia and industry, randomized controlled experiments (colloquially “A/B tests”) are\nconsidered the gold standard approach for assessing the impact of a treatment or intervention.\nHowever, for ethical or financial reasons, these experiments may not always be feasible to\ncarry out. “Causal inference” methods are a set of approaches that attempt to estimate\ncausal effects from observational rather than experimental data, correcting for the biases that\nare inherent to analyzing observational data (e.g. confounding and selection bias) (Hernán &\nRobins, 2020).\nAlthough significant research and implementation effort has gone towards methods in causal\ninference to estimate the effects of binary treatments (e.g. what was the effect of treatment\n“A” or “B”?), much less has gone towards estimating the effects of continuous treatments.\nThis is unfortunate because there are a great number of inquiries in research and industry that\ncould benefit from tools to estimate the effect of continuous treatments, such as estimating\nhow:\n\n• the number of minutes per week of aerobic exercise causes positive health outcomes,\nafter controlling for confounding effects.\n• increasing or decreasing the price of a product would impact demand (price elasticity).\n• changing neighborhood income inequality (as measured by the continuous Gini index)\nmight or might not be causally related to the neighborhood crime rate.\n• blood lead levels are causally related to neurodevelopment delays in children.\n\ncausal-curve is a Python package created to address this gap; it is designed to perform\ncausal inference when the treatment of interest is continuous in nature. From the observational\ndata that is provided by the user, it estimates the “causal dose-response curve” (or simply the\n“causal curve”).\nIn the current release of the package there are two unique model classes for constructing\nthe causal dose-response curve: the Generalized Propensity Score (GPS) and the Targetted\nMaximum Likelihood Estimation (TMLE) tools. There is also tool to assess causal mediation\neffects in the presence of a continuous mediator and treatment.\ncausal-curve attempts to make the user-experience as painless as possible:\n\n• This package’s API was designed to resemble that of scikit-learn, as this is a\ncommonly used Python predictive modeling framework familiar to most machine learning\npractitioners.\n• All of the major classes contained in causal-curve readily use Pandas DataFrames and\nSeries as inputs, to make this package more easily integrate with the standard Python\ndata analysis tools.",
+   "margin_text": "DOI: 10.21105/joss.02523\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Olivia Guest\nReviewers:\n• @cmparlettpelleriti\n• @tomfaulkenberry\n• @alexjonesphd\n\nSubmitted: 08 July 2020\nPublished: 31 August 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2863,
+   "char_end": 5053,
+   "text": "• A full, end-to-end example of applying the package to a causal inference problem (the\nanalysis of health data) is provided. In addition to this, there are shorter tutorials for\neach of the three major classes are available online in the documentation, along with\nfull documentation of all of their parameters, methods, and attributes.\n\nThis package includes a suite of unit and integration tests made using the pytest framework. The repo containing the latest project code is integrated with TravisCI for continuous\nintegration. Code coverage is monitored via codecov and is presently above 90%.\n\nMethods\n\nThe GPS method was originally described by Hirano (Hirano & Imbens, 2004), and expanded\nby Moodie (Moodie & Stephen, 2010) and more recently by Galagate (Galagate, 2016).\nGPS is an extension of the standard propensity tool method and is essentially the treatment\nassignment density calculated at a particular treatment (and covariate) value. Similar to the\nstandard propensity score approach, the GPS random variable is used to balance covariates. At\nthe core of this tool, generalized linear models are used to estimate the GPS, and generalized\nadditive models are used to estimate the smoothed final causal curve. Compared with this\npackage’s TMLE method, this GPS method is more computationally efficient, better suited\nfor large datasets, but produces significantly wider confidence intervals.\n\nFigure 1: Example of a causal curve generated by the GPS tool.\n\nThe TMLE method is based on van der Laan’s work on an approach to causal inference that\nwould employ powerful machine learning approaches to estimate a causal effect (van der Laan\n& Gruber, 2010). TMLE involves predicting the outcome from the treatment and covariates\nusing a machine learning model, then predicting treatment assignment from the covariates.\nTMLE also employs a substitution “targeting” step to correct for covariate imbalance and\nto estimate an unbiased causal effect. Currently, there is no implementation of TMLE that\nis suitable for continuous treatments. The implemention in causal-curve constructs the\nfinal curve through a series of binary treatment comparisons across the user-specified range of",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5055,
+   "char_end": 7652,
+   "text": "treatment values and then by connecting them. Compared with the package’s GPS method,\nthis TMLE method is double robust against model misspecification, incorporates more powerful\nmachine learning techniques internally, produces significantly smaller confidence intervals,\nhowever it is less computationally efficient.\ncausal-curve allows for continuous mediation assessment with the Mediation tool. As\ndescribed by Imai this approach provides a general approach to mediation analysis that invokes the potential outcomes / counterfactual framework (Imai & Tingley, 2010). While this\napproach can handle a continuous mediator and outcome, as put forward by Imai it only allows\nfor a binary treatment. As mentioned above with the TMLE approach, the tool creates a series\nof binary treatment comparisons and connects them to show the user how mediation varies\nas a function of the treatment. An interpretable, overall mediation proportion is provided as\nwell.\n\nStatement of Need\n\nWhile there are a few established Python packages related to causal inference, to the best\nof the author’s knowledge, there is no Python package available that can provide support\nfor continuous treatments as causal-curve does. Similarly, the author isn’t aware of any\nPython implementation of a causal mediation analysis for continuous treatments and mediators. Finally, the tutorials available in the documentation introduce the concept of continuous\ntreatments and are instructive as to how the results of their analysis should be interpretted.\n\nAcknowledgements\n\nWe acknowledge the valuable feedback from Miguel-Angel Luque, Erica Moodie, and Mark\nvan der Laan during the creation of this project.\n\nReferences\n\nGalagate, D. (2016). Causal inference with a continuous treatment and outcome: Alternative\nestimators for parametric dose-response function with applications. Digital Repository at\nthe University of Maryland.\nHernán, M., & Robins, J. (2020). Causal Inference: What If. Chapman & Hall.\nHirano, K., & Imbens, G. (2004). The propensity score with continuous treatments. Wiley.\nImai, K., K., & Tingley, D. (2010). A General Approach to Causal Mediation Analysis.\nPsychological Methods, 15. doi:10.1037/a0020761\nMoodie, E., & Stephen, D. (2010). Estimation of dose-response functions for longitudinal\ndata using the generalised propensity score. Statistical Methods in Medical Research, 21.\ndoi:10.1177/0962280209340213\nvan der Laan, M., & Gruber, S. (2010). Collaborative double robust penalized targeted\nmaximum likelihood estimation. The International Journal of Biostatistics, 6. doi:10.\n2202/1557-4679.1181",
+   "margin_text": ""
+  }
+ ]
+}

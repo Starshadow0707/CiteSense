@@ -1,0 +1,231 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P719",
+ "doi": "10.21105/joss.09631",
+ "title": "PureML: a transparent NumPy-only deep learning framework for teaching and prototyping",
+ "pdf_file": "data/pdfs/D12/10.21105.joss.09631.pdf",
+ "pdf_sha256": "ba56d7f48e06ba64e7b5f1927a05aa48cf74fb0af6dca79127fb3466da7500f6",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 209,
+   "doc_offset": 209,
+   "heading_end": 216,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 939
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 939,
+   "doc_offset": 939,
+   "heading_end": 956,
+   "bbox": [
+    166.9,
+    426.4,
+    279.9,
+    440.3
+   ],
+   "section_end": 3349
+  },
+  {
+   "heading": "Design and implementation",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 469,
+   "doc_offset": 3349,
+   "heading_end": 3374,
+   "bbox": [
+    166.9,
+    203.9,
+    332.4,
+    217.8
+   ],
+   "section_end": 6122
+  },
+  {
+   "heading": "Quality control",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 64,
+   "doc_offset": 6122,
+   "heading_end": 6137,
+   "bbox": [
+    166.9,
+    144.3,
+    256.9,
+    158.2
+   ],
+   "section_end": 6558
+  },
+  {
+   "heading": "Example usage",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 500,
+   "doc_offset": 6558,
+   "heading_end": 6571,
+   "bbox": [
+    166.9,
+    248.8,
+    256.7,
+    262.7
+   ],
+   "section_end": 7743
+  },
+  {
+   "heading": "Example usage in computational biology",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 38,
+   "doc_offset": 7743,
+   "heading_end": 7781,
+   "bbox": [
+    166.9,
+    128.3,
+    335.7,
+    137.9
+   ],
+   "section_end": 7897
+  },
+  {
+   "heading": "Availability",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 192,
+   "doc_offset": 7897,
+   "heading_end": 7909,
+   "bbox": [
+    166.9,
+    188.6,
+    232.3,
+    202.5
+   ],
+   "section_end": 8159
+  },
+  {
+   "heading": "Future directions",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 454,
+   "doc_offset": 8159,
+   "heading_end": 8176,
+   "bbox": [
+    166.9,
+    281.2,
+    268.7,
+    295.1
+   ],
+   "section_end": 8427
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 722,
+   "doc_offset": 8427,
+   "heading_end": 8443,
+   "bbox": [
+    166.9,
+    361.2,
+    281.3,
+    375.1
+   ],
+   "section_end": 8793
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1088,
+   "doc_offset": 8793,
+   "heading_end": 8803,
+   "bbox": [
+    166.9,
+    453.8,
+    231.8,
+    467.7
+   ],
+   "section_end": 11240
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2878,
+   "text": "PureML: a transparent NumPy-only deep learning\nframework for teaching and prototyping\nYehor Mishchyriak 1\n\n1 Department of Mathematics and Computer Science, Wesleyan University, Middletown, CT, United\nStates\n\nSummary\nPureML is a compact deep-learning framework implemented entirely in NumPy. It provides\na tensor type with reverse-mode automatic differentiation, core neural-network layers and\nlosses, optimizers and learning-rate schedulers, activations, training utilities, and persistence\nfor model and optimizer states. A packaged MNIST dataset makes it easy to benchmark or\nteach end-to-end (LeCun et al., 1998).\nPureML is for learners and instructors who need a small, auditable codebase to illustrate\nend-to-end training; researchers prototyping or auditing algorithms without the overhead of\nmulti-language stacks; and CPU-only or minimal-dependency environments where installing\nPyTorch, TensorFlow/Keras, or JAX is impractical.\n\nStatement of need\n\nModern deep-learning libraries such as PyTorch, TensorFlow/Keras, and JAX provide rich\necosystems but are conceptually and operationally heavy for teaching low-level ML theory, code\nreading, or CPU-only environments (Abadi et al., 2016; Bradbury et al., 2018; Chollet & others,\n2015; Paszke et al., 2019). Pedagogical materials (including standard texts like Deep Learning\n(Goodfellow et al., 2016)) often rely on pseudo-code or small snippets that omit practical details:\nbroadcasting semantics, batching, parameter persistence, computational graph construction,\nvectorization, gradient accumulation, checkpointing, etc. As a result, learners struggle to\nbridge the gap to real systems. At the other end of the spectrum, educational projects like\nmicrograd (Karpathy, 2020) purposefully keep the scope tiny, and minimalist systems like\ntinygrad (Hotz & contributors, 2024) assume a systems background: tinygrad is engineered\nlike a compiler to optimize kernels and targets performance and low-level optimization over\ndidactic readability, effectively teaching how to build PyTorch. Projects like numpy-ml (Bourgin,\n2019) offer a broad catalog of algorithms implemented in NumPy but are not built around\nan autodiff engine and are not aimed at performance; they serve as references rather than\nframeworks for training deep networks.\nPureML aims to sit between these extremes: small enough to audit end-to-end, but featurecomplete enough for nontrivial models. The code remains transparent while supporting batchvectorized computation, dynamic computational graphs, forward pass caching, persistence,\nand related functionality. It focuses on:\n• Explicit reverse-mode autodiff with readable vector-Jacobian products (VJPs) for every\noperation, so gradient flow is inspectable.\n• Minimal runtime dependencies (NumPy and zarr) suitable for laptops, classrooms, and\nCPU-only servers (Harris et al., 2020; Miles et al., 2025).",
+   "margin_text": "DOI: 10.21105/joss.09631\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Evan Spotte-Smith\nReviewers:\n• @sampottinger\n• @paquiteau\n• @Manishms18\n• @yewentao256\n\nSubmitted: 02 December 2025\nPublished: 23 January 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2880,
+   "char_end": 6056,
+   "text": "• Ready-to-run MNIST example to demonstrate end-to-end training without additional\ndownloads (LeCun et al., 1998).\n• Persistence utilities that round-trip models, optimizer slots, and data for reproducible\nexercises or small experiments.\n• Intentional trade-offs: no GPU bindings, a single-file autodiff core with explicit VJPs, and\nan emphasis on readability and auditability. Despite the small surface area, operations\nare vectorized and efficient relying on NumPy.\n\nDesign and implementation\nCore autograd. The Tensor type wraps NumPy arrays, records operations dynamically,\nand executes reverse-mode autodiff with explicit VJPs.\nBroadcasting-aware gradient\nreduction, slice/advanced indexing support, and graph teardown utilities (zero_grad_graph,\ndetach_graph) mirror the behaviors found in larger frameworks while remaining short enough\nto audit. Safe exports (Tensor.numpy) discourage in-place mutation of parameter buffers.\nLayers and losses. The library supplies Affine, Dropout, BatchNorm1d, and Embedding layers.\nLosses include mean squared error, binary cross-entropy (probabilities or logits), and categorical\ncross-entropy with optional label smoothing. Stable softmax and log-softmax implementations\navoid overflow.\nOptimization stack. Optimizers (SGD (Robbins & Monro, 1951) with momentum, AdaGrad\n(Duchi et al., 2011), RMSProp (Tieleman & Hinton, 2012), Adam/AdamW (Kingma & Ba,\n2015)) share a common interface, support coupled or decoupled weight decay, and persist\noptimizer slots via save_state/load_state. Lightweight schedulers (step, exponential, cosine\nannealing (Loshchilov & Hutter, 2016)) operate in-place on optimizer learning rates.\nData utilities and models. A Dataset protocol, TensorDataset, and DataLoader (with slicing\nfast paths and optional shuffling) simplify input pipelines. The bundled MnistDataset streams\ncompressed images/labels from a packaged zarr archive (LeCun et al., 1998). Example models\ninclude a small fully connected MNIST classifier (MNIST_BEATER) and a classical k-nearest\nneighbors classifier.\nPersistence. The ArrayStorage abstraction wraps zarr v3 groups with Blosc compression and\ncan compress to read-only zip archives (Miles et al., 2025). Model parameters, buffers, and\ntop-level literals can be round-tripped to a single .pureml.zip file for reproducibility.\nEcosystem and dependencies. PureML requires only NumPy and zarr at runtime (Harris et al.,\n2020; Miles et al., 2025), targets Python 3.11+, and is distributed on PyPI as ym-pure-ml.\nLogging utilities configure rotating file/console handlers for experiments.\nProject structure at a glance (code modules):\n\npureml/\nmachinery.py\n# Tensor core, autograd graph/VJPs\nlayers.py\n# Affine, BatchNorm1d, Dropout, Embedding\nlosses.py\n# CCE, BCE, MSE\nactivations.py\n# relu, softmax, log-softmax, etc.\noptimizers.py\n# SGD, Adam/AdamW, RMSProp, AdaGrad + schedulers\ntraining_utils.py\n# DataLoader, batching/loop helpers\ndatasets/\nMNIST/dataset.py # packaged MNIST reader (zarr)\nmodels/\nneural_networks/mnist_beater.py\nclassical/knn.py\nutil.py\n# ArrayStorage (zarr persistence), helpers\nbase.py\n# NN base class (save/load, train/eval)\nevaluation.py\n# metrics (accuracy)",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 187.0,
+   "char_start": 6058,
+   "char_end": 7703,
+   "text": "general_math.py\n# math helpers\nlogging_util.py\n# logging setup\n\nQuality control\n\nThe GitHub repository contains a unit test suite (tests/) consisting of 106 tests that cover\nautograd correctness (elementwise ops, broadcasting, slicing, matmul, reshaping), activation\nstability, layers and buffers (including bias toggles and seeding), optimizer and scheduler\nbehavior, persistence round-trips, data utilities, and the MNIST dataset/model flow. The suite\nruns with python -m unittest discover tests.\n\nExample usage\npureml import Tensor\npureml.activations import relu\npureml.layers import Affine\npureml.base import NN\npureml.datasets import MnistDataset\npureml.optimizers import Adam\npureml.losses import CCE\npureml.training_utils import DataLoader\npureml.evaluation import accuracy\nimport time\n\nclass MNIST_BEATER(NN):\n\ndef __init__(self) -> None:\nself.L1 = Affine(28*28, 256)\nself.L2 = Affine(256, 10)\n\ndef predict(self, x: Tensor) -> Tensor:\nx = x.flatten(sample_ndim=2) # passing 2 because imgs in MNIST are 2D\nx = relu(self.L1(x))\n\nx = self.L2(x)\nif self.training:\nreturn x\nreturn x.argmax(axis=x.ndim-1) # argmax over the feature dim\n\nMnistDataset(\"train\") as train, MnistDataset(\"test\") as test:\nmodel = MNIST_BEATER().train()\nopt = Adam(model.parameters, lr=1e-3, weight_decay=1e-2)\nstart_time = time.perf_counter()\nfor _ in range(5):\nfor X, Y in DataLoader(train, batch_size=128, shuffle=True):\nopt.zero_grad()\nlogits = model(X)\nloss = CCE(Y, logits, from_logits=True)\nloss.backward()\nopt.step()\nend_time = time.perf_counter()\nmodel.eval()\nacc = accuracy(model, test, batch_size=1024)\nprint(\"Time taken: \", end_time - start_time, \" sec.\")",
+   "margin_text": "from\nfrom\nfrom\nfrom\nfrom\nfrom\nfrom\nfrom\nfrom\n\nwith"
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7705,
+   "char_end": 10101,
+   "text": "print(f\"Test accuracy: {acc * 100}\")\n\nExample usage in computational biology\nSAWNERGY project builds its skip-gram embedding pipeline for amino acid interaction networks\nusing PureML (link).\n\nAvailability\n\nSource code is available at https://github.com/Yehor-Mishchyriak/PureML.\nThe package is published on PyPI at https://pypi.org/project/ym-pure-ml/.\nDocumentation is available at https://ymishchyriak.com/docs/PUREML-DOCS.\nThe license is Apache-2.0.\n\nFuture directions\nPlanned extensions include convolutional, recurrent, and message-passing layers, attention\nmechanisms, additional activation and loss functions, richer evaluation metrics, and related\ntooling to support a broader range of deep-learning experiments.\n\nAcknowledgements\n\nI am grateful to Professor Kelly M. Thayer (Wesleyan University) for guidance and constructive\nfeedback on this project. I also acknowledge the authors of the Deep Learning textbook,\nwhich informed the design and pedagogy of PureML (Goodfellow et al., 2016). This work was\nsupported by the National Science Foundation under Grant No. CHE-2320718.\n\nReferences\n\nAbadi, M., Barham, P., Chen, J., Chen, Z., Davis, A., & others. (2016). TensorFlow: A system\nfor large-scale machine learning. OSDI. https://doi.org/10.48550/arXiv.1605.08695\nBourgin, D. (2019). Numpy-ml. https://github.com/ddbourgin/numpy-ml\nBradbury, J., Frostig, R., Hawkins, P., Johnson, M. J., Leary, C., Maclaurin, D., Necula, G.,\nPaszke, A., VanderPlas, J., Wanderman-Milne, S., & Zhang, Q. (2018). JAX: Composable\ntransformations of Python+NumPy programs (Version 0.3.13). http://github.com/jaxml/jax\nChollet, F., & others. (2015). Keras. https://keras.io.\nDuchi, J., Hazan, E., & Singer, Y. (2011). Adaptive subgradient methods for online learning\nand stochastic optimization. Journal of Machine Learning Research, 12, 2121-2159.\nhttp://jmlr.org/papers/v12/duchi11a.html\nGoodfellow, I., Bengio, Y., & Courville, A. (2016). Deep learning. MIT Press.\nHarris, C. R., Millman, K. J., Walt, S. J. van der, & others. (2020). Array programming with\nNumPy. Nature, 585(7825), 357-362. https://doi.org/10.1038/s41586-020-2649-2\nHotz, G., & contributors. (2024). Tinygrad. https://github.com/tinygrad/tinygrad\nKarpathy, A. (2020). Micrograd. https://github.com/karpathy/micrograd\nKingma, D. P., & Ba, J. (2015). Adam: A method for stochastic optimization. https:\n//doi.org/10.48550/arXiv.1412.6980",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10103,
+   "char_end": 11240,
+   "text": "LeCun, Y., Bottou, L., Bengio, Y., & Haffner, P. (1998). Gradient-based learning applied to\ndocument recognition. Proceedings of the IEEE, 86(11), 2278-2324. https://doi.org/10.\n1109/5.726791\nLoshchilov, I., & Hutter, F. (2016). SGDR: Stochastic gradient descent with warm restarts.\nhttps://doi.org/10.48550/arXiv.1608.03983\nMiles, A., Kirkham, J., Stansby, D., Papadopoulos Orfanos, D., Hamman, J., & others. (2025).\nZarr-developers/zarr-python: v3.1.5 (Version v3.1.5). https://doi.org/10.5281/zenodo.\n17672242\nPaszke, A., Gross, S., Massa, F., & others. (2019). PyTorch: An imperative style, highperformance deep learning library. Advances in Neural Information Processing Systems, 32.\nhttps://doi.org/10.48550/arXiv.1912.01703\nRobbins, H., & Monro, S. (1951). A stochastic approximation method. The Annals of\nMathematical Statistics, 22(3), 400-407. https://doi.org/10.1214/aoms/1177729586\nTieleman, T., & Hinton, G. (2012). Lecture 6.5 - rmsprop: Divide the gradient by a\nrunning average of its recent magnitude. Coursera: Neural Networks for Machine Learning.\nhttp://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P596",
+ "doi": "10.21105/joss.09738",
+ "title": "aimz: Scalable probabilistic impact modeling",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.09738.pdf",
+ "pdf_sha256": "3b55b5b524d793da1452ce1580ede7b2c229d07a2e3a2155223d79eea5b473b7",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 100,
+   "doc_offset": 100,
+   "heading_end": 107,
+   "bbox": [
+    166.9,
+    235.3,
+    223.2,
+    249.2
+   ],
+   "section_end": 944
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 944,
+   "doc_offset": 944,
+   "heading_end": 961,
+   "bbox": [
+    166.9,
+    386.9,
+    279.9,
+    400.8
+   ],
+   "section_end": 1998
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1998,
+   "doc_offset": 1998,
+   "heading_end": 2016,
+   "bbox": [
+    166.9,
+    574.4,
+    271.1,
+    588.3
+   ],
+   "section_end": 3569
+  },
+  {
+   "heading": "Software design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 340,
+   "doc_offset": 3569,
+   "heading_end": 3584,
+   "bbox": [
+    166.9,
+    168.2,
+    261.7,
+    182.1
+   ],
+   "section_end": 6139
+  },
+  {
+   "heading": "Research impact statement",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2910,
+   "doc_offset": 6139,
+   "heading_end": 6164,
+   "bbox": [
+    166.9,
+    571.0,
+    331.5,
+    585.0
+   ],
+   "section_end": 11005
+  },
+  {
+   "heading": "AI usage disclosure",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 11005,
+   "heading_end": 11024,
+   "bbox": [
+    166.9,
+    102.0,
+    283.0,
+    115.9
+   ],
+   "section_end": 11416
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 411,
+   "doc_offset": 11416,
+   "heading_end": 11432,
+   "bbox": [
+    166.9,
+    206.1,
+    281.3,
+    220.0
+   ],
+   "section_end": 11494
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 489,
+   "doc_offset": 11494,
+   "heading_end": 11504,
+   "bbox": [
+    166.9,
+    262.3,
+    231.8,
+    276.2
+   ],
+   "section_end": 13931
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3227,
+   "text": "aimz: Scalable probabilistic impact modeling\nEunseop Kim 1\n\n1 Eli Lilly and Company, United States\n\nSummary\naimz is a Python library that provides scalable infrastructure for Bayesian modeling and\nprobabilistic simulation. It offers an intuitive, estimator-like interface for fitting Bayesian\nmodels, drawing posterior samples, generating large-scale posterior predictive simulations,\nand comparing outcomes across intervention scenarios with minimal boilerplate. Researchers\nand analysts can explore “what-if” scenarios to understand potential effects under different\ndecisions, generating predictions that reflect the full range of possible outcomes. aimz supports\nadvanced inference methods with efficient, reproducible workflows, making it easy to run\nlarge-scale simulations and serialize structured outputs. These design choices reduce bespoke\nglue code, enable high-throughput analyses, and support rapid iteration and experimentation.\n\nStatement of need\nStandard Bayesian workflows often encounter significant engineering friction when transitioning\nfrom model specification to large-scale predictive simulation and impact evaluation. While core\nprobabilistic programming frameworks offer mature inference algorithms, they lack native\ninfrastructure for the repetitive engineering tasks essential to production-grade analysis:\nstreaming predictive draws without exceeding system memory, managing device-aware sharding\nfor simulation, and coordinating complex interventional scenarios. General machine learning\nlibraries provide scalable prediction pipelines but lack the calibrated uncertainty quantification\nprovided by Bayesian inference. aimz addresses these gaps by consolidating model tracing,\nsharded predictive sampling, and experiment lineage into a single estimator-like object. This\nreduces the bespoke engineering effort required to connect flexible statistical research with\nhigh-throughput data pipelines, supporting reliable and reproducible probabilistic analyses at\nscale.\n\nState of the field\nThe landscape of Bayesian software is largely divided between low-level flexibility and high-level\nrigidity. Core probabilistic programming languages like NumPyro (Phan et al., 2019), PyMC\n(Oriol et al., 2023), and Stan (Carpenter et al., 2017) provide the flexible primitives necessary\nfor custom research but require users to manually handle scaling, parallelization, and other\nperformance considerations. Conversely, domain-specific frameworks like Meridian (Team,\n2025), Robyn (Zhou et al., 2024), PyMC-Marketing (PyMC Labs, 2025), or Prophet (Taylor &\nLetham, 2018) can offer robust end-to-end pipelines but are specialized for particular domains\nsuch as marketing mix modeling or time series forecasting. These tools frequently enforce\nfixed model architectures (e.g., specific adstock transformations or trend decompositions)\nand opaque internal logic that are difficult to adapt for research problems requiring custom\nhierarchical specifications or structural modifications beyond what the framework provides.\naimz is designed to target a middle ground by providing Bayesian infrastructure in an estimatorlike form. It does not prescribe a specific model form; instead, it provides a scalable execution",
+   "margin_text": "DOI: 10.21105/joss.09738\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Richard Liu\nReviewers:\n• @DanWaxman\n• @ankurankan\n\nSubmitted: 05 October 2025\nPublished: 23 April 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3229,
+   "char_end": 7349,
+   "text": "layer for user-defined models, focusing on high-throughput posterior predictive simulation,\nstructured artifact management, and parallelized execution of user-defined interventions. This\nmakes aimz suited for production-grade Bayesian workflows where reproducibility, experiment\nlineage, and scalable simulation are critical requirements.\n\nSoftware design\naimz is designed to support scalable Bayesian analyses in applied settings, allowing users to\niterate quickly across model specifications, inference settings, and intervention scenarios, as\nwell as to handle large datasets and produce reproducible artifacts. It combines the usability\nof general machine learning APIs with the flexibility of probabilistic programming through\na single high-level object (ImpactModel). An ImpactModel wraps a user-defined NumPyro\nmodel function together with an inference strategy, and exposes methods for fitting, prediction,\nand scenario comparison that manage batching, sharding, and artifact serialization internally.\nBuilt atop JAX (Bradbury et al., 2018) and NumPyro, aimz leverages modeling flexibility,\naccelerator-native execution, and composable program transformations such as vectorization\nand sharded execution. It supports (minibatch) stochastic variational inference (SVI) and\nMarkov chain Monte Carlo sampling, just-in-time-compiled parallel predictive streaming to\nchunked Zarr (Miles et al., 2020) stores exposed through Xarray (Hoyer & Hamman, 2017),\nand first-class intervention handling for effect estimation. Integrated MLflow (Zaharia et al.,\n2018) support enables experiment tracking and model lineage.\naimz prioritizes performance as a key consideration. Predictive sampling and effect estimation\nare organized around JIT-accelerated execution, data-parallel sharding, and streaming results\nto disk-backed, chunked storage, enabling sustained throughput for large simulation workloads\nwithout requiring all draws to be retained in memory. This architectural choice comes with\ntrade-offs: only models that are compatible with sharded execution can fully leverage these\noptimizations. Additional orchestration around execution and I/O is required, which aimz\nmanages through a small set of high-level methods, enabling users to focus on analysis while\nmaintaining a consistent interface. At the user interface level, aimz adopts an estimator-like\nAPI with familiar methods such as fit and predict, while still supporting a wide range of\nmodel specifications.\naimz is also designed for integration: results are materialized as structured artifacts (e.g.,\nXarray objects backed by Zarr stores) and can optionally be logged via MLflow for experiment\ntracking and lineage. The combination of a stable, method-based interface and standardized\noutputs makes aimz well suited for AI-enabled workflows, where agentic tools can invoke a\nsmall set of operations and reliably consume the resulting artifacts.\n\nResearch impact statement\naimz enables a class of Bayesian modeling and probabilistic analyses that are otherwise costly\nto implement and difficult to reproduce at scale: fitting flexible probabilistic models, generating\nlarge posterior predictive simulations, and comparing outcomes across intervention scenarios.\nIts research impact is therefore primarily infrastructural, lowering the engineering barrier to\nscalable, uncertainty-aware probabilistic analysis while remaining general enough to support\ndiverse model specifications and inference strategies.\nTo illustrate these properties in practice, we benchmark aimz’s predict method, which performs\nposterior predictive sampling with streaming Zarr writes, on a single AWS EC2 g5.24xlarge\ninstance. The benchmark model is a Bayesian neural network with 100 input features, two\nhidden layers of 128 units each, and a binary outcome, fitted via SVI prior to the benchmark,\nreplicating a scenario in which the model is already trained with no cold-start overhead. For each\ndataset size 𝑛 ∈ {10K, 100K, 1M, 10M, 100M}, reflecting the range from static exploratory\nanalysis to real-time production-scale inference, aimz draws 1,000 posterior predictive samples",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7351,
+   "char_end": 11003,
+   "text": "and writes them to a chunked Zarr store backed by Amazon EFS. Each configuration is repeated\nacross five independent runs.\nThe table below reports the mean wall-clock time and mean peak incremental resident set size\n(RSS), a measure of the additional physical memory consumed by the process during the call.\nFor comparison, NumPyro’s Predictive class, which materializes the full (1,000 × 𝑛) output\narray in device memory, is included where it can run to completion. Both benchmarks use\nonly the public API of each library without custom modifications. Note that the comparison\nis not like-for-like: aimz batches input data, shards computation across all available devices,\ndraws posterior predictive samples using a JIT-compiled forward pass, and streams results to a\nnetwork-attached Zarr store, whereas Predictive runs on a single device with the full dataset\nin memory and returns results directly.\n\n𝑛\naimz time (s)\naimz RSS (MiB)\nNumPyro time (s) NumPyro RSS (MiB)\n10K\n0.4\n607.1\n0.9\n44.3\n100K\n2.6\n789.3\n2.0\n483.6\n1M\n21.3\n966.5\n9.3\n4806.0\n10M\n200.1\n1102.4\nN/A\nN/A\n100M\n2032.9\n2225.3\nN/A\nN/A\n\nBecause aimz writes output incrementally to the Zarr store, its peak RSS grows slowly with 𝑛\n(from roughly 600 MiB at 𝑛 = 10K to about 2.2 GiB at 𝑛 = 100M), while NumPyro’s RSS\nscales linearly and exceeds available memory before reaching 𝑛 = 10M. With 1,000 posterior\nsamples, the dominant cost at large 𝑛 is persisting approximately 4𝑛 KB of predictive draws\nrather than the forward-pass computation itself. The predict method’s streaming architecture\nis specifically designed for this regime, where the volume of output exceeds what can be held in\nmemory. Closing this gap manually with Predictive (e.g., splitting data into batches, sharding\nacross devices, JIT-compiling the sampling loop, incrementally collecting partial outputs) would\neffectively replicate the infrastructure that aimz already provides. For cases where the full\noutput fits comfortably in memory, aimz also provides the predict_on_batch method, which\nreturns results directly without disk I/O. The scripts and configuration details used to produce\nthese results are available in the repository’s paper/benchmark/ directory.\nIn practice, aimz has supported internal analytics workflows within Eli Lilly and Company\nthat require scalable posterior and posterior predictive sampling, consistent output structures,\nand experiment traceability. In this setting, the library has reduced duplicated glue code for\nstreaming predictive draws, coordinating intervention scenarios, and tracking model lineage,\nthereby improving iteration speed and reproducibility across analyses. Its stable estimator-like\ninterface and structured, reproducible outputs also make it well suited for integration with\nAI-enabled workflows, where agentic tools can leverage standardized artifacts for downstream\ntasks.\nBeyond immediate use, aimz is designed as reusable research infrastructure: it exposes arbitrary\nNumPyro model functions through a stable estimator-like interface and standardizes artifacts\n(samples, predictions, and effect estimates) in formats that integrate cleanly with the broader\nscientific Python ecosystem (e.g., Xarray/Zarr) and with experiment tracking via MLflow. This\nmakes it easier for researchers and applied scientists to share models and results, compare\nalternative specifications, and operationalize workflows on larger datasets than would be\npractical with bespoke scripts. Early external adoption is reflected in package index downloads:\nsince its initial public release in June 2025, aimz has been downloaded over 10,000 times via\nPyPI and conda-forge as of January 2026.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11005,
+   "char_end": 13931,
+   "text": "AI usage disclosure\nMicrosoft Copilot was used solely to assist with drafting code docstrings and adding type hints.\nAll suggestions generated by Copilot were carefully reviewed and edited to ensure accuracy and\nconsistency with the implemented functionality. No other generative AI tools were used in the\ndevelopment of the software, the writing of the manuscript, or the preparation of supporting\nmaterials.\n\nAcknowledgements\nThe author acknowledges support from Eli Lilly and Company.\n\nReferences\nBradbury, J., Frostig, R., Hawkins, P., Johnson, M. J., Leary, C., Maclaurin, D., Necula, G.,\nPaszke, A., VanderPlas, J., Wanderman-Milne, S., & Zhang, Q. (2018). JAX: Composable\ntransformations of Python+NumPy programs (Version 0.3.13). http://github.com/jaxml/jax\nCarpenter, B., Gelman, A., Hoffman, M. D., Lee, D., Goodrich, B., Betancourt, M., Brubaker,\nM., Guo, J., Li, P., & Riddell, A. (2017). Stan: A probabilistic programming language.\nJournal of Statistical Software, 76(1), 1-32. https://doi.org/10.18637/jss.v076.i01\nHoyer, S., & Hamman, J. (2017). Xarray: N-D labeled arrays and datasets in Python. Journal\nof Open Research Software, 5(1). https://doi.org/10.5334/jors.148\nMiles, A., Kirkham, J., Durant, M., Bourbeau, J., Onalan, T., Hamman, J., Patel, Z., shikharsg,\nRocklin, M., dussin, raphael, Schut, V., Andrade, E. S. de, Abernathey, R., Noyes, C.,\nsbalmer, bot, pyup.io, Tran, T., Saalfeld, S., Swaney, J., … Banihirwe, A. (2020). Zarrdevelopers/zarr-python: v2.4.0 (Version v2.4.0). Zenodo. https://doi.org/10.5281/zenodo.\n3773450\nOriol, A.-P., Virgile, A., Colin, C., Larry, D., J., F. C., Maxim, K., Ravin, K., Jupeng, L., C.,\nL. C., A., M. O., Michael, O., Ricardo, V., Thomas, W., & Robert, Z. (2023). PyMC:\nA modern and comprehensive probabilistic programming framework in Python. PeerJ\nComputer Science, 9, e1516. https://doi.org/10.7717/peerj-cs.1516\nPhan, D., Pradhan, N., & Jankowiak, M. (2019). Composable effects for flexible and accelerated\nprobabilistic programming in NumPyro. arXiv Preprint arXiv:1912.11554.\nPyMC Labs. (2025). Marketing statistical models in PyMC (Version 0.16.0). https://github.\ncom/pymc-labs/pymc-marketing\nTaylor, S. J., & Letham, B. (2018). Forecasting at scale. The American Statistician, 72(1),\n37-45. https://doi.org/10.1080/00031305.2017.1380080\nTeam, G. M. M. M. M. (2025). Meridian: Marketing mix modeling (Version 1.2.1). https:\n//github.com/google/meridian\nZaharia, M. A., Chen, A., Davidson, A., Ghodsi, A., Hong, S. A., Konwinski, A., Murching,\nS., Nykodym, T., Ogilvie, P., Parkhe, M., Xie, F., & Zumar, C. (2018). Accelerating\nthe machine learning lifecycle with MLflow. IEEE Data Eng. Bull., 41, 39-45. https:\n//dblp.org/rec/journals/debu/ZahariaCD0HKMNO18\nZhou, G., Lares, B., Skokan, I., & Sentana, L. (2024). Robyn: Semi-automated marketing\nmix modeling (MMM) from Meta marketing science (Version 3.12.0). https://doi.org/10.\n32614/cran.package.robyn",
+   "margin_text": ""
+  }
+ ]
+}

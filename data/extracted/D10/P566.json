@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P566",
+ "doi": "10.21105/joss.02448",
+ "title": "Chips-n-Salsa: A Java Library of Customizable, Hybridizable, Iterative, Parallel, Stochastic, and Self-Adaptive Local Search Algorithms",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.02448.pdf",
+ "pdf_sha256": "1a26ecc4f8c614a6b5e44381a718b89fb7cb4f07fa2c09dfe43761ac7c9277fa",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 240,
+   "doc_offset": 240,
+   "heading_end": 247,
+   "bbox": [
+    166.9,
+    264.5,
+    228.2,
+    278.8
+   ],
+   "section_end": 3577
+  },
+  {
+   "heading": "Chips-n-Salsa Features and Functionality:",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3577,
+   "heading_end": 3618,
+   "bbox": [
+    166.9,
+    100.2,
+    438.7,
+    114.5
+   ],
+   "section_end": 5869
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2292,
+   "doc_offset": 5869,
+   "heading_end": 5886,
+   "bbox": [
+    166.9,
+    503.6,
+    293.0,
+    517.9
+   ],
+   "section_end": 7384
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 7384,
+   "heading_end": 7394,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 13934
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 157.0,
+   "char_start": 0,
+   "char_end": 3575,
+   "text": "Chips-n-Salsa: A Java Library of Customizable,\nHybridizable, Iterative, Parallel, Stochastic, and\nSelf-Adaptive Local Search Algorithms\nVincent A. Cicirello1\n\n1 Computer Science, School of Business, Stockton University, Galloway, NJ 08205\n\nSummary\n\nDiscrete optimization problems are often of practical real-world importance as well as computationally intractable. For example, the traveling salesperson, bin packing, and longest\ncommon subsequence problems are NP-Hard, as is resource constrained scheduling, and many\nsingle-machine scheduling problems (Garey & Johnson, 1979). Polynomial time algorithms\nfor such problems are unlikely to exist, and the best known algorithms that guarantee optimal\nsolutions have a worst-case exponential runtime. It is thus common to use stochastic local\nsearch and other metaheuristics (Gonzalez, 2018). Stochastic local search algorithms begin at\na random search state, and apply a sequence of neighbor transitions to nearby search states.\nThis includes perturbative (Hoos & Stützle, 2018) algorithms like simulated annealing (Delahaye, Chaimatanan, & Mongeau, 2019) and hill climbers (Hoos & Stützle, 2018), where each\nsearch state is a complete candidate feasible solution, and a mutation operator makes a small\nrandom modification to move to another local candidate solution; and also includes constructive (Hoos & Stützle, 2018) algorithms like stochastic samplers (Bresina, 1996; Cicirello &\nSmith, 2005; Grasas, Juan, Faulin, de Armas, & Ramalhinho, 2017; Langley, 1992; Reyes-\nRubiano, Calvet, Juan, Faulin, & Bové, 2020), where each search state is a partial solution\nthat is iteratively transformed into a complete solution. Stochastic local search algorithms do\nnot guarantee optimal solutions. However, they often find near-optimal solutions in much less\ntime than systematic search. They also offer an anytime property (Jesus, Liefooghe, Derbel,\n& Paquete, 2020; Zilberstein, 1996), where solution quality improves with runtime.\nChips-n-Salsa is a Java library of customizable, hybridizable, iterative, parallel, stochastic,\nand self-adaptive local search algorithms. Its focus is discrete optimization, but also supports\ncontinuous optimization. The library provides a variety of solution representations, including BitVector and IntegerVector classes, indexable vectors of bits and integers, respectively,\nalong with corresponding mutation operators. The library utilizes our significant prior research\non permutation optimization problems, providing an extensive set of mutation operators for\npermutations (Cicirello, 2016; Cicirello & Cernera, 2013), including window-limited mutation (Cicirello, 2014). It uses the JavaPermutationTools (JPT) (Cicirello, 2018a) library for\nefficiently representing solutions to such problems. For continuous problems, Chips-n-Salsa\nprovides a RealVector class, Gaussian mutation (Petrowski & Ben-Hamida, 2017), Cauchy\nmutation (Petrowski & Ben-Hamida, 2017), and uniform mutation. The library includes\noptimization problems useful for benchmarking metaheuristic implementations, such as the\nwell-known OneMax problem (Doerr & Neumann, 2019), BoundMax (generalization of One-\nMax to integers), the Permutation in a Haystack problem (Cicirello, 2016), and polynomial\nroot finding.\nThe repository (https://github.com/cicirello/Chips-n-Salsa) contains the library source code,\nand programs with examples of key functionality. API and other documentation is hosted\non the web (https://chips-n-salsa.cicirello.org/). The library can be integrated into projects\nusing maven via GitHub Packages.",
+   "margin_text": "DOI: 10.21105/joss.02448\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Gabriela Alessio Robles\nReviewers:\n• @nnadeau\n• @mbdemoraes\n\nSubmitted: 19 June 2020\nPublished: 17 August 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3577,
+   "char_end": 7382,
+   "text": "Chips-n-Salsa Features and Functionality:\n\n• Stochastic Local Search Algorithms: The library supports simulated annealing (Delahaye et al., 2019), with all of the common annealing schedules, as well as advanced\nannealing schedules. It includes common forms of hill climbing (Hoos & Stützle, 2018),\nand several stochastic sampling (Grasas et al., 2017) algorithms, such as iterative sampling (Langley, 1992), Heuristic Biased Stochastic Sampling (HBSS) (Bresina, 1996),\nValue Biased Stochastic Sampling (VBSS) (Cicirello, 2003; Cicirello & Smith, 2005),\nand stochastic sampling with acceptance bands (Gomes, Selman, & Kautz, 1998; Oddi\n& Smith, 1997). We optimized random number generation based on our prior research\nto minimize the runtime impact of one of the more costly operations of a metaheuristic\n(Cicirello, 2018b).\n• Customizable: Chips-n-Salsa uses generic types enabling using the library to optimize\nother representations beyond what is provided in the library. It also enables easily\nintegrating new mutation operators, and customizing all stages of the local search (e.g.,\nchoice of annealing schedule for simulated annealing).\n• Hybridizable: Chips-n-Salsa supports integrating multiple forms of local search (e.g.,\nhybrids of hill climbing with simulated annealing), creating hybrid mutation operators\n(e.g., combining multiple mutation operators), and running more than one type of search\nfor the same problem concurrently using multiple threads as a form of algorithm portfolio\n(Gomes & Selman, 2001; Tong, Liu, & Yao, 2019).\n• Iterative: Chips-n-Salsa supports multistart metaheuristics, including several restart\nschedules (Cicirello, 2017; Luby, Sinclair, & Zuckerman, 1993) for varying the run\nlengths across the restarts.\n• Parallel: Chips-n-Salsa enables parallel execution of multiple instances of the same, or\ndifferent, stochastic local search algorithms for a problem instance to accelerate search\nby exploiting multicore architectures (Cicirello, 2017).\n• Self-Adaptive: Chips-n-Salsa includes adaptive annealing schedules (Hubin, 2019; Štefankovič, Vempala, & Vigoda, 2009) for simulated annealing, such as Modified Lam\n(Boyan, 1998; Cicirello, 2007), self-tuning variations of the simpler annealing schedules,\nand adaptive restart schedules (Cicirello, 2017).\n\nStatement of Need\n\nThe target audience of Chips-n-Salsa includes those conducting computational research in\ndiverse domains, wherever applications of NP-Hard optimization problems is important. Existing local search open source implementations are often intimately tied to a specific problem,\nand usually a specific form of local search. For example, a GitHub search finds countless\nsolvers for problems like Boolean Satisfiability or the Traveling Salesperson. Such problemdependent implementations are not easily adapted to new problems. There are notable exceptions. In particular, ECJ (Scott & Luke, 2019) and Jenetics (Jenetics, 2020) are both\nmature and well-maintained Java libraries for genetic algorithms and related forms of evolutionary computation. They are problem-independent, support multiple representations, and\ninclude multithreaded capabilities. Their focus, however, is on population-based evolutionary\nsearch; whereas Chips-n-Salsa is focused on single-solution algorithms. Another especially\nnoteworthy project is emili (Pagnozzi & Stützle, 2019), which is a C++ framework supporting hybrid, single-solution, stochastic local search algorithms. Chips-n-Salsa is problemindependent, representation-independent, and supports hybrid local search, as well as parallel\nexecution to easily exploit multicore architectures to speed up problem solving. Furthermore,\nthe self-adaptive and self-tuning features streamline development, eliminating the need for the\ndeveloper to tune control parameters.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7384,
+   "char_end": 10555,
+   "text": "References\n\nBoyan, J. A. (1998). Learning evaluation functions for global optimization (PhD thesis).\nCarnegie Mellon University, USA.\nBresina, J. L. (1996). Heuristic-biased stochastic sampling. In Proceedings of the thirteenth\nnational conference on artificial intelligence - volume 1 (pp. 271-278). AAAI Press.\nCicirello, V. A. (2003). Boosting stochastic problem solvers through online self-analysis of\nperformance (PhD thesis). The Robotics Institute, School of Computer Science, Carnegie\nMellon University, Pittsburgh, PA.\nCicirello, V. A. (2007). On the design of an adaptive simulated annealing algorithm. In\nProceedings of the international conference on principles and practice of constraint programming first workshop on autonomous search. AAAI Press.\nCicirello, V. A. (2014). On the effects of window-limits on the distance profiles of permutation\nneighborhood operators. In Proceedings of the 8th international conference on bio-inspired\ninformation and communications technologies (pp. 28-35). doi:10.4108/icst.bict.2014.\n257872\nCicirello, V. A. (2016). The permutation in a haystack problem and the calculus of search\nlandscapes. IEEE Transactions on Evolutionary Computation, 20(3), 434-446. doi:10.\n1109/TEVC.2015.2477284\nCicirello, V. A. (2017). Variable annealing length and parallelism in simulated annealing. In\nProceedings of the tenth international symposium on combinatorial search (socs 2017)\n(pp. 2-10). AAAI Press.\nCicirello, V. A. (2018a). JavaPermutationTools: A java library of permutation distance metrics. Journal of Open Source Software, 3(31), 950. doi:10.21105/joss.00950\nCicirello, V. A. (2018b). Impact of random number generation on parallel genetic algorithms.\nIn Proceedings of the thirty-first international florida artificial intelligence research society\nconference (pp. 2-7). AAAI Press.\nCicirello, V. A., & Cernera, R. (2013). Profiling the distance characteristics of mutation\noperators for permutation-based genetic algorithms. In Proceedings of the twenty-sixth\ninternational florida artificial intelligence research society conference (pp. 46-51). AAAI\nPress.\nCicirello, V. A., & Smith, S. F. (2005). Enhancing stochastic search performance by valuebiased randomization of heuristics. Journal of Heuristics, 11(1), 5-34. doi:10.1007/\ns10732-005-6997-8\nDelahaye, D., Chaimatanan, S., & Mongeau, M. (2019). Simulated annealing: From basics\nto applications. In M. Gendreau & J.-Y. Potvin (Eds.), Handbook of metaheuristics (pp.\n1-35). Springer. doi:10.1007/978-3-319-91086-4_1\nDoerr, B., & Neumann, F. (2019). Theory of evolutionary computation: Recent developments\nin discrete optimization. Natural computing series. Springer. ISBN: 9783030294144\nGarey, M. R., & Johnson, D. S. (1979). Computers and intractability: A guide to the theory\nof np-completeness. W. H. Freeman. ISBN: 0716710455\nGomes, C. P., & Selman, B. (2001). Algorithm portfolios. Artificial Intelligence, 126(1),\n43-62. doi:10.1016/S0004-3702(00)00081-3\nGomes, C. P., Selman, B., & Kautz, H. (1998). Boosting combinatorial search through\nrandomization. In Proceedings of the fifteenth national conference on artificial intelligence\n(pp. 431-437). AAAI Press.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10557,
+   "char_end": 13934,
+   "text": "Gonzalez, T. F. (Ed.). (2018). Handbook of approximation algorithms and metaheuristics\nmethologies and traditional applications (2nd ed., Vol. 1). Chapman; Hall/CRC. doi:10.\n1201/9781351236423\nGrasas, A., Juan, A. A., Faulin, J., de Armas, J., & Ramalhinho, H. (2017). Biased randomization of heuristics using skewed probability distributions: A survey and some applications.\nComputers & Industrial Engineering, 110, 216-228. doi:10.1016/j.cie.2017.06.019\nHoos, H. H., & Stützle, T. (2018). Stochastic local search. In Handbook of approximation\nalgorithms and metaheuristics methologies and traditional applications (2nd ed., Vol. 1).\nChapman; Hall/CRC.\nHubin, A. (2019). An adaptive simulated annealing em algorithm for inference on nonhomogeneous hidden markov models. In Proceedings of the international conference on\nartificial intelligence, information processing and cloud computing (pp. 1-9). ACM Press.\ndoi:10.1145/3371425.3371641\nJesus, A. D., Liefooghe, A., Derbel, B., & Paquete, L. (2020). Algorithm selection of anytime\nalgorithms. In Proceedings of the 2020 genetic and evolutionary computation conference\n(pp. 850-858). ACM Press. doi:10.1145/3377930.3390185\nLangley, P. (1992). Systematic and nonsystematic search strategies. In Proceedings of the\nfirst international conference on artificial intelligence planning systems (pp. 145-152).\nMorgan Kaufmann. doi:10.1016/b978-0-08-049944-4.50022-7\nLuby, M., Sinclair, A., & Zuckerman, D. (1993). Optimal speedup of las vegas algorithms.\nInformation Processing Letters, 47(4), 173-180. doi:10.1016/0020-0190(93)90029-9\nOddi, A., & Smith, S. F. (1997). Stochastic procedures for generating feasible schedules. In\nProceedings of the fourteenth national conference on artificial intelligence (pp. 308-314).\nAAAI Press.\nPagnozzi, F., & Stützle, T. (2019). Automatic design of hybrid stochastic local search algorithms for permutation flowshop problems. European Journal of Operational Research,\n276(2), 409-421. doi:10.1016/j.ejor.2019.01.018\nPetrowski, A., & Ben-Hamida, S. (2017). Evolutionary algorithms. Computer engineering:\nMetaheuristics. Wiley. doi:10.1002/9781119136378\nReyes-Rubiano, L. S., Calvet, L., Juan, A. A., Faulin, J., & Bové, L. (2020). A biasedrandomized variable neighborhood search for sustainable multi-depot vehicle routing problems. Journal of Heuristics, 26(3), 401-422. doi:10.1007/s10732-018-9366-0\nScott, E. O., & Luke, S. (2019). ECJ at 20: Toward a general metaheuristics toolkit. In Proceedings of the genetic and evolutionary computation conference companion (pp. 1391-\n1398). ACM Press. doi:10.1145/3319619.3326865\nŠtefankovič, D., Vempala, S., & Vigoda, E. (2009). Adaptive simulated annealing: A nearoptimal connection between sampling and counting. Journal of the ACM, 56(3), 18:1-\n18:36. doi:10.1145/1516512.1516520\nTong, H., Liu, J., & Yao, X. (2019). Algorithm portfolio for individual-based surrogate-assisted\nevolutionary algorithms. In Proceedings of the genetic and evolutionary computation\nconference (pp. 943-950). ACM Press. doi:10.1145/3321707.3321715\nZilberstein, S. (1996). Using anytime algorithms in intelligent systems. AI Magazine, 17(3),\n73-83. doi:10.1609/aimag.v17i3.1232\nJenetics. (2020). Jenetics - genetic algorithm, genetic programming, evolutionary algorithm,\nand multi-objective optimization. GitHub repository. GitHub. Retrieved from https:\n//jenetics.io/",
+   "margin_text": ""
+  }
+ ]
+}

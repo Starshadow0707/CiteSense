@@ -1,0 +1,188 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P009",
+ "doi": "10.21105/joss.00774",
+ "title": "quanteda: An R package for the quantitative analysis of textual data",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.00774.pdf",
+ "pdf_sha256": "0f23a675512f816cbe6d772f88f33d079fd72e927a55e7eb82d7593e94ad9675",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 536,
+   "doc_offset": 536,
+   "heading_end": 543,
+   "bbox": [
+    166.9,
+    295.1,
+    228.2,
+    309.4
+   ],
+   "section_end": 1985
+  },
+  {
+   "heading": "Corpus management",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1985,
+   "doc_offset": 1985,
+   "heading_end": 2002,
+   "bbox": [
+    166.9,
+    557.5,
+    301.5,
+    571.9
+   ],
+   "section_end": 2520
+  },
+  {
+   "heading": "Natural language processing",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2520,
+   "doc_offset": 2520,
+   "heading_end": 2547,
+   "bbox": [
+    166.9,
+    683.5,
+    352.0,
+    697.8
+   ],
+   "section_end": 3530
+  },
+  {
+   "heading": "Models and textual statistics",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 722,
+   "doc_offset": 3530,
+   "heading_end": 3559,
+   "bbox": [
+    166.9,
+    236.2,
+    356.5,
+    250.5
+   ],
+   "section_end": 4881
+  },
+  {
+   "heading": "Text visualization",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2073,
+   "doc_offset": 4881,
+   "heading_end": 4899,
+   "bbox": [
+    166.9,
+    474.7,
+    281.2,
+    489.0
+   ],
+   "section_end": 5781
+  },
+  {
+   "heading": "Package design",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 55,
+   "doc_offset": 5781,
+   "heading_end": 5795,
+   "bbox": [
+    166.9,
+    356.8,
+    267.7,
+    371.1
+   ],
+   "section_end": 8185
+  },
+  {
+   "heading": "Funding and Support",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 132,
+   "doc_offset": 8185,
+   "heading_end": 8204,
+   "bbox": [
+    166.9,
+    147.5,
+    305.0,
+    161.8
+   ],
+   "section_end": 8528
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 475,
+   "doc_offset": 8528,
+   "heading_end": 8538,
+   "bbox": [
+    166.9,
+    249.5,
+    237.5,
+    263.9
+   ],
+   "section_end": 10853
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2806,
+   "text": "quanteda: An R package for the quantitative analysis of\ntextual data\nKenneth Benoit1, Kohei Watanabe1, Haiyan Wang2, Paul Nulty3,\nAdam Obeng4, Stefan Müller5, and Akitaka Matsuo1\n\n1 Department of Methodology, London School of Economics and Political Science 2 De Beers Inc.\n3 Centre for Research in Arts, Social Science and Humanities, University of Cambridge 4 Facebook,\nInc. (work conducted at the Department of Methodology, London School of Economics and\nPolitical Science) 5 Department of Political Science, Trinity College Dublin\n\nSummary\n\nquanteda is an R package providing a comprehensive workflow and toolkit for natural\nlanguage processing tasks such as corpus management, tokenization, analysis, and visualization. It has extensive functions for applying dictionary analysis, exploring texts\nusing keywords-in-context, computing document and feature similarities, and discovering\nmulti-word expressions through collocation scoring. Based entirely on sparse operations,\nit provides highly efficient methods for compiling document-feature matrices and for manipulating these or using them in further quantitative analysis. Using C++ and multithreading extensively, quanteda is also considerably faster and more efficient than other\nR and Python packages in processing large textual data.\nThe package is designed for R users needing to apply natural language processing to texts,\nfrom documents to final analysis. Its capabilities match or exceed those provided in many\nend-user software applications, many of which are expensive and not open source. The\npackage is therefore of great benefit to researchers, students, and other analysts with fewer\nfinancial resources. While using quanteda requires R programming knowledge, its API is\ndesigned to enable powerful, efficient analysis with a minimum of steps. By emphasizing\nconsistent design, furthermore, quanteda lowers the barriers to learning and using NLP\nand quantitative text analysis even for proficient R programmers.\n\nCorpus management\n\nquanteda makes it easy to manage texts in the form of a “corpus”, which is defined as\na collection of texts that includes document-level variables specific to each text, as well\nas meta-data for documents and for the collection as a whole. With the package, users\ncan easily segment texts by words, paragraphs, sentences, or even user-supplied delimiters\nand tags, group them into larger documents by document-level variables, or subset them\nbased on logical conditions or combinations of document-level variables.\n\nNatural language processing\n\nquanteda is principally designed to allow users a fast and convenient method to construct\na document-feature matrix from a corpus with an ability to perform the most common\nnatural language processing tasks such as tokenizing, stemming, forming n-grams, and",
+   "margin_text": "DOI: 10.21105/joss.00774\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 30 May 2018\nPublished: 06 October 2018\nLicense\nAuthors of papers retain copyright\nand release the work under a Creative Commons Attribution 4.0 International License (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2808,
+   "char_end": 5724,
+   "text": "selecting and weighting features. With these functions, users can easily remove stop\nwords and stem words in numerous languages, select words in a dictionary, and convert\nfrequency counts into weights, for instance using tf-idf scoring.\nUsing the ICU library in the stringi package (Gagolewski, 2018) for text processing,\nquanteda correctly handles Unicode character sets for regular expression matching and\ndetecting word boundaries for tokenization. Once texts are tokenized, quanteda maps\ntokens to a hash table of integers to increase processing speed while reducing memory\nusage. Many of the text processing functions are parallelized using the Intel TBB library\nvia the RcppParallel package (Allaire et al., 2018).\n\nModels and textual statistics\n\nquanteda is especially suited to research because it was designed from the outset for the\nsocial scientific analysis of textual data. Its textmodel_* functions provide native, highly\nefficient implementations of several text analytic scaling methods, such as Wordscores\n(Laver, Benoit, & Garry, 2003), Wordfish (Slapin & Proksch, 2008), class affinity scaling\n(Perry & Benoit, 2017), and correspondence analysis (Greenacre, 1984). More general\ntextmodel functions include efficient implementations of a multinomial Naive Bayes classifier designed specifically for textual data (Manning, Raghavan, & Schütze, 2008) and\nlatent semantic analysis (Deerwester, Dumais, Furnas, Landauer, & Harshman, 1990).\nquanteda also works flexibly and efficiently with dictionaries, and is distributed with the\n2015 version of the Lexicoder Sentiment Dictionary (Young & Soroka, 2012).\nIn addition to models, the package provides a variety of text statistics, such as frequency\nanalysis, “keyness”, lexical diversity, readability, and similarity and distance of documents\nor features. These make use of the sparsity of document-feature matrices - often over 90%\nsparse - and parallelism for efficient, fast computation. quanteda also provides methods\nfor statistically scoring collocations, useful in identifying multi-word expressions.\n\nText visualization\n\nThe package provides extensive methods for visualizing textual analyses, via its family\nof textplot_* functions. These are typically designed to take another package object as\nan input, to produce a specific form of plot. For instance, from a feature co-occurrence\nmatrix, or fcm, we can directly plot a network using textplot_network():\nlibrary(\"quanteda\")\n\n# construct the feature co-occurrence matrix\nexamplefcm <-\ntokens(data_corpus_irishbudget2010, remove_punct = TRUE) %>%\ntokens_tolower() %>%\ntokens_remove(stopwords(\"english\"), padding = FALSE) %>%\nfcm(context = \"window\", window = 5, tri = FALSE)\n\n# choose 30 most frequency features\ntopfeats <- names(topfeatures(examplefcm, 30))\n\n# select the top 30 features only, plot the network\nset.seed(100)\ntextplot_network(fcm_select(examplefcm, topfeats), min_freq = 0.8)",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5726,
+   "char_end": 8051,
+   "text": "Figure 1: Feature co-occurrence network plot example.\n\nPackage design\n\nquanteda has been carefully designed with several key aims in mind.\nConsistency.\nquanteda functions and objects are named systematically such that\ncorpus(), tokens() and dfm() construct those object types, and that corpus_*(),\ntokens_*() and dfm_*() functions return a modified version of these objects. Naming\nconsistency applies also to the extensive built-in data objects in the package, whose\nnames always start with data_* followed by object types. This not only gives the users\na clear overview of the package, but also makes the package more reliable for other\npackages that depend on it.\nAccessibility. quanteda contains extensive manual pages structured around the naming\nrules. Furthermore, there are references, package vignettes, examples, and tutorials on\nthe website at https://quanteda.io. These materials help beginner users understand how\nto use these functions for basic operations and expert users how to combine the functions\nfor advanced text processing and analysis.\nPerformance. quanteda’s performance is enhanced by token hashing and parallel computation implemented in C++, permitting large and fast text analysis even on computers\nwith relatively limited resources (such as laptop computers). Built to use sparse data\nstructures, quanteda can efficiently performs complex textual data analyses, such as\ncomputing distances, calculating feature discrimination statistics (keyness), or model fitting, even for large document-feature matrices.\nTransparency and reproducibility. quanteda is designed to facilitate rigorous, transparent,\nand reproducible scientific analysis of text. Being open-source software, its source code\ncan be scrutinized and corrected by other experts. Its functions are designed to encourage\na reproducible workflow by linking successive processing tasks in a clear, readable manner.\nCompatibility with other packages. For analysis not provided by built-in functions, users\ncan move quanteda objects seamlessly to other packages, such as the stm package for\nstructural topic models (Roberts, Stewart, & Tingley, 2018) or word embedding packages\nlike text2vec (Selivanov & Wang, 2018). quanteda also works well with companion\npackages such as spacyr (Benoit & Matsuo, 2018), an R wrapper to the spaCy Python",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8053,
+   "char_end": 10853,
+   "text": "library (Honnibal & Montani, 2017), and readtext (Benoit & Obeng, 2018), a package\nfor converting and importing text files into R.\n\nFunding and Support\n\nCreated at the London School of Economics in 2013 with funding from the European\nResearch Council (ERC-2011-StG 283794-QUANTESS), quanteda is now supported by\nthe Quanteda Initiative, a non-profit organization founded in 2018 to provide ongoing\nsupport for the “quanteda ecosystem” of open-source text analysis software.\n\nReferences\n\nAllaire, J., Francois, R., Ushey, K., Vandenbrouck, G., Geelnard, M., & Intel. (2018).\nRcppParallel: Parallel programming tools for “rcpp”. Retrieved from https://CRAN.\nR-project.org/package=RcppParallel\nBenoit, K., & Matsuo, A. (2018). Spacyr: Wrapper to the spaCy NLP library. Retrieved\nfrom https://CRAN.R-project.org/package=spacyr\nBenoit, K., & Obeng, A. (2018). Readtext: Import and handling for plain and formatted\ntext files. Retrieved from https://CRAN.R-project.org/package=readtext\nDeerwester, S., Dumais, S. T., Furnas, G. W., Landauer, T. K., & Harshman, R. (1990).\nIndexing by latent semantic analysis. Journal of the American Society for Information\nScience, 41(6), 391-407.\ndoi:10.1002/(SICI)1097-4571(199009)41:6%3C391::AID-\nASI1%3E3.0.CO;2-9\nGagolewski, M. (2018).\nR package stringi: Character string processing facilities.\ndoi:10.5281/zenodo.1292492\nGreenacre, M. J. (1984). Theory and applications of correspondence analysis. London:\nAcademic Press.\nHonnibal, M., & Montani, I. (2017).\nSpaCy 2: Natural language understanding\nwith bloom embeddings, convolutional neural networks and incremental parsing.\ndoi:10.5281/zenodo.1212304\nLaver, M., Benoit, K., & Garry, J. (2003). Extracting policy positions from political texts using words as data. American Political Science Review, 97(2), 311-331.\ndoi:10.1017/S0003055403000698\nManning, C. D., Raghavan, P., & Schütze, H. (2008). Introduction to information retrieval.\nCambridge: Cambridge University Press. doi:10.1017/CBO9780511809071\nPerry, P. O., & Benoit, K. (2017). Scaling Text with the Class Affinity Model. ArXiv\ne-prints. Retrieved from https://arxiv.org/abs/1710.08963\nRoberts, M. E., Stewart, B. M., & Tingley, D. (2018). Stm: R package for structural\ntopic models. Retrieved from http://www.structuraltopicmodel.com\nSelivanov, D., & Wang, Q. (2018). Text2vec: Modern text mining framework for r. Retrieved from https://CRAN.R-project.org/package=text2vec\nSlapin, J. B., & Proksch, S.-O. (2008). A scaling model for estimating time-series\nparty positions from texts. American Journal of Political Science, 52(3), 705-722.\ndoi:10.1111/j.1540-5907.2008.00338.x\nYoung, L., & Soroka, S. (2012). Affective news: The automated coding of sentiment in political texts. Political Communication, 29(2), 205-231. doi:10.1080/10584609.2012.671234",
+   "margin_text": ""
+  }
+ ]
+}

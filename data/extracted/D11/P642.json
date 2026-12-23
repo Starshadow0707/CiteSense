@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P642",
+ "doi": "10.21105/joss.05117",
+ "title": "Carnival: JVM Property graph data unification toolkit",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.05117.pdf",
+ "pdf_sha256": "a6b2c3b7f2111fd049d15054c92d4a6756a937d20383b01bce73a1d7abfa6034",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 329,
+   "doc_offset": 329,
+   "heading_end": 336,
+   "bbox": [
+    166.9,
+    260.6,
+    223.2,
+    274.5
+   ],
+   "section_end": 1110
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1110,
+   "doc_offset": 1110,
+   "heading_end": 1127,
+   "bbox": [
+    166.9,
+    412.4,
+    279.9,
+    426.4
+   ],
+   "section_end": 4368
+  },
+  {
+   "heading": "Uses",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1062,
+   "doc_offset": 4368,
+   "heading_end": 4372,
+   "bbox": [
+    166.9,
+    283.6,
+    186.5,
+    293.3
+   ],
+   "section_end": 7851
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 854,
+   "doc_offset": 7851,
+   "heading_end": 7861,
+   "bbox": [
+    166.9,
+    245.9,
+    231.8,
+    259.8
+   ],
+   "section_end": 9686
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3304,
+   "text": "Carnival: JVM Property graph data unification toolkit\nDavid Birtwell 2, Heather Williams 1, Tom Hutchinson 1, Louis Lee 2,\nHayden Freedman3, and Christian Stoeckert 1\n\n1 University of Pennsylvania, Institute for Biomedical Informatics 2 USC Norris Cancer Center, USA 3\nUniversity of California Irvine, Department of Informatics\n\nSummary\nResearch activities in data rich areas such as biomedical informatics face many data challenges\nincluding harmonizing complex and disparate data, integrating existing knowledge bases into\ndata sets for manual or machine learning analysis, and reproducibility of results. Graphs\nare a powerful data structure for naturally describing complex data. Information about data\nprovenance can be embedded in the graph itself to aid in quality control and reproducibility.\nCarnival is a semantically driven informatics toolkit that enables the aggregation of data from\ndisparate sources into a unified property graph and provides mechanisms to model and interact\nwith the graph in well-defined ways inspired by the Open Biological and Biomedical Ontology\n(OBO) Foundry ontologies.\n\nStatement of need\nLoading, cleansing, and organizing data can dominate the time spent on a data science project\n(Press, 2016). This phenomenon is exacerbated in human subjects research at an academic\nmedical institution where data are very complex, reside in disparate repositories with varying\nlevels of accessibility, are coded by separate yet overlapping coding systems, frequently rely\non manual data entry, and change over time. Data provenance and reproducibility of results\nare important factors in human subjects research. It is no easy task to implement a robust\nconsistent data pipeline with clear data provenance that can be rerun when source data change.\nWhile there are several mature libraries and toolkits that enable visualization and statistical\ncomputation once the analytical data set is generated, there are comparatively fewer data\npreparation tools.\nExisting extract, transform and load (ETL) technologies such as Microsoft SQL Server Integration Services help with data staging. Similarly, data manipulation tools like pandas facilitate\ntransformation of series and matrix data. Carnival distinguishes itself by offering a lightweight\ndata caching mechanism coupled with data manipulation services built on a property graph\nrather than arrays and data frames. Graphs present an alternative to relational data structures\nthat more naturally represent complex and highly relational data and are more adaptive to\nchange. A property graph database is an implementation of the graph structure that represents\ndata as nodes and directed edges (relationships) between the nodes, where nodes and edges\ncan have properties (key/value pairs) associated with them. Carnival’s combination of features\nand graph data representation empowers informaticians and programmers working in complex\ndata domains to build pipelines, utilities, and applications that are comparatively richer in\nsemantics and provenance.\nKnowledge bases in Resource Description Framework (RDF) triplestores can be valuable tools\nto harmonize and enrich complex data. Transforming source relational data into RDF triples\nreflecting a data model is challenging. While there exist relational-to-RDF mappers such as",
+   "margin_text": "DOI: 10.21105/joss.05117\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mark A. Jensen\nReviewers:\n• @kinow\n• @KonradHoeffner\n\nSubmitted: 07 October 2022\nPublished: 23 April 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3306,
+   "char_end": 6995,
+   "text": "Karma (Gupta et al., 2015), the configuration process is labor intensive and the resulting\ntriples may not match a data model, particularly one of sufficient complexity.\nCarnival was developed to create domain-specific property graph data models, and provide\ntools to create robust pipelines to import and manage data in that model. There are two main\ncomponents to Carnival. The primary component is a layer built on top of Apache Tinkerpop\nthat seeks to provide more standardized and semantically driven methods of interacting with\na property graph. An additional component is a data caching mechanism that supports the\nefficient aggregation of data from disparate sources. The main features of Carnival are:\n• a graph modeling framework that ensures graph data remain consistent,\n• a data caching mechanism to ease the computational burden of data aggregation during\nthe development process and promotes data provenance,\n• a lightweight graph algorithm framework that facilitates the creation of graph building\ncomponents with automated provenance tracking.\n\nUses\nProduction of analytical data sets\nCarnival was initially developed to facilitate the production of analytical data sets for human\nsubjects research. The source data repositories included a relational data warehouse accessible\nby SQL, a REDCap (Harris et al., 2009, 2019) installation accessible by API, and manually\ncurated data files in CSV format. Data pertaining to the set of study subjects was distributed\nacross each of these data sources. Using Carnival, a data pipeline was implemented to pull\ndata from the data sources, instantiate them in a property graph, clean and harmonize them,\nand produce analytical data sets at required intervals.\n\nQueries over enriched data\nA key challenge of human subjects research is to locate patients to recruit to a study, frequently\ndone by searching a research data set containing raw patient data. Potential recruits need to\nbe stratified by attributes, such as age, race, and ethnicity, matched against inclusion criteria,\nsuch as the presence of a diagnosis code, and filtered by exclusion criteria, such as a treatment\nmodality. Carnival has been used effectively in this area by loading the relevant raw data\ninto a graph, stratifying and categorizing patients by the relevant criteria, then using graph\ntraversals to extract the patients who are potential recruits (David Birtwell, 2019; Freedman\net al., 2020).\n\nIntegration with OBO Foundry Ontologies\nWe drew upon ontology modeling in the OBO Foundry as inspiration for the Carnival graph\ndata model. For example, a ‘process’, is an event that occurs at some time on some material\nentity. A ‘planned process’ extends ‘process’ to include a pre-defined plan, participants, inputs,\nand outputs. In the Carnival graph, healthcare encounters are modeled as planned processes,\nwhere participants include the patient and clinician and the outputs may be diagnoses and\nmedications.\n\nSystem integrations\nCarnival’s ability to integrate data from disparate resources into a flexible computational\nresource enables data driven system integrations. For example, Carnival has been used\neffectively to integrate a custom help desk ticketing system with Monday.com. The help desk\nticketing system was developed locally with a back-end relational database. Monday.com is\naccessible via its API for reads and writes. By modeling the help desk and Monday.com data\nas separate graph models, then using a third graph model to integrate the two, a Carnival\nintegration application was developed to integrate the two data sets and compute changes\nthat needed to occur based on the state of the data. In this example, Carnival was partnered",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6997,
+   "char_end": 9686,
+   "text": "with Micronaut and deployed as a Docker container on Microsoft Azure. The service would\nbuild an in-memory graph at regular minute intervals, compute the changes that were required,\nthen call the appropriate web services to execute the logic of the integration.\nBecause some of the use cases above involve human subject research and contain proprietary\ndata they cannot be made public. Therefore, an example repository carnival-demo-biomedical\nhas been provided that demonstrates the integration of Carnival with Micronaut and Docker.\nThis example project models and integrates synthetic electronic health record data from a SQL\ndatabase and CSV files, demonstrates the provenance tracking of the carnival graph algorithm\nframework with methods that create case and control patient cohorts, and presents an API\nendpoint to the user to explore the data.\n\nReferences\n\nDavid Birtwell, R. P., Heather Williams. (2019). Carnival: A Graph-Based Data Integration\nand Query Tool to Support Patient Cohort Generation for Clinical Research. IOS Press\nEbooks, 264, 35-39. https://doi.org/10.3233/SHTI190178\nFreedman, H. G., Williams, H., Miller, M. A., Birtwell, D., Mowery, D. L., & Stoeckert, C. J.\n(2020). A novel tool for standardizing clinical data in a semantically rich model. Journal\nof Biomedical Informatics, 112, 100086. https://doi.org/10.1016/j.yjbinx.2020.100086\nGupta, S., Szekely, P., Knoblock, C. A., Goel, A., Taheriyan, M., & Muslea, M. (2015).\nKarma: A system for mapping structured sources into the semantic web. In E. Simperl, B.\nNorton, D. Mladenic, E. Della Valle, I. Fundulaki, A. Passant, & R. Troncy (Eds.), The\nsemantic web: ESWC 2012 satellite events (pp. 430-434). Springer Berlin Heidelberg.\nhttps://doi.org/10.1007/978-3-662-46641-4_40\nHarris, P. A., Taylor, R., Minor, B. L., Elliott, V., Fernandez, M., O’Neal, L., McLeod, L.,\nDelacqua, G., Delacqua, F., Kirby, J., & Duda, S. N. (2019). The REDCap consortium:\nBuilding an international community of software platform partners. Journal of Biomedical\nInformatics, 95, 103208. https://doi.org/10.1016/j.jbi.2019.103208\nHarris, P. A., Taylor, R., Thielke, R., Payne, J., Gonzalez, N., & Conde, J. G. (2009). Research\nelectronic data capture (REDCap)-a metadata-driven methodology and workflow process\nfor providing translational research informatics support. Journal of Biomedical Informatics,\n42(2), 377-381. https://doi.org/10.1016/j.jbi.2008.08.010\nPress, G. (2016). Cleaning big data: Most time-consuming, least enjoyable data science task,\nsurvey says. Forbes: ENTERPRISE & CLOUD. https://www.forbes.com/sites/gilpress/\n2016/03/23/data-preparation-most-time-consuming-least-enjoyable-data-science-task-survey-says/",
+   "margin_text": ""
+  }
+ ]
+}

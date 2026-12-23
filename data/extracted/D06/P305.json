@@ -1,0 +1,135 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P305",
+ "doi": "10.21105/joss.00456",
+ "title": "ros_control: A generic and simple control framework for ROS",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.00456.pdf",
+ "pdf_sha256": "ed613f5d85deacb3652195538f49ceb9aeec52702ae484a51e6f8e15cbc06396",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 710,
+   "doc_offset": 710,
+   "heading_end": 717,
+   "bbox": [
+    166.9,
+    333.9,
+    228.2,
+    348.3
+   ],
+   "section_end": 2283
+  },
+  {
+   "heading": "Packages and functionalities",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 32,
+   "doc_offset": 2283,
+   "heading_end": 2311,
+   "bbox": [
+    166.9,
+    439.2,
+    352.7,
+    453.5
+   ],
+   "section_end": 5797
+  },
+  {
+   "heading": "Robots using ros_control",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1683,
+   "doc_offset": 5797,
+   "heading_end": 5821,
+   "bbox": [
+    166.9,
+    401.5,
+    340.2,
+    416.2
+   ],
+   "section_end": 7112
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 310,
+   "doc_offset": 7112,
+   "heading_end": 7122,
+   "bbox": [
+    166.9,
+    386.2,
+    237.5,
+    400.6
+   ],
+   "section_end": 10439
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2249,
+   "text": "ros_control: A generic and simple control framework for\nROS\nSachin Chitta9, 11, Eitan Marder-Eppstein1, Wim Meeussen1, Vijay\nPradeep1, Adolfo Rodríguez Tsouroukdissian12, 2, Jonathan Bohren8, 10,\nDavid Coleman3, 11, Bence Magyar4, 2, Gennaro Raiola5, 2, Mathias\nLüdtke6, and Enrique Fernandez Perdomo7, 2\n\n1 hiDOF, Inc. (at the time of this work) 2 PAL Robotics (at the time of this work) 3 PickNik\nConsulting 4 Heriot-Watt University, Edinburgh Centre for Robotics 5 Department of Advanced\nRobotics, Istituto Italiano di Tecnologia (IIT) 6 Fraunhofer IPA 7 Clearpath Robotics 8 Honeybee\nRobotics 9 Kinema Systems Inc. 10 John Hopkins University 11 Willow Garage Inc. (at the time of\nthis work) 12 Pick-it NV\n\nSummary\n\nIn recent years the Robot Operating System (Quigley et al. 2009) (ROS) has become\nthe ‘de facto’ standard framework for robotics software development. The ros_control\nframework provides the capability to implement and manage robot controllers with a\nfocus on both real-time performance and sharing of controllers in a robot-agnostic way.\nThe primary motivation for a sepate robot-control framework is the lack of realtimesafe communication layer in ROS. Furthermore, the framework implements solutions for\ncontroller-lifecycle and hardware resource management as well as abstractions on hardware interfaces with minimal assumptions on hardware or operating system. The clear,\nmodular design of ros_control makes it ideal for both research and industrial use and\nhas indeed seen many such applications to date. The idea of ros_control originates from\nthe pr2_controller_manager framework specific to the PR2 robot but ros_control is\nfully robot-agnostic. Controllers expose standard ROS interfaces for out-of-the box 3rd\nparty solutions to robotics problems like manipulation path planning (MoveIt! (Chitta,\nSucan, and Cousins 2012)) and autonomous navigation (the ROS navigation stack).\nHence, a robot made up of a mobile base and an arm that support ros_control doesn’t\nneed any additional code to be written, only a few controller configuration files and it is\nready to navigate autonomously and do path planning for the arm. ros_control also\nprovides several libraries to support writing custom controllers.\n\nFigure 1: Overview",
+   "margin_text": "DOI: 10.21105/joss.00456\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 09 November 2017\nPublished: 05 December 2017\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2251,
+   "char_end": 4112,
+   "text": "Figure 2: ROS Control overview\n\nPackages and functionalities\n\nThe backbone of the framework is the Hardware Abstraction Layer, which serves as\na bridge to different simulated and real robots. This abstraction is provided by the\nhardware_interface::RobotHW class; specific robot implementations have to inherit\nfrom this class. Instances of this class model hardware resources provided by the robot\nsuch as electric and hydraulic actuators and low-level sensors such as encoders and\nforce/torque sensors. It also allows for integrating heterogeneous hardware or swapping\nout components transparently whether it is a real or simulated robot.\nThere is a possibility for composing already implemented RobotHW instances which is\nideal for constructing control systems for robots where parts come from different suppliers,\neach supplying their own specific RobotHW instance. The rest of the hardware_interface\npackage defines read-only or read-write typed joint and actuator interfaces for abstracting\nhardware away, e.g. state, position, velocity and effort interfaces. Through these typed\ninterfaces this abstraction enables easy introspection, increased maintainability and controllers to be hardware-agnostic.\nThe controller_manager is responsible for managing the lifecycle of controllers, and\nhardware resources through the interfaces and handling resource conflicts between controllers. The lifecycle of controllers is not static. It can be queried and modified at\nruntime through standard ROS services provided by the controller_manager. Such\nservices allow to start, stop and configure controllers at runtime.\nFurthermore, ros_control ships software libraries addressing real-time ROS communication, transmissions and joint limits. The realtime_tools library adds utility classes\nhandling ROS communications in a realtime-safe way. The transmission_interface",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4114,
+   "char_end": 6800,
+   "text": "package supplies classes implementing joint- and actuator-space conversions such as: simple reducer, four-bar linkage and differential transmissions. A declarative definition of\ntransmissions is supported directly with the kinematics and dynamics description in the\nrobot’s Universal Robot Description Format (URDF) (Willow Garage 2009) file. The\njoint_limits_interface package contains data structures for representing joint limits,\nmethods to populate them through URDF or yaml files and methods to enforce these limits. control_toolbox offers components useful when writing controllers: a PID controller\nclass, smoothers, sine-wave and noise generators.\nThe repository ros_controllers holds several ready-made controllers supporting\nthe most common use-cases for manipulators, mobile and humanoid robots, e.g. the\njoint_trajectory_controller is heavily used with position-controlled robots to\ninterface with MoveIt!. Finally, control_msgs provides ROS messages used in most\ncontrollers offered in ros_controllers.\nros_control was conceptualized by Sachin Chitta at Willow Garage Inc. and initial\ndesign and implementation was done by Sachin Chitta (then at Willow Garage), Wim\nMeussen, Vijay Pradeep and Eitan Marder-Epstein (then at HiDOF) before being released\nopen-source.\nros_control is released as binary packages with each new version of ROS, source code is\nhosted at the ros-controls Github organization. Documentation on behaviour, interfaces,\ndoxygen-generated pages and tutorials can be found at ros_control and ros_controllers.\nFor a thorough presentation we invite the interested reader to watch the talk given at\nROSCon2014 (Adolfo Rodríguez Tsouroukdissian, n.d.).\n\nRobots using ros_control\n\nBeing a mature framework, ros_control is widely applied to both production and research platform robots. A few examples where the control system is implemented with\nros_control are:\n• Clearpath Robotics’ outdoor mobile robots: Grizzly, Husky, Jackal (“New Universal\nRobots Driver Makes Manipulation Research Easier,” n.d.), and OTTO Motors’\nindustrial indoor mobile robots: OTTO 1500, OTTO 100\n• The “Twil” robot at Federal University of Rio Grande do Sul (Lages 2017)\n• The quadruped robots HyQ and HyQ2Max (Semini et al. 2011, Semini et al. (2017))\nat Istituto Italiano di Tecnologia\n• NASA’s humanoid and biped robots: Valkyrie & Robonaut (N. A. Radford et al.\n2015, Hart et al. (2014), Badger et al. (2016))\n• PAL Robotics’ humanoid, biped and mobile robots: REEM, REEM-C, PMB2,\nTiago and Talos (Stasse et al. 2017)\n• Shadow Robot’s anthropomorphic, highly sensorized and precise Shadow Hand\n(Meier et al. 2016)\n• Universal Robots’ industrial arms: UR3, UR5 (Andersen 2015)",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6802,
+   "char_end": 8907,
+   "text": "Robot names and credits in order of appearance: Valkyrie (Photo by NASA / Bill\nStafford), Husky (Photo by Clearpath Robotics), OTTO (Photo by Otto Motors),\nTIAGo (Photo by PAL Robotics), Dexterous Hand (Photo by Shadow Robot), HyQ2Max\n(Photo by Istituto Italiano di Tecnologia), TALOS (Photo by PAL Robotics)\n\nReferences\n\nAdolfo Rodríguez Tsouroukdissian. n.d. “[ROSCon2014] Ros_control: An Overview.”\nhttps://vimeo.com/107507546.\nAndersen, Thomas Timm. 2015. “Optimizing the Universal Robots ROS Driver.” Technical University of Denmark, Department of Electrical Engineering; http://orbit.dtu.dk/en/\npublications/optimizing-the-universal-robots-ros-driver(20dde139-7e87-4552-8658-dbf2cdaab24b)\n.html.\nBadger, Julia, Dustin Gooding, Kody Ensley, Kimberly Hambuchen, and Allison Thackston. 2016. “ROS in Space: A Case Study on Robonaut 2.” In Robot Operating System\n(ROS), 343-73. Springer. doi:10.1007/978-3-319-26054-9_13.\nChitta, Sachin, Ioan Sucan, and Steve Cousins. 2012. “Moveit![ROS Topics].” IEEE\nRobotics & Automation Magazine 19 (1). IEEE: 18-19.\nHart, Stephen, Paul Dinh, John D Yamokoski, Brian Wightman, and Nicolaus Radford.\n2014. “Robot Task Commander: A Framework and IDE for Robot Application Development.” In IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS\n2014), 1547-54. IEEE. doi:10.1109/IROS.2014.6942761.\nLages, Walter Fetter. 2017. “Parametric Identification of the Dynamics of Mobile Robots\nand Its Application to the Tuning of Controllers in ROS.” In Robot Operating System\n(ROS), 191-229. Springer. doi:10.1007/978-3-319-54927-9_6.\nMeier, Martin, Guillaume Walck, Robert Haschke, and Helge J Ritter. 2016. “Distinguishing Sliding from Slipping During Object Pushing.”\nIn IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS 2016), 5579-84. IEEE.\ndoi:10.1109/IROS.2016.7759820.\n“New Universal Robots Driver Makes Manipulation Research Easier.” n.d. https://www.\nclearpathrobotics.com/2016/02/new-universal-robots-driver-makes-manipulation-easier.\nQuigley, Morgan, Ken Conley, Brian Gerkey, Josh Faust, Tully Foote, Jeremy Leibs, Rob",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8909,
+   "char_end": 10439,
+   "text": "Wheeler, and Andrew Y Ng. 2009. “ROS: An Open-Source Robot Operating System.”\nIn ICRA Workshop on Open Source Software, 3:5. 3.2. Kobe; http://www.willowgarage.\ncom/papers/ros-open-source-robot-operating-system.\nRadford, Nicolaus A., Philip Strawser, Kimberly Hambuchen, Joshua S. Mehling,\nWilliam K. Verdeyen, A. Stuart Donnan, James Holley, et al.\n2015.\n“Valkyrie:\nNASA’s First Bipedal Humanoid Robot.” Journal of Field Robotics 32 (3): 397-419.\ndoi:10.1002/rob.21560.\nSemini, Claudio, Victor Barasuol, Jake Goldsmith, Marco Frigerio, Michele Focchi, Yifu\nGao, and Darwin G Caldwell. 2017. “Design of the Hydraulically Actuated, Torque-\nControlled Quadruped Robot HyQ2Max.” IEEE/ASME Transactions on Mechatronics\n22 (2). IEEE: 635-46. doi:10.1109/TMECH.2016.2616284.\nSemini, Claudio, Nikos G Tsagarakis, Emanuele Guglielmino, Michele Focchi, Ferdinando\nCannella, and Darwin G Caldwell. 2011. “Design of HyQ-a Hydraulically and Electrically\nActuated Quadruped Robot.” Proceedings of the Institution of Mechanical Engineers,\nPart I: Journal of Systems and Control Engineering 225 (6). SAGE Publications Sage\nUK: London, England: 831-49. doi:10.1109/IROS.2010.5651548.\nStasse, Olivier, Thomas Flayols, Rohan Budhiraja, Kevin Giraud-Esclasse, Justin Carpentier, Andrea Del Prete, Philippe Soueres, et al. 2017. “TALOS: A New Humanoid\nResearch Platform Targeted for Industrial Applications.” https://hal.archives-ouvertes.\nfr/hal-01485519.\nWillow Garage. 2009. “Universal Robot Description Format (URDF).” http://wiki.ros.\norg/urdf/.",
+   "margin_text": ""
+  }
+ ]
+}

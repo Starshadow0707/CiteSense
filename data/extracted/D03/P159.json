@@ -1,0 +1,237 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P159",
+ "doi": "10.21105/joss.04655",
+ "title": "metrica: an R package to evaluate prediction performance of regression and classification point-forecast models",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.04655.pdf",
+ "pdf_sha256": "fc76e8101bc05dbde83974e231d7e94ed2600582e4efcfdb1c94821bac7f720c",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 7,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 510,
+   "doc_offset": 510,
+   "heading_end": 517,
+   "bbox": [
+    166.9,
+    328.8,
+    223.2,
+    342.7
+   ],
+   "section_end": 1402
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1402,
+   "doc_offset": 1402,
+   "heading_end": 1419,
+   "bbox": [
+    166.9,
+    610.2,
+    279.9,
+    624.1
+   ],
+   "section_end": 3136
+  },
+  {
+   "heading": "Package features",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 828,
+   "doc_offset": 3136,
+   "heading_end": 3152,
+   "bbox": [
+    166.9,
+    245.9,
+    269.9,
+    259.8
+   ],
+   "section_end": 6258
+  },
+  {
+   "heading": "Using the functions",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 423,
+   "doc_offset": 6258,
+   "heading_end": 6277,
+   "bbox": [
+    166.9,
+    194.7,
+    265.0,
+    206.3
+   ],
+   "section_end": 6957
+  },
+  {
+   "heading": "Example 1: Regression (continuous variables)",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1122,
+   "doc_offset": 6957,
+   "heading_end": 7001,
+   "bbox": [
+    166.9,
+    330.6,
+    397.1,
+    342.2
+   ],
+   "section_end": 7217
+  },
+  {
+   "heading": "Example 2: Classification (categorical variables)",
+   "number": "",
+   "level": 3,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 7217,
+   "heading_end": 7266,
+   "bbox": [
+    166.9,
+    102.4,
+    368.8,
+    112.0
+   ],
+   "section_end": 7491
+  },
+  {
+   "heading": "Documentation & License",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 274,
+   "doc_offset": 7491,
+   "heading_end": 7514,
+   "bbox": [
+    166.9,
+    584.2,
+    325.6,
+    598.1
+   ],
+   "section_end": 7917
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 700,
+   "doc_offset": 7917,
+   "heading_end": 7933,
+   "bbox": [
+    166.9,
+    687.9,
+    281.3,
+    701.8
+   ],
+   "section_end": 8262
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 8262,
+   "heading_end": 8272,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 16637
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2306,
+   "text": "metrica: an R package to evaluate prediction\nperformance of regression and classification\npoint-forecast models\nAdrian A. Correndo 1¶, Luiz H. Moro Rosso 2, Carlos H. Hernandez 1,\nLeonardo M. Bastos 3, Luciana Nieto 1, Dean Holzworth4, and Ignacio A.\nCiampitti 1\n\n1 Department of Agronomy, Kansas State University, Manhattan, KS, USA. 2 Private Consultant, Brasil.\n3 Department of Crop and Soil Sciences, University of Georgia, Athens, GA, USA. 4 CSIRO Agriculture\nand Food, Australia. ¶ Corresponding author\n\nSummary\n\nThe metrica R package (Correndo et al., 2022) is an open-source software designed to facilitate\nthe quantitative and visual assessment of prediction performance of point-forecast simulation\nmodels for continuous (regression) and categorical variables (classification). The package\nensembles a series of 80+ functions that account for multiple aspects of the agreement between\npredicted and observed values. Without the need of advanced skills on programming, metrica\nenables users to automate the estimation of multiple prediction performance metrics including\ngoodness of fit, error metrics, error decomposition, model efficiency, indices of agreement, and\nto produce stylish data visualization outputs. This article introduces metrica, an R package\ndeveloped with the main objective of contributing to transparent and reproducible evaluation\nof point-forecast models performance.\n\nStatement of need\nEvaluating the prediction quality is a crucial step for any simulation model, for which a myriad\nof metrics and visualization techniques have been developed (Tedeschi, 2006; Wallach et\nal., 2019; Yang et al., 2014). Nonetheless, to conduct a comprehensive assessment of the\npredicted-observed agreement in R (R Core Team, 2021), users normally have to rely on\nmultiple packages, and even on self-defined functions, which increases the risk of involuntary\nmistakes due to the need of fluctuating syntax and data wrangling.\nAs the reproducibility of data analysis continues to be a challenge for science (Seibold,\n2022), developing open source software like metrica offers a step toward a transparent and\nreproducible process to assist researchers in evaluating models performance. We decided to\ncreate metrica in R (R Core Team, 2021) due to its substantial role in data science (Thieme,",
+   "margin_text": "DOI: 10.21105/joss.04655\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Øystein Sørensen\nReviewers:\n• @wiljnich\n• @simonpcouch\n\nSubmitted: 29 July 2022\nPublished: 25 November 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2308,
+   "char_end": 5833,
+   "text": "2018). Under its open-source philosophy, R empowers the democratization of statistical\ncomputing (Hackenberger, 2020) by hosting and globally distributing cutting-edge algorithms\nthrough the Comprehensive R Archive Network (CRAN).\nFinally, it is noteworthy that in the area of agricultural sciences, although point-forecast\nsimulation models such as the Agricultural Production Systems sIMulator (APSIM) (Holzworth\net al., 2014, 2018) count with tools to facilitate the integration into R through packages such\nas apsimx (Miguez, 2022), the assessment of its prediction quality is not yet integrated for\nR users. Therefore, we aim for metrica to offer users of simulation models for agriculture,\nplant, and soil sciences community a toolbox for assessing the performance of regression and\nclassification point-forecast models.\n\nPackage features\n\nFor regression models, metrica includes four plotting functions (scatter, tiles, density, &\nBland-Altman plots) using ggplot2 (Wickham, 2016), and 48 prediction performance metrics.\nFor classification models (two-class or multi-class), it includes one function to visualize a\nconfusion matrix, and 26 functions of prediction scores. The full list of metrics with description,\nformula, and literature sources is presented in the package documentation at:\n• Regression metrics vignette.\n• Classification metrics vignette.\nTo the best of our knowledge, metrica covers several functions not supported, or partially\nsupported by similar R packages (or components) designed for model evaluation such as\nyardstick (Kuhn & Vaughan, 2022) from tidymodels (Kuhn & Wickham, 2020), the measuring performance components from caret (Kuhn, 2022) or mlr3 (Lang et al., 2019), Metrics\n(Hamner & Frasco, 2018), hydroGOF (Zambrano-Bigiarini, 2020), cvms (Olsen & Zachariae,\n2021), scoringutils(Bosse et al., 2020), or performance (Lüdecke et al., 2021). Unique\nfeatures include:\n• one of the most extensive collections of prediction performance metrics for regression\nand classification models in R.\n• working under both vectorized (calling variables with $) or tabulated forms (Wickham et\nal., 2019).\n• controlling the output format as a list (tidy = FALSE) or as a table (tidy = TRUE).\n• for classification, functions automatically recognizing two-class or multi-class data; and\nspecifically for multi-class cases, several metrics can be estimated for each class (atom\n= TRUE)(Ferri et al., 2009), (Ben-David, 2007), including balanced and imbalanced\nscenarios (Kubat et al., 1997).\n• for regression, implementing a symmetric linear regression (standardized major axis-SMA-,\n(Warton et al., 2006)) to describe: i) pattern of the bivariate relationship with linear\nparameters (B0_sma, B1_sma), and ii) degree of predicted-observed agreement by using\nSMA-line to decompose the mean-squared-error (MSE) into lack of accuracy (MLA, PLA,\nRMLA) and lack of precision (MLP, PLP, RMLP) components (Correndo et al., 2021).\n• offering MSE decomposition approaches described by (Kobayashi & Salam, 2000) (SB,\nSDSD, LCS), and (Smith & Rose, 1995) (Ub, Uc, Ue).\n• including multiple indices of agreement and model efficiency such as: i) index of agreement\nd (Willmott, 1981), and its modified d1 (Willmott et al., 1985) and refined d1r (Willmott\net al., 2012) variants, ii) Nash-Sutcliffe model efficiency (NSE) (Nash & Sutcliffe, 1970)\nand its improved variants E1 (Legates & McCabe Jr., 1999), Erel (Krause et al., 2005),\nand Kling-Gupta model efficiency (KGE) (Kling et al., 2012), iii) Robinson’s index of",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5835,
+   "char_end": 7215,
+   "text": "agreement (RAC) (Robinson, 1957, 1959), iv) Ji & Gallo agreement coefficient (AC) (Ji\n& Gallo, 2006), v) Duvellier’s lambda (Duveiller et al., 2016), vi) distance correlation\n(dcorr) (Székely et al., 2007), or vii) maximal information coefficient (MIC) (Reshef et\nal., 2011)), among others.\n• importing files from APSIM Classic with import_apsim_out()), and from APSIM Next\nGeneration with the import_apsim_db() function.\n\nUsing the functions\nThere are two core arguments to all metrica functions: (i) obs (Oi; observed, a.k.a. actual,\nmeasured, truth, target, label), and (ii) pred (Pi; predicted, a.k.a. simulated, fitted, modeled,\nestimate) values.\nFor regression, specific functions such as scatter_plot() require defining the axis orientation\n(e.g. predicted vs. observed -PO- or observed vs. predicted -OP-). For two-class models, the\npos_level argument serves to indicate the alphanumeric order of the “positive level”. For\nmulti-class classification, some functions present the atom argument (TRUE / FALSE), which\ncontrols the output to be an overall average estimate across all classes (default), or class-wise.\n\nExample 1: Regression (continuous variables)\nFigure 1 is an output example of regression performance analysis using the scatter_plot()\nfunction for the native dataset called wheat.\n\nFigure 1: Predicted vs. Observed scatter plot using metrica::scatter_plot().",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7217,
+   "char_end": 8260,
+   "text": "Example 2: Classification (categorical variables)\nFigure 2 is an output example of classification performance analysis using the confustion_matrix() function for the native dataset called maize_phenology.\n\nFigure 2: Confusion matrix plot using metrica::confusion_matrix().\n\nDocumentation & License\n\nThe complete documentation and vignettes of metrica are available online at https://\nadriancorrendo.github.io/metrica/. The package is under the MIT License (https://opensource.\norg/licenses/MIT). Source code is available at GitHub (https://github.com/adriancorrendo/\nmetrica) along with its corresponding section to report issues and suggestions (https://github.\ncom/adriancorrendo/metrica/issues).\n\nAcknowledgements\nAuthors gratefully acknowledge the financial support from the Feed the Future Innovation Lab\nfor Collaborative Research on Sustainable Intensification (SIIL) at Kansas State University\nthrough funding United States Agency for International Development (USAID) under the\nCooperative Agreement (Grant number AID-OAA-L-14-00006).",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8262,
+   "char_end": 11544,
+   "text": "References\n\nBen-David, A. (2007). A lot of randomness is hiding in accuracy. Engineering Applications of\nArtificial Intelligence, 20, 875-885. https://doi.org/10.1016/j.engappai.2007.01.001\nBosse, N. I., Gruson, H., Funk, S., EpiForecasts, & Abbott, S. (2020). scoringutils: Utilities\nfor scoring and assessing predictions. https://doi.org/10.5281/zenodo.4618017\nCorrendo, A. A., Hefley, T. J., Holzworth, D. P., & Ciampitti, I. A. (2021). Revisiting\nlinear regression to test agreement in continuous predicted-observed datasets. Agricultural\nSystems, 192, 103194. https://doi.org/10.1016/j.agsy.2021.103194\nCorrendo, A. A., Moro Rosso, L. H., Schwalbert, R., Hernandez, C., Bastos, L. M., Nieto,\nL., Holzworth, D., & Ciampitti, I. A. (2022). metrica: Prediction performance metrics.\nhttps://CRAN.R-project.org/package=metrica\nDuveiller, G., Fasbender, D., & Meroni, M. (2016). Revisiting the concept of a symmetric\nindex of agreement for continuous datasets. Scientific Reports, 6, 19401. https://doi.org/\n10.1038/srep19401\nFerri, C., Hernández-Orallo, J., & Modroiu, R. (2009). An experimental comparison of\nperformance measures for classification. Pattern Recognition Letters, 30, 27-38. https:\n//doi.org/10.1016/j.patrec.2008.08.010\nHackenberger, B. K. (2020). R software: Unfriendly but probably the best. Croat Med. J.,\n29;61(1), 66-68. https://doi.org/10.3325/cmj.2020.61.66\nHamner, B., & Frasco, M. (2018). Metrics: Evaluation metrics for machine learning. https:\n//CRAN.R-project.org/package=Metrics\nHolzworth, D., Huth, N., deVoil, P., Zurcher, E., Herrmann, N., McLean, G., Chenu, K., van\nOosterom, E., Snow, V., Murphy, C., Moore, A., Brown, H., Whish, J., Verrall, S., Fainges,\nJ., Bell, L., Peake, A., Poulton, P., Hochman, Z., … Keating, B. (2014). APSIM - evolution\ntowards a new generation of agricultural systems simulation. Environmental Modelling &\nSoftware, 62, 327-350. https://doi.org/10.1016/j.envsoft.2014.07.009\nHolzworth, D., Huth, N., Fainges, J., Brown, H., Zurcher, E., Cichota, R., Verrall, S., Herrmann,\nN., Zheng, B., & Snow, V. (2018). APSIM next generation: Overcoming challenges in\nmodernising a farming systems model. Environmental Modelling & Software, 103, 43-51.\nhttps://doi.org/10.1016/j.envsoft.2018.02.002\nJi, L., & Gallo, K. (2006). An agreement coefficient for image comparison. Photogrammetric\nEngineering & Remote Sensing, 72(7), 823-833. https://doi.org/10.14358/PERS.72.7.823\nKling, H., Fuchs, M., & Paulin, M. (2012). Runoff conditions in the upper danube basin\nunder an ensemble of climate change scenarios. Journal of Hydrology, 424-425, 264-277.\nhttps://doi.org/10.1016/j.jhydrol.2012.01.011\nKobayashi, K., & Salam, M. U. (2000). Comparing simulated and measured values using\nmean squared deviation and its components. Agronomy Journal, 92(2), 345-352. https:\n//doi.org/10.2134/agronj2000.922345x\nKrause, P., Boyle, D. P., & Bäse, F. (2005). Comparison of different efficiency criteria for\nhydrological model assessment. Advances in Geosciences, 5, 89-97. https://doi.org/10.\n5194/adgeo-5-89-2005\nKubat, M., Matwin, S., & others. (1997). Addressing the curse of imbalanced training sets:\nOne-sided selection. Icml, 97, 179.\nKuhn, M. (2022). caret: Classification and regression training. https://CRAN.R-project.org/\npackage=caret",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11546,
+   "char_end": 14938,
+   "text": "Kuhn, M., & Vaughan, D. (2022). yardstick: Tidy characterizations of model performance.\nhttps://CRAN.R-project.org/package=yardstick\nKuhn, M., & Wickham, H. (2020). Tidymodels: A collection of packages for modeling and\nmachine learning using tidyverse principles. https://www.tidymodels.org\nLang, M., Binder, M., Richter, J., Schratz, P., Pfisterer, F., Coors, S., Au, Q., Casalicchio,\nG., Kotthoff, L., & Bischl, B. (2019). mlr3: A modern object-oriented machine learning\nframework in R. Journal of Open Source Software. https://doi.org/10.21105/joss.01903\nLegates, D. R., & McCabe Jr., G. J. (1999). Evaluating the use of “goodness-of-fit” measures in\nhydrologic and hydroclimatic model validation. Water Resources Research, 35(1), 233-241.\nhttps://doi.org/10.1029/1998WR900018\nLüdecke, D., Ben-Shachar, M. S., Patil, I., Waggoner, P., & Makowski, D. (2021). performance:\nAn R package for assessment, comparison and testing of statistical models. Journal of\nOpen Source Software, 6(60), 3139. https://doi.org/10.21105/joss.03139\nMiguez, F. (2022). Apsimx: Inspect, read, edit and run ’APSIM’ ”next generation” and\n’APSIM’ classic. https://CRAN.R-project.org/package=apsimx\nNash, J. E., & Sutcliffe, J. V. (1970). River flow forecasting through conceptual models part i\n- a discussion of principles. Journal of Hydrology, 10(3), 282-290. https://doi.org/10.\n1016/0022-1694(70)90255-6\nOlsen, L. R., & Zachariae, H. B. (2021). cvms: Cross-validation for model selection. https:\n//CRAN.R-project.org/package=cvms\nR Core Team. (2021). R: A language and environment for statistical computing. R Foundation\nfor Statistical Computing. https://www.R-project.org/\nReshef, D. N., Reshef, Y. A., Finucane, H. K., Grossman, S. R., McVean, G., Turnbaugh, P. J.,\nLander, E. S., Mitzenmacher, M., & Sabeti, P. C. (2011). Detecting novel associations in\nlarge data sets. Science, 334(6062), 1518-1524. https://doi.org/10.1126/science.1205438\nRobinson, W. S. (1957). The statistical measurement of agreement. American Sociological\nReview, 22(1), 17-25. https://doi.org/10.2307/2088760\nRobinson, W. S. (1959). The geometric interpretation of agreement. American Sociological\nReview, 24(3), 338-345. https://doi.org/10.2307/2089382\nSeibold, S. A. D., Heidi AND Czerny. (2022). Correction: A computational reproducibility\nstudy of PLOS ONE articles featuring longitudinal data analyses. PLOS ONE, 17(5), 1-1.\nhttps://doi.org/10.1371/journal.pone.0269047\nSmith, E. P., & Rose, K. A. (1995). Model goodness-of-fit analysis using regression and related\ntechniques. Ecological Modelling, 77(1), 49-64. https://doi.org/10.1016/0304-3800(93)\nE0074-D\nSzékely, G. J., Rizzo, M. L., & Bakirov, N. K. (2007). Measuring and testing dependence by\ncorrelation of distances. The Annals of Statistics, 35(6), 2769-2794. https://doi.org/10.\n1214/009053607000000505\nTedeschi, L. O. (2006). Assessment of the adequacy of mathematical models. Agricultural\nSystems, 89(2), 225-247. https://doi.org/10.1016/j.agsy.2005.11.004\nThieme, N. (2018). R generation. Significance, 15(4), 14-19. https://doi.org/10.1111/j.\n1740-9713.2018.01169.x\nWallach, D., Makowski, D., Jones, J. W., & Brun, F. (2019). Chapter 9 - model evaluation.\nIn D. Wallach, D. Makowski, J. W. Jones, & F. Brun (Eds.), Working with dynamic\ncrop models (third edition) (Third Edition, pp. 311-373). Academic Press. https:\n//doi.org/10.1016/B978-0-12-811756-9.00009-5",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14940,
+   "char_end": 16637,
+   "text": "Warton, D. I., Wright, I. J., Falster, D. S., & Westoby, M. (2006). Bivariate line-fitting\nmethods for allometry. Biological Reviews, 81(2), 259-291. https://doi.org/10.1017/\nS1464793106007007\nWickham, H. (2016). ggplot2: Elegant graphics for data analysis. Springer-Verlag New York.\nISBN: 978-3-319-24277-4\nWickham, H., Averick, M., Bryan, J., Chang, W., McGowan, L. D., Françoi, R., Grolemun,\nG., Haye, A., Henr, L., Heste, J., Kuh, M., Pederse, T. L., Mille, E., Bach, S. M.,\nMüll, K., Jeroen Oo, David Robins, Dana Paige Seid, Vitalie Spi, … Hiroaki Yutani.\n(2019). Welcome to the tidyverse. Journal of Open Source Software, 4(43), 1686.\nhttps://doi.org/10.21105/joss.01686\nWillmott, C. J. (1981). On the validation of models. Physical Geography, 2(2), 184-194.\nhttps://doi.org/10.1080/02723646.1981.10642213\nWillmott, C. J., Ackleson, S. G., Davis, R. E., Feddema, J. J., Klink, K. M., Legates, D. R.,\nO’Donnell, J., & Rowe, C. M. (1985). Statistics for the evaluation and comparison of\nmodels. Journal of Geophysical Research: Oceans, 90(C5), 8995-9005. https://doi.org/\n10.1029/JC090iC05p08995\nWillmott, C. J., Robeson, S. M., & Matsuura, K. (2012). A refined index of model performance.\nInternational Journal of Climatology, 32(13), 2088-2094. https://doi.org/10.1002/joc.2419\nYang, J. M., Yang, J. Y., Liu, S., & Hoogenboom, G. (2014). An evaluation of the statistical\nmethods for testing the performance of crop models with observed data. Agricultural\nSystems, 127, 81-89. https://doi.org/10.1016/j.agsy.2014.01.008\nZambrano-Bigiarini, M. (2020). hydroGOF: Goodness-of-fit functions for comparison of\nsimulated and observed hydrological time series. https://doi.org/10.5281/zenodo.839854",
+   "margin_text": ""
+  }
+ ]
+}

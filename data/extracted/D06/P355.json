@@ -1,0 +1,145 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P355",
+ "doi": "10.21105/joss.09620",
+ "title": "Crux.jl: Deep Reinforcement Learning in Julia",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.09620.pdf",
+ "pdf_sha256": "cd571c39a02deca4aade9132ca175cfed4c8702c5fbdfb00b061f462627ddc44",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 133,
+   "doc_offset": 133,
+   "heading_end": 140,
+   "bbox": [
+    166.9,
+    235.7,
+    223.2,
+    249.6
+   ],
+   "section_end": 666
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 666,
+   "doc_offset": 666,
+   "heading_end": 683,
+   "bbox": [
+    166.9,
+    352.1,
+    283.6,
+    366.0
+   ],
+   "section_end": 2477
+  },
+  {
+   "heading": "Research and Industrial Usage",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2477,
+   "doc_offset": 2477,
+   "heading_end": 2506,
+   "bbox": [
+    166.9,
+    636.0,
+    350.1,
+    649.9
+   ],
+   "section_end": 3192
+  },
+  {
+   "heading": "Example Usage",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3192,
+   "heading_end": 3205,
+   "bbox": [
+    166.9,
+    102.0,
+    260.0,
+    115.9
+   ],
+   "section_end": 3978
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 786,
+   "doc_offset": 3978,
+   "heading_end": 3993,
+   "bbox": [
+    166.9,
+    403.3,
+    274.6,
+    417.2
+   ],
+   "section_end": 4084
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 892,
+   "doc_offset": 4084,
+   "heading_end": 4094,
+   "bbox": [
+    166.9,
+    459.7,
+    231.8,
+    473.6
+   ],
+   "section_end": 6907
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3190,
+   "text": "Crux.jl: Deep Reinforcement Learning in Julia\nRobert J. Moss 1, Anthony Corso 1, and Mykel J. Kochenderfer 1\n\n1 Stanford University\n\nSummary\n\nCrux.jl is a Julia (Bezanson et al., 2017) library for deep reinforcement learning (RL) that\nprovides concise, modular implementations of widely used algorithms. Built on shared\nabstractions and multiple dispatch, Crux.jl covers policy-gradient, actor-critic, and off-policy\nmethods, with additional support for imitation, offline, adversarial, and continual learning.\nThe library integrates with POMDPs.jl (Egorov et al., 2017) and the Python gymnasium\nenvironments for reproducible benchmarking and fast experimentation.\n\nStatement of Need\n\nReinforcement learning libraries, such as Stable Baselines3 (Raffin et al., 2021) and RLlib\n(Liang et al., 2018), often blur the distinction between algorithmic ideas and framework code,\nhindering fair comparison, reuse, and extension to settings such as partial observability, safety\nconstraints, or offline data. In contrast, Crux.jl is a compact, Julia-native framework built\non multiple dispatch and Flux.jl (Innes, 2018) that factors training into explicit, swappable\ncomponents-policies, value functions, buffers, objectives, and update rules-offering\nCPU/GPU-accelerated training.\nThese abstractions help with both code reuse and\nunderstanding the core differences between algorithms (e.g., their surrogate losses, trust-region\nconstraints, or advantage estimations). Crux.jl includes policy-gradient and actor-critic\nmethods such as REINFORCE (Williams, 1992), PPO (Schulman et al., 2017), and TRPO\n(Schulman et al., 2015), along with off-policy value-based and actor-critic variants such as\nDQN (Mnih et al., 2015), TD3 (Fujimoto et al., 2018), and SAC (Haarnoja et al., 2018). For\nexample, in contrast to the inheritance-based code for Stable Baselines3, Crux.jl implements\nthe DQN solver using a simple dqn_target function for the OffPolicySolver type, and a\nseparate td3_target function for the same OffPolicySolver when implementing TD3. This\ndesign enables rigorous, reproducible experimentation across RL settings, and integration\nwith POMDPs.jl (Egorov et al., 2017) and the Python gymnasium environments (Towers et\nal., 2024) standardizes environment interaction and evaluation. In short, Crux.jl provides a\nprincipled, composable deep RL framework for Julia that enables rapid ablations, fair baselines,\nand reproducible results without sacrificing performance or clarity.\n\nResearch and Industrial Usage\nThe design goals of Crux.jl are reflected in its use across a range of scientific and applied domains.\nIn aerospace, this package has been applied to energy-optimized path planning for unmanned\naircraft in varying winds (Banerjee & Bradner, 2024). In computational physics, researchers\nhave combined reinforcement learning with metaheuristics for Feynman integral reduction,\ndemonstrating the method’s role in symbolic and high-performance computing processes\n(Zeng, 2025). More broadly, Crux.jl has been used to prototype algorithms for validation of\nsafety-critical systems (Kochenderfer et al., 2026), where component-wise modularity and\nreproducibility are particularly valuable.",
+   "margin_text": "DOI: 10.21105/joss.09620\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mehmet Hakan Satman\n\nReviewers:\n• @DennisWayo\n• @Luis-Varona\n\nSubmitted: 25 September 2025\nPublished: 24 March 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3192,
+   "char_end": 5510,
+   "text": "Example Usage\nThe following example demonstrates training multiple polices on the CartPole environment\nusing REINFORCE, A2C, and PPO with shared network definitions.\nusing Crux, POMDPGym\n\nproblem = GymPOMDP(:CartPole)\nas = actions(problem)\nS = state_space(problem)\n\n# Flux actor and critic networks\nA() = DiscreteNetwork(Chain(Dense(dim(S)..., 64, relu), Dense(64, length(as))), as)\nV() = ContinuousNetwork(Chain(Dense(dim(S)..., 64, relu), Dense(64, 1)))\n\n# Setup solvers and solve to get their respective policies\nsolver_reinforce = REINFORCE(S=S, π=A())\npolicy_reinforce = solve(solver_reinforce, problem)\n\nsolver_a2c = A2C(S=S, π=ActorCritic(A(), V()))\npolicy_a2c = solve(solver_a2c, problem)\n\nsolver_ppo = PPO(S=S, π=ActorCritic(A(), V()))\npolicy_ppo = solve(solver_ppo, problem)\n\nAcknowledgments\nThe authors would like to thank the Stanford Center for AI Safety for funding this work.\n\nReferences\n\nBanerjee, P., & Bradner, K. (2024). Energy-optimized path planning for UAS in varying winds\nvia reinforcement learning. AIAA AVIATION FORUM and ASCEND. https://doi.org/10.\n2514/6.2024-4545\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A fresh approach to\nnumerical computing. SIAM Review, 59(1), 65-98. https://doi.org/10.1137/141000671\nEgorov, M., Sunberg, Z. N., Balaban, E., Wheeler, T. A., Gupta, J. K., & Kochenderfer, M.\nJ. (2017). POMDPs.jl: A framework for sequential decision making under uncertainty.\nJournal of Machine Learning Research, 18(26), 1-5.\nFujimoto, S., Hoof, H., & Meger, D. (2018). Addressing function approximation error in\nactor-critic methods. International Conference on Machine Learning (ICML), 1587-1596.\nHaarnoja, T., Zhou, A., Abbeel, P., & Levine, S. (2018). Soft actor-critic: Off-policy maximum\nentropy deep reinforcement learning with a stochastic actor. International Conference on\nMachine Learning (ICML), 1861-1870.\nInnes, M. (2018). Flux: Elegant machine learning with Julia. Journal of Open Source Software,\n3(25), 602. https://doi.org/10.21105/joss.00602\nKochenderfer, M. J., Katz, S. M., Corso, A. L., & Moss, R. J. (2026). Algorithms for Validation.\nMIT Press.\nLiang, E., Liaw, R., Nishihara, R., Moritz, P., Fox, R., Goldberg, K., Gonzalez, J. E., Jordan,\nM. I., & Ion Stoica. (2018). RLlib: Abstractions for distributed reinforcement learning.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5512,
+   "char_end": 6907,
+   "text": "International Conference on Machine Learning (ICML).\nMnih, V., Kavukcuoglu, K., Silver, D., & others. (2015). Human-level control through\ndeep reinforcement learning. Nature, 518(7540), 529-533. https://doi.org/10.1038/\nnature14236\nRaffin, A., Hill, A., Gleave, A., Kanervisto, A., Ernestus, M., & Dormann, N. (2021). Stablebaselines3: Reliable reinforcement learning implementations. Journal of Machine Learning\nResearch, 22(268), 1-8.\nSchulman, J., Levine, S., Abbeel, P., Jordan, M., & Moritz, P. (2015). Trust region policy\noptimization. International Conference on Machine Learning (ICML), 1889-1897.\nSchulman, J., Wolski, F., Dhariwal, P., Radford, A., & Klimov, O. (2017). Proximal policy\noptimization algorithms. arXiv:1707.06347. https://doi.org/10.48550/arXiv.1707.06347\nTowers, M., Kwiatkowski, A., Terry, J., Balis, J. U., De Cola, G., Deleu, T., Goulão, M.,\nKallinteris, A., Krimmel, M., KG, A., & others. (2024). Gymnasium: A standard interface\nfor reinforcement learning environments. arXiv:2407.17032. https://doi.org/10.48550/\narXiv.2407.17032\nWilliams, R. J. (1992). Simple statistical gradient-following algorithms for connectionist\nreinforcement learning. Machine Learning, 8(3), 229-256. https://doi.org/10.1007/\nBF00992696\nZeng, M. (2025). Reinforcement learning and metaheuristics for Feynman integral reduction.\narXiv:2504.16045. https://doi.org/10.48550/arXiv.2504.16045",
+   "margin_text": ""
+  }
+ ]
+}

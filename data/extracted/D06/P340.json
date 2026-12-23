@@ -1,0 +1,172 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P340",
+ "doi": "10.21105/joss.05304",
+ "title": "PyVISA: the Python instrumentation package",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.05304.pdf",
+ "pdf_sha256": "a1d10d331cfc9e93197703e1c759e3fcc5778f7701ec56a68a3f04d6167f64a9",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 818,
+   "doc_offset": 818,
+   "heading_end": 825,
+   "bbox": [
+    166.9,
+    321.4,
+    223.2,
+    335.3
+   ],
+   "section_end": 2083
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2083,
+   "doc_offset": 2083,
+   "heading_end": 2100,
+   "bbox": [
+    166.9,
+    568.9,
+    279.9,
+    582.8
+   ],
+   "section_end": 3119
+  },
+  {
+   "heading": "Usage",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3119,
+   "heading_end": 3124,
+   "bbox": [
+    166.9,
+    102.0,
+    203.9,
+    115.9
+   ],
+   "section_end": 4967
+  },
+  {
+   "heading": "Structure of PyVISA",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1848,
+   "doc_offset": 4967,
+   "heading_end": 4986,
+   "bbox": [
+    166.9,
+    612.4,
+    294.9,
+    626.3
+   ],
+   "section_end": 8867
+  },
+  {
+   "heading": "Future of PyVISA",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 3042,
+   "doc_offset": 8867,
+   "heading_end": 8883,
+   "bbox": [
+    166.9,
+    580.7,
+    278.0,
+    594.6
+   ],
+   "section_end": 10158
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 211,
+   "doc_offset": 10158,
+   "heading_end": 10174,
+   "bbox": [
+    166.9,
+    156.3,
+    281.3,
+    170.2
+   ],
+   "section_end": 10687
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 740,
+   "doc_offset": 10687,
+   "heading_end": 10697,
+   "bbox": [
+    166.9,
+    300.1,
+    231.8,
+    314.0
+   ],
+   "section_end": 11644
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3117,
+   "text": "PyVISA: the Python instrumentation package\n\nHernán E. Grecco 1,2*¶, Matthieu C. Dartiailh 3,4,5*¶, Gregor\nThalhammer-Thurner 6, Torsten Bronger 7, and Florian Bauer 8\n\n1 Universidad de Buenos Aires, Facultad de Ciencias Exactas y Naturales, Departamento de Física.\nBuenos Aires, Argentina. 2 CONICET - Universidad de Buenos Aires, Instituto de Física de Buenos Aires\n(IFIBA). Buenos Aires, Argentina 3 Laboratoire Pierre Aigrain, Ecole Normale Supérieure. Paris, France\n4 Center for Quantum Phenomena, New York University. New-York, NY, USA 5 Institut Néel, CNRS.\nGrenoble, France 6 Institute for Biomedical Physics, Medical University of Innsbruck, Austria 7\nForschungszentrum Jülich GmbH (ROR 02nv7yv05). Jülich, Germany 8 Independent Researcher,\nGermany ¶ Corresponding author * These authors contributed equally.\n\nSummary\nData-driven science requires reliable data generation, and in modern instrumentation software\nplays a central role to achieve this goal. Computer-controlled experiments allow for complex\nsynchronization of sensors and actuators. Moreover, as it was already recognized decades ago,\nthey enable on-line analysis routines to steer the experiment in real time (Enke, 1982). When\ncombined with programming best practices, instrumentation software fosters reproducible,\ntraceable, and open science.\nAn important step in the development of instrumentation software has been the definition\nof Virtual Instrument Software Architecture (VISA) (Cheij, 2002), which quickly became\nthe most common API for test and measurement and is widely used both in industry and\nacademia. It includes specifications for communication with resources over a variety of\ninterfaces such as GPIB, PXI, VXI, SERIAL, TCP/IP, and USB. VISA abstracts away the\n(often complex) idiosyncrasies of those low-level protocols, so that the scientist can focus on\nthe instrument-specific command set.\nThe Python package PyVISA provides an easy-to-use interface to software libraries that implement the VISA standard, enabling communication between a host computer and instruments\nor other devices.\n\nStatement of need\nPyVISA has become the de facto standard for instrument control in Python. At the heart of\nevery PyVISA program is a ResourceManager instance, which allows to list available resources\n(e.g., devices, instruments, boards). Opening one of such devices returns a Resource instance\nwith methods to send and receives streams of data, control registers and device specific flags.\nWhile this high-level API serves most use cases, PyVISA still provides a convenient way to make\nlow-level calls for those few applications that require it.\nPyVISA was designed to be used in both simple acquisition scripts and also within large\nand complex codebases. It takes care of resource allocation, cleaning, stream parsing, data\nconversion, and provides introspection capabilities. Resource instances are fully configurable\nin terms of termination characters and format of the data stream, defaulting to sensible values\nwhile allowing full control if necessary. Logging is used extensively throughout the library to\nhelp with debugging.",
+   "margin_text": "DOI: 10.21105/joss.05304\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Matthew Feickert\nReviewers:\n• @aquilesC\n• @sidihamady\n\nSubmitted: 06 March 2023\nPublished: 27 April 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3119,
+   "char_end": 5823,
+   "text": "Usage\nPyVISA can be installed using pip or conda. PyVISA-py and PyVISA-sim can be installed using\nthe same tools. PyVISA currently supports Python 3.8+.\nWhile the PyVISA documentation (The PyVISA authors, 2020a) provides a full description of\nits API and several typical use cases, we provide here a few simple code samples to illustrate\nthe package. The first step is to create a ResourceManager, which can be used to list available\ndevices:\n>>> import pyvisa\n>>> rm = pyvisa.ResourceManager()\n>>> rm.list_resources()\n('ASRL1::INSTR', 'ASRL2::INSTR', 'USB0::0x0699::0x0363::C065089::INSTR')\n\nWe open a connection to the resource:\n>>> osci = rm.open_resource('USB0::0x0699::0x0363::C065089::INSTR')\n\nBasic methods for communication with a resource are write() and read(), which send and\nreceive data (as strings). As this is often performed together, the query() method provides\nthis with a single call.\nNext we ask for an identification by sending the *IDN? command, which is defined in the IEEE\n488.2 standard and also belongs to the standard commands for programmable instruments\n(SCPI); most instruments support this command.\n>>> osci.query(\"*IDN?\")\nTEKTRONIX,TDS 1002B,C102220,CF:91.1CT FV:v22.11\\n\n\nThe instrument is a Tektronix oscilloscope. We set the channel 1 vertical scale to 100 mV/div\nand request the curve on the display.\n>>> osci.write(\"CH1:SCALE 100E-3\")\n>>> data = osci.query_ascii_values('CURV?')\n\nPyVISA parses the instrument’s response and returns the data as a Python list containing\nthe values from the device.\nThis oscilloscope also supports binary data transfer. We activate this mode at the device with\ntwo commands and then request the binary values to be returned in a NumPy array.\n>>> osci.write('DAT:ENC RPB')\n>>> osci.write('DAT:WID 1')\n>>> data = osci.query_binary_values('CURV?',\ndatatype='B',\ncontainer=np.array)\n\nStructure of PyVISA\nBackends: To provide the main functionality for communication with external devices PyVISA\ncalls code in external libraries. Typically these are provided by vendors that implement the VISA\nlibrary specification. PyVISA is not limited to a specific VISA vendor, but is rather a frontend\nfor multiple backends. The default backend wraps the Interchangeable Virtual Instrumentation\n(IVI) VISA library provided by vendors like National Instruments, Keysight VISA, R&S VISA,\ntekVISA and others. Alternative backends have also been developed. For example, PyVISA-py\nuses Python packages such as PySerial, PyUSB and others to create a VISA backend. This has\nbeen very useful to avoid relying on proprietary libraries, and to support OS or architectures\nnot supported by commercial vendors. PyVISA-sim is a backend that provides limited support",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5825,
+   "char_end": 9945,
+   "text": "to simulated instruments, thereby allowing testing complex application even if the device is\nnot available.\nThe interface of PyVISA is organized in several layers providing different levels of abstraction:\nLayer 1 (low level): provides bindings to a compiled library preserving the original function\nnames. The wrapper defines the argument types and response types of each function, as well\nas the conversions between Python objects and foreign types. Some backends, like PyVISA-py,\ndo not define this layer as they rely on other Python packages. Direct access to these functions\nis neither required nor recommended.\nLayer 2 (mid level): provides a function-oriented Pythonic API with comprehensive and Pythonfriendly documentation. Access to this layer is rarely needed, only used to control certain\nspecific aspects of the VISA library which are not implemented by the corresponding resource\nclass. In the default backend (which wraps the IVI-VISA binary library), these functions call the\nlow-level counterparts, adding some code to deal with type conversions for functions that return\nvalues by reference. In other backends like PyVISA-py, the backend implements the protocols\ndefined in the VISA standard and calls other Python libraries (like PyUSB) to communicate.\nLayer 3 (high level) defines the previously mentioned ResourceManager class and the Resource\nclass and its specific subclasses (GPIBInstrument, USBInstrument, etc). It also defines\nVisaLibraryBase, which serves as a modular interchangeable abstraction layer. Specific\nbackends implement communication with devices in subclasses of VisaLibraryBase (e.g.\nIVIVisaLibrary and PyVisaLibrary), and contain layer 2 functions as bound methods.\nPyVISA also implements routines to parse and filter resources names as defined in the VISA\nstandard. Moreover, it provides functions to convert between data structures and data streams\nused by most equipment. While these routines are found in many IVI binary libraries, providing\na pure Python version lowers the entry barrier to generate new backends.\nFinally, at the very early stages of PyVISA development, it became clear that a command line\ntool was necessary to help with bug reporting and community testing. Indeed, one of the\nchallenges when supporting users was reproducing the issue, given the broad range of software\nand hardware being used with PyVISA. For tackling this problem, the visa command line tool\nwas born. visa info provides information about the running machine (OS, version, processor,\netc), Python interpreter (version, compiler), PyVISA and its backends, and the Python and\nbinary libraries it depends on. While gathering this information, it tries to instantiate all\nbackends for obtaining valuable information. visa shell provides an interactive text-based\nsession that allows listing resources, opening them, and sending and receiving messages.\nHowever, this name of this tool conflicted with the visa package related to credit cards, so\nvisa info became pyvisa-info and visa shell became pyvisa-shell.\n\nFuture of PyVISA\nLike other projects in the Python scientific ecosystem, PyVISA started and leveraged Python’s\nsuccess as a glue language (Oliphant, 2015), being a simple wrapper around NI-VISA. But\nPython grew beyond, and so did PyVISA. One the biggest most recent additions to Python is\nthe native support to write concurrent code using the async/await syntax (Selivanov, 2015).\nThis is well-suited for IO-bound code with the need for concurrency, and most instrumentation\ncode fits this description. While IVI libraries have supported async reads and writes for a long\ntime, this has not reached most instrumentation code. Most applications are synchronous\nor use the less appropriate multithreading or multiprocessing Python libraries. By providing\nasync/await versions of its functions and methods, PyVISA will allow to write safe, concurrent\ninstrumentation code even in complex programs.\nHowever, evolving PyVISA is a slow process due to the difficulty to thoroughly test it. Typical\ncontinuous integration (CI) systems cannot provide access to actual instruments to test",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9947,
+   "char_end": 11644,
+   "text": "against. Through a cooperation with Keysight, PyVISA developers now have access to a virtual\ninstrument that is more flexible to perform tests than a real instrument, however robust CI has\nnot yet been set up.\n\nAcknowledgements\nPyVISA has been developed over the course of many years. Following open source best practices\n(Raymond, 1999), we fostered a community of users that became developers, and passed\nproject leadership onto the people that can devote time and energy. This vision has been\nachieved by the establishment of a PyVISA organization on GitHub, moving the project out of\na personal repository (The PyVISA authors, 2020b). We appreciate greatly the contributions\nof the PyVISA global community that made all this possible.\n\nReferences\n\nCheij, D. (2002). Software architecture for building. IEEE Aerospace and Electronic Systems\nMagazine, 17(1), 27-30. https://doi.org/10.1109/62.978361\nEnke, C. G. (1982). Computers in scientific instrumentation. Science, 215(4534), 785-791.\nhttps://doi.org/10.1126/science.215.4534.785\nOliphant, T. E. (2015). Guide to NumPy: 2nd edition. CreateSpace Independent Publishing\nPlatform.\nRaymond, E. (1999). The cathedral and the bazaar. Know Techn Pol, 12(3), 23-49.\nhttps://doi.org/10.1007/s12130-999-1026-0\nSelivanov, Y. (2015). PEP 492 - coroutines with async and await syntax. In Python. Python.\nhttps://peps.python.org/pep-0492/\nThe PyVISA authors. (2020b). PyVISA: A Python package for support of the Virtual\nInstrument Software Architecture. GitHub. https://github.com/pyvisa/pyvisa\nThe PyVISA authors. (2020a). PyVISA: A Python package for support of the Virtual\nInstrument Software Architecture. Read the Docs. https://pyvisa.readthedocs.io",
+   "margin_text": ""
+  }
+ ]
+}

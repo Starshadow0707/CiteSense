@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P429",
+ "doi": "10.21105/jose.00196",
+ "title": "Special relativity in R: the lorentz package",
+ "pdf_file": "data/pdfs/D08/10.21105.jose.00196.pdf",
+ "pdf_sha256": "15709fa48444fbf7d3cce378413f9d477500a8c23419c53ad000e5eafb258a03",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 977,
+   "doc_offset": 977,
+   "heading_end": 994,
+   "bbox": [
+    166.9,
+    430.5,
+    276.6,
+    444.0
+   ],
+   "section_end": 3003
+  },
+  {
+   "heading": "Previous related work",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3003,
+   "heading_end": 3024,
+   "bbox": [
+    166.9,
+    102.3,
+    293.4,
+    115.8
+   ],
+   "section_end": 4179
+  },
+  {
+   "heading": "The lorentz package: summary of high-level functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1176,
+   "doc_offset": 4179,
+   "heading_end": 4235,
+   "bbox": [
+    166.9,
+    319.9,
+    510.2,
+    333.4
+   ],
+   "section_end": 5476
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2473,
+   "doc_offset": 5476,
+   "heading_end": 5486,
+   "bbox": [
+    166.9,
+    531.6,
+    229.9,
+    545.1
+   ],
+   "section_end": 7784
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 3001,
+   "text": "Special relativity in R: the lorentz package\nRobin K. S. Hankin 1\n\n1 Computing Science and Mathematics, University of Stirling\n\nIntroduction: the Lorentz transformation in special relativity\n\nIn special relativity (Einstein, 1905), the Lorentz transformations (Lorentz, 1904) supersede\ntheir classical equivalent, the Galilean transformations. Lorentz transformations operate\non four-vectors such as the four-velocity or four-potential and are usually operationalised\nas multiplication by a 4 × 4 matrix. A Lorentz transformation takes the components of an\narbitrary four-vector as observed in one coordinate system and returns the components\nobserved in another system which is moving at constant velocity with respect to the first.\nThe materials have been made publicly available at: https://github.com/RobinHankin/\nlorentz and licensed under the GPL-3. To install the package, type\ninstall.packages(\"lorentz\")\nlibrary(\"lorentz\")\n\nat the R (R Core Team, 2022) command line.\n\nStatement of need\n\nEinstein’s theory of special relativity presents specific difficulties for its teaching and\nlearning (Prado et al., 2020). One particularly problematic concept is that of four velocity,\ndefined as the deriviative of an object’s four-displacement with respect to its proper time\n(Resnick, 1968). Students are often left puzzled as to why an object with three degrees of\nfreedom is described using an object with four components. Observing (correctly) that\nthe familiar classical velocity addition law is incorrect for both three-velocities and fourvelocities in relativistic mechanics, students may reasonably ask in what way four-velocities\nare preferable to three-velocities.\nThe lorentz package (Hankin, 2022) furnishes a consistent suite of computational functionality to give numerical illustration of many concepts of special relativity, including\nmanipulation of three- and four- velocities. It is accessible to undergraduates, being\nwritten in the R programming language (R Core Team, 2022) which will be familiar to\nmany physics students. The package allows the user to manipulate Lorentz boosts using\nfamiliar matrix multiplication, and in addition incorporates an efficient and consistent\ninterface to deal with many aspects of undergraduate-level relativity including active and\npassive transformations, four-momentum of photons, and in particular the difficult and\nnonintuitive behaviour of units in which 𝑐 ≠ 1 [such as S. I.]. The classical limit of 𝑐 ⟶ ∞\nis discussed explicitly and computationally. The package allows the user to employ efficient\nand natural vectorised R idiom in the context of relativistic kinematics.\nThe package was originally written to facilitate investigation into the nonassociative and\nnoncommutative structure of three-velocities (Ungar, 1997); but the pedagogical impact\nof this is to reinforce the primacy of four-vectors in relativity. One student, using the\npackage, succinctly offered the observation that “three-velocities suck”: surely a profound\ninsight.",
+   "margin_text": "DOI: 10.21105/jose.00196\n\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 16 December 2022\nPublished: 27 June 2025\n\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3003,
+   "char_end": 6441,
+   "text": "Previous related work\n\nThere are a few existing software tools for working with Lorentz transformations, mostly\ndeveloped in an educational context. Early work would include that of Horwitz et al.\n(1994), who describe relLab, a system for building a range of gendanken experiments in\nan interactive graphical environment. The author asserts that it runs on “any Macintosh\ncomputer with one megabyte of RAM or more” but it is not clear whether the software\nis still available. More modern contributions would include the OpenRelativity toolkit\n(Sherin et al., 2016) which simulates the effects of special relativity in the Unity game\nengine. There are also many excellent github repos that provide functionality to create\nsimple visual displays of Lorentz transformations of events (nick1627 (2019) is a good\nexample), although these are generally restricted to a single spatial dimension.\nEducational models (in the sense of Pössel (2018)) for Einstein’s general theory of relativity\n(Einstein, 1907) tend to be physical (Pössel, 2018); but software examples would include\nthe present author’s software (Hankin, 2021) for visualizing black holes and gravitational\nradiation.\n\nThe lorentz package: summary of high-level functionality\n\nThe lorentz package provides R-centric functionality for Lorentz transformations. It\ndeals with formal Lorentz boosts and converts between three-velocities and four-velocities.\nComputational support for the nonassociative and noncommutative structure of relativistic\nthree-velocity addition is included. Some functionality for relativistic transformation of\ntensors of order 2 such as the stress-energy tensor is given, with examples. In the\npackage, the speed of light is 1 by default, but is user-settable and the classical limit is\nrecovered by setting 𝑐 = ∞. Both passive and active transformations are implemented.\nAn extensive heuristic vignette detailing package idiom is included; to view this, type\n“vignette(\"lorentz\")” at the R command line. There does not seem to be a known\nrelativistic generalization of the classical distributive law 𝑟 (u + v) = 𝑟u + 𝑟v (Ungar,\n1997). Ungar states that “It is hoped that one day [such a generalization] will be discovered.\nIf exists, it is expected to be the standard distributive law relaxed by Thomas gyration in\nsome unexpected way”. The package is used to execute a systematic sweep through possible\ndistributive laws consistent with Ungar’s suggestion, unfortunately without success.\n\nReferences\n\nEinstein, A. (1905). Über einen die Erzeugung und Verwandlung des Lichtes betreffenden\nheuristischen Gesichtspunkt. Annalen Der Physik, 322(6), 132-148. https://doi.org/\n10.1002/andp.19053220607\nEinstein, A. (1907). Kosmologische Betrachtungen zur allgemeinen Relativitätstheorie.\nSitzungsberichte Der Preußischen Akademie Der Wissenschaften, 142. https://doi.org/\n10.1007/978-3-663-19510-8_9\nHankin, R. K. S. (2021). General relativity in R: Visual representation of Schwarzschild\nspace using different coordinate systems. Journal of Open Source Education, 4(39), 91.\nhttps://doi.org/10.21105/jose.00091\nHankin, R. K. S. (2022). A systematic search for a three-velocity gyrodistributive law in\nspecial relativity with the lorentz R package. arXiv. https://doi.org/10.48550/ARXIV.\n2212.07005\nHorwitz, P., Taylor, E. F., & Barowy, W. (1994). Teaching special relativity with a\ncomputer. Computers in Physics, 8(1), 92-97. https://doi.org/10.1063/1.168517",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6443,
+   "char_end": 7784,
+   "text": "Lorentz, H. A. (1904). Electromagnetic phenomena in a system moving with any velocity\nsmaller than that of light. Proceedings of the Royal Netherlands Academy of Arts and\nSciences, 6, 809-831. https://doi.org/10.1007/978-94-015-3445-1_5\nnick1627. (2019). Relativityvisualisation, GitHub repo. https://github.com/nick1627/\nRelativityVisualisation\nPössel, M. (2018). Relatively complicated? Using models to teach general relativity at\ndifferent levels. arXiv. https://doi.org/10.48550/ARXIV.1812.11589\nPrado, X., Domínguez, J. M., Area, I., Edelstein, J., Mira, J., & Paredes, Á. (2020).\nLearning and teaching Einstein’s theory of special relativity: State of the art. arXiv.\nhttps://doi.org/10.48550/ARXIV.2012.15149\nR Core Team. (2022). R: A language and environment for statistical computing. R\nFoundation for Statistical Computing. https://www.R-project.org/\nResnick, R. (1968). Introduction to special relativity. John Wiley & Sons, Inc.\nSherin, Z. W., Cheu, R., Tan, P., & Kortemeyer, G. (2016). Visualizing relativity:\nThe OpenRelativity project. American Journal of Physics, 84(5), 369-374. https:\n//doi.org/10.1119/1.4938057\nUngar, A. A. (1997). Thomas precession: Its underlying gyrogroup axioms and their use in\nhyperbolic geometry and relativistic physics. Foundations of Physics, 27(6), 881-951.\nhttps://doi.org/10.1007/bf02550347",
+   "margin_text": ""
+  }
+ ]
+}

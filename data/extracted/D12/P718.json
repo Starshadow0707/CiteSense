@@ -1,0 +1,161 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P718",
+ "doi": "10.21105/joss.08667",
+ "title": "WAND (Working-memory Adaptive-fatigue with N-back Difficulty): A Modular Software Suite for Cognitive Fatigue Research",
+ "pdf_file": "data/pdfs/D12/10.21105.joss.08667.pdf",
+ "pdf_sha256": "b1924429725a4ccd79dc431664b027d83453ac4910c0cd329657b76d7b49c377",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 191,
+   "doc_offset": 191,
+   "heading_end": 198,
+   "bbox": [
+    166.9,
+    279.5,
+    223.2,
+    293.4
+   ],
+   "section_end": 863
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 863,
+   "doc_offset": 863,
+   "heading_end": 880,
+   "bbox": [
+    166.9,
+    419.9,
+    283.6,
+    433.8
+   ],
+   "section_end": 2017
+  },
+  {
+   "heading": "State of the Field",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2017,
+   "doc_offset": 2017,
+   "heading_end": 2035,
+   "bbox": [
+    166.9,
+    626.0,
+    274.8,
+    639.9
+   ],
+   "section_end": 2616
+  },
+  {
+   "heading": "Software Design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2616,
+   "heading_end": 2631,
+   "bbox": [
+    166.9,
+    102.0,
+    265.5,
+    115.9
+   ],
+   "section_end": 5974
+  },
+  {
+   "heading": "Research Impact Statement",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3358,
+   "doc_offset": 5974,
+   "heading_end": 5999,
+   "bbox": [
+    166.9,
+    636.3,
+    335.8,
+    650.2
+   ],
+   "section_end": 6807
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 152,
+   "doc_offset": 6807,
+   "heading_end": 6823,
+   "bbox": [
+    166.9,
+    144.3,
+    281.3,
+    158.2
+   ],
+   "section_end": 7089
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 434,
+   "doc_offset": 7089,
+   "heading_end": 7099,
+   "bbox": [
+    166.9,
+    224.6,
+    231.8,
+    238.5
+   ],
+   "section_end": 8610
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2614,
+   "text": "WAND (Working-memory Adaptive-fatigue with\nN-back Difficulty): A Modular Software Suite for\nCognitive Fatigue Research\nBrodie E. Mangan 1\n\n1 University of Stirling, Stirling, United Kingdom\n\nSummary\n\nWAND (Working-memory Adaptive-fatigue with N-back Difficulty) is an open-source PsychoPy\n(Peirce et al., 2019) software suite for cognitive fatigue research. It helps researchers calibrate\na participant’s task-performance capacity, verify that performance has stabilised before fatigue\ninduction, and then run a sustained multi-task N-back protocol designed to induce active\ncognitive fatigue. The software is distributed as a pip-installable Python package with commandline entry points, a GUI launcher, a drag-and-drop Block Builder, automated smoke tests,\nconfigurable EEG trigger support, and CSV outputs containing behavioural and signal-detection\nmetrics.\n\nStatement of Need\n\nCognitive fatigue research is limited by the frequent conflation of “passive fatigue” (arousal\nreduction from monotony) with “active fatigue” (overload from sustained, effortful engagement)\n(Holroyd, 2024; Pessiglione et al., 2025). This distinction matters because passive and active\nfatigue may have different behavioural and neurophysiological correlates (Bernhardt et al.,\n2019). Traditional N-back paradigms are also vulnerable to learning effects, static difficulty, and\nresponse-bias confounds, limiting their ability to isolate and induce fatigue-related performance\ndecline (Hopstaken et al., 2015; Mangan & Kourtis, 2025).\nWAND is intended for researchers in cognitive psychology, neuroscience, neuroergonomics,\nand clinical or applied fatigue studies who need a reproducible way to separate familiarisation\nand ability calibration from the later fatigue-induction phase. It provides a standard protocol\nfor behavioural and EEG-compatible studies while allowing laboratories to customise task\ncomposition, timings, breaks, subjective-measure placement, response keys, monitor settings,\nand performance-safeguard thresholds.\n\nState of the Field\n\nGeneral experiment frameworks such as PsychoPy (Peirce et al., 2019) provide powerful stimulus\npresentation and response-collection primitives, but they do not by themselves define a validated\nfatigue-induction workflow, adaptive practice-to-plateau calibration, or safeguards for fatiguespecific edge cases. WAND builds on PsychoPy rather than replacing it: the contribution is\na domain-specific, packaged protocol for active cognitive fatigue research, with ready-to-run\nN-back tasks, calibration rules, data logging, GUI configuration, and reproducibility-oriented\ndefaults.",
+   "margin_text": "DOI: 10.21105/joss.08667\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Marcel Stimberg\nReviewers:\n• @olebialas\n• @LeoDutriaux\n\nSubmitted: 12 June 2025\nPublished: 18 May 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2616,
+   "char_end": 6653,
+   "text": "Software Design\nWAND is organised as the wand_nback Python package. Installation through pip install\ngit+https://github.com/brodie-neuro/WAND-practice-and-fatigue-induction.git\nexposes entry points for the main GUI (wand-launcher), practice calibration (wand-practice),\nfull induction (wand-induction), an automated quick test (wand-quicktest), and EEG trigger\ntesting (wand-eeg-test). The launcher guides researchers through study setup, participant ID\nhandling, task selection, timing parameters, fullscreen and random-seed settings, response-key\nvalidation, break and subjective-measure counts, and edge-case performance-monitor settings.\nThe GUI supports two workflow modes. Loading the bundled Standard_WAND_Protocol preset\nskips directly to final confirmation with the canonical schedule. Creating a new study opens the\nBlock Builder, where researchers can construct a protocol visually by placing Sequential, Spatial,\nDual, Break, and subjective-measure blocks into a custom order. The same configuration is\nsaved as JSON and read by the task scripts, so GUI and scripted execution share the same\nruntime settings. Advanced options, including window appearance, colours, response keys,\ntarget rates, jitter, performance-monitor behaviour, and parallel-port EEG trigger codes, are\nstored in wand_nback/config/params.json.\n\nThe experiment is divided into practice calibration and fatigue induction. During practice,\nresearchers can select normal timing or a slow timing profile in which stimulus and inter-stimulus\ndurations are multiplied by 1.5. Slow-mode onboarding is run at level 2 until the participant\nreaches at least 65% accuracy in one 60-trial block, after which practice switches to normal\ntiming. Spatial and Dual competency require two successive normal-speed level 2 blocks at or\nabove 65% accuracy.\nSequential calibration supports levels 2-4. The participant’s N-level is updated using the\nmean accuracy from the two most recent scored Sequential blocks at the current N-level:\nperformance at or above 82% promotes the participant from level 2 to 3 or from level 3 to 4,\nwhile performance below 70% demotes the participant from level 4 to 3 or from level 3 to 2.\nAfter a promotion, the next block at the new level is treated as familiarisation and is not used\nfor subsequent level-change or plateau decisions. Plateau is reached when the last three scored\nblocks are at the same N-level and all three fall within 7 percentage points of their three-block\nmean accuracy.\nThe induction stage combines sequential, spatial, and dual N-back tasks. Sequential blocks\nrun at the calibrated N-level and can include brief visual distractors. Spatial and dual blocks\nadapt within each 4.5-minute block using three sub-blocks, with promotion at or above 82%\naccuracy and demotion at or below 65%, bounded to levels 2-4. Spatial and dual blocks\nalso support progressive timing compression. Subjective ratings of fatigue, effort, attention,\nand overwhelm are inserted at configured points. Results are saved after each block and at\nsession end, including accuracy, reaction time, lapses, d-prime, criterion (𝑐), A-prime, hit\nrate, false-alarm rate, hits, misses, correct rejections, false alarms, and task metadata. A\nperformance monitor can flag low sequential d-prime or high lapse rates and can log, warn, or\nterminate according to configuration.\n\nResearch Impact Statement\nWAND was developed to operationalise the theoretical link between sustained working memory\nload and active cognitive fatigue (Mangan & Kourtis, 2025). It has been used in a validation\nstudy currently available as a PsyArXiv preprint and under review at PLOS ONE (𝑁 = 27),\nwhere participants showed a significant decline in sensitivity (𝑑′) across the induction protocol\n(Cohen’s 𝑑 = −0.71; Mangan et al., 2026). It is also being used in an ongoing EEG study of\nactive cognitive fatigue. The repository includes installation documentation, example outputs,\na quick test for installation verification, community contribution guidelines, and a pytest suite",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6655,
+   "char_end": 8610,
+   "text": "covering response keys, task configuration, block ordering, signal-detection metrics, level 4\ncalibration, performance monitoring, and launcher logic.\n\nAcknowledgements\nI thank Dr Dimitrios Kourtis and Dr Simone Tomaz for their supervision. I am also deeply\ngrateful to Mr Dario Riccomini for his invaluable support throughout this project. This work\nwas supported by The Institute of Advanced Studies at the University of Stirling.\n\nReferences\n\nBernhardt, K. A., Poltavski, D., Petros, T., & Richard Ferraro, F. (2019). Differentiating\nactive and passive fatigue with the use of electroencephalography. Proceedings of the\nHuman Factors and Ergonomics Society Annual Meeting, 63, 1285-1289. https://doi.org/\n10.1177/1071181319631106\nHolroyd, C. B. (2024). The controllosphere: The neural origin of cognitive effort. Psychological\nReview. https://doi.org/10.31234/osf.io/2qmhg\nHopstaken, J. F., Van Der Linden, D., Bakker, A. B., & Kompier, M. A. (2015). A multifaceted\ninvestigation of the link between mental fatigue and task disengagement. Psychophysiology,\n52(3), 305-315. https://doi.org/10.1111/psyp.12339\nMangan, B. E., & Kourtis, D. (2025). The missing link: Bridging cognitive fatigue with working\nmemory. Journal of Cognitive Neuroscience, 1-11. https://doi.org/10.1162/JOCN.a.2398\nMangan, B. E., Tomaz, S., & Kourtis, D. (2026). The missing link: Validating the working\nmemory adaptive fatigue with n-back difficulty protocol for active cognitive fatigue induction.\nPsyArXiv. https://doi.org/10.31234/osf.io/h4n2w_v1\nPeirce, J., Gray, J. R., Simpson, S., MacAskill, M., Höchenberger, R., Sogo, H., Kastman,\nE., & Lindeløv, J. K. (2019). PsychoPy2: Experiments in behavior made easy. Behavior\nResearch Methods, 51, 195-203. https://doi.org/10.3758/s13428-018-01193-y\nPessiglione, M., Blain, B., Wiehler, A., & Naik, S. (2025). Origins and consequences of\ncognitive fatigue. Trends in Cognitive Sciences. https://doi.org/10.1016/j.tics.2025.02.005",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P639",
+ "doi": "10.21105/joss.04397",
+ "title": "islatu: A Python package for the reduction of reflectometry data",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.04397.pdf",
+ "pdf_sha256": "c0bd832d521b6d660213630db20349c255c10e51670a16843bcc4b7a83539373",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 485,
+   "doc_offset": 485,
+   "heading_end": 492,
+   "bbox": [
+    166.9,
+    290.4,
+    223.2,
+    304.4
+   ],
+   "section_end": 2139
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2139,
+   "doc_offset": 2139,
+   "heading_end": 2156,
+   "bbox": [
+    166.9,
+    552.5,
+    279.9,
+    566.4
+   ],
+   "section_end": 4403
+  },
+  {
+   "heading": "Overview",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 962,
+   "doc_offset": 4403,
+   "heading_end": 4411,
+   "bbox": [
+    166.9,
+    257.9,
+    222.2,
+    271.8
+   ],
+   "section_end": 8772
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 953,
+   "doc_offset": 8772,
+   "heading_end": 8788,
+   "bbox": [
+    166.9,
+    439.7,
+    281.3,
+    453.6
+   ],
+   "section_end": 8918
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1099,
+   "doc_offset": 8918,
+   "heading_end": 8928,
+   "bbox": [
+    166.9,
+    507.9,
+    231.8,
+    521.8
+   ],
+   "section_end": 10889
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3439,
+   "text": "islatu: A Python package for the reduction of\nreflectometry data\nRichard Brearton 1,2, Andrew McCluskey 3, and Tim Snow 1,4\n\n1 Diamond Light Source Ltd, Diamond House, Harwell Campus, Didcot, Oxfordshire, OX11 0DE, United\nKingdom 2 Department of Physics, Clarendon Laboratory, University of Oxford, Oxford, Oxfordshire,\nOX1 3PU, United Kingdom 3 European Spallation Source ERIC, P.O. Box 176, SE-221 00, Lund,\nSweden 4 School of Chemistry, University of Bristol, Bristol, BS8 1TS, UK\n\nSummary\nThe interaction between light and matter provides a sensitive probe of the electronic structure\nof materials, on length scales determined by the difference between the incident and outgoing\nwavevector of the light. Reflectometry techniques involve scattering off the surface of a\nmaterial, placing a detector at a point such that any light reaching the detector must scatter\nthrough a vector approximately parallel to the material’s surface normal. Typically, for various\nexperiment-specific reasons, the raw data recorded by a detector will not be proportional to\nthe quantity of interest: the modulus squared of the scattering matrix element ⟨𝑘⃗′|𝑉̂|𝑘⃗⟩. This\nis particularly true when the length of the scattering vector |𝑄⃗| = |𝑘⃗ − 𝑘⃗′| is small, as is the\ncase in reflectivity experiments. Then, in addition to corrections that must be applied in any\nscattering experiment, the finite size of the sample will affect the intensity of the reflected\nbeam, and it is often necessary to also correct for manual changes to the beam’s attenuation.\nFor the above reasons, all reflectivity experiments need at least some form of data reduction,\nwith the exact requirements being experiment specific and often numerous. islatu provides\na simple, performant and rigorously tested library and command-line interface for carrying\nout these correction steps, which aims to substantially simplify the process of converting\ninstrument data to a reflectivity curve. This curve can then be analysed using one of the many\nwidely available reflectivity fitting tools, such as (Björck & Andersson, 2007), (A. R. Nelson &\nPrescott, 2019) and (A. Nelson, 2006).\n\nStatement of need\n\nislatu (Brearton et al., 2022) is a Python package that simplifies the process of reducing raw\nreflectometry data to data that has scientific value. This package is designed to serve three\npurposes. Firstly, it provides an interface that can be used to easily script custom reflectometry\nreduction pipelines. As the fitting of reduced reflectivity data is an ill-posed problem, it is often\nchallenging to fit reflectivity curves, even with significant a-priori knowledge of the structure of\nthe material of interest. In some cases, this could be related to errors made at data reduction\ntime. islatu gives users the ability to script data reduction at analysis time. This can be\nparticularly important when combining data sets with very different statistical uncertainties\n(as would be the case when comparing neutron and x-ray reflectivity curves), as errors are\ncomputed at data reduction time.\nThe second purpose of islatu is to provide a simple command-line interface, that can be used\nin conjunction with a configuration file, to make reflectivity reduction as automatic as possible.\nFor example, at large-scale facilities, to make the most of valuable beamtime, it is imperative\nthat feedback on scans is given to users as quickly as possible after a scan has been performed.",
+   "margin_text": "DOI: 10.21105/joss.04397\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Jeff Gostick\nReviewers:\n• @andyfaff\n• @daguiam\n\nSubmitted: 28 April 2022\nPublished: 29 September 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3441,
+   "char_end": 7817,
+   "text": "The final purpose of islatu is to simplify the handling of uncertainties. In islatu, statistical\nerrors are automatically calculated and efficiently propagated from the raw data to the reduced\ndataset using optimized numpy (Harris, 2020) routines. Despite their fundamental simplicity,\nthe propagation of uncertainties is error prone. The assurance provided by unit tested error\npropagation gives scientists more time to focus on data analysis and less time spent worrying\nabout re-implementing standard routines.\nConversion of raw instrument data to a meaningful reflectivity curve is not desirable, but an\nabsolute requirement. Cutting corners or making mistakes at this stage in the data analysis\nprocess would result in physically incorrect values of roughnesses and thicknesses being derived\nfrom measurements. islatu needed to be written to address the demand for a lightweight,\nrigorously tested package that can carry out the above-described functions.\n\nOverview\nThere are a multitude of instruments around the world capable of recording reflectivity data.\nislatu has been designed with this in mind, with a focus on directly supporting international\nstandard file formats (including the NeXus (Könnecke, 2015) and ORSO file formats) for the\ninitial release, making islatu compatible with most modern synchrotrons. Thanks to islatu’s\nmodular design, it is a straightforward task to extend this functionality to other data sources;\nonly one parsing function needs to be added per supported file type.\nAs there are many instruments worldwide being used to record reflectometry data, other\npackages exist that reduce reflectivity profiles. However, these packages tend to be specific to\na technique or instrument and are often closed source. For example, the reduction of neutron\nreflectivity data is possible with Mantid (Arnold et al., 2014), but it is an enormous piece of\nsoftware designed to work specifically with neutron and muon-based techniques. In the x-ray\nworld, manufacturers of laboratory x-ray sources typically develop their own closed-source\nsolutions, such as Bruker’s DIFFRAC.XRR package and Rigaku’s x-ray reflectivity software\n(Yasaka & others, 2010). Open source alternatives to islatu do exist, but tend to not share\nislatu’s focus of being highly scriptable (either on the command line or through python).\nReductus (Maranville et al., 2018), for example, is an excellent web-based reflectometry\nreduction tool, but its focus is on reducing neutron data via a graphical user interface.\nislatu was designed for use with two-dimensional detectors, but support for point detectors is\ncomplete and all reduction steps can be carried out with identical syntax. To give an overview\nof islatu’s Python API, the first step in any data reduction with islatu is to instantiate\na Profile object. A full reflectivity profile can generally be made up of more than one |𝑄⃗|\nscan, where 𝑄⃗ is the probe particle’s scattering vector. To instantiate a Profile object, all\nthat needs to be provided is a list of source files and a function that can be used to parse\nthem. Once the profile has been instantiated, reduction takes place by calling the Profile\nobject’s methods. For example, for an instance of Profile named my_profile representing\ndata acquired when a beam with a full width at half maximum of 100 µm was incident on\na sample of length 10 mm, our reflectometry profile can be footprint-corrected by calling\nmy_profile.footprint_correction(beam_width=100e-6, sample_size=10e-3). The footprint correction is exact for Gaussian beam profiles, and, along with all other reduction methods\navailable to Profile objects, propagates errors optimally (such that the number of mathematical operations required to propagate the errors is minimized). The other reduction methods\ncan be used in entirely analogous ways, taking arguments where necessary, and using metadata\nscraped from the raw data files wherever possible.\nAn example of islatu being used to carry out corrections on a profile can be found in Figure 1.\nIn Figure 1(a), the raw instrument data can be seen (the only analysis that was carried out\nprior to plotting was that |𝑄⃗| was calculated for each image in the profile). The result of using\nislatu to apply corrections to the profile shown in Figure 1(a) can be seen in Figure 1(b) -\nthis could now be analysed using a piece of fitting software.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7819,
+   "char_end": 10131,
+   "text": "Figure 1: Visualization of the results of the reflectivity reduction process. (a) The reflectivity profile\nassociated with the raw data. (b) The same data as in (a), after all relevant corrections have been\napplied.\n\nAs well as the above-described Python API, islatu also features a command-line interface.\nThis application is used at the I07 beamline at Diamond (Nicklin et al., 2016) to process\nreflectivity data immediately after acquisition. The command-line interface runs a typical\nislatu processing script, where the arguments taken by the various data reduction methods\nin the script are extracted from a combination of a .yml configuration file and command-line\narguments. The program outputs a human-readable metadata-rich .dat file, which at present\naims to comply with the ORSO .ort file format definition, and will be converted to comply\nexactly with the .ort file format at such a time as the ORSO file format specification is finalized.\n\nAcknowledgements\nWe acknowledge the support given to this project by the Ada Lovelace centre who funded this\nwork under the grant number 103318.\n\nReferences\nArnold, O., Bilheux, J.-C., Borreguero, J., Buts, A., Campbell, S. I., Chapon, L., Doucet,\nM., Draper, N., Leal, R. F., Gigg, M., & others. (2014). Mantid-data analysis and\nvisualization package for neutron scattering and 𝜇 SR experiments. Nuclear Instruments\nand Methods in Physics Research Section a: Accelerators, Spectrometers, Detectors and\nAssociated Equipment, 764, 156-166. https://doi.org/10.1016/j.nima.2014.07.029\nBjörck, M., & Andersson, G. (2007). GenX: An extensible x-ray reflectivity refinement program\nutilizing differential evolution. Journal of Applied Crystallography, 40(6), 1174-1178.\nhttps://doi.org/10.1107/S0021889807045086\nBrearton, R., McCluskey, A., & Snow, T. (2022). Islatu. https://doi.org/10.5281/zenodo.\n7105217\nHarris, C. R. et al. (2020). Array programming with NumPy. Nature, 585(7825), 357-362.\nhttps://doi.org/10.1038/s41586-020-2649-2\nKönnecke, M. et al. (2015). The NeXus data format. Journal of Applied Crystallography,\n48(1), 301-305. https://doi.org/10.1107/S1600576714027575\nMaranville, B., Ratcliff, W., & Kienzle, P. (2018). Reductus: A stateless python data reduction\nservice with a browser front end. Journal of Applied Crystallography, 51(5), 1500-1506.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10133,
+   "char_end": 10889,
+   "text": "https://doi.org/10.1107/S1600576718011974\nNelson, A. (2006). Co-refinement of multiple-contrast neutron/x-ray reflectivity data using\nMOTOFIT. Journal of Applied Crystallography, 39(2), 273-276. https://doi.org/10.1107/\nS0021889806005073\nNelson, A. R., & Prescott, S. W. (2019). Refnx: Neutron and x-ray reflectometry analysis in\npython. Journal of Applied Crystallography, 52(1), 193-200. https://doi.org/10.1107/\nS1600576718017296\nNicklin, C., Arnold, T., Rawle, J., & Warne, A. (2016). Diamond beamline I07: A beamline\nfor surface and interface diffraction. Journal of Synchrotron Radiation, 23(5), 1245-1253.\nhttps://doi.org/10.1107/S1600577516009875\nYasaka, M., & others. (2010). X-ray thin-film measurement techniques. The Rigaku Journal,\n26(2), 1-9.",
+   "margin_text": ""
+  }
+ ]
+}

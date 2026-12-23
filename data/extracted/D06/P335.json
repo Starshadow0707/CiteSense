@@ -1,0 +1,236 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P335",
+ "doi": "10.21105/joss.04562",
+ "title": "villager: A framework for designing and executing agent-based models in R",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.04562.pdf",
+ "pdf_sha256": "c2252e1756218f178395d3d531de9bf3b9083c9b351465ed24414e5065b85f79",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 348,
+   "doc_offset": 348,
+   "heading_end": 355,
+   "bbox": [
+    166.9,
+    282.5,
+    223.2,
+    296.4
+   ],
+   "section_end": 1415
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1415,
+   "doc_offset": 1415,
+   "heading_end": 1432,
+   "bbox": [
+    166.9,
+    506.1,
+    279.9,
+    520.0
+   ],
+   "section_end": 2461
+  },
+  {
+   "heading": "Functionality and design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2461,
+   "heading_end": 2485,
+   "bbox": [
+    166.9,
+    102.0,
+    313.3,
+    115.9
+   ],
+   "section_end": 2487
+  },
+  {
+   "heading": "Modular",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 26,
+   "doc_offset": 2487,
+   "heading_end": 2494,
+   "bbox": [
+    166.9,
+    129.6,
+    208.9,
+    141.2
+   ],
+   "section_end": 2819
+  },
+  {
+   "heading": "Extensible",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 358,
+   "doc_offset": 2819,
+   "heading_end": 2829,
+   "bbox": [
+    166.9,
+    211.5,
+    217.7,
+    223.1
+   ],
+   "section_end": 4505
+  },
+  {
+   "heading": "Usage",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2044,
+   "doc_offset": 4505,
+   "heading_end": 4510,
+   "bbox": [
+    166.9,
+    630.0,
+    203.9,
+    643.9
+   ],
+   "section_end": 4714
+  },
+  {
+   "heading": "Initial Conditions",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2253,
+   "doc_offset": 4714,
+   "heading_end": 4732,
+   "bbox": [
+    166.9,
+    706.4,
+    252.5,
+    718.0
+   ],
+   "section_end": 6140
+  },
+  {
+   "heading": "Models",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1139,
+   "doc_offset": 6140,
+   "heading_end": 6146,
+   "bbox": [
+    166.9,
+    457.7,
+    203.6,
+    469.3
+   ],
+   "section_end": 7245
+  },
+  {
+   "heading": "Simulation",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 7245,
+   "heading_end": 7255,
+   "bbox": [
+    166.9,
+    101.0,
+    220.1,
+    112.6
+   ],
+   "section_end": 7854
+  },
+  {
+   "heading": "Dependencies",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 609,
+   "doc_offset": 7854,
+   "heading_end": 7866,
+   "bbox": [
+    166.9,
+    240.4,
+    249.6,
+    254.3
+   ],
+   "section_end": 8181
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 936,
+   "doc_offset": 8181,
+   "heading_end": 8191,
+   "bbox": [
+    166.9,
+    432.6,
+    231.8,
+    446.4
+   ],
+   "section_end": 9159
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2459,
+   "text": "villager: A framework for designing and executing\nagent-based models in R\nThomas Thelen ∗1, Marcus Thomson †1, Gerardo Aldana‡2, and Toni\nGonzalez§3\n\n1 National Center for Ecological Analysis and Synthesis 2 College of Creative Studies, University of\nCalifornia, Santa Barbara 3 Department of Anthropology, University of California, Santa Barbara\n\nSummary\nVillager is an agent-based modeling framework: it prescribes a convention and interface for\nmodelers to create and run agent-based models (ABM). The framework is aimed at researchers\nin the social sciences who are focused on modeling human populations. The key features of\nvillager are:\n1. Scalability: villager makes extensive use of the R6 class system (Chang, 2020), enabling\nthe power of reference semantics without the hurdles of manual memory management.\nThis enabled an architecture design where user-supplied functions are run within the\nframework. The reference semantics also enable cheaper memory operations by allowing\nfor the mutation of agents in-place rather than costly copy semantics.\n2. Extensibility: villager exposes a number of classes that can be extended by domain\nscientists to provide flexibility in experiment design. The extended classes can be\n“plugged” into the villager framework and run seamlessly.\nTogether, these two features allow researchers to design ABMs with flexible requirements-both\nfunctionally and computationally.\n\nStatement of need\nAgent based modeling has found use in an increasing number of applications ranging from\nmarket dynamics, animal behavior, and population studies (DeAngelis & Diaz, 2019). There\nare only a few agent-based modeling systems available for researchers using R, a popular\nlanguage among social scientists. In some cases researchers must bootstrap their own ABM\nsystems due to lack of available packaging that provides flexible modeling. The most popular\nR ABM frameworks include RNetLogo and SpaDES. Although RNetLogo is powerful, it acts\nas an interface to the NetLogo software. This requires Java and pipes NetLogo syntax to\nthe Java process rather than using native R to describe system dynamics (Thiele & Grimm,\n2010). SpaDES supports agent-based modeling however, its primary use is for Discrete Event\nSimulations (McIntire et al., 2022). Villager differentiates itself from these two by being R\nnative and specifically designed for flexible ABM simulations.\n\n∗Co-first author\n†Co-first author\n‡Co-first author\n§Co-first author",
+   "margin_text": "DOI: 10.21105/joss.04562\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Marcos Vital\nReviewers:\n• @chrisaberson\n• @brunomontezano\n• @thodson-usgs\n\nSubmitted: 03 May 2022\nPublished: 10 November 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2461,
+   "char_end": 4999,
+   "text": "Functionality and design\n\nModular\nOne of the main design goals was to keep the framework components separated in a modular\nfashion for long term maintainability to allow framework additions in the future. An additional\ngoal was to present the smaller components to modelers in a way that allows for them to\nextend each part of the framework to their needs.\n\nExtensible\nVillager is made up from a few core classes, shown in Table 1 below. Base classes are provided\nto contain basic functionality and are designed to be extended by modelers.\n\nClass\nRole\nWhen to Subclass\nagent\nA single agent with typical\nWhen agents need to have\nproperties for human agents\nadditional properties defined\nsuch as name, age, and sex.\nfor more context, such as\ndietary preferences, weight,\nand food production\nrestrictions.\nresource\nAn abstract thing that an\nWhen resources need to have\nagent can possess. It has a\nmore complex attributes such\nname and quantity.\nas expiration dates or\npossession histories.\ndata_writer\nResponsible for managing the\nTo connect with additional\nserialization of simulation\ndata sources or file formats.\ndata.\n\nTable 1: A summary of the classes that users can extend.\nThe agent class provides all of the main properties for individual agents. Because it’s unlikely\nthat the included properties will fit every researchers’ needs, this class can be subclassed to\ninclude any number of properties ranging from simple constructs like personal wealth to more\nadvanced ideas such as memory and emotional state.\nThe resource class is an abstract thing that a agent possesses. The base model only includes\ninformation about the name of the resource and the associated quantity. Modelers can extend\nthis class with additional properties such as expiration date, date acquired, or previous owners.\nBy subclassing the data_writer class, users have the ability to control how and where their\nmodel data is stored. Storage locations and formats can range from remote databases and\nlocal files such as CSV, SQLite, or Microsoft Excel spreadsheets.\n\nUsage\nA simulation consists of three parts: an initial condition that defines the initial state, models\nthat are run at each timestep, and an interface to the simulation that define sthe experiment\nduration.\n\nInitial Conditions\nInitial conditions are defined by creating a function, defining the state inside of it, and attaching\nit to a village. Because the function is executed before any time steps, it sets the state at t=0.\nThe initial condition function requires the following parameters.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5001,
+   "char_end": 7243,
+   "text": "1. current_state: A mutable copy of the state representing the current time step.\n2. model_data: User supplied data that persists through the simulation.\n3. agent_mgr: An object that manages the agent with convenience functions for retrieval\nand creation.\n4. resource_mgr: An object that manages the resources with convenience functions for\nretrieval and creation.\nFor example, an initial condition of a population with three agents\n1. A mother\n2. A father\n3. A daughter\ninitial_condition <- function(current_state, model_data, agent_mgr, resource_mgr) {\nmother <- villager::agent$new(first_name=”Kirsten”, last_name=”Taylor”,\nage=9125, profession=”Fisher”)\nfather <- villager::agent$new(first_name=”Joshua”, last_name=”Thompson”,\nage=7300, profession=”Laborer”)\ndaughter <- villager::agent$new(first_name=”Mariylyyn”, last_name=”Thompson”,\nage=1022, profession=”None”)\ndaughter$mother_id <- mother$identifier\ndaughter$father_id <- father$identifier\n\n# Connect the mother and father\nagent_mgr$connect_agents(mother, father)\n# Add them to the manager\nagent_mgr$add_agent(mother)\nagent_mgr$add_agent(father)\nagent_mgr$add_agent(daughter)\n}\n\nModels\nModels are functions that contain code that’s executed at each time step. Similar to initial\nconditions, models require the following parameters.\n1. current_state: A mutable copy of the state representing the current time step.\n2. previous_sate: An immutable copy of the previous state.\n3. model_data: User supplied data that persists through the simulation.\n4. agent_mgr: An object that manages the agent which has convenience functions for\nretrieval and creation.\n5. resource_mgr: An object that manages the resources which has convenience functions\nfor retrieval and creation.\nConsider a model that prints the current step and increases the age of each agent by 1 at each\ntime step and sets their profession to Farmer when they reach the age of 4383.\n\ninc_age <- function(current_state, previous_state, model_data, agent_mgr, resource_mgr)\nprint(paste(”Time step :”, current_state$step))\nfor (agent in agent_mgr$get_living_agents()) {\nagent$age <- agent$age+1\nif (agent$age >= 4383 && agent$profession != ”Farmer”) {\nprint(”Setting the profession to Farmer”)\nagent$profession <- ”Farmer”\n}\n}\n}",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7245,
+   "char_end": 9159,
+   "text": "Simulation\nInitial conditions and models make up the heart of the simulation. Villager aggregates these\ninto village objects. The simulation object contains any number of villages inside. The example\nbelow uses the initial condition and model provided above to create a simulation that runs for\n100 time steps. Because the agent behavior is scoped to a village, multiple villages may be\ndefined-each having different agent dynamics.\nsmall_population <- villager::village$new(”Family Group”, initial_condition, inc_age)\nsimulator <- villager::simulation$new(100, list(small_population))\nsimulator$run_model()\n\nDependencies\nVillager only depends on a few dependencies for core functionality.\n\nPackage\nUse\nreadr (Wickham & Hester,\nWriting simulation states to\n2020)\ndisk.\nuuid (Urbanek & Ts’o, 2020)\nGenerating unique agent\nidentifiers.\nR6 (Chang, 2020)\nAll villager classes are R6,\nallowing users to use\nreference semantics with\nmodels.\n\nReferences\n\nChang, W. (2020). R6: Encapsulated classes with reference semantics. https://CRAN.\nR-project.org/package=R6\nDeAngelis, D. L., & Diaz, S. G. (2019). Decision-making in agent-based modeling: A\ncurrent review and future prospectus. Frontiers in Ecology and Evolution, 6. https:\n//doi.org/10.3389/fevo.2018.00237\nMcIntire, E., Chubaty, A., Luo, Y., Bauduin, S., Cumming, S., Marchal, J., & j7git. (2022).\nPredictiveEcology/SpaDES: v2.0.8 (Version v2.0.8) [Computer software]. Zenodo. https:\n//doi.org/10.5281/zenodo.6116101\nThiele, J. C., & Grimm, V. (2010). NetLogo meets R: Linking agent-based models with a\ntoolbox for their analysis. Environmental Modelling & Software, 25(8), 972-974. https:\n//doi.org/10.1016/j.envsoft.2010.02.008\nUrbanek, S., & Ts’o, T. (2020). uuid: Tools for generating and handling of UUIDs. https:\n//CRAN.R-project.org/package=uuid\nWickham, H., & Hester, J. (2020). readr: Read rectangular text data. https://CRAN.R-project.\norg/package=readr",
+   "margin_text": ""
+  }
+ ]
+}

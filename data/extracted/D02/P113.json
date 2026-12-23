@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P113",
+ "doi": "10.21105/joss.08369",
+ "title": "VectoRose: A new package for analysing and visualising 3D non-unit vectors in Python",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.08369.pdf",
+ "pdf_sha256": "23cb1c6dbe595c94e82540775d422fd4005469bac1fe713a7bb9bb76af058021",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 577,
+   "doc_offset": 577,
+   "heading_end": 584,
+   "bbox": [
+    166.9,
+    307.4,
+    223.2,
+    321.3
+   ],
+   "section_end": 2556
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2556,
+   "doc_offset": 2556,
+   "heading_end": 2573,
+   "bbox": [
+    166.9,
+    620.7,
+    279.9,
+    634.6
+   ],
+   "section_end": 6632
+  },
+  {
+   "heading": "Research applications",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3228,
+   "doc_offset": 6632,
+   "heading_end": 6653,
+   "bbox": [
+    166.9,
+    704.6,
+    295.7,
+    718.5
+   ],
+   "section_end": 8562
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1725,
+   "doc_offset": 8562,
+   "heading_end": 8578,
+   "bbox": [
+    166.9,
+    575.5,
+    281.3,
+    589.4
+   ],
+   "section_end": 9750
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 11,
+   "doc_offset": 9750,
+   "heading_end": 9760,
+   "bbox": [
+    166.9,
+    132.4,
+    231.8,
+    146.3
+   ],
+   "section_end": 12746
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3402,
+   "text": "VectoRose: A new package for analysing and\nvisualising 3D non-unit vectors in Python\n\nBenjamin Z. Rudski 1*¶, Joseph Deering 2*, and Natalie Reznikov 2,3,4\n\n1 Quantitative Life Sciences, McGill University, Canada 2 Faculty of Dental Medicine and Oral Health\nSciences, McGill University, Canada 3 Department of Bioengineering, Faculty of Engineering, McGill\nUniversity, Canada 4 Department of Anatomy and Cell Biology, School of Biomedical Sciences, Faculty\nof Medicine and Health Sciences, McGill University, Canada ¶ Corresponding author * These authors\ncontributed equally.\n\nSummary\nIn scientific analyses, 3D vector orientations are often as important as their magnitudes. For\nexample, in meteorology, wind currents do not simply have a speed, but also a direction\n(Klink, 1998). Meanwhile, in 3D biological structures and assemblies, the (co-)orientation of\nstructural units is a feature of interest that directly reflects structure-function relationships.\nPrevious works have examined the orientation of myocardial fibres in the heart (Dileep et al.,\n2023; Lombaert et al., 2012), while others have focused on the coalignment, or anisotropy,\nof trabecular struts in cancellous bone (Reznikov et al., 2022). Whether analysing the vector\norientations in isolation or in combination with their magnitudes, numerical representations\nalone are insufficient to provide a complete understanding of these datasets.\nTo gain such insight, we seek to visualise and quantitatively analyse sets of 3D non-unit\nvectors. Any intuitive visualisation should represent the distributions of vector magnitude\nand orientation, as well as the interplay between these two variables, thus enabling observers\nto identify patterns of dominant orientations and their associated magnitudes. Meanwhile,\nquantitative insights into these data require directional statistics to be applied instead of\nconventional Euclidean approaches (Fisher et al., 1993; Mardia & Jupp, 2000). To meet\nthese needs, in this work, we present VectoRose, a new open-source Python package. To\nfacilitate data visualisation of collections of non-unit vectors, VectoRose computes linear vector\nmagnitude histograms, 3D spherical orientation histograms, and a novel type of nested 3D\nspherical histograms - simultaneously capturing orientation and magnitude data. Our package\nalso implements existing directional statistics approaches to enable statistical analysis of such\nvectorial data. VectoRose is agnostic to the workflow used to compute the datasets and can\nbe applied in various scientific fields.\n\nStatement of need\n\nFisher et al. (1993) presented a foundation for directional statistics, providing numerous\nstatistical tests and operations for analysing orientations of unit vectors in 3D. However,\ntheir seminal work did not offer a software implementation or modern workflows for data\nvisualisation. In addition, their work is limited to pure directions and orientations (represented\nby unit vectors), preventing the analysis of non-unit vectors. While Fisher et al. (1993)\ndiscussed data visualisation, limited computing capabilities at the time prevented rich 3D\nplotting operations. Our work seeks to implement and extend the work by Fisher et al. (1993)\nto fit into the modern 3D quantitative analysis landscape. Through VectoRose, we provide\nusers with functions to compute directional statistics and construct 3D orientation histograms",
+   "margin_text": "DOI: 10.21105/joss.08369\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Neea Rusch\nReviewers:\n• @stevenpawley\n• @tkoyama010\n\nSubmitted: 23 April 2025\nPublished: 18 July 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3404,
+   "char_end": 6835,
+   "text": "using the Python programming language. Our package also extends the previous work by\nintegrating analysis of non-unit vectors. We consider these vectors as a bivariate distribution,\nwith magnitude and direction as linked but separate variables (Figure 1). The marginal\ndistributions of each variable can be easily visualised using histograms; the 1D magnitude\nhistogram is generated using Matplotlib (Hunter, 2007), while the direction histogram is\npresented on the surface of a sphere using PyVista (Bane Sullivan & Kaszynski, 2019). To\nvisualise the complete bivariate distributions, showing the joint distribution of magnitude and\ndirection, VectoRose uses a novel approach to generate a series of nested spherical histograms.\n\nFigure 1: Scalar data, consisting of real numbers, can be visualised using a 1D scalar histogram, while\nunit vectors, or pure directions and pure orientations can be visualised using spherical histograms.\nVectoRose introduces a novel type of histogram to visualise non-unit vectors, consisting of nested\nspherical histograms, that couples these two metrics.\n\nExisting packages have implemented directional statistics approaches. Tsagris et al. (2015)\ndeveloped the Directional package for the R programming language, providing many routines\nfor directional hypothesis testing, regression and analysis of variance (ANOVA), as well as some\n3D spherical visualisation functions. Unfortunately, the visualisations produced are limited to\nscatter plots and contour plots, largely without the use of colour maps, seemingly constructed\nonly based on vectors of unit length. Meanwhile, in the Python software ecosystem, a number\nof existing packages have also sought to implement directional statistics and visualisation\napproaches. Hacihabiboglu (2022) developed sphstat, a Python package implementing many\nof the methods described by Fisher et al. (1993). While sphstat provides many statistical\napproaches, it can only produce 2D scatter plots, not histograms. Three-dimensional histogram\nplotting is offered in the spherical_stats package developed by Schmitz (2021). However,\nthat package only implements a limited subset of quantitative analyses. In addition, the\n3D plotting method used relies on a congruent form of sphere patching, which results in\ndiscrepancies in face area (Beckers et al., 2011). This issue is mitigated in the sphere-histo\nsoftware developed by the 3D-PLI (2022) group, which constructs spherical histograms using\na triangulated sphere representation. Unfortunately, that software only generates histograms\nand does not offer any ability to integrate this plotting functionality into larger packages.\nSimilarly, while OrientationPy developed by Vasile et al. (2022) offers better approaches for\nconstructing 2D spherical plots using equal-area binning, as well as 3D spherical histograms,\nit also does not include any other statistical analyses. In addition, these Python packages\nprovide few automated software tests, complicating bug detection. In contrast to these existing\ntools, VectoRose offers the ability to visualise and quantitatively analyse collections of unit\nand non-unit vectors in 3D, with intuitive Python functions, most of which are automatically\ntested.\n\nResearch applications\nWe developed VectoRose in the context of scale-independent analysis of 3D anisotropy in\nporous, branching, fibrous, bicontinuous, or reticulated structures. In this context, vectors",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6837,
+   "char_end": 9737,
+   "text": "may have a magnitude in the interval between 0 and 1, and any orientation within the upper\nhemisphere. In Figure 2, we illustrate the data visualisation features of VectoRose using the\nstructural anisotropy of a bay leaf. A collection of antiparallel vectors has been created to\nensure the orientation histogram is plotted on both hemispheres (upper and lower). At the\nleaf midrib, many of the anisotropy vectors have a high magnitude and are oriented along\nthe global 𝑦-axis. On either side of the midrib, the vectors exhibit low magnitudes and follow\nmultiple orientations, representing higher-order veins. These two regimes are captured in the\nnested spherical histogram; the innermost shells, corresponding to low-magnitude vectors of the\nveins, mainly exhibit a girdle of vectors lying in the 𝑥𝑦-plane (roughly, the plane of the leaf),\nwhile the outermost shells, corresponding to high-magnitude vectors, exhibit a single cluster\nof vectors aligned with the 𝑦-axis - corresponding to the midrib. This and other biological\nexamples will be showcased in an upcoming case study paper (Rudski et al., 2025).\n\nFigure 2: The bay leaf exhibits a high degree of anisotropy oriented along the midrib, while the higherorder veins display lower anisotropy values in various orientations. The diversity in vein orientations is\nreflected in a girdle distribution when considering all vectors. However, considering vectors at specific\nmagnitude levels reveals orientation patterns corresponding to specific leaf structures. Figure adapted\nfrom (Rudski et al., 2025). 𝑛 - number of vectors; 𝛾 - Woodcock’s shape parameter (Fisher et al., 1993;\nWoodcock, 1977); 𝜁 - Woodcock’s strength parameter (Fisher et al., 1993; Woodcock, 1977).\n\nAcknowledgements\n\nBZR and NR are members of the Centre de recherche en biologie structurale [Centre for\nStructural Biology Research] funded by the Fonds de Recherche du Québec - Santé (FRQS;\ngrant 288558). NR is a member of the FRQS Network for Intersectorial Research in Sustainable\nOral and Bone Health, and a McGill University William Dawson Scholar. NR acknowledges\nfunding from the Natural Sciences and Engineering Research Council (NSERC) of Canada\n(grant RGPIN-2021-02658). JD is supported by a fellowship from NSERC. BZR is supported\nby scholarships from NSERC and FRQS. We thank the staff of the Integrated Quantitative\nBiology Initiative at McGill University, and Comet Technologies Canada for the free-of-charge\nacademic licenses for Dragonfly 3D World. We are grateful to the students of the Reznikov Lab\nand to Nicolas Piché and Marc D. McKee for fruitful discussions, and to Lovéni Hanumunthadu\nfor segmenting the bay leaf. We also thank the developers, maintainers and communities of\nthe open source software used, including the Python programming language, as well as the\nNumPy, SciPy, PyVista, Matplotlib and Pandas packages. We thank the reviewers for their",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9739,
+   "char_end": 12746,
+   "text": "comments.\n\nReferences\n\n3D-PLI. (2022). sphere-histo. https://github.com/3d-pli/sphere-histo\nBane Sullivan, C., & Kaszynski, A. (2019). PyVista: 3D plotting and mesh analysis through a\nstreamlined interface for the Visualization Toolkit (VTK). Journal of Open Source Software,\n4(37), 1450. https://doi.org/10.21105/joss.01450\nBeckers, B., Masset, L., & Beckers, P. (2011). The universal projection for computing data\ncarried on the hemisphere. Computer-Aided Design, 43(2), 219-226. https://doi.org/10.\n1016/j.cad.2010.11.007\nDileep, D., Syed, T. A., Sloan, T. F., Dhandapany, P. S., Siddiqi, K., & Sirajuddin, M. (2023).\nCardiomyocyte orientation recovery at micrometer scale reveals long-axis fiber continuum\nin heart walls. The EMBO Journal, 42(19), e113288. https://doi.org/10.15252/embj.\n2022113288\nFisher, N. I., Lewis, T., & Embleton, B. J. J. (1993). Statistical analysis of spherical data\n([New ed.], 1. paperback ed). Cambridge Univ. Press. ISBN: 978-0-521-24273-8\nHacihabiboglu, H. (2022). sphstat: A Python 3 package for spherical statistics (Version 1.0.6).\nhttps://github.com/hacihabiboglu/sphstat\nHunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing in Science &\nEngineering, 9(3), 90-95. https://doi.org/10.1109/MCSE.2007.55\nKlink, K. (1998). Complementary Use of Scalar, Directional, and Vector Statistics with\nan Application to Surface Winds. The Professional Geographer, 50(1), 3-13. https:\n//doi.org/10.1111/0033-0124.00099\nLombaert, H., Peyrat, J., Croisille, P., Rapacchi, S., Fanton, L., Cheriet, F., Clarysse, P.,\nMagnin, I., Delingette, H., & Ayache, N. (2012). Human atlas of the cardiac fiber\narchitecture: Study on a healthy population. IEEE Transactions on Medical Imaging, 31(7),\n1436-1447. https://doi.org/10.1109/TMI.2012.2192743\nMardia, K. V., & Jupp, P. E. (2000). Directional statistics. J. Wiley. ISBN: 978-0-471-95333-3\nReznikov, N., Liang, H., McKee, M. D., & Piché, N. (2022). Technical note: Mapping of\ntrabecular bone anisotropy and volume fraction in 3D using 𝜇CT images of the human\ncalcaneus. American Journal of Biological Anthropology, 177(3), 566-580. https://doi.\norg/10.1002/ajpa.24474\nRudski, B. Z., Deering, J., Buss, D. J., & Reznikov, N. (2025). Statistical analyses of feature\norientation in 3D reticulate biological assemblies. In Preparation.\nSchmitz, D. (2021). spherical_stats (Version 1.3). https://github.com/dschmitz89/spherical_\nstats\nTsagris, M., Athineou, G., Adam, C., & Yu, Z. (2015). Directional: A Collection of Functions\nfor Directional Data Analysis (Version 7.2). https://doi.org/10.32614/CRAN.package.\nDirectional\nVasile, A., Andò, E., Aymanns, F., Wittwer, M., Sage, D., Wiebicke, M., & Pinzon, G.\n(2022). OrientationPy. EPFL Center for Imaging. https://epfl-center-for-imaging.gitlab.\nio/orientationpy/index.html\nWoodcock, N. H. (1977). Specification of fabric shapes using an eigenvalue method. Geological\nSociety of America Bulletin, 88(9), 1231. https://doi.org/10.1130/0016-7606(1977)88%\n3C1231:SOFSUA%3E2.0.CO;2",
+   "margin_text": ""
+  }
+ ]
+}

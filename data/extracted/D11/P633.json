@@ -1,0 +1,145 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P633",
+ "doi": "10.21105/joss.03598",
+ "title": "bfit: A Python Application For Beta-Detected NMR",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.03598.pdf",
+ "pdf_sha256": "eb0286eea73366afcb516f08ec543c81d81cf941095ac32d64d8d2a356a4c0a4",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 277,
+   "doc_offset": 277,
+   "heading_end": 284,
+   "bbox": [
+    166.9,
+    258.8,
+    228.2,
+    273.1
+   ],
+   "section_end": 786
+  },
+  {
+   "heading": "Background",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 786,
+   "doc_offset": 786,
+   "heading_end": 796,
+   "bbox": [
+    166.9,
+    387.2,
+    244.8,
+    401.6
+   ],
+   "section_end": 1891
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1891,
+   "doc_offset": 1891,
+   "heading_end": 1908,
+   "bbox": [
+    166.9,
+    604.7,
+    289.7,
+    619.1
+   ],
+   "section_end": 4167
+  },
+  {
+   "heading": "Usage and features",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1505,
+   "doc_offset": 4167,
+   "heading_end": 4185,
+   "bbox": [
+    166.9,
+    333.1,
+    293.0,
+    347.5
+   ],
+   "section_end": 5542
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 213,
+   "doc_offset": 5542,
+   "heading_end": 5558,
+   "bbox": [
+    166.9,
+    160.5,
+    291.7,
+    174.8
+   ],
+   "section_end": 5829
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 500,
+   "doc_offset": 5829,
+   "heading_end": 5839,
+   "bbox": [
+    166.9,
+    252.6,
+    237.6,
+    266.9
+   ],
+   "section_end": 7578
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 2660,
+   "text": "bfit: A Python Application For Beta-Detected NMR\n\nDerek Fujimoto1,2\n\n1 Stewart Blusson Quantum Matter Institute, University of British Columbia, Vancouver, BC V6T\n1Z4, Canada 2 Department of Physics and Astronomy, University of British Columbia, Vancouver,\nBC V6T 1Z1, Canada\n\nSummary\n\nBeta-detected nuclear magnetic resonance (β-NMR) measures the beta-decay of probe radioactive nuclei to infer the electromagnetic character of the probe’s local environment. Similar\nto muon spin rotation (µSR), this technique allows for unique insight of material properties not\neasily measured by conventional NMR. The bfit package provides a graphical user interface\n(GUI) and application programming interface (API) to facilitate the analysis of implanted-ion\nβ-NMR measurements taken at TRIUMF.\n\nBackground\n\nβ-NMR leverages the parity-violating nuclear weak interaction to measure the spin precession\nof a ensemble of radioactive probe nuclei (MacFarlane, 2015). These nuclei can either be\nactivated by neutrons or implanted as a foreign species in the form of a low-energy particle\nbeam. Upon decay, the direction of the emitted electron is correlated with the nuclear spin\norientation. As with many nuclear and particle physics experiments, the data collected is the\ncounted number of electrons emitted in a given direction. These counts are then histogrammed\nand processed to yield a signal of interest.\nThe activation or implantation of the probe nuclei require high-intensity particle beams, restricting the technique to large nationally-supported facilities. Even today, there are only a\nhandful of locations capable of conducting β-NMR measurements, such as TRIUMF, which\nis situated in Vancouver, Canada. This facility has been running β-NMR experiments for the\npast 20 years, and has developed the Muon Data (MUD) file format (Whidden et al., 1994)\nas a means of storing µSR and β-NMR data.\n\nStatement of need\n\nAt TRIUMF, β-NMR receives approximately 5 weeks of radioactive beam time per year. As\nwith other large-facility experiments employing particle beams, this data is extremely limited\nand expensive to generate. Having the tools for rapid on-line analysis is therefore crucial\nfor efficient and informed measurement. Additionally, many of the experimenters using the\nβ-NMR spectrometer are visiting scientists or students who have little experience with the\ntechnical aspects of the measurement.\nAs with many older science applications, the MUD API is written in C and FORTRAN.\nThese statically-typed and compiled languages are known for their computational efficiency,\nbut are accompanied by long development times, relative to modern languages. In many",
+   "margin_text": "DOI: 10.21105/joss.03598\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Lucy Whalley\nReviewers:\n• @nicksisco1932\n• @jpata\n\nSubmitted: 22 June 2021\nPublished: 30 September 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2662,
+   "char_end": 5327,
+   "text": "communities, scientific computing has shifted to languages such as Python: a dynamicallytyped and interpreted language. As a result, Python has amassed a massive library of data\nanalysis tools (Virtanen et al., 2020). The short development time of Python programs is\nparticularly important in the context of scientific analyses, which are typically run only a few\ntimes by select individuals. As a result, the development time of the analysis code comprises\na large part of the program’s effective run time. The aim of this work is to bring this rapid\nprototyping style of analysis to β-NMR. To further streamline on-line analyses, bfit provides\nan intuitive GUI capable of a moderately high degree of sophistication.\nIt should be acknowledged that, while a large body of analysis software exists to support µSR\nworkers (such as WIMDA (Pratt, 2000), MANTID (Arnold et al., 2014), and Musrfit (Suter\n& Wojek, 2012)), β-NMR does not have a comparably extensive suite of maintained analysis programs. While there have been some recent improvements to this situation (Saadaoui,\n2018), the analysis required for any non-trivial β-NMR experiment necessitates the development of new code to meet the individual requirements of each experiment. While such code\nmay employ Musrfit, which is compatible with the MUD file format, this approach may be\ncumbersome for complex or rapid analyses, and presents a entry high entry barrier for new\nusers. The Python API of bfit is well suited for addressing these issues.\n\nUsage and features\n\nThe bfit GUI has three primary functions which are contained in the Inspect, Fetch, and Fit\ntabs. The purpose of the Inspect tab (shown below) is to quickly view the file headers and\nplot the data in order to detect and solve problems as they may arise during measurement.\nThe Fetch tab has been designed to prepare the data for analysis, loading runs in batch and\nallowing the user to draw and compare each run. The Fit tab provides the tools needed to fit a\nmodel to the data, and to view and analyze the result. These tools include global fitting (i.e.,\nsharing fit parameters between data sets), constrained fitting (i.e., constraining a parameter\nto follow a specific model dependent on the experimental conditions, such as temperature),\nnon-trivial fitting functions specific to pulsed-beam operation (leveraging double exponential\nintegration (Cook, 2014)), multiple minimization routines, and more.\n\nFigure 1: The inspection tab of the bfit GUI.\n\nWhile the GUI greatly facilitates rapid on-line analysis, the bfit API provides the flexibility\nneeded for publishable analyses. The analysis tools and functions utilized in the GUI are",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5329,
+   "char_end": 7578,
+   "text": "readily accessible via the API, and documented in the wiki. Many of these tools are very\ngeneral, easily interfacing with other Python packages, and can accommodate a great deal of\ncomplexity and sophistication.\n\nAcknowledgements\n\nThe author would like to thank the members of the β-NMR group at TRIUMF for their useful\ninput and feedback. In particular, discussions with R. M. L. McFadden have been particularly\nuseful. The author additionally acknowledges the support of a SBQMI QuEST fellowship.\n\nReferences\n\nArnold, O., Bilheux, J. C., Borreguero, J. M., Buts, A., Campbell, S. I., Chapon, L., Doucet,\nM., Draper, N., Ferraz Leal, R., Gigg, M. A., Lynch, V. E., Markvardsen, A., Mikkelson,\nD. J., Mikkelson, R. L., Miller, R., Palmen, K., Parker, P., Passos, G., Perring, T. G., …\nZikovsky, J. (2014). Mantid-Data analysis and visualization package for neutron scattering\nand µ SR experiments. Nucl. Instrum. Methods Phys. Res. Sect. A, 764, 156-166.\nhttps://doi.org/10.1016/j.nima.2014.07.029\nCook, J. D. (2014). https://www.codeproject.com/Articles/31550/Fast-Numerical-Integration\nMacFarlane, W. A. (2015). Implanted-ion βNMR: A new probe for nanoscience. Solid State\nNucl. Magn. Reson., 68-69, 1-12. https://doi.org/10.1016/j.ssnmr.2015.02.004\nPratt, F. L. (2000). WIMDA: a muon data analysis program for the Windows PC. Phys. B\nCondens. Matter, 289-290, 710-714. https://doi.org/10.1016/S0921-4526(00)00328-8\nSaadaoui, H. (2018). BnmrOffice: A Free Software for β-nmr Data Analysis. JPS Conf. Proc.\nhttps://doi.org/10.7566/JPSCP.21.011049\nSuter, A., & Wojek, B. M. (2012). Musrfit: A Free Platform-Independent Framework for µSR\nData Analysis. Phys. Procedia, 30, 69-73. https://doi.org/10.1016/j.phpro.2012.04.042\nVirtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D.,\nBurovski, E., Peterson, P., Weckesser, W., Bright, J., Walt, S. J. S. J. van der, Brett, M.,\nWilson, J., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E.,\n… Mulbregt, P. van. (2020). SciPy 1.0: fundamental algorithms for scientific computing\nin Python. Nat. Methods, 17(3), 261-272. https://doi.org/10.1038/s41592-019-0686-2\nWhidden, T., Arseneau, D., & Daviel, S. (1994). MUon Data access. http://musr.ca/mud/",
+   "margin_text": ""
+  }
+ ]
+}

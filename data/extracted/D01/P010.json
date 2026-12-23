@@ -1,0 +1,70 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P010",
+ "doi": "10.21105/joss.01013",
+ "title": "Embeddings.jl: easy access to pretrained word embeddings from Julia",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.01013.pdf",
+ "pdf_sha256": "bbe9551c512ffc1910d6ede16f46696d8865644939805d2b254e170266978d64",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 149,
+   "doc_offset": 149,
+   "heading_end": 156,
+   "bbox": [
+    166.9,
+    270.2,
+    228.2,
+    284.5
+   ],
+   "section_end": 2478
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2478,
+   "heading_end": 2488,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 3850
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2476,
+   "text": "Embeddings.jl: easy access to pretrained word\nembeddings from Julia\n\nLyndon White1 and David Ellison2\n\n1 The University of Western Australia 2 None\n\nSummary\n\nEmbeddings.jl is a tool to help users of the Julia programming language (Bezanson,\nEdelman, Karpinski, & Shah, 2017) make use of pretrained word embeddings for natural\nlanguage processing. Word embeddings are a very important feature representation in\nnatural language processing. The use of embeddings pretrained on very large corpora can\nbe seen as a form of transfer learning. It allows knowledge of lexical semantics derived\nfrom the distributional hypothesis- that words occurring in similar contexts have similar\nmeaning- to be injected into models which may have only limited amounts of supervised,\ntask oriented training data.\nMany creators of word embedding methods have generously made sets of pretrained word\nrepresentations publicly available. Embeddings.jl exposes these as a standard matrix\nof numbers and a corresponding array of strings. This lets Julia programs use word\nembeddings easily, either on their own or alongside machine learning packages such as\nFlux (Innes, 2018). In such deep learning packages, it is common to use word embeddings\nas an input layer of a LSTM (long short term memory) network or other machine learning\nmodel, where they may be kept invariant or used as initialization for fine-tuning on the\nsupervised task. They can be summed to represent a bag of words, concatenated to form\na matrix representation of a sentence or document, or used otherwise in a wide variety of\nnatural language processing tasks.\nEmbeddings.jl makes use of DataDeps.jl (White, Togneri, Liu, & Bennamoun, 2018), to\nallow for convenient automatic downloading of the data when and if required. It also uses\nthe DataDeps.jl prompt to ensure the user of the embeddings has full knowledge of the\noriginal source of the data, and which papers to cite etc.\nIt currently provides access to:\n\n• multiple sets of word2vec embeddings (Mikolov, Chen, Corrado, & Dean, 2013) for\nEnglish\n• multiple sets of GLoVE embeddings (Pennington, Socher, & Manning, 2014) for\nEnglish\n• multiple sets of FastText embeddings (Bojanowski, Grave, Joulin, & Mikolov, 2017;\nGrave, Bojanowski, Gupta, Joulin, & Mikolov, 2018) for several hundred languages\n\nIt is anticipated that as more pretrained embeddings are made available for more languages\nand using newer methods, the Embeddings.jl package will be updated to support them.",
+   "margin_text": "DOI: 10.21105/joss.01013\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 31 August 2018\nPublished: 10 April 2019\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2478,
+   "char_end": 3850,
+   "text": "References\n\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. (2017). Julia: A fresh approach to\nnumerical computing. SIAM Review, 59(1), 65-98. doi:10.1137/141000671\nBojanowski, P., Grave, E., Joulin, A., & Mikolov, T. (2017). Enriching word vectors with\nsubword information. Transactions of the Association for Computational Linguistics, 5,\n135-146. doi:10.1162/tacl_a_00051\nGrave, E., Bojanowski, P., Gupta, P., Joulin, A., & Mikolov, T. (2018). Learning word\nvectors for 157 languages. In Proceedings of the international conference on language\nresources and evaluation (lrec 2018). Retrieved from https://arxiv.org/abs/1802.06893\nInnes, M. (2018). Flux: Elegant machine learning with julia. Journal of Open Source\nSoftware. doi:10.21105/joss.00602\nMikolov, T., Chen, K., Corrado, G., & Dean, J. (2013). Efficient estimation of word\nrepresentations in vector space. arXiv:1301.3781. Retrieved from http://arxiv.org/pdf/\n1301.3781v3\nPennington, J., Socher, R., & Manning, C. D. (2014). GloVe: Global vectors for word\nrepresentation. In Proceedings of the 2014 conference on empirical methods in natural\nlanguage processing (emnlp 2014) (pp. 1532-1543). doi:10.3115/v1/d14-1162\nWhite, L., Togneri, R., Liu, W., & Bennamoun, M. (2018). DataDeps.jl: Repeatable\nData Setup for Replicable Data Science. ArXiv e-prints. Retrieved from https://arxiv.\norg/pdf/1808.01091.pdf",
+   "margin_text": ""
+  }
+ ]
+}

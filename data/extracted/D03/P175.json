@@ -1,0 +1,183 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P175",
+ "doi": "10.21105/joss.07996",
+ "title": "MultiVae: A Python package for Multimodal Variational Autoencoders on Partial Datasets.",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.07996.pdf",
+ "pdf_sha256": "8a88489396878324b3f2b9a75fa66189e61b1bf693efe02c8eebf24438739ce0",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 249,
+   "doc_offset": 249,
+   "heading_end": 256,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 3016
+  },
+  {
+   "heading": "Data Augmentation",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 467,
+   "doc_offset": 3016,
+   "heading_end": 3033,
+   "bbox": [
+    166.9,
+    434.7,
+    267.0,
+    446.3
+   ],
+   "section_end": 3565
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1016,
+   "doc_offset": 3565,
+   "heading_end": 3582,
+   "bbox": [
+    166.9,
+    544.2,
+    283.6,
+    558.1
+   ],
+   "section_end": 4691
+  },
+  {
+   "heading": "List of Models and Features",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 4691,
+   "heading_end": 4718,
+   "bbox": [
+    166.9,
+    101.0,
+    309.4,
+    112.6
+   ],
+   "section_end": 5787
+  },
+  {
+   "heading": "Code Quality and Documentation",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1096,
+   "doc_offset": 5787,
+   "heading_end": 5817,
+   "bbox": [
+    166.9,
+    572.0,
+    371.4,
+    585.9
+   ],
+   "section_end": 6182
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1491,
+   "doc_offset": 6182,
+   "heading_end": 6198,
+   "bbox": [
+    166.9,
+    664.5,
+    281.3,
+    678.5
+   ],
+   "section_end": 6544
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 6544,
+   "heading_end": 6554,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 11542
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2547,
+   "text": "MultiVae: A Python package for Multimodal\nVariational Autoencoders on Partial Datasets.\nAgathe Senellart 1¶, Clément Chadebec1, and Stéphanie Allassonnière1\n1 Université Paris Cité, Inria, Inserm, HeKA, F-75015 Paris, France ¶ Corresponding author\n\nSummary\nIn recent years, multimodal machine learning has seen significant growth, especially in representation learning and data generation. Recently, Multimodal Variational Autoencoders (VAEs)\nhave been attracting growing interest for both tasks, thanks to their versatility, scalability, and\ninterpretability as latent variable models. They are particularly useful in partially observed\nsettings, such as medical applications, where available datasets are often incomplete (Antelmi\net al., 2019; Lawry Aguila et al., 2023).\nWe introduce MultiVae, an open-source Python library offering unified implementations of\nmultimodal VAEs. It is designed for easy and customizable use of these models on fully or\npartially observed data. It facilitates the development and benchmarking of new algorithms\nby including standard benchmark datasets, evaluation metrics and tools for monitoring and\nsharing models.\n\nMultimodal Variational Autoencoders\nMultimodal VAEs aim to: (1) Learn a shared representation from multiple modalities; (2)\nGenerate one missing modality from available ones.\nThese models learn a latent representation 𝑧 of all modalities in a lower dimensional space and\nlearn to decode 𝑧 to generate each modality. Let 𝑋 = (𝑥 1 , 𝑥 2 , ...𝑥 𝑀 ) contain 𝑀 modalities.\nIn the VAE setting, we define an encoder distribution 𝑞 𝜙 (𝑧|𝑋) projecting the observations\nto the latent space, and decoders distributions (𝑝 𝜃 (𝑥 𝑖 |𝑧)) 1≤𝑖≤𝑀 translating the latent code\n𝑧 back to observations. Those distributions are parameterized by neural networks that are\ntrained to minimize an objective function derived from variational inference. See Kingma &\nWelling (2014) to learn more about the VAE framework and Suzuki & Matsuo (2022) for a\nsurvey on multimodal VAEs.\nA key differentiator of multimodal VAEs relies in the choice of the encoder 𝑞 𝜙 (𝑧|𝑋). They fall\ninto three main categories, depicted in Figure 1. Aggregated models (Shi et al., 2019; Sutter\net al., 2021; Wu & Goodman, 2018) use a mean or product operation to combine modalities,\nJoint models (Senellart et al., 2023; Suzuki et al., 2016; Vedantam et al., 2018) use a neural\nnetwork taking all modalities as input, and Coordinated models (Tian & Engel, 2019; Wang et\nal., 2017) use separate latent spaces with additional similarity constraints.",
+   "margin_text": "DOI: 10.21105/joss.07996\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Øystein Sørensen\nReviewers:\n• @rudraprsd\n• @maruti-iitm\n• @powerfulbean\n\nSubmitted: 14 March 2025\nPublished: 05 June 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2549,
+   "char_end": 4689,
+   "text": "Figure 1: Different types of multimodal VAEs.\n\nMultiVae unifies these approaches in a modular and extensible way. Notably, aggregated\nmodels offer a natural way of learning on incomplete datasets: for an incomplete sample 𝑋,\nthe encoding 𝑧 and the objective function can be computed using only available modalities.\nMultiVae is the first library to provide implementations of these models with built-in support\nfor missing data, using masks during loss computation.\n\nData Augmentation\nAnother application of VAEs is Data Augmentation (DA): by sampling new latent codes\n𝑧 and decoding them, fully synthetic multimodal samples can be generated to augment a\ndataset. This approach has been successfully used with unimodal VAEs to augment datasets\nfor data-intensive deep learning applications (Chadebec et al., 2023). However, it remains\nunderexplored in the multimodal setting. MultiVae includes a multivae.samplers module\nwith several sampling strategies to further explore the generative abilities of these models.\n\nStatement of Need\nDespite the usefulness of multimodal VAEs, the lack of easy-to-use and verified implementations\nmight hinder applicative research. MultiVae offers unified implementations, designed to be\naccessible even for non-specialists. We ensure reliability by reproducing key results from original\npapers whenever possible.\nRelated libraries contain implementations of Multimodal VAEs: the Multimodal VAE Comparison Toolkit (Sejnova et al., 2024), Pixyz (Masahiro Suzuki & Matsuo, 2023) and multi-view-ae\n(Aguila et al., 2023) that is most closely related to us and released while we were developing\nMultiVae.\nWe compare in a summarizing table below, the different features of each work. MultiVae differs\nand complements existing software packages in key ways: it supports incomplete datasets,\nwhich we consider essential for real-life applications, as well as generative samplers, benchmark\ndatasets and metrics to facilitate research. It contains a large range of models with a great\nflexibility on parameters’ choices and including all implementation details present in the original\ncodes that improve performance.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4691,
+   "char_end": 6542,
+   "text": "List of Models and Features\nWe list models and features in each work. Symbol (✓*) indicates that the implementation\nincludes additional options unavailable in the others.\n\nMasahiro\nSuzuki &\nAguila et\nSejnova et\nMatsuo\nModels/ Features\nOurs\nal. (2023)\nal. (2024)\n(2023)\nJMVAE (Suzuki et al., 2016)\n✓*\n✓\n✓\nMVAE (Wu & Goodman, 2018)\n✓*\n✓\n✓\n✓\nMMVAE (Shi et al., 2019)\n✓*\n✓\n✓\nMoPoE (Sutter et al., 2021)\n✓*\n✓\n✓\nDMVAE (Lee & Pavlovic, 2021)\n✓\n✓*\n✓\nMVTCAE (Hwang et al., 2021)\n✓\n✓\nMMVAE+ (Palumbo et al., 2023)\n✓*\n✓\nCMVAE (Palumbo et al., 2024)\n✓\nNexus (Vasco et al., 2022)\n✓\nCVAE (Kingma & Welling, 2014)\n✓\n✓\nMHVAE (Dorent et al., 2023)\n✓\nTELBO (Vedantam et al., 2018)\n✓\nJNF (Senellart et al., 2023)\n✓\nCRMVAE (Suzuki & Matsuo, 2023)\n✓\nMCVAE (Antelmi et al., 2019)\n✓\nmAAE\n✓\nDVCCA (Wang et al., 2017)\n✓\nDCCAE (Wang et al., 2015)\n✓\nmWAE\n✓\nmmJSD (Sutter et al., 2020)\n✓\ngPoE (Lawry Aguila et al., 2023)\n✓\nSupport of Incomplete datasets\n✓\nGMM Sampler\n✓\nMAF Sampler, IAF Sampler\n✓\nMetrics: {Likelihood, Coherences, FIDs, ✓\nReconstruction, Clustering}\nBenchmark Datasets\n✓\n✓\nModel sharing via Hugging Face\n✓\n\nCode Quality and Documentation\n\nMultiVae is available on GitHub and Pypi, with full documentation at https://multivae.\nreadthedocs.io/. The code is unit-tested with 94% coverage. We provide tutorials either as\nnotebooks or scripts allowing users to get started easily. To further showcase how to use our\nlibrary for research applications, we provide detailed case studies in the documentation.\n\nAcknowledgements\nWe are grateful to the authors of the initial implementations of the models included in MultiVae.\nThis work benefited from state grant managed by the Agence Nationale de la Recherche under\nthe France 2030 program, AN-23-IACL-0008. This research has been partly supported by the\nEuropean Union under the (2023-2030) ERC Synergy Grant 101071601.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6544,
+   "char_end": 9820,
+   "text": "References\n\nAguila, A. L., Jayme, A., Montaña-Brown, N., Heuveline, V., & Altmann, A. (2023). Multiview-AE: A Python package for multi-view autoencoder models. Journal of Open Source\nSoftware, 8(85), 5093. https://doi.org/10.21105/joss.05093\nAntelmi, L., Ayache, N., Robert, P., & Lorenzi, M. (2019). Sparse multi-channel variational\nautoencoder for the joint analysis of heterogeneous data. 97, 302-311. https://proceedings.\nmlr.press/v97/antelmi19a.html\nChadebec, C., Thibeau-Sutre, E., Burgos, N., & Allassonnière, S. (2023). Data augmentation\nin high dimensional low sample size setting using a geometry-based variational autoencoder.\nIEEE Transactions on Pattern Analysis and Machine Intelligence, 45(3), 2879-2896.\nhttps://doi.org/10.1109/TPAMI.2022.3185773\nDorent, R., Haouchine, N., Kogl, F., Joutard, S., Juvekar, P., Torio, E., Golby, A. J., Ourselin,\nS., Frisken, S., Vercauteren, T., Kapur, T., & Wells, W. M. (2023). Unified brain MRultrasound synthesis using multi-modal hierarchical representations. In Medical image\ncomputing and computer assisted intervention - MICCAI 2023 (pp. 448-458). Springer\nNature Switzerland. https://doi.org/10.1007/978-3-031-43999-5_43\nHwang, H., Kim, G.-H., Hong, S., & Kim, K.-E. (2021). Multi-view representation learning\nvia total correlation objective. Advances in Neural Information Processing Systems, 34,\n12194-12207.\nKingma, D. P., & Welling, M. (2014). Auto-Encoding Variational Bayes. arXiv. https:\n//doi.org/10.61603/ceas.v2i1.33\nLawry Aguila, A., Chapman, J., & Altmann, A. (2023). Multi-modal variational autoencoders\nfor normative modelling across multiple imaging modalities. 425-434. https://doi.org/10.\n1007/978-3-031-43907-0_41\nLee, M., & Pavlovic, V. (2021). Private-shared disentangled multimodal VAE for learning of\nlatent representations. 1692-1700. https://doi.org/10.1109/CVPRW53098.2021.00185\nMasahiro Suzuki, T. K., & Matsuo, Y. (2023). Pixyz: A Python library for developing deep\ngenerative models. In Advanced Robotics (No. 0; Vol. 0, pp. 1-16). Taylor & Francis.\nhttps://doi.org/10.1080/01691864.2023.2244568\nPalumbo, E., Daunhawer, I., & Vogt, J. E. (2023). MMVAE+: Enhancing the generative\nquality of multimodal VAEs without compromises. The Eleventh International Conference\non Learning Representations. https://openreview.net/forum?id=sdQGxouELX\nPalumbo, E., Manduchi, L., Laguna, S., Chopard, D., & Vogt, J. E. (2024). Deep generative\nclustering with multimodal diffusion variational autoencoders. https://openreview.net/\nforum?id=k5THrhXDV3\nSejnova, G., Vavrecka, M., Stepanova, K., & Taniguchi, T. (2024). Benchmarking multimodal\nvariational autoencoders: CdSprites+ dataset and toolkit. https://arxiv.org/abs/2209.\n03048\nSenellart, A., Chadebec, C., & Allassonnière, S. (2023). Improving multimodal joint variational autoencoders through normalizing flows and correlation analysis. arXiv Preprint\narXiv:2305.11832.\nShi, Y., Siddharth, N., Paige, B., & Torr, P. H. S. (2019). Variational Mixture-of-Experts\nAutoencoders for Multi-Modal Deep Generative Models. arXiv:1911.03393 [Cs, Stat].\nhttp://arxiv.org/abs/1911.03393\nSutter, T. M., Daunhawer, I., & Vogt, J. E. (2020). Multimodal generative learning utilizing\nJensen-Shannon-divergence. CoRR, abs/2006.08242. https://arxiv.org/abs/2006.08242",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9822,
+   "char_end": 11542,
+   "text": "Sutter, T. M., Daunhawer, I., & Vogt, J. E. (2021). Generalized Multimodal ELBO. ICLR.\nSuzuki, M., & Matsuo, Y. (2022). A survey of multimodal deep generative models. Advanced\nRobotics, 36(5-6), 261-278. https://doi.org/10.1080/01691864.2022.2035253\nSuzuki, M., & Matsuo, Y. (2023). Mitigating the limitations of multimodal VAEs with\ncoordination-based approach. https://openreview.net/forum?id=Rn8u4MYgeNJ\nSuzuki, M., Nakayama, K., & Matsuo, Y. (2016). Joint multimodal learning with deep\ngenerative models. https://doi.org/10.48550/arXiv.1611.01891\nTian, Y., & Engel, J. (2019). Latent Translation: Crossing Modalities by Bridging Generative\nModels. ArXiv.\nVasco, M., Yin, H., Melo, F. S., & Paiva, A. (2022). Leveraging hierarchy in multimodal\ngenerative models for effective cross-modality inference. Neural Networks, 146, 238-255.\nhttps://doi.org/10.1016/j.neunet.2021.11.019\nVedantam, R., Fischer, I., Huang, J., & Murphy, K. (2018). Generative Models of Visually\nGrounded Imagination. arXiv:1705.10762 [Cs, Stat]. http://arxiv.org/abs/1705.10762\nWang, W., Arora, R., Livescu, K., & Bilmes, J. (2015). On deep multi-view representation\nlearning. In F. Bach & D. Blei (Eds.), Proceedings of the 32nd international conference on\nmachine learning (Vol. 37, pp. 1083-1092). PMLR. https://proceedings.mlr.press/v37/\nwangb15.html\nWang, W., Yan, X., Lee, H., & Livescu, K. (2017). Deep Variational Canonical Correlation\nAnalysis. https://doi.org/10.48550/arXiv.1610.03454\nWu, M., & Goodman, N. (2018). Multimodal Generative Models for Scalable Weakly-Supervised\nLearning. Advances in Neural Information Processing Systems, 31. https://proceedings.\nneurips.cc/paper/2018/hash/1102a326d5f7c9e04fc3c89d0ede88c9-Abstract.html",
+   "margin_text": ""
+  }
+ ]
+}

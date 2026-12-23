@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P632",
+ "doi": "10.21105/joss.03351",
+ "title": "neworder: a dynamic microsimulation framework for Python",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.03351.pdf",
+ "pdf_sha256": "affac4f072478cbd9cc2c861c29d4190b276ddffed5d5537f0111a531431cfed",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 116,
+   "doc_offset": 116,
+   "heading_end": 123,
+   "bbox": [
+    166.9,
+    249.9,
+    217.9,
+    261.9
+   ],
+   "section_end": 1086
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1086,
+   "doc_offset": 1086,
+   "heading_end": 1103,
+   "bbox": [
+    166.9,
+    467.7,
+    272.0,
+    479.7
+   ],
+   "section_end": 4601
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 4601,
+   "heading_end": 4617,
+   "bbox": [
+    166.9,
+    99.5,
+    270.9,
+    111.5
+   ],
+   "section_end": 4791
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 190,
+   "doc_offset": 4791,
+   "heading_end": 4801,
+   "bbox": [
+    166.9,
+    169.8,
+    225.8,
+    181.7
+   ],
+   "section_end": 5955
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2688,
+   "text": "neworder: a dynamic microsimulation framework for\nPython\nAndrew P Smith1\n\n1 School of Law, University of Leeds, UK\n\nSummary\n\nTraditional microsimulation frameworks typically use a proprietary modelling language, often\nplace restrictions on data formats, and vary in terms of efficiency or scalability. neworder\nprovides an efficient, flexible, and scalable framework for implementing microsimulation models\nusing standard Python code. Being a framework, it has been designed with reusability and\nextensibility as primary motivations.\nIt is predominantly implemented in C++ for maximal performance and supports both serial\nand parallel execution. Particular attention has been paid to the provision of powerful and\nflexible random number generation and timestepping functionality.\nThe package is extensively documented, including numerous detailed examples that showcase\nthe functionality across a diverse range of applications including demography, finance, physics,\nand ecology.\nIt is available through the standard Python repositories (PyPI, conda-forge) and also as a\nDocker image.\n\nStatement of Need\n\nThe neworder framework is designed to be as unrestrictive and flexible as possible, whilst\nstill providing a solid foundation on which to implement a microsimulation or individual-based\nmodel. Being agnostic to data formats means that models can be easily integrated with other\nmodels and/or into workflows with rigid input and output data requirements.\nIt supports both serial and parallel execution modes, with the latter using MPI to distribute\ncomputations for large populations or to perform sensitivity or convergence analyses. neworder\nruns as happily on a desktop PC as it does on a HPC cluster.\nneworder was inspired by MODGEN (Government of Canada, 2009c) and, to a lesser extent,\nthe Python-based LIAM2 (Liam2 Website, n.d.) tool, and can be thought of as a powerful\nbest-of-both-worlds hybrid of MODGEN and LIAM2.\nBoth MODGEN and LIAM2 require their models to be specified in proprietary languages (based\non C++ and YAML, respectively), whereas our framework eliminates the extra learning curve\nas users simply define their models in standard Python code.\nWhilst MODGEN supports parallel execution, LIAM2 does not. MODGEN is very restrictive\nwith input data (which must be defined within the model code) and output data (which is a\nSQL database). neworder supports parallel execution, thus having the scalability of MODGEN,\nbut without any restrictions on data sources or formats.\nBoth MODGEN and LIAM2 require manual installation and configuration of an environment\nin order to develop models; neworder and its dependencies can simply be installed with a\nsingle command.",
+   "margin_text": "DOI: 10.21105/joss.03351\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Daniel S. Katz\nReviewers:\n• @platipodium\n• @tresoldi\n\nSubmitted: 08 May 2021\nPublished: 11 July 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2690,
+   "char_end": 4599,
+   "text": "The framework is comprehensively documented (Smith, 2021) and specifically provides detailed examples that are translations of MODGEN models from Bélanger & Sabourin (2017)\nand Statistics Canada Government of Canada (2009b), demonstrating how neworder implementations can be both simpler and more performant (see the Mortality example in the\ndocumentation).\nPart of the design ethos is not to reinvent the wheel and to leverage the huge range of statistical\nfunctions in packages like numpy and scipy. However, functions are provided where there is\na useful niche function or a major efficiency gain to be had. An example of the former are\nmethods provided to sample extremely efficiently from non-homogeneous Poisson processes\nusing the Lewis-Shedler algorithm (Lewis & Shedler, 1979), and the ability to perform Markov\ntransitions in situ in a pandas dataframe, both of which result in at least a factor-of-ten\nperformance gain.\n\nFigure 1: Sampling mortality: “Discrete” samples repeatedly at 1 year intervals, “Continuous” uses\nthe Lewis-Shedler algorithm to sample the entire curve, with a tenfold performance improvement.\n\nAnother important consideration in neworder’s design is reproducibility, especially with regard\nto random number generators. Inbuilt extensible seeding strategies allow for fully deterministic\nexecution and control over whether parallel processes should be correlated or uncorrelated,\nand users can implement their own custom strategies as necessary.\nneworder is currently being used for a project developing an integrated supply-demand model\nof police and crime (M-O-P-D/Police-Supply-Demand, 2021): a microsimulation of crime\nat high spatial, temporal and categorical resolution drives an agent-based model of police\nresourcing (implemented in netlogo), which in turn can dynamically alter the microsimulation\nparameters according to how well it responds to the events generated.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4601,
+   "char_end": 5955,
+   "text": "Acknowledgements\n\nThis project is currently supported by Wave 1 of The UKRI Strategic Priorities Fund under\nthe EPSRC Grant EP/T001569/1 and administered through the Alan Turing Institute.\n\nReferences\n\nBélanger, A., & Sabourin, P. (2017). Microsimulation and Population Dynamics: An Introduction to Modgen 12. Springer International Publishing. https://doi.org/10.1007/\n978-3-319-44663-9\nGovernment of Canada, S. C. (2009a). General characteristics of Modgen applicationsexploring the model RiskPaths.\nhttps://www.statcan.gc.ca/eng/microsimulation/\nmodgen/new/chap3/chap3\nGovernment of Canada, S. C. (2009b). Modgen and the application RiskPaths from the model\ndeveloper’s view. https://www.statcan.gc.ca/eng/microsimulation/modgen/new/chap4/\nchap4\nGovernment of Canada, S. C. (2009c). Modgen (Model generator). https://www.statcan.gc.\nca/eng/microsimulation/modgen/modgen\nLewis, P. a. W., & Shedler, G. S. (1979). Simulation of nonhomogeneous poisson processes\nby thinning. Naval Research Logistics Quarterly, 26(3), 403-413. https://doi.org/10.\n1002/nav.3800260304\nLIAM2 website. (n.d.). Retrieved May 8, 2021, from https://liam2.plan.be/pages/about.html\nM-O-P-D/Police-Supply-Demand.\n(2021).\nM.O.P.D. https://github.com/M-O-P-D/\nPolice-Supply-Demand\nSmith, A. P. (2021). Neworder. In neworder documentation. https://neworder.readthedocs.\nio/en/stable/",
+   "margin_text": ""
+  }
+ ]
+}

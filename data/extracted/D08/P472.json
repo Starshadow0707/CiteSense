@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P472",
+ "doi": "10.21105/joss.05446",
+ "title": "pyflowline: a mesh-independent river network generator for hydrologic models",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.05446.pdf",
+ "pdf_sha256": "223ab24e4ddb4a114b5e708091d17fc0846141e3bd345deedc11a9b45e6ad8be",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 213,
+   "doc_offset": 213,
+   "heading_end": 220,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 990
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 990,
+   "doc_offset": 990,
+   "heading_end": 1007,
+   "bbox": [
+    166.9,
+    409.3,
+    279.9,
+    423.2
+   ],
+   "section_end": 4295
+  },
+  {
+   "heading": "Model features",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 975,
+   "doc_offset": 4295,
+   "heading_end": 4309,
+   "bbox": [
+    166.9,
+    257.0,
+    258.1,
+    270.9
+   ],
+   "section_end": 5370
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2050,
+   "doc_offset": 5370,
+   "heading_end": 5388,
+   "bbox": [
+    166.9,
+    711.8,
+    271.1,
+    725.8
+   ],
+   "section_end": 6858
+  },
+  {
+   "heading": "Acknowledgment",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1341,
+   "doc_offset": 6858,
+   "heading_end": 6872,
+   "bbox": [
+    166.9,
+    341.6,
+    269.1,
+    355.5
+   ],
+   "section_end": 7949
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2432,
+   "doc_offset": 7949,
+   "heading_end": 7959,
+   "bbox": [
+    166.9,
+    595.1,
+    231.8,
+    609.0
+   ],
+   "section_end": 10282
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3318,
+   "text": "pyflowline: a mesh-independent river network\ngenerator for hydrologic models\nChang Liao 1 and Matt G Cooper 1\n\n1 Atmospheric, Climate, and Earth Sciences, Pacific Northwest National Laboratory, Richland, WA, USA\n\nSummary\nRiver networks are crucial in hydrologic and Earth system models. Accurately representing\nriver networks in hydrologic models requires considering the model’s spatial resolution and\ncomputational mesh. However, current river network representation methods often have several\nlimitations: (1) vector-based; (2) they perform poorly at coarse resolution (3) they do not\nsupport unstructured meshes. To overcome these limitations, we developed PyFlowline, a\nPython package that generates mesh-independent river networks. With PyFlowline, hydrologic\nmodelers can generate conceptual river networks at various spatial resolutions for both structured\nand unstructured computational meshes. The generated river network datasets can be used by\nhydrologic models across scales.\n\nStatement of need\nFor hydrologic modelers, river networks are a key input for hydrologic models. While some\nhydrologic models accept vector-based river networks (Mizukami et al., 2016; Schwenk &\nHariharan, 2021), others only accept mesh cell-based representations, or require a generation\nmethod from a vector-based river network. Currently, generating a mesh cell-based river\nnetwork from a given vector-based river network and arbitrary computational mesh is a major\nchallenge. Existing methods are typically limited to structured rectangular meshes, such as 30m\nx 30m cartesian grids for high-resolution watershed-scale modeling or 0.5 degree x 0.5 degree\ngeographic grids for global climate modeling. In PyFlowline, we define structured meshes (e.g.,\nlat-lon, raster files with projections, and hexagon) as those with fixed cell sizes and shapes and\nunstructured meshes as those with variable cell sizes and shapes.\nStructured mesh-based methods use fixed cartesian or geographic cell sizes, which have several\nlimitations: (1) they cannot resolve fine-scale river networks at coarse cell resolutions (>1km),\nand (2) they cannot be seamlessly coupled with other unstructured mesh-based hydrologic\nmodels such as oceanic models (Engwirda & Liao, 2021). In contrast, unstructured meshes offer\na flexible structure with variable grid-cell sizes and shapes. This flexibility makes them ideal\nfor adapting to complex geometry such as river channels and coastlines. Besides, unstructured\nmeshes provide the flexibility to couple different hydrologic models under a unified framework.\nThus, unstructured meshes are increasingly being adopted in hydrologic modeling.\nAlthough unstructured meshes offer these flexibilities, additional efforts are required to generate\nconceptual river networks that capture real-world river networks across different spatial scales.\nA mesh-independent river network representation method that preserves topological relationships\nacross scales could address this limitation. PyFlowline is a Python package that provides a\nframework for generating river networks for hydrologic models, meeting the identified need.\nUsing an object-oriented programming approach, PyFlowline represents river network elements\nand mesh cell relationships. It relies on open-source Python libraries like GDAL and Cython for",
+   "margin_text": "DOI: 10.21105/joss.05446\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Hauke Schulz\nReviewers:\n• @smchartrand\n• @andres-patrignani\n\nSubmitted: 27 March 2023\nPublished: 07 November 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3320,
+   "char_end": 5515,
+   "text": "data input/output and spatial data operations.\nThe computational geometry algorithms used in PyFlowline are designed and implemented\nusing a unified spherical framework, making it suitable for regional and global-scale simulations.\nPyFlowline uses topological relationships to capture the river networks so they are preserved\neven at coarse spatial resolutions. Moreover, PyFlowline is mesh-independent, supporting both\nstructured and unstructured meshes. It can quickly adopt other mesh types, such as triangulated\nirregular networks (TIN) or discrete global grid systems (DGGs) (Sahr, 2011). PyFlowline\nis a core component of the HexWatershed model, a mesh-independent flow direction model.\nSeveral scientific studies focusing on coupled Earth system models (Feng et al., 2022; Liao,\nZhou, Xu, Cooper, et al., 2023; Liao, Zhou, Xu, Tan, et al., 2023) have utilized PyFlowline. A\nworkshop tutorial has also been provided online and in person to support its implementation.\n\nModel features\n\nPyFlowline uses Python’s object-oriented programming (OOP) architecture to describe river\nnetworks using three essential elements: segments, reaches, and confluences. When applicable,\nriver networks are processed as objects throughout the package.\n\nFigure 1: The data model. A vertex class object represents a point on the Earth surface. It has three\ncoordinates. An edge class object represents a directed line between two points. Besides, it has a length\nattribute. A flowline class object represents a list of connected lines.\n\nPyFlowline provides several key features, including\n1. Support for both structured and unstructured meshes, with JSON as the default file I/O\nformat. For geospatial datasets such as vector river networks, GEOJSON is used.\n2. Regional and global-scale processing capabilities through the use of fast Cython- and\n(global-only) AABB tree-based algorithms.\n3. Built-in visualization functions (experimental) based on the Python Matplotlib package\n(Liao, 2022), making it easy to visualize and analyze the PyFlowline model outputs.\n\nState of the field\nExisting river network representation methods often fall into three categories, each with\nassociated strengths and weaknesses:",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5517,
+   "char_end": 8717,
+   "text": "1. Vector-based. Hydrologic models that use this method can represent fine-scale river\nnetworks, but cannot couple river and land without one-to-one mapping between river\nsegments and land model cells (Schwenk & Hariharan, 2021);\n2. High-resolution DEM-based. Flow networks derived from structured rectangle-grid DEMs\nare widely available, but resolving fine-scale river networks requires grids with very high\nspatial resolution (e.g., 30m x 30m or finer) (Esri Water Resources Team, 2011);\n3. Upscaling-based methods address the scale mismatch between coarse-resolution grids\nand fine-scale river networks, but only support structured geographic grids (e.g., 0.5\ndegree x 0.5 degree) at coarse resolutions (Wu et al., 2012). This method often cannot\nprovide global coverage, including Greenland and the Antarctic.\nPyFlowline is the only modeling software that provides these unique features:\n1. It can generate river networks on unstructured meshes;\n2. It uses topological relationships to capture river networks precisely;\n3. It can be applied at both high and coarse resolutions;\n4. It can provide global coverage, including Greenland and the Antarctic.\nModel documentation is hosted at https://pyflowline.readthedocs.io/en/latest/, including a\ncase study for the Susquehanna River Basin in the Mid-Atlantic region of the United States.\n\nAcknowledgment\nThe model described in this repository was supported by the following:\n• the Earth System Model Development and Regional and Global Model Analysis program\nareas of the U.S. Department of Energy, Office of Science, Biological and Environmental\nResearch program as part of the multi-program, collaborative Integrated Coastal Modeling\n(ICoM) project.\n• the Earth System Model Development and Regional and Global Model Analysis program\nareas of the U.S. Department of Energy, Office of Science, Biological and Environmental\nResearch program as part of the multi-program, collaborative Interdisciplinary Research\nfor Arctic Coastal Environments (InteRFACE) project.\n• the Next Generation Ecosystem Experiments-Tropics project, funded by the U.S. Department of Energy, Office of Science, Office of Biological and Environmental Research at\nPacific Northwest National Laboratory.\nA portion of this research was performed using PNNL Research Computing at Pacific Northwest\nNational Laboratory.\nPNNL is operated for DOE by Battelle Memorial Institute under contract DE-AC05-76RL01830.\n\nReferences\n\nEngwirda, D., & Liao, C. (2021). ’Unified’ laguerre-Power Meshes For Coupled Earth System\nModelling. 29th International Meshing Roundtable (IMR), Virtual Conference. https:\n//doi.org/10.5281/zenodo.5558988\nEsri Water Resources Team. (2011). Arc Hydro Tools - Tutorial [Software].\nFeng, D., Tan, Z., Engwirda, D., Liao, C., Xu, D., Bisht, G., Zhou, T., Li, H.-Y., & Leung, L.\nR. (2022). Investigating coastal backwater effects and flooding in the coastal zone using\na global river transport model on an unstructured mesh. Hydrology and Earth System\nSciences, 26(21), 5473-5491. https://doi.org/10.5194/hess-26-5473-2022\nLiao, C. (2022). PyEarth: A lightweight Python package for Earth science (Version 0.1.20).\nZenodo. https://doi.org/10.5281/zenodo.6109987",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8719,
+   "char_end": 10282,
+   "text": "Liao, C., Zhou, T., Xu, D., Cooper, M. G., Engwirda, D., Li, H.-Y., & Leung, L. R. (2023).\nTopological Relationship-Based Flow Direction Modeling: Mesh-Independent River Networks\nRepresentation. Journal of Advances in Modeling Earth Systems, 15(2), e2022MS003089.\nhttps://doi.org/10.1029/2022MS003089\nLiao, C., Zhou, T., Xu, D., Tan, Z., Bisht, G., Cooper, M. G., Engwirda, D., Li, H.-Y., &\nLeung, L. R. (2023). Topological Relationship-Based Flow Direction Modeling: Stream\nBurning and Depression Filling. Journal of Advances in Modeling Earth Systems, 15(11),\ne2022MS003487. https://doi.org/10.1029/2022MS003487\nMizukami, N., Clark, M. P., Sampson, K., Nijssen, B., Mao, Y., McMillan, H., Viger, R.\nJ., Markstrom, S. L., Hay, L. E., Woods, R., Arnold, J. R., & Brekke, L. D. (2016).\nmizuRoute version 1: A River Network Routing Tool for a Continental Domain Water\nResources Applications. Geoscientific Model Development, 9(6), 2223-2238. https:\n//doi.org/10.5194/gmd-9-2223-2016\nSahr, K. (2011). User documentation for discrete global grid generation software. Southern\nOregon Univ., Ashland, OR, USA, Tech. Rep. Dggrid Version, 3.\nSchwenk, J., & Hariharan, J. (2021). RivGraph: Automatic extraction and analysis of river\nand delta channel network topology. Journal of Open Source Software, 6(59), 2952.\nhttps://doi.org/10.21105/joss.02952\nWu, H., Kimball, J. S., Li, H., Huang, M., Leung, L. R., & Adler, R. F. (2012). A new global\nriver network database for macroscale hydrologic modeling. Water Resources Research,\n48(9). https://doi.org/10.1029/2012WR012313",
+   "margin_text": ""
+  }
+ ]
+}

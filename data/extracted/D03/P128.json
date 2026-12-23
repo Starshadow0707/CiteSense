@@ -1,0 +1,97 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P128",
+ "doi": "10.21105/joss.00031",
+ "title": "Prism: Multiple spline regression with regularization, dimensionality reduction, and feature selection",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.00031.pdf",
+ "pdf_sha256": "3e9ca1de8d30ee05754cefbc938104d7c1a2b9b8fdd9424f6e34920af0a9fc14",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 143,
+   "doc_offset": 143,
+   "heading_end": 150,
+   "bbox": [
+    166.9,
+    248.3,
+    228.2,
+    262.6
+   ],
+   "section_end": 1865
+  },
+  {
+   "heading": "Example implementation",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 1865,
+   "heading_end": 1887,
+   "bbox": [
+    166.9,
+    100.2,
+    329.2,
+    114.5
+   ],
+   "section_end": 2454
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 589,
+   "doc_offset": 2454,
+   "heading_end": 2464,
+   "bbox": [
+    166.9,
+    423.7,
+    237.5,
+    438.1
+   ],
+   "section_end": 4305
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 1863,
+   "text": "Prism: Multiple spline regression with regularization,\ndimensionality reduction, and feature selection\nChristopher R Madan1\n\n1 Boston College\n\nSummary\n\nPrism uses a combination of statistical methods to conduct spline-based multiple regression. Prism conducts this regression using regularization, dimensionality reduction,\nand feature selection, through a combination of smoothing spline regression, PCA, and\nRVR/LASSO. Smoothing splines can be used to model non-parametric relationships using\npiece-wise cubic functions (Wahba and Wold 1975; Fox 2000). Relevance vector regression\n(RVR) refers to application of a relevance vector machine (RVM) to a regression problem;\nbroadly, RVM is similar to multiple linear regression with regularization, using automatic\nrelevance determination for feature selection (Tipping 2000). RVM shares many commonalities with SVM, and is implemented as a special case of a Sparse Bayesian framework\n(Tipping 2001; Tipping and Faul 2003).\nPrism has been tested in MATLAB 2015b and requires three first-party toolboxes: (1)\nCurve Fitting Toolbox; (2) Statistics and Machine Learning Toolbox; (3) Signal Processing Toolbox. Relevance vector regression requires the SparseBayes V2 toolbox, which can\nbe obtained from http://www.relevancevector.com.\n\nFigure 1: Illustration of Prism regression procedure, first conducting spline regression\nfor each predictor, followed by dimensionality reduction and feature selection (panel A).\nThe logo for Prism is shown in panel B.\nPrism was implemented for conducting multiple regression investigating age-related differences in brain morphology. While linear and quadratic regression are often used (e.g.,\nSowell et al. (2003); Hogstrom et al. (2013); Madan and Kensinger (2016)), it has been\nshown that non-linear (spline) regression is more appropriate (Fjell et al. 2010; Fjell et\nal. 2013).",
+   "margin_text": "DOI: 10.21105/joss.00031\nSoftware\n• Review\n• Repository\n• Archive\n\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 1865,
+   "char_end": 4003,
+   "text": "Example implementation\n\nTo provide an example of Prism’s implementation, see the ‘demo’ folder. demo.mat was\ngenerated using brain morphology data, where each column corresponds to a brain morphology measure. The test and training data are derived from independent MR sites,\nand the dependent variable is age. The data is from an unpublished study and the preprocessing pipeline is not finalized (e.g., correcting for site effects), so further information\nof the dataset is not provided at this time.\n\nFigure 2: Output scatter plots for code in demo.m.\nSee README.md for further details.\n\nReferences\n\nFjell, A M, K B Walhovd, L T Westlye, Y Østby, C K Tamnes, T L Jernigan,\nA Gamst, and A M Dale.\n2010.\n“When Does Brain Aging Accelerate?\nDangers of Quadratic Fits in Cross-Sectional Studies.”\nNeuroImage 50:\n1376-83.\ndoi:10.1016/j.neuroimage.2010.01.061.\nFjell, A M, L T Westlye, H Grydeland, I Amlien, T Espeseth, I Reinvang, N Raz, D\nHolland, A M.Dale, and K B Walhovd. 2013. “Critical Ages in the Life Course of\nthe Adult Brain: Nonlinear Subcortical Aging.” Neurobiology of Aging 34: 2239-47.\ndoi:10.1016/j.neurobiolaging.2013.04.006.\nFox, J. 2000. Nonparametric Simple Regression: Smoothing Scatterplots. Sage.\nHogstrom, L J, L T Westlye, K B Walhovd, and A M Fjell. 2013. “The Structure of\nthe Cerebral Cortex Across Adult Life: Age-Related Patterns of Surface Area, Thickness,\nand Gyrification.” Cerebral Cortex 23: 2521-30. doi:10.1093/cercor/bhs231.\nMadan, C R, and E A Kensinger. 2016. “Cortical Complexity as a Measure of Age-Related\nBrain Atrophy.” NeuroImage 134: 617-29. doi:10.1016/j.neuroimage.2016.04.029.\nSowell, E R, B S Peterson, P M Thompson, S E Welcome, A L Henkenius, and A W Toga.\n2003. “Mapping Cortical Change Across the Human Life Span.” Nature Neuroscience 6:\n309-15. doi:10.1038/nn1008.\nTipping, M E. 2000. “The Relevance Vector Machine.” Advances in Neural Information\nProcessing Systems (NIPS), 652-58.\n---. 2001. “Sparse Bayesian Learning and the Relevance Vector Machine.” Journal of\nMachine Learning Research 1: 211-44.\nTipping, M E, and A C Faul. 2003. “Fast Marginal Likelihood Maximisation for Sparse",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4005,
+   "char_end": 4305,
+   "text": "Bayesian Models.” Proceedings of the Ninth International Workshop on Artificial Intelligence and Statistics (AISTATS).\nWahba, G, and S Wold.\n1975.\n“A Completely Automatic French Curve: Fitting Spline Functions by Cross Validation.” Communications in Statistics 4: 1-17.\ndoi:10.1080/03610927508827223.",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P332",
+ "doi": "10.21105/joss.03967",
+ "title": "TriP: A Python package for the kinematic modeling of serial-parallel hybrid robots",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.03967.pdf",
+ "pdf_sha256": "a21b0fd086e5a99d2721938c353579765ad7e354111d78c65d28d97b636acf51",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 172,
+   "doc_offset": 172,
+   "heading_end": 179,
+   "bbox": [
+    166.9,
+    257.3,
+    228.2,
+    271.6
+   ],
+   "section_end": 1775
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1775,
+   "doc_offset": 1775,
+   "heading_end": 1792,
+   "bbox": [
+    166.9,
+    570.6,
+    293.0,
+    585.0
+   ],
+   "section_end": 3410
+  },
+  {
+   "heading": "Overview",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 780,
+   "doc_offset": 3410,
+   "heading_end": 3418,
+   "bbox": [
+    166.9,
+    227.7,
+    226.9,
+    242.0
+   ],
+   "section_end": 6078
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1063,
+   "doc_offset": 6078,
+   "heading_end": 6088,
+   "bbox": [
+    166.9,
+    585.2,
+    237.6,
+    599.6
+   ],
+   "section_end": 8007
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2628,
+   "text": "TriP: A Python package for the kinematic modeling of\nserial-parallel hybrid robots\nJan Baumgärtner∗1 and Torben Miller†2\n\n1 Heidelberg University 2 Independent Researcher\n\nSummary\nRobots can be classified according to their mechanical structure. Serial mechanisms like robotic\narms are mechanisms where each moving part (called a link) is connected to only the one\nbefore and the one after it. They are often used when a large workspace is required, meaning\nthe robot needs a long reach. In parallel mechanisms, the links of the robot form loops causing\nthem to be structurally stronger and stiffer.\nIf both a large workspace and structural strength are required, hybrids that contain both serial\nand parallel mechanisms are used. While hybrid mechanisms combine the mechanical advantages\nof both parallel and serial mechanisms, they also combine their modeling disadvantages:\n• Finding an explicit solution for either forward or inverse kinematics is often impossible.\nUsing numerical approaches instead leads to complicated constrained optimization\nproblems for both forward and inverse kinematics.\n• While serial mechanisms are very well supported by current robotic frameworks, parallel\nmechanisms and hybrid mechanisms especially are often not supported at all. A great\noverview of the supported robot types for different robotic frameworks was compiled by\nKumar (2019).\nTriP is a python package designed to close this gap using a modular modeling framework\nakin to the one described by Kumar et al. (2020). It allows the modeling of arbitrary hybrid\nmechanisms and is capable of calculating forward and inverse kinematics.\nThe calculations are performed using a symbolic framework. This makes it easy for users to\nimplement custom case-dependent mathematical solvers.\n\nStatement of Need\nWhile a huge number of researchers, such as Pisla et al. (2013), Kanaan et al. (2009), and\nZoss et al. (2006), use hybrid serial parallel systems, most modern kinematics frameworks\nstill lack support for such systems. Examples include OpenRAVE (Diankov & Kuffner, 2008),\nused in the MoveIt! stack (Chitta et al., 2012), the MATLAB robotics toolbox (Corke, 2017),\nKlampt (Hauser, 2021), and the inverse kinematics Python library (Manceron, 2021). While\nall these frameworks and libraries offer fast computation of forward and inverse kinematics,\nthey only support branching serial mechanisms. This lack of support often leaves developers\nwith essentially two choices:\nEither shoehorn their hybrid robots into a framework not designed to handle them or be left to\nimplement their own kinematic solvers.\n\n∗co-first author\n†co-first author",
+   "margin_text": "DOI: 10.21105/joss.03967\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Daniel S. Katz\nReviewers:\n• @seungback\n• @bmagyar\n\nSubmitted: 30 October 2021\nPublished: 16 March 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2630,
+   "char_end": 4298,
+   "text": "TriP is a lightweight and easy-to-use package for directly modeling hybrid mechanisms and\ncalculating their kinematics. Although TriP is fast for a Python package, it is not built for\nrobust hard-real time control applications. Instead, it is aimed at researchers and engineers who\nquickly want to build kinematic models to test their mechanical designs. For this reason it also\nexposes a interface to the nonlinear optimization and algorithmic differentiation tool CasADi\n(Andersson et al., 2019). This allows researchers to investigate the kinematic properties of\ntheir robots, for example, by using CasADi to find singular configurations or to compute\nmanipulability ellipsoides. Similar to MoveIt!, TriP also enables researchers to build their own\ninverse kinematic solvers.\n\nOverview\nTriP models robots using its Robot class. A Robot object is made up of Transformation and\nKinematicGroup objects. The KinematicGroup objects are used to model parallel mechanisms\nwhile the Transformation objects model serial mechanisms. See Figure 1 for reference, where\nthe links of each robot are colored according to the KinematicGroup or Transformation it\nbelongs to, while joints are either light green or orange, depending on whether they are actuated\nor not.\n\nFigure 1: Different Hybrid Robot types and their object structure\n\nBoth KinematicGroups and Transformations can be connected to form branching mechanisms\nas indicated in Figure 1.\nTransformation objects implement homogeneous coordinate transformations between coordinate\nframes. These can be either dynamic or static with dynamic transformations implementing\njoints. A few example joints can be seen in Figure 2.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4300,
+   "char_end": 5013,
+   "text": "Figure 2: Sample Joints using the Transformation class\n\nWhile all example joints use Euler angles in roll pitch yaw convention to describe rotation,\nquaternions are also supported.\nKinematicGroups model parallel mechanisms using the abstraction approach described by\nKumar et al. (2020). This approach models a parallel manipulator as a virtual serial manipulator\nand a mapping that maps the virtual joint state to the true actuated joint state of the parallel\nmanipulator.\nAn illustrative example of this model is an excavator with two hydraulic cylinders. Each cylinder\nis part of a parallel mechanism resulting in two KinematicGroups. Both can be seen in Figure\n3, where one is green and the other one is blue.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5015,
+   "char_end": 6697,
+   "text": "Figure 3: Excavator Arm build from two Groups (green and blue)\n\nThe abstraction approach models the excavator as a serial manipulator where the joints are\ndirectly actuated. Using two mappings to convert the state of the hydraulic cylinders to the\nstate of the joints and vice versa, it is possible to calculate both forward and inverse kinematics.\nIn this example, the mapping between cylinders and joints can be expressed using trigonometry.\nSince an explicit formulation of the mappings might not always be possible, TriP can also\ncompute the mapping by solving the closure equation of the parallel manipulator.\nTriP can generate symbolic representations of robots using CasADi (Andersson et al., 2019).\nThis symbolic representation can be used to set up a solver object that then solves the inverse\nkinematics. While the library already implements a simple inverse kinematics solver, the\nsymbolic representation makes it easy to implement custom solvers.\nAll features of TriP are thoroughly documented with tutorials and examples to help people get\nstarted.\n\nReferences\nAndersson, J. A. E., Gillis, J., Horn, G., Rawlings, J. B., & Diehl, M. (2019). CasADi\n- A software framework for nonlinear optimization and optimal control. Mathematical\nProgramming Computation, 11(1), 1-36. https://doi.org/10.1007/s12532-018-0139-4\nChitta, S., Sucan, I., & Cousins, S. (2012). Moveit! [ROS topics]. IEEE Robotics &\nAutomation Magazine, 19(1), 18-19. https://doi.org/10.1109/MRA.2011.2181749\nCorke, P. I. (2017). Robotics, vision & control: Fundamental algorithms in MATLAB (Second).\nSpringer.\nDiankov, R., & Kuffner, J. J. (2008). OpenRAVE: A planning architecture for autonomous\nrobotics.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6699,
+   "char_end": 8007,
+   "text": "Hauser, K. (2021). Kris’ locomotion and manipulation planning toolbox - Klamp’t. https:\n//github.com/krishauser/Klampt\nKanaan, D., Wenger, P., & Chablat, D. (2009). Kinematic analysis of a serial-parallel\nmachine tool: The VERNE machine. Mechanism and Machine Theory, 44(2), 487-498.\nhttps://doi.org/10.1016/j.mechmachtheory.2008.03.002\nKumar, S. (2019). Modular and analytical methods for solving kinematics and dynamics of\nseries-parallel hybrid robots [PhD thesis]. Universität Bremen.\nKumar, S., Woehrle, H., Fernández, J., Mueller, A., & Kirchner, F. (2020). A survey on\nmodularity and distributivity in series-parallel hybrid robots. Mechatronics, 68. https:\n//doi.org/10.1016/j.mechatronics.2020.102367\nManceron, P. (2021). IKPy - an inverse kinematics library aiming performance and modularity.\nhttps://github.com/Phylliade/ikpy\nPisla, D., Szilaghyi, A., Vaida, C., & Plitea, N. (2013). Kinematics and workspace modeling of\na new hybrid robot used in minimally invasive surgery. Robotics and Computer-Integrated\nManufacturing, 29(2), 463-474. https://doi.org/10.1016/j.rcim.2012.09.016\nZoss, A. B., Kazerooni, H., & Chu, A. (2006). Biomechanical design of the Berkeley lower\nextremity exoskeleton (BLEEX). IEEE/ASME Transactions on Mechatronics, 11, 128-138.\nhttps://doi.org/10.1109/TMECH.2006.871087",
+   "margin_text": ""
+  }
+ ]
+}

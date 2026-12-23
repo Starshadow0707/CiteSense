@@ -1,0 +1,189 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P475",
+ "doi": "10.21105/joss.06150",
+ "title": "TDEP: Temperature Dependent Effective Potentials",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.06150.pdf",
+ "pdf_sha256": "84e4b22491d5765e1a024432dfad29c0d83359f2076795cdcee65a0b265f9ec8",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 7,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1259,
+   "doc_offset": 1259,
+   "heading_end": 1266,
+   "bbox": [
+    166.9,
+    376.1,
+    223.2,
+    390.0
+   ],
+   "section_end": 2070
+  },
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2070,
+   "doc_offset": 2070,
+   "heading_end": 2082,
+   "bbox": [
+    166.9,
+    528.5,
+    240.7,
+    542.4
+   ],
+   "section_end": 8607
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 300,
+   "doc_offset": 8607,
+   "heading_end": 8624,
+   "bbox": [
+    166.9,
+    168.2,
+    279.9,
+    182.1
+   ],
+   "section_end": 11030
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 2723,
+   "doc_offset": 11030,
+   "heading_end": 11038,
+   "bbox": [
+    166.9,
+    561.8,
+    209.6,
+    573.4
+   ],
+   "section_end": 13240
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1173,
+   "doc_offset": 13240,
+   "heading_end": 13256,
+   "bbox": [
+    166.9,
+    353.5,
+    281.3,
+    367.4
+   ],
+   "section_end": 14515
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 2448,
+   "doc_offset": 14515,
+   "heading_end": 14525,
+   "bbox": [
+    166.9,
+    577.6,
+    231.8,
+    591.5
+   ],
+   "section_end": 23969
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3469,
+   "text": "TDEP: Temperature Dependent Effective Potentials\nFlorian Knoop 1, Nina Shulumba 1, Aloïs Castellano 3, J. P. Alvarinhas\nBatista 3, Roberta Farris 7, Matthieu J. Verstraete 3,8, Matthew\nHeine 5, David Broido 5, Dennis S. Kim 6, Johan Klarbring 1,4, Igor A.\nAbrikosov 1, Sergei I. Simak 1,9, and Olle Hellman 2\n\n1 Theoretical Physics Division, Department of Physics, Chemistry and Biology (IFM), Linköping\nUniversity, SE-581 83 Linköping, Sweden 2 Weizmann Institute of Science, Rehovot, Israel 3 Nanomat\ngroup, QMAT center, CESAM research unit and European Theoretical Spectroscopy Facility, Université\nde Liège, allée du 6 août, 19, B-4000 Liège, Belgium 4 Department of Materials, Imperial College\nLondon, South Kensington Campus, London SW7 2AZ, UK 5 Department of Physics, Boston College,\nChestnut Hill, MA 02467, USA 6 College of Letters and Science, Department of Chemistry and\nBiochemistry, University of California, Los Angeles (UCLA), California 90025, USA 7 Catalan Institute of\nNanoscience and Nanotechnology - ICN2 (BIST and CSIC), Campus UAB, 08193 Bellaterra (Barcelona),\nSpain 8 ITP, Physics Department, University of Utrecht, 3584 CC Utrecht, the Netherlands 9\nDepartment of Physics and Astronomy, Uppsala University, SE-75120 Uppsala, Sweden\n\nSummary\n\nThe Temperature Dependent Effective Potential (TDEP) method is a versatile and efficient\napproach to include temperature in ab initio materials simulations based on phonon theory.\nTDEP can be used to describe thermodynamic properties in classical and quantum ensembles,\nand several response properties ranging from thermal transport to Neutron and Raman\nspectroscopy. A stable and fast reference implementation is given in the software package of\nthe same name described here. The underlying theoretical framework and foundation is briefly\nsketched with an emphasis on discerning the conceptual difference between bare and effective\nphonon theory, in both self-consistent and non-self-consistent formulations. References to\nnumerous applications and more in-depth discussions of the theory are given.\n\nIntroduction\nThe properties of materials change both qualitatively and quantitatively with temperature, i.e.,\nthe macroscopic manifestation of the microscopic vibrational motion of electrons and nuclei.\nIn thermal equilibrium, temperature influences the structural phase, the density, and many\nmechanical properties. Out of thermal equilibrium, for instance, when applying a thermal\ngradient or an external spectroscopic probe such as a light or neutron beam, temperature\ninfluences the response of the material to the perturbation, for example its ability to conduct\nheat, or the lineshape of the spectroscopic signal. Temperature is therefore at the core of both\napplied and fundamental materials science.\nIn ab initio materials modeling, the contribution of electronic temperature is straightforward to\ninclude through appropriate occupation of the electronic states, whereas the nuclear contribution\nneeds to be accounted for explicitly. This can be done by performing molecular dynamics\n(MD) simulations which aim at numerically reproducing the thermal nuclear motion in an\natomistic simulation, and obtaining temperature-dependent observables either in equilibrium,\nthrough averaging, or out of equilibrium from time-dependent correlation functions or by\ndirectly observing the relaxation dynamics.\nAn alternative strategy is to construct approximate model Hamiltonians for the nuclear subsys-",
+   "margin_text": "DOI: 10.21105/joss.06150\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Rachel Kurchin\nReviewers:\n• @ejmeitz\n• @corettialessandro\n\nSubmitted: 25 October 2023\nPublished: 01 February 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3471,
+   "char_end": 8305,
+   "text": "tem, which enables an analytic description of the nuclear motion by leveraging perturbation\ntheory starting from an exactly solvable lowest-order model. In this approach, the starting\npoint is given in terms of phonons which are eigensolutions of a Hamiltonian of harmonic form,\ni.e., quadratic in the nuclear displacements. Anharmonic contributions can be included via\nestablished perturbative techniques, in practice up to quartic terms. Higher-order contributions are elusive because the complexity and number of terms in the perturbative expansion\ngrows very quickly with system size and perturbation order. The lattice-dynamics approach\nis therefore not formally exact. However, the phonon picture is useful for describing a wide\nrange of materials properties in practice, and often reaches excellent accuracy in comparison to\nexperiment while providing precise microscopic insight into the underlying physical phenomena.\nThe chemical bonding in the lattice dynamics Hamiltonian is represented through force constants.\nThese can be obtained in a purely perturbative, temperature-independent way by constructing\na Taylor expansion of the interatomic potential energy about the periodically-arranged atom\npositions in the crystal. This idea is more than a century old and traces back to Born and von\nKarman (Born & von Karman, 1912). Alternatively, temperature-dependent, effective model\nHamiltonians are used in situations where the quadratic term in a bare Taylor expansion is not\npositive definite, i.e., the average atomic position does not coincide with a minimum of the\npotential. The classic example is the 4He problem, in which a Taylor expansion led to imaginary\nphonon frequencies in the dense solid phase (de Boer, 1948). Born and coworkers solved this\nproblem in the 1950’s by developing a self-consistent phonon theory in which an effective,\npositive-definite Hamiltonian yielding well-defined phonons is obtained self-consistently using a\nvariational principle (Born et al., 1951; Hooton, 2010a, 2010b). An excellent historical review\nof this development is given in (Klein & Horton, 1972).\nWhile the theoretical foundation of (self-consistent) phonon theory has been well-established for\ndecades, more recent developments are concerned with implementing this theory in computer\nsimulations, typically based on density functional theory (DFT) (Hohenberg & Kohn, 1964; Kohn\n& Sham, 1965). This has led to a variety of approaches that tackle the self-consistent phonon\nproblem for anharmonic and dynamically stabilized systems (Errea et al., 2013; Monacelli et al.,\n2021; Roekeghem et al., 2021; Souvatzis et al., 2008; Tadano & Tsuneyuki, 2015). Another\ndevelopment was the non-self-consistent construction of effective Hamiltonians by optimizing\nthe force constants to the fully anharmonic dynamics observed during MD simulations (Dove &\nLynden-Bell, 1986; Levy et al., 1984). This idea was extended in the TDEP method to describe\nphonons in systems like Zirconium in the high-temperature body-centered cubic (bcc) phase,\nwhich is dynamically unstable at low temperatures (Hellman et al., 2011, 2013). While the\ninitial TDEP method was based on ab initio MD, a self-consistent extension was later proposed\nin the form of stochastic TDEP (sTDEP), where thermal samples are created from the model\nHamiltonian itself and the force constants are optimized iteratively until self-consistency is\nachieved (Benshalom et al., 2022; Shulumba et al., 2017a). sTDEP furthermore allows to\ninclude nuclear quantum effects in materials with light elements in a straightforward way\n(Laniel et al., 2022; Shulumba et al., 2017b).\nEffective phonons capture anharmonic frequency renormalization, but they are still noninteracting quasiparticles with infinite lifetime, or equivalently infinitesimal linewidth. The\neffect of linewidth broadening due to anharmonic phonon-phonon interactions can be included\nby using higher-order force constants up to third or fourth order (Cowley, 1963; Feng & Ruan,\n2016; Hellman & Abrikosov, 2013). These can be used to get better approximations to the free\nenergy (Wallace, 1972), describe thermal transport (Broido et al., 2007; Dangić et al., 2021;\nKlarbring et al., 2020; Reig et al., 2022; Romero et al., 2015), and linewidth broadening in\nspectroscopic experiments (Benshalom et al., 2022; Kim et al., 2018; Romero et al., 2015). In\npractice, it was noted that the renormalized phonon quasiparticles interact more weakly than\nbare phonons. This means that the effective approach remains applicable in systems with strong\nanharmonicity where the bare phonon quasiparticle picture becomes invalid (Ravichandran &\nBroido, 2018). A formal justification in terms of mode-coupling theory, as well as a detailed\ncomparison between bare perturbation theory with force constants from a Taylor expansion,",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8307,
+   "char_end": 12065,
+   "text": "self-consistent effective, and non-self-consistent effective approaches was recently given by\nsome of us in (Castellano et al., 2023). Explicitly incorporating dielectric response properties\nfor light-scattering experiments such as infrared and Raman was recently proposed (Benshalom\net al., 2022).\n\nStatement of need\nThe TDEP open-source code is the reference implementation for the TDEP method introduced\nabove. It delivers a clean and fast Fortran implementation with Message Passing Interface\n(MPI) parallelism both for constructing and solving effective lattice-dynamics Hamiltonians.\nThis allows for materials simulations of simple elemental solids up to complex compounds with\nreduced symmetry under realistic conditions.\nTo extract force constants from thermal snapshots efficiently, TDEP employs the permutation\nand spacegroup symmetries of a given system to reduce the free parameters in the model to\nan irreducible set before fitting them (Esfarjani & Stokes, 2008). For example, this reduces\nthe number of harmonic force constants of a 4x4x4 supercell of a bcc lattice (128 atoms)\nfrom 147456 to only 11 unknowns. This can speed up the convergence by several orders of\nmagnitude when comparing to a post hoc symmetrization of the force constants (Hellman\net al., 2013). Further lattice dynamics sum rules are enforced after fitting, i.e., acoustic\n(translational) and rotational invariances, as well as the Huang invariances, which ensure the\ncorrect number of independent elastic constants in the long-wavelength limit (Born & Huang,\n1954). While TDEP was one of the first numerical approaches exploiting all these constraints\nin a general way for arbitrary systems, other codes have adopted this practice by now (Eriksson\net al., 2019; Lin et al., 2022).\nAnother distinctive feature of TDEP is the use of plain input and output files which are\ncode-agnostic and easy to create and parse. These are either plain-text formats, established\nhuman-readable formats like CSV, or self-documented HDF5 files for larger datasets. Thanks to\nthe exploitation of the force constant symmetries, the respective output files are very compact,\neven for anharmonic force constants.\nAdditionally, TDEP provides tools to prepare and organize ab initio supercell simulations,\ne.g., analyzing the crystal symmetry, finding good simulation (super)cells, visualizing the pair\ndistribution functions from MD simulations, and creating thermal snapshots for accelerated\nand self-consistent sampling. Each program is fully documented with background information,\nand an extensive set of realistic research workflow tutorials is available as well. A list of the\nmost important available features and respective programs is given below.\n\nFeatures\nHere we list the most important codes that are shipped with the TDEP package, explain their\npurpose, and list the respective references in the literature. A more detailed explanation of all\nfeatures can be found in the online documentation.\n• generate_structure: Generate supercells of target size, with options to make them as\ncubic as possible to maximize the real-space cutoff for the force constants (Hellman et\nal., 2011).\n• canonical_configuration: Create supercells with thermal displacements from an initial\nguess or existing force constants, using Monte Carlo sampling from a classical or quantum\ncanonical distribution (Shulumba et al., 2017a; West & Estreicher, 2006). Self-consistent\nsampling with sTDEP is explained in detail in (Benshalom et al., 2022).\n• extract_forceconstants: Obtain (effective) harmonic force constants from a set of\nsupercell snapshots with displaced positions and forces (Hellman et al., 2013). Optionally, fit higher-order force constants (Hellman & Abrikosov, 2013), or dielectric tensor",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12067,
+   "char_end": 15391,
+   "text": "properties (Benshalom et al., 2022).\n• phonon_dispersion_relations: Calculate phonon dispersion relations and related harmonic thermodynamic properties from the second-order force constants (Hellman et\nal., 2013), including Grüneisen parameters from third-order force constants (Hellman &\nAbrikosov, 2013).\n• thermal_conductivity: Compute thermal transport by solving the phonon Boltzmann\ntransport equation with perturbative treatment of third-order anharmonicity (Broido et\nal., 2007; Romero et al., 2015).\n• lineshape: Compute phonon spectral functions including lifetime broadening and shifts\nfor single q-points, q-point meshes, or q-point paths in the Brillouin zone (Romero et\nal., 2015; Shulumba et al., 2017a). The grid mode computes spectral thermal transport\nproperties (Dangić et al., 2021).\nA separate python library for interfacing with different DFT and force field codes through the\nAtomic Simulation Environment (ASE) (Larsen et al., 2017), as well as processing and further\nanalysis of TDEP output files is available as well (Knoop, 2023).\nWe note that parts of the TDEP method have been implemented in other code packages as\nwell (Bottin et al., 2020).\n\nAcknowledgements\n\nF.K. and O.H. acknowledge support from the Swedish Research Council (VR) program 2020-\n04630, and the Swedish e-Science Research Centre (SeRC). Work at Boston College was\nsupported by the U.S. Department of Energy (DOE), Office of Science, Basic Energy Sciences\n(BES) under Award #DE-SC0021071. M.J.V., A.C., and J.P.B. acknowledge funding by ARC\nproject DREAMS (G.A. 21/25-11) funded by Federation Wallonie Bruxelles and ULiege, and\nby Excellence of Science project CONNECT number 40007563 funded by FWO and FNRS. R.F.\nacknowledges financial support by the Spanish State Research Agency under grant number\nPID2022-139776NB-C62 funded by MCIN/AEI/ 10.13039/501100011033 and by ERDF A\nway of making Europe. J. K. acknowledges support from the Swedish Research Council (VR)\nprogram 2021-00486. I.A.A. and S.I.S. acknowledge support by the Swedish Government\nStrategic Research Area in Materials Science on Functional Materials at Linköping University\n(Faculty Grant SFO-Mat-LiU No. 2009 00971). I.A.A. is a Wallenberg Scholar (grant no.\nKAW-2018.0194). S.I.S. acknowledges the support from Swedish Research Council (VR)\n(Project No. 2023-05247) and the ERC (synergy grant FASTCORR project 854843). F.K.\nthanks Christian Carbogno for introducing him to Olle.\n\nReferences\n\nBenshalom, N., Reuveni, G., Korobko, R., Yaffe, O., & Hellman, O. (2022). Dielectric response\nof rock-salt crystals at finite temperatures from first principles. Physical Review Materials,\n6(3), 033607. https://doi.org/10.1103/physrevmaterials.6.033607\nBorn, M., Brix, P., Kopfermann, H., Heisenberg, W., Staudinger, H., Stille, H., Weizsäcker, C. F.\nv., Euler, H. v., Hedvall, J. A., Siegel, C. L., Rellich, F., & Nevanlinna, R. (1951). Festschrift\nzur Feier des Zweihundertjährigen Bestehens der Akademie der Wissenschaften in Göttingen,\nI. Mathematisch-Physikalische Klasse. https://doi.org/10.1007/978-3-642-86703-3\nBorn, M., & Huang, K. (1954). Dynamical theory of crystal lattices. Clarendon Press.\nhttps://doi.org/10.1093/oso/9780192670083.001.0001\nBorn, M., & von Karman, T. (1912). Über Schwingungen in Raumgittern. Physikalische\nZeitschrift, 13, 297-309.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 15393,
+   "char_end": 18984,
+   "text": "Bottin, F., Bieder, J., & Bouchet, J. (2020). a-TDEP: Temperature Dependent Effective\nPotential for Abinit - Lattice dynamic properties including anharmonicity. Computer\nPhysics Communications, 254, 107301. https://doi.org/10.1016/j.cpc.2020.107301\nBroido, D. A., Malorny, M., Birner, G., Mingo, N., & Stewart, D. A. (2007). Intrinsic lattice\nthermal conductivity of semiconductors from first principles. Applied Physics Letters,\n91(23), 231922. https://doi.org/10.1063/1.2822891\nCastellano, A., Batista, J. P. A., & Verstraete, M. J. (2023). Mode-coupling theory of lattice\ndynamics for classical and quantum crystals. The Journal of Chemical Physics, 159(23),\n234501. https://doi.org/10.1063/5.0174255\nCowley, R. A. (1963). The lattice dynamics of an anharmonic crystal. Advances in Physics,\n12(48), 421-480. https://doi.org/10.1080/00018736300101333\nDangić, Đ., Hellman, O., Fahy, S., & Savić, I. (2021). The origin of the lattice thermal\nconductivity enhancement at the ferroelectric phase transition in GeTe. Npj Computational\nMaterials, 7(1), 57. https://doi.org/10.1038/s41524-021-00523-7\nde Boer, J. (1948). Quantum theory of condensed permanent gases I: the law of corresponding\nstates. Physica, 14(2-3), 139-148. https://doi.org/10.1016/0031-8914(48)90032-9\nDove, M. T., & Lynden-Bell, R. M. (1986). A model of the paraelectric phase of thiourea. Philosophical Magazine Part B, 54(6), 443-463. https://doi.org/10.1080/13642818608236861\nEriksson, F., Fransson, E., & Erhart, P. (2019). The Hiphive Package for the Extraction of\nHigh‐Order Force Constants by Machine Learning. Advanced Theory and Simulations,\n2(5), 1800184. https://doi.org/10.1002/adts.201800184\nErrea, I., Calandra, M., & Mauri, F. (2013). First-Principles Theory of Anharmonicity and the\nInverse Isotope Effect in Superconducting Palladium-Hydride Compounds. Physical Review\nLetters, 111(17), 177002. https://doi.org/10.1103/physrevlett.111.177002\nEsfarjani, K., & Stokes, H. T. (2008). Method to extract anharmonic force constants from\nfirst principles calculations. Physical Review B, 77(14), 144112. https://doi.org/10.1103/\nphysrevb.77.144112\nFeng, T., & Ruan, X. (2016). Quantum mechanical prediction of four-phonon scattering\nrates and reduced thermal conductivity of solids. Physical Review B, 93(4), 045202.\nhttps://doi.org/10.1103/physrevb.93.045202\nHellman, O., & Abrikosov, I. A. (2013). Temperature-dependent effective third-order interatomic force constants from first principles. Physical Review B, 88(14), 144301.\nhttps://doi.org/10.1103/physrevb.88.144301\nHellman, O., Abrikosov, I. A., & Simak, S. I. (2011). Lattice dynamics of anharmonic solids\nfrom first principles. Physical Review B, 84(18), 180301. https://doi.org/10.1103/physrevb.\n84.180301\nHellman, O., Steneteg, P., Abrikosov, I. A., & Simak, S. I. (2013). Temperature dependent\neffective potential method for accurate free energy calculations of solids. Physical Review\nB, 87(10), 104111. https://doi.org/10.1103/physrevb.87.104111\nHohenberg, P., & Kohn, W. (1964). Inhomogeneous Electron Gas. Physical Review, 136(3B),\nB864-B871. https://doi.org/10.1103/physrev.136.b864\nHooton, D. J. (2010a). LI. A new treatment of anharmonicity in lattice thermodynamics:\nI. The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science,\n46(375), 422-432. https://doi.org/10.1080/14786440408520575\nHooton, D. J. (2010b). LII. A new treatment of anharmonicity in lattice thermodynamics:\nII. The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science,\n46(375), 433-442. https://doi.org/10.1080/14786440408520576",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 18986,
+   "char_end": 22685,
+   "text": "Kim, D. S., Hellman, O., Herriman, J., Smith, H. L., Lin, J. Y. Y., Shulumba, N., Niedziela, J.\nL., Li, C. W., Abernathy, D. L., & Fultz, B. (2018). Nuclear quantum effect with pure\nanharmonicity and the anomalous thermal expansion of silicon. Proceedings of the National\nAcademy of Sciences, 115(9), 201707745. https://doi.org/10.1073/pnas.1707745115\nKlarbring, J., Hellman, O., Abrikosov, I. A., & Simak, S. I. (2020). Anharmonicity and Ultralow\nThermal Conductivity in Lead-Free Halide Double Perovskites. Physical Review Letters,\n125(4), 045701. https://doi.org/10.1103/physrevlett.125.045701\nKlein, M. L., & Horton, G. K. (1972). The rise of self-consistent phonon theory. Journal of\nLow Temperature Physics, 9(3-4), 151-166. https://doi.org/10.1007/bf00654839\nKnoop, F. (2023). tdeptools: tools for TDEP. GitHub. https://github.com/flokno/tools.tdep\nKohn, W., & Sham, L. J. (1965). Self-Consistent Equations Including Exchange and Correlation\nEffects. Physical Review, 140(4A), A1133-A1138. https://doi.org/10.1103/physrev.140.\na1133\nLaniel, D., Trybel, F., Winkler, B., Knoop, F., Fedotenko, T., Khandarkhaeva, S., Aslandukova,\nA., Meier, T., Chariton, S., Glazyrin, K., Milman, V., Prakapenka, V., Abrikosov, I. A.,\nDubrovinsky, L., & Dubrovinskaia, N. (2022). High-pressure synthesis of seven lanthanum\nhydrides with a significant variability of hydrogen content. Nature Communications, 13(1),\n6987. https://doi.org/10.1038/s41467-022-34755-y\nLarsen, A. H., Mortensen, J. J., Blomqvist, J., Castelli, I. E., Christensen, R., Dułak, M.,\nFriis, J., Groves, M. N., Hammer, B., Hargus, C., Hermes, E. D., Jennings, P. C.,\nJensen, P. B., Kermode, J., Kitchin, J. R., Kolsbjerg, E. L., Kubal, J., Kaasbjerg, K.,\nLysgaard, S., … Jacobsen, K. W. (2017). The atomic simulation environment-a Python\nlibrary for working with atoms. Journal of Physics: Condensed Matter, 29(27), 273002.\nhttps://doi.org/10.1088/1361-648x/aa680e\nLevy, R. M., Srinivasan, A. R., Olson, W. K., & McCammon, J. A. (1984). Quasi‐harmonic\nmethod for studying very low frequency modes in proteins. Biopolymers, 23(6), 1099-1112.\nhttps://doi.org/10.1002/bip.360230610\nLin, C., Poncé, S., & Marzari, N. (2022). General invariance and equilibrium conditions for\nlattice dynamics in 1D, 2D, and 3D materials. Npj Computational Materials, 8(1), 236.\nhttps://doi.org/10.1038/s41524-022-00920-6\nMonacelli, L., Bianco, R., Cherubini, M., Calandra, M., Errea, I., & Mauri, F. (2021). The\nstochastic self-consistent harmonic approximation: calculating vibrational properties of\nmaterials with full quantum and anharmonic effects. Journal of Physics: Condensed Matter,\n33(36), 363001. https://doi.org/10.1088/1361-648x/ac066b\nRavichandran, N. K., & Broido, D. (2018). Unified first-principles theory of thermal properties of\ninsulators. Physical Review B, 98(8), 085205. https://doi.org/10.1103/physrevb.98.085205\nReig, D. S., Varghese, S., Farris, R., Block, A., Mehew, J. D., Hellman, O., Woźniak, P.,\nSledzinska, M., Sachat, A. E., Chávez‐Ángel, E., Valenzuela, S. O., Hulst, N. F. van,\nOrdejón, P., Zanolli, Z., Torres, C. M. S., Verstraete, M. J., & Tielrooij, K. ‐J. (2022).\nUnraveling Heat Transport and Dissipation in Suspended MoSe2 from Bulk to Monolayer.\nAdvanced Materials, 34(10), 2108352. https://doi.org/10.1002/adma.202108352\nRoekeghem, A. van, Carrete, J., & Mingo, N. (2021). Quantum Self-Consistent Ab-Initio\nLattice Dynamics. Computer Physics Communications, 263, 107945. https://doi.org/10.\n1016/j.cpc.2021.107945\nRomero, A. H., Gross, E. K. U., Verstraete, M. J., & Hellman, O. (2015). Thermal conductivity\nin PbTe from first principles. Physical Review B, 91(21), 214310. https://doi.org/10.1103/\nphysrevb.91.214310",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 22687,
+   "char_end": 23969,
+   "text": "Shulumba, N., Hellman, O., & Minnich, A. J. (2017a). Intrinsic localized mode and low\nthermal conductivity of PbSe. Physical Review B, 95(1), 014302. https://doi.org/10.\n1103/physrevb.95.014302\nShulumba, N., Hellman, O., & Minnich, A. J. (2017b). Lattice Thermal Conductivity of\nPolyethylene Molecular Crystals from First-Principles Including Nuclear Quantum Effects.\nPhysical Review Letters, 119(18), 185901. https://doi.org/10.1103/physrevlett.119.185901\nSouvatzis, P., Eriksson, O., Katsnelson, M. I., & Rudin, S. P. (2008). Entropy Driven\nStabilization of Energetically Unstable Crystal Structures Explained from First Principles\nTheory. Physical Review Letters, 100(9), 095901. https://doi.org/10.1103/physrevlett.\n100.095901\nTadano, T., & Tsuneyuki, S. (2015). Self-consistent phonon calculations of lattice dynamical\nproperties in cubic SrTiO3 with first-principles anharmonic force constants. Physical Review\nB, 92(5), 054301. https://doi.org/10.1103/physrevb.92.054301\nWallace, D. C. (1972). Thermodynamics of Crystals. John Wiley & Sons, Inc.\nWest, D., & Estreicher, S. K. (2006). First-Principles Calculations of Vibrational Lifetimes and\nDecay Channels: Hydrogen-Related Modes in Si. Physical Review Letters, 96(11), 115504.\nhttps://doi.org/10.1103/physrevlett.96.115504",
+   "margin_text": ""
+  }
+ ]
+}

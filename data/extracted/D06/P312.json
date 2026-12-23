@@ -1,0 +1,97 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P312",
+ "doi": "10.21105/joss.00927",
+ "title": "CusToM: a Matlab toolbox for musculoskeletal simulation",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.00927.pdf",
+ "pdf_sha256": "5593b8f0b6fcf3507b5606a1e9b16bc7ced183fc422ae5508dc95d413f6fb282",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 337,
+   "doc_offset": 337,
+   "heading_end": 344,
+   "bbox": [
+    166.9,
+    298.4,
+    228.2,
+    312.8
+   ],
+   "section_end": 3774
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 562,
+   "doc_offset": 3774,
+   "heading_end": 3790,
+   "bbox": [
+    166.9,
+    431.7,
+    291.7,
+    446.0
+   ],
+   "section_end": 3926
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 714,
+   "doc_offset": 3926,
+   "heading_end": 3936,
+   "bbox": [
+    166.9,
+    511.8,
+    237.6,
+    526.2
+   ],
+   "section_end": 6936
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 3210,
+   "text": "CusToM: a Matlab toolbox for musculoskeletal\nsimulation\nAntoine Muller1, Charles Pontonnier1, 2, Pierre Puchaud1, 2, 3, and\nGeorges Dumont1\n\n1 Univ Rennes, CNRS, Inria, IRISA - UMR 6074, F-35000 Rennes, France 2 Centre de Recherche\ndes Ecoles de Saint-Cyr Coëtquidan, 56380 Guer, France 3 Univ Rennes, M2S - EA 1274, 35170\nBruz, France\n\nSummary\n\nCustomizable Toolbox for Musculoskeletal simulation (CusToM) is a MATLAB toolbox\naimed at performing inverse-dynamics-based musculoskeletal analyses (Erdemir, McLean,\nHerzog, & Bogert, 2007). This type of analysis is essential to access mechanical quantities\nof human motion in different fields such as clinics, ergonomics and sports. CusToM\nexhibits several features. It can generate a personalized musculoskeletal model, and can\nsolve from motion-capture data inverse kinematics, external forces estimation, inverse\ndynamics and muscle forces estimation problems as in various musculoskeletal simulation\nsoftware (Damsgaard, Rasmussen, Christensen, Surma, & Zee, 2006; Delp et al., 2007)\n(Figure 1).\nAccording to user choices, the musculoskeletal model generation is achieved by using libraries containing pre-registered models (Muller, Pontonnier, Germain, & Dumont, 2015).\nThese models consist of body parts of osteoarticular models, set of markers or set of muscles to be combined together. From an anthropometric based model, the geometric,\ninertial and muscular parameters are calibrated to fit the size and mass of the subject to\nbe analyzed (Muller, Germain, Pontonnier, & Dumont, 2016; Muller, Haering, Pontonnier, & Dumont, 2017; Muller, Pontonnier, & Dumont, 2017). The motion capture data\n(contained in a c3d file) are extracted with the Biomechanical ToolKit (BTK) (Barre\n& Armand, 2014). The inverse kinematics step computes joint coordinates trajectories\nagainst time (Lu & O’connor, 1999). Joint torques are computed in an inverse dynamics\nstep (Featherstone, 2008). To this end, external forces applied to the subject have to be\nknown. They may be directly extracted from experimental data (as platform forces) or be\nestimated from motion data by using the equations of motion in an optimization scheme\n(Fluit, Andersen, Kolk, Verdonschot, & Koopman, 2014). Lastly, muscle forces are estimated. It consists of finding a repartition of muscle forces respecting the joint torques and\nrepresenting the central nervous system strategy (Crowninshield, 1978; Muller, Demore,\nPontonnier, & Dumont, 2017; Muller, Pontonnier, & Dumont, 2018).\nFor a large set of musculoskeletal models and motion data, CusToM can easily perform\nall of the analyses described above. CusToM has been created as a modular tool to let\nthe user be as free and autonomous as possible. The three model parts are defined as\nbricks customizable and adaptable with each other, namely the osteoarticular models, set\nof markers and set of muscles. The design or the modification of a musculoskeletal model\nis simplified with this modularity. Following the same idea, some methods are defined\nas adaptable bricks. Testing new cost functions in the optimization schemes, changing\nperformance criteria or creating alternative motion analysis methods can be done in a\nrelatively easy way.",
+   "margin_text": "DOI: 10.21105/joss.00927\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 04 July 2018\nPublished: 21 January 2019\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3212,
+   "char_end": 5049,
+   "text": "External\nforces\ncomputation\n\nExternal\nMotion analysis\nforces\nMotion\ncapture\nJoint\nJoint\nMuscle\ntorques\nMuscle\ndata\nInverse\ncoordinates\nInverse\nforces\nforces\nkinematics\ndynamics\nestimation\n\nCalibration Geometrical\nInertial\nMuscular\nparameters\nparameters\nparameters\n\nGeometrical\nInertial\nMuscular\ncalibration\ncalibration\ncalibration\n\nMotion capture\nMotion capture\ncalibration data\nand force plateforms\ncalibration data\n\nFigure 1: CusToM pipeline\n\nThe developement of a user interface facilitates the data management and the model\ndefinition during a given study.\n\nAcknowledgements\n\nWe acknowledge contributions from Diane Haering, Felix Demore, Marvin Chauwin,\nClaire Livet, Lancelot Barthe and Amaury Dalla Monta.\n\nReferences\n\nBarre, A., & Armand, S. (2014). Biomechanical toolkit: Open-source framework to visualize and process biomechanical data. Computer Methods and Programs in Biomedicine,\n114(1), 80-87. doi:10.1016/j.cmpb.2014.01.012\nCrowninshield, R. D. (1978). Use of optimization techniques to predict muscle forces.\nJournal of Biomechanical Engineering, 100(2), 88-92. doi:10.1115/1.3426197\nDamsgaard, M., Rasmussen, J., Christensen, S. T., Surma, E., & Zee, M. de. (2006).\nAnalysis of musculoskeletal systems in the AnyBody Modeling System. Simulation Modelling Practice and Theory, 14(8), 1100-1111. doi:10.1016/j.simpat.2006.09.001\nDelp, S. L., Anderson, F. C., Arnold, A. S., Loan, P., Habib, A., John, C. T., Guendelman,\nE., et al. (2007). OpenSim: Open source to create and analyze dynamic simulations of\nmovement. IEEE Transactions on Biomedical Engineering, 54(11), 1940-1950. doi:10.\n1109/TBME.2007.901024\nErdemir, A., McLean, S., Herzog, W., & Bogert, A. J. van den. (2007). Model-based\nestimation of muscle forces exerted during movements. Clinical Biomechanics, 22(2),\n131-154. doi:10.1016/j.clinbiomech.2006.09.005",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5051,
+   "char_end": 6936,
+   "text": "Featherstone, R. (2008).\nRigid body dynamics algorithms (p.\n272).\ndoi:10.1007/\n978-1-4899-7560-7\nFluit, R., Andersen, M. S., Kolk, S., Verdonschot, N., & Koopman, H. F. J. M. (2014).\nPrediction of ground reaction forces and moments during various activities of daily living.\nJournal of Biomechanics, 47(10), 2321-2329. doi:10.1016/j.jbiomech.2014.04.030\nLu, T. W., & O’connor, J. J. (1999). Bone position estimation from skin marker coordinates using global optimisation with joint constraints. Journal of Biomechanics,\n32(2), 129-134. doi:10.1016/S0021-9290(98)00158-4\nMuller, A., Demore, F., Pontonnier, C., & Dumont, G. (2017). MusIC makes the muscles\nwork together. In XVI International Symposium on Computer Simulation in Biomechanics (p. 2).\nMuller, A., Germain, C., Pontonnier, C., & Dumont, G. (2016). A simple method to\ncalibrate kinematical invariants: application to overhead throwing. In Proceedings of the\n33rd International Society of Biomechanics in Sports.\nMuller, A., Haering, D., Pontonnier, C., & Dumont, G. (2017). Non-invasive techniques\nfor musculoskeletal model calibration. In Proceedings of the 23ème Congrès Français de\nMécanique.\nMuller, A., Pontonnier, C., & Dumont, G. (2017). Uncertainty propagation in multibody human model dynamics. Multibody System Dynamics, 40(2), 177-192. doi:10.1007/\ns11044-017-9566-7\nMuller, A., Pontonnier, C., & Dumont, G. (2018). The music method: A fast and quasioptimal solution to the muscle forces estimation problem. Computer Methods in Biomechanics and Biomedical Engineering, 21(2), 149-160. doi:10.1080/10255842.2018.1429596\nMuller, A., Pontonnier, C., Germain, C., & Dumont, G. (2015). Dealing with modularity\nof multibody models. In Proceedings of the 40ème Congrès de la Société de Biomécanique,\nComputer Methods in Biomechanics and Biomedical Engineering (Vol. 18, pp. 2008-\n2009). doi:10.1080/10255842.2015.1069599",
+   "margin_text": ""
+  }
+ ]
+}

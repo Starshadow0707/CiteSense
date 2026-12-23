@@ -1,0 +1,237 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P165",
+ "doi": "10.21105/joss.06143",
+ "title": "PerMetrics: A Framework of Performance Metrics for Machine Learning Models",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.06143.pdf",
+ "pdf_sha256": "609d46df68d1d4f6228d35b750332cdd7ea70b20b5877c74a6d84059040ecccd",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 7,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 191,
+   "doc_offset": 191,
+   "heading_end": 198,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 2740
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2740,
+   "doc_offset": 2740,
+   "heading_end": 2757,
+   "bbox": [
+    166.9,
+    636.6,
+    279.9,
+    650.5
+   ],
+   "section_end": 6898
+  },
+  {
+   "heading": "Available Methods",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3431,
+   "doc_offset": 6898,
+   "heading_end": 6915,
+   "bbox": [
+    166.9,
+    622.5,
+    279.3,
+    636.4
+   ],
+   "section_end": 10924
+  },
+  {
+   "heading": "Installation and Simple Example",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 154,
+   "doc_offset": 10924,
+   "heading_end": 10955,
+   "bbox": [
+    166.9,
+    208.4,
+    361.5,
+    222.3
+   ],
+   "section_end": 11406
+  },
+  {
+   "heading": "Regression Metrics",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 636,
+   "doc_offset": 11406,
+   "heading_end": 11424,
+   "bbox": [
+    166.9,
+    333.4,
+    262.6,
+    345.0
+   ],
+   "section_end": 11733
+  },
+  {
+   "heading": "Classification Metrics",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 963,
+   "doc_offset": 11733,
+   "heading_end": 11755,
+   "bbox": [
+    166.9,
+    499.2,
+    274.9,
+    510.8
+   ],
+   "section_end": 12202
+  },
+  {
+   "heading": "Clustering Metrics",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 1432,
+   "doc_offset": 12202,
+   "heading_end": 12220,
+   "bbox": [
+    166.9,
+    689.0,
+    259.8,
+    700.6
+   ],
+   "section_end": 13027
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 705,
+   "doc_offset": 13027,
+   "heading_end": 13043,
+   "bbox": [
+    166.9,
+    311.7,
+    281.3,
+    325.6
+   ],
+   "section_end": 13187
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 865,
+   "doc_offset": 13187,
+   "heading_end": 13197,
+   "bbox": [
+    166.9,
+    379.9,
+    231.8,
+    393.8
+   ],
+   "section_end": 18608
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3465,
+   "text": "PerMetrics: A Framework of Performance Metrics for\nMachine Learning Models\nNguyen Van Thieu 1\n\n1 Faculty of Computer Science, Phenikaa University, Yen Nghia, Ha Dong, Hanoi, 12116, Vietnam.\n\nSummary\nPerformance metrics are pivotal in machine learning field, especially for tasks like regression,\nclassification, and clustering (Saura, 2021). They offer quantitative measures to assess the\naccuracy and efficacy of models, aiding researchers and practitioners in evaluating, contrasting,\nand enhancing algorithms and models. In regression tasks, where continuous predictions are\nmade, metrics such as mean squared error (MSE), root mean square error (RMSE), and\nCoefficient of Determination (COD) (Nguyen et al., 2018; Nguyen, Nguyen, & Nguyen, 2019)\ncan reveal how well models capture data patterns. In classification tasks, metrics such as\naccuracy, precision, recall, F1-score, and AUC-ROC (Luque et al., 2019) assess a model’s ability\nto classify instances correctly, detect false results, and gauge overall predictive performance.\nClustering tasks aim to discover inherent patterns and structures within unlabeled data by\ngrouping similar instances together. Metrics like Silhouette coefficient, Davies-Bouldin index,\nand Calinski-Harabasz index (Nainggolan et al., 2019) measure clustering quality, helping\nevaluate how well algorithms capture data distribution and assign instances to clusters. In\ngeneral, performance metrics serve multiple purposes. They enable researchers to compare\ndifferent models and algorithms (Ahmed et al., 2021), identify strengths and weaknesses\n(Nguyen, Nguyen, Nguyen, & Nguyen, 2019), and make informed decisions about model\nselection and parameter tuning (Nguyen, Hoang, et al., 2020). Moreover, it also plays a crucial\nrole in the iterative process of model development and improvement. By quantifying the model’s\nperformance, metrics guide the optimization process (Van Thieu, Deb Barma, et al., 2023),\nallowing researchers to fine-tune algorithms, explore feature engineering techniques (Nguyen\net al., 2021), and address issues such as overfitting, underfitting, and bias (Nguyen, Nguyen,\net al., 2020). This paper introduces a Python framework named PerMetrics (PERformance\nMETRICS), designed to offer comprehensive performance metrics for machine learning models.\nThe library, packaged as permetrics, is open-source and written in Python. It provides a wide\nnumber of metrics to enable users to evaluate their models effectively. permetrics is hosted\non GitHub and is under continuous development and maintenance by the dedicated team.\nThe framework is accompanied by comprehensive documentation, examples, and test cases,\nfacilitating easy comprehension and integration into users’ workflows.\n\nStatement of need\nPerMetrics is a Python project developed in the field of performance assessment and machine\nlearning. To the best of our knowledge, it is the first open-source framework that contributes a\nsignificant number of metrics, totaling 111 methods, for three fundamental problems: regression,\nclassification, and clustering. This library relies exclusively on only two well-known third-party\nPython scientific computing packages: NumPy (Harris et al., 2020) and SciPy (Virtanen et\nal., 2020). The modules of permetrics are extensively documented, and the automatically\ngenerated API provides a complete and up-to-date description of both the object-oriented and\nfunctional implementations underlying the framework.",
+   "margin_text": "DOI: 10.21105/joss.06143\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Gabriela Alessio Robles\n\nReviewers:\n• @CeciliaCoelho\n• @KennethEnevoldsen\n• @GISWLH\n\nSubmitted: 08 August 2023\nPublished: 09 March 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3467,
+   "char_end": 7255,
+   "text": "To gain a better understanding of the necessity of PerMetrics library, this section will compare\nit to several notable libraries currently are available. Most notably, Scikit-Learn (Pedregosa et\nal., 2011), which also encompasses an assortment of metrics for regression, classification, and\nclustering problems. Nevertheless, a few classification metrics present in Scikit-Learn lack\nsupport for multiple outputs, such as the Matthews correlation coefficient (MCC) and Hinge\nloss. Furthermore, critical metrics such as RMSE, mean absolute percentage error (MAPE),\nNash-Sutcliffe efficiency (NSE), and Kling-Gupta efficiency (KGE) are absent. permetrics\naddresses these deficiencies. Additionally, Scikit-Learn is deficient in various vital clustering\nmetrics, including but not limited to Ball Hall index, Banfeld Raftery index, sum of squared\nerror, Duda Hart index, and Hartigan index (Van Thieu, Oliva, et al., 2023).\nAnother popular package is Metrics (Hamner, 2015). It provides a variety of metrics for\ndifferent programming languages such as Python, MATLAB, R, and Haskell. However, the\ndevelopment team has ceased activity since 2015. They offer a limited number of metrics\nbecause they focused on creating a single set of metrics for multiple programming languages.\nAdditionally, the metrics are not packaged as a complete library but rather exist as repository\ncode on GitHub.\nTorchMetrics (Nicki Skafte Detlefsen et al., 2022) is a widely recognized framework for\nperformance metrics developed for PyTorch users. The library includes over 100 metrics,\ncovering various domains such as regression, classification, audio, detection, and text. However,\nTorchMetrics does not provide metrics specifically for clustering tasks. Although it offers\na substantial number of metrics, it falls short compared to permetrics. Moreover, it relies\nheavily on other major libraries such as NumPy, Torch, Typing-extensions, Packaging, and\nLightning-utilities. Additionally, using this library may not be easy for beginners in Python\nprogramming, as it requires a deep understanding of the Torch library to utilize TorchMetrics\neffectively.\nOther popular libraries such as TensorFlow (Abadi et al., 2016), Keras (Chollet, 2017),\nCatBoost (Prokhorenkova et al., 2018), and MxNet (Chen et al., 2015) also contain modules\ndedicated to metrics. However, the issue with these libraries is that their metric modules are\nspecific to each respective one. It is challenging to combine metric modules from different\nlibraries with each other. If it is possible to combine them, it often requires installing numerous\nrelated libraries. Furthermore, the metric modules within each library are tailored to users who\nare familiar with that specific one, requiring users to learn multiple libraries, syntax structures,\nand necessary commands associated with each framework to use them in combination. These\nare significant obstacles when using metrics from such libraries.\nAll the aforementioned challenges are addressed by our PerMetrics library. It not only offers\na simple and concise syntax and usage but also does not require any knowledge of other\nmajor libraries such as TensorFlow, Keras, or PyTorch. Additionally, it can be seamlessly\nintegrated with any computational or machine learning library. In the future, we plan to expand\npermetrics to include other domains such as text metrics, audio metrics, detection metrics,\nand image metrics.\n\nAvailable Methods\nAt the time of publication, PerMetrics provides three types of performance metrics include\nregression, classification, and clustering metrics. We listed all methods of each type below.\n\nProblem\nID\nMetric\nMetric Fullname\nRegression\n1\nEVS\nExplained Variance Score\n****\n2\nME\nMax Error\n****\n3\nMBE\nMean Bias Error\n****\n4\nMAE\nMean Absolute Error",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7257,
+   "char_end": 9132,
+   "text": "Problem\nID\nMetric\nMetric Fullname\n****\n5\nMSE\nMean Squared Error\n****\n6\nRMSE\nRoot Mean Squared Error\n****\n7\nMSLE\nMean Squared Log Error\n****\n8\nMedAE\nMedian Absolute Error\n****\n9\nMRE /\nMean Relative Error / Mean Relative Bias\nMRB\n****\n10\nMPE\nMean Percentage Error\n****\n11\nMAPE\nMean Absolute Percentage Error\n****\n12\nSMAPE\nSymmetric Mean Absolute Percentage Error\n****\n13\nMAAPE\nMean Arctangent Absolute Percentage Error\n****\n14\nMASE\nMean Absolute Scaled Error\n****\n15\nNSE\nNash-Sutcliffe Efficiency Coefficient\n****\n16\nNNSE\nNormalized Nash-Sutcliffe Efficiency Coefficient\n****\n17\nWI\nWillmott Index\n****\n18\nR / PCC\nPearson’s Correlation Coefficient\n****\n19\nAR / APCC\nAbsolute Pearson’s Correlation Coefficient\n****\n20\nRSQ/R2S\n(Pearson’s Correlation Index) ^ 2\n****\n21\nR2 / COD\nCoefficient of Determination\n****\n22\nAR2 /\nAdjusted Coefficient of Determination\nACOD\n****\n23\nCI\nConfidence Index\n****\n24\nDRV\nDeviation of Runoff Volume\n****\n25\nKGE\nKling-Gupta Efficiency\n****\n26\nGINI\nGini Coefficient\n****\n27\nGINI_WIKI\nGini Coefficient on Wikipage\n****\n28\nPCD\nPrediction of Change in Direction\n****\n29\nCE\nCross Entropy\n****\n30\nKLD\nKullback Leibler Divergence\n****\n31\nJSD\nJensen Shannon Divergence\n****\n32\nVAF\nVariance Accounted For\n****\n33\nRAE\nRelative Absolute Error\n****\n34\nA10\nA10 Index\n****\n35\nA20\nA20 Index\n****\n36\nA30\nA30 Index\n****\n37\nNRMSE\nNormalized Root Mean Square Error\n****\n38\nRSE\nResidual Standard Error\n****\n39\nRE / RB\nRelative Error / Relative Bias\n****\n40\nAE\nAbsolute Error\n****\n41\nSE\nSquared Error\n****\n42\nSLE\nSquared Log Error\n****\n43\nCOV\nCovariance\n****\n44\nCOR\nCorrelation\n****\n45\nEC\nEfficiency Coefficient\n****\n46\nOI\nOverall Index\n****\n47\nCRM\nCoefficient of Residual Mass\n-\n-\n-\n-\nClassification\n1\nPS\nPrecision Score\n****\n2\nNPV\nNegative Predictive Value\n****\n3\nRS\nRecall Score\n****\n4\nAS\nAccuracy Score\n****\n5\nF1S\nF1 Score\n****\n6\nF2S\nF2 Score\n****\n7\nFBS\nF-Beta Score",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9134,
+   "char_end": 10768,
+   "text": "Problem\nID\nMetric\nMetric Fullname\n****\n8\nSS\nSpecificity Score\n****\n9\nMCC\nMatthews Correlation Coefficient\n****\n10\nHS\nHamming Score\n****\n11\nCKS\nCohen’s kappa score\n****\n12\nJSI\nJaccard Similarity Coefficient\n****\n13\nGMS\nGeometric Mean Score\n****\n14\nROC-AUC\nROC-AUC\n****\n15\nLS\nLift Score\n****\n16\nGINI\nGINI Index\n****\n17\nCEL\nCross Entropy Loss\n****\n18\nHL\nHinge Loss\n****\n19\nKLDL\nKullback Leibler Divergence Loss\n****\n20\nBSL\nBrier Score Loss\n-\n-\n-\n-\nClustering\n1\nBHI\nBall Hall Index\n****\n2\nXBI\nXie Beni Index\n****\n3\nDBI\nDavies Bouldin Index\n****\n4\nBRI\nBanfeld Raftery Index\n****\n5\nKDI\nKsq Detw Index\n****\n6\nDRI\nDet Ratio Index\n****\n7\nDI\nDunn Index\n****\n8\nCHI\nCalinski Harabasz Index\n****\n9\nLDRI\nLog Det Ratio Index\n****\n10\nLSRI\nLog SS Ratio Index\n****\n11\nSI\nSilhouette Index\n****\n12\nSSEI\nSum of Squared Error Index\n****\n13\nMSEI\nMean Squared Error Index\n****\n14\nDHI\nDuda-Hart Index\n****\n15\nBI\nBeale Index\n****\n16\nRSI\nR-squared Index\n****\n17\nDBCVI\nDensity-based Clustering Validation Index\n****\n18\nHI\nHartigan Index\n****\n19\nMIS\nMutual Info Score\n****\n20\nNMIS\nNormalized Mutual Info Score\n****\n21\nRaS\nRand Score\n****\n22\nARS\nAdjusted Rand Score\n****\n23\nFMS\nFowlkes Mallows Score\n****\n24\nHS\nHomogeneity Score\n****\n25\nCS\nCompleteness Score\n****\n26\nVMS\nV-Measure Score\n****\n27\nPrS\nPrecision Score\n****\n28\nReS\nRecall Score\n****\n29\nFmS\nF-Measure Score\n****\n30\nCDS\nCzekanowski Dice Score\n****\n31\nHGS\nHubert Gamma Score\n****\n32\nJS\nJaccard Score\n****\n33\nKS\nKulczynski Score\n****\n34\nMNS\nMc Nemar Score\n****\n35\nPhS\nPhi Score\n****\n36\nRTS\nRogers Tanimoto Score\n****\n37\nRRS\nRussel Rao Score\n****\n38\nSS1S\nSokal Sneath1 Score\n****\n39\nSS2S\nSokal Sneath2 Score",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10770,
+   "char_end": 12320,
+   "text": "Problem\nID\nMetric\nMetric Fullname\n****\n40\nPuS\nPurity Score\n****\n41\nES\nEntropy Score\n****\n42\nTS\nTau Score\n****\n43\nGAS\nGamma Score\n****\n44\nGPS\nGplus Score\n\nInstallation and Simple Example\n\nPerMetrics is published to the Python Packaging Index (PyPI) and can be installed via pip\npip install permetrics\n\nBelow are a few fundamental examples illustrating the usage of the permetrics library. We\nhave prepared a folder examples in Github repository that contains these examples and\nmore advances one. Furthermore, to gain a comprehensive understanding of our library, we\nrecommend reading the documentation available at the following link.\n\nRegression Metrics\nimport numpy as np\nfrom permetrics import RegressionMetric\n\ny_true = np.array([3, -0.5, 2, 7, 5, 6])\ny_pred = np.array([2.5, 0.0, 2, 8, 5, 6])\n\nevaluator = RegressionMetric(y_true=y_true, y_pred=y_pred)\n\nprint(evaluator.mean_squared_error())\nprint(evaluator.median_absolute_error())\nprint(evaluator.MAPE())\n\nClassification Metrics\nfrom permetrics import ClassificationMetric\n\n## For integer labels or categorical labels\ny_true = [0, 1, 0, 0, 1, 0]\ny_pred = [0, 1, 0, 0, 0, 1]\n# y_true = [\"cat\", \"ant\", \"cat\", \"cat\", \"ant\", \"bird\", \"bird\", \"bird\"]\n# y_pred = [\"ant\", \"ant\", \"cat\", \"cat\", \"ant\", \"cat\", \"bird\", \"ant\"]\n\nevaluator = ClassificationMetric(y_true, y_pred)\n\nprint(evaluator.f1_score())\nprint(evaluator.F1S(average=\"micro\"))\nprint(evaluator.f1_score(average=\"macro\"))\n\nClustering Metrics\n\nimport numpy as np\nfrom permetrics import ClusteringMetric\nfrom sklearn.datasets import make_blobs",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12322,
+   "char_end": 15142,
+   "text": "# Generate sample data\nX, y_true = make_blobs(n_samples=300, centers=4, cluster_std=0.60, random_state=0)\ny_pred = np.random.randint(0, 4, size=300)\n\nevaluator = ClusteringMetric(y_true=y_true, y_pred=y_pred, X=X)\n\n# Call specific function inside evaluator, each function has 2 names\n#\n(fullname and short name)\n\n## 1. Internal metrics: Need X and y_pred and has function's suffix as `index`\nprint(evaluator.ball_hall_index(X=X, y_pred=y_pred))\nprint(evaluator.CHI(X=X, y_pred=y_pred))\n\n## 2. External metrics: Need y_true and y_pred and has function's suffix as `score`\nprint(evaluator.adjusted_rand_score(y_true=y_true, y_pred=y_pred))\nprint(evaluator.completeness_score(y_true=y_true, y_pred=y_pred))\n\nAcknowledgements\nWe express our sincere thanks to the individuals who have enhanced our software through their\nvaluable issue reports and insightful feedback.\n\nReferences\nAbadi, M., Agarwal, A., Barham, P., Brevdo, E., Chen, Z., Citro, C., Corrado, G. S., Davis,\nA., Dean, J., Devin, M., & others. (2016). Tensorflow: Large-scale machine learning on\nheterogeneous distributed systems. arXiv Preprint arXiv:1603.04467. https://doi.org/10.\n48550/arXiv.1603.04467\nAhmed, A. N., Van Lam, T., Hung, N. D., Van Thieu, N., Kisi, O., & El-Shafie, A. (2021). A\ncomprehensive comparison of recent developed meta-heuristic algorithms for streamflow\ntime series forecasting problem. Applied Soft Computing, 105, 107282. https://doi.org/10.\n1016/j.asoc.2021.107282\nChen, T., Li, M., Li, Y., Lin, M., Wang, N., Wang, M., Xiao, T., Xu, B., Zhang, C., & Zhang, Z.\n(2015). Mxnet: A flexible and efficient machine learning library for heterogeneous distributed\nsystems. arXiv Preprint arXiv:1512.01274. https://doi.org/10.48550/arXiv.1512.01274\nChollet, F. (2017). Xception: Deep learning with depthwise separable convolutions. Proceedings\nof the IEEE Conference on Computer Vision and Pattern Recognition, 1251-1258. https:\n//doi.org/10.1109/CVPR.2017.195\nHamner, B. (2015). Metrics. https://github.com/benhamner/Metrics\nHarris, C. R., Millman, K. J., Van Der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau,\nD., Wieser, E., Taylor, J., Berg, S., Smith, N. J., & others. (2020). Array programming\nwith NumPy. Nature, 585(7825), 357-362. https://doi.org/10.1038/s41586-020-2649-2\nLuque, A., Carrasco, A., Martín, A., & De Las Heras, A. (2019). The impact of class\nimbalance in classification performance metrics based on the binary confusion matrix.\nPattern Recognition, 91, 216-231. https://doi.org/10.1016/j.patcog.2019.02.023\nNainggolan, R., Perangin-angin, R., Simarmata, E., & Tarigan, A. F. (2019). Improved the\nPerformance of the K-Means Cluster Using the Sum of Squared Error (SSE) optimized\nby using the Elbow Method. Journal of Physics: Conference Series, 1361(1), 012015.\nhttps://doi.org/10.1088/1742-6596/1361/1/012015",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 15144,
+   "char_end": 18608,
+   "text": "Nguyen, T., Hoang, B., Nguyen, G., & Nguyen, B. M. (2020). A new workload prediction\nmodel using extreme learning machine and enhanced tug of war optimization. Procedia\nComputer Science, 170, 362-369. https://doi.org/10.1016/j.procs.2020.03.063\nNguyen, T., Nguyen, B. M., & Nguyen, G. (2019). Building resource auto-scaler with\nfunctional-link neural network and adaptive bacterial foraging optimization. International\nConference on Theory and Applications of Models of Computation, 501-517. https:\n//doi.org/10.1007/978-3-030-14812-6_31\nNguyen, T., Nguyen, G., & Nguyen, B. M. (2020). EO-CNN: An enhanced CNN model\ntrained by equilibrium optimization for traffic transportation prediction. Procedia Computer\nScience, 176, 800-809. https://doi.org/10.1016/j.procs.2020.09.075\nNguyen, T., Nguyen, T., Nguyen, B. M., & Nguyen, G. (2019). Efficient time-series forecasting\nusing neural network and opposition-based coral reefs optimization. International Journal\nof Computational Intelligence Systems, 12, 1144-1161. https://doi.org/10.2991/ijcis.d.\n190930.003\nNguyen, T., Nguyen, T., Vu, Q.-H., Huynh, T. T. B., & Nguyen, B. M. (2021). Multiobjective sparrow search optimization for task scheduling in fog-cloud-blockchain systems.\n2021 IEEE International Conference on Services Computing (SCC), 450-455. https:\n//doi.org/10.1109/scc53864.2021.00065\nNguyen, T., Tran, N., Nguyen, B. M., & Nguyen, G. (2018). A resource usage prediction\nsystem using functional-link and genetic algorithm neural network for multivariate cloud\nmetrics. 2018 IEEE 11th Conference on Service-Oriented Computing and Applications\n(SOCA), 49-56. https://doi.org/10.1109/SOCA.2018.00014\nNicki Skafte Detlefsen, Jiri Borovec, Justus Schock, Ananya Harsh, Teddy Koker, Luca Di\nLiello, Daniel Stancl, Changsheng Quan, Maxim Grechkin, & William Falcon. (2022).\nTorchMetrics - Measuring Reproducibility in PyTorch. https://doi.org/10.21105/joss.04101\nPedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M.,\nPrettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D.,\nBrucher, M., Perrot, M., & Duchesnay, E. (2011). Scikit-learn: Machine learning in Python.\nJournal of Machine Learning Research, 12, 2825-2830. https://doi.org/10.48550/arXiv.\n1201.0490\nProkhorenkova, L., Gusev, G., Vorobev, A., Dorogush, A. V., & Gulin, A. (2018). CatBoost:\nUnbiased boosting with categorical features. Advances in Neural Information Processing\nSystems, 31. https://doi.org/10.48550/arXiv.1706.09516\nSaura, J. R. (2021). Using Data Sciences in Digital Marketing: Framework, methods, and\nperformance metrics. Journal of Innovation & Knowledge, 6(2), 92-102. https://doi.org/\n10.1016/j.jik.2020.08.001\nVan Thieu, N., Deb Barma, S., Van Lam, T., Kisi, O., & Mahesha, A. (2023). Groundwater\nlevel modeling using Augmented Artificial Ecosystem Optimization. Journal of Hydrology,\n617, 129034. https://doi.org/10.1016/j.jhydrol.2022.129034\nVan Thieu, N., Oliva, D., & Pérez-Cisneros, M. (2023). MetaCluster: An open-source\npython library for metaheuristic-based clustering problems. SoftwareX, 24, 101597. https:\n//doi.org/10.1016/j.softx.2023.101597\nVirtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D.,\nBurovski, E., Peterson, P., Weckesser, W., Bright, J., & others. (2020). SciPy 1.0:\nFundamental algorithms for scientific computing in python. Nature Methods, 17(3),\n261-272. https://doi.org/10.1038/s41592-019-0686-2",
+   "margin_text": ""
+  }
+ ]
+}

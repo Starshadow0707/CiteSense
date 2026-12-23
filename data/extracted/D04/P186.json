@@ -1,0 +1,70 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P186",
+ "doi": "10.21105/joss.00541",
+ "title": "Bitstream - Binary Data for Humans",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.00541.pdf",
+ "pdf_sha256": "368ae7dc12e1540661ebf6285a14b3c527f923468644a25b743cba81939fe92c",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 124,
+   "doc_offset": 124,
+   "heading_end": 131,
+   "bbox": [
+    166.9,
+    226.3,
+    228.2,
+    240.7
+   ],
+   "section_end": 3166
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3166,
+   "heading_end": 3176,
+   "bbox": [
+    166.9,
+    100.2,
+    237.5,
+    114.5
+   ],
+   "section_end": 4321
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3164,
+   "text": "Bitstream - Binary Data for Humans\nSébastien Boisgérault1\n\n1 MINES ParisTech, PSL Research University, Centre for robotics\n\nSummary\n\nAudiophiles are familiar with multiple digital audio file formats (WAV, MP3, AAC, ALAC,\nFLAC, etc.) and generally know that this multiplicity is justified by different tradeoffs and features (in terms of quality, compression rate, complexity, for example). The\nsame logic drives the research for new binary formats in many contexts. Such research\ngoes through an experimental phase where the development of codecs - the software\nthat transforms back and forth the original data into binary data - is required for any\ntheoretical design. Any tool which can simplify and speed up the prototyping of such\ncodecs therefore improves significantly this iterative process.\nIn this context, Bitstream (Boisgérault 2017a) provides a Python library with a simple,\nhigh-level and customizable programming interface to manage binary data. Many classic\nbut menial tasks usually required are automatically taken care of under the hood.\nThe cornerstone of the library is the use of the “bitstream” abstraction. The “stream”\npart means that we use a simple model where one can only write data at one end of\nthe binary structure and read data at the other end, in the same order. The “bit” part\nmeans that the library can work seamlessly with individual bits and not merely bytes,\na feature frequently required by lossless data compression schemes. Bitstream supports\nout of the box data types from Python and NumPy: ASCII strings, (arrays of) booleans,\nfixed-size integers, floating-point numbers, etc. One can also define and register custom\n(even parametrized) types and their binary representation, and then use them with the\nsame interface. Since the library supports creation and restoration of stream snapshots,\nit’s possible to go beyond the stream model when necessary; this “time machine” scheme is\nmore than adequate for many use cases (header lookahead, decoders with strong exception\nsafety, etc.). And since bitstream is a Python C extension, it is fast enough for many\napplications.\nThe design of bitstream was initially driven by the development of a “Digital Audio Coding” graduate course at MINES ParisTech University (MINES ParisTech, PSL University\n2013; Boisgérault 2017b). In this context, which mixes information theory, binary formats and numeric data, the bitstream abstraction works really well. A simple interface\nwas required to replace pseudo-code with actual code, bridging the gap between lectures\nand lab sessions. Since none of the Python libraries we were aware of (Python 2.7 Standard Library 2017b, 2017a; Griffiths 2014; Schnell 2013, etc.) supported the feature set\ndescribed above, bitstream was born.\nThe library later proved to be useful to prototype and document quickly classic and\nexperimental binary formats and codecs. It was integrated as a component of the Python\naudio package and used by audio coding applications, such as audio.wave, a reader and\nwriter of WAVE files (see e.g. Kabal 2017) integrated with NumPy and audio.shrink,\nan experimental lossless codec inspired by SHORTEN (Robinson 1994).",
+   "margin_text": "DOI: 10.21105/joss.00541\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 16 November 2017\nPublished: 31 January 2018\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3166,
+   "char_end": 4321,
+   "text": "References\n\nBoisgérault, Sébastien. 2017a. “Bitstream: Binary Data for Humans.” Github. https:\n//github.com/boisgera/bitstream.\n---. 2017b. “Digital Audio Coding.” Eul.Ink. http://eul.ink/audio/.\nGriffiths, Scott. 2014. “Bitstring: A Python Module to Help You Manage Your Bits.”\nGithub. http://scott-griffiths.github.io/bitstring/.\nKabal, Peter. 2017. “Audio File Format Specification.” MMSP Lab, ECE, McGill University.\nMINES ParisTech, PSL University. 2013. “Digital Audio Coding.” MINES Paris-\nTech Graduate School Course Catalog. https://sgs.mines-paristech.fr/prod/sgs/ensmp/\ncatalog/course/detail.php?code=S1916&year=3a&lang=EN.\nPython 2.7 Standard Library. 2017a. “Array - Efficient Arrays of Numeric Values.”\nhttps://docs.python.org/2/library/array.html.\n---. 2017b. “Struct - Interpret Strings as Packed Binary Data.” https://docs.python.\norg/2/library/struct.html.\nRobinson, Tony. 1994. “SHORTEN: Simple Lossless and Near-Lossless Waveform Compression.” http://mi.eng.cam.ac.uk/reports/svr-ftp/auto-pdf/robinson_tr156.pdf.\nSchnell, Ilan. 2013. “Bitarray: Efficient Array of Booleans for Python.” Github. https:\n//github.com/ilanschnell/bitarray.",
+   "margin_text": ""
+  }
+ ]
+}

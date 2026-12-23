@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P322",
+ "doi": "10.21105/joss.02063",
+ "title": "A Framework to Quality Control Oceanographic Data",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.02063.pdf",
+ "pdf_sha256": "dc82524f6d8e191db4f80d0e285c371d2dd7801e720b7082350b5b4d578728f0",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 114,
+   "doc_offset": 114,
+   "heading_end": 121,
+   "bbox": [
+    166.9,
+    236.9,
+    228.2,
+    251.2
+   ],
+   "section_end": 4560
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 967,
+   "doc_offset": 4560,
+   "heading_end": 4576,
+   "bbox": [
+    166.9,
+    256.1,
+    291.7,
+    270.4
+   ],
+   "section_end": 5067
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1474,
+   "doc_offset": 5067,
+   "heading_end": 5077,
+   "bbox": [
+    166.9,
+    384.5,
+    237.6,
+    398.9
+   ],
+   "section_end": 6356
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 3591,
+   "text": "A Framework to Quality Control Oceanographic Data\n\nGuilherme P. Castelao1\n\n1 Scripps Institution of Oceanography\n\nSummary\n\nThe ocean is an intrinsically challenging environment to collect data, which makes spurious\nmeasurements inevitable. Thus, the quality of oceanographic datasets is highly dependent on\nthe ability to identify and remove bad samples. Quality control (QC) of oceanographic data\nhas mostly relied on manual QC by experts, which, despite resulting in the best data quality,\nis not scalable and becomes impractical to handle large datasets or real-time data streams. To\naddress this issue, automatic QC procedures have been proposed and widely used for decades\n(e.g., IOC/IODE, 1993; DATA-MEQ working group, 2010; GTSPP Real-Time Quality Control Manual, 2010; Morello et al., 2014; QARTOD group, 2016; Wong, Keeley, Carval, &\nArgo Data Management Team, 2015); however, these procedures are seldom organized and\ndistributed as packages, so it is still common for new users to have to implement them from\nscratch. Additionally, different applications of the same dataset may require different QC\nprocedures. For example, a particular user faced with the QC of a small dataset might be\nwilling to apply a less conservative QC in order to preserve a larger number of data points,\npaying the price of having some false positives. CoTeDe is an Open Source Python package\nthat provides a flexible way to automatic QC oceanographic data by combining multiple QC\nstandards while allowing the users to fully control and tune the parameters according to their\nown needs.\nAutomatic QC traditionally consists of a sequence of tests that identify spurious measurements\nbased on different criteria; thus, it is common to aggregate multiple tests to cover a more\nextensive possibility of problems. With that in mind, the tests of the most common QC\nprocedures were implemented in CoTeDe in a modular fashion to facilitate expanding with\nnew tests and to permit alternative arrangements. The user can choose from one of the built-in\nstandard procedures, for example, the Argo recommendations (Wong et al., 2015), or compose\na custom arrangement of tests. This freedom allows a better data assessment by fine-tuning\nthe methods - A Spray underwater glider operating on the California coast might benefit from\nslightly different thresholds than used to QC the same Spray in the Mediterranean. The custom\nQC procedures can be saved as JSON descriptors to be re-used or shared so that experts\ncan develop a diverse collection of alternative procedures without necessarily requiring more\ncoding. The implementation of such a versatile system was simplified by adopting a generic\ndata model object that standardizes the data and metadata access, resulting in a platformagnostic system that could equally evaluate data from an XBT or a Spray underwater glider\nwith the appropriate tests. For instance, the concept of the World Ocean Atlas climatology\ncomparison test (GTSPP Real-Time Quality Control Manual, 2010) is the same for a profile\nfrom an XBT or a CTD, being only necessary to inform the observed temperature, geolocation,\nand time. Finally, CoTeDe dependencies were intentionally minimized to simplify its adoption\nby other packages.\nModern oceanography relies on an unprecedented abundance of measurements that keeps\nincreasing every day (see Boyer et al., 2019). In the past couple of decades, traditional observational systems have been complemented by autonomous platforms like Argo, Spray underwater gliders, and Saildrones, which can provide nearly continuous data streams. Thus, QC",
+   "margin_text": "DOI: 10.21105/joss.02063\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kristen Thyng\nReviewers:\n• @jessicaaustin\n• @evanleeturner\n\nSubmitted: 26 December 2019\nPublished: 07 April 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3593,
+   "char_end": 6356,
+   "text": "procedures for oceanographic data must evolve to keep pace with the ever-growing dataflow.\nIn this context, CoTeDe was developed to reduce the burden on manual expert QC with\nautomation, which enables experts to focus their effort on the most challenging cases. CoTeDe was designed to attend not only individual scientists but also real-time operations on\nlarge data centers while providing a flexible framework to implement novel QC approaches\nsuch as fuzzy logic and machine learning. This is the result of several generations of quality\ncontrol systems, and some of the most notable applications of CoTeDe have been the QC\nof real-time thermosalinograph operations by the Atlantic Oceanographic and Meteorological\nLaboratory - NOAA (AOML) in 2006; PIRATA hydrographic cruises by the National Institute\nfor Space Research (INPE) in 2011; and a novel approach to optimize expert manual QC by\nthe International Quality Controlled Ocean Database (IQuOD), since 2015.\n\nAcknowledgements\n\nThe author acknowledges the support from the Sao Paulo Research Foundation (FAPESP)\non grant 2013/11825-0, the national committees of the Scientific Committee on Oceanic\nResearch (SCOR) - WG148 (IQuOD), and the International Oceanographic Data and Information Exchange program of the Intergovernmental Oceanographic Commission (IOC). Luiz\nIrber and Andrew Ng had great influence on improving CoTeDe. Thanks to Bia Villas Boas\nfor the suggestions on this manuscript and the documentation.\n\nReferences\n\nBoyer, T. P., Baranova, O. K., Coleman, C., Garcia, H. E., Grodsky, A., Locarnini, R. A.,\nMishonov, A. V., et al. (2019). World Ocean Database 2018. In A. V. Mishonov (Ed.),\nNOAA Atlas NESDIS 87.\nDATA-MEQ working group. (2010). Recommendations for in-situ data near real-time quality\ncontrol (EG10.19 ed.). European Global Ocean Observing System.\nGTSPP Real-Time Quality Control Manual. (2010). (First Revised Edition.). United Nations\nEducational, Scientific; Cultural Organization 7, Place de Fontenoy, 75352, Paris 07 SP:\nUNESCO-IOC.\nIOC/IODE. (1993). Manual of quality control procedures for validation of oceanographic\ndata. IOC manuals and guides no.26.\nMorello, E. B., Galibert, G., Smith, D., Ridgway, K. R., Howell, B., Slawinski, D., Timms,\nG. P., et al. (2014). Quality Control (QC) procedures for Australia’s National Reference\nStation’s sensor data-Comparing semi-autonomous systems to an expert oceanographer.\nMethods Oceanogr., 9(September), 17-33. doi:10.1016/j.mio.2014.09.001\nQARTOD group. (2016). Manual for real-time quality control of in-situ temperature and\nsalinity data (Version 2.0.). IOOS.\nWong, A., Keeley, R., Carval, T., & Argo Data Management Team. (2015). Argo quality\ncontrol manual for CTD and trajectory data (Version 3.0.). doi:10.13155/33951",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P329",
+ "doi": "10.21105/joss.03424",
+ "title": "Abmarl: Connecting Agent-Based Simulations with Multi-Agent Reinforcement Learning",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.03424.pdf",
+ "pdf_sha256": "cd8082278a55c8675a67ce829f62c3dcb2e34c4716b12239cf1122a987894f7f",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 157,
+   "doc_offset": 157,
+   "heading_end": 164,
+   "bbox": [
+    166.9,
+    258.8,
+    228.2,
+    273.1
+   ],
+   "section_end": 1094
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1094,
+   "doc_offset": 1094,
+   "heading_end": 1111,
+   "bbox": [
+    166.9,
+    446.6,
+    289.7,
+    461.0
+   ],
+   "section_end": 5195
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2187,
+   "doc_offset": 5195,
+   "heading_end": 5211,
+   "bbox": [
+    166.9,
+    465.3,
+    291.7,
+    479.7
+   ],
+   "section_end": 5496
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2488,
+   "doc_offset": 5496,
+   "heading_end": 5506,
+   "bbox": [
+    166.9,
+    569.5,
+    237.6,
+    583.8
+   ],
+   "section_end": 8324
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3006,
+   "text": "Abmarl: Connecting Agent-Based Simulations with\nMulti-Agent Reinforcement Learning\n\nEdward Rusu1 and Ruben Glatt1\n\n1 Lawrence Livermore National Laboratory\n\nSummary\n\nAbmarl is a package for developing Agent-Based Simulations and training them with Multi-\nAgent Reinforcement Learning (MARL). We provide an intuitive command line interface for\nengaging with the full workflow of MARL experimentation: training, visualizing, and analyzing agent behavior. We define an Agent-Based Simulation Interface and Simulation Manager,\nwhich control which agents interact with the simulation at each step. We support integration\nwith popular reinforcement learning simulation interfaces, including gym.Env (Brockman et\nal., 2016) and MultiAgentEnv (Liang et al., 2018). We leverage RLlib’s framework for reinforcement learning and extend it to more easily support custom simulations, algorithms, and\npolicies. We enable researchers to rapidly prototype MARL experiments and simulation design\nand lower the barrier for pre-existing projects to prototype Reinforcement Learning (RL) as a\npotential solution.\n\nStatement of need\n\nIn 2016, Brockman et al. (2016) published OpenAI Gym, an interface for single-agent simulations. This interface quickly became one of the most popular connections between simulation\nand training in RL experimentation. It has been used by many simulation benchmarks for\nsingle-agent reinforcement learning, including the Arcade Learning Environment (Bellemare\net al., 2013). Since then the field of Deep Reinforcement Learning (DRL) has exploded in\nboth algorithm development and simulation design, and over the past few years researchers\nhave been extending their interest to Multi-Agent Reinforcement Learning (MARL). Surprisingly complex and hierarchical behavior emerges in the interaction among multiple agents,\nespecially when those agents differ in their objectives (Bowen Baker, 2020).\nTo train agents with Multi-Agent Reinforcement Learning, one needs two components: simulation and algorithm (also commonly referred to as environment and agent). Much effort has\nbeen given to the development of MARL algorithms, which has brought us exciting breakthroughs and enhancements in the field of artificial intelligence. Our aim, however, focuses\non the simulation component of MARL.\nSeveral projects have attempted to define a standard set of benchmark scenarios for Multi-\nAgent problems. In their groundbreaking work, Lowe et al. (2020) introduced MADDPG, a\n“centralized training, decentralized execution” multi-agent algorithm. Along with their algorithmic development, they created Multi-Particle Environment (MPE) (now managed as a part\nof PettingZoo) as a benchmark suite that includes continuous movement and communication\nfeatures. Zheng et al. (2018) produced scalable grid-based simulations and demonstrated\nemergent behavior in multi-team games on the order of millions of agents. Samvelyan et\nal. (2019) and Perez-Liebana et al. (2019) brought RL research closer to home, giving",
+   "margin_text": "DOI: 10.21105/joss.03424\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Vincent Knight\nReviewers:\n• @seba-1511\n• @abhiramm7\n\nSubmitted: 10 June 2021\nPublished: 23 August 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3008,
+   "char_end": 6377,
+   "text": "researchers access to dozens of multi-agent scenarios in the popular games StarCraft and\nMinecraft, respectively. Suarez et al. (2019) also targeted video games by supporting MARL\nin MMORPG-styled simulations with persistent, open-ended tasks among multiple agents.\nZhou et al. (2020) brought us realistic traffic simulation scenarios to lead society towards\nautonomous driving.\nEach of these efforts and more are great milestones in RL simulation. Naturally, each of\nthem couples the simulation interface with the underlying simulation. Terry et al. (2020)\nhave attempted to unify some of the more popular simulations under a single interface, giving\nresearchers easier access to these simulations. While this is a step towards a standard multiagent interface, most simulation efforts are tied to a specific set of already-built simulations\nwith limited flexibility.\nAbmarl defines an interface for multi-agent simulations that is versatile, extendible, and intuitive. Rather than adapting gym’s interface for a targeted multi-agent simulation, we have\nbuilt an interface from scratch that allows for the greatest flexibility while connecting to one\nof the most advanced, general-purpose, and open-source libraries: RLlib (Liang et al., 2018).\nOur interface manages the loop between agents and the trainer, enabling the researcher to\nfocus on simulation design and algorithmic development without worrying about the data\nexchange.\nWe developed and tuned Abmarl’s intuitive command-line interface through practical experience while working on (Dawson et al., 2021). Our interface gives researchers a running-start in\nMARL experimentation. We handle all the workflow elements needed to setup, run, and reproduce MARL experiments, providing direct access to train, visualize, and analyze experiments.\nWe streamline the savvy-practitioner’s experience and lower the barrier for new researchers\nto join the field. The analysis module sets Abmarl apart from others as it provides a simple\ncommand line interface to add analytics to trained policies, allowing researchers to generate\nadditional statistics and visualizations of agent and simulation metrics after the policy has\nbeen trained.\n\nAcknowledgements\n\nThis work was performed under the auspices of the U.S. Department of Energy by Lawrence\nLivermore National Laboratory under contract DE-AC52-07NA27344. Lawrence Livermore\nNational Security, LLC through the support of LDRD 20-SI-005, 20-COMP-015, and 21-\nCOMP-017. LLNL-CODE-815883.\n\nReferences\n\nBellemare, M. G., Naddaf, Y., Veness, J., & Bowling, M. (2013). The Arcade Learning\nEnvironment: An evaluation platform for general agents. Journal of Artificial Intelligence\nResearch, 47, 253-279. https://doi.org/10.1613/jair.3912\nBowen Baker, T. M., Ingmar Kanitscheider. (2020). Emergent tool use from multi-agent\nautocurricula. https://openreview.net/pdf?id=SkxpxJBKwS\nBrockman, G., Cheung, V., Pettersson, L., Schneider, J., Schulman, J., Tang, J., & Zaremba,\nW. (2016). OpenAI Gym. https://arxiv.org/abs/1606.01540\nDawson, W., Glatt, R., Rusu, E., Soper, B., & Goldhahn, R. (2021). Hybrid information-driven\nmulti-agent reinforcement learning. https://arxiv.org/abs/2102.01004\nLiang, E., Liaw, R., Nishihara, R., Moritz, P., Fox, R., Goldberg, K., Gonzalez, J., Jordan, M.,\n& Stoica, I. (2018). RLlib: Abstractions for distributed reinforcement learning. In J. Dy",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6379,
+   "char_end": 8324,
+   "text": "& A. Krause (Eds.), Proceedings of the 35th international conference on machine learning\n(Vol. 80, pp. 3053-3062). PMLR. http://proceedings.mlr.press/v80/liang18b.html\nLowe, R., Wu, Y., Tamar, A., Harb, J., Abbeel, P., & Mordatch, I. (2020). Multi-agent\nactor-critic for mixed cooperative-competitve environments.\nhttps://papers.nips.cc/\npaper/2017/file/68a9750337a418a86fe06c1991a1d64c-Paper.pdf\nPerez-Liebana, D., Hofmann, K., Mohanty, S. P., & Kuno, N. (2019). The multi-agent\nreinforcement learning in MalmO competition. https://arxiv.org/pdf/1901.08129.pdf\nSamvelyan, M., Rashid, T., Witt, C. S. de, Farquhar, G., Nardelli, N., Rudner, T. G. J.,\nHung, C.-M., Torr, P. H. S., Foerster, J., & Whiteson, S. (2019). The StarCraft Multi-\nAgent Challenge. Computing Research Repository, abs/1902.04043. https://arxiv.org/\nabs/1902.04043\nSuarez, J., Du, Y., Isola, P., & Mordatch, I. (2019). Neural MMO: A massively multiplayer game environment for intelligent agents.\nhttps://openreview.net/forum?id=\nS1gWz2CcKX\nTerry, J. K., Black, B., Jayakumar, M., Hari, A., Santos, L., Dieffendahl, C., Williams, N.\nL., Lokesh, Y., Sullivan, R., Horsch, C., & Ravi, P. (2020). PettingZoo: Gym for multiagent reinforcement learning. arXiv Preprint arXiv:2009.14471. https://arxiv.org/pdf/\n2009.14471.pdf\nZheng, L., Yang, J., Cai, H., Zhou, M., Zhang, W., Wang, J., & Yu, Y. (2018). MAgent: A\nmany-agent reinforcement learning platform for artificial collective intelligence. Proceedings of the AAAI Conference on Artificial Intelligence, 32(1). https://ojs.aaai.org/index.\nphp/AAAI/article/view/11371\nZhou, M., Luo, J., Villella, J., Yang, Y., Rusu, D., Miao, J., Zhang, W., Alban, M., Fadakar,\nI., Chen, Z., Huang, A. C., Wen, Y., Hassanzadeh, K., Graves, D., Chen, D., Zhu, Z.,\nNguyen, N., Elsayed, M., Shao, K., … Wang, J. (2020). SMARTS: Scalable multi-agent\nreinforcement learning training school for autonomous driving. https://arxiv.org/abs/\n2010.09776",
+   "margin_text": ""
+  }
+ ]
+}

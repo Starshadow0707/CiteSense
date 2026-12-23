@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P579",
+ "doi": "10.21105/joss.05664",
+ "title": "dcTensor: An R package for discrete matrix/tensor decomposition",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.05664.pdf",
+ "pdf_sha256": "ee21faf77ab444fec91dd27dbfbf201dd586ee5f55e76fdec2494f779e2a785c",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 283,
+   "doc_offset": 283,
+   "heading_end": 290,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 2745
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2745,
+   "doc_offset": 2745,
+   "heading_end": 2762,
+   "bbox": [
+    166.9,
+    648.0,
+    279.9,
+    661.9
+   ],
+   "section_end": 3959
+  },
+  {
+   "heading": "Example",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 754,
+   "doc_offset": 3959,
+   "heading_end": 3966,
+   "bbox": [
+    166.9,
+    287.8,
+    217.9,
+    301.7
+   ],
+   "section_end": 5667
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 950,
+   "doc_offset": 5667,
+   "heading_end": 5677,
+   "bbox": [
+    166.9,
+    597.8,
+    231.8,
+    611.7
+   ],
+   "section_end": 7819
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3203,
+   "text": "dcTensor: An R package for discrete matrix/tensor\ndecomposition\nKoki Tsuyuzaki 1,2\n\n1 Department of Artificial Intelligence Medicine, Graduate School of Medicine, Chiba University, Japan 2\nLaboratory for Bioinformatics Research, RIKEN Center for Biosystems Dynamics Research, Japan\n\nSummary\n\nMatrix factorization (MF) is a widely used approach to extract significant patterns in a data\nmatrix. MF is formalized as the approximation of a data matrix 𝑋 by the matrix product of\ntwo factor matrices 𝑈 and 𝑉. Because this formalization has a large number of degrees of\nfreedom, some constraints are imposed on the solution. Non-negative matrix factorization\n(NMF) imposing a non-negative solution for the factor matrices is a widely used algorithm to\ndecompose non-negative matrix data matrix. Due to the interpretability of its non-negativity\nand the convenience of using decomposition results as clustering, there are many applications\nof NMF in image processing, audio processing, and bioinformatics (Cichocki et al., 2009).\nA discrete version of NMF can also be considered by imposing a binary solution (e.g., {0,1}) for\nthe factor matrices extracted from the data matrix and it is called binary matrix factorization\n(BMF) (Z. Zhang et al., 2007). BMF is recently featured in some data science domains such as\nmarket basket data, document-term data, Web click-stream data, DNA microarray expression\nprofiles, or protein-protein complex interaction networks.\nAlthough BMF is becoming more used, in the current data analysis, further extensions are\nrequired. For example, we may need a ternary solution (e.g., {0,1,2}) instead of a binary\none. Here, I call it ternary matrix factorization (TMF). TMF would contribute to the\nextraction of ordered patterns, such as stages of disease severity. It is also possible to apply the\ndiscretization to only one of the two factor matrices (𝑈 or 𝑉) and here I call it semi-binary matrix\nfactorization (SBMF) (Ma et al., 2021) or semi-ternary matrix factorization (STMF). This\nextension contributes to the extraction of discrete patterns in continuous-valued matrix data.\nFinally, there is a growing demand to extend MF to the simultaneous factorization of multiple\nmatrices or tensors (high-dimensional arrays) (Cichocki et al., 2009). Such heterogeneous data\nsets are obtained when multiple measurements with a common data structure are performed\nunder different experimental conditions. Therefore, it is very convenient if discretization is\navailable to such heterogeneous data structures. To meet these requirements, I originally\ndeveloped dcTensor, which is an R/CRAN package to perform some discrete matrix/tensor\ndecomposition algorithms (https://cran.r-project.org/web/packages/dcTensor/index.html).\n\nStatement of need\nThere are some tools to perform BMF such as Nimfa, libmf, recosystem, and Origami.jl but\nthere is no implementation to perform TMF, SBMF, STMF, or extensions of MF to multiple\nmatrices or tensor. For this reason, I originally implemented such discrete matrix/tensor\ndecomposition algorithms in R language, which is one of the popular open-source programming\nlanguages.\ndcTensor provides the matrix/tensor decomposition functions as follows:",
+   "margin_text": "DOI: 10.21105/joss.05664\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Patrick Diehl\nReviewers:\n• @dekuenstle\n• @CeciliaCoelho\n\nSubmitted: 27 June 2023\nPublished: 25 August 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3205,
+   "char_end": 4715,
+   "text": "• MF against a matrix data\n- dNMF: Discretized Non-negative Matrix Factorization (Cichocki et al., 2009; Lee &\nSeung, 1999)\n- dSVD: Discretized Singular Value Decomposition (Tsuyuzaki et al., 2020)\n• MF against multiple matrices data\n- dsiNMF: Discretized Simultaneous Non-negative Matrix Factorization (Badea, 2008;\nCichocki et al., 2009; Yilmaz, 2010; C.-C. Zhang S. Liu et al., 2012)\n- djNMF: Discretized Joint Non-negative Matrix Factorization (Cichocki et al., 2009;\nYang & Michailidis, 2016)\n- dPLS: Discretized Partial Least Squares (Arora, 2012)\n• Tensor Decomposition\n- dNTF: Discretized Non-negative CP Decomposition (Cichocki et al., 2007, 2009)\n- dNTD: Discretized Non-negative Tucker Decomposition (Cichocki et al., 2009; Kim\n& Choi, 2007)\n\nExample\nFor the demonstration, here I show that SBMF can be easily performed on any machine where\nR is pre-installed by using the following commands in R:\n# Install package required (one per computer)\ninstall.packages(\"dcTensor\")\n\n# Load required package (once per R instance)\nlibrary(\"dcTensor\")\nlibrary(\"nnTensor\")\nlibrary(\"fields\")\n\n# Load Toy data\ndata <- toyModel(\"NMF\")\n\n# Perform SBMF\nset.seed(1234)\nout <- dNMF(data, Bin_U=1E+6, J=5)\n\n# Reconstruction of the data matrix\nrec.data <- out$U %*% t(out$V)\n\n# Visualization\nlayout(rbind(1:2, 3:4))\nimage.plot(data, main=\"Original Data\", legend.mar=8, zlim=c(0, max(data)))\nimage.plot(rec.data, main=\"Reconstructed Data\", legend.mar=8, zlim=c(0,max(data)))\nhist(out$U, breaks=100)\nhist(out$V, breaks=100)",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4717,
+   "char_end": 6399,
+   "text": "Figure 1: Semi-binary Matrix Factorization (SBMF).\n\nIn the top left of Figure 1, we can see that the demo data has five significant patterns as\nblocks. In the top right of Figure 1, we can see that the reconstructed data, which is the\nmatrix product of the factor matrices 𝑈 and 𝑉, also has the same patterns and this means the\noptimization of SBMF is properly converged. In the bottom left of Figure 1, we can see that\n𝑈 is binary ({0,1}), but 𝑉 is not (the bottom right of Figure 1), which means the solution\nis semi-binary. This solution is imposed by setting a large value against Bin_U argument in\ndNMF function, which is the binary regularization parameter for 𝑈. dNMF also has Bin_V\nargument, which is the binary regularization parameter for 𝑉. Setting large values against\nBin_U and Bin_V, BMF can also be obtained. Likewise, the ternary solutions (TMF and\nSTMF) can be obtained by ternary regularization parameters such as Ter_U and Ter_V.\n\nReferences\n\nArora, R. (2012). Stochastic optimization for PCA and PLS. 2012 50th Annual Allerton\nConference on Communication, Control, and Computing (Allerton), 861-868.\nBadea, L. (2008). Extracting gene expression profiles common to colon and pancreatic\nadenocarcinoma using simultaneous nonnegative matrix factorization. Pacific Symposium\non Biocomputing, 279-290. https://doi.org/10.1142/9789812776136_0027\nCichocki, A., Zdunek, R., Choi, S., Plemmons, R., & Amari, S. (2007). Non-negative\ntensor factorization using alpha and beta divergence. ICASSP ’07, III-1393-III-1396.\nhttps://doi.org/10.1109/icassp.2007.367106\nCichocki, A., Zdunek, R., Phan, A. H., & Amari, S. (2009). Nonnegative matrix and tensor\nfactorizations. Wiley.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6401,
+   "char_end": 7819,
+   "text": "Kim, Y.-D., & Choi, S. (2007). Nonnegative tucker decomposition. IEEE CVPR, 1-8.\nhttps://doi.org/10.1109/cvpr.2007.383405\nLee, D., & Seung, H. (1999). Learning the parts of objects by non-negative matrix factorization.\nNature, 401, 788-791. https://doi.org/10.1038/44565\nMa, X., Gao, J., Liu, X., Zhang, T., & Tang, Y. (2021). Probabilistic non-negative matrix\nfactorization with binary components. MDPI Mathematics, 1189. https://doi.org/10.\n3390/math9111189\nTsuyuzaki, K., Sato, H., Sato, K., & Nikaido, I. (2020). Benchmarking principal component\nanalysis for large-scale single-cell RNA-sequencing. BMC Genome Biology, 21(1), 9.\nhttps://doi.org/10.1186/s13059-019-1900-3\nYang, Z., & Michailidis, G. (2016). A non-negative matrix factorization method for detecting\nmodules in heterogeneous omics multi-modal data. Bioinformatics, 32(1), 1-8. https:\n//doi.org/10.1093/bioinformatics/btv544\nYilmaz, Y. K. (2010). Probabilistic latent tensor factorization. IVA/ICA 2010, 346-353.\nhttps://doi.org/10.1007/978-3-642-15995-4_43\nZhang, C.-C., S. Liu, Li, W., Shen, H., Laird, P. W., & Zhou, X. J. (2012). Discovery of\nmulti-dimensional modules by integrative analysis of cancer genomic data. Nucleic Acids\nResearch, 40(19), 9379-9391. https://doi.org/10.1093/nar/gks725\nZhang, Z., Li, T., Ding, C., & Zhang, X. (2007). Binary matrix factorization with applications.\nICDM 2007, 391-400. https://doi.org/10.1109/icdm.2007.99",
+   "margin_text": ""
+  }
+ ]
+}

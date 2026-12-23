@@ -1,0 +1,81 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P244",
+ "doi": "10.21105/joss.00107",
+ "title": "ReproZip: The Reproducibility Packer",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.00107.pdf",
+ "pdf_sha256": "30c947919f0d0e32a97798c55a9d00b66dafa21d5f9cdd24d4c73335204cf66c",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 260,
+   "doc_offset": 260,
+   "heading_end": 267,
+   "bbox": [
+    166.9,
+    251.2,
+    228.2,
+    265.6
+   ],
+   "section_end": 3008
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 29,
+   "doc_offset": 3008,
+   "heading_end": 3018,
+   "bbox": [
+    166.9,
+    357.9,
+    237.5,
+    372.3
+   ],
+   "section_end": 3977
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2921,
+   "text": "ReproZip: The Reproducibility Packer\nRémi Rampin1, Fernando Chirigati1, Dennis Shasha2, Juliana Freire1,\nand Vicky Steeves3\n\n1 NYU Tandon School of Engineering 2 Courant Institute of Mathematical Sciences 3 NYU Division\nof Libraries & Center for Data Science\n\nSummary\n\nReproZip (Rampin et al. 2014) is a tool aimed at simplifying the process of creating\nreproducible experiments. After finishing an experiment, writing a website, constructing\na database, or creating an interactive environment, users can run ReproZip to create\nreproducible packages, archival snapshots, and an easy way for reviewers to validate their\nwork.\nReproZip was created to combat the problem of “dependency hell” - the pit of software\nlibraries, inputs, configuration parameters, etc. that comprise everything necessary to\nrun and rerun applications and computational experiments. For researchers to even begin to think about sharing their work reliably and reproducibly, they have to create a\ncompendium of all the steps and dependencies. Doing this manually is not only a huge\npain, but also ridiculously difficult and prone to human error, especially if the researcher\ndidn’t plan to do this at the beginning.\nReproZip has two steps:\n1. The packing step happens in the original environment (currently, only Linux), and\ngenerates a compendium of the experiment. ReproZip tracks operating system calls\nwhile a project is executing, and creates a package (a .rpz file) that contains all the\nbinaries, files, dependencies, and all other necessary information and components\nfor reproduction. These .rpz files are much smaller than a virtual machine, and\nquite easy to share.\n2. The unpacking step reproduces the experiment from the .rpz file. ReproUnzip offers\ndifferent unpacking methods, from simply decompressing the files in a directory to\nstarting a full virtual machine, and they can be used interchangeably from the\nsame packed experiment. It is also possible to automatically replace input files and\ncommand-line arguments. Reviewers can unpack .rpz files on Linux, Windows,\nand Mac OS X, since ReproUnzip can unpack the experiment in a virtual machine\n(Vagrant or Docker). This step also has a graphical user interface option for users\nunfamiliar with the command line.\nWe have extensive documentation (Rémi Rampin, n.d.), a website visually explaining\nReproZip (V. S. Fernando Chirigati Rémi Rampin 2016), and available examples (Vicky\nSteeves 2016) with explicit instructions on how to reproduce a subset of use cases. This\nrepository of examples provides documentation, .rpz files, and also a Vagrantfile that\nautomatically configures a machine with six of the eleven case studies in the examples\nrepository. Users can also watch a demo video (V. S. Fernando Chirigati 2015) to better\nunderstand the execution of ReproZip. The most recent paper (Chirigati et al. 2016) on\nReproZip was published this year in the proceedings of SIGMOD.",
+   "margin_text": "DOI: 10.21105/joss.00107\nSoftware\n• Review\n• Repository\n• Archive\n\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2923,
+   "char_end": 2977,
+   "text": "Figure 1: ReproZip Commands\n\nFigure 2: Step 1. Packing",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2979,
+   "char_end": 3977,
+   "text": "Figure 3: Step 2. Unpacking\n\nReferences\n\nChirigati, Fernando, Rémi Rampin, Dennis Shasha, and Juliana Freire. 2016. “ReproZip:\nComputational Reproducibility with Ease.” In Proceedings of the 2016 International\nConference on Management of Data, 2085-8. SIGMOD ’16. New York, NY, USA: ACM.\ndoi:10.1145/2882903.2899401.\nFernando Chirigati, Vicky Steeves. 2015. “Packing and Unpacking Experiments with\nReprozip.” Youtube. https://www.youtube.com/watch?v=-zLPuwCHXo0.\nFernando Chirigati, Vicky Steeves, Rémi Rampin. 2016. “ReproZip Website.” https:\n//vida-nyu.github.io/reprozip/.\nRampin, Rémi, Fernando Chrigiati, Vicky Steeves, Dennis Shasha, and Juliana Freire.\n2014. “ReproZip: The Reproducibility Packer.” doi:https://doi.org/10.5281/zenodo.159604.\nRémi Rampin, Vicky Steeves, Fernando Chrigiati. n.d. “ReproZip Documentation.”\nhttps://reprozip.readthedocs.io/en/1.0.x/.\nVicky Steeves, Fernando Chirigati, Rémi Rampin. 2016. “ReproZip Examples Repository.”\ndoi:http://doi.org/10.17605/OSF.IO/JB2UV.",
+   "margin_text": ""
+  }
+ ]
+}

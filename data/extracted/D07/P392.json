@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P392",
+ "doi": "10.21105/joss.02864",
+ "title": "Parent-map: analysis of parental contributions to evolved or engineered protein or DNA sequences",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.02864.pdf",
+ "pdf_sha256": "57393d40166d01eef606628ef22f45386eef8ac0d4edb367f5e430c0e5def3b4",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 201,
+   "doc_offset": 201,
+   "heading_end": 208,
+   "bbox": [
+    166.9,
+    258.8,
+    228.2,
+    273.1
+   ],
+   "section_end": 1182
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1182,
+   "doc_offset": 1182,
+   "heading_end": 1199,
+   "bbox": [
+    166.9,
+    500.3,
+    289.7,
+    514.7
+   ],
+   "section_end": 3649
+  },
+  {
+   "heading": "Methods",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 684,
+   "doc_offset": 3649,
+   "heading_end": 3656,
+   "bbox": [
+    166.9,
+    220.2,
+    224.5,
+    234.6
+   ],
+   "section_end": 4398
+  },
+  {
+   "heading": "Implementation",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1433,
+   "doc_offset": 4398,
+   "heading_end": 4412,
+   "bbox": [
+    166.9,
+    384.5,
+    269.6,
+    398.9
+   ],
+   "section_end": 7855
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 897,
+   "doc_offset": 7855,
+   "heading_end": 7871,
+   "bbox": [
+    166.9,
+    262.1,
+    291.7,
+    276.4
+   ],
+   "section_end": 7972
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1014,
+   "doc_offset": 7972,
+   "heading_end": 7982,
+   "bbox": [
+    166.9,
+    342.3,
+    237.6,
+    356.7
+   ],
+   "section_end": 13101
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 159.0,
+   "char_start": 0,
+   "char_end": 2963,
+   "text": "Parent-map: analysis of parental contributions to evolved\nor engineered protein or DNA sequences\n\nDamien Marsic1\n\n1 Porton Biologics, 388 Xinping Street, Suzhou Industrial Park, Jiangsu 215021, China\n\nSummary\n\nParent-map analyzes protein or DNA sequences which are derived from one or multiple parent\nsequences, and shows parental contributions as well as differences from relevant parents. Originally developed to analyze capsid protein sequences obtained by directed evolution, parentmap can be used in any case where variant sequences are to be compared to parent sequences\nfrom which they are derived. Parent-map detects sequence shuffling as well as substitutions,\ninsertions and deletions, and displays results in user-friendly formats. Parent-map is an opensource, platform-independent Python 3 script, available as a Bioconda package as well as a\nWindows program.\nSource code: https://github.com/damienmarsic/Parent-map\nPython package: https://pypi.org/project/parent-map/\nBioconda recipe and package: http://bioconda.github.io/recipes/parent-map/README.html\nWindows installer: https://sourceforge.net/projects/parent-map/\nDocumentation: https://parent-map.readthedocs.io/\n\nStatement of need\n\nAdeno-associated virus (AAV) capsid directed evolution projects typically generate multiple\nenriched variant sequences after 2 to 5 rounds of selection starting from complex capsid\nlibraries. For libraries developed from a single parental serotype, through random peptide\ninsertion at a specific position or surface loop diversification in well-defined variable regions\nfor example, a single multiple alignment of all enriched variant sequences against the parent\nsequence conveniently shows how each variant differs from the parent. However, when more\nthan one parental sequence is involved, such as when different libraries are mixed together, or\nwhen a library design involves DNA shuffling from several parents, such alignments can quickly\nbecome illegible, particularly when the complete capsid gene is sequenced. In such cases, in\nthe absence of appropriate software tools, each variant needs to be separately aligned against\nall possible parents, a time-consuming and cumbersome process. An added difficulty in the\ncase of shuffled libraries is that, because of high sequence homology between parents, multiple\nregions will share sequence identities with more than one parent, complicating attempts at\ncomprehensively defining the variant sequences in terms of parental contributions. To date,\nSALANTO (Herrmann et al., 2019) seems to be the only relevant publicly available software.\nHowever, it only applies to shuffled libraries, and its user-friendliness is limited as it requires\nthe user to perform a multiple sequence alignment beforehand, and to further process the\ndata manually after analysis. The software described in this article, parent-map, provides a\nuser-friendly and comprehensive solution. It can be used with sequences derived from any",
+   "margin_text": "DOI: 10.21105/joss.02864\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Charlotte Soneson\nReviewers:\n• @xie186\n• @j-andrews7\n\nSubmitted: 18 November 2020\nPublished: 23 January 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2965,
+   "char_end": 6956,
+   "text": "type of library, or even with naturally-occurring mutants or rationally engineered variants. It\nis not limited to protein sequences. It only requires one file containing the variant sequences\nto be analyzed, and one file containing parental sequences, without any prior manipulation. It\ngenerates a set of five files covering most end-users’ needs, in directly usable formats. Finally,\nalthough it was developed to address a need in the field of AAV capsid directed evolution,\nparent-map can be used whenever protein or DNA sequences, whether originating from natural\nevolution, directed evolution or rational design, are to be compared with one or more possible\nparental sequences.\n\nMethods\n\nParent-map was written under Python 3.7 as both a command-line interface (CLI) and a\ngraphical user interface (GUI) application, by allowing parser modules argparse and Gooey to\ncoexist within a single file (the GUI will start if no argument is present, while any argument\nwill cause parent-map to start in CLI mode). A parent-map Python package was created and\nuploaded to the Python Package Index (PyPI) according to packaging instructions. A parentmap Bioconda (Grüning et al., 2018) recipe based on the PyPI package was written and\nsubmitted according to instructions. A stand-alone Windows executable and its installation\nprogram were created using respectively PyInstaller and Inno Setup. The documentation was\nwritten using Sphinx.\n\nImplementation\n\nParent-map is a platform-independent Python script that generates a set of five output files\nfrom two input files. Input file names and options can be entered as arguments at launch time,\nresulting in parent-map running in CLI mode, or within the GUI, which starts if parent-map\nis launched without arguments. This flexibility allows parent-map to be deployed in a variety\nof settings, as a simple desktop application or even as a bioinformatics pipeline component.\nThe first input file contains the variant sequences, typically the most frequent or the most\nenriched sequences obtained at the completion of a directed evolution experiment. The other\ninput file is a set of potential parental sequences to the variant sequences. The most useful\nfiles generated by parent-map, particularly in the case of variants derived from DNA shuffling,\nare parental contribution maps (file names ending in -par.txt and -par.html, the latter being\na colorized version of the former). Instead of all possible combinations, the simplest map\nthat can accurately describe the variant is shown, using as few parents and as few fragments\nas possible. Other output files include a statistics file summarizing the variant sequences\nmain features, a sequence definition file comprehensively defining each variant in terms of its\nparents, and an alignment file showing how variants differ from their common parent.\nParent-map can be tested using the provided variant and parent sample files, based on available\nliterature describing evolved and rationally designed AAV capsid variants. Variants AAV-DJ\n(Grimm et al., 2008), AAV2.5T (Excoffon et al., 2009), NP84 (Paulk et al., 2018) and\nOLIG001 (Powell et al., 2016) are derived from shuffled DNA libraries. Variants AAV-F\n(Hanlon et al., 2019), AAV-PHP.B (Deverman et al., 2016), 7m8 (Dalkara et al., 2013)\nand rAAV2-retro (Tervo et al., 2016) are derived from peptide insertion libraries. Variants\nSCH2, SCH9 (Ojala et al., 2018), LI-A and LI-C (Marsic et al., 2014) are derived from more\ncomplex rationally designed libraries. Variants AAV2i8 (Asokan et al., 2010) and AAV2-sept-\nY-F (Petrs-Silva et al., 2011) were rationally designed. Using default settings, parent-map\ncorrectly identifies single parental contributions from AAV9 for variants AAV-F and AAV-\nPHP.B, single parental contributions from AAV2 for variants 7m8, rAAV2-retro, LI-A, LI-C,\nAAV2-sept-Y-F, and multiple parental contributions from AAV2, AAV8 and AAV9 for AAV-\nDJ, from AAV2 and AAV5 for AAV2.5T, from AAV2, AAV3B and AAV6 for NP84, from",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6958,
+   "char_end": 10231,
+   "text": "AAV2, AAV6, AAV8 and AAV9 for OLIG001, SCH2 and SCH9, and from AAV2 and AAV8\nfor AAV2i8. Parent-map also correctly detects peptide insertions FVVGQSY for AAV-F and\nTLAVPFK for AAV-PHP.B, both at position 588, and peptide insertions LALGETTRPA for\n7m8 and LADQDYTKTA for rAAV2-retro, both at position 587. Finally, parent-map correctly\nidentifies substitutions A to T at position 457 for AAV-DJ and at position 582 for AAV2.5T,\nsubstitutions K to E at 532 and R to G at 585 for NP84, E to K substitution at 532 and\nunmatched H at 726 for OLIG001, substitutions I to T at 240 and V to I at 718 for 7m8,\nsubstitutions N to D at 382 and V to I at 718 for rAAV2-retro, the 14 and 4 substitutions for\nLI-A and LI-C respectively, as well as the 7 Y to F substitutions at 252, 272, 444, 500, 700,\n704 and 730 for AAV2-sept-Y-F.\nA comprehensive description of parent-map is provided in the documentation.\n\nAcknowledgements\n\nWe thank Yan Chen and Oleksandr Kondratov for testing parent-map and providing valuable\nfeedback.\n\nReferences\n\nAsokan, A., Conway, J. C., Phillips, J. L., Li, C., Hegge, J., Sinnott, R., Yadav, S., DiPrimio,\nN., Nam, H.-J., Agbandje-McKenna, M., McPhee, S., Wolff, J., & Samulski, R. J. (2010).\nReengineering a receptor footprint of adeno-associated virus enables selective and systemic\ngene transfer to muscle. Nature Biotechnology, 28(1), 79-82. https://doi.org/10.1038/\nnbt.1599\nDalkara, D., Byrne, L. C., Klimczak, R. R., Visel, M., Yin, L., Merigan, W. H., Flannery, J. G.,\n& Schaffer, D. V. (2013). In Vivo-Directed Evolution of a New Adeno-Associated Virus\nfor Therapeutic Outer Retinal Gene Delivery from the Vitreous. Science Translational\nMedicine, 5(189), 189ra76-189ra76. https://doi.org/10.1126/scitranslmed.3005708\nDeverman, B. E., Pravdo, P. L., Simpson, B. P., Kumar, S. R., Chan, K. Y., Banerjee, A.,\nWu, W.-L., Yang, B., Huber, N., Pasca, S. P., & Gradinaru, V. (2016). Cre-dependent\nselection yields AAV variants for widespread gene transfer to the adult brain. Nature\nBiotechnology, 34(2), 204-209. https://doi.org/10.1038/nbt.3440\nExcoffon, K. J. D. A., Koerber, J. T., Dickey, D. D., Murtha, M., Keshavjee, S., Kaspar, B. K.,\nZabner, J., & Schaffer, D. V. (2009). Directed evolution of adeno-associated virus to an\ninfectious respiratory virus. Proceedings of the National Academy of Sciences of the United\nStates of America, 106(10), 3865-3870. https://doi.org/10.1073/pnas.0813365106\nGrimm, D., Lee, J. S., Wang, L., Desai, T., Akache, B., Storm, T. A., & Kay, M. A.\n(2008). In Vitro and In Vivo Gene Therapy Vector Evolution via Multispecies Interbreeding\nand Retargeting of Adeno-Associated Viruses. Journal of Virology, 82(12), 5887-5911.\nhttps://doi.org/10.1128/JVI.00254-08\nGrüning, B., Dale, R., Sjödin, A., Chapman, B. A., Rowe, J., Tomkins-Tinch, C. H., Valieris,\nR., Köster, J., & Bioconda Team. (2018). Bioconda: Sustainable and comprehensive\nsoftware distribution for the life sciences. Nature Methods, 15(7), 475-476. https://doi.\norg/10.1038/s41592-018-0046-7\nHanlon, K. S., Meltzer, J. C., Buzhdygan, T., Cheng, M. J., Sena-Esteves, M., Bennett, R.\nE., Sullivan, T. P., Razmpour, R., Gong, Y., Ng, C., Nammour, J., Maiz, D., Dujardin,\nS., Ramirez, S. H., Hudry, E., & Maguire, C. A. (2019). Selection of an Efficient AAV",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10233,
+   "char_end": 13101,
+   "text": "Vector for Robust CNS Transgene Expression. Molecular Therapy. Methods & Clinical\nDevelopment, 15, 320-332. https://doi.org/10.1016/j.omtm.2019.10.007\nHerrmann, A.-K., Bender, C., Kienle, E., Grosse, S., El Andari, J., Botta, J., Schürmann,\nN., Wiedtke, E., Niopek, D., & Grimm, D. (2019). A Robust and All-Inclusive Pipeline\nfor Shuffling of Adeno-Associated Viruses. ACS Synthetic Biology, 8(1), 194-206. https:\n//doi.org/10.1021/acssynbio.8b00373\nMarsic, D., Govindasamy, L., Currlin, S., Markusic, D. M., Tseng, Y.-S., Herzog, R. W.,\nAgbandje-McKenna, M., & Zolotukhin, S. (2014). Vector design Tour de Force: Integrating combinatorial and rational approaches to derive novel adeno-associated virus variants.\nMolecular Therapy: The Journal of the American Society of Gene Therapy, 22(11), 1900-\n1909. https://doi.org/10.1038/mt.2014.139\nOjala, D. S., Sun, S., Santiago-Ortiz, J. L., Shapiro, M. G., Romero, P. A., & Schaffer,\nD. V. (2018). In Vivo Selection of a Computationally Designed SCHEMA AAV Library\nYields a Novel Variant for Infection of Adult Neural Stem Cells in the SVZ. Molecular\nTherapy: The Journal of the American Society of Gene Therapy, 26(1), 304-319. https:\n//doi.org/10.1016/j.ymthe.2017.09.006\nPaulk, N. K., Pekrun, K., Zhu, E., Nygaard, S., Li, B., Xu, J., Chu, K., Leborgne, C., Dane,\nA. P., Haft, A., Zhang, Y., Zhang, F., Morton, C., Valentine, M. B., Davidoff, A. M.,\nNathwani, A. C., Mingozzi, F., Grompe, M., Alexander, I. E., … Kay, M. A. (2018).\nBioengineered AAV Capsids with Combined High Human Liver Transduction In Vivo and\nUnique Humoral Seroreactivity. Molecular Therapy: The Journal of the American Society\nof Gene Therapy, 26(1), 289-303. https://doi.org/10.1016/j.ymthe.2017.09.021\nPetrs-Silva, H., Dinculescu, A., Li, Q., Deng, W.-T., Pang, J.-J., Min, S.-H., Chiodo, V.,\nNeeley, A. W., Govindasamy, L., Bennett, A., Agbandje-McKenna, M., Zhong, L., Li, B.,\nJayandharan, G. R., Srivastava, A., Lewin, A. S., & Hauswirth, W. W. (2011). Novel\nproperties of tyrosine-mutant AAV2 vectors in the mouse retina. Molecular Therapy: The\nJournal of the American Society of Gene Therapy, 19(2), 293-301. https://doi.org/10.\n1038/mt.2010.234\nPowell, S. K., Khan, N., Parker, C. L., Samulski, R. J., Matsushima, G., Gray, S. J., &\nMcCown, T. J. (2016). Characterization of a novel adeno-associated viral vector with\npreferential oligodendrocyte tropism. Gene Therapy, 23(11), 807-814. https://doi.org/\n10.1038/gt.2016.62\nTervo, D. G. R., Hwang, B.-Y., Viswanathan, S., Gaj, T., Lavzin, M., Ritola, K. D., Lindo, S.,\nMichael, S., Kuleshova, E., Ojala, D., Huang, C.-C., Gerfen, C. R., Schiller, J., Dudman, J.\nT., Hantman, A. W., Looger, L. L., Schaffer, D. V., & Karpova, A. Y. (2016). A Designer\nAAV Variant Permits Efficient Retrograde Access to Projection Neurons. Neuron, 92(2),\n372-382. https://doi.org/10.1016/j.neuron.2016.09.021",
+   "margin_text": ""
+  }
+ ]
+}

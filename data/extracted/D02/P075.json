@@ -1,0 +1,70 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P075",
+ "doi": "10.21105/joss.00633",
+ "title": "ijtiff: An R package providing TIFF I/O for ImageJ users",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.00633.pdf",
+ "pdf_sha256": "14134f17447766ef26d921a73c85e81d9370e781b80a5d8c306d86bcd4203cce",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 211,
+   "doc_offset": 211,
+   "heading_end": 218,
+   "bbox": [
+    166.9,
+    259.2,
+    228.2,
+    273.6
+   ],
+   "section_end": 1397
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1397,
+   "doc_offset": 1397,
+   "heading_end": 1407,
+   "bbox": [
+    166.9,
+    503.2,
+    237.5,
+    517.5
+   ],
+   "section_end": 4477
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2354,
+   "text": "ijtiff: An R package providing TIFF I/O for ImageJ\nusers\nRory Nolan1 and Sergi Padilla-Parra1, 2\n\n1 Wellcome Centre Human Genetics, University of Oxford 2 Department of Structural Biology,\nUniversity of Oxford\n\nSummary\n\nImageJ (Schindelin et al. 2015) is the image viewing and processing GUI of choice for\nmany in the fields of biology and microscopy. It is free and open-source. ijtiff is an R\npackage which can correctly import TIFF files that were saved from ImageJ and write\nTIFF files than can be correctly read by ImageJ. Due to the sometimes strange way that\nImageJ writes TIFF files, the original R tiff package (Urbanek 2013) may not correctly\nrecognise their channel structure. ijtiff also goes beyond tiff in facilitating the writing\nof floating point (real-numbered) TIFF files from R.\nijtiff reads TIFF pixel values in their native (usually integer) form, whereas tiff scales\npixel values to the range [0, 1] by default. Hence and for other reasons, ijtiff should\nbe viewed as a package with different capabilities and behaviours from the original tiff\npackage, and not as an extension thereof.\nTIFF files are not always enough: they have maximum allowed values and their 32-bit\nfloating point real-number representation can lack precision. For these extreme cases,\nijtiff also supports text image I/O. Text images have no such limitations and are\ncompletely compatible with ImageJ.\n\nReferences\n\nAllaire, JJ, Yihui Xie, Jonathan McPherson, Javier Luraschi, Kevin Ushey, Aron Atkins,\nHadley Wickham, Joe Cheng, and Winston Chang. 2017. Rmarkdown: Dynamic Documents for R. https://CRAN.R-project.org/package=rmarkdown.\nBache, Stefan Milton, and Hadley Wickham. 2014. Magrittr: A Forward-Pipe Operator\nfor R. https://CRAN.R-project.org/package=magrittr.\nDouglas Nychka, Reinhard Furrer, John Paige, and Stephan Sain. 2015. “Fields: Tools\nfor Spatial Data.” Boulder, CO, USA: University Corporation for Atmospheric Research.\nhttps://doi.org/10.5065/D6W957CT.\nEddelbuettel, Dirk, and Romain Francois. 2011. “Rcpp: Seamless R and C++ Integration.” Journal of Statistical Software 40 (1):1-18. https://doi.org/10.18637/jss.v040.i08.\nHenry, Lionel, and Hadley Wickham. 2017. Purrr: Functional Programming Tools. https:\n//CRAN.R-project.org/package=purrr.\nHester, Jim. 2017. Covr: Test Coverage for Packages. https://CRAN.R-project.org/\npackage=covr.",
+   "margin_text": "DOI: 10.21105/joss.00633\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 16 March 2018\nPublished: 16 March 2018\nLicence\nAuthors of papers retain copyright\nand release the work under a Creative Commons Attribution 4.0 International License (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2356,
+   "char_end": 4477,
+   "text": "Lang, Michel. 2017. “checkmate: Fast Argument Checks for Defensive R Programming.”\nThe R Journal 9 (1):437-45. https://journal.r-project.org/archive/2017/RJ-2017-028/\nindex.html.\nLinkert, M., C. T. Rueden, C. Allan, J. M. Burel, W. Moore, A. Patterson, B. Loranger,\net al. 2010. “Metadata matters: access to image data in the real world.” J. Cell Biol.\n189 (5):777-82.\nNolan, Rory, and Sergi Padilla-Parra. 2017a. “filesstrings: An R Package for File and\nString Manipulation.” The Journal of Open Source Software 2 (14). https://doi.org/10.\n21105/joss.00260.\n---. 2017b. “Exampletestr - an Easy Start to Unit Testing R Packages.” Wellcome Open Research 2 (June). F1000 Research, Ltd.:31. https://doi.org/10.12688/\nwellcomeopenres.11635.2.\nR Core Team. 2017. R: A Language and Environment for Statistical Computing. Vienna,\nAustria: R Foundation for Statistical Computing. https://www.R-project.org/.\nRouault, Even, Bob Friesenhahn, Frank Warmerdam, Andrey Kiselev, Joris Van Damme,\nand Lee Howard. 2017. LibTIFF - TIFF Library and Utilities. http://http://www.\nsimplesystems.org/libtiff.\nRStudio Team. 2016. RStudio: Integrated Development Environment for R. Boston, MA:\nRStudio, Inc. http://www.rstudio.com/.\nSchindelin, J., C. T. Rueden, M. C. Hiner, and K. W. Eliceiri. 2015. “The ImageJ\necosystem: An open platform for biomedical image analysis.” Mol. Reprod. Dev. 82\n(7-8):518-29.\nUrbanek, Simon. 2013. Tiff: Read and Write Tiff Images. https://CRAN.R-project.org/\npackage=tiff.\nWickham, Hadley. 2011. “Testthat: Get Started with Testing.” The R Journal 3:5-10.\nhttp://journal.r-project.org/archive/2011-1/RJournal_2011-1_Wickham.pdf.\n---. 2017. Stringr: Simple, Consistent Wrappers for Common String Operations.\nhttps://CRAN.R-project.org/package=stringr.\nWickham, Hadley, and Winston Chang. 2017. Devtools: Tools to Make Developing R\nPackages Easier. https://CRAN.R-project.org/package=devtools.\nWickham, Hadley, Jim Hester, and Romain Francois. 2017. Readr: Read Rectangular\nText Data. https://CRAN.R-project.org/package=readr.\nXie, Yihui. 2015. Dynamic Documents with R and Knitr. 2nd Edition. Chapman;\nHall/CRC.",
+   "margin_text": ""
+  }
+ ]
+}

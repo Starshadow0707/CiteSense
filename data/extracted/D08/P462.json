@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P462",
+ "doi": "10.21105/joss.04508",
+ "title": "HostPhot: global and local photometry of galaxies hosting supernovae or other transients",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.04508.pdf",
+ "pdf_sha256": "f0e222412d4be2a8b4cc8e8b506e58c73dc8e362754aa68201bb0b0895a76157",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 324,
+   "doc_offset": 324,
+   "heading_end": 331,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 1721
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1721,
+   "doc_offset": 1721,
+   "heading_end": 1738,
+   "bbox": [
+    166.9,
+    492.6,
+    279.9,
+    506.5
+   ],
+   "section_end": 5641
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2232,
+   "doc_offset": 5641,
+   "heading_end": 5657,
+   "bbox": [
+    166.9,
+    431.2,
+    281.3,
+    445.1
+   ],
+   "section_end": 6265
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2856,
+   "doc_offset": 6265,
+   "heading_end": 6275,
+   "bbox": [
+    166.9,
+    559.3,
+    231.8,
+    573.2
+   ],
+   "section_end": 14762
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3407,
+   "text": "HostPhot: global and local photometry of galaxies\nhosting supernovae or other transients\nTomás E. Müller-Bravo 1,2 and Lluís Galbany 1,2\n\n1 Institute of Space Sciences (ICE, CSIC), Campus UAB, Carrer de Can Magrans, s/n, E-08193\nBarcelona, Spain 2 Institut d’Estudis Espacials de Catalunya (IEEC), E-08034 Barcelona, Spain\n\nSummary\n\nType Ia supernovae (SNe Ia) have assumed a fundamental role as cosmological distance\nindicators since the discovery of the accelerating expansion rate of the universe (Perlmutter et\nal., 1999; Riess et al., 1998). Correlations between their optical peak luminosity, the decline\nrate of their light curves and their optical colours allow them to be standardised, reducing their\nobserved r.m.s scatter (e.g. Phillips, 1993; Tripp, 1998). Over a decade ago, the optical peak\nluminosity of SNe Ia was found to correlate with host galaxy stellar mass, further improving\ntheir standardisation (Kelly & others, 2010; Lampeitl et al., 2010; Sullivan et al., 2010). Since\nthen, host galaxy properties have been used in cosmological analyses of SNe Ia (Betoule et\nal., 2014; Brout et al., 2019; Scolnic et al., 2018) and tremendous effort has gone into findig\nthe property, such as star formation rate (Rigault et al., 2013), that fundamentally drives the\ncorrelation between SNe Ia and their host galaxies. Furthermore, it has been noted that the\nlocal environment in which the progenitors of SNe Ia evolve is much better at reducing the\nscatter in estimated distances than the global environment, i.e., the whole galaxy (Kelsey et\nal., 2021; Roman et al., 2018). Therefore, the study of the effect of environment on SNe Ia is\nan active field of research and key in future cosmological analyses.\n\nStatement of need\nHostPhot is an open-source Python package for measuring galaxy photmetry, both locally\nand globally. Galaxy photometry is fundamental as it is commmonly used to estimate the\ngalaxy parameters, such as stellar mass and star formation rate. However, the codes used\nto calculate photometry by different groups can vary and there is no dedicated package for\nthis. The API for HostPhot allows the user to extract public image cutouts of surveys, such as\nthe Panoramic Survey Telescope and Rapid Response System (Pan-STARRS) Data Release 1\n(PS1), Dark Energy Survey (DES) and Sloan Digital Sky Survey (SDSS). Different sets of\nfilters are available depending on the chosen survey: grizy for PS1, grizY for DES and ugriz\nfor SDSS. All photometry is corrected for Milky Way dust extinction. Furthermore, HostPhot\nalso works with private data obtained by the user and can even be easily modified to include\nother surveys.\nThe major novelty of HostPhot is dealing with low-redshift galaxies (z < 0.1) as obtaining\nphotometry of these is not as simple as those at higher redshift. Foreground stars can be in the\nline of sight of nearby galaxies, making the extraction of the photometry a complex procedure.\nIn addition, low-redshift galaxies have visible structures, while at high redshift they just look\nlike simple ellipses. HostPhot is able to detect sources in the images, cross-match them with\ncatalogs of stars (e.g., Gaia (Gaia Collaboration, 2016)) and remove them by applying a\nconvolution with a 2D Gaussian kernel. This process ensures that only stars (and in some cases\nother galaxies that are not of interest) are removed, keeping the structure of the galaxy intact.",
+   "margin_text": "DOI: 10.21105/joss.04508\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @Onoddil\n• @krachyon\n\nSubmitted: 31 May 2022\nPublished: 15 August 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3409,
+   "char_end": 7210,
+   "text": "HostPhot can calculate the photometry of an entire galaxy (global) or in a given circular\naperture (local) and it heavily relies on the Astropy (Astropy Collaboration et al., 2018, 2013)\nand Photutils (Bradley et al., 2021) packages for this. Local photometry can be calculated\nfor different circular apertures in physical units (e.g., 4 kpc) at the redshift of the given object.\nIn addition, as the physical size depends on the assumed cosmology, the cosmological model\ncan be changed by the user, suiting their needs. On the other hand, for the global photometry,\nthe user can choose between using a different aperture for each filter/image or a common\naperture for all the filters/images. For the latter, HostPhot coadds images in the desired filters,\nas selected by the user (e.g., riz), and estimates the common aperture parameters from the\ncoadd image. The aperture used for the global photometry can also be optimised, by increasing\nthe size until the change in flux is negligible, encompassing the entire galaxy. In a few cases,\nnearby galaxies can have very complex structures. HostPhot offers the option of interactively\nsetting the aperture via an intuitive GUI. This option also allows the user to test how the\nchange in aperture shape can affect the calculated photometry.\nHostPhot is user-friendly and well documented1, which allows the community to easily contribute\nto this package. HostPhot is already being used by different groups, such as HostFlows2 and\nDES, and will allow the supernova community to find exciting new scientific discoveries with\nfuture cosmological analyses. Finally, although HostPhot is mainly aimed at supernova science,\nit can be used in other fields in astronomy as well.\nApart from Astropy and Photutils (Bradley et al., 2021), HostPhot also relies on sep (Barbary,\n2016b) for global photometry, Astroquery (Ginsburg et al., 2019) for image downloading and\ncross-matching with catalogs, reproject3 for the coadds, extinction (Barbary, 2016a) and\nsfdmap4 for extinction correction. Finally, HostPhot makes use of the following packages as\nwell: numpy (Harris et al., 2020), matplotlib (Hunter, 2007), pandas (McKinney & others,\n2010), pyvo (Graham et al., 2014), ipywidgets5 and ipympl6.\n\nAcknowledgements\nTEMB and LG acknowledge financial support from the Spanish Ministerio de Ciencia e\nInnovación (MCIN), the Agencia Estatal de Investigación (AEI) 10.13039/501100011033 under\nthe PID2020-115253GA-I00 HOSTFLOWS project, and from Centro Superior de Investigaciones\nCientíficas (CSIC) under the PIE project 20215AT016, and the I-LINK 2021 LINKA20409.\nTEMB and LG are also partially supported by the program Unidad de Excelencia Maríia de\nMaeztu CEX2020-001058-M. LG also acknowledges MCIN, AEI and the European Social Fund\n(ESF) “Investing in your future” under the 2019 Ramón y Cajal program RYC2019-027683-I.\n\nReferences\nAstropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M., Günther, H. M., Lim, P. L.,\nCrawford, S. M., Conseil, S., Shupe, D. L., Craig, M. W., Dencheva, N., Ginsburg, A.,\nVand erPlas, J. T., Bradley, L. D., Pérez-Suárez, D., de Val-Borro, M., Aldcroft, T. L.,\nCruz, K. L., Robitaille, T. P., Tollerud, E. J., … Astropy Contributors. (2018). The Astropy\nProject: Building an Open-science Project and Status of the v2.0 Core Package. The\nAstronomical Journal, 156(3), 123. https://doi.org/10.3847/1538-3881/aabc4f\nAstropy Collaboration, Robitaille, T. P., Tollerud, E. J., Greenfield, P., Droettboom, M., Bray,\nE., Aldcroft, T., Davis, M., Ginsburg, A., Price-Whelan, A. M., Kerzendorf, W. E., Conley,\n\n1https://hostphot.readthedocs.io/en/latest/\n2https://hostflows.github.io/\n3https://pypi.org/project/reproject/\n4https://github.com/kbarbary/sfdmap\n5https://github.com/jupyter-widgets/ipywidgets\n6https://github.com/matplotlib/ipympl",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7212,
+   "char_end": 10857,
+   "text": "A., Crighton, N., Barbary, K., Muna, D., Ferguson, H., Grollier, F., Parikh, M. M., Nair,\nP. H., … Streicher, O. (2013). Astropy: A community Python package for astronomy.\nAstronomy and Astrophysics, 558, A33. https://doi.org/10.1051/0004-6361/201322068\nBarbary, K. (2016a). Extinction v0.3.0. Zenodo. https://doi.org/10.5281/zenodo.804967\nBarbary, K. (2016b). SEP: Source extractor as a library. Journal of Open Source Software,\n1(6), 58. https://doi.org/10.21105/joss.00058\nBetoule, M., Kessler, R., Guy, J., Mosher, J., Hardin, D., Biswas, R., Astier, P., El-Hage,\nP., Konig, M., Kuhlmann, S., Marriner, J., Pain, R., Regnault, N., Balland, C., Bassett,\nB. A., Brown, P. J., Campbell, H., Carlberg, R. G., Cellier-Holzem, F., … Wheeler, C. J.\n(2014). Improved cosmological constraints from a joint analysis of the SDSS-II and SNLS\nsupernova samples. Astronomy and Astrophysics, 568, A22. https://doi.org/10.1051/\n0004-6361/201423413\nBradley, L., Sipőcz, B., Robitaille, T., Tollerud, E., Vinícius, Z., Deil, C., Barbary, K.,\nWilson, T. J., Busko, I., Donath, A., Günther, H. M., Cara, M., krachyon, Conseil, S.,\nBostroem, A., Droettboom, M., Bray, E. M., Lim, P. L., Bratholm, L. A., … Souchereau,\nH. (2021). Astropy/photutils: 1.3.0 (Version 1.3.0) [Computer software]. Zenodo. https:\n//doi.org/10.5281/zenodo.5796924\nBrout, D., Sako, M., Scolnic, D., Kessler, R., D’Andrea, C. B., Davis, T. M., Hinton, S. R., Kim,\nA. G., Lasker, J., Macaulay, E., Möller, A., Nichol, R. C., Smith, M., Sullivan, M., Wolf,\nR. C., Allam, S., Bassett, B. A., Brown, P., Castander, F. J., … DES COLLABORATION.\n(2019). First Cosmology Results Using Type Ia Supernovae from the Dark Energy Survey:\nPhotometric Pipeline and Light-curve Data Release. The Astrophysical Journal, 874(1),\n106. https://doi.org/10.3847/1538-4357/ab06c1\nGaia Collaboration. (2016). The Gaia mission. Astronomy and Astrophysics, 595. https:\n//doi.org/10.1051/0004-6361/201629272\nGinsburg, A., Sipőcz, B. M., Brasseur, C. E., Cowperthwaite, P. S., Craig, M. W., Deil,\nC., Guillochon, J., Guzman, G., Liedtke, S., Lian Lim, P., Lockhart, K. E., Mommert,\nM., Morris, B. M., Norman, H., Parikh, M., Persson, M. V., Robitaille, T. P., Segovia,\nJ.-C., Singer, L. P., … a subset of the astropy collaboration. (2019). astroquery: An\nAstronomical Web-querying Package in Python. The Astronomical Journal, 157, 98.\nhttps://doi.org/10.3847/1538-3881/aafc33\nGraham, M., Plante, R., Tody, D., & Fitzpatrick, M. (2014). PyVO: Python access to\nthe Virtual Observatory (p. ascl:1402.004). Astrophysics Source Code Library, record\nascl:1402.004.\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau, D.,\nWieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Río, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nHunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing in Science\nEngineering, 9(3), 90-95.\nKelly, P. L., & others. (2010). Hubble Residuals of Nearby Type Ia Supernovae are Correlated\nwith Host Galaxy Masses. The Astrophysical Journal, 715, 743-756. https://doi.org/10.\n1088/0004-637X/715/2/743\nKelsey, L., Sullivan, M., Smith, M., Wiseman, P., Brout, D., Davis, T. M., Frohmaier, C.,\nGalbany, L., Grayling, M., Gutiérrez, C. P., Hinton, S. R., Kessler, R., Lidman, C., Möller, A.,\nSako, M., Scolnic, D., Uddin, S. A., Vincenzi, M., Abbott, T. M. C., … DES Collaboration.\n(2021). The effect of environment on Type Ia supernovae in the Dark Energy Survey",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10859,
+   "char_end": 14762,
+   "text": "three-year cosmological sample. Monthly Notices of the Royal Astronomical Society, 501(4),\n4861-4876. https://doi.org/10.1093/mnras/staa3924\nLampeitl, H., Nichol, R. C., Seo, H.-J., Giannantonio, T., Shapiro, C., Bassett, B., Percival, W.\nJ., Davis, T. M., Dilday, B., Frieman, J., Garnavich, P., Sako, M., Smith, M., Sollerman, J.,\nBecker, A. C., Cinabro, D., Filippenko, A. V., Foley, R. J., Hogan, C. J., … Zheng, C. (2010).\nFirst-year Sloan Digital Sky Survey-II supernova results: consistency and constraints with\nother intermediate-redshift data sets. Monthly Notices of the Royal Astronomical Society,\n401(4), 2331-2342. https://doi.org/10.1111/j.1365-2966.2009.15851.x\nMcKinney, W., & others. (2010). Data structures for statistical computing in python.\nProceedings of the 9th Python in Science Conference, 445, 51-56.\nPerlmutter, S., Aldering, G., Goldhaber, G., Knop, R. A., Nugent, P., Castro, P. G., Deustua,\nS., Fabbro, S., Goobar, A., Groom, D. E., Hook, I. M., Kim, A. G., Kim, M. Y., Lee, J. C.,\nNunes, N. J., Pain, R., Pennypacker, C. R., Quimby, R., Lidman, C., … Project, T. S. C.\n(1999). Measurements of Ω and Λ from 42 High-Redshift Supernovae. The Astrophysical\nJournal, 517(2), 565-586. https://doi.org/10.1086/307221\nPhillips, M. M. (1993). The Absolute Magnitudes of Type IA Supernovae. Astrophysical\nJournal Letters, 413, L105. https://doi.org/10.1086/186970\nRiess, A. G., Filippenko, A. V., Challis, P., Clocchiatti, A., Diercks, A., Garnavich, P. M.,\nGilliland, R. L., Hogan, C. J., Jha, S., Kirshner, R. P., Leibundgut, B., Phillips, M. M.,\nReiss, D., Schmidt, B. P., Schommer, R. A., Smith, R. C., Spyromilio, J., Stubbs, C.,\nSuntzeff, N. B., & Tonry, J. (1998). Observational Evidence from Supernovae for an\nAccelerating Universe and a Cosmological Constant. The Astronomical Journal, 116(3),\n1009-1038. https://doi.org/10.1086/300499\nRigault, M., Copin, Y., Aldering, G., Antilogus, P., Aragon, C., Bailey, S., Baltay, C.,\nBongard, S., Buton, C., Canto, A., Cellier-Holzem, F., Childress, M., Chotard, N., Fakhouri,\nH. K., Feindt, U., Fleury, M., Gangler, E., Greskovic, P., Guy, J., … Weaver, B. A.\n(2013). Evidence of environmental dependencies of Type Ia supernovae from the Nearby\nSupernova Factory indicated by local H𝛼. Astronomy and Astrophysics, 560, A66. https:\n//doi.org/10.1051/0004-6361/201322104\nRoman, M., Hardin, D., Betoule, M., Astier, P., Balland, C., Ellis, R. S., Fabbro, S., Guy,\nJ., Hook, I., Howell, D. A., Lidman, C., Mitra, A., Möller, A., Mourão, A. M., Neveu, J.,\nPalanque-Delabrouille, N., Pritchet, C. J., Regnault, N., Ruhlmann-Kleider, V., … Sullivan,\nM. (2018). Dependence of Type Ia supernova luminosities on their local environment.\nAstronomy and Astrophysics, 615, A68. https://doi.org/10.1051/0004-6361/201731425\nScolnic, D. M., Jones, D. O., Rest, A., Pan, Y. C., Chornock, R., Foley, R. J., Huber, M. E.,\nKessler, R., Narayan, G., Riess, A. G., Rodney, S., Berger, E., Brout, D. J., Challis, P. J.,\nDrout, M., Finkbeiner, D., Lunnan, R., Kirshner, R. P., Sand ers, N. E., … Smith, K. W.\n(2018). The Complete Light-curve Sample of Spectroscopically Confirmed SNe Ia from\nPan-STARRS1 and Cosmological Constraints from the Combined Pantheon Sample. The\nAstrophysical Journal, 859(2), 101. https://doi.org/10.3847/1538-4357/aab9bb\nSullivan, M., Conley, A., Howell, D. A., Neill, J. D., Astier, P., Balland, C., Basa, S., Carlberg,\nR. G., Fouchez, D., Guy, J., Hardin, D., Hook, I. M., Pain, R., Palanque-Delabrouille,\nN., Perrett, K. M., Pritchet, C. J., Regnault, N., Rich, J., Ruhlmann-Kleider, V., …\nWalker, E. S. (2010). The dependence of Type Ia Supernovae luminosities on their\nhost galaxies. Monthly Notices of the Royal Astronomical Society, 406(2), 782-802.\nhttps://doi.org/10.1111/j.1365-2966.2010.16731.x\nTripp, R. (1998). A two-parameter luminosity correction for Type IA supernovae. Astronomy\nand Astrophysics, 331, 815-820.",
+   "margin_text": ""
+  }
+ ]
+}

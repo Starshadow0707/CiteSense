@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P104",
+ "doi": "10.21105/joss.05491",
+ "title": "ViMag: A Visual Vibration Analysis Toolbox",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.05491.pdf",
+ "pdf_sha256": "392b41afeab00f19eb347bbb9368958fe09725df244903bce39eb41872d41321",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 203,
+   "doc_offset": 203,
+   "heading_end": 210,
+   "bbox": [
+    166.9,
+    246.6,
+    223.2,
+    260.5
+   ],
+   "section_end": 1471
+  },
+  {
+   "heading": "Related work",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1471,
+   "doc_offset": 1471,
+   "heading_end": 1483,
+   "bbox": [
+    166.9,
+    464.2,
+    245.8,
+    478.1
+   ],
+   "section_end": 3095
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 214,
+   "doc_offset": 3095,
+   "heading_end": 3112,
+   "bbox": [
+    166.9,
+    156.3,
+    279.9,
+    170.2
+   ],
+   "section_end": 4778
+  },
+  {
+   "heading": "Video processing workflow",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1897,
+   "doc_offset": 4778,
+   "heading_end": 4803,
+   "bbox": [
+    166.9,
+    439.7,
+    325.8,
+    453.6
+   ],
+   "section_end": 6780
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1061,
+   "doc_offset": 6780,
+   "heading_end": 6796,
+   "bbox": [
+    166.9,
+    503.5,
+    281.3,
+    517.4
+   ],
+   "section_end": 7062
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1343,
+   "doc_offset": 7062,
+   "heading_end": 7072,
+   "bbox": [
+    166.9,
+    583.7,
+    231.8,
+    597.6
+   ],
+   "section_end": 10834
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2879,
+   "text": "ViMag: A Visual Vibration Analysis Toolbox\nRicard Lado-Roigé 1 and Marco A. Pérez 1¶\n1 IQS School of Engineering, Universitat Ramon Llull, Via Augusta 390, 08017 Barcelona, Spain ¶\nCorresponding author\n\nSummary\nRecent developments in computer vision have brought about a new set of techniques called\nVideo Motion Magnification, which are capable of identifying and magnifying eye-imperceptible\nmovements in video data. These techniques have proved effective in applications such as\nproducing visual representations of an object’s operating deflection shapes or recovering sound\nfrom a room behind soundproof glass. Our research explores the new possibilities of motion\nmagnification applied to Structural Health Monitoring (SHM) and vibration testing, harnessing\nthe latest advances in deep-learning to achieve state-of-the-art results.\nVision-based damage detection techniques can reduce sensor deployment costs while providing\naccurate, useful, and full-field readings of structural behavior. We present a new video\nprocessing approach that allows the treatment of video data to obtain vibrational signatures of\ncomplex structures. This approach enables the identification of very light structural damage in\na controlled lab environment. The presented software is based on the use of state-of-the-art\ndeep-learning video motion magnification techniques to offer an easy-to-use, effective, full-field\ntool for SHM at a fraction of the cost of contact-based techniques.\n\nRelated work\n\nThis work is based on the method developed by Lado-Roigé et al. (2022) for vibration-based\ndamage detection and on the Swin Transformer Based Video Motion Magnification (STB-VMM)\nmethod (Lado-Roigé & Pérez, 2023), which improves on the previous motion magnification\nbackend (Oh et al., 2018) in terms of image quality.\nOther researchers have used similar techniques for vibration testing (Eitner et al., 2021; Molina-\nViedma et al., 2018). However, to the authors’ knowledge, non have released a software tool\nto go along with their publications. ViMag offers a simple interface to replicate some of these\nexperiments using state-of-the-art learning-based video motion magnification.\n\nFigure 1: Video sequence to signal pipeline\n\nMotion magnification is a video processing technique that consists on the transformation of\ninput frames to exaggerate motion. The goal of these algorithms is to amplify subtle motions in\na video sequence, allowing the visualization of vibrations and deformations that would otherwise\nbe invisible. Video motion magnification was first developed by C. Liu et al. (2005) and opened\na new range of possibilities for research, however, this first approach produced numerous visual\nartifacts on top of being computationally expensive. Years later,further developments by Wu et\nal. (2012) introduced a novel Eulerian approach to magnification that produced much cleaner",
+   "margin_text": "DOI: 10.21105/joss.05491\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kevin M. Moerman\nReviewers:\n• @jankoslavic\n• @iamtsac\n\nSubmitted: 21 February 2023\nPublished: 31 July 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2881,
+   "char_end": 5717,
+   "text": "results with less computational cost, paving the way for newer and more refined algorithms\nthat produced increasingly better results such as (Wadhwa et al., 2014), (Oh et al., 2018) or\n(Lado-Roigé & Pérez, 2023).\n\nStatement of need\nViMag provides an easy-to-use graphical user interface aimed at extracting time-series signals\nof vibrating machinery and structure videos. This software enables the visualization of videos,\nselection of magnification area, and signal processing. Consequently, it facilitates and automates\nthe technique developed by Lado-Roigé et al. (2022) and allows machine learning layman to\nobtain reliable results without having to apply a manual multistage image processing pipeline.\nTherefore, this software facilitates the use of a camera as a functional replacement for an\naccelerometer by employing STB-VMM as the motion magnification backend.\nThe intended use of ViMag is to support the assessment of mechanical systems’ performance,\nsuch as machines or structures. Researchers and engineers should consider employing condition\nmonitoring or SHM methodologies on the outcomes yielded by ViMag. Such techniques are\ndefined as the set of analysis and assessment tools applied to autonomously determine the\nintegrity and durability of engineering structures. These techniques are aimed at tracking the\noperational status, assessing the condition, and alerting to the changes in the geometric or\nmaterial properties that can affect a structure’s overall performance, safety, reliability, and\noperational life (Cosenza & Manfredi, 2000; Frangopol & Curley, 1987).\nHowever, the use for ViMag might not be constrained to mechanical engineering exclusively,\nand some other interesting applications could also benefit from the software, such as medical\napplications (Janatka et al., 2020) or miscellaneous technical demos like recovering sound from\nvideo (Davis et al., 2014).\n\nVideo processing workflow\nFigure 1 presents a graph depicting the process of converting a video sequence to a discrete\nsignal. To begin the signal extraction process, the user is asked to select a linear region of\ninterest, preferably on a high-contrast area of the frame. Then, the area surrounding the\nselected region of interest is magnified using STB-VMM throughout the target video sequence’s\nlength. The motion-magnified result is then converted into a single image that represents\nmovement in the temporal domain, achieved by extracting the selected linear region in each of\nthe frames and stacking them horizontally as shown in Figure 2. Finally, an edge detection\nalgorithm is run over the temporal slice to determine the discrete temporal signal and convert\nit into an array of values over time. From this point on, existing signal processing techniques,\nsuch as the Fourier transform, can be used to extract further information.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5719,
+   "char_end": 7786,
+   "text": "Figure 2: Video sequence transformation to temporal slice\n\nMotion magnification acts like a microscope for motion, magnifying tiny movements on video\nsequences to retrieve seemingly invisible or almost imperceptible movements. Consequently,\nmotion magnification may allow the naked eye to see a structure’s operating deflection shapes\nas they happened in real operating conditions. The STB-VMM model consists of three main\nfunctional blocks that extract features from frames, manipulate those features and finally\nreconstruct the frames. Implemented in PyTorch (Paszke et al., 2019), STB-VMM borrows\nideas from Dosovitskiy et al. (2020), Vaswani et al. (2017), and Z. Liu et al. (2021) to\nimprove the image quality offered by prior motion magnification methods at the cost of some\nperformance. The lack of temporal filtering and the higher image quality offered by STB-VMM\nplay an important role in applications that require precise magnification for vibration monitoring,\nas less-noisy images produce clearer signals that highlight abnormal behaviors sooner.\n\nAcknowledgements\nThe authors would like to gratefully acknowledge the support and funding of the Catalan\nAgency for Business Competitiveness (ACCIÓ) through the project INNOTEC ISAPREF 2021.\nAdditionally, the first author would like to acknowledge a Doctoral Scholarship from IQS.\n\nReferences\n\nCosenza, E., & Manfredi, G. (2000). Damage indices and damage measures. Prog. In Struct.\nEng. Mater.s, 2(1), 50-59. https://doi.org/10.1002/(SICI)1528-2716(200001/03)2:\n1%3C50::AID-PSE7%3E3.0.CO;2-S\nDavis, A., Rubinstein, M., Wadhwa, N., Mysore, G. J., Durand, F., & Freeman, W. T. (2014).\nThe visual microphone: Passive recovery of sound from video. ACM Trans. Graph., 33(4).\nhttps://doi.org/10.1145/2601097.2601119\nDosovitskiy, A., Beyer, L., Kolesnikov, A., Weissenborn, D., Zhai, X., Unterthiner, T., Dehghani,\nM., Minderer, M., Heigold, G., Gelly, S., Uszkoreit, J., & Houlsby, N. (2020). An image\nis worth 16x16 words: Transformers for image recognition at scale. https://doi.org/10.\n48550/ARXIV.2010.11929",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7788,
+   "char_end": 10834,
+   "text": "Eitner, M., Miller, B., Sirohi, J., & Tinney, C. (2021). Effect of broad-band phase-based\nmotion magnification on modal parameter estimation. Mechanical Systems and Signal\nProcessing, 146, 106995. https://doi.org/10.1016/j.ymssp.2020.106995\nFrangopol, D. M., & Curley, J. P. (1987). Effects of damage and redundancy on structural reliability. J. Struct. Eng., 113(7), 1533-1549. https://doi.org/10.1061/(ASCE)\n0733-9445(1987)113:7(1533)\nJanatka, M., Marcus, H. J., Dorward, N. L., & Stoyanov, D. (2020). Surgical video motion\nmagnification with suppression of instrument artefacts. Medical Image Computing and\nComputer Assisted Intervention - MICCAI 2020, 353-363. https://doi.org/10.48550/arXiv.\n2009.07432\nLado-Roigé, R., Font-Moré, J., & Pérez, M. A. (2022). Learning-based video motion\nmagnification approach for vibration-based damage detection. Measurement, 112218.\nhttps://doi.org/10.1016/j.measurement.2022.112218\nLado-Roigé, R., & Pérez, M. A. (2023). STB-VMM: Swin transformer based video motion\nmagnification. Knowledge-Based Systems, 110493. https://doi.org/10.1016/j.knosys.2023.\n110493\nLiu, C., Torralba, A., Freeman, W. T., Durand, F., & Adelson, E. H. (2005). Motion\nmagnification. ACM SIGGRAPH 2005 Papers, 519-526. https://doi.org/10.1145/1186822.\n1073223\nLiu, Z., Lin, Y., Cao, Y., Hu, H., Wei, Y., Zhang, Z., Lin, S., & Guo, B. (2021). Swin\ntransformer: Hierarchical vision transformer using shifted windows. https://doi.org/10.\n48550/ARXIV.2103.14030\nMolina-Viedma, A. J., Felipe-Sesé, L., López-Alba, E., & Díaz, F. (2018). High frequency\nmode shapes characterisation using digital image correlation and phase-based motion\nmagnification. Mech. Syst. Sig. Process., 102, 245-261. https://doi.org/10.1016/j.ymssp.\n2017.09.019\nOh, T.-H., Jaroensri, R., Kim, C., Elgharib, M., Durand, F., Freeman, W. T., & Matusik, W.\n(2018). Learning-based video motion magnification. https://doi.org/10.48550/arXiv.1804.\n02684\nPaszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin, Z.,\nGimelshein, N., Antiga, L., Desmaison, A., Kopf, A., Yang, E., DeVito, Z., Raison, M.,\nTejani, A., Chilamkurthy, S., Steiner, B., Fang, L., … Chintala, S. (2019). PyTorch: An\nimperative style, high-performance deep learning library. In Advances in neural information\nprocessing systems 32 (pp. 8024-8035). Curran Associates, Inc. http://papers.neurips.cc/\npaper/9015-pytorch-an-imperative-style-high-performance-deep-learning-library.pdf\nVaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., &\nPolosukhin, I. (2017). Attention is all you need. https://doi.org/10.48550/ARXIV.1706.\n03762\nWadhwa, N., Rubinstein, M., Durand, F., & Freeman, W. (2014). Riesz pyramids for fast phasebased video magnification. 2014 IEEE ICCP, 1-10. https://doi.org/10.1109/ICCPHOT.\n2014.6831820\nWu, H.-Y., Rubinstein, M., Shih, E., Guttag, J., Durand, F., & Freeman, W. (2012). Eulerian\nvideo magnification for revealing subtle changes in the world. ACM Trans. Graph. https:\n//doi.org/10.1145/2185520.2185561",
+   "margin_text": ""
+  }
+ ]
+}

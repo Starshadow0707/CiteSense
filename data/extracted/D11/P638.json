@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P638",
+ "doi": "10.21105/joss.04250",
+ "title": "JOAN: a framework for human-automated vehicle interaction experiments in a virtual reality driving simulator",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.04250.pdf",
+ "pdf_sha256": "52d54ecec4b771fbd66260e22039545869b70304b7db13797b06f81ab73267e1",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 342,
+   "doc_offset": 342,
+   "heading_end": 349,
+   "bbox": [
+    166.9,
+    304.4,
+    223.2,
+    318.3
+   ],
+   "section_end": 1297
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1297,
+   "doc_offset": 1297,
+   "heading_end": 1314,
+   "bbox": [
+    166.9,
+    480.2,
+    279.9,
+    494.1
+   ],
+   "section_end": 5129
+  },
+  {
+   "heading": "Software functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2299,
+   "doc_offset": 5129,
+   "heading_end": 5151,
+   "bbox": [
+    166.9,
+    479.1,
+    297.8,
+    493.0
+   ],
+   "section_end": 6829
+  },
+  {
+   "heading": "Usage in Science and Education",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 627,
+   "doc_offset": 6829,
+   "heading_end": 6859,
+   "bbox": [
+    166.9,
+    234.0,
+    361.7,
+    247.9
+   ],
+   "section_end": 7689
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1487,
+   "doc_offset": 7689,
+   "heading_end": 7705,
+   "bbox": [
+    166.9,
+    398.3,
+    281.3,
+    412.2
+   ],
+   "section_end": 7825
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1623,
+   "doc_offset": 7825,
+   "heading_end": 7835,
+   "bbox": [
+    166.9,
+    466.6,
+    231.8,
+    480.5
+   ],
+   "section_end": 10582
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2828,
+   "text": "JOAN: a framework for human-automated vehicle\ninteraction experiments in a virtual reality driving\nsimulator\nNiek Beckers ∗1, Olger Siebinga †1, Joris Giltay1, and André van der\nKraan1\n\n1 Human-Robot Interaction group, Department of Cognitive Robotics, Faculty 3mE, Delft University of\nTechnology, Mekelweg 2, 2628 CD Delft, The Netherlands\n\nSummary\nWith the rapid development of automated driving systems, human drivers will soon have\nto share the road, and interact with, autonomous vehicles (AVs). To design AVs that can\nbe safely introduced in our mixed traffic, research into human-AV interaction is needed.\nDriving simulators are invaluable tools, however, existing driving simulators are expensive,\nimplementing new functionalities (e.g., AV control algorithms) can be difficult, and setting\nup new experiments can be tedious. To address these issues, we present JOAN, a framework\nfor human-AV interaction experiments. JOAN connects to the open-source AV-simulation\nprogram Carla and enables quick and easy implementation of simple driving experiments. It\nsupports experiments in VR, a variety of human input devices, and haptic feedback. JOAN\nis easy to use, flexible, and enables researchers to design, store, and perform human-factors\nexperiments without writing a single line of code.\n\nStatement of need\nReal-world traffic is rapidly changing: automated vehicles, even autonomous vehicles, are\nrapidly being introduced on the roads interacting with other road users. It is likely that traffic\nwill be mixed for the coming decades, with manually driven vehicles, vehicles of various levels\nof automation, and vulnerable road users (e.g., pedestrians and cyclists) sharing the same\nroad (Di & Shi, 2021). Therefore, investigating the interaction between AVs and other road\nusers is critical for the development of safe and acceptable AV behavior. Driving simulators\nare invaluable tools to study such human-AV interactions.\nState-of-the-art driving simulators use motion platforms, immersive graphics (WIVW, 2020),\nand/or high-fidelity haptic feedback (Mulder et al., 2012) to create simulations with high\nlevels of realism (Slob, 2008). However, such simulators require dedicated and often expensive\nhardware, limiting their availability for algorithm development and evaluation. Furthermore,\nthey require a steep programming learning curve and lack the flexibility to quickly implement\ncustomized experiments.\nAlternatively, virtual-reality-based driving simulators offer reasonable levels of realism, require\nrelatively low-cost hardware, and are generally more flexible in terms of rapid algorithm\ndevelopment or experiment evaluation. Traffic simulators based on the Unity game engine\nhave been developed for studying human-human interaction in mixed traffic (Bazilinskyy et al.,\n\n∗co-first author\n†co-first author",
+   "margin_text": "DOI: 10.21105/joss.04250\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Patrick Diehl\nReviewers:\n• @humanfactors\n• @imcatta\n\nSubmitted: 14 February 2022\nPublished: 01 February 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2830,
+   "char_end": 6200,
+   "text": "2020; Kearney & Noyce, 2018). However, both lack the framework to implement AV driving\nmodels, which is necessary to simulate mixed-traffic scenarios.\nSeveral game engine-based simulators exist that only specifically focus on AV algorithm\ndevelopment (e.g., Shah et al. (2018), LG Electronics America R&D Center (2020), Dosovitskiy\n(2017)). While such simulators provide possibilities for implementing, training, and evaluating\nfully automated driving algorithm, they do not support human-in-the-loop experiments. A\npopular open-source simulators is CARLA (based on the Unreal-Engine); it provides a flexible\nand well-documented API, pre-trained automated driving models, common roadmap standards\n(OpenDrive), and is actively maintained.\nSilvera et al. extended Carla to support human-in-the-loop experiments (Silvera et al., 2022).\nThey created an affordable driving simulator primarily implemented in C++ and python that\ncan be used for human-AV interaction experiments which leverages the benefits of CARLA for\nAV development. However, because their software is not set up with a more general experiment\nframework that allows customizability, their software is restricted to specific hardware (both for\nhuman input and VR headsets) and requires extensive programming to implement customized\nexperiments.\nTo address these issues, we created JOAN, an open-source framework for conducting humanin-the-loop driving experiments. JOAN interfaces with Carla, is written in Python, is fully\ncustomizable through code and graphical user interfaces (GUI). JOAN can be used with a\nvariety of human input devices, including game console controllers (e.g.,Xbox or PlayStation),\ngeneric USB controllers (e.g., Logitech G920), or a SensoDrive high-fidelity steering wheel\n(SensoDrive, 2022) (for including haptic feedback). JOAN includes a framework for experiment\ndesign to create and execute experiments, and provides reliable data acquisition. These features\ncan be accessed through a user-friendly interface, which means no extensive (knowledge of)\nprogramming nor a lot of time is required to set up new experiments.\nFor detailed instructions on how to install and use JOAN, see our online documentation1.\nJOAN can be found in a GitHub repository2, a video with more information can be found on\nYouTube3.\n\nSoftware functionality\nWe set the following requirements for JOAN based on the needs of a typical human-in-the-loop\ndriving experiment. JOAN should:\n• provide reliable data acquisition,\n• enable researchers to connect multiple types of user input devices,\n• facilitate the design and execution of experiment protocols; create repeatable traffic\nscenarios involving multiple agents,\n• provide an easy way to design experiments by providing access to most functionality\nfrom a GUI,\n• be flexible and extensible by design, and\n• include support for haptic feedback.\nJOAN consists of modules, each with a functionality, to address the flexibility and extensibility\nrequirements. These modules can be enabled or disabled based on the needs of a researcher, if\nneeded they can easily be adapted, and researchers can create new modules to implement new\nfunctionality. The standard modules included with JOAN:\n• log and plot experiment data,\n• handle hardware inputs,\n\n1https://joan.readthedocs.io\n2https://www.github.com/tud-hri/joan\n3https://www.youtube.com/watch?v=TLLw48isYJU",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6202,
+   "char_end": 9043,
+   "text": "• design and execute experiments with multiple conditions,\n• implement traffic scenarios with dynamic triggers for events,\n• provide a human with haptic feedback.\nEach module has its own GUI which appears if the module is enabled. These interfaces\nprovide access to all standard functionality of the module. A researcher can design and\nperform a simple human-in-the-loop experiment without writing a single line of code. The\ndocumentation provides more information for researchers who want to adapt existing modules\n(e.g. to implement new hardware), or who want to write a new module (e.g. to implement\nspecific controllers).\n\nUsage in Science and Education\n\nJOAN was used to quickly develop and perform several human-in-the-loop experiments (including various MSc students, for a published example, see (Melman et al., 2021)), illustrating\nthat JOAN provides a framework that is flexible and quick to implement (most projects are\ncompleted in 6 months). Furthermore, a core research focus of our department is the haptic\ninteraction between human drivers and their vehicles (e.g., Abbink et al. (2018), Mulder et\nal. (2012)), for which we implemented a module to control a haptic force-feedback steering\nwheel. The SteeringWheelController module enables implementation of control algorithms\nfor force feedback and comes with two example implementations: a standard PD controller\n(Mulder et al., 2012) and a Four Design Choice Architecture controller (FDCA) (van Paassen\net al., 2017).\n\nAcknowledgements\nWe thank Timo, Cedric, Sam, Peter, Mark, and Tarbiya for their support in the initial stages\nof software development.\n\nReferences\nAbbink, D. A., Carlson, T., Mulder, M., de Winter, J. C. F., Aminravan, F., Gibo, T.\nL., & Boer, E. R. (2018). A Topology of Shared Control Systems-Finding Common\nGround in Diversity. IEEE Transactions on Human-Machine Systems, 48(5), 509-525.\nhttps://doi.org/10.1109/THMS.2018.2791570\nBazilinskyy, P., Kooijman, L., Dodou, D., & de Winter, J. C. F. (2020). Coupled simulator for\nresearch on the interaction between pedestrians and (automated) vehicles. 19th Driving\nSimulation Conference (DSC), 7.\nDi, X., & Shi, R. (2021). A survey on autonomous vehicle control in the era of mixed-autonomy:\nFrom physics-based to AI-guided driving policy learning. Transportation Research Part\nC: Emerging Technologies, 125(July 2020), 103008. https://doi.org/10.1016/j.trc.2021.\n103008\nDosovitskiy, A. (2017). CARLA: An Open Urban Driving Simulator. Proceedings of the\n1st Annual Conference on Robot Learning, 1-16. http://proceedings.mlr.press/v78/\ndosovitskiy17a/dosovitskiy17a.pdf\nKearney, J. K., & Noyce, D. A. (2018). Multi-Modal Distributed Simulation Combining Cars,\nBicyclists, and Pedestrians (p. 31).\nLG Electronics America R&D Center, A. P. L. at the. (2020). LGSVL simulator. https:\n//www.lgsvlsimulator.com/",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9045,
+   "char_end": 10582,
+   "text": "Melman, T., Visser, P., Mouton, X., & Winter, J. de. (2021). Creating the Illusion of Sportiness:\nEvaluating Modified Throttle Mapping and Artificial Engine Sound for Electric Vehicles.\nJournal of Advanced Transportation, 2021, 1-15. https://doi.org/10.1155/2021/4396401\nMulder, M., Abbink, D. A., & Boer, E. R. (2012). Sharing Control With Haptics: Seamless\nDriver Support From Manual to Automatic Control. Human Factors: The Journal of\nthe Human Factors and Ergonomics Society, 54(5), 786-798. https://doi.org/10.1177/\n0018720812443984\nSensoDrive. (2022). SensoDrive force feedback. https://www.sensodrive.de/products/\nforce-feedback-products.php\nShah, S., Dey, D., Lovett, C., & Kapoor, A. (2018). AirSim: High-Fidelity Visual and\nPhysical Simulation for Autonomous Vehicles (pp. 621-635). https://doi.org/10.1007/\n978-3-319-67361-5_40\nSilvera, G., Biswas, A., & Admoni, H. (2022). DReyeVR: Democratizing Virtual Reality Driving\nSimulation for Behavioural & Interaction Research. http://arxiv.org/abs/2201.01931\nSlob, J. (2008). State-of-the-art driving simulators, a literature survey (DCT Report No. 107).\nvan Paassen, M. M., Boink, R., Abbink, D. A., Mulder, M., & Mulder, M. (2017). Four\nDesign Choices for Haptic Shared Control. In M. A. Vidulich, P. S. Tsang, & J. Flach\n(Eds.), Advances in Aviation Psychology, Volume 2: Using Scientific Methods to Address\nPractical Human Factors Needs (First, pp. 237-254). Routledge. https://doi.org/10.\n4324/9781315565712\nWIVW. (2020). Driving simulation and SILAB. https://wivw.de/en/silab",
+   "margin_text": ""
+  }
+ ]
+}

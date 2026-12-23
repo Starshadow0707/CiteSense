@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P035",
+ "doi": "10.21105/joss.04140",
+ "title": "Lexedata: A toolbox to edit CLDF lexical datasets",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.04140.pdf",
+ "pdf_sha256": "4830d1079090a30f1e0402ff390538dfcfc7220ff511443a0de5c53ddb2f164a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 326,
+   "doc_offset": 326,
+   "heading_end": 333,
+   "bbox": [
+    166.9,
+    271.2,
+    228.2,
+    285.6
+   ],
+   "section_end": 1927
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 54,
+   "doc_offset": 1927,
+   "heading_end": 1944,
+   "bbox": [
+    166.9,
+    400.3,
+    293.0,
+    414.6
+   ],
+   "section_end": 5158
+  },
+  {
+   "heading": "Research use",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 961,
+   "doc_offset": 5158,
+   "heading_end": 5170,
+   "bbox": [
+    166.9,
+    257.6,
+    251.8,
+    271.9
+   ],
+   "section_end": 5716
+  },
+  {
+   "heading": "Acknowledgement",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1519,
+   "doc_offset": 5716,
+   "heading_end": 5731,
+   "bbox": [
+    166.9,
+    373.6,
+    285.6,
+    387.9
+   ],
+   "section_end": 5862
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1665,
+   "doc_offset": 5862,
+   "heading_end": 5872,
+   "bbox": [
+    166.9,
+    442.2,
+    237.6,
+    456.6
+   ],
+   "section_end": 9225
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 1871,
+   "text": "Lexedata: A toolbox to edit CLDF lexical datasets\nGereon A. Kaiping1, Melvin S. Steiger2, and Natalia\nChousou-Polydouri2,3\n\n1 Department of Geography, Universität Zürich, CH 2 Department of Comparative Linguistics,\nUniversität Zürich, CH 3 Center for the Interdisciplinary Study of Language Evolution, Universität\nZürich, CH\n\nSummary\nLexedata is a collection of tools to support the editing process of comparative lexical data.\nWordlists are a comparatively easily collected type of language documentation that is nonetheless\nquite data-rich and useful for the systematic comparison of languages (List et al., 2021). They\nare an important resource in comparative and historical linguistics, including their use as raw\ndata for language phylogenetics (Gray et al., 2009; Grollemund et al., 2015).\nThe lexedata package uses the “Cross-Linguistic Data Format” (CLDF, Forkel et al. (2021),\nForkel et al. (2018)) as the main data format for a relational database containing forms,\nlanguages, concepts, and etymological relationships. The CLDF specification builds on top of\nthe CSV for the Web (CSVW, Pollock et al. (2015)) specs by the W3C, and as such consists\nof one or more comma-separated value (CSV) files that get their semantics from a metadata\nfile in JSON format.\nImplemented in Python as a set of command line tools, Lexedata provides various helper\nfunctions to address issues that frequently arise when working with comparative wordlists for\nmultiple languages, as shown in Figure 1. These include importing from and exporting to\nformats more familiar to linguists, as well as bulk edit functions and associated integrity checks.\nFor example, there are scripts for importing data from MS Excel sheets of various common\nformats into CLDF, checking for homophones, manipulating etymological judgements, and\nexporting coded datasets for use in phylogenetic software.",
+   "margin_text": "DOI: 10.21105/joss.04140\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Hugo Gruson\nReviewers:\n• @xrotwang\n• @peterdekker\n\nSubmitted: 01 February 2022\nPublished: 20 April 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 1873,
+   "char_end": 4195,
+   "text": "Figure 1: Overview of the functionality in Lexedata.\n\nStatement of Need\nMaintaining the integrity of CLDF as a relational database is difficult using general CSV\nediting tools. This holds in particular for the usual dataset size of hundreds of languages and\nconcepts, and formats unfamiliar to most linguists. Dedicated relational database software,\nwhich simplifies the maintenance of the data constraints, would set an even bigger hurdle to\nresearchers, even to those who are reasonably computer-savvy.\nThe major existing tool for curating lexical datasets in other formats and providing them as\nCLDF for interoperability is cldfbench (Forkel & List, 2020). However, cldfbench assumes that\nthe data curator is not necessarily in a position to edit the dataset. As such, it provides a very\nflexible interface to transform and curate CLDF datasets, at the cost of making this accessible\nthrough an API which requires writing Python code.\nGiven that the majority of comparative linguists are unfamiliar with programming, Lexedata is\ndesigned to not need any programming skills. In contrast with cldfbench, Lexedata is written\nfor the purpose of not only curating, but also collecting and editing the dataset. It therefore\nimposes additional constraints on the dataset which are very useful in editing tasks, but not\nstrictly required by CLDF.\nThere are two major existing tools for editing lexical datasets, LingPy (List & Forkel, 2021) and\nEdictor (List, 2017). Edictor is a browser-based graphical user interface tool to edit cognate\nannotations, while LingPy is a Python library focused on automating manipulations of lexical\ndatasets, such as automatic cognate detection. Both of these pre-date the CLDF format,\nand while their common data format inspired some features of CLDF, it has some differences.\nLexedata provides export and import functionality for this TSV-based format to and from\nCLDF. In addition, Lexedata exposes a major LingPy functionality, the Automatic Cognate\nDetection (ACD, List et al. (2017)) using Lexstat (List, 2012), to work directly on CLDF\ndatasets. This avoids both memory issues arising from LingPy’s approach to load the entire\ndataset into memory and the need to convert between CLDF and LingPy.\nLexedata is designed to facilitate adding comments to cognate sets and cognate judgements,",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4197,
+   "char_end": 7397,
+   "text": "through the annotation tools in the Excel format (which naturally extend to comment threads\nin Google Sheets for collaborative editing), as well as tracking the editing workflow through\nstatus columns with customizable messages. Last but not least, to ensure that the user retains\na good sense of control and overview, Lexedata includes helpful warning messages that suggest\npotential solutions and next steps to the user, while it keeps the user informed about batch\noperations with intermediate info messages and final reports.\nIn summary, Lexedata addresses the need to curate and edit a lexical dataset in CLDF format\nwithout the ability to program, which is still a rare skill among comparative linguists. It allows\nthis without sacrificing the power and familiarity of existing software, such as GUI spreadsheed\napps or Edictor, and by providing user-friendly access to format conversions and bulk editing\nfunctionality through simple terminal commands.\n\nResearch use\nThe extensive lexical dataset editing functionality is currently used by projects at UC Berkeley\nand Universität Zürich for Arawakan and Mawetí-Guaraní languages and at Universiteit Gent\nfor Bantu. Precursor scripts have also been used for Timor-Alor-Pantar and Austronesian\nlanguages (Kaiping & Klamer, 2018). The export to phylogenetic alignments, derived from\nBEASTling (Maurits et al., 2019, 2017), has been used in different language phylogenetics\nprojects that are already under review (Gunnink et al., accepted; Kaiping & Klamer, 2019).\n\nAcknowledgement\nDevelopment of Lexedata was funded by the Swiss National Science Foundation (SNSF)\nSinergia Project “Out of Asia” CRSII5_183578.\n\nReferences\nForkel, R., Cysouw, M., List, J.-M., Rzymski, C., Greenhill, S. J., & Moran, S. (2021). CLDF\n1.1.2. Zenodo. https://doi.org/10.5281/zenodo.4804030\nForkel, R., & List, J.-M. (2020). CLDFBench: Give your cross-linguistic data a lift. Proceedings of the 12th Language Resources and Evaluation Conference, 6995-7002. https:\n//aclanthology.org/2020.lrec-1.864\nForkel, R., List, J.-M., Greenhill, S. J., Rzymski, C., Bank, S., Cysouw, M., Hammarström, H.,\nHaspelmath, M., Kaiping, G. A., & Gray, R. D. (2018). Cross-Linguistic Data Formats,\nadvancing data sharing and re-use in comparative linguistics. Scientific Data, 5, 180205.\nhttps://doi.org/10.1038/sdata.2018.205\nGray, R. D., Drummond, A. J., & Greenhill, S. J. (2009). Language phylogenies reveal\nexpansion pulses and pauses in Pacific settlement. Science, 323(5913), 479-483. https:\n//doi.org/10.1126/science.1166858\nGrollemund, R., Branford, S., Bostoen, K., Meade, A., Venditti, C., & Pagel, M. (2015). Bantu\nexpansion shows that habitat alters the route and pace of human dispersals. Proceedings\nof the National Academy of Sciences, 112(43), 13296-13301. https://doi.org/10.1073/\npnas.1503793112\nGunnink, H., Chousou-Polydouri, N., & Bostoen, K. (accepted). Divergence and contact in\nSouthern Bantu language and population history: A new phylogeny in cross-disciplinary\nperspective. Language Dynamics and Change.\nKaiping, G. A., & Klamer, M. (2019). Subgrouping the Timor-Alor-Pantar languages using\nsystematic Bayesian inference. https://doi.org/10.31235/osf.io/9s5hj",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7399,
+   "char_end": 9225,
+   "text": "Kaiping, G. A., & Klamer, M. (2018). LexiRumah: An online lexical database of the Lesser\nSunda Islands. PLOS ONE, 13(10), e0205250. https://doi.org/10.1371/journal.pone.\n0205250\nList, J.-M. (2017). A web-based interactive tool for creating, inspecting, editing, and publishing\netymological datasets. Proceedings of the 15th Conference of the European Chapter\nof the Association for Computational Linguistics. System Demonstrations, 9-12. http:\n//edictor.digling.org\nList, J.-M. (2012). LexStat: Automatic detection of cognates in multilingual wordlists.\nProceedings of the EACL 2012 Joint Workshop of LINGVIS & UNCLH, 117-125. https:\n//aclanthology.org/W12-0216\nList, J.-M., & Forkel, R. (2021). LingPy. A Python library for historical linguistics (Version\nv2.6.8) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.5144474\nList, J.-M., Forkel, R., Greenhill, S. J., Rzymski, C., Englisch, J., & Gray, R. D. (2021).\nLexibank: A public repository of standardized wordlists with computed phonological and\nlexical features. https://doi.org/10.21203/rs.3.rs-870835/v1\nList, J.-M., Greenhill, S. J., & Gray, R. D. (2017). The potential of automatic word comparison\nfor historical linguistics. PLOS ONE, 12(1), e0170046. https://doi.org/10.1371/journal.\npone.0170046\nMaurits, L., Forkel, R., & Kaiping, G. A. (2019). BEASTling (Version 1.5.1) [Computer\nsoftware]. https://github.com/lmaurits/BEASTling/\nMaurits, L., Forkel, R., Kaiping, G. A., & Atkinson, Q. D. (2017). BEASTling: A software\ntool for linguistic phylogenetics using BEAST 2. PLOS ONE, 12(8), e0180908. https:\n//doi.org/10.1371/journal.pone.0180908\nPollock, R., Tennison, J., Kellogg, G., & Herman, I. (2015). Metadata vocabulary for tabular\ndata (Recommendation REC-tabular-metadata-20151217). W3C. https://www.w3.org/\nTR/2015/REC-tabular-metadata-20151217/",
+   "margin_text": ""
+  }
+ ]
+}

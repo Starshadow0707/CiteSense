@@ -1,0 +1,150 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P662",
+ "doi": "10.21105/jose.00016",
+ "title": "A short course about fitting models with the scipy.optimize module",
+ "pdf_file": "data/pdfs/D12/10.21105.jose.00016.pdf",
+ "pdf_sha256": "c12a0ed7add9fb595aedad9651e22c84f97e5ffc672f113e475686a062c50bb4",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 132,
+   "doc_offset": 132,
+   "heading_end": 139,
+   "bbox": [
+    166.9,
+    249.3,
+    228.2,
+    263.6
+   ],
+   "section_end": 920
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 920,
+   "doc_offset": 920,
+   "heading_end": 937,
+   "bbox": [
+    166.9,
+    413.1,
+    289.7,
+    427.4
+   ],
+   "section_end": 1562
+  },
+  {
+   "heading": "Learning objectives",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1562,
+   "doc_offset": 1562,
+   "heading_end": 1581,
+   "bbox": [
+    166.9,
+    553.0,
+    292.3,
+    567.4
+   ],
+   "section_end": 2482
+  },
+  {
+   "heading": "Description of the module",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 384,
+   "doc_offset": 2482,
+   "heading_end": 2507,
+   "bbox": [
+    166.9,
+    220.2,
+    338.7,
+    234.6
+   ],
+   "section_end": 3871
+  },
+  {
+   "heading": "Usage",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1773,
+   "doc_offset": 3871,
+   "heading_end": 3876,
+   "bbox": [
+    166.9,
+    482.6,
+    200.0,
+    494.5
+   ],
+   "section_end": 4184
+  },
+  {
+   "heading": "Example of instruction",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2086,
+   "doc_offset": 4184,
+   "heading_end": 4206,
+   "bbox": [
+    166.9,
+    576.7,
+    290.2,
+    588.6
+   ],
+   "section_end": 4288
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2190,
+   "doc_offset": 4288,
+   "heading_end": 4298,
+   "bbox": [
+    166.9,
+    638.1,
+    237.6,
+    652.4
+   ],
+   "section_end": 4615
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2096,
+   "text": "A short course about fitting models with the\nscipy.optimize module\nAriel Rokem1\n\n1 The University of Washington eScience Institute\n\nSummary\n\nFitting models and testing the match of the models to the measured data is a fundamental\nactivity in many fields of science. This short (approximately 3-hour) course (available at:\nhttps://github.com/arokem/scipy-optimize) aims to teach participants to use the Scipy\nlibrary’s optimize module to fit models to data (Jones et al. 2001). Using data from a\npsychology experiment (Rokem and Landau 2016) as an example, the course motivates\nthe use of explicit mathematical models to explain and predict data and compares linear\nmodels and non-linear models. The core of the lesson focuses on fitting a curve with\nthe curve_fit function. The course also introduces the idea of model comparison with\ncross-validation for evaluation and selection between non-nested non-linear models.\n\nStatement of need\n\nModel fitting is useful in many different fields of research, but optimization for model\nfitting is not a topic that is usually covered in introductory statistics or computing classes\nin many fields (e.g., psychology). This course fills an existing need for hands-on curriculum\nthat goes beyond the topics taught in introductory computing workshops, such as Software\nCarpentry, providing material for follow-up workshops on advanced/intermediate topics.\nThe target audience for this course is researchers or students with some programming\nknowledge (e.g., having participated in a Software Carpentry workshop beforehand).\n\nLearning objectives\n\nIn addition to the general objectives of this lessson, specific learning objectives are defined\nfor each part of the lesson:\nPart 1:\n• Learners can define what a model is.\n• Learners can define model parameters and model fitting.\n• Learners can restate the benefits of modeling\n• Learners can explain the utility of modeling applied to their data.\nPart 2:\n• Learners can identify a linear model.\n• Learners can use numpy to fit a linear model to data\n• Learners can evaluate a model using model residuals.\nPart 3:",
+   "margin_text": "DOI: 10.21105/jose.00016\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 26 April 2018\nPublished: 04 July 2018\nLicense\nAuthors of papers retain copyright\nand release the work under a Creative Commons Attribution 4.0 International License (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2098,
+   "char_end": 4615,
+   "text": "• Learners can identify a nonlinear model, and discuss the differences between linear\nand nonlinear models\n• Learners can use scipy.optimize to fit a nonlinear model to data.\n• Learners can calculate and display model residuals for nonlinear models\nPart 4:\n• Learners can define and identify overfitting.\n• Learners can implement split-half cross-validation to evaluate model error.\n\nDescription of the module\n\nThis course originated from a blog post that extended the final exercise for the Software\nCarpentry instructor training (2013). It was then also taught as a remote online workshop,\nas part of a series of remote workshops organized by the UC Davis Data Intensive Biology\nLab.\nThe data used in the course comes from an experiment in visual neuroscience (Rokem\nand Landau 2016), but follows a format that is similar to data formats in many fields of\nscience: repeated observations of a binary response (dependent) variable, for which the\nprobability of a particular response depends on a known (independent) input variable. At\nthe outset of the course, learners follow along as we read the data from a comma-separated\nfile, plot the data, and transform it into a plot of probability of response as a function of\ninput. The core of the course is a series of lessons on modeling these data: initially using\na linear model, and then using non-linear models. This allows learners to understand and\ndescribe the distinction between these. The course introduces a functional form for these\ndata and then uses the curve_fit function from the scipy.optimize module to fit these\nfunctional forms, with a sum-of-squared-errors objective function. The course also briefly\nintroduces model comparison using cross-validation and motivates this with an example\nof over-fitting.\n\nUsage\n\nTo use these instructional materials, it is recommended that the instructor type out the\ncode in an interactive environment, such as a Jupyter notebook, while learners follow\nalong on their own machines. For this purpose, prerequisites and setup instructions are\nprovided on the first page of the lesson.\n\nExample of instruction\n\nA video of an example of instruction using this lesson is available on YouTube\n\nReferences\n\nJones, Eric, Travis Oliphant, Pearu Peterson, and others. 2001. “SciPy: Open Source\nScientific Tools for Python.” http://www.scipy.org/.\nRokem, Ariel, and Ayelet Nina Landau. 2016. “The Interaction of Orientation-Specific\nSurround Suppression and Visual-Spatial Attention.” bioRxiv. https://doi.org/10.1101/\n091553.",
+   "margin_text": ""
+  }
+ ]
+}

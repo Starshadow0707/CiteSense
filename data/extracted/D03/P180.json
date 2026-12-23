@@ -1,0 +1,264 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P180",
+ "doi": "10.21105/joss.10439",
+ "title": "Mighty: A Comprehensive Tool for Studying Generalization, Meta-RL and AutoRL",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.10439.pdf",
+ "pdf_sha256": "630d4436a50dee3cd33f918eaff7bf768b4d1f534f0bd8bc38bfb78046477a57",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 8,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 344,
+   "doc_offset": 344,
+   "heading_end": 351,
+   "bbox": [
+    166.9,
+    279.1,
+    213.8,
+    290.6
+   ],
+   "section_end": 1442
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1442,
+   "doc_offset": 1442,
+   "heading_end": 1459,
+   "bbox": [
+    166.9,
+    456.9,
+    261.1,
+    468.4
+   ],
+   "section_end": 4606
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1431,
+   "doc_offset": 4606,
+   "heading_end": 4624,
+   "bbox": [
+    166.9,
+    415.7,
+    253.8,
+    427.3
+   ],
+   "section_end": 6692
+  },
+  {
+   "heading": "Software Design",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6692,
+   "heading_end": 6707,
+   "bbox": [
+    166.9,
+    101.0,
+    249.0,
+    112.6
+   ],
+   "section_end": 10552
+  },
+  {
+   "heading": "Usage Example",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 3860,
+   "doc_offset": 10552,
+   "heading_end": 10565,
+   "bbox": [
+    166.9,
+    697.3,
+    244.4,
+    708.9
+   ],
+   "section_end": 10904
+  },
+  {
+   "heading": "Research Impact Statement",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 182,
+   "doc_offset": 10904,
+   "heading_end": 10929,
+   "bbox": [
+    166.9,
+    164.8,
+    307.6,
+    176.4
+   ],
+   "section_end": 11419
+  },
+  {
+   "heading": "Empirical Validation",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 697,
+   "doc_offset": 11419,
+   "heading_end": 11439,
+   "bbox": [
+    166.9,
+    270.9,
+    268.1,
+    282.5
+   ],
+   "section_end": 12932
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 2210,
+   "doc_offset": 12932,
+   "heading_end": 12948,
+   "bbox": [
+    166.9,
+    669.7,
+    262.2,
+    681.3
+   ],
+   "section_end": 13606
+  },
+  {
+   "heading": "AI Usage Disclosure",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 140,
+   "doc_offset": 13606,
+   "heading_end": 13625,
+   "bbox": [
+    166.9,
+    140.9,
+    269.5,
+    152.5
+   ],
+   "section_end": 14075
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 609,
+   "doc_offset": 14075,
+   "heading_end": 14085,
+   "bbox": [
+    166.9,
+    235.0,
+    221.0,
+    246.6
+   ],
+   "section_end": 25432
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3173,
+   "text": "Mighty: A Comprehensive Tool for Studying\nGeneralization, Meta-RL and AutoRL\nAditya Mohan 1*¶, Theresa Eimer 1*, Carolin Benjamins 1, Marius\nLindauer 1,3, and André Biedenkapp 2\n\n1 Leibniz University Hannover, Germany 2 University of Freiburg, Germany 3 L3S Research Center,\nGermany ¶ Corresponding author * These authors contributed equally.\n\nSummary\nRobust generalization, rapid adaptation, and automated tuning are critical for deploying\nreinforcement learning (RL) in real-world settings. Yet research in these areas remains\nfragmented across non-standard codebases and custom orchestration scripts. We introduce\nMighty, an open-source library that unifies contextual generalization, Meta-RL, and AutoRL\nwithin a single modular interface. Mighty cleanly separates the Agent from a configurable\nenvironment modeled as a Contextual MDP, decoupling inner-loop updates from outer-loop\nadaptations. This enables unified support for: (i) contextual generalization and curriculum\nlearning (e.g., unsupervised environment design), (ii) bi-level meta-learning (e.g., MAML, blackbox strategies), and (iii) automated hyperparameter and architecture search (e.g. Bayesian\noptimization, evolutionary strategies, population‐based training). We outline Mighty’s design\nand validate its implementation on standard RL benchmarks. By offering a unified modular\nplatform, Mighty simplifies experimentation and accelerates research on robust, adaptable RL.\n\nStatement of need\nReinforcement learning (RL) has emerged as a powerful decision-making paradigm in complex\nand dynamic environments. Despite impressive successes in domains such as games (Badia et\nal., 2020; Silver et al., 2016; Vasco et al., 2024) and robotics (Lee et al., 2020), RL algorithms\nfrequently overfit their training conditions and struggle to generalize to new tasks (Benjamins\net al., 2023; Kirk et al., 2023; Mohan et al., 2024). Addressing this challenge requires methods\nthat not only learn efficiently on a single task but also adapt rapidly to novel settings and\nautomatically tune their learning process.\nRecent research has advanced in three complementary directions: (i) Generalization in RL\n(Benjamins et al., 2023; Cho et al., 2024; Mohan et al., 2024), (ii) Meta-RL methods (Beck et\nal., 2025; Kaushik et al., 2020), and (iii) Automated RL (AutoRL) (Eimer et al., 2023; Mohan\net al., 2023; Parker-Holder et al., 2022). Although each has led to promising algorithms,\nresearchers frequently resort to fragmented codebases and ad hoc scripting across environment\ndesign, RL training, and meta-optimization. This fragmentation increases engineering effort,\nimpedes rapid iteration, and undermines reproducibility (Dizon-Paradis et al., 2024).\nWe introduce Mighty: a modular library designed to enable research at the intersection of\ngeneralization, Meta-RL, and AutoRL. Mighty enforces a clean and principled separation\nbetween inner- and outer-loop processes, making it easy to combine, for example, curricula,\ncontext adaptation, and automated tuning within a unified framework. Users can prototype\nnew methods, compose existing ones, and run controlled comparisons - all without ad hoc\norchestration code.",
+   "margin_text": "DOI: 10.21105/joss.10439\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Abhishek Tiwari\nReviewers:\n• @janikmu\n• @kvr06-ai\n\nSubmitted: 20 January 2026\nPublished: 28 July 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3175,
+   "char_end": 6690,
+   "text": "TASK\nTASK\nagent\nadapt\npolicy\nbuffer\nagent\nRUNNER\nagent\nand\nobservation\nupdate\nmodel\nenv\nonline\ninner-loop\nreward\nenvironment\nupdates:\naction\nTask/RL\nES\nstandard RL\nstats:\nalgorithm\nenvironment\nreturn,\nMAML\no u t e r lo o p\ntransition dynamics reward function\nv a lu e f u n c-\n...\na d a p t a t io n:\ncontext\nt io n , l o s s\nMeta RL\ninitial state distribution\nmetrics,\nalgorithm\n...\nMIGHTY's CONCEPT\nMIGHTY's MODULES\n\nFigure 1: Overview of Mighty’s concept and modules.\n\nMighty is designed around three design principles: flexibility, smooth integration with existing\nlibraries, and environment parallelization. First, flexibility is central. Mighty exposes transitions,\npredictions, networks, and environments to meta-methods, enabling a broad range of research\npatterns including black-box outer loops, algorithm-informed inner loops, and environment-level\ninterventions. Second, Mighty integrates smoothly with Gymnasium (Towers et al., 2024),\nPufferLib (Suarez, 2025), CARL (Benjamins et al., 2023), and can interface with tools such as\nevosax (Lange, 2023) in under 100 lines of code. This minimizes the glue code while preserving\nflexibility. Finally, Mighty uses standard Python and PyTorch for optimized networks with\nvectorized CPU environments for fast environment interaction. This design offers high training\nspeeds, even for purely CPU-based environments, without sacrificing algorithmic modularity or\ncode clarity.\n\nState of the field\nThe rapidly growing ecosystem of RL libraries spans diverse design philosophies - from low-level\ncomposability (Weng et al., 2022) to turnkey baselines (Huang et al., 2022; Raffin et al.,\n2021) and massive-scale engines (Toledo, 2024) - making direct comparison and tool selection\nchallenging. Modular research frameworks expose the internal building blocks of an RL pipeline\nas standalone components that can be re-combined to quickly prototype new algorithms.\nTorchRL (Bou et al., 2023) pioneered this approach in the PyTorch ecosystem, introducing\nthe TensorDict abstraction to seamlessly pass the observations, actions and rewards between\nmodules. Tianshou (Weng et al., 2022) offers a similarly flexible design with separate Policy,\nCollector, and Buffer classes, enabling researchers to switch custom exploration strategies\nor data collection schemes with minimal boilerplate. Although these libraries excel at inner\nloop algorithm development and fine‐grained experimentation, counter to Mighty, they leave\nhigher‐order workflows such as curriculum learning or meta-adaptation across tasks to external\nscripts or user‐written loops. Monolithic baselines such as Stable-baselines3 (SB3) (Raffin et\nal., 2021) and CleanRL/PureJaxRL (Huang et al., 2022; Lu et al., 2022) prioritize ease of use\nand reproducibility. However, this simplicity comes at the cost of extensibility: SB3’s algorithms\nhide most of the training loop behind a single learn() call, and CleanRL’s single file scripts\nare not designed for import or extension. Scalable platforms such as RLlib (Liang et al., 2018;\nWu et al., 2021) and STOIX (Toledo, 2024) focus on maximizing throughput and supporting\ndistributed execution. Although these systems shine when running large experiments, their\nAPIs do not natively unify component modularity with built‐in meta-learning or curriculum\ndesign. Mighty occupies the middle ground, offering efficient single-node performance via\nPyTorch, straightforward multicore environment parallelism, and a modular interface within\nthe same cohesive framework.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6692,
+   "char_end": 10720,
+   "text": "Software Design\nMighty is organized around three abstractions: (i) an Agent assembled from modular\ncomponents (exploration, buffer, update rule, network parameterization), (ii) a Contextual\nMDP interface that treats environments as families parameterized by context, and (iii) a\nmeta-layer split into runners (between-run orchestration such as HPO or population methods)\nand meta-components (within-run interventions via hook points). This separation keeps the\ntraining loop stable while enabling extension through Hydra configuration rather than editing\ncore code.\nUser Interface: Mighty prioritizes usability and flexibility. We use Hydra (Yadan, 2019) for\nstructured configuration files that expose all relevant training details without overwhelming new\nusers. This also plugs Mighty into Hydra’s ecosystem for cluster execution and hyperparameter\noptimization. The algorithm components in Mighty are modular and can be replaced via\nconfigurations, allowing users to integrate new components without editing the training loop.\nThis keeps projects small, maintainable, and research-focused. For example, to integrate\ndomain randomization (Tobin et al., 2017) via Syllabus (Sullivan et al., 2025), we need around\n100 lines of code each to interface Syllabus and build a custom task wrapper. With the Mighty\nproject template as a base, less than 200 lines of Python code and three configuration files are\nenough for a full evaluation, including hyperparameter optimization and cluster deployment\n(see the project repository including results).\nAgent Framework: Mighty includes three base RL algorithms - DQN (Mnih et al., 2015),\nSAC (Haarnoja et al., 2018) and PPO (Schulman et al., 2017) - built from four modular\ncomponents: exploration policy, replay buffer, update function, and model parameterization.\nEach component is easily extendable, allowing users to swap in new methods without rewriting\nthe entire algorithm or touching the training loop. Since these modules capture most of the\nalgorithmic logic, this design supports a wide range of research. Our documentation features\nan overview on when and how to use each of Mighty’s abstractions.\nMeta-Learning Framework: Mighty’s support for meta-methods is unique in the RL landscape.\nIt offers two key abstractions: runners and meta-components. Runners control training\nlifecycles, interacting with agents and environments while accessing artifacts like performance\nmetrics and policy weights. This supports use cases such as hyperparameter optimization,\npolicy search with evolutionary methods (e.g., our evosax (Lange, 2023) runner), and more\ncomplex-to-implement Meta-RL algorithms like MAML (Finn et al., 2017), which jointly adapts\npolicy and environment. Meta-components operate within a single run, with access to six hook\npoints and full training context. They can implement curriculum generation, intrinsic rewards,\nor dynamic hyperparameter schedules. Both runners and meta-components are modular,\ncomposable, and compatible across base agents.\nCurrently Implemented Methods: Mighty is primarily a platform to implement new research,\nbut comes with several built-in options that demonstrate Mighty’s functionality (a full overview\ncan be found in our documentation). The 𝜖𝑧-greedy exploration of Dabney et al. (2021) (the\ntemporally-extended variant of 𝜖-greedy, where each exploratory step also samples a duration 𝑧\nfor which the chosen action is repeated), prioritized replay buffer (Schaul et al., 2016), and\nDDQN (van Hasselt et al., 2016) update each expand upon the core agents. In addition to our\nevosax runner, the meta-components show online interactions with hyperparameters (cosine\nannealing; (Loshchilov & Hutter, 2017)), transitions (RND and NovelD; (Burda et al., 2019;\nZhang et al., 2021)) and contextual environments (PLR and SPaCE; (Eimer et al., 2021; Jiang\net al., 2021)).\n\nUsage Example\n\n# Train a PPO agent on a contextual environment\npython mighty/run_mighty.py 'algorithm=ppo' 'environment=carl/cartpole' \\\n'+env_kwargs.num_contexts=10' \\",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10722,
+   "char_end": 13464,
+   "text": "'+algorithm_kwargs.meta_methods=[mighty.mighty_meta.RND]'\n\n# Run hyperparameter optimization with SMAC\npython mighty/run_mighty.py --config-name=hypersweeper_smac_example_config -m\n\nResearch Impact Statement\nMighty’s research contribution is a unified experimental substrate for studying generalization,\nMeta-RL, and AutoRL under consistent orchestration. By standardizing the interfaces for\ncontextual environments and outer-loop optimization, Mighty reduces ad hoc scripting, improves\ncomparability across methods, and supports reproducible ablations. Mighty is intended to\naccelerate research iteration rather than introduce a new RL algorithm or claim state-of-the-art\nperformance by itself.\n\nEmpirical Validation\nWe validate our implementations by comparing them with Open RL Benchmark results (Huang\net al., 2024). Our aim is not to outperform existing baselines, but to demonstrate that Mighty\nachieves comparable performance at similar training budgets. The following table reports the\nnumber of training steps, average wall clock time, and comparison of the final results between\nour implementations and the Open RL Benchmark reference values.\n\nOpen RL Benchmark\nAlgorithm\nEnvironment Steps\nTime (min) Final Return\nReturn\nDQN\nMountainCar 5e5\n51.1\n-200.00 ±\n-189.92 ± 11.00\n0.00\nDQN\nCartPole\n5e5\n60.41\n486.40 ±\n499.92 ± 0.00\n30.77\nPPO\nMountainCar 5e5\n3.03\n-200.00 ±\n-200.00 ± 0.00\n0.00\nPPO\nCartPole\n5e5\n3.67\n479.80 ±\n487.48 ± 6.79\n17.21\nSAC\nWalker2D\n1e6\n353.13\n4478.67 ±\n4471.15 ± 1896.34\n689.22\nSAC\nHalfCheetah\n1e6\n302.53\n10588.34 ±\n10958.60 ± 1335.62\n874.19\n\nThe trends that broadly align are: PPO and DQN on CartPole closely track Open RL Benchmark,\nand PPO on MountainCar reproduces the expected −200 plateau. Deviations appear where\nexploration and continuous-control dynamics matter more: DQN on MountainCar remains at\n−200 on our runs while Open RL Benchmark occasionally escapes. SAC in Walker2D and\nHalfCheetah remains close to the mean performance reported by Open RL Benchmark, and\nwithin the variance of their performance across seeds. In general, the results demonstrate\nthat Mighty’s implementations reproduce the results of established baselines, both in sample\nefficiency and runtime.\n\nAcknowledgements\nWe acknowledge contributions from the AutoML community and thank the developers of CARL,\nDACBench, and other integrated frameworks that make Mighty’s unified interface possible.\nTheresa Eimer, Aditya Mohan, and Marius Lindauer acknowledge funding by the German\nResearch Foundation (DFG) under LI 2801/10-1. Carolin Benjamins and Marius Lindauer\nacknowledge funding by the German Research Foundation (DFG) under LI 2801/7-1. André\nBiedenkapp acknowledges funding through the research network “Responsive and Scalable",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13466,
+   "char_end": 16912,
+   "text": "Learning for Robots Assisting Humans” (ReScaLe) of the University of Freiburg. The ReScaLe\nproject is funded by the Carl Zeiss Foundation.\n\nAI Usage Disclosure\nWe used large language model tools in a limited capacity for language editing (clarity,\nconciseness, and grammar) and, in the software repository, to assist with and co-author\nsome commits (e.g., dependency and compatibility fixes), as reflected in the corresponding\ncommit trailers. All technical claims, software design, experiments, and results were produced\nand verified by the authors, who take full responsibility for the paper and the code.\n\nReferences\nBadia, A., Piot, B., Kapturowski, S., Sprechmann, P., Vitvitskyi, A., Guo, Z., & Blundell, C.\n(2020). Agent57: Outperforming the Atari human benchmark. In H. Daumé III & A. Singh\n(Eds.), Proceedings of the 37th international conference on machine learning (ICML’20)\n(Vol. 119, pp. 507-517). PMLR. https://proceedings.mlr.press/v119/badia20a.html\nBeck, J., Vuorio, R., Liu, E., Xiong, Z., Zintgraf, L., Finn, C., & Whiteson, S. (2025). A\ntutorial on meta-reinforcement learning. Foundations and Trends in Machine Learning,\n18(2-3), 224-384. https://doi.org/10.1561/2200000080\nBenjamins, C., Eimer, T., Schubert, F., Mohan, A., Döhler, S., Biedenkapp, A., Rosenhan, B.,\nHutter, F., & Lindauer, M. (2023). Contextualize me - the case for context in reinforcement\nlearning. Transactions on Machine Learning Research. https://openreview.net/forum?id=\nY42xVBQusn\nBou, A., Bettini, M., Dittert, S., Kumar, V., Sodhani, S., Yang, X., De Fabritiis, G., &\nMoens, V. (2023). TorchRL: A data-driven decision-making library for PyTorch. https:\n//doi.org/10.48550/arXiv.2306.00577\nBurda, Y., Edwards, H., Pathak, D., Storkey, A., Darrell, T., & Efros, A. (2019). Large-scale\nstudy of curiosity-driven learning. The Seventh International Conference on Learning\nRepresentations (ICLR’19). https://openreview.net/forum?id=rJNwDjAqYX\nCho, J., Jayawardana, V., Li, S., & Wu, C. (2024). Model-based transfer learning for contextual\nreinforcement learning. Proceedings of the 38th International Conference on Advances in\nNeural Information Processing Systems (NeurIPS’24). https://doi.org/10.52202/079017-\n2801\nDabney, W., Ostrovski, G., & Barreto, A. (2021). Temporally-extended 𝜖-greedy exploration.\nThe Ninth International Conference on Learning Representations (ICLR’21). https://\nopenreview.net/forum?id=ONBPHFZ7zG4\nDizon-Paradis, O., Wormald, S., Capecci, D., Bhandarkar, A., & Woodard, D. (2024).\nResource usage evaluation of discrete model-free deep reinforcement learning algorithms.\nReinforcement Learning Journal, 5, 2162-2177. https://rlj.cs.umass.edu/2024/papers/\nPaper304.html\nEimer, T., Biedenkapp, A., Hutter, F., & Lindauer, M. (2021). Self-paced context evaluation\nfor contextual reinforcement learning. In M. Meila & T. Zhang (Eds.), Proceedings of the\n38th international conference on machine learning (ICML’21) (Vol. 139, pp. 2948-2958).\nPMLR. https://proceedings.mlr.press/v139/eimer21a.html\nEimer, T., Lindauer, M., & Raileanu, R. (2023). Hyperparameters in reinforcement learning\nand how to tune them. In A. Krause, E. Brunskill, K. Cho, B. Engelhardt, S. Sabato, &\nJ. Scarlett (Eds.), Proceedings of the 40th international conference on machine learning\n(ICML’23) (Vol. 202). PMLR. https://proceedings.mlr.press/v202/eimer23a.html\nFinn, C., Abbeel, P., & Levine, S. (2017). Model-agnostic meta-learning for fast adaptation",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 16914,
+   "char_end": 20551,
+   "text": "of deep networks. In D. Precup & Y. Teh (Eds.), Proceedings of the 34th international\nconference on machine learning (ICML’17) (Vol. 70, pp. 1126-1135). Proceedings of\nMachine Learning Research. https://proceedings.mlr.press/v70/finn17a.html\nHaarnoja, T., Zhou, A., Abbeel, P., & Levine, S. (2018). Soft actor-critic: Off-policy maximum\nentropy deep reinforcement learning with a stochastic actor. In J. Dy & A. Krause (Eds.),\nProceedings of the 35th international conference on machine learning (ICML’18) (Vol.\n80). Proceedings of Machine Learning Research. https://proceedings.mlr.press/v80/\nhaarnoja18b.html\nHuang, S., Dossa, R., Ye, C., Braga, J., Chakraborty, D., Mehta, K., & Araújo, J. (2022).\nCleanRL: High-quality single-file implementations of deep reinforcement learning algorithms.\nJournal of Machine Learning Research, 23(274), 1-18. http://jmlr.org/papers/v23/21-\n1342.html\nHuang, S., Gallouédec, Q., Felten, F., Raffin, A., Dossa, R. F. J., Zhao, Y., Sullivan,\nR., Makoviychuk, V., Makoviichuk, D., Danesh, M. H., & others. (2024). Open RL\nBenchmark: Comprehensive tracked experiments for reinforcement learning. arXiv Preprint\narXiv:2402.03046. https://doi.org/10.48550/arXiv.2402.03046\nJiang, M., Grefenstette, E., & Rocktäschel, T. (2021). Prioritized level replay. In M. Meila &\nT. Zhang (Eds.), Proceedings of the 38th international conference on machine learning\n(ICML’21) (Vol. 139). PMLR. https://proceedings.mlr.press/v139/jiang21b.html\nKaushik, R., Anne, T., & Mouret, J.-B. (2020). Fast online adaptation in robotics through metalearning embeddings of simulated priors. IEEE/RSJ International Conference on Intelligent\nRobots and Systems, (IROS’20). https://doi.org/10.1109/iros45743.2020.9341462\nKirk, R., Zhang, A., Grefenstette, E., & Rocktäschel, T. (2023). A survey of zero-shot\ngeneralisation in deep reinforcement learning. Journal of Artificial Intelligence Research\n(JAIR), 76, 201-264. https://doi.org/10.1613/jair.1.14174\nLange, R. T. (2023). evosax: JAX-based evolution strategies. Proceedings of the Companion\nConference on Genetic and Evolutionary Computation (GECCO’23), 659-662. https:\n//doi.org/10.1145/3583133.3590733\nLee, J., Hwangbo, J., Wellhausen, L., Koltun, V., & Hutter, M. (2020). Learning quadrupedal\nlocomotion over challenging terrain. Science Robotics, 5(47), eabc5986. https://doi.org/\n10.1126/scirobotics.abc5986\nLiang, E., Liaw, R., Nishihara, R., Moritz, P., Fox, R., Goldberg, K., Gonzalez, J., Jordan, M.,\n& Stoica, I. (2018). RLlib: Abstractions for distributed reinforcement learning. In J. Dy &\nA. Krause (Eds.), Proceedings of the 35th international conference on machine learning\n(ICML’18) (Vol. 80). Proceedings of Machine Learning Research. https://proceedings.mlr.\npress/v80/liang18b.html\nLoshchilov, I., & Hutter, F. (2017). SGDR: Stochastic gradient descent with warm restarts. The\nFifth International Conference on Learning Representations (ICLR’17). https://openreview.\nnet/forum?id=Skq89Scxx\nLu, C., Kuba, J., Letcher, A., Metz, L., Witt, C. de, & Foerster, J. (2022). Discovered policy\noptimisation. Advances in Neural Information Processing Systems. https://dl.acm.org/\ndoi/10.5555/3600270.3601467\nMnih, V., Kavukcuoglu, K., Silver, D., Rusu, A., Veness, J., Bellemare, M., Graves, A.,\nRiedmiller, M., Fidjeland, A., Ostrovski, G., Petersen, S., Beattie, C., Sadik, A., Antonoglou,\nI., King, H., Kumaran, D., Wierstra, D., Legg, S., & Hassabis, D. (2015). Humanlevel control through deep reinforcement learning. Nature, 518(7540), 529-533. https:\n//doi.org/10.1038/nature14236\nMohan, A., Benjamins, C., Wienecke, K., Dockhorn, A., & Lindauer, M. (2023). AutoRL",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 20553,
+   "char_end": 24137,
+   "text": "hyperparameter landscapes. In A. Faust, C. White, F. Hutter, R. Garnett, & J. Gardner\n(Eds.), Proceedings of the second international conference on automated machine learning.\nProceedings of Machine Learning Research. https://proceedings.mlr.press/v224/mohan23a.\nhtml\nMohan, A., Zhang, A., & Lindauer, M. (2024). Structure in deep reinforcement learning:\nA survey and open problems. Journal of Artificial Intelligence Research, 79. https:\n//doi.org/10.1613/jair.1.15703\nParker-Holder, J., Rajan, R., Song, X., Biedenkapp, A., Miao, Y., Eimer, T., Zhang, B., Nguyen,\nV., Calandra, R., Faust, A., Hutter, F., & Lindauer, M. (2022). Automated reinforcement\nlearning (AutoRL): A survey and open problems. Journal of Artificial Intelligence Research\n(JAIR), 74, 517-568. https://doi.org/10.1613/jair.1.13596\nRaffin, A., Hill, A., Gleave, A., Kanervisto, A., Ernestus, M., & Dormann, N. (2021). Stablebaselines3: Reliable reinforcement learning implementations. Journal of Machine Learning\nResearch, 22(268), 1-8. http://jmlr.org/papers/v22/20-1364.html\nSchaul, T., Quan, J., Antonoglou, I., & Silver, D. (2016). Prioritized experience replay. The\nFourth International Conference on Learning Representations (ICLR’16). https://doi.org/\n10.48550/arXiv.1511.05952\nSchulman, J., Wolski, F., Dhariwal, P., Radford, A., & Klimov, O. (2017). Proximal policy\noptimization algorithms. arXiv:1707.06347 [Cs.LG]. https://doi.org/10.48550/arXiv.1707.\n06347\nSilver, D., Huang, A., Maddison, C., Guez, A., Sifre, L., Driessche, G., Schrittwieser, J.,\nAntonoglou, I., Panneershelvam, V., Lanctot, M., Dieleman, S., Grewe, D., Nham, J.,\nKalchbrenner, N., Sutskever, I., Lillicrap, T., Leach, M., Kavukcuoglu, K., Graepel, T., &\nHassabis, D. (2016). Mastering the game of Go with deep neural networks and tree search.\nNature, 529(7587), 484-489. https://doi.org/10.1038/nature16961\nSuarez, J. (2025). PufferLib 2.0: Reinforcement learning at 1M steps/s. Reinforcement\nLearning Journal, 6, 1378-1388. https://rlj.cs.umass.edu/2025/papers/Paper151.html\nSullivan, R., Pégoud, R., Rehman, A., Yang, X., Huang, J., Verma, A., Mitra, N., & Dickerson,\nJ. (2025). Syllabus: Portable curricula for reinforcement learning agents. Reinforcement\nLearning Journal, 6, 1816-1855. https://rlj.cs.umass.edu/2025/papers/Paper193.html\nTobin, J., Fong, R., Ray, A., Schneider, J., Zaremba, W., & Abbeel, P. (2017). Domain\nrandomization for transferring deep neural networks from simulation to the real world.\n2017 IEEE/RSJ International Conference on Intelligent Robots and Systems, IROS, 23-30.\nhttps://doi.org/10.1109/iros.2017.8202133\nToledo, E. (2024). Stoix: Distributed single-agent reinforcement learning end-to-end in JAX.\nhttps://github.com/EdanToledo/Stoix\nTowers, M., Kwiatkowski, A., Terry, J., Balis, J., De Cola, G., Deleu, T., Goulão, M.,\nKallinteris, A., Krimmel, M., KG, A., & others. (2024). Gymnasium: A standard\ninterface for reinforcement learning environments. arXiv Preprint arXiv:2407.17032. https:\n//doi.org/10.48550/arXiv.2407.17032\nvan Hasselt, H., Guez, A., & Silver, D. (2016). Deep reinforcement learning with double\nQ-learning. In D. Schuurmans & M. Wellman (Eds.), Proceedings of the Thirtieth\nAAAI Conference on Artificial Intelligence (AAAI’16) (pp. 2094-2100). AAAI Press.\nhttps://doi.org/10.1609/aaai.v30i1.10295\nVasco, M., Seno, T., Kawamoto, K., Subramanian, K., Wurman, P., & Stone, P. (2024). A\nsuper-human vision-based reinforcement learning agent for autonomous racing in Gran\nTurismo. Reinforcement Learning Journal, 4, 1674-1710. https://rlj.cs.umass.edu/2024/\npapers/Paper213.html",
+   "margin_text": ""
+  },
+  {
+   "page": 8,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 24139,
+   "char_end": 25432,
+   "text": "Weng, J., Chen, H., Yan, D., You, K., Duburcq, A., Zhang, M., Su, Y., Su, H., & Zhu, J.\n(2022). Tianshou: A highly modularized deep reinforcement learning library. Journal of\nMachine Learning Research, 23(267), 1-6. http://jmlr.org/papers/v23/21-1127.html\nWu, Z., Liang, E., Luo, M., Mika, S., Gonzalez, J., & Stoica, I. (2021). RLlib flow: Distributed\nreinforcement learning is a dataflow problem. In M. Ranzato, A. Beygelzimer, K. Nguyen, P.\nLiang, J. Vaughan, & Y. Dauphin (Eds.), Proceedings of the 35th international conference\non advances in neural information processing systems (NeurIPS’21). Curran Associates.\nhttps://proceedings.neurips.cc/paper/2021/hash/2bce32ed409f5ebcee2a7b417ad9beed-\nAbstract.html\nYadan, O. (2019). Hydra - a framework for elegantly configuring complex applications.\nhttps://github.com/facebookresearch/hydra\nZhang, T., Xu, H., Wang, X., Wu, Y., Keutzer, K., Gonzalez, J., & Tian, Y. (2021). NovelD:\nA simple yet effective exploration criterion. In M. Ranzato, A. Beygelzimer, K. Nguyen, P.\nLiang, J. Vaughan, & Y. Dauphin (Eds.), Proceedings of the 35th international conference\non advances in neural information processing systems (NeurIPS’21). Curran Associates.\nhttps://proceedings.neurips.cc/paper/2021/hash/d428d070622e0f4363fceae11f4a3576-\nAbstract.html",
+   "margin_text": ""
+  }
+ ]
+}

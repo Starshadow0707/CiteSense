@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P378",
+ "doi": "10.21105/joss.00436",
+ "title": "Masks2Metrics (M2M): A Matlab Toolbox for Gold Standard Morphometrics",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.00436.pdf",
+ "pdf_sha256": "9fa132ede2c22baa724cab284942d6fbc4530af776c52720e65fb6bd4f86a530",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 316,
+   "doc_offset": 316,
+   "heading_end": 323,
+   "bbox": [
+    166.9,
+    270.2,
+    228.2,
+    284.5
+   ],
+   "section_end": 3578
+  },
+  {
+   "heading": "Authors and Affiliations",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 232,
+   "doc_offset": 3578,
+   "heading_end": 3602,
+   "bbox": [
+    166.9,
+    159.4,
+    321.5,
+    173.8
+   ],
+   "section_end": 3828
+  },
+  {
+   "heading": "Contributors",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 482,
+   "doc_offset": 3828,
+   "heading_end": 3840,
+   "bbox": [
+    166.9,
+    261.5,
+    248.4,
+    275.8
+   ],
+   "section_end": 4165
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 819,
+   "doc_offset": 4165,
+   "heading_end": 4175,
+   "bbox": [
+    166.9,
+    375.5,
+    237.5,
+    389.8
+   ],
+   "section_end": 7224
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3344,
+   "text": "Masks2Metrics (M2M): A Matlab Toolbox for Gold\nStandard Morphometrics\nShadia Mikhael1 and Calum Gray1, 2\n\n1 Edinburgh Imaging, The Chancellor’s Building, 1st floor, FU303e, 49 Little France Crescent,\nEdinburgh, Scotland, UK, EH16 4SB. 2 Edinburgh Clinical Research Facility, University of\nEdinburgh, Edinburgh, UK.\n\nSummary\n\nHuman brains undergo morphometric changes over a lifetime, from conception through\nto birth, infancy, adolescence, adulthood, and old age (Thambisetty et al. (2010); Madan\nand Kensinger (2016)). This is further compounded by the changes associated with various brain pathologies such as tumours (e.g. Bauer et al. (2013)) and dementia (e.g.,\nB. C. Dickerson et al. (2011)). It is therefore essential to accurately and scientifically\ncharacterise such changes by using an array of morphologic measurements, for a better understanding of the natural progression of ageing and disease (Mills et al. (2016); Madan\n(2017)). While many existing brain image analysis tools (e.g., FreeSurfer (Fischl et al.\n(2004); Desikan et al. (2006)), BrainSuite (Shattuck and Leahy (2002)), and BrainVISA\n(Kochunov et al. (2012))) automatically compute such data from a 3-dimensional (3D)\nbrain image, they lack the ability to do so for the equivalent manually-traced regions of\ninterest (ROIs). This is all the more significant as such ROIs are considered as the gold\nstandard, thus making knowledge of their metrics essential.\nWe have developed an automated Matlab-based tool, Masks2Metrics (Mikhael and Gray\n(2017)), that calculates three metrics for a given ROI in a 3D image: thickness, volume\nand suface area. An ROI is defined by a pair of binary masks (in NIfTI file format)\nrepresenting its outer and inner borders, each of which are drawn continuously along\none direction (x-, y- or z-axis). In the specific case of brain images, when the ROI\ndescribes a gyrus, its paired masks would correspond to grey matter (GM) and white\nmatter (WM) curves. The paired ROI NIfTI (.nii) masks are expected to be of the form\nsubj_roi_hem_gm/wmsegments.nii. For example, a pair corresponding to subject 1’s\nright SFG (superior frontal gyrus) would be 1_sfg_r_gm1.nii and 1_sfg_r_wm1.nii. A\nspecial feature of M2M is that multiple pairs, or segments, can be used rather than a single\ncontinuous ROI. These segments can be manually or automatically derived. The generated ROI metrics are grey matter thickness (GMth), grey matter volume (GMvol),and\nwhite matter surface area (WMsa), also classically calculated by popular existing automated tools (Fischl_2000; Shattuck_2002) . Additionally, the ROI’s corresponding\nmean Fréchet(Ursell (2013)) and mean Modified Hausdorff Distance (SasiKanth (2011))\nare calculated and saved as matrices.\nM2M is freely available on GitHub at https://github.com/Edinburgh-Imaging/\nMasks2Metrics under a GNU General Public License, along with external code that is\ncalled by the tool. It can be downloaded into ‘Masks2Metrics’ folder, added to the list\nof Matlab paths, and consequently run by calling ‘masks2metrics’ with the appropriate\ninput and output parameters. As part of the tool’s wiki, we provide a sample 3-segment\nROI outlining part of a subject’s superior frontal gyrus for demonstration purposes. The\ngyrus was manually segmented over a 3D image acquired by a Magnetic Resonance\nImaging (MRI) machine.",
+   "margin_text": "DOI: 10.21105/joss.00436\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 19 October 2017\nPublished: 12 February 2018\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3346,
+   "char_end": 5980,
+   "text": "This tool not only provides invaluable gold standard data for the brain imaging field, but\nequally so for any other field investigating morphometrics of manually and automaticallyderived 3D ROIs represented as paired binary masks.\n\nAuthors and Affiliations\n\nShadia Mikhael, Edinburgh Imaging, Centre for Clinical Brain Sciences, University of\nEdinburgh, Edinburgh, UK.\nCalum Gray, Edinburgh Imaging and Edinburgh Clinical Research Facility, University of\nEdinburgh, Edinburgh, UK.\n\nContributors\n\nMaria del C. Valdés Hernández, Edinburgh Imaging, Centre for Clinical Brain Sciences,\nUniversity of Edinburgh, Edinburgh, UK.\nCorne, Hoogendoorn, Toshiba Medical Visualization Systems Edinburgh, Edinburgh, UK.\nCyril R. Pernet, Edinburgh Imaging, Centre for Clinical Brain Sciences, University of\nEdinburgh, Edinburgh, UK.\n\nReferences\n\nBauer, Stefan, Roland Wiest, Lutz-P Nolte, and Mauricio Reyes. 2013. “A Survey\nof Mri-Based Medical Image Analysis for Brain Tumor Studies” 58 (June):R97-R129.\nhttps://doi.org/10.1088/0031-9155/58/13/R97.\nDesikan, Rahul S., Florent Ségonne, Bruce Fischl, Brian T. Quinn, Bradford C. Dickerson,\nDeborah Blacker, Randy L. Buckner, et al. 2006. “An Automated Labeling System for\nSubdividing the Human Cerebral Cortex on Mri Scans into Gyral Based Regions of Interest.” NeuroImage 31 (3):968-80. https://doi.org/https://doi.org/10.1016/j.neuroimage.\n2006.01.021.\nDickerson, B. C., T. R. Stoub, R. C. Shah, R. A. Sperling, R. J. Killiany, M. S. Albert,\nB. T. Hyman, D. Blacker, and L. deToledo-Morrell. 2011. “Alzheimer-signature MRI\nbiomarker predicts AD dementia in cognitively normal adults.” Neurology 76 (16):1395-\n1402. https://doi.org/10.1212/wnl.0b013e3182166e96.\nFischl, Bruce, André van der Kouwe, Christophe Destrieux, Eric Halgren, Florent Ségonne,\nDavid H. Salat, Evelina Busa, et al. 2004. “Automatically Parcellating the Human\nCerebral Cortex.” Cerebral Cortex 14 (1):11-22. https://doi.org/10.1093/cercor/bhg087.\nKochunov, Peter, William Rogers, Jean-Francois Mangin, and Jack Lancaster. 2012.\n“A Library of Cortical Morphology Analysis Tools to Study Development, Aging and\nGenetics of Cerebral Cortex.” Neuroinformatics 10 (1):81-96. https://doi.org/10.1007/\ns12021-011-9127-9.\nMadan, Christopher R. 2017. “Advances in Studying Brain Morphology: The Benefits of\nOpen-Access Data.” Frontiers in Human Neuroscience 11:405. https://doi.org/10.3389/\nfnhum.2017.00405.\nMadan, Christopher R., and Elizabeth A. Kensinger. 2016. “Cortical Complexity as a\nMeasure of Age-Related Brain Atrophy.” NeuroImage 134 (Supplement C):617-29. https:\n//doi.org/https://doi.org/10.1016/j.neuroimage.2016.04.029.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5982,
+   "char_end": 7224,
+   "text": "Mikhael, Shadia, and Calum Gray. 2017. “Masks2Metrics.” 2017. https://github.com/\nEdinburgh-Imaging/Masks2Metrics.\nMills, Kathryn L., Anne-Lise Goddings, Megan M. Herting, Rosa Meuwese, Sarah-Jayne\nBlakemore, Eveline A. Crone, Ronald E. Dahl, et al. 2016. “Structural Brain Development Between Childhood and Adulthood: Convergence Across Four Longitudinal Samples.” NeuroImage 141 (Supplement C):273-81. https://doi.org/https://doi.org/10.1016/\nj.neuroimage.2016.07.044.\nSasiKanth, S. 2011. “Modified Hausdorff Distance.” 2011. http://uk.mathworks.com/\nmatlabcentral/fileexchange/29968-modified-hausdorff-distance.\nShattuck, David W, and Richard M Leahy. 2002. “BrainSuite: An Automated Cortical\nSurface Identification Tool.” Medical Image Analysis 6 (2):129-42. https://doi.org/https:\n//doi.org/10.1016/S1361-8415(02)00054-3.\nThambisetty, Madhav, Jing Wan, Aaron Carass, Yang An, Jerry L. Prince, and Susan M.\nResnick. 2010. “Longitudinal Changes in Cortical Thickness Associated with Normal Aging.” NeuroImage 52 (4):1215-23. https://doi.org/https://doi.org/10.1016/j.neuroimage.\n2010.04.258.\nUrsell, Tristan. 2013. “Frechet Distance Calculator.” 2013. https://uk.mathworks.com/\nmatlabcentral/fileexchange/41956-frechet-distance-calculator.",
+   "margin_text": ""
+  }
+ ]
+}

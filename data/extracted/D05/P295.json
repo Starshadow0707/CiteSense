@@ -1,0 +1,167 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P295",
+ "doi": "10.21105/joss.08834",
+ "title": "SkyRank: a unified toolkit for Skyline ranking, benchmarking, and visualization",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.08834.pdf",
+ "pdf_sha256": "cd947d4862882afc6efe816c04a6dab184d69f1f91a72fe6822ad1750ff44a5f",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 159,
+   "doc_offset": 159,
+   "heading_end": 166,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 990
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 990,
+   "doc_offset": 990,
+   "heading_end": 1007,
+   "bbox": [
+    166.9,
+    427.5,
+    279.9,
+    441.4
+   ],
+   "section_end": 2575
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 89,
+   "doc_offset": 2575,
+   "heading_end": 2583,
+   "bbox": [
+    166.9,
+    506.6,
+    218.1,
+    520.5
+   ],
+   "section_end": 3175
+  },
+  {
+   "heading": "Software architecture",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 689,
+   "doc_offset": 3175,
+   "heading_end": 3196,
+   "bbox": [
+    166.9,
+    670.4,
+    295.1,
+    684.4
+   ],
+   "section_end": 5391
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1958,
+   "doc_offset": 5391,
+   "heading_end": 5407,
+   "bbox": [
+    166.9,
+    574.7,
+    281.3,
+    588.6
+   ],
+   "section_end": 5624
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 2191,
+   "doc_offset": 5624,
+   "heading_end": 5634,
+   "bbox": [
+    166.9,
+    655.0,
+    231.8,
+    668.9
+   ],
+   "section_end": 7543
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2349,
+   "text": "SkyRank: a unified toolkit for Skyline ranking,\nbenchmarking, and visualization\nMickaël Martin Nevot 1 and Nael Turlure 1\n\n1 Aix-Marseille Université, France\n\nSummary\nSkyRank is an open source Python framework designed to implement, compare, and visualize\nvarious Skyline (Börzsönyi et al., 2001) ranking algorithm implementations, including dp-idp\n(Valkanas et al., 2014) improved with dominance hierarchy, RankSky, CoSky, and DeepSky\n(Martin Nevot & Lakhal, 2026). While these methods have been independently introduced in\nthe literature, SkyRank provides a unified, reproducible, and extensible platform to evaluate\nand visualize them interactively.\nSkyRank is designed for researchers, students, and practitioners working on multi-criteria\ndecision making, Pareto dominance, and database preference queries. It includes a modular\nbenchmarking backend, a LaTeX-compatible graph generator, and two graphical user interfaces\n(based on PyQt5 and Tkinter) for interactive data exploration.\n\nStatement of need\nAlthough the Skyline operator has been widely studied, few open-source tools exist for exploring,\nranking, and visualizing Skyline points across various datasets and ranking models.\nInterpreting the Skyline remains difficult because Skyline queries do not provide visual or\nexplanatory insight by default (Zhao et al., 2017). Implementations are often scattered,\ndifficult to reproduce, and lack integrated visual support.\nMost Skyline tools focus only on computation, not exploration or visualization, and even less\nso ranking.\nTo our knowledge, the only open-source visualization-focused Skyline tools are Skylens\nimplementations such as: TU Wien SkyLens (TU Wien Visualisierung 2 Course, 2019),\nMiguel Mota’s Skyline (Mota, 2017), and gh-skyline (GitHub, 2025). SkyLens is a visual\nanalytics system designed specifically to explore, compare, and interpret Skyline points across\nmultidimensional datasets (Zhao et al., 2017).\nThere are a few open-source tools for queries and Skyline visualization, but none for ranking.\nExamples include: gkoos/skyline (gkoos, 2025), SkylineProf (SkylineProf, 2020), and\nSkylineDet-YOLOv11Seg (kuazhangxiaoai, 2026).\nSkyRank addresses this gap by:\n• Providing ready-to-use implementations of major Skyline ranking approaches.\n• Offering graphical interfaces to run algorithms and compare results visually.",
+   "margin_text": "DOI: 10.21105/joss.08834\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Abhishek Tiwari\nReviewers:\n• @proy-11\n• @Pranshu258\n• @MNISAR\n\nSubmitted: 28 May 2025\nPublished: 25 March 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2351,
+   "char_end": 2484,
+   "text": "Figure 1: Graphical interface with Skyline points visualization.\n\n• Supporting LaTeX-based chart generation for scientific reporting.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2486,
+   "char_end": 3431,
+   "text": "Figure 2: Latex graph generation.\n\n• Enabling fast experimentation and educational use.\n\nFeatures\n• � Implementations of dp-idp improved with dominance hierarchy, RankSky, CoSky, and\nDeepSky\n• � Automatic scoring using dominance hierarchy, PageRank (Page et al., 1998) and\n(Langville & Meyer, 2006), cosine similarity, and TOPSIS scoring (Lai et al., 1994)\n• � Modular architecture for adding new ranking methods\n• � GUI interfaces for ranking and visual inspection of results\n• � Graph export in LaTeX/TikZ format\n• � Installation via script or editable pip package\n• � Benchmarking on synthetic uncorrelated datasets with 3, 6, and 9 dimensions, ranging\nfrom 10 to 1,000,000,000 tuples\n\nSoftware architecture\nSkyRank relies on several Git repositories that are integrated as submodules to promote\nmodularity and reuse:\n• SkyRank-Client serves as the main interface and execution environment for SkyRank,\nallowing it to be used as a Python API.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3433,
+   "char_end": 5944,
+   "text": "• BBS-Python-3.x- provides an implementation of the BBS (Branch and Bound Skyline)\nalgorithm.\n• R-Tree-Python-3.x- implements spatial indexing structures required by BBS.\nThese repositories are hierarchically embedded as follows: SkyRank-Client → SkyRank →\nBBS-Python-3.x- → R-Tree-Python-3.x-.\n\nThis structure enables clean separation of features, encourages reusability, and simplifies\nalgorithmic extensions across the Skyline ecosystem.\nThe repository is organized into logically separated modules, with each directory serving a\ndedicated purpose-from algorithmic implementation to UI, benchmarking tools, and export\nfeatures-ensuring modularity and clarity throughout the codebase.\n• Algorithms/ contains the core implementations of Skyline ranking methods, including\ndp-idp improved with dominance hierarchy, RankSky, CoSky, and DeepSky.\n• Core/ hosts the application logic and UI entry points:\n- App.py handles global orchestration and job launching.\n- AppUI.py and AppUIPyQT.py provide Tkinter and PyQt5 graphical interfaces.\n- LatexMain.py generates ready-to-use LaTeX/TikZ charts.\n• Utils/ gathers reusable tools and utilities, organized by functionality:\n- DataModifier/ and DataTypes/ handle data preparation, data loading, and internal\nstructures.\n- Exporter/ defines data export interfaces (e.g., CSV, LaTeX).\n- Latex/ includes tools for LaTeX/TikZ generation.\n• Database/ provides database integration and mock data generation:\n- The Database class manages SQLite creation and insertion of random test data\n(with dynamic column scaling).\n- SqlDataMocker retrieves controlled subsets of rows/columns for benchmarking and\nconverts them using a DataParser.\n• Assets/ contains benchmark datasets, test databases, execution logs, and configuration\nfiles.\n• docs/ includes documentation built with pdoc.\n• paper/ contains the JOSS submission material (paper.md, paper.bib).\n• external/ hosts Git submodules for third-party algorithms (BBS, RTree).\n\nAcknowledgements\nThe CoSky method and the overall Skyline ranking approach are based on work by M. Martin\nNevot et al. (Martin Nevot & Lakhal, 2026).\nSkyRank implements and adapts these methods in a unified open-source environment.\n\nReferences\n\nBörzsönyi, S., Kossmann, D., & Stocker, K. (2001). The skyline operator. Proceedings 17th\nInternational Conference on Data Engineering, 421-430. https://doi.org/10.1109/ICDE.\n2001.914855\nGitHub. (2025). Gh-skyline. https://github.com/github/gh-skyline\ngkoos. (2025). Skyline. https://github.com/gkoos/skyline",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5946,
+   "char_end": 7543,
+   "text": "kuazhangxiaoai. (2026). SkylineDet-YOLOv11Seg. https://github.com/kuazhangxiaoai/\nSkylineDet-YOLOv11Seg\nLai, Y. J., Liu, T. Y., & Hwang, C. L. (1994). TOPSIS for MODM. European Journal of\nOperational Research, 76(3), 486-500. https://doi.org/10.1016/0377-2217(94)90282-8\nLangville, A. N., & Meyer, C. D. (2006). Google’s PageRank and beyond: The science of\nsearch engine rankings. Princeton University Press. ISBN: 978-0-691-12202-1\nMartin Nevot, M., & Lakhal, L. (2026). Ranking methods for Skylines queries. Knowledge\nand Information Systems, 68(1), 78. https://doi.org/10.1007/s10115-026-02684-7\nMota, M. (2017). Skyline. https://github.com/miguelmota/skyline\nPage, L., Brin, S., Motwani, R., & Winograd, T. (1998). The PageRank citation ranking:\nBringing order to the Web. Stanford Digital Libraries Technologies Project.\nSkylineProf. (2020). https://skylineprof.github.io/\nTU Wien Visualisierung 2 Course. (2019). SkyLens implementation. https://www.cg.tuwien.\nac.at/courses/Visualisierung2/HallOfFame/2019/Zhao2018/html/html_doku.html\nValkanas, G., Papadopoulos, A. N., & Gunopulos, D. (2014). Skyline ranking à la IR. In\nK. S. Candan, S. Amer-Yahia, N. Schweikardt, V. Christophides, & V. Leroy (Eds.),\nProceedings of the workshops of the EDBT/ICDT 2014 joint conference (EDBT/ICDT\n2014), Athens, Greece, March 28, 2014 (Vol. 1133, pp. 182-187). CEUR-WS.org.\nhttps://ceur-ws.org/Vol-1133/paper-31.pdf\nZhao, X., Wu, Y., Cui, W., Du, X., Chen, Y., Wang, Y., Lee, D. L., & Qu, H. (2017). SkyLens:\nVisual analysis of Skyline on multi-dimensional data. https://doi.org/10.48550/ARXIV.\n1708.03462",
+   "margin_text": ""
+  }
+ ]
+}

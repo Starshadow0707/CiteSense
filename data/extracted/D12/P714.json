@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P714",
+ "doi": "10.21105/joss.07308",
+ "title": "DemeterWatch: A Java tool to detect Law of Demeter violations in Java collections",
+ "pdf_file": "data/pdfs/D12/10.21105.joss.07308.pdf",
+ "pdf_sha256": "c7e274c2ffa955b77918453616dcb10bdb5d12c2acb8d7c8efa9c71205ea3eb3",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 377,
+   "doc_offset": 377,
+   "heading_end": 384,
+   "bbox": [
+    166.9,
+    282.5,
+    223.2,
+    296.4
+   ],
+   "section_end": 1202
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1202,
+   "doc_offset": 1202,
+   "heading_end": 1219,
+   "bbox": [
+    166.9,
+    434.5,
+    279.9,
+    448.4
+   ],
+   "section_end": 3200
+  },
+  {
+   "heading": "State of field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 56,
+   "doc_offset": 3200,
+   "heading_end": 3214,
+   "bbox": [
+    166.9,
+    132.4,
+    246.8,
+    146.3
+   ],
+   "section_end": 4380
+  },
+  {
+   "heading": "Example use case",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1236,
+   "doc_offset": 4380,
+   "heading_end": 4396,
+   "bbox": [
+    166.9,
+    368.0,
+    273.0,
+    381.9
+   ],
+   "section_end": 5305
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 42,
+   "doc_offset": 5305,
+   "heading_end": 5321,
+   "bbox": [
+    166.9,
+    353.7,
+    281.3,
+    367.6
+   ],
+   "section_end": 5509
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 246,
+   "doc_offset": 5509,
+   "heading_end": 5519,
+   "bbox": [
+    166.9,
+    433.8,
+    231.8,
+    447.7
+   ],
+   "section_end": 7184
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3142,
+   "text": "DemeterWatch: A Java tool to detect Law of\nDemeter violations in Java collections\nJuan Pablo P. de Aquino 1*¶, José Fernando de M. Firmino 2*, Diogo D.\nMoreira1*, and Ricardo de S. Job1*\n\n1 Instituto Federal de Educação Ciência e Tecnologia da Paraíba - IFPB, Brazil 2 Universidade Federal\nda Paraíba - UFPB, Brazil ¶ Corresponding author * These authors contributed equally.\n\nSummary\nObject-oriented languages brought important concepts and concerns to the software industry,\nsuch as inheritance, polymorphism, and coupling. Since the 1970s, these concepts have been\nstudied, and in particular, coupling has emerged as an important mechanism that allows\ncomponents to keep the details of their construction restricted (Parnas, 1972). In this sense,\nwhen an object’s encapsulation is compromised, its implementation becomes exposed, and\nother parts of the code can directly alter its behavior, reducing the cohesion of the software.\nThis coupling between components can cause critical problems in the development cycle,\nincreasing the costs of its evolution and maintenance. This paper presents DemeterWatch, a\ntool to identify a specific case of coupling violations inside Java projects source code.\n\nStatement of need\nOne of the pillars of software engineering is the pursuit of continuous improvement of processes\nand practices, incorporating feedback and lessons throughout the software lifecycle. Proper\ndocumentation, efficient team collaboration, and ensuring quality are fundamental elements\nfor success in this type of project. Additionally, the rapid evolution of technology requires\nsoftware engineering professionals to stay up-to-date and ready to adapt to new trends and\nchallenges in the industry, with software quality assurance being one of the key practices in\nthe field (Pressman & Maxim, 2014).\nDuring the process of software development, a recurring issue is the coupling created between\nclasses, often due to inefficient modeling, resulting in code with classes and methods that\nare not very reusable and difficult to maintain during the other stages. A principle aimed at\nminimizing the problems mentioned above is the Law of Demeter (LoD) or the principle of\nthe least knowledge (Lieberherr et al., 1988). When a class does not comply with the LoD,\nother problems may arise. One such issue is the confinement break, which occurs when an\nobject can change the state of another object without its knowledge, by calling methods that\nimproperly expose their properties.\nIdentifying principle violations in Java source code is challenging. Static analysis (Bardas\n& others, 2010), the method employed in this work, cannot pinpoint which methods alter\nan object’s state. Consequently, the analysis is focused on data structures within the Java\nCollections Framework (JCF)(Collections Framework Overview - Docs.oracle.com). The\nJCF is well-documented, and its documentation specifies which methods modify the state of\ncollection objects.\nThis approach is crucial as it highlights issues that are not readily apparent, including subtle\nand difficult-to-detect forms (Bock, 2018). It also provides a means to visualize detected",
+   "margin_text": "DOI: 10.21105/joss.07308\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Vissarion Fisikopoulos\nReviewers:\n• @saaikrishnan\n• @louiseadennis\n\nSubmitted: 10 September 2024\nPublished: 15 March 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3144,
+   "char_end": 5261,
+   "text": "breaches, facilitating corrections in the source code.\n\nState of field\nSome works have already attempted to identify such violations in other software contexts and\nscopes. One example is Hou et al. (2004), which presented a specification language for use by\nframework users, enabling them to mechanically check code compliance. This allows framework\ndevelopers to create constraints on what others must avoid when coding with that framework\nin a C++ environment. It also demonstrates the creation of a Law of Demeter specification\noutlining which couplings are acceptable and which should be avoided. Unfortunately, it did\nnot show any ways to detect when an object’s state is being changed, which is the focus of\nthis project.\nIn a second work, Chiba et al. (2010) aimed to detect Law of Demeter (LoD) violations\nwithin Java as an Eclipse plugin, but it primarily focused on checking for dependencies between\npackages.\nUnlike the tools cited above, this work contributes to the state of the field by delving into\nthe detection of not only pure LoD violations but also whether these violations change the\nobject’s state without its consent, because this leads to a more unpredictable context and a\nmore difficult software to maintain.\n\nExample use case\nThe complete dataset of experiments is available in the repository to further visualization\ncontaining forty randomly selected projects outputs, those projects are present at Qualitas.class\ncorpus (Terra et al., 2013). Table 1 shows how many LoD violations were found in open source\nprojects, some of them well-known projects used by Java developers:\n\nName\nViolations found\nApache Collections\n6\nApache Tomcat\n20\nQuartz\n1\nJGrapht\n6\nJMeter\n6\n\nTable 1. Example of violations found in real open source projects analyzed by the tool.\nIn addition to textual output, the tool generates an HTML page with a graphical representation\nof method call chains in the source code. Nodes that violated LoD principle are highlighted\nin a distinct color. Each vertex’s weight indicates the frequency of method calls. Figure 1\ncontains an illustrated example of a detected violation.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5263,
+   "char_end": 7143,
+   "text": "Figure 1. DemeterWatch HTML output page.\n\nAcknowledgements\nThe main author, Juan Pablo P. de Aquino, would like to express gratitude to the IFPB\nInstitute which made this research project possible to be developed and offered the support\nneeded.\n\nReferences\n\nBardas, A. G., & others. (2010). Static code analysis. Journal of Information Systems &\nOperations Management, 4(2), 99-107.\nBock, D. (2018). The paperboy, the wallet, and the Law of Demeter. https://www2.ccs.neu.\nedu/research/demeter/demeter-method/LawOfDemeter/paper-boy/demeter.pdf\nChiba, R., Hashiura, H., & Komiya, S. (2010). A tool for detecting detects on class implementation in object oriented program on the basis of the Law of Demeter: Focusing on\ndependency between packages. Proceedings of the 10th WSEAS International Conference\non Applied Computer Science, 315-320. ISBN: 9789604742318\nCollections Framework Overview - docs.oracle.com. https://docs.oracle.com/javase/8/docs/\ntechnotes/guides/collections/overview.html.\nHou, D., Hoover, H. J., & Rudnicki, P. (2004). Specifying the Law of Demeter and C++\nprogramming guidelines with FCL. Source Code Analysis and Manipulation, Fourth IEEE\nInternational Workshop on, 119-127. https://doi.org/10.1109/scam.2004.22\nLieberherr, K., Holland, I., & Riel, A. (1988). Object-oriented programming: An objective\nsense of style. SIGPLAN Not., 23(11), 323-334. https://doi.org/10.1145/62084.62113\nParnas, D. L. (1972). On the criteria to be used in decomposing systems into modules.\nCommun. ACM, 15(12), 1053-1058. https://doi.org/10.1145/361598.361623\nPressman, R. S., & Maxim, B. R. (2014). Software engineering: A practitioner’s approach\n(8th ed.). McGraw-Hill Professional. ISBN: 9780078022128\nTerra, R., Miranda, L. F., Valente, M. T., & Bigonha, R. S. (2013). Qualitas.class corpus:\nA compiled version of the qualitas corpus. SIGSOFT Softw. Eng. Notes, 38(5), 1-4.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7145,
+   "char_end": 7184,
+   "text": "https://doi.org/10.1145/2507288.2507314",
+   "margin_text": ""
+  }
+ ]
+}

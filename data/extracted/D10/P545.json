@@ -1,0 +1,231 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P545",
+ "doi": "10.21105/jose.00161",
+ "title": "Auto-eD: A visual learning tool for automatic differentiation",
+ "pdf_file": "data/pdfs/D10/10.21105.jose.00161.pdf",
+ "pdf_sha256": "907c434449d17a7bc0c037ad2a406a437346aa7ea34dd669da2626a8c765019a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 207,
+   "doc_offset": 207,
+   "heading_end": 214,
+   "bbox": [
+    166.9,
+    265.0,
+    228.2,
+    279.3
+   ],
+   "section_end": 1605
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1605,
+   "doc_offset": 1605,
+   "heading_end": 1622,
+   "bbox": [
+    166.9,
+    517.4,
+    293.0,
+    531.7
+   ],
+   "section_end": 2502
+  },
+  {
+   "heading": "Content",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2502,
+   "doc_offset": 2502,
+   "heading_end": 2509,
+   "bbox": [
+    166.9,
+    704.3,
+    219.9,
+    718.6
+   ],
+   "section_end": 3647
+  },
+  {
+   "heading": "Auto-eD Visualization Software",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 961,
+   "doc_offset": 3647,
+   "heading_end": 3677,
+   "bbox": [
+    166.9,
+    270.9,
+    338.6,
+    282.9
+   ],
+   "section_end": 4551
+  },
+  {
+   "heading": "Auto-eD Web Application",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1865,
+   "doc_offset": 4551,
+   "heading_end": 4574,
+   "bbox": [
+    166.9,
+    436.8,
+    308.6,
+    448.7
+   ],
+   "section_end": 6452
+  },
+  {
+   "heading": "Accompanying Automatic Differentiation Unit",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 977,
+   "doc_offset": 6452,
+   "heading_end": 6495,
+   "bbox": [
+    166.9,
+    639.2,
+    418.6,
+    651.1
+   ],
+   "section_end": 7679
+  },
+  {
+   "heading": "Experience of Use",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 486,
+   "doc_offset": 7679,
+   "heading_end": 7696,
+   "bbox": [
+    166.9,
+    196.3,
+    285.4,
+    210.7
+   ],
+   "section_end": 8288
+  },
+  {
+   "heading": "Learning Objectives",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1095,
+   "doc_offset": 8288,
+   "heading_end": 8307,
+   "bbox": [
+    166.9,
+    336.4,
+    295.8,
+    350.7
+   ],
+   "section_end": 8774
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1581,
+   "doc_offset": 8774,
+   "heading_end": 8790,
+   "bbox": [
+    166.9,
+    504.2,
+    291.7,
+    518.5
+   ],
+   "section_end": 8959
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1766,
+   "doc_offset": 8959,
+   "heading_end": 8969,
+   "bbox": [
+    166.9,
+    584.2,
+    237.6,
+    598.6
+   ],
+   "section_end": 9787
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2684,
+   "text": "Auto-eD: A visual learning tool for automatic\ndifferentiation\nLindsey S. Brown1, Rachel Moon2, and David Sondak1\n\n1 Harvard John A. Paulson School of Engineering and Applied Sciences 2 Data Innovation Labs\n\nSummary\n\nMost fields of scientific inquiry require the evaluation of derivatives to calculate and optimize quantities of interest. Automatic differentiation is a set of techniques that allow the\ndifferentiation of computer programs to machine precision without requiring full symbolic\nderivatives (Baydin et al., 2017; Griewank, 1989). The great success of machine learning\nalgorithms, and neural networks in particular, was partly enabled by the celebrated backpropagation algorithm (Werbos, 1990), which is a special case of automatic differentiation.\nGiven the rapidly increasing interest in algorithms that rely on automatic differentiation,\nand the evolution towards differential programming paradigms (Innes et al., 2019), it is\nimportant that students be taught the basics of this key family of algorithms.\nAutomatic differentiation is a method of computing derivatives to machine precision based\non the decomposition of functions into a series of elementary operations. These operations can be conceptualized as forming a graph structure. This graph can be traversed\nin the forward or reverse direction, giving rise to the two primary modes in automatic\ndifferentiation. The goal of the Auto-eD software and the accompanying lecture modules\nis to enhance students’ understanding of automatic differentiation by helping them to\nvisualize the underlying graph structure of the computations.\n\nStatement of Need\n\nWhile most students encountering automatic differentiation will be familiar with the chain\nrule from multivariable calculus, far fewer students understand how to relate the chain\nrule to methods for computing derivatives in software. The fundamental step to this\nunderstanding is the ability to decompose a function into elementary operations and\ntraverse the resulting graph structure. The Auto-eD software and lecture modules provide\na framework for educators to help teach students how to relate functions to an underlying\ngraph and use that graph to compute derivatives. Using Auto-eD, students are able\nto visualize the forward and reverse graph and an accompanying computational trace\ntable. As a result, students gain a better understanding of the process of automatic\ndifferentiation and hence are better equipped to understand its use in a wide range of\napplications.\n\nContent\n\nThe content available in the Auto-eD package contains a software package capable of\nperforming automatic differentiation for a function and visualizing this calculation in a",
+   "margin_text": "DOI: 10.21105/jose.00161\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 18 December 2020\nPublished: 05 July 2022\nLicense\nAuthors of papers retain copyright and release the work under\na Creative Commons Attribution\n4.0 International License (CC BY\n4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2686,
+   "char_end": 5473,
+   "text": "table and graphs. Additionally, the Auto-eD package content contains a unit consisting of\nfour learning modules for teaching automatic differentiation through an easily-accessible\nweb application based on this software.\nThis unit provides content for students at three different levels of experience. Advanced\nstudents, familiar with both coding and automatic differentiation, may use the Auto-eD\npackage as described in Auto-eD Visualization Software. Students who have learned\nthe principles behind automatic differentiation but are less comfortable with coding can\ntest and enhance their understanding by using the web application as described in Web\nApplication. Students who are new to automatic differentiation and want to learn this\nconcept should work through the automatic differentiation unit (available on Read the\nDocs), which includes excerises and tutorials using the web application, as described in\nAccompanying Automatic Differentiation Unit.\n\nAuto-eD Visualization Software\n\nThe Auto-eD package can be accessed using two different methods. For students more\nfamiliar with Python and coding, the code available in the modules ADnum.py, ADmath.py,\nand ADgraph.py allows a user to perform automatic differentiation while visualizing the\nunderlying graphs and computations. These modules provide the functionality to visualize\nthe graphs underlying forward and reverse mode. An experienced user can write a Python\nscript that imports these modules and provides the capability to dynamically visualize\nthe traceback of reverse mode through the graph. The resulting graphs and tables can be\nresized for enhanced interactivity. The process is outlined in DeveloperDocumentation.i\npynb, which can be found at the top level of the Auto-eD package. This package underlies\nthe web-based visualization tool for students less familiar with Python and coding.\n\nAuto-eD Web Application\n\nThis software and associated web application are valuable pedagogical tools because they\nallow students to view the computational graph in both forward and reverse mode alongside the computational table. This makes it easy for students to relate the table and the\ngraph as well as compare the differences in graph traversal of the forward and reverse\nmode. An example output from the web application is shown below. The first row shows\nthe computational graphs for the forward (left) and reverse (right) modes of automatic\ndifferentiation. The table in the second row shows the values of the function and its\nderivative at a specified evaluation point at each step of the graph. The figure in the\nbottom right shows a snapshot of an interactive visualization that enables the user to\nsystematically step through each step of reverse mode. The current step is highlighted\nwith a bold, yellow arrow.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5475,
+   "char_end": 7191,
+   "text": "Figure 1: Demonstration of Auto-eD web application.\n\nFor ease of instructional use for students less familiar with Python and coding, Auto-eD is\navailable as a web application. If the web application is slow to load, it can alternatively\nbe run locally by downloading the code from Github and launching ADapp.py from the\ncommand line. To make sure this final option is still accessible to students with limited\ncoding experience, the code documentation, contained in DeveloperDocumentation.ipy\nnb provides detailed steps on how to launch locally.\nFor more advanced users and developers interested in further modifications of the package,\nthe Github repository can also be cloned. Full details for use of the package outside of\nthe web app are also available in DeveloperDocumentation.ipynb.\nFinally, for users interested in learning more about the underlying theory of automatic differentiation, the software is complemented by an accompanying automatic differentiation\nunit.\n\nAccompanying Automatic Differentiation Unit\n\nThis software package is accompanied by a series of learning modules available on Read\nthe Docs to help students understand the theory behind automatic differentiation that\nis performed and visualized by the package. In the first module, we motivate the need\nfor automatic differentiation, contrast it with numeric and symbolic differentiation, and\nintroduce the basics of forward mode for a single-input, single-output function. In the\nsecond module, we expand on the first module to include more of the theory underlying\nthe forward mode, including a consideration of multiple input variables. We also emphasize the computational table and the graph structure in more detail. The third module",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7193,
+   "char_end": 9627,
+   "text": "introduces the reverse mode of automatic differentiation and connects it to the famous\nbackpropagation algorithm. The fourth module concludes with a series of possible extensions and a discussion of how automatic differentiation might be performed in software.\nThe fourth module has been used to help students focus their final software development\nproject. Each module is accompanied by a series of exercises, where manual exercises are\ncomplemented with the Auto-eD web application.\n\nExperience of Use\n\nA similar structure of course modules has been used to teach these concepts in the\nCS107/CS207/AC207 class at the Institute for Applied Computational Science at Harvard since Fall 2018. In Fall 2019, the course introduced a GUI based on portions of this\nsoftware to help students with the graph visualization, which received positive feedback\nfrom students taking the course. This GUI has since been refactored for the web interface,\nmaking it more accessible across different operating systems. Students in the Fall 2020\nclass used the web application, and their responses were positive.\n\nLearning Objectives\n\nUpon completion of this unit, students should be able to:\n\ni. Explain why automatic differentiation is a valuable computational tool;\nii. Decompose a function into a series of elementary operations and write out the\nassociated graph structure;\niii. Perform automatic differentiation for functions of single and multiple variables in\nthe forward and reverse mode;\niv. Start thinking about how to implement the forward mode of automatic differentiation in software.\n\nAcknowledgements\n\nThe authors thank Xinyue Wang and Kevin Yoon, who contributed to the original code\nbase developed for forward mode for the Harvard CS207 course project in Fall 2018.\n\nReferences\n\nBaydin, A. G., Pearlmutter, B. A., Radul, A. A., & Siskind, J. M. (2017). Automatic\ndifferentiation in machine learning: A survey. The Journal of Machine Learning\nResearch, 18(1), 5595-5637. http://jmlr.org/papers/v18/17-468.html\nGriewank, A. (1989). On automatic differentiation. In M. Iri & K. Tanabe (Eds.), Mathematical programming: Recent developments and applications (pp. 83-107). Kluwer\nAcademic.\nInnes, M., Edelman, A., Fischer, K., Rackauckas, C., Saba, E., Shah, V. B., & Tebbutt,\nW. (2019). A differentiable programming system to bridge machine learning and\nscientific computing. CoRR, Abs/1907.07587. https://doi.org/10.48550/arXiv.1907.\n07587",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9629,
+   "char_end": 9787,
+   "text": "Werbos, P. J. (1990). Backpropagation through time: What it does and how to do it.\nProceedings of the IEEE, 78(10), 1550-1560. https://doi.org/10.1109/5.58337",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P517",
+ "doi": "10.21105/joss.03390",
+ "title": "TsgFEM: Tensegrity Finite Element Method",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.03390.pdf",
+ "pdf_sha256": "48689d4ea3f900f4ca03a31b828ccf44b0881bdc132f705f87e325d414b123e2",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 298,
+   "doc_offset": 298,
+   "heading_end": 305,
+   "bbox": [
+    166.9,
+    257.3,
+    228.2,
+    271.6
+   ],
+   "section_end": 3252
+  },
+  {
+   "heading": "Motivation and Introduction",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1219,
+   "doc_offset": 3252,
+   "heading_end": 3279,
+   "bbox": [
+    166.9,
+    287.5,
+    353.3,
+    301.8
+   ],
+   "section_end": 5575
+  },
+  {
+   "heading": "Assumptions",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3542,
+   "doc_offset": 5575,
+   "heading_end": 5586,
+   "bbox": [
+    166.9,
+    631.1,
+    249.5,
+    645.4
+   ],
+   "section_end": 6439
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 465,
+   "doc_offset": 6439,
+   "heading_end": 6456,
+   "bbox": [
+    166.9,
+    203.8,
+    289.7,
+    218.1
+   ],
+   "section_end": 8908
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2934,
+   "doc_offset": 8908,
+   "heading_end": 8918,
+   "bbox": [
+    166.9,
+    576.8,
+    237.6,
+    591.2
+   ],
+   "section_end": 14017
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2031,
+   "text": "TsgFEM: Tensegrity Finite Element Method\nShuo Ma 1, Muhao Chen 2¶, and Robert E. Skelton 2\n\n1 College of Civil Engineering, Zhejiang University of Technology, Hangzhou, Zhejiang, China 2\nDepartment of Aerospace Engineering, Texas A&M University, College Station, Texas, USA ¶\nCorresponding author\n\nSummary\nThe name of this software, TsgFEM, is suggested to be pronounced as Tenseg FEM. The\npurpose of this package is to facilitate the analysis of statics and dynamics of any tensegrity\nstructures. The software allows one to perform topology design, statics, and dynamic FEM\nsimulation of any tensegrity systems.\nThis software allows one to do the following studies but is not limited to the listed items.\nTopology design:\n1. Modeling any tensegrity structures by nodal coordinates and the node’s connectivity\ninformation.\n\n2. Specifying the constraints of nodal coordinates and grouping structure members and\nforcing them to have the same force densities.\nStatics:\n1. Conducting structure equilibrium configuration, pre-stress design, and stiffness studies.\n\n2. Performing pre-stress and mechanism modes analysis.\n\n3. Checking stiffness, stability, and robustness in terms of pre-stress, materials, and\ngeometric information of the structure.\n\n4. Conducting studies on form-finding of tensegrity systems.\n\n5. Simulating the forced motion of structures.\n\n6. Studying the feasibility of pseudo-static deployment trajectories.\nDynamics:\n1. Rigid body dynamics with acceptable errors. This is achieved by setting relatively high\nstiffness for bars in the dynamics simulation.\n\n2. FEM dynamics simulation with elastic or plastic deformations in the presence of various\nkinds of boundary conditions, such as fixing any nodes in any direction, applying static\nor dynamic external forces (i.e., gravitational force, some specified forces, or arbitrary\nseismic vibrations).\n\n3. Modal analysis, including natural frequency and corresponding modes.\n\n4. An interface towards structural control by a compact state-space form of a linear model.",
+   "margin_text": "DOI: 10.21105/joss.03390\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Patrick Diehl\nReviewers:\n• @HaoZeke\n• @Kevin-Mattheus-\nMoerman\n• @likask\n\nSubmitted: 09 June 2021\nPublished: 04 July 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2033,
+   "char_end": 5972,
+   "text": "The governing equations of the dynamics are derived based on the Lagrangian method with a\nnodal coordinate vector as the variable and given in an explicit form (Ma et al., 2022). The\ndynamics ordinary differential equation is solved by ode4 to simulate the dynamics of any\ncomplexity tensegrity structure. By neglecting the time derivatives terms, one can get the\nstatics equations. The statics equation is solved by a modified Newton method to guarantee\nthe result converges to a stable equilibrium configuration. The software allows solving for the\nminimum mass subject to buckling and yielding failures of structure members by optimizing\nthe cross-sectional area in the strings and bars in the presence of any external forces (M. Chen\n& Skelton, 2020). The minimal mass problem is a constraint nonlinear optimization one in\nterms of the force densities in the structure members. The nonlinear optimization problem is\nsolved by the Matlab function fmincon. We also provide a detailed user manual and strongly\nsuggest beginners follow the descriptions step by step. TsgFEM provides a set of unit test and\ndemonstration examples. The unit tests and accuracy discussion is given in the last section of\nthe user manual.\n\nMotivation and Introduction\nTensegrity is a coined word by Buckminister Fuller (Fuller, 1982) for the art form created\nby Ioganson (1921) and Snelson (1948) (Lalvani, 1996) to represent a stable network of\ncompressive members (bars/struts) and tensile members (strings/cables) (M. Chen & Skelton,\n2020). From the definition, it is straightforward to see that the fundamental property of the\ntensegrity is that all the bars and strings are axially loaded. Since the bars and strings are best\nin taking compression and tension and there is no material bending, the structure mass can be\ngreatly reduced. Indeed, biological structures also indicate that tensegrity concepts yield the\nmost efficient structures. For example, the bones, muscles, and elbows of animals and humans\nare tensegrity models. Wang et al. found that microtubules and microfilaments in the living\ncells work as compressive and tensile members to change the traction of the cell surfaces (N.\nWang et al., 2001). Simmons et al. showed that the DNA bundles are consistent with tensegrity\nprism (Liedl et al., 2010). After decades of study, many lightweight structures have been\nredesigned by the tensegrity paradigm. For example, Skelton and de Oliveira proved that T-Bar\nand D-Bar structures require less mass than a signal rod in taking compressive buckling load\n(Skelton & Oliveira, 2009). Ma et al. showed a mass efficient tensegrity cantilever structure\nsubject to yield and buckling constraints (Ma et al., 2020). Barbarigos et al. designed and\nanalyzed a lightweight pedestrian bridge (Rhode-Barbarigos et al., 2010). And many space\napplications are employing tensegrity solutions, for example, lightweight space habitat (M.\nChen et al., 2021b), deployable lunar towers for space mining (M. Chen et al., 2021a), and\nplanetary landers (Luo & Liu, 2017; Sabelhaus et al., 2015). Moreover, the many advantages\nof tensegrity have also attracted researchers to find new ways to design soft robotics, i.e.,\nsix-bar tensegrity robot (Booth et al., 2020; K. Wang et al., 2020), robotic spine (Sabelhaus\net al., 2020), morphing wings (M. Chen et al., 2020), robotic fish (B. Chen & Jiang, 2019),\ndebris capturing robot (Feng et al., 2021). The statics and dynamics analysis of tensegrity\nstructures is essential to get insight into the structure properties.\n\nAssumptions\nBased on the following assumptions, the FEM equations for the statics and dynamics of any\ntensegrity structures are formulated:\n1. All the structural members are axially loaded and are connected by frictionless ball joints.\n\n2. The structural members are allowed to have elastic or plastic deformation.\n\n3. The rotation of the structure member along its longitudinal axis is neglected.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5974,
+   "char_end": 9769,
+   "text": "4. Each structural member is homogeneous along its length and of an equal cross-section.\nThus, the mass of each structural member is distributed uniformly along its length.\n\n5. A string can never push along its length; tension in the string is substituted to zero.\nBased on the FEM and Lagrangian methods with nodal vectors as the generalized\ncoordinates given in (M. Chen & Skelton, 2020; Ma et al., 2022), we developed TsgFEM\n(Tensegrity Finite Element Method).\n\nStatement of need\nFor the FEM analysis for tensegrity structures, little research has been conducted. For example,\nZogoul et al. conducted a static study for a tensegrity bridge by FEM (Zgoul et al., 2012).\nJensen et al. showed the finite element analysis of tensegrity structures in offshore aquaculture\ninstallations by ABAQUS (Jensen et al., 2007). Kan et al. formulated the dynamics of\nclustered tensegrity structures by FEM (Kan et al., 2018). However, most of these analyses\nuse commercial software or assume the structure members are elastic. Few software packages\nhave been developed for the analysis of tensegrity statics and dynamics. For example, STEDY\n(Tadiparthi et al., 2019) is a package for conducting tensegrity dynamics with rigid bars\nbased on the Lagrangian method. MOTES (Goyal et al., 2019) is software for the analysis of\nboth statics and dynamics with rigid bars and linear elastic strings. Both of them are rigid\nbody dynamics and developed in non-minimum Cartesian coordinates. However, for many\napplications, the elastic or plastic deformation of structure members cannot be neglected. It is\npossible to do the FEM analysis by commercial software, i.e., ANSYS and ABAQUS, but the\nlicenses are expensive, and the modeling and setups require much experience. To this end, we\nderive a closed-form dynamics equation based on Lagrangian’s method with a nodal vector as\nthe generalized coordinate, allowing the user to perform simulations for bars and strings with\nany given strain-stress properties. The proposed dynamics equation is in a compact form.\nThe developed software is capable of dealing with large deformation for structures with elastic\nor plastic materials. The results of the software are compared with analytical solutions as well\nas commercial software ANSYS. In fact, this software also provides an interface to ANSYS.\nThat is, one can modify the settings in the example source codes based on the simulation needs\nand run the codes. This software can generate a text file that allows users to run the simulation\nin ANSYS automatically by using the APDL (Ansys Parametric Design Language) interface.\nThe software has been used for the design and analysis of various tensegrity structures, i.e.,\ntensegrity lunar tower, tensegrity morphing wings, tensegrity cable domes, tensegrity lander,\nand tensegrity dolphin, where we integrate structure, control design, and signal processing to\nget the required performance and control law.\n\nReferences\nBooth, J. W., Cyr-Choiniere, O., Case, J. C., Shah, D., Yuen, M. C., & Kramer-Bottiglio, R.\n(2020). Surface actuation and sensing of a tensegrity structure using robotic skins. Soft\nRobotics. https://doi.org/10.1089/soro.2019.0142\nChen, B., & Jiang, H. (2019). Swimming performance of a tensegrity robotic fish. Soft\nRobotics, 6(4), 520-531. https://doi.org/10.1089/soro.2018.0079\nChen, M., Goyal, R., Majji, M., & Skelton, R. E. (2021a). Deployable tensegrity lunar tower.\nEarth and Space 2021. https://doi.org/10.1061/9780784483374.100\nChen, M., Goyal, R., Majji, M., & Skelton, R. E. (2021b). Review of space habitat designs\nfor long term space explorations. Progress in Aerospace Sciences, 122, 100692. https:\n//doi.org/10.1016/j.paerosci.2020.100692\nChen, M., Liu, J., & Skelton, R. E. (2020). Design and control of tensegrity morphing airfoils.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9771,
+   "char_end": 13165,
+   "text": "Mechanics Research Communications, 103480. https://doi.org/10.1016/j.mechrescom.\n2020.103480\nChen, M., & Skelton, R. E. (2020). A general approach to minimal mass tensegrity. Composite\nStructures, 112454. https://doi.org/10.1016/j.compstruct.2020.112454\nFeng, X., Wu, Z., Wang, Z., Luo, J., Xu, X., & Qiu, Z. (2021). Design and experiments of a\nbio-inspired tensegrity spine robot for active space debris capturing. Journal of Physics:\nConference Series, 1885, 052024. https://doi.org/10.1088/1742-6596/1885/5/052024\nFuller, R. B. (1982). Synergetics: Explorations in the geometry of thinking. Estate of R.\nBuckminster Fuller. https://doi.org/10.2307/3103256\nGoyal, R., Chen, M., Majji, M., & Skelton, R. (2019). MOTES: Modeling of tensegrity\nstructures. Journal of Open Source Software, 4(42), 1613. https://doi.org/10.21105/joss.\n01613\nJensen, Ø., Wroldsen, A. S., Lader, P. F., Fredheim, A., & Heide, M. (2007). Finite\nelement analysis of tensegrity structures in offshore aquaculture installations. Aquacultural\nEngineering, 36(3), 272-284. https://doi.org/10.1016/j.aquaeng.2007.01.001\nKan, Z., Peng, H., Chen, B., & Zhong, W. (2018). Nonlinear dynamic and deployment\nanalysis of clustered tensegrity structures using a positional formulation FEM. Composite\nStructures, 187, 241-258. https://doi.org/10.1016/j.compstruct.2017.12.050\nLalvani, H. (1996). Origins of tensegrity: Views of emmerich, fuller and snelson. International\nJournal of Space Structures, 11(1-2), 27-27. https://doi.org/10.1177/026635119601-204\nLiedl, T., Högberg, B., Tytell, J., Ingber, D. E., & Shih, W. M. (2010). Self-assembly of\nthree-dimensional prestressed tensegrity structures from DNA. Nature Nanotechnology,\n5(7), 520-524. https://doi.org/10.1038/nnano.2010.107\nLuo, A., & Liu, H. (2017). Analysis for feasibility of the method for bars driving the ball\ntensegrity robot. Journal of Mechanisms and Robotics, 9(5). https://doi.org/10.1115/1.\n4037565\nMa, S., Chen, M., & Skelton, R. E. (2020). Design of a new tensegrity cantilever structure.\nComposite Structures, 112188. https://doi.org/10.1016/j.compstruct.2020.112188\nMa, S., Chen, M., & Skelton, R. E. (2022). Tensegrity system dynamics based on finite element\nmethod. Composite Structures, 280, 114838. https://doi.org/10.1016/j.compstruct.2021.\n114838\nRhode-Barbarigos, L., Ali, N. B. H., Motro, R., & Smith, I. F. (2010). Designing tensegrity\nmodules for pedestrian bridges. Engineering Structures, 32(4), 1158-1167. https://doi.\norg/10.1016/j.engstruct.2009.12.042\nSabelhaus, A. P., Bruce, J., Caluwaerts, K., Manovi, P., Firoozi, R. F., Dobi, S., Agogino, A.\nM., & SunSpiral, V. (2015). System design and locomotion of SUPERball, an untethered\ntensegrity robot. 2015 IEEE International Conference on Robotics and Automation (ICRA),\n2867-2873. https://doi.org/10.1109/ICRA.2015.7139590\nSabelhaus, A. P., Zhao, H., Zhu, E. L., Agogino, A. K., & Agogino, A. M. (2020). Modelpredictive control with inverse statics optimization for tensegrity spine robots. IEEE Transactions on Control Systems Technology. https://doi.org/10.1109/TCST.2020.2975138\nSkelton, R. E., & Oliveira, M. C. de. (2009). Tensegrity systems (Vol. 1). Springer.\nhttps://doi.org/10.1007/978-0-387-74242-7\nTadiparthi, V., Hsu, S.-C., & Bhattacharya, R. (2019). STEDY: Software for tensegrity\ndynamics. Journal of Open Source Software, 4(33), 1042. https://doi.org/10.21105/joss.\n01042",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13167,
+   "char_end": 14017,
+   "text": "Wang, K., Aanjaneya, M., & Bekris, K. (2020). A first principles approach for data-efficient\nsystem identification of spring-rod systems via differentiable physics engines. Learning for\nDynamics and Control, 651-665. http://proceedings.mlr.press/v120/wang20b.html\nWang, N., Naruse, K., Stamenović, D., Fredberg, J. J., Mijailovich, S. M., Tolić-Nørrelykke,\nI. M., Polte, T., Mannix, R., & Ingber, D. E. (2001). Mechanical behavior in living cells\nconsistent with the tensegrity model. Proceedings of the National Academy of Sciences,\n98(14), 7765-7770. https://doi.org/10.1073/pnas.141199598\nZgoul, M., Alzamer, A., Elayyan, M., & Quran, M. (2012). Static analysis of a tensegrity bridge\nusing the finite element method. International Conference on Applications and Design in\nMechanical Engineering, 27-28. http://dspace.unimap.edu.my/123456789/20244",
+   "margin_text": ""
+  }
+ ]
+}

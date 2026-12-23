@@ -1,0 +1,108 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P362",
+ "doi": "10.21105/jose.00035",
+ "title": "treesiftr: An R package and server for viewing phylogenetic trees and data",
+ "pdf_file": "data/pdfs/D07/10.21105.jose.00035.pdf",
+ "pdf_sha256": "da23ce9413b76934abc29f18c3a7c6110c84a758459d5671ebda492289a9c592",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 129,
+   "doc_offset": 129,
+   "heading_end": 136,
+   "bbox": [
+    166.9,
+    258.9,
+    217.9,
+    270.8
+   ],
+   "section_end": 4128
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 789,
+   "doc_offset": 4128,
+   "heading_end": 4145,
+   "bbox": [
+    166.9,
+    240.3,
+    272.0,
+    252.2
+   ],
+   "section_end": 8268
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 749,
+   "doc_offset": 8268,
+   "heading_end": 8278,
+   "bbox": [
+    166.9,
+    231.4,
+    237.6,
+    245.8
+   ],
+   "section_end": 12122
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 3337,
+   "text": "treesiftr: An R package and server for viewing\nphylogenetic trees and data\nApril M Wright1\n\n1 Southeastern Louisiana University\n\nSummary\n\ntreesiftr is a Shiny (Chang, Cheng, Allaire, Xie, & McPherson, 2018) application for\nvisualizing the relationship between phylogenetic trees and the underlying data used to\nestimate them. It can also be used in RStudio (RStudio Team, 2015) or at the command\nline as an R package (R Core Team, 2013). treesiftr works by subsetting a phylogenetic\nmatrix according to user-provided input about which characters to visualize. A maximum parsimony tree is then estimated from each data subset. Maximum parsimony was\nchosen for speed and analytical simplicity. Under the parsimony optimality criterion, the\npreferred tree is the one that suggests the fewest evolutionary steps, or character changes\nover evolutionary history. The tree is scored under both parsimony and Lewis’ Mk model\n(Lewis, 2001), a maximum likelihood model for estimating phylogeny from discrete character data. The data and tree are then visualized using ggtree (Yu, Smith, Zhu, Guan, &\nLam, 2017), based upon the ggplot2 (Wickham, 2016) package. Expected outputs are the\nsame whether the learner is interacting via the GUI or the RStudio interface; however,\nthe RStudio interface does have additional options not available in the GUI.\nThe included Shiny application renders the visual output of the subsetting and estimation\nprocess, and can be used to provide further input to the treesiftr functions, such as\ndecorating the trees with scores under different optimality criteria. It can be run locally\nor used via the web without installing any R packages or having knowledge of R. The\nweb instance can accommodate 150 concurrent users.\nAlso included in the package are two worksheets and an instructor guide. The worksheet intended for use with the Shiny app, “treesiftr GUI”, introduces the application,\nthe underlying data, and the application functions. It includes several questions, and a\nglossary. The worksheet for the RStudio interface, “treesiftr Advanced”, asks the same\nquestions, but also emphasizes general R skills, such as subsetting data, and specific R\nskills, such as interacting with phylogenetic data. And instructor guide contains answers\nto the questions, as well as renderings of the outputs students should see. treesiftr is not\nintended to replace a lecture on phylogeny, but to supplement student understanding.\nPhylogenetic trees represent the evolutionary relationships between a set of taxa. These\ntaxa can be species, higher-level biological groupings (e.g., genera or families), lowerlevel groupings (e.g., populations or strains) or even individuals. Estimating phylogenetic\ntrees is crucial in many areas of biology. Phylogenetic trees are built from homologous\ncharacters, characters which are similar in multiple taxa because they were inherited from\nthe most recent common ancestor (Darwin, 1859). For morphological traits, homology\nis assigned by experts by evaluating the character’s evolutionary history and ontology.\nIn molecular characters, it is typically assigned via multiple sequence alignment (Feng &\nDoolittle, 1987).\nOnce homology is assigned, a phylogeny is estimated from the data. Several optimality criteria may be used to do this. They broadly fall into parametric methods, such",
+   "margin_text": "DOI: 10.21105/jose.00035\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 31 August 2018\nPublished: 17 January 2019\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3339,
+   "char_end": 7517,
+   "text": "as maximum likelihood (Felsenstein, 1973) and Bayesian methods (Huelsenbeck & Ronquist, 2001), and non-parametric methods, such as maximum parsimony (Farris, Kluge, &\nEckardt, 1970) and neighbor-joining (Gower & Ross, 1969). Parametric methods assume\na model of underlying character evolution, while non-paramtric methods do not. Parametric methods have been shown in many instances to be more accurate (Felsenstein,\n1978) and, as they enable a rigorous framework of model testing, should be preferred\nover non-parametric methods. However, they are also compute-intensive, and so treesiftr\nmakes use of the maximum parsimony criterion for analytical simplicity. Under maximum\nparsimony, the tree that is favored for a set of taxa is the one which implies the fewest\nevolutionary changes.\n\nStatement of Need\n\nUnderstanding phylogenetic trees is challenging for students (Baum, Smith, & Donovan,\n2005, Meisel (2010)). Some of this challenge comes from inherently misunderstanding\nevolution in pre-Darwinian terms, such as a Platonic ‘great chain of being’ or as being\nladder-like (Rudolph & Stewart, 1998, Sandvik (2008)). This is often inherently coupled\nto the idea of humans being the pinnacle of evolution (O’Hara, 1997). treesfitr, therefore,\nby default uses a non-human dataset to decouple tree-thinking from preconceived notions\nof organismal hierarchy. Students also have difficulty simply reading phylogenetic trees -\noften reading along the tips of a tree, as opposed to looking at the internal nodes (Baum et\nal., 2005, Meisel (2010)). To counter this misconception, treesiftr continuously estimates\nnew phylogenies, moving both tips and nodes. This causes students to have to continually\nre-evaluate the tree and the information on it (Meir & Kingsolver, 2007).\nThere are many phylogenetic tree viewers on the market such as FigTree, IcyTree\n(Vaughan, 2017), and Phylogeny.IO (Jovanovic & Mikheyev, 2016). But visualizing\nthe data that underlie a particular tree is still largely accomplished via the Mesquite\nsoftware (W. P. Maddison & Maddison, 2008). To use Mesquite, one must perform local\ninstalls. The software must also be interacted with via a GUI, without the opportunity\nfor learners to practice programmatic skills while learning about phylogenetic trees and\ndata. I wrote this package to allow students to learn about phylogenetic trees and\ndata without performing local installs, and to give the option for students to practice\nprogrammatic skills while doing so.\ntreesiftr was initially written for use in the Analytical Paleobiology Workshop in summer\n2018. This course is an intensive 30-day paleobiological workshop predominantly for graduate students. treesiftr was used in the last week of the course, by which time the learners\nhad been working with R via the RStudio application for three weeks. In this setting, the\nexercise itself took about 45 minutes, and was embedded in a 3-hour lecture block (see\nbelow). I also added a web-based GUI for portability, and use in undergraduate biology\nclassrooms. In undergraduate biology classrooms, learners are largely naive with respect\nto scientific computing, and performing installations on school or personal computers for\na single class period may not be feasible. In particular, I am faculty at Southeastern\nLouisiana University, which is an institution serving students in a low-income region of\na low-income state. Many students do not have reasonable computers to perform local\ninstalls of software. For demonstrating phylogeny and evolutionary history in my genetics class, a web-based viewer and activity set is, therefore, preferable. The discussion of\nphylogeny is one hour and fifteen minute class period, with the hands-on activity taking\nabout 30 minutes, preceded by lecture on the basics of tree thinking (Baum et al., 2005)\nand tree reading.\nThe included worksheets and package are not intended to be a replacement for a lecture. They are instead intended to be a hands-on supplement for the lecturer to use in\nclass. By allowing the student to choose subsets of data, and have a tree of those data\nappear instantly, the relationship between the data and the estimated tree is enforced",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7519,
+   "char_end": 10733,
+   "text": "visually. Each worksheet does come with a glossary of terms that are required to describe\nphylogenetic trees, and it is the responsibility of the instructor to help students learn\nthese terms before they start the activity. There is one example slideshow included in\nthe inst/slides directory. These slides are written in RMarkdown, with executable R\ncode segments that illustrate skills such as interacting with phylogenetic trees in R, and\nterminology to describe phylogenies. An overview of different methodologies in phylogeny\nestimation is also provided. This is an example of a lecture that could be used to explain\nthe terminology presented in the worksheets. It is not necessary to use these particular\nslides for the activity to function.\n\nReferences\n\nBaum, D. A., Smith, S. D., & Donovan, S. S. S. (2005). The tree-thinking challenge.\nScience, 310(5750), 979-980. doi:10.1126/science.1117727\nChang, W., Cheng, J., Allaire, J., Xie, Y., & McPherson, J. (2018). Shiny: Web application framework for R. Retrieved from https://CRAN.R-project.org/package=shiny\nDarwin, C. (1859). On the origin of species by means of natural selection, or the preservation of favoured races in the struggle for life. Murray, London.\nFarris, J. S., Kluge, A. G., & Eckardt, M. J. (1970). A numerical approach to phylogenetic\nsystematics. Systematic Biology, 19(2), 172-189. doi:10.2307/2412452\nFelsenstein, J. (1973). Maximum Likelihood and Minimum-Steps Methods for Estimating\nEvolutionary Trees from Data on Discrete Characters. Systematic Zoology, 22(3), 240-\n249. doi:10.1093/sysbio/22.3.240\nFelsenstein, J. (1978). The number of evolutionary trees. Systematic Zoology, 27(1),\n27-33. doi:10.2307/2412810\nFeng, D., & Doolittle, R. F. (1987). Progressive sequence alignment as a prerequisite to\ncorrect phylogenetic trees. Journal of Molecular Evolution, 25(4), 351-360. doi:10.1007/\nBF02603120\nGower, J. C., & Ross, G. J. (1969). Minimum spanning trees and single linkage cluster\nanalysis. Applied Statistics, 54-64. doi:10.2307/2346439\nHuelsenbeck, J., & Ronquist, F. (2001). MRBAYES: Bayesian inference of phylogenetic\ntrees. Bioinformatics, 17(8), 754-755. doi:10.1093/bioinformatics/17.8.754\nJovanovic, N., & Mikheyev, A. S. (2016). Interactive web-based visualization of phylogenetic trees using phylogeny.io. PeerJ Preprints, 4, e2579v1. doi:10.7287/peerj.preprints.\n2579v1\nLewis, P. O. (2001). A Likelihood Approach to Estimating Phylogeny from Discrete\nMorphological Character Data. sysbio, 50(6), 913-925. doi:10.1080/106351501753462876\nMaddison, W. P., & Maddison, D. R. (2008). Mesquite: A modular system for evolutionary analysis. Version 2.5. http://mesquiteproject.org. Retrieved from http://\nmesquiteproject.org\nMeir, J., E. Perry, & Kingsolver, J. (2007). College students’ misconceptions about\nevolutionary trees. The American Biology Teacher, 69. doi:10.1662/0002-7685(2007)\n69[71:csmaet]2.0.co;2\nMeisel, R. P. (2010). Teaching tree-thinking to undergraduate biology students. Evolution: Education and Outreach, 3(4), 621-628. doi:10.1007/s12052-010-0254-9\nO’Hara, R. J. (1997). Population thinking and tree thinking in systematics. Zoologica\nScripta, 26(4), 323-329. doi:10.1111/j.1463-6409.1997.tb00422.x",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10735,
+   "char_end": 12122,
+   "text": "R Core Team. (2013). R: A language and environment for statistical computing. Vienna,\nAustria: R Foundation for Statistical Computing. Retrieved from http://www.R-project.\norg\nRStudio Team. (2015). RStudio: Integrated development environment for R. Boston,\nMA: RStudio, Inc. Retrieved from http://www.rstudio.com/\nRudolph, J. L., & Stewart, J. (1998). Evolution and the nature of science: On the historical discord and its implications for education. Journal of Research in Science Teaching:\nThe Official Journal of the National Association for Research in Science Teaching, 35(10),\n1069-1089. doi:10.1002/(SICI)1098-2736(199812)35:10<1069::AID-TEA2>3.0.CO;2-A\nSandvik, H. (2008). Tree thinking cannot taken for granted: Challenges for teaching\nphylogenetics. Theory in Biosciences, 127(1), 45-51. doi:10.1007/s12064-008-0022-3\nVaughan, T. G. (2017). IcyTree: Rapid browser-based visualization for phlogenetic trees\nand networks. Bioinformatics, 315-328. doi:10.1093/bioinformatics/btx155\nWickham, H. (2016). ggplot2: Elegant graphics for data analysis. Springer-Verlag New\nYork. Retrieved from https://ggplot2.tidyverse.org\nYu, G., Smith, D., Zhu, H., Guan, Y., & Lam, T. T.-Y. (2017). ggtree: An R package\nfor visualization and annotation of phylogenetic trees with their covariates and other\nassociated data. Methods in Ecology and Evolution, 8(1), 28-36. doi:10.1111/2041-210X.\n12628",
+   "margin_text": ""
+  }
+ ]
+}

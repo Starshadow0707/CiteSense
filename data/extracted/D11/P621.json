@@ -1,0 +1,172 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P621",
+ "doi": "10.21105/joss.01043",
+ "title": "TaylorSeries.jl: Taylor expansions in one and several variables in Julia",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.01043.pdf",
+ "pdf_sha256": "d3fd4663f255d0a0ab13ea6a0407756f8d1ce3bef4257f17e836df93e5c3923b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 285,
+   "doc_offset": 285,
+   "heading_end": 292,
+   "bbox": [
+    166.9,
+    281.1,
+    228.2,
+    295.5
+   ],
+   "section_end": 2933
+  },
+  {
+   "heading": "Examples",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2933,
+   "heading_end": 2941,
+   "bbox": [
+    166.9,
+    100.2,
+    228.3,
+    114.5
+   ],
+   "section_end": 3097
+  },
+  {
+   "heading": "Hermite polynomials",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 164,
+   "doc_offset": 3097,
+   "heading_end": 3116,
+   "bbox": [
+    166.9,
+    177.2,
+    279.4,
+    189.2
+   ],
+   "section_end": 4348
+  },
+  {
+   "heading": "Using a generating function",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1415,
+   "doc_offset": 4348,
+   "heading_end": 4375,
+   "bbox": [
+    166.9,
+    669.3,
+    318.7,
+    681.2
+   ],
+   "section_end": 5207
+  },
+  {
+   "heading": "Taylor method for integrating ordinary differential equations",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 618,
+   "doc_offset": 5207,
+   "heading_end": 5268,
+   "bbox": [
+    166.9,
+    327.1,
+    495.5,
+    339.1
+   ],
+   "section_end": 6477
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 6477,
+   "heading_end": 6493,
+   "bbox": [
+    166.9,
+    99.5,
+    270.9,
+    111.5
+   ],
+   "section_end": 6793
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 316,
+   "doc_offset": 6793,
+   "heading_end": 6803,
+   "bbox": [
+    166.9,
+    196.8,
+    237.6,
+    211.1
+   ],
+   "section_end": 8233
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2931,
+   "text": "TaylorSeries.jl: Taylor expansions in one and several\nvariables in Julia\n\nLuis Benet1 and David P. Sanders2\n\n1 Instituto de Ciencias Físicas, Universidad Nacional Autónoma de México (UNAM) 2\nDepartamento de Física, Facultad de Ciencias, Universidad Nacional Autónoma de México (UNAM)\n\nSummary\n\nThe purpose of the TaylorSeries.jl package is to provide a framework to exploit Taylor\npolynomials in one and several variables in the Julia programming language (Bezanson,\nEdelman, Karpinski, & Shah, 2017). It can be thought of as providing a primitive CAS\n(computer algebra system), which works numerically and not symbolically. The package allows the user to define dense polynomials p(x) of one variable and p(x) of several\nvariables with a specified maximum degree, and perform operations on them, including\npowers and composition, as well as series expansions for elementary functions of polynomials, for example exp[p(x)], where techniques of automatic differentiation are used\n(Haro, Canadell, Figueras, Luque, & Mondelo, 2016; Tucker, 2011). Differentiation and\nintegration are also implemented.\nTwo basic immutable types are defined, Taylor1{T} and TaylorN{T}, which represent\npolynomials in one and several variables, respectively; the maximum degree is a field of\nthe types. These types are parametrized by the type T of the polynomial coefficients; they\nessentially consist of one-dimensional arrays of coefficients, ordered by increasing degree.\nIn the case of TaylorN, the coefficients are HomogeneousPolynomials, which in turn are\nvectors of coefficients representing all monomials with a given number of variables and\norder (total degree), ordered lexicographically. Higher degree polynomials require more\nmemory allocation, especially for several variables; while we have not extensively tested\nthe limits of the degree of the polynomials that can be used, Taylor1 polynomials up to\ndegree 80 and TaylorN polynomials up to degree 60 in 4 variables have been successfully\nused. Note that the current implementation of multi-variable series builds up extensive\ntables in memory which allow to speed up the index calculations.\nJulia’s parametrized type system allows the construction of Taylor series whose coefficient\ntype is any subtype of the Number abstract type. Use cases include complex numbers,\narbitrary precision BigFloats (Fousse, Hanrot, Lefèvre, Pélissier, & Zimmermann, 2007),\nIntervals (Sanders & Benet, 2019), ArbFloats (Sarnoff, 2019), as well as Taylor1 and\nTaylorN objects themselves.\nTaylorSeries.jl is the main component of TaylorIntegration.jl (Pérez-Hernández\n& Benet, 2019), whose aim is to perform accurate integration of ODEs using the Taylor\nmethod, including jet transport techniques, where a small region around an initial condition is integrated. It is also a key component of TaylorModels.jl (Benet & Sanders,\n2019), whose aim is to construct rigorous polynomial approximations of functions.",
+   "margin_text": "DOI: 10.21105/joss.01043\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 20 September 2018\nPublished: 07 April 2019\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2933,
+   "char_end": 4587,
+   "text": "Examples\n\nWe present three examples to illustrate the use of TaylorSeries.jl. Other examples, as\nwell as a detailed user guide, can be found in the documentation.\n\nHermite polynomials\n\nAs a first example we describe how to generate the Hermite polynomials (“physicist’s”\nversion) up to a given maximum order. Firstly we directly exploit the recurrence relation\nsatisfied by the polynomials.\n\nIn [1]: using TaylorSeries\n\ndisplayBigO(false)\n\nfunction hermite_polynomials(::Type{T}, nmax::Int) where {T <: Integer}\n\nx = Taylor1(T, nmax)\n# Taylor variable\nH = fill(x, nmax + 1)\n# vector of Taylor series to be overwritten\n\nH[1] = 1\n# order 0\nH[2] = 2x # order 1\n\nfor n in 2:nmax\n# recursion relation for order n:\nH[n+1] = 2x * H[n] - 2(n-1) * H[n-1]\nend\n\nreturn H\nend\n\nhermite_polynomials(n) = hermite_polynomials(Int, n);\n\nH = hermite_polynomials(10);\n\nfunction hermite_polynomial(n::Int)\n@assert 0\nn\nlength(H) \"Not enough Hermite polynomials generated\"\n\n\nreturn H[n+1]\nend\n\nhermite_polynomial(6)\n\nOut[1]: - 120 + 720 t2 - 480 t4 + 64 t6\n\nThe example above can be slightly modified to compute, for example, the 100th Hermite\npolynomial. In this case, the coefficients will be larger than 263 − 1, so the modular\nbehavior, under overflow of the standard Int64 type, will not suffice. Rather, the\npolynomials should be generated with hermite_polynomials(BigInt, 100) to ensure\nthe use of arbitrary-length integers.\n1\n\nUsing a generating function\n\nAs a second example, we describe a numerical way of obtaining the Hermite polynomials from their generating function: the nth Hermite polynomial corresponds to the nth\nderivative of the function exp(2t x − t2).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4589,
+   "char_end": 6475,
+   "text": "In [2]: G (x,t) = exp(2t * x - t^2) # generating function; G is typed as \\scrG<TAB>\n\nxn = set_variables(\"x\", numvars=1, order=10)\n\nx = xn[1]\n\nt = Taylor1([zero(x), one(x)], 10) # Taylor1{TaylorN{Float64}}\n\ngf = G (x, t) # Taylor1 expansion of G\n\nHH(n::Int) = derivative(n, gf) # n-th derivative of ￿gf￿\n\nHH(6)\n\nOut[2]: - 120.0 + 720.0 x1 2 - 480.0 x1 4 + 63.99999999999999 x1 6\n\nThis example shows that the calculations are performed numerically and not symbolically, using TaylorSeries.jl as a polynomial manipulator; this is manifested by the\nfact that the last coefficient of HH(6) is not identical to an integer.\n\nTaylor method for integrating ordinary differential equations\n\nAs a final example, we give a simple implementation of Picard iteration to integrate an\nordinary differential equation, which is equivalent to the Taylor method.\nWe consider the initial-value problem x_ = x, with initial condition x(0) = 1. One step\nof the integration corresponds to constructing the Taylor series of the solution x(t) in\npowers of t:\n\nIn [3]:\n_dt(u::Taylor1) = integrate(u) # the symbol\nis obtained as \\int<TAB>\nR\nR\nfunction taylor_step(f, u0)\n\nu = copy(u0)\nunew = u0 +\n_dt(f(u))\nR\nwhile unew != u\n1\nu = unew\nunew = u0 +\n_dt(f(u))\n# Picard iteration\nend\nR\nreturn u\nend\n\nf(x) = x # Differential equation\n\norder = 20 # maximum order of the Taylor expansion for the solution\n\nu0 = Taylor1([1.0], order) # initial condition given as a Taylor expansion\n\nsolution = taylor_step(f, u0);\n# solution\n\nsolution(1.0) - exp(1.0) # compare solution with the exact value at t=1\n\nOut[3]: 0.0\n\nThus this Taylor expansion of order 20 around t 0 = 0 suffices to obtain the exact solution\nat t = 1, while the error at time t = 2 from the same expansion is 4:53 × 10−14. This\nindicates that a proper treatment should estimate the size of the required step that\nshould be taken as a function of the solution.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6477,
+   "char_end": 8233,
+   "text": "Acknowledgements\n\nWe are thankful for the additions of all contributors to this project. We acknowledge\nfinancial support from PAPIME grants PE-105911 and PE-107114, and PAPIIT grants\nIG-101113, IG-100616 and IN-117117. LB and DPS acknowledge support via the Cátedra\nMarcos Moshinsky (2013 and 2018, respectively).\n\nReferences\n\nBenet, L., & Sanders, D. P. (2019). TaylorModels.jl: Rigorous function approximation with Taylor models in Julia. Retrieved from https://github.com/JuliaIntervals/\nTaylorModels.jl\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A fresh approach\nto numerical computing. SIAM Review, 59(1), 65-98. doi:10.1137/141000671\nFousse, L., Hanrot, G., Lefèvre, V., Pélissier, P., & Zimmermann, P. (2007). MPFR:\nA multiple-precision binary floating-point library with correct rounding. ACM Trans.\nMath. Softw., 33(2). doi:10.1145/1236463.1236468\nHaro, À., Canadell, M., Figueras, J.-L., Luque, A., & Mondelo, J. M. (2016). The parameterization method for invariant manifolds: From rigorous results to effective computations. Applied mathematical sciences. Switzerland: Springer International Publishing.\ndoi:10.1007/978-3-319-29662-3\nPérez-Hernández, J. A., & Benet, L. (2019). TaylorIntegration.jl: Precise ODE integration using Taylor’s method in Julia. doi:10.5281/zenodo.2562364\nSanders, D. P., & Benet, L. (2019).\nIntervalArithmetic.jl: Rigorous floating-point\ncalculations using interval arithmetic in Julia.\nRetrieved from https://github.com/\nJuliaIntervals/IntervalArithmetic.jl\nSarnoff, J. (2019). ArbFloats.jl. Retrieved from https://github.com/JuliaArbTypes/\nArbFloats.jl\nTucker, W. (2011). Validated numerics: A short introduction to rigorous computations.\nPrinceton, NJ, USA: Princeton University Press.",
+   "margin_text": ""
+  }
+ ]
+}

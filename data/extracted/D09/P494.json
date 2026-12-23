@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P494",
+ "doi": "10.21105/joss.00719",
+ "title": "fib-tf: A TensorFlow-based Cardiac Electrophysiology Simulator",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.00719.pdf",
+ "pdf_sha256": "8aafd9f24db4f12ad98c30e047cca78e37b64253b9e5c2f6d6f84a96f557bdc8",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 104,
+   "doc_offset": 104,
+   "heading_end": 111,
+   "bbox": [
+    166.9,
+    248.3,
+    228.2,
+    262.6
+   ],
+   "section_end": 1991
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1991,
+   "doc_offset": 1991,
+   "heading_end": 2007,
+   "bbox": [
+    166.9,
+    609.3,
+    291.7,
+    623.7
+   ],
+   "section_end": 2009
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2009,
+   "doc_offset": 2009,
+   "heading_end": 2019,
+   "bbox": [
+    166.9,
+    642.1,
+    237.5,
+    656.5
+   ],
+   "section_end": 2896
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2434,
+   "text": "fib-tf: A TensorFlow-based Cardiac Electrophysiology\nSimulator\nShahriar Iravanian1\n\n1 Emory University\n\nSummary\n\nfib_tf is a Python package developed on top of the machine-learning library TensorFlow\nfor cardiac electrophysiology simulation (Abadi et al. 2015). While TensorFlow is primarily designed for machine learning, it also provides a framework to perform general-purpose\nmultidimensional tensor manipulation.\nThe primary goal of fib_tf is to test and assess the suitability of TensorFlow for solving\nsystems of stiff ordinary differential equations (ODE), such as those encountered in cardiac\nmodeling. It mainly targets massively parallel hardware architectures (e.g., Graphics\nProcessing Units).\nfib_tf solves the monodomain reaction-diffusion equations governing cardiac electrical\nactivity by a combination of the finite-difference and explicit Euler methods. It is used\nto simulate two cardiac ionic models: the 4-variable Cherry-Ehrlich-Nattel-Fenton canine\nleft-atrial and the 8-variable Beeler-Reuter ventricular models (Cherry et al. 2007; Beeler\nand Reuter 1977).\nfib_tf serves as a testbed to try various general and TensorFlow-specific optimization\ntechniques. We showed that enabling Just-In-Time (JIT) compilation significantly improves the performance. Moreover, by applying a multitude of optimization methods,\nincluding dataflow graph unrolling, the Rush-Larsen method (Rush and Larsen 1978),\nthe Chebyshev polynomials approximation, and multi-rate integration, we have achieved\na performance within a factor 2-3 of hand-optimized CUDA codes. The motivation behind\nand the details of each method are described in the documentation.\nBased on our experiments, TensorFlow applicability is not limited to the machine-learning\ndomain. TensorFlow is a valuable tool for the development of efficient and complex ODE\nsolvers. fib_tf can act as a framework and model for such solvers. Especially, it is useful\nin rapid prototyping and testing of new algorithms and methods.\n\nAcknowledgements\n\nReferences\n\nAbadi, Martín, Ashish Agarwal, Paul Barham, Eugene Brevdo, Zhifeng Chen, Craig\nCitro, Greg S. Corrado, et al. 2015. “TensorFlow: Large-Scale Machine Learning on\nHeterogeneous Systems.” https://www.tensorflow.org/.\nBeeler, G W, and H Reuter. 1977. “Reconstruction of the action potential of ventricular\nmyocardial fibres.” The Journal of Physiology 268 (1):177-210. https://doi.org/10.1113/\njphysiol.1977.sp011853.",
+   "margin_text": "DOI: 10.21105/joss.00719\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 25 April 2018\nPublished: 01 June 2018\nLicence\nAuthors of papers retain copyright\nand release the work under a Creative Commons Attribution 4.0 International License (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2436,
+   "char_end": 2896,
+   "text": "Cherry, Elizabeth M., Joachim R. Ehrlich, Stanley Nattel, and Flavio H. Fenton. 2007.\n“Pulmonary vein reentry-Properties and size matter: Insights from a computational\nanalysis.” Heart Rhythm 4 (12):1553-62. https://doi.org/10.1016/j.hrthm.2007.08.017.\nRush, Stanley, and Hugh Larsen. 1978. “A Practical Algorithm for Solving Dynamic\nMembrane Equations.” IEEE Transactions on Biomedical Engineering BME-25 (4):389-\n92. https://doi.org/10.1109/TBME.1978.326270.",
+   "margin_text": ""
+  }
+ ]
+}

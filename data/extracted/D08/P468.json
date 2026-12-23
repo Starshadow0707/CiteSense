@@ -1,0 +1,178 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P468",
+ "doi": "10.21105/joss.05298",
+ "title": "pypromice: A Python package for processing automated weather station data",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.05298.pdf",
+ "pdf_sha256": "dbcf5f4ad7be8780e7f8ad3ce75c684cdafc22e893240a485a0558f455579c67",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 446,
+   "doc_offset": 446,
+   "heading_end": 453,
+   "bbox": [
+    166.9,
+    293.4,
+    223.2,
+    307.3
+   ],
+   "section_end": 2837
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 128,
+   "doc_offset": 2837,
+   "heading_end": 2854,
+   "bbox": [
+    166.9,
+    347.6,
+    279.9,
+    361.5
+   ],
+   "section_end": 3998
+  },
+  {
+   "heading": "Usage",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1289,
+   "doc_offset": 3998,
+   "heading_end": 4003,
+   "bbox": [
+    166.9,
+    619.0,
+    203.9,
+    632.9
+   ],
+   "section_end": 6307
+  },
+  {
+   "heading": "Documentation",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1500,
+   "doc_offset": 6307,
+   "heading_end": 6320,
+   "bbox": [
+    166.9,
+    347.6,
+    259.8,
+    361.5
+   ],
+   "section_end": 6622
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1815,
+   "doc_offset": 6622,
+   "heading_end": 6638,
+   "bbox": [
+    166.9,
+    464.0,
+    281.3,
+    477.9
+   ],
+   "section_end": 6835
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 2028,
+   "doc_offset": 6835,
+   "heading_end": 6845,
+   "bbox": [
+    166.9,
+    544.2,
+    231.8,
+    558.1
+   ],
+   "section_end": 11651
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 1900,
+   "text": "pypromice: A Python package for processing\nautomated weather station data\nPenelope R. How 1¶, Patrick J. Wright 1, Kenneth D. Mankoff 1,2,3,\nBaptiste Vandecrux 1, Robert S. Fausto 1, and Andreas P. Ahlstrøm 1\n\n1 Department of Glaciology and Climate, Geological Survey of Denmark and Greenland (GEUS),\nCopenhagen, Denmark 2 Autonomic Integra, New York, NY, USA 3 NASA Goddard Institute for Space\nStudies, New York, NY, USA ¶ Corresponding author\n\nSummary\nThe pypromice Python package is for processing and handling observation datasets from\nautomated weather stations (AWS). It is primarily aimed at users of AWS data from the\nGeological Survey of Denmark and Greenland (GEUS), which collects and distributes in situ\nweather station observations to the cryospheric science research community. Functionality in\npypromice is primarily handled using two key open-source Python packages, xarray (Hoyer &\nHamman, 2017) and pandas (The pandas development team, 2020).\nA defined processing workflow is included in pypromice for transforming original AWS observations (Level 0, L0) to a usable, CF-convention-compliant dataset (Level 3, L3) (Figure 1).\nIntermediary processing levels (L1,L2) refer to key stages in the workflow, namely the conversion\nof variables to physical measurements and variable filtering (L1), cross-variable corrections and\nuser-defined data flagging and fixing (L2), and derived variables (L3). Information regarding\nthe station configuration is needed to perform the processing, such as instrument calibration\ncoefficients and station type (one-boom tripod or two-boom mast station design, for example),\nwhich are held in a toml configuration file. Two example configuration files are provided with\npypromice, which are also used in the package’s unit tests. More detailed documentation of\nthe AWS design, instrumentation, and processing steps are described in Fausto et al. (2021).",
+   "margin_text": "DOI: 10.21105/joss.05298\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Hauke Schulz\nReviewers:\n• @jroettenbacher\n• @simonrp84\n\nSubmitted: 03 March 2023\nPublished: 01 June 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 1902,
+   "char_end": 2707,
+   "text": "Figure 1: AWS data Level 0 (L0) to Level 3 (L3) processing steps, where L0 refers to raw, original data\nand L3 is usable data that has been transformed, corrected and filtered\n\nL0 data is either collected from an AWS during a station visit or is transmitted in near-real-time\nfrom each AWS via the Iridium Short Burst Data (SBD) service. An object-oriented workflow\nfor fetching and decoding SBD messages to Level 0 data (L0 tx) is included in pypromice\n(Figure 2). Alongside the processing module, this workflow can be deployed for operational\nuses to produce L3 AWS data in near-real-time. A post-processing workflow is also included to\ndemonstrate how near-real-time AWS data can be treated after L3 for submission to global\nweather forecasting models under the World Meteorological Organisation (WMO).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2709,
+   "char_end": 4805,
+   "text": "Figure 2: Object-oriented workflow in pypromice.tx for fetching and decoding AWS transmission\nmessages to Level 0 (L0 tx) data\n\nStatement of need\npypromice has four main research purposes:\n1. Process and handle AWS observations\n2. Document AWS data processing with transparency and reproducibility\n3. Supply easy and accessible methods to handle AWS data\n4. Provide opportunities to contribute to the processing and handling of AWS data in an\nopen and collaborative manner\nThe pypromice software has been designed to handle and process data from AWSs located\nin Greenland. The compilation and processing of data from national AWS networks has\nhistorically been conducted through un-distributed, oftentimes proprietary software. Similar\nPython packages to pypromice have been developed to:\n• Process data from historical AWS in Greenland, such as the legacy GC-Net processing\nworkflow (K. Steffen et al., 2023; Vandecrux et al., 2020 - 2023)\n• Handle data from commercial AWS, such as pywws (Easterbrook, 2008 - 2023)\n• Perform post-processing steps and harmonize AWS data from different institutions, such\nas JAWS (Zender et al., 2017 - 2019)\nAs a result, there was a key need for the development of pypromice in order to have a package\nwith a complete and operational L0 to L3 workflow.\n\nUsage\nThe pypromice software handles data from 43 AWSs on hourly, daily and monthly time scales.\nThe AWS data products have been used in high impact studies (Box et al., 2022; Machguth\net al., 2016; Oehri et al., 2022), and have been crucial for evaluating the effect of climate\nchange on land ice in annual reports such as the Arctic Report Card and “State of the Climate”\n(Moon, Mankoff, Fausto, Fettweis, Loomis, et al., 2022; Moon, Mankoff, Fausto, Fettweis,\nTedesco, et al., 2022). The AWS data originates from three national monitoring programmes -\nthe Programme for Monitoring of the Greenland Ice Sheet (PROMICE), the Greenland Climate\nNetwork (GC-Net) and the Greenland Ecosystem Monitoring programme (GEM).\nGEUS is responsible for the Programme for Monitoring of the Greenland Ice Sheet (PROMICE),",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4807,
+   "char_end": 7855,
+   "text": "which is now a network of over 21 AWSs installed across the Greenland Ice Sheet (Ahlstrøm\n& the PROMICE project team, 2008). Launched in 2007, these one-level tripod stations are\ndesigned to stand on ice and move with the ice flow close to the ice sheet periphery (Fausto\net al., 2021; How, Abermann, et al., 2023). The PROMICE stations are designed to monitor\nthe surface melt and its meteorological drivers in the ablation area of the ice sheet.\nIn 2021, GEUS assumed responsibility of the Greenland Climate Network (GC-Net) AWS\nlocations (C. Steffen et al., 1996), previously maintained by the United States National Science\nFoundation (NSF), National Aeronautics and Space Administration (NASA) and Swiss Federal\nInstitute for Forest, Snow and Landscape Research (WSL). This expansion added 16 two-level\nmast stations to GEUS’ sites. The data from these stations are intended to monitor conditions\non the inner regions of the ice sheet, including snow accumulation and surface conditions\n(How, Abermann, et al., 2023).\nThe Greenland Ecosystem Monitoring programme (GEM) is an integrated, long-term monitoring\neffort that examines the effects of climate change on Arctic ecosystems. Established in 1995,\nGEM includes monitoring at Zackenberg, Kobbefjord, and Disko, Greenland. The program\noffers access to over 1000 freely-available environmental datasets, including data from 6\nGEUS-designed AWS installations (GEM, 2020) which have been used in scientific publications\n(Messerli et al., 2022).\n\nDocumentation\n\npypromice versions accompany releases of GEUS AWS data publications (How, Wright, et al.,\n2023).\nPackage documentation is available on the pypromice readthedocs.\nGuides for general GEUS AWS processing operations under PROMICE and GC-Net are included\nat the GEUS Glaciology and Climate GitHub pages.\n\nAcknowledgements\nThis work is funded through the Danish Ministry of Climate, Energy and Utilities via The\nProgramme for Monitoring of the Greenland Ice Sheet (PROMICE) and the Greenland Climate\nNetwork (GC-Net).\n\nReferences\n\nAhlstrøm, A. P., & the PROMICE project team. (2008). A new programme for monitoring\nthe mass loss of the Greenland Ice Sheet. GEUS Bulletin, 15, 61-64. https://doi.org/10.\n34194/geusb.v15.5045\nBox, J. E., Hubbard, A., Bahr, D. B., Colgan, W. T., Fettweis, X., Mankoff, K. D., Wehrlé, A.,\nNoël, B., Broeke, M. R. van den, Wouters, B., Bjørk, A. A., & S., F. R. (2022). Greenland\nIce Sheet climate disequilibrium and committed sea-level rise. Nature Climate Change, 12,\n808-813. https://doi.org/10.1038/s41558-022-01441-2\nEasterbrook, J. (2008 - 2023). Python software for USB Wireless Weather Stations (Version\n23.2.0). https://github.com/jim-easterbrook/pywws\nFausto, R. S., As, D. van, Mankoff, K. D., Vandecrux, B., Citterio, M., Ahlstrøm, A. P.,\nAndersen, S. B., Colgan, W., Karlsson, N. B., Kjeldsen, K. K., Korsgaard, N. J., Larsen,\nS. H., Nielsen, S., Pedersen, A. Ø., Shields, C. L., Solgaard, A. M., & Box, J. E. (2021).\nProgramme for Monitoring of the Greenland Ice Sheet (PROMICE) automatic weather",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7857,
+   "char_end": 11561,
+   "text": "station data. Earth System Science Data, 13(8), 3819-3845. https://doi.org/10.5194/\nessd-13-3819-2021\nGEM. (2020). GlacioBasis Zackenberg - snow cover - snow depth radar. Dataset. https:\n//doi.org/10.17897/E594-NV64\nHow, P., Abermann, J., Ahlstrøm, A. P., Andersen, S. B., Box, J. E., Citterio, M., Colgan, W.\nT., Fausto, R. S., Karlsson, N. B., Jakobsen, J., Langley, K., Larsen, S. H., Mankoff, K. D.,\nPedersen, A. Ø., Rutishauser, A., Shield, C. L., Solgaard, A. M., As, D. van, Vandecrux,\nB., & Wright, P. J. (2023). PROMICE and GC-Net automated weather station data in\nGreenland. https://doi.org/10.22008/FK2/IW73UU\nHow, P., Wright, P. J., Mankoff, K. D., Vandecrux, B., Fausto, R. S., & Ahlstrøm, A. P. (2023).\npypromice (Version 1.2.1). GEUS Dataverse. https://doi.org/10.22008/FK2/IPOHT5\nHoyer, S., & Hamman, J. (2017). xarray: N-d labeled Arrays and Datasets in Python. Journal\nof Open Research Software, 5(1), 10. https://doi.org/10.5334/jors.148\nMachguth, H., MacFerrin, M., As, D. van, Box, J. E., Charalampidis, C., Colgan, W., Fausto,\nR. S., Meijer, H. A. J., Mosley-Thompson, E., & Wal, R. S. W. van de. (2016). Greenland\nmeltwater storage in firn limited by near-surface ice formation. Nature Climate Change, 6,\n390-393. https://doi.org/10.1038/nclimate2899\nMesserli, A., Arthur, J., Langley, K., How, P., & Abermann, J. (2022). Snow cover evolution at\nQasigiannguit Glacier, Southwest Greenland: A comparison of time-lapse imagery and mass\nbalance data. Frontiers in Earth Science, 10. https://doi.org/10.3389/feart.2022.970026\nMoon, T. A., Mankoff, K. D., Fausto, R. S., Fettweis, X., Loomis, B. D., Mote, T. L., Poinar,\nK., Tedesco, M., Wehrlé, A., & Jensen, C. D. (2022). Greenland Ice Sheet. Arctic Report\nCard 2022. https://doi.org/10.25923/c430-hb50\nMoon, T. A., Mankoff, K. D., Fausto, R. S., Fettweis, X., Tedesco, M., Wehrlé, A., Loomis,\nB. D., Mote, T. L., Jensen, K., C. D., Cappelen, J., & Winton, Ø. A. (2022). Greenland\nIce Sheet. In: State of the Climate in 2021 - The Arctic. Bulletin of the American\nMeteorological Society, 103, S276-S279. https://doi.org/10.1175/BAMS-D-22-0082.1\nOehri, J., Schaepman-Strub, G., Kim, J.-S., Grysko, R., Kropp, H., Grünberg, I., Zemlianskii,\nV., Sonnentag, O., Euskirchen, E. S., Reji Chacko, M., Muscari, G., Blanken, P. D.,\nDean, J. F., Sarra, A. di, Harding, R. J., Sobota, I., Kutzbach, L., Plekhanova, E.,\nRiihelä, A., … Chambers, S. D. (2022). Vegetation type is an important predictor of\nthe arctic summer land surface energy budget. Nature Communications, 13(1), 6379.\nhttps://doi.org/10.1038/s41467-022-34049-3\nSteffen, C., Box, J., & Abdalati, W. (1996). Greenland Climate Network: GC-Net, in US Army\nCold Regions Reattach and Engineering (CRREL). CRREL Special Report, 96, 98-103.\nSteffen, K., Vandecrux, B., Houtz, D., Abdalati, W., Bayou, N., Box, J., Colgan, L., Espona\nPernas, L., Griessinger, N., Haas-Artho, D., Heilig, A., Hubert, A., Iosifescu Enescu, I.,\nJohnson-Amin, N., Karlsson, N. B., Kurup, R., McGrath, D., Naderpour, R., Pederson, A.\nØ., … Ahlstrøm, A. (2023). GC-Net Level 1 automated weather station data (Version 2).\nhttps://doi.org/10.22008/FK2/VVXGUT\nThe pandas development team. (2020). Pandas-dec/pandas: Pandas. Zenodo. https:\n//doi.org/10.5281/zenodo.3509134\nVandecrux, B., Box, J., Houtz, D., & Revheim, M. K. (2020 - 2023).\nThe GC-\nNet Level 1 dataset and processing scripts (Version 1.1).\nGeological Survey of\nDenmark;\nGreenland (GEUS). https://github.com/GEUS-Glaciology-and-Climate/\nGC-Net-level-1-data-processing\nZender, C., Wang, W., & Saini, A. (2017 - 2019). JAWS: An extensible toolkit to harmonize\nand analyze polar automatic weather station datasets, manuscript in preparation for geosci.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11563,
+   "char_end": 11651,
+   "text": "Model dev. (Version 1.0). University of California, Irvine. https://github.com/jaws/jaws",
+   "margin_text": ""
+  }
+ ]
+}

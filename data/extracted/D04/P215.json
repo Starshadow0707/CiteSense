@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P215",
+ "doi": "10.21105/joss.05221",
+ "title": "SLEPLET: Slepian Scale-Discretised Wavelets in Python",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.05221.pdf",
+ "pdf_sha256": "c80a7081ddffac4f3aee232d7a0d00b7b806403f4c8f8f11a838607aeb17603f",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 136,
+   "doc_offset": 136,
+   "heading_end": 143,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 1156
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1156,
+   "doc_offset": 1156,
+   "heading_end": 1173,
+   "bbox": [
+    166.9,
+    433.2,
+    283.6,
+    447.2
+   ],
+   "section_end": 5063
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1722,
+   "doc_offset": 5063,
+   "heading_end": 5079,
+   "bbox": [
+    166.9,
+    365.5,
+    281.3,
+    379.4
+   ],
+   "section_end": 5673
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2332,
+   "doc_offset": 5673,
+   "heading_end": 5683,
+   "bbox": [
+    166.9,
+    493.4,
+    231.8,
+    507.4
+   ],
+   "section_end": 9187
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3339,
+   "text": "SLEPLET: Slepian Scale-Discretised Wavelets in\nPython\nPatrick J. Roddy 1\n\n1 Advanced Research Computing, University College London, UK\n\nSummary\nWavelets are widely used in various disciplines to analyse signals both in space and scale.\nWhilst many fields measure data on manifolds (i.e., the sphere), often data are only observed\non a partial region of the manifold. Wavelets are a typical approach to data of this form, but\nthe wavelet coefficients that overlap with the boundary become contaminated and must be\nremoved for accurate analysis. Another approach is to estimate the region of missing data\nand to use existing whole-manifold methods for analysis. However, both approaches introduce\nuncertainty into any analysis. Slepian wavelets enable one to work directly with only the data\npresent, thus avoiding the problems discussed above. Applications of Slepian wavelets to\nareas of research measuring data on the partial sphere include gravitational/magnetic fields in\ngeodesy, ground-based measurements in astronomy, measurements of whole-planet properties\nin planetary science, geomagnetism of the Earth, and cosmic microwave background analyses.\n\nStatement of Need\nMany fields in science and engineering measure data that inherently live on non-Euclidean\ngeometries, such as the sphere. Techniques developed in the Euclidean setting must be\nextended to other geometries. Due to recent interest in geometric deep learning, analogues\nof Euclidean techniques must also handle general manifolds or graphs. Often, data are only\nobserved over partial regions of manifolds, and thus standard whole-manifold techniques may\nnot yield accurate predictions. Slepian wavelets are designed for datasets like these. Slepian\nwavelets are built upon the eigenfunctions of the Slepian concentration problem of the manifold\n(Landau & Pollak, 1961, 1962; Slepian & Pollak, 1961): a set of bandlimited functions that\nare maximally concentrated within a given region. Wavelets are constructed through a tiling\nof the Slepian harmonic line by leveraging the existing scale-discretised framework (Leistedt, B.\net al., 2013; Wiaux et al., 2008). Whilst these wavelets were inspired by spherical datasets,\nlike in cosmology, the wavelet construction may be utilised for manifold or graph data.\nTo the author’s knowledge, there is no public software that allows one to compute Slepian\nwavelets (or a similar approach) on the sphere or general manifolds/meshes. SHTools (Wieczorek\n& Meschede, 2018) is a Python code used for spherical harmonic transforms, which allows\none to compute the Slepian functions of the spherical polar cap (Frederik J. Simons et al.,\n2006). A series of MATLAB scripts exist in slepian_alpha (Frederik J. Simons et al., 2020),\nwhich permits the calculation of the Slepian functions on the sphere. However, these scripts\nare very specialised and hard to generalise.\nSLEPLET (Roddy, 2023) is a Python package for the construction of Slepian wavelets in the\nspherical and manifold (via meshes) settings. In contrast to the aforementioned codes, SLEPLET\nhandles any spherical region as well as the general manifold setting. The API is documented and\neasily extendible, designed in an object-orientated manner. Upon installation, SLEPLET comes\nwith two command line interfaces - sphere and mesh - that allow one to easily generate plots",
+   "margin_text": "DOI: 10.21105/joss.05221\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Vissarion Fisikopoulos\nReviewers:\n• @Saran-nns\n• @klb2\n\nSubmitted: 23 February 2023\nPublished: 20 April 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3341,
+   "char_end": 6975,
+   "text": "on the sphere and a set of meshes using plotly. Whilst these scripts are the primary intended\nuse, SLEPLET may be used directly to generate the Slepian coefficients in the spherical/manifold\nsetting and use methods to convert these into real space for visualisation or other intended\npurposes. The construction of the sifting convolution (Roddy & McEwen, 2021) was required\nto create Slepian wavelets. As a result, there are also many examples of functions on the\nsphere in harmonic space (rather than Slepian) that were used to demonstrate its effectiveness.\nSLEPLET has been used in the development of (Roddy, 2022; Roddy & McEwen, 2021, 2022,\n2023).\nWhilst Slepian wavelets may be trivially computed from a set of Slepian functions, the\ncomputation of the spherical Slepian functions themselves are computationally complex, where\nthe matrix scales as 𝒪(𝐿4). Although symmetries of this matrix and the spherical harmonics\nhave been exploited, filling in this matrix is inherently slow due to the many integrals performed.\nThe matrix is filled in parallel in Python using concurrent.futures, and the spherical harmonic\ntransforms are computed in C using SSHT. This may be sped up further by utilising the new ducc0\nbackend for SSHT, which may allow for a multithreaded solution. Ultimately, the eigenproblem\nmust be solved to compute the Slepian functions, requiring sophisticated algorithms to balance\nspeed and accuracy. Therefore, to work with high-resolution data such as these, one requires\nhigh-performance computing methods on supercomputers with massive memory and storage.\nTo this end, Slepian wavelets may be exploited at present at low resolutions, but further work\nis required for them to be fully scalable.\n\nAcknowledgements\nThe author would like to thank Jason D. McEwen for his advice and guidance on the mathematics\nbehind SLEPLET. Further, the author would like to thank Zubair Khalid for providing his MATLAB\nimplementation to compute the Slepian functions of a polar cap region, as well as the\nformulation for a limited colatitude-longitude region (Bates et al., 2017). SLEPLET makes use\nof several libraries the author would like to acknowledge, in particular, libigl (Jacobson &\nPanozzo, 2017), NumPy (Harris et al., 2020), plotly (Inc., 2015), SSHT (McEwen & Wiaux,\n2011), S2LET (Leistedt, B. et al., 2013).\n\nReferences\n\nBates, A. P., Khalid, Z., & Kennedy, R. A. (2017). Slepian spatial-spectral concentration\nproblem on the sphere: Analytical formulation for limited colatitude-longitude spatial region.\nIEEE Transactions on Signal Processing, 65(6), 1527-1537. https://doi.org/10.1109/TSP.\n2016.2646668\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau, D.,\nWieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Río, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nInc., P. T. (2015). Collaborative data science. https://plot.ly\nJacobson, A., & Panozzo, D. (2017). Libigl: Prototyping geometry processing research in\nC++. SIGGRAPH Asia 2017 Courses. https://doi.org/10.1145/3134472.3134497\nLandau, H. J., & Pollak, H. O. (1961). Prolate spheroidal wave functions, Fourier analysis\nand uncertainty - II. The Bell System Technical Journal, 40(1), 65-84. https://doi.org/10.\n1002/j.1538-7305.1961.tb03977.x\nLandau, H. J., & Pollak, H. O. (1962). Prolate spheroidal wave functions, Fourier analysis\nand uncertainty - III: The dimension of the space of essentially time- and band-limited",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6977,
+   "char_end": 9187,
+   "text": "signals. The Bell System Technical Journal, 41(4), 1295-1336. https://doi.org/10.1002/j.\n1538-7305.1962.tb03279.x\nLeistedt, B., McEwen, J. D., Vandergheynst, P., & Wiaux, Y. (2013). S2LET: A code\nto perform fast wavelet analysis on the sphere. Astronomy & Astrophysics, 558, A128.\nhttps://doi.org/10.1051/0004-6361/201220729\nMcEwen, J. D., & Wiaux, Y. (2011). A novel sampling theorem on the sphere. IEEE\nTransactions on Signal Processing, 59(12), 5876-5887. https://doi.org/10.1109/TSP.\n2011.2166394\nRoddy, P. J. (2022). Slepian wavelets for the analysis of incomplete data on manifolds [PhD\nthesis, UCL (University College London)]. https://paddyroddy.github.io/thesis\nRoddy, P. J. (2023). SLEPLET: Slepian scale-discretised wavelets in Python. https://doi.org/\n10.5281/zenodo.7268074\nRoddy, P. J., & McEwen, J. D. (2021). Sifting convolution on the sphere. IEEE Signal\nProcessing Letters, 28, 304-308. https://doi.org/10.1109/LSP.2021.3050961\nRoddy, P. J., & McEwen, J. D. (2022). Slepian scale-discretised wavelets on the sphere. IEEE\nTransactions on Signal Processing, 70, 6142-6153. https://doi.org/10.1109/TSP.2022.\n3233309\nRoddy, P. J., & McEwen, J. D. (2023). Slepian scale-discretised wavelets on manifolds. arXiv.\nhttps://arxiv.org/abs/2302.06006\nSimons, Frederik J., Dahlen, F. A., & Wieczorek, M. A. (2006). Spatiospectral concentration\non a sphere. SIAM Review, 48(3), 504-536. https://doi.org/10.1137/S0036144504445765\nSimons, Frederik J., Harig, C., Plattner, A., Hippel, M. von, & Albert. (2020). slepian_alpha.\nhttps://doi.org/10.5281/zenodo.4085210\nSlepian, D., & Pollak, H. O. (1961). Prolate spheroidal wave functions, Fourier analysis and\nuncertainty - I. The Bell System Technical Journal, 40(1), 43-63. https://doi.org/10.\n1002/j.1538-7305.1961.tb03976.x\nWiaux, Y., McEwen, J. D., Vandergheynst, P., & Blanc, O. (2008). Exact reconstruction with\ndirectional wavelets on the sphere. Monthly Notices of the Royal Astronomical Society,\n388(2), 770-788. https://doi.org/10.1111/j.1365-2966.2008.13448.x\nWieczorek, M. A., & Meschede, M. (2018). SHTools: Tools for working with spherical\nharmonics. Geochemistry, Geophysics, Geosystems, 19(8), 2574-2592. https://doi.org/10.\n1029/2018GC007529",
+   "margin_text": ""
+  }
+ ]
+}

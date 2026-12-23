@@ -1,0 +1,220 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P366",
+ "doi": "10.21105/jose.00102",
+ "title": "StarBLAST: a scalable BLAST+ solution for the classroom",
+ "pdf_file": "data/pdfs/D07/10.21105.jose.00102.pdf",
+ "pdf_sha256": "927b682cef61ad6523cbce95205b9e6de12e8ab294b93c0fee3d97c056a1a02e",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 291,
+   "doc_offset": 291,
+   "heading_end": 298,
+   "bbox": [
+    166.9,
+    298.1,
+    228.2,
+    312.4
+   ],
+   "section_end": 2266
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2266,
+   "doc_offset": 2266,
+   "heading_end": 2283,
+   "bbox": [
+    166.9,
+    629.7,
+    293.0,
+    644.1
+   ],
+   "section_end": 2873
+  },
+  {
+   "heading": "Description",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2873,
+   "heading_end": 2884,
+   "bbox": [
+    166.9,
+    100.2,
+    241.1,
+    114.5
+   ],
+   "section_end": 3331
+  },
+  {
+   "heading": "StarBLAST-VICE",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 458,
+   "doc_offset": 3331,
+   "heading_end": 3345,
+   "bbox": [
+    166.9,
+    224.7,
+    263.1,
+    236.7
+   ],
+   "section_end": 4083
+  },
+  {
+   "heading": "StarBLAST-Docker",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1210,
+   "doc_offset": 4083,
+   "heading_end": 4099,
+   "bbox": [
+    166.9,
+    378.2,
+    273.1,
+    390.2
+   ],
+   "section_end": 5860
+  },
+  {
+   "heading": "StarBLAST-HPC",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2987,
+   "doc_offset": 5860,
+   "heading_end": 5873,
+   "bbox": [
+    166.9,
+    675.2,
+    260.6,
+    687.1
+   ],
+   "section_end": 7198
+  },
+  {
+   "heading": "Availability and Requirements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 915,
+   "doc_offset": 7198,
+   "heading_end": 7227,
+   "bbox": [
+    166.9,
+    256.1,
+    361.8,
+    270.4
+   ],
+   "section_end": 7975
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1692,
+   "doc_offset": 7975,
+   "heading_end": 7991,
+   "bbox": [
+    166.9,
+    432.3,
+    291.7,
+    446.7
+   ],
+   "section_end": 8210
+  },
+  {
+   "heading": "Funding",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1927,
+   "doc_offset": 8210,
+   "heading_end": 8217,
+   "bbox": [
+    166.9,
+    524.5,
+    219.0,
+    538.9
+   ],
+   "section_end": 8335
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2052,
+   "doc_offset": 8335,
+   "heading_end": 8345,
+   "bbox": [
+    166.9,
+    605.1,
+    237.6,
+    619.5
+   ],
+   "section_end": 11151
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2871,
+   "text": "StarBLAST: a scalable BLAST+ solution for the\nclassroom\n\nMichele Cosi1, J.J. Forstedt1, Emmanuel Gonzalez1, Zhuoyun Xu1,\nSateesh Peri1, Reetu Tuteja1, Kai Blumberg1, Tanner Campbell1,\nNirav Merchant1, and Eric Lyons1\n\n1 Data Sciences Institute, University of Arizona, Tucson, AZ 85721, USA\n\nSummary\n\nBasic Local Alignment Search Tool (BLAST) (Madden, 2002) is a heuristic nucleotide and\nprotein search tool frequently used in biological research to match sequences to those in\na database. It is becoming increasingly common in classrooms, including the high schoolgrade level Shaffer et al. (2010) through the publicly accessible version, NCBI BLAST\n(Johnson et al., 2008). However, NCBI BLAST can become problematic in a classroom\nenvironment, as many job submissions from the same IP address may be throttled (IP\nblock), response time may be slow, and users are unable to import custom databases.\nIn addition, updates to NCBI databases may produce results incongruent with lesson\nplans. SequenceServer (Priyam et al., 2019) addresses some of these needs by providing a\nstudent-friendly, web-accessible interface of NCBI-BLAST+ (Camacho et al., 2009) and\nan expanded collection of BLAST tools, with options to use custom databases. However,\nSequenceServer does not address the scalability issues for large class sizes, and deploying\nthe software is still difficult for instructors with minimal computational resources and\ntechnical expertise. To address these needs, we developed StarBLAST, a modular deployment strategy for SequenceServer that is suitable for a variety of technical skill-levels\nand classroom sizes. This is achieved by leveraging a master-worker framework for distributed and scalable computing using WorkQueue and Makeflow (Albrecht et al., 2012).\nWorkQueue manages jobs (compute tasks) to be distributed from a “Master” node to\ndesignated “Worker” nodes for completion. Its inherent scalability makes it functional for\nlarge and small classrooms. Through CyVerse VICE (Devisetty et al., 2016), an instructor can quickly deploy SequenceServer and databases on a web-based interface. Here, we\ndescribe the three deployable methods of StarBLAST that account for custom databases,\nclassroom size, technical expertise, and computational resources.\n\nStatement of Need\n\nNCBI BLAST has become an increasingly popular tool, well-suited for researchers, but\nless accessible to a classroom environment. Multiple incoming connections to the NCBI\nBLAST services from the same classroom IP address can lead to IP block and slow\nBLAST results. Moreover, as NCBI databases are updated, results may be inconsistent\nwith original lesson plans. StarBLAST addresses these issues by allowing its users to\naccess a scalable, user-friendly interface, adaptable to classrooms of any size and technical\nexpertise, enabling the use of custom databases and fast BLAST results.",
+   "margin_text": "DOI: 10.21105/jose.00102\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 02 October 2020\nPublished: 27 April 2021\nLicense\nAuthors of papers retain copyright and release the work under\na Creative Commons Attribution\n4.0 International License (CC BY\n4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2873,
+   "char_end": 6281,
+   "text": "Description\n\nStarBLAST deployment methods include StarBLAST-VICE, StarBLAST-Docker, and\nStarBLAST-HPC. StarBLAST-VICE is hosted in the CyVerse Discovery Environment\n(DE) (Merchant et al., 2016), a web-based data science workbench for researchers.\nStarBLAST-Docker and StarBLAST-HPC integrate SequenceServer with WorkQueue\nand Makeflow for distributing BLAST jobs across multiple computer nodes on the Cloud\nor high-performance computing (HPC) environments.\n\nStarBLAST-VICE\n\nStarBLAST-VICE is a dockerized image of SequenceServer integrated as a VICE application in the CyVerse DE. This solution quickly launches SequenceServer on a virtual machine with up to 8 CPU cores and 16GB RAM, and is practical for small classrooms (<25\nstudents). Launching StarBLAST-VICE requires minimal technical expertise and no supporting infrastructure except for an internet connection, and custom BLAST databases\nmay be specified. A supporting app, Create_BLAST_database, is integrated in CyVerse\nto allow instructors to quickly create custom BLAST databases. The deployment speed of\nthe StarBLAST-VICE app is dependent on the size of the input BLAST database, which\nis copied to the VM, and usually takes only a few minutes.\n\nStarBLAST-Docker\n\nStarBLAST-Docker uses WorkQueue and Makelfow for a master-worker framework to\ndistribute BLAST jobs among a master Virtual Machine (VM) and one (or more) Worker\nVMs, allowing for scalability. Although designed for use on NSF’s XSEDE Jetstream\n(Stewart et al., 2015), StarBLAST-Docker is compatible with other cloud computational\nresources such as Digital Ocean and Google Cloud. StarBLAST-Docker requires running\ntwo or more VMs and can scale to handle a moderate number of students (<100, depending on the number of worker VMs). The master VM is responsible for managing\nSequenceServer and sending BLAST jobs to worker VMs. Once these VMs are started\nand configured, students can easily connect to SequenceServer on the master VM using a\nweb-browser. Setting up StarBLAST-Docker requires minimal technical knowledge. Prior\nto launching the VMs, two deployment scripts need to run, one each for the master and\nworker VMs. The deployment scripts are available in GitHub and a step-by-step tutorial is available in the StarBLAST documentation. BLAST databases are automatically\ndownloaded to each worker VM from the CyVerse DataStore, and custom databases can\nbe indexed by either using the companion app Create_BLAST_database or NCBI’s makeblastdb command (available with SequenceSever) and stored in the same location as other\ndatabases on the VMs. StarBLAST-Docker is scalable depending on the size and number\nof worker VMs provided by the user. An additional option for StarBLAST-Docker is its\nability for deployment across a local area network using the instructor’s computer as the\nmaster and the students’ computers as workers. This method keeps everything local and\nis ideal for classroom environments with limited or unreliable internet connectivity.\n\nStarBLAST-HPC\n\nStarBLAST-Docker workers can be deployed on HPC systems instead of VMs, enabling\nfurther scalability. Setting up StarBLAST-HPC requires some setup and moderate knowledge of the linux command-line and HPC (StarBLAST’s documentation has examples\nfor PBS-Pro.) The master node for StarBLAST-HPC, equivalent to the master VM for\nStarBLAST-Docker, is deployed to manage SequenceServer and send BLAST jobs to HPC",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6283,
+   "char_end": 8969,
+   "text": "worker nodes. Workers run on nodes of the HPC using WorkQueue’s work_queue_factory,\nallowing instructors to specify the number of workers run on each node, based on the\namount of resources available per node. Given that many HPC systems have nodes with\n16-96 cores, the number of workers can be tailored to optimize for the number of students and current workload on the HPC. Since HPC resources are shared and may not be\navailable instantly, HPC submission requests must be done well ahead of class to ensure\nthe worker nodes are available and accessible. Due to the computational power of the\nHPC, more than 100 students can be supported by StarBLAST-HPC. The script and\nHPC set-up tutorials are available in StarBLAST’s documentation. BLAST databases\nare obtainable from the CyVerse DataStore but are added manually to the master VM;\nthe instructor/IT staff are required to copy the BLAST databases to the HPC.\n\nAvailability and Requirements\n\nStarBLAST-VICE is available on CyVerse’s Discovery Environment (https://de.cyverse.\norg/de/). StarBLAST-Docker Master and Worker VM images are available on NSF’s\nXSEDE Jetstream (https://use.jetstream-cloud.org/). Deployment scripts can be obtained from https://github.com/LyonsLab/StarBlast/. To set up StarBLAST-Docker on\na different cloud computational resource, Docker version 19.03.5 and CCTools version\n7.0.21 are required. HPC integration requires access to a High Performance Computing system. Documentation to the StarBLAST suite is available at https://starblast.\nreadthedocs.io/en/latest/. Instructors and students may need to create a CyVerse account to access StarBLAST-VICE and an XSEDE account to access StarBLAST-Docker\nand HPC.\n\nAcknowledgements\n\nThe Fall 2019 Applied Concepts in Cyberinfrastructure class at the University of Arizona.\nBenjamin Tovar, Douglas Thain and the CCTools team, the Sequenceserver team, Wilson\nLeung and the Genomic Education Alliance.\n\nFunding\n\nThis work was supported by the National Science Foundation [grant numbers IOS-\n1849708, IOS-1743442, IOS-1444490].\n\nReferences\n\nAlbrecht, M., Donnelly, P., Bui, P., & Thain, D. (2012). Makeflow: A portable abstraction\nfor data intensive computing on clusters, clouds, and grids. 1-13. https://doi.org/10.\n1145/2443416.2443417\nCamacho, C., Coulouris, G., Avagyan, V., Ma, N., Papadopoulos, J., Bealer, K., & Madden, T. L. (2009). BLAST+: Architecture and applications. BMC Bioinformatics,\n10(1), 421. https://doi.org/10.1186/1471-2105-10-421\nDevisetty, U. K., Kennedy, K., Sarando, P., Merchant, N., & Lyons, E. (2016). Bringing\nyour tools to CyVerse discovery environment using docker. F1000Research, 5. https:\n//doi.org/10.12688/f1000research.8935.1",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8971,
+   "char_end": 11151,
+   "text": "Form, D., & Lewitter, F. (2011). Ten simple rules for teaching bioinformatics at the\nhigh school level. PLOS Computational Biology, 7(10), e1002243. https://doi.org/10.\n1371/journal.pcbi.1002243\nJohnson, M., Zaretskaya, I., Raytselis, Y., Merezhuk, Y., McGinnis, S., & Madden, T.\nL. (2008). NCBI BLAST: A better web interface. Nucleic Acids Research, 36, W5-9.\nhttps://doi.org/10.1093/nar/gkn201\nMadden, T. L. (2002). The BLAST sequence analysis tool [updated 2003 aug 13]. McEntyre J, Ostell J, Editors. The NCBI Handbook. Bethesda (MD): National Center for\nBiotechnology Information (US), 1-15. https://unmc.edu/bsbc/docs/NCBI_blast.pdf\nMerchant, N., Lyons, E., Goff, S., Vaughn, M., Ware, D., Micklos, D., & Antin, P. (2016).\nThe iPlant collaborative: Cyberinfrastructure for enabling data to discovery for the\nlife sciences. PLOS Biology, 14(1), e1002342. https://doi.org/10.1371/journal.pbio.\n1002342\nPriyam, A., Woodcroft, B. J., Rai, V., Moghul, I., Munagala, A., Ter, F., Chowdhary, H.,\nPieniak, I., Maynard, L. J., Gibbins, M. A., Moon, H., Davis-Richardson, A., Uludag,\nM., Watson-Haigh, N. S., Challis, R., Nakamura, H., Favreau, E., Gómez, E. A.,\nPluskal, T., … Wurm, Y. (2019). Sequenceserver: A modern graphical user interface\nfor custom BLAST databases. Molecular Biology and Evolution, 36(12), 2922-2924.\nhttps://doi.org/10.1093/molbev/msz185\nShaffer, C. D., Alvarez, C., Bailey, C., Barnard, D., Bhalla, S., Chandrasekaran, C.,\nChandrasekaran, V., Chung, H.-M., Dorer, D. R., Du, C., Eckdahl, T. T., Poet, J. L.,\nFrohlich, D., Goodman, A. L., Gosser, Y., Hauser, C., Hoopes, L. L. M., Johnson, D.,\nJones, C. J., … Elgin, S. C. R. (2010). The genomics education partnership: Successful\nintegration of research into laboratory classes at a diverse group of undergraduate\ninstitutions. CBE-Life Sciences Education, 9(1), 55-69. https://doi.org/10.1187/\n09-11-0087\nStewart, C. A., Turner, G., Vaughn, M., Gaffney, N. I., Cockerill, T. M., Foster, I., Hancock, D., Merchant, N., Skidmore, E., Stanzione, D., Taylor, J., & Tuecke, S. (2015).\nJetstream: A self-provisioned, scalable science and engineering cloud environment.\n1-8. https://doi.org/10.1145/2792745.2792774",
+   "margin_text": ""
+  }
+ ]
+}

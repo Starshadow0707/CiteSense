@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P557",
+ "doi": "10.21105/joss.00904",
+ "title": "Nashpy: A Python library for the computation of Nash equilibria",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.00904.pdf",
+ "pdf_sha256": "b48368663dde1b0ba41cd3d793176fbe5af8dcc4426d44ff28b32e00509b2e04",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 150,
+   "doc_offset": 150,
+   "heading_end": 157,
+   "bbox": [
+    166.9,
+    248.3,
+    228.2,
+    262.6
+   ],
+   "section_end": 1668
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1668,
+   "doc_offset": 1668,
+   "heading_end": 1685,
+   "bbox": [
+    166.9,
+    658.3,
+    289.7,
+    672.6
+   ],
+   "section_end": 4798
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2747,
+   "doc_offset": 4798,
+   "heading_end": 4814,
+   "bbox": [
+    166.9,
+    602.8,
+    291.7,
+    617.1
+   ],
+   "section_end": 5059
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5059,
+   "heading_end": 5069,
+   "bbox": [
+    166.9,
+    100.2,
+    237.5,
+    114.5
+   ],
+   "section_end": 5956
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2049,
+   "text": "Nashpy: A Python library for the computation of Nash\nequilibria\nVincent Knight1 and James Campbell1\n\n1 Cardiff University, School of Mathematics, UK\n\nSummary\n\nGame theory is the study of strategic interactions where the outcomes of choice depend\non the choices of all participants. A key solution concept in the field is that of Nash\nEquilibrium (Nash & others, 1950). This solution concept corresponds to a coordinate at\nwhich no participant has any incentive to change their choice.\nAs an example, consider the game of Rock Paper Scissors, which can be represented\nmathematically using the following matrix:\n0\n1\n0 −1\n1\nA = @ 1\n0 −1 A\n−1\n1 0\n\nThe rows and columns correspond to the actions available: Rock, Paper and Scissors. A\nvalue of 1 indicates that that specific row beats the corresponding column and similarly a\nvalue of -1 indicates a loss and a 0 indicates a tie. For example, A 21 shows that Paper (the\nsecond action) beats Rock (the first action). Using Nashpy, the equilibrium behaviour\ncan be computed:\n>>> import nashpy as nash\n>>> import numpy as np\n>>> A = np.array([[0, -1, 1], [1, 0, -1], [-1, 1, 0]])\n>>> game = nash.Game(A)\n>>> for eq in game.support_enumeration():\n...\nprint(eq)\n(array([ 0.33..., 0.33..., 0.33...]), array([ 0.33..., 0.33..., 0.33...]))\nAs expected: both players should play each action randomly (each with probability 1/3).\nComputing these equilibria for large games, where individuals have many strategic options\navailable to them, requires the use of software implementations of known algorithms. A\nnumber of algorithms exist to compute these Nash equilibria, for example the Lemke-\nHowson algorithm (Lemke & Howson, 1964).\n\nStatement of need\n\nAccess to these algorithms is non trival, an example is the modelling of healthcare decisions (Vincent Knight, Komenda, & Griffiths, 2017) where a bespoke theoretic result was\nused to design a specific algorithm for the computation of equilibria. Accessible software\nwould make that research more straightforward as no new algorithm would need to be\nimplemented.",
+   "margin_text": "DOI: 10.21105/joss.00904\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 31 May 2018\nPublished: 10 October 2018\nLicense\nAuthors of papers retain copyright\nand release the work under a Creative Commons Attribution 4.0 International License (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2051,
+   "char_end": 5057,
+   "text": "The most mature piece of software available for the computation of equilibria is Gambit\n(McKelvey, McLennan, & Turocy, 2006). Gambit has a Python wrapper to its core C\nfunctionality however is not currently portable. For example Windows is not supported.\nThere does exist a web interface with a Gambit back end: Game theory explorer however\nthis is not practical for reproducible research.\nNashpy is a Python library with all dependencies being part of the standard scientific\nPython stack-NumPy and SciPy (Jones, Oliphant, Peterson, & others, 2001)-thus\nit is portable. For example, Windows support is regularly tested through a Windows\ncontinuous integration service (Appveyor).\nNashpy currently implements 3 algorithms for the computation of equilibria (currently\nonly for 2-player games) and is extensively documented, including theoretic reference\nmaterial on the algorithms: nashpy.readthedocs.io. Furthermore, the software is automatically tested using a combination of doc (this paper is also tested), unit, integration\nand property based tests with 100% coverage.\nPotential limitations of Nashpy are due to the complexity of the algorithms themselves.\nFor example, support en(umer)ation enumerates all potential pairs of strategies. For n × n\nsquare matrices it has O 2n2 complexity. All implementations provided in Nashpy ensure\nthese effects are reduced: NumPy (Jones et al., 2001) provides C based implementations\nfor vectorized performance. Furthermore, all algorithms are generators, which ensures\nthat not all equilibria must be found before one is returned. For example, below, an\n11-by-11 game is considered and timings are shown for relative comparison. Using the\nmore efficient Lemke-Howson algorithm (Lemke & Howson, 1964), an equilibrium is found\napproximately 3000 times faster.\n>>> from pprint import pprint\n>>> A = np.eye(11)\n>>> game = nash.Game(A, A[::-1])\n>>> pprint(next(game.support_enumeration())) # 2.26 s ± 118 ms per loop\n(array([ 0., 0., 0., 0., 0., 1., 0., 0., 0., 0., 0.]),\narray([ 0., 0., 0., 0., 0., 1., 0., 0., 0., 0., 0.]))\n>>> pprint(next(game.lemke_howson_enumeration())) # 734 µs ± 5.27 µs per loop\n(array([ 0.5, 0. , 0. , 0. , 0. , 0. , 0. , 0. , 0. , 0. , 0.5]),\narray([ 0.5, 0. , 0. , 0. , 0. , 0. , 0. , 0. , 0. , 0. , 0.5]))\nNashpy is designed to be used by researchers but also students in courses in the fields\nof mathematics, computer science and/or economics. It is currently being used in a\nfinal-year course at Cardiff University. Due to the fact that the code is written entirely in\nPython and is open source, this makes it a positive teaching tool as students can read and\nunderstand the implementation of the algorithms. Nashpy has been archived to Zenodo\n(Vince Knight & Baldevia, 2018).\n\nAcknowledgements\n\nWe acknowledge code contributions from Ria Baldevia as well as many helpful discussions\nwith Nikoleta Glynatsi.\nWe would also like to the thank the reviewers and editor for their comments and suggestions which helped improve this manuscript.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5059,
+   "char_end": 5956,
+   "text": "References\n\nJones, E., Oliphant, T., Peterson, P., & others. (2001). SciPy: Open source scientific\ntools for Python. Retrieved from http://www.scipy.org/\nKnight, V., & Baldevia, R. (2018, January).\nDrvinceknight/nashpy:\nV0.0.13.\ndoi:10.5281/zenodo.1163694\nKnight, V., Komenda, I., & Griffiths, J. (2017). Measuring the price of anarchy in critical care unit interactions. Journal of the Operational Research Society, 68(6), 630-642.\ndoi:10.1057/s41274-016-0100-8\nLemke, C. E., & Howson, J. T., Jr. (1964). Equilibrium points of bimatrix games.\nJournal of the Society for Industrial and Applied Mathematics, 12(2), 413-423.\ndoi:10.1137/0112033\nMcKelvey, R. D., McLennan, A. M., & Turocy, T. L. (2006). Gambit: Software tools for\ngame theory.\nNash, J. F., & others. (1950). Equilibrium points in n-person games. Proceedings of the\nnational academy of sciences, 36(1), 48-49. doi:10.1073/pnas.36.1.48",
+   "margin_text": ""
+  }
+ ]
+}

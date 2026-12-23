@@ -1,0 +1,102 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P005",
+ "doi": "10.21105/joss.00293",
+ "title": "Web-based text anonymization with Node.js: Introducing NETANOS (Named entity-based Text Anonymization for Open Science)",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.00293.pdf",
+ "pdf_sha256": "c1a7918e16f3fd186f947eba943115fa5e6d8e7cb346d86cf9f4338fc64fda30",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 248,
+   "doc_offset": 248,
+   "heading_end": 255,
+   "bbox": [
+    166.9,
+    270.2,
+    228.2,
+    284.5
+   ],
+   "section_end": 3424
+  },
+  {
+   "heading": "Technical Pipeline",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 480,
+   "doc_offset": 3424,
+   "heading_end": 3442,
+   "bbox": [
+    166.9,
+    213.7,
+    249.6,
+    223.7
+   ],
+   "section_end": 3546
+  },
+  {
+   "heading": "Note",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 602,
+   "doc_offset": 3546,
+   "heading_end": 3550,
+   "bbox": [
+    166.9,
+    279.9,
+    189.4,
+    289.9
+   ],
+   "section_end": 3854
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 910,
+   "doc_offset": 3854,
+   "heading_end": 3864,
+   "bbox": [
+    166.9,
+    390.5,
+    237.5,
+    404.8
+   ],
+   "section_end": 4695
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2942,
+   "text": "Web-based text anonymization with Node.js: Introducing\nNETANOS (Named entity-based Text Anonymization for\nOpen Science)\nBennett Kleinberg1 and Maximilian Mozes2\n\n1 University of Amsterdam, The Netherlands 2 Technical University of Munich, Germany\n\nSummary\n\nNetanos (Named Entity-based Text ANonymization for Open Science) is a natural language processing software that anonymizes texts by identifying and replacing named entities. The key feature of NETANOS is that the anonymization preserves critical context\nthat allows for secondary linguistic analyses on anonymized texts.\nConsider the example string “Max and Ben spent more than 1000 hours on writing the\nsoftware. They started in August 2016 in Amsterdam.” While coarse anonymization\nsuch as simple “XXX” replacement would suffice to mask the true content of the string,\nessential text properties are lost that are needed for secondary analyses. For example,\ncontent-based deception detection approaches rely on the number of specific times and\ndates to differentiate between deceptive and truthful texts (Warmelink et al. 2013).\nThe architecture of NETANOS relies on two software libraries capable of identifying\nnamed entities. (1) The Stanford Named Entity Recognizer (NER) (Finkel, Grenager,\nand Manning 2005) integrated with the ner Node.js package (Srivastava 2016), and (2)\nthe NLP-compromise JavaScript frontend-library (Kelly 2016). Both libraries are used in a\nlayered architecture to identify persons (e.g. “Max”, “Ben”), locations (e.g. “Amsterdam”,\n“Munich”), organizations (e.g. “Google”), dates (e.g. “August 2016”), and values (e.g.\n“42”).\nSpecifically, the text anonymization is achieved with the following stepwise procedure:\nThe input string is analyzed by Stanford’s NER, identifying organizations, locations,\npersons, and dates. All identified entities are replaced with their context-preserving\nanonymized versions. NLP-compromise’s named entity recognition tool is applied to\nidentify potentially remaining, unrecognized entities.\nBesides the key feature of context preserving text anonymization, Netanos also provides\nthree alternative anonymization types.\n• Context-preserving anonymization (key feature): Identified named entity types\nare replaced with a composite string consisting of the entity type and the corresponding index of occurrence. “[PERSON_1] and [PERSON_2] spent more than\n[DATE/TIME_1] on writing the software. They started in [DATE/TIME_2] in\n[LOCATION_1].”\n• Named entity-based replacement: Identified entities are replaced with a different,\nrandomly chosen named entity of the same type. “Barry and Rick spent more than\n997 hours on writing the software. They started in January 14 2016 in Odessa.”\n• Non-context preserving anonymization: This replacement type is inspired by the\nanonymization procedure suggested by the UK Data Service (Service, n.d.). It\nreplaces all strings having a capital first letter and all numeric values with XXX.",
+   "margin_text": "DOI: 10.21105/joss.00293\nSoftware\n• Review\n• Repository\n• Archive\n\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2944,
+   "char_end": 4695,
+   "text": "“XXX and XXX spent more than XXX hours on writing the software. XXX started\nin XXX XXX in XXX.”\n• Combined, non-context preserving anonymization: The context-preserving replacement is used to identify candidates for replacement that are then replaced with the\nprocedure of the non-context preserving replacement “XXX and XXX spent more\nthan XXX XXX on writing the software. XXX started in XXX XXX in XXX.”\nNote that all replacements are applied globally across the input string.\n\nTechnical Pipeline\n\nThe software architecture of NETANOS is illustrated in the following technical pipeline\non FigShare.\n\nNote\n\nThe software documentation for NETANOS with working examples and installation guidelines is available here.\nThe NETANOS tool has been experimentally validated on the potential re-identifiability\nof anonymized texts. A preprint to that paper is available on the Open Science Framework\npreprint server.\n\nReferences\n\nFinkel, J. R., T. Grenager, and C. Manning. 2005. “Incorporating Non-Local Information into Information Extraction Systems by Gibbs Sampling.”\nProceedings\nof the 43rd Annual Meeting on Association for Computational Linguistic, 363-70.\ndoi:10.3115/1219840.1219885.\nKelly, S. 2016. “NLP Compromise: Natural Language Processing in Javascript.” https:\n//github.com/nlpcompromise/compromise.\nService, UK Data. n.d. “Ukds.tools.textAnonHelper / Home [Bitbucket Wiki].” https:\n//bitbucket.org/ukda/ukds.tools.textanonhelper/wiki/Home.\nSrivastava, N. 2016. “Ner: Client for Stanford Named Entity Reconginiton.” https:\n//github.com/niksrc/ner.\nWarmelink, L., A. Vrij, S. Mann, and P. A Granhag. 2013. “Spatial and Temporal Details\nin Intentions: A Cue to Detecting Deception.” Applied Cognitive Psychology 27: 101-6.\ndoi:10.1002/acp.2878.",
+   "margin_text": ""
+  }
+ ]
+}

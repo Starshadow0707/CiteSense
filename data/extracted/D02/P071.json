@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P071",
+ "doi": "10.21105/joss.00412",
+ "title": "geneXplainR: An R interface for the geneXplain platform",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.00412.pdf",
+ "pdf_sha256": "ae3dcb6c7134f5320d393dff6afe7378eb3ffa33f9a3f27ca6d4d79f0d9d379a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 274,
+   "doc_offset": 274,
+   "heading_end": 281,
+   "bbox": [
+    166.9,
+    234.2,
+    217.9,
+    246.1
+   ],
+   "section_end": 3252
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1134,
+   "doc_offset": 3252,
+   "heading_end": 3268,
+   "bbox": [
+    166.9,
+    487.9,
+    270.9,
+    499.9
+   ],
+   "section_end": 3806
+  },
+  {
+   "heading": "Support",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1688,
+   "doc_offset": 3806,
+   "heading_end": 3813,
+   "bbox": [
+    166.9,
+    615.9,
+    210.2,
+    627.9
+   ],
+   "section_end": 4003
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 4003,
+   "heading_end": 4013,
+   "bbox": [
+    166.9,
+    100.2,
+    237.5,
+    114.5
+   ],
+   "section_end": 6465
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2116,
+   "text": "geneXplainR: An R interface for the geneXplain platform\nPhilip Stegmaier1, Alexander Kel1, and Edgar Wingender1,2\n\n1 geneXplain GmbH, Am Exer 10b, D-38304 Wolfenbuettel, Germany 2 Institute of Bioinformatics,\nUniversity Medical Center Göttingen, D-37077 Göttingen, Germany\n\nSummary\n\nThe geneXplain platform (A. Kel et al. 2011) is an online toolbox and workflow management system for a broad range of bioinformatic and systems biology applications. The\nplatform is well-known for its upstream analysis (Koschmann et al. 2015), that has been\ndeveloped to identify causal signalling molecules on the basis of experimental data like\nexpression measurements. Methods integrated into the system include\n• molecular network analysis such as pathway enrichment, identification of network\nclusters, common signaling regulators or effectors,\n• analysis of transcription factor binding sites like prediction of binding sites using\npositional weight matrices, testing for enrichment of binding sites in regulatory\nsequences, or identification of composite modules (combinations of binding sites),\nas well as motif finding\n• methods to test for enrichment of functional groups or categories, e.g. from the Gene\nOntology (Ashburner et al., n.d.), using the Fisher test or Gene Set Enrichment\nAnalysis (GSEA) (Subramanian et al. 2005)\n• Flux Balance Analysis (Duarte et al. 2007) to analyze metabolic networks\n• methods for processing and statistical analysis of high-throughput data, e.g. Limma\n(Ritchie et al. 2015) or DESeq2 (Anders and Huber 2010)\n• as well as simulation of computational models, e.g. as collected in the BioModels\ndatabase (Le Novère et al. 2006).\nAn important feature of the platform is the possibility to define and execute workflows\nthat can implement sequential and parallel multi-step analysis processes. Workflows can\nbe created and edited using a graphical editor. They are an effective tool to define complex\nanalysis pipelines and to document, reuse and to reproduce analysis procedures. Figure\n1 shows the graphical user interface of the platform with an example workflow for Flux\nBalance Analysis.",
+   "margin_text": "DOI: 10.21105/joss.00412\nSoftware\n• Review\n• Repository\n• Archive\n\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2118,
+   "char_end": 4001,
+   "text": "Figure 1. Graphical user interface of the geneXplain platform showing the Flux Balance\nAnalysis workflow.\nWe have developed geneXplainR, an R (R Core Team 2016) interface for the geneXplain\nplatform, that makes it possible to define analysis pipelines in the R language using tools,\nworkflows and other resources integrated in the platform. The package is based on and\nextends the rbiouml package (Yevshin and Valeev 2013). The geneXplainR adds basic\nfunctionality not covered by rbiouml such as creation of projects, folders or deletion of\nitems from the workspace as well as functions that provide direct access to certain tools or\nworkflows. Another purpose of geneXplainR is to offer a suite of examples scripts in the\nexample branch that help users to get started with the software. We have also developed\na similar project denoted as the genexplain-api (P. Stegmaier 2017) that addresses Java\ndevelopers and shall be described elsewhere. With geneXplainR, developers can easily\ntake advantage of other bioinformatics software and resources available in R, e.g. through\nthe popular Bioconductor project (Gentleman et al. 2004).\n\nAcknowledgements\n\nThe development of geneXplainR has been supported by the MyPathSem, a collaborative\nproject funded by the German Federal Ministry of Education and Research (BMBF) in\nthe funding program “i:DSem - Integrative Datensemantik in der Systemmedizin”, as well\nas by MIMOmics, a collaborative project funded by the European Union Seventh Framework Programme (FP7/2007-2013) under grant agreement no. 305280, research area\nFP7-HEALTH-2012-INNOVATION-1, topic HEALTH.2012.2.1.1-3: Statistical methods\nfor collection and analysis of -omics data.\n\nSupport\n\nIssue reports and support requests are welcome either by writing an e-mail to info@\ngenexplain.com or through the GitHub issue system (https://github.com/genexplain/\ngeneXplainR/issues).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4003,
+   "char_end": 6465,
+   "text": "References\n\nAnders, S., and W. Huber. 2010. “Differential Expression Analysis for Sequence Count\nData.” Genome Biology 11 (10): R106. doi:10.1186/gb-2010-11-10-r106.\nAshburner, M., C.A. Ball, J.A. Blake, D. Botstein, and H. Butler. n.d. “Gene Ontology:\nTool for the Unification of Biology. the Gene Ontology Consortium.” Nature Genetics 25\n(1): 25-29. doi:10.1038/75556.\nDuarte, N., S.A. Becker, N. Jamshidi, I. Thiele, M.L. Mo, and others. 2007. “Global\nReconstruction of the Human Metabolic Network Based on Genomic and Bibliomic Data.”\nProc Natl Acad Sci U S A 104 (6): 1777-82. doi:10.1073/pnas.0610772104.\nGentleman, R.C., V.J. Carey, D.M. Bates, Bolstadm B., M. Dettling, and others. 2004.\n“Bioconductor: Open Software Development for Computational Biology and Bioinformatics.” Genome Biology 5 (10): R80. doi:10.1186/gb-2004-5-10-r80.\nKel, A., F. Kolpakov, V. Poroikov, and G. Selivanova. 2011. “GeneXplain - Identification of Causal Biomarkers and Drug Targets in Personalized Cancer Pathways.” J.\nBiomol. Tech., no. 22: S1.\nKoschmann, J., A. Bhar, P. Stegmaier, A. E. Kel, and E. Wingender. 2015. “‘Upstream\nAnalysis’: An Integrated Promoter-Pathway Analysis Approach to Causal Interpretation\nof Microarray Data.” Microarrays, no. 2: 270-86. doi:10.3390/microarrays4020270.\nLe Novère, N., B. Bornstein, A. Broicher, M. Courtot, M. Donizelli, and others. 2006.\n“BioModels Database: A Free, Centralized Database of Curated, Published, Quantitative Kinetic Models of Biochemical and Cellular Systems.” Nucleic Acids Research 34\n(Database issue): D689-691. doi:10.1093/nar/gkj092.\nR Core Team. 2016. R: A Language and Environment for Statistical Computing. Vienna,\nAustria: R Foundation for Statistical Computing. https://www.R-project.org/.\nRitchie, M.E., B. Phipson, D. Wu, Y. Hu, C.W. Law, and others. 2015. “Limma Powers\nDifferential Expression Analyses for Rna-Sequencing and Microarray Studies.” Nucleic\nAcids Research 43 (7): e47. doi:10.1093/nar/gkv007.\nStegmaier, Philip. 2017. “Genexplain-Api - the geneXplain Platform Java Api.” GitHub\nRepository. https://github.com/genexplain/genexplain-api; GitHub.\nSubramanian, A., P. Tamayo, V.K. Mootha, S. Mukherjee, B.L. Ebert, and others.\n2005. “Gene Set Enrichment Analysis: A Knowledge-Based Approach for Interpreting\nGenome-Wide Expression Profiles.” Proc Natl Acad Sci U S A 102 (43): 15545-50.\ndoi:10.1073/pnas.0506580102.\nYevshin, Ivan, and Tagir Valeev. 2013. Rbiouml: Interact with Biouml Server.",
+   "margin_text": ""
+  }
+ ]
+}

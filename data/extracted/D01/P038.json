@@ -1,0 +1,146 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P038",
+ "doi": "10.21105/joss.04886",
+ "title": "PyArabic: A Python package for Arabic text",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.04886.pdf",
+ "pdf_sha256": "b196e33fcebb974fca4ec5e9563e0c1ca54ceb026426c98a9f3ead36d182e9b1",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 121,
+   "doc_offset": 121,
+   "heading_end": 128,
+   "bbox": [
+    166.9,
+    235.7,
+    223.2,
+    249.6
+   ],
+   "section_end": 1008
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1008,
+   "doc_offset": 1008,
+   "heading_end": 1025,
+   "bbox": [
+    166.9,
+    411.4,
+    279.9,
+    425.4
+   ],
+   "section_end": 6799
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 829,
+   "doc_offset": 6799,
+   "heading_end": 6815,
+   "bbox": [
+    166.9,
+    245.9,
+    281.3,
+    259.8
+   ],
+   "section_end": 7005
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1035,
+   "doc_offset": 7005,
+   "heading_end": 7015,
+   "bbox": [
+    166.9,
+    326.1,
+    231.8,
+    340.0
+   ],
+   "section_end": 18019
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2428,
+   "text": "PyArabic: A Python package for Arabic text\nTaha Zerrouki 1¶\n1 Bouira University, Bouira, Algeria ¶ Corresponding author\n\nSummary\nBecause text is the most common type of information representation, text processing and\nmanipulation require recurring routines and functions. Every day, massive amounts of text are\nprocessed. Indeed, with the advent of artificial intelligence and new machine learning and deep\nlearning enhancements, natural language processing has become a critical domain.\nPyArabic is a collection of modules that provide basic functionality for manipulating Arabic\ntexts, phrases, words, numbers, and letters. It primarily provides preprocessing tools such as\nnormalization, tokenization, diacritics removal, number conversion, transliteration, and so on.\nFor years, researchers and developers who worked on machine learning algorithms for natural\nlanguage processing have used the library for Arabic text preprocessing and cleaning. The\nlibrary becomes more important for machine learning.\n\nStatement of need\nPyArabic is a Natural Language Processing Python package for Arabic text1. It is a simple\nlibrary with basic functions for manipulating Arabic letters and text, such as detecting Arabic\nletters, Arabic letter groups and characteristics, removing diacritics, and so on. It contains the\nmost basic and useful routines used by developers and researchers working with Arabic texts.\nSome key features are as follows:\n• Text tokenization.\n• Remove diacriticts (Harakat) from words (all, except Shadda, Tatweel, last haraka).\n• Separate a word into letters and diacritics.\n• Reduce diactritics of words.\n• Measure tashkeel similarity (Harakats, fully or partially vocalized similarity with a\ntemplate).\n• Letter normalization (ligatures and Hamza).\n• Numbers to words.\n• Extract numerical phrases and prevocalize it.\n• Unshaping texts to handle letter glyphs.\n• Convert encoding and transliteration.\nThe PyArabic package includes five major submodules:\n• Araby: Basic tools and routines for manipulating Arabic text and letters, such as\ntokenization and diacritics removal, are provided.\n• Number: Contains routines for dealing with numbers and numeric words; allows conversion\nof numbers to words and words to numbers; detects numeric phrases, and more.\n• Named: Provides simple tools for extracting named entities from text.\n\n1The library can be found at [PyPi.org index](https://pypi.org/project/PyArabic/)",
+   "margin_text": "DOI: 10.21105/joss.04886\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Andrew Stewart\nReviewers:\n• @amitkumarj441\n• @kikarimullah\n\nSubmitted: 12 September 2022\nPublished: 20 April 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2430,
+   "char_end": 5968,
+   "text": "• Trans: Provides functions for converting between Arabic transliterations such as SAMPA,\nTIM Bukwalter, and Unicode.\n• Normalize: Utility functions that are used to prepare an Arabic text for searching and\nindexing.\n• More advanced projects use PyArabic, such as Adawat, which is an open framework for\nprocessing Arabic that the author developed as part of his PhD research. In our PhD\nwork, we release a set of tools, the most important of which are:\n- Tashaphyne, Arabic Light Stemming Library (Zerrouki, 2022d). We primarily use\ntokenization, diacritics removal, and letter constants from PyArabic in this basic\nlibrary.\n- Qalsadi is an Arabic morphology analyzer (Zerrouki, 2022b), which is based on\nTashaphyne Stemmer, It uses Pyarabic, especially for tokenization and letters and\ndiacritics handling, which includes removing tashkeel, handling Shadda, removing\nthe last diacritic for inflection cases, and comparing two words with full or partial\ndiacritization.\n- Qutrub (Zerrouki, 2022c) is an Arabic verb conjugator, and this conjugation library\nrequires basic features such as the separation of diacritics from letters and rejoining\nthem to form words during conjugation. normalizing letters and words to prepare\nthem for conjugation.\n- Mishkal, is a system for Arabic text diacritization (Zerrouki, 2022a). It is built\non cited libraries like the Qalsadi morphology analyzer, the Tashaphyne stemmer,\nthe Qutrub conjugator, and others. For basic routines, it uses PyArabic for letter\nconstant names, diacritics management, word normalization, tokenization, and\nnumeric phrase detection.\nThe Classical Language Toolkit (CLTK)2 (Johnson, 2014) provides natural language\nprocessing support for Ancient, Classical, and Medieval Eurasia languages. CLTK\nintegrates PyArabic functionalities for corpus importer, tokenization, text converting,\nand transliteration for classical Arabic (Johnson, 2014), which is the form of the Arabic\nlanguage used in texts from the 7th century AD to the 9th century AD (like the\northography of the Quran).\nPyArabic was created to aid researchers and developers in natural language processing tasks,\nparticularly text preprocessing (tokenization, cleaning, normalization, strip diacritics). It has\nalready appeared in several scientific publications. It is mentioned in:\n• Text alignment (Mikhael, 2014).\n• Text classification (Abozinadah & Jones Jr, 2016; Abufayad, 2018; Ajlouni, 2021;\nAlBatayha, 2021; Habash, 2021; Mgheed, 2021).\n• Sentiment analysis (Al-Hagery et al., 2020; Alharbi et al., 2020; Al-Horaibi & Khan,\n2016; Almutairi & Al-Hagery, 2021; Alotaibi et al., 2019; Kaibi et al., 2019, 2020;\nKhabour et al., 2022; Mihi, Ali, et al., 2020; Mihi, Ait, et al., 2020; Mihi et al., 2022;\nOussous et al., 2020).\n• Language model (Alzu’bi & Duwairi, 2021; Hamed et al., 2017).\n• Text preprocessing (remove diacritics, tokenization, etc.): Zhang et al. (2021)\n• Lexical resources (Choe et al., 2020)\n• Text similarity (Mouty & Gazdar, 2019)\nPyArabic was inspired by Ar-PHP(Al-Shamaa, 2022), an Arabic library for the PHP programming language that provides basic routines for web developers. Then the two libraries grow\ntogether through collaborations, and they are inspired mutually by each other. Ar-PHP provides\nbasic routines for PHP and MySQL databases and attempts to solve web development issues\nsuch as arabic glyph rendering; however, the Ar-PHP library also includes advanced modules\nsuch as sentiment analysis, muslim prayer times, and auto-summarize (Al-Shamaa, 2022).\n\n2http://cltk.org",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5970,
+   "char_end": 9082,
+   "text": "There are many dedicated frameworks for Arabic natural language processing, like\nMADAMIRA(Java) (Pasha et al., 2014), FARASA(Java)(Abdelali et al., 2016), CAMeL(Python)\n(Obeid et al., 2020). Many multilingual frameworks, however, such as NLTK (Python) (Loper\n& Bird, 2002), Spacy (Python) (Vasiliev, 2020), and CLTK (Python) (Johnson, 2014), only\npartially support Arabic.\nIn PyArabic, we focused on basic routines and build our library to be native and independent\nenough to be embedded in complex projects. This library was used in many projects and\nadopted by frameworks like CLTK(Johnson, 2014), and has been inspired to build more specific\nlibraries like TaKseem (a tokenization library for Arabic) (Alyafeai & Saeed, 2020b) and Tankeeh\n(Arabic cleaning, normalization, and segmentation library) (Alyafeai & Saeed, 2020a).\n\nAcknowledgements\nWe gratefully acknowledge the contributions of Assem Chelli, Khaled Alshamaa, Lakhdar\nBenzahia, Mouhamad AboShokor, David Lowe, Ahmed Alq, and Arabeyes.org during the\nproject’s inception.\n\nReferences\n\nAbdelali, A., Darwish, K., Durrani, N., & Mubarak, H. (2016). Farasa: A fast and furious\nsegmenter for arabic. Proceedings of the 2016 Conference of the North American Chapter\nof the Association for Computational Linguistics: Demonstrations, 11-16. https://doi.org/\n10.18653/v1/N16-3003\nAbozinadah, E. A., & Jones Jr, J. H. (2016). Improved microblog classification for detecting\nabusive arabic twitter accounts. International Journal of Data Mining & Knowledge\nManagement Process (IJDKP), 6(6), 17-28. https://doi.org/10.5121/ijdkp.2016.6602\nAbufayad, T. I. (2018). Semantic word clustering from large arabic text [PhD thesis]. The\nIslamic University of Gaza.\nAjlouni, M. (2021). Experience simple transformer library in solving mojaz multi-topic labelling\ntask. 2021 12th International Conference on Information and Communication Systems\n(ICICS), 466-467. https://doi.org/10.1109/icics52457.2021.9464602\nAlasmari, A., Alhothali, A., & Allinjawi, A. (2022). Hybrid machine learning approach\nfor arabic medical web page credibility assessment. Health Informatics Journal, 28(1),\n14604582211070998. https://doi.org/10.1177/14604582211070998\nAlBatayha, D. (2021). Multi-topic labelling classification based on LSTM. 2021 12th International Conference on Information and Communication Systems (ICICS), 471-474.\nhttps://doi.org/10.1109/ICICS52457.2021.9464531\nAl-Hagery, M. A., Al-Assaf, M. A., & Al-Kharboush, F. M. (2020). Exploration of the best\nperformance method of emotions classification for arabic tweets. Indonesian Journal of\nElectrical Engineering and Computer Science, 19(2), 1010-1020. https://doi.org/10.\n11591/ijeecs.v19.i2.pp1010-1020\nAlharbi, B., Alamro, H., Alshehri, M., Khayyat, Z., Kalkatawi, M., Jaber, I. I., & Zhang, X.\n(2020). Asad: A twitter-based benchmark arabic sentiment analysis dataset. KAUST\nArabic Sentiment Analysis Challenge.\nAl-Horaibi, L., & Khan, M. B. (2016). Sentiment analysis of arabic tweets using text\nmining techniques. First International Workshop on Pattern Recognition, 10011, 288-292.\nhttps://doi.org/10.1117/12.2242187",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9084,
+   "char_end": 12411,
+   "text": "Al-Jamaan, R., Ykhlef, M., & Alothaim, A. (2022). FluSa-tweet: A benchmark dataset for\ninfluenza detection in saudi arabia. 2022 13th International Conference on Information\nand Communication Systems (ICICS), 346-351. https://doi.org/10.1109/icics55353.2022.\n9811149\nAlmutairi, A. R., & Al-Hagery, M. A. (2021). Cyberbullying detection by sentiment analysis of\ntweets’ contents written in arabic in saudi arabia society. International Journal of Computer\nScience & Network Security, 21(3), 112-119.\nAlotaibi, S., Mehmood, R., & Katib, I. (2019). Sentiment analysis of arabic tweets in smart\ncities: A review of saudi dialect. 2019 Fourth International Conference on Fog and Mobile\nEdge Computing (FMEC), 330-335. https://doi.org/10.1109/fmec.2019.8795331\nAlrumayyan, N., & Al-Yahya, M. (2022). Neural embeddings for the elicitation of jurisprudence\nprinciples: The case of arabic legal texts. Applied Sciences, 12(9), 4188. https://doi.org/\n10.3390/app12094188\nAl-Sarem, M., Alsaeedi, A., & Saeed, F. (2020). A deep learning-based artificial neural network\nmethod for instance-based arabic language authorship attribution. International Journal of\nAdvances in Soft Computing and Its Applications, 12(2).\nAl-Shamaa, K. (2022). Ar-PHP, PHP library for website developers to process arabic content\n(Version 6.3.1). https://github.com/khaled-alshamaa/ar-php\nAlyafeai, Z., & Saeed, M. (2020a). Tkseem: A preprocessing library for arabic. In GitHub\nrepository. https://github.com/ARBML/tnkeeh; GitHub.\nAlyafeai, Z., & Saeed, M. (2020b). Tkseem: A tokenization library for arabic. In GitHub\nrepository. https://github.com/ARBML/tkseem; GitHub.\nAlzu’bi, D., & Duwairi, R. (2021). Detecting regional arabic dialect based on recurrent neural\nnetwork. 2021 12th International Conference on Information and Communication Systems\n(ICICS), 90-93. https://doi.org/10.1109/icics52457.2021.9464605\nChoe, Y. J., Park, K., & Kim, D. (2020). word2word: A collection of bilingual lexicons\nfor 3,564 language pairs. Proceedings of the 12th Language Resources and Evaluation\nConference, 3036-3045.\nDuwairi, R., Hayajneh, A., & Quwaider, M. (2021). A deep learning framework for automatic\ndetection of hate speech embedded in arabic tweets. Arabian Journal for Science and\nEngineering, 46(4), 4001-4014. https://doi.org/10.1007/s13369-021-05383-3\nElouali, A., Elberrichi, Z., & Elouali, N. (2020). Hate speech detection on multilingual\ntwitter using convolutional neural networks. Revue d’Intelligence Artificielle, 34(1), 81-88.\nhttps://doi.org/10.18280/ria.340111\nHabash, M. (2021). Team MohammadHabash at mowjaz multi-topic labelling task. 2021 12th\nInternational Conference on Information and Communication Systems (ICICS), 468-470.\nhttps://doi.org/10.1109/ICICS52457.2021.9464614\nHamed, I., Elmahdy, M., & Abdennadher, S. (2017). Building a first language model for\ncode-switch arabic-english. Procedia Computer Science, 117, 208-216. https://doi.org/10.\n1016/j.procs.2017.10.111\nJohnson, K. (2014). CLTK: The classical language toolkit. https://github.com/cltk/cltk.\nKaibi, I., Nfaoui, E. H., & Satori, H. (2019). A comparative evaluation of word embeddings\ntechniques for twitter sentiment analysis. 2019 International Conference on Wireless\nTechnologies, Embedded and Intelligent Systems (WITS), 1-4. https://doi.org/10.1109/\nwits.2019.8723864",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12413,
+   "char_end": 15993,
+   "text": "Kaibi, I., Nfaoui, E. H., & Satori, H. (2020). Sentiment analysis approach based on combination\nof word embedding techniques. In Embedded systems and artificial intelligence (pp.\n805-813). Springer. https://doi.org/10.1007/978-981-15-0947-6_76\nKhabour, S. M., Al-Radaideh, Q. A., & Mustafa, D. (2022). A new ontology-based method\nfor arabic sentiment analysis. Big Data and Cognitive Computing, 6(2), 48. https:\n//doi.org/10.3390/bdcc6020048\nLoper, E., & Bird, S. (2002). Nltk: The natural language toolkit. arXiv Preprint Cs/0205028.\nMarie-Sainte, S. L. (2022). Samee’a: A new system for arabic recitation using speech\nrecognition and jaro winkler algorithm: Samee’a arabic recitation. Kuwait Journal of\nScience, 49(1).\nMgheed, R. M. A. (2021). Scalable arabic text classification using machine learning model.\n2021 12th International Conference on Information and Communication Systems (ICICS),\n483-485. https://doi.org/10.1109/icics52457.2021.9464566\nMihi, S., Ait, B., El, I., Arezki, S., & Laachfoubi, N. (2020). MSTD: Moroccan sentiment\ntwitter dataset. International Journal of Advanced Computer Science and Applications,\n11(10), 363-372. https://doi.org/10.14569/ijacsa.2020.0111045\nMihi, S., Ali, B. A. B., Bazi, I. E., Arezki, S., Laachfoubi, editor=”Serrhini., Nabil”, Silva,\nC., & Aljahdali, S. (2020). A comparative study of feature selection methods for informal\narabic. Innovation in Information Systems and Technologies to Support Learning Research,\n203-213. https://doi.org/10.1007/978-3-030-36778-7_22\nMihi, S., Ali, B. A. B., El Bazi, I., Arezki, S., & Laachfoubi, N. (2022). Dialectal arabic\nsentiment analysis based on tree-based pipeline optimization tool. International Journal\nof Electrical and Computer Engineering (IJECE), 12(4), 4195-4205. https://doi.org/10.\n11591/ijece.v12i4.pp4195-4205\nMikhael, K. A. (2014). The greek-arabic new testament interlinear process: Greekarabicnt.\norg. LRE-REL2, 1.\nMouty, R., & Gazdar, A. (2019). The effect of the similarity between the two names of twitter\nusers on the credibility of their publications. 2019 Joint 8th International Conference\non Informatics, Electronics & Vision (ICIEV) and 2019 3rd International Conference on\nImaging, Vision & Pattern Recognition (icIVPR), 196-201. https://doi.org/10.1109/iciev.\n2019.8858561\nNguyen, K., & Daumé, H. (2019). Global voices: Crossing borders in automatic news\nsummarization. arXiv. https://doi.org/10.48550/ARXIV.1910.00421\nObeid, O., Zalmout, N., Khalifa, S., Taji, D., Oudah, M., Alhafni, B., Inoue, G., Eryani, F.,\nErdmann, A., & Habash, N. (2020). CAMeL tools: An open source python toolkit for\nArabic natural language processing. Proceedings of the 12th Language Resources and\nEvaluation Conference, 7022-7032. ISBN: 979-10-95546-34-4\nOussous, A., Benjelloun, F.-Z., Lahcen, A. A., & Belfkih, S. (2020). ASA: A framework\nfor arabic sentiment analysis. Journal of Information Science, 46(4), 544-559. https:\n//doi.org/10.1177/0165551519849516\nPasha, A., Al-Badrashiny, M., Diab, M., El Kholy, A., Eskander, R., Habash, N., Pooleery, M.,\nRambow, O., & Roth, R. (2014). Madamira: A fast, comprehensive tool for morphological\nanalysis and disambiguation of arabic. Proceedings of the Ninth International Conference\non Language Resources and Evaluation (LREC’14), 1094-1101.\nSolyman, A., Wang, Z., Tao, Q., Elhag, A. A. M., Zhang, R., & Mahmoud, Z. (2022).\nAutomatic arabic grammatical error correction based on expectation-maximization routing\nand target-bidirectional agreement. Knowledge-Based Systems, 241, 108180. https:\n//doi.org/10.1016/j.knosys.2022.108180",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 15995,
+   "char_end": 18019,
+   "text": "Sun, J., Ahn, H., Park, C., Tsvetkov, Y., & Mortensen, D. (2021). Cross-cultural similarity\nfeatures for cross-lingual transfer learning of pragmatically motivated tasks. Proceedings\nof the 16th Conference of the European Chapter of the Association for Computational\nLinguistics, 2403-2414. https://doi.org/10.18653/v1/2021.eacl-main.204\nTaha, M., & Barakat, N. (2022). Arabic image captioning: The effect of text pre- processing on\nthe attention weights and the BLEU-n scores. International Journal of Advanced Computer\nScience and Applications, 13, 2022. https://doi.org/10.14569/IJACSA.2022.0130751\nTarmom, T., Atwell, E., & Alsalka, M. (2019). Non-authentic hadith corpus: Design and\nmethodology. International Conference on Islamic Applications in Computer Science and\nTechnologies (IMAN 2019).\nVasiliev, Y. (2020). Natural language processing with python and SpaCy: A practical introduction. No Starch Press.\nYusuf, N., Mohd Yunus, M. A., & Wahid, N. (2019). Arabic text stemming using query\nexpansion method. International Conference of Reliable Information and Communication\nTechnology, 3-11. https://doi.org/10.1007/978-3-030-33582-3_1\nZerrouki, T. (2022a). Mishkal arabic text vocalization software. In GitHub repository. GitHub.\nhttps://github.com/linuxscout/mishkal\nZerrouki, T. (2022b). Qalsadi arabic morphological analyzer and lemmatizer for python. In\nGitHub repository. GitHub. https://github.com/linuxscout/qalsadi\nZerrouki, T. (2022c). Qutrub: Arabic verb conjugation software. In GitHub repository. GitHub.\nhttps://github.com/linuxscout/qutrub\nZerrouki, T. (2022d). Tashaphyne: Arabic light stemmer. In GitHub repository. GitHub.\nhttps://github.com/linuxscout/tashaphyne\nZhang, X., Yang, Q., Albaradei, S., Lyu, X., Alamro, H., Salhi, A., Ma, C., Alshehri, M.,\nJaber, I. I., Tifratene, F., & others. (2021). Rise and fall of the global conversation\nand shifting sentiments during the COVID-19 pandemic. Humanities and Social Sciences\nCommunications, 8(1), 1-10. https://doi.org/10.1057/s41599-021-00798-7",
+   "margin_text": ""
+  }
+ ]
+}

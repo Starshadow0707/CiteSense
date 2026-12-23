@@ -1,0 +1,220 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P690",
+ "doi": "10.21105/jose.00265",
+ "title": "A course on the setup, running, and analysis of biomolecular simulations",
+ "pdf_file": "data/pdfs/D12/10.21105.jose.00265.pdf",
+ "pdf_sha256": "af6c065ce1d83456f526dda5096b3c4b306c65ccefacd550743afd27bad84521",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 562,
+   "doc_offset": 562,
+   "heading_end": 569,
+   "bbox": [
+    166.9,
+    305.1,
+    221.6,
+    318.6
+   ],
+   "section_end": 807
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 807,
+   "doc_offset": 807,
+   "heading_end": 824,
+   "bbox": [
+    166.9,
+    385.7,
+    280.2,
+    399.2
+   ],
+   "section_end": 2933
+  },
+  {
+   "heading": "Overview, Content, and Structure",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2933,
+   "heading_end": 2965,
+   "bbox": [
+    166.9,
+    102.3,
+    366.9,
+    115.8
+   ],
+   "section_end": 2967
+  },
+  {
+   "heading": "Target Audience",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 34,
+   "doc_offset": 2967,
+   "heading_end": 2982,
+   "bbox": [
+    166.9,
+    129.9,
+    247.3,
+    141.1
+   ],
+   "section_end": 3279
+  },
+  {
+   "heading": "Content",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 346,
+   "doc_offset": 3279,
+   "heading_end": 3286,
+   "bbox": [
+    166.9,
+    212.0,
+    206.4,
+    223.3
+   ],
+   "section_end": 5837
+  },
+  {
+   "heading": "Assessment and feedback",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 188,
+   "doc_offset": 5837,
+   "heading_end": 5860,
+   "bbox": [
+    166.9,
+    208.4,
+    316.2,
+    221.9
+   ],
+   "section_end": 7178
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1529,
+   "doc_offset": 7178,
+   "heading_end": 7188,
+   "bbox": [
+    166.9,
+    438.0,
+    229.7,
+    451.5
+   ],
+   "section_end": 8604
+  },
+  {
+   "heading": "Contributions to the course",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2955,
+   "doc_offset": 8604,
+   "heading_end": 8631,
+   "bbox": [
+    166.9,
+    691.5,
+    328.1,
+    705.0
+   ],
+   "section_end": 8705
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 8705,
+   "heading_end": 8721,
+   "bbox": [
+    166.9,
+    102.3,
+    277.9,
+    115.8
+   ],
+   "section_end": 9269
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 564,
+   "doc_offset": 9269,
+   "heading_end": 9279,
+   "bbox": [
+    166.9,
+    230.2,
+    229.9,
+    243.7
+   ],
+   "section_end": 11629
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2931,
+   "text": "A course on the setup, running, and analysis of\nbiomolecular simulations\nMatteo T. Degiacomi 1,2, Richard J. Gowers 3, Micaela Matta 4, and\nAntonia S. J. S. Mey 2\n\n1 School of Informatics, University of Edinburgh, Informatics Forum, 10 Crichton St, Edinburgh EH8 9AB,\nUnited Kingdom 2 EaStCHEM School of Chemistry, University of Edinburgh, Joseph Black Building, David\nBrewster Road, Edinburgh, EH9 3FJ, United Kingdom 3 CHARM Therapeutics Ltd, 7 Pancras Square,\nLondon, N1C 4AG 4 Department of Chemistry, King’s College London, London, SE1 1DB, United Kingdom\n\nSummary\n\nWe present an open-source course on how to set-up and analyse molecular dynamics (MD)\nsimulations of biomolecules using proteins as a use-case. The course consists of a blend of\nlectures and practical sessions using Jupyter notebooks.\n\nStatement of Need\n\nBiomolecular systems were among the first to be studied using molecular dynamics (MD)\nsimulations (Levitt & Warshel, 1975). As a result, biomolecular simulations are built on\nhalf a century of rich methodological development, embodied in a wide range of specialized\nsoftware. The improvement in physical models dictating interatomic interactions coupled\nwith an ever-increasing availability of computational power have enabled MD simulations\nto establish themselves as a technique complementary to experimental data (Hollingsworth\n& Dror, 2018) (Ciccotti et al., 2022). Starting from the simulation of small proteins for\nonly a few nanoseconds (Levitt & Warshel, 1975), nowadays large biomolecular complexes\nfeaturing millions of atoms can be simulated for timescales orders of magnitude longer\n(Lindorff-Larsen et al., 2011). The data produced by MD simulations is noisy and highdimensional though, and its usefulness is directly dependent on how faithfully the molecular\nsystem simulated recapitulates the physiochemical conditions of its real-world counterpart.\nSince the mid-1970s, significant progress has been made in automating the preparation of\nbiologically relevant atomistic models and the analysis of simulation data. Nonetheless,\nmodern computational scientists must still make critical decisions on how to assemble and\nsimulate the system, as well as on which quantities to extract from the resulting data to\naccurately explain or predict experimental outcomes.\nThe material presented in this course has been developed as training material for the\nCCPBioSim consortium. Since 2022, it has been delivered to three cohorts of 25-35\ninternational postgraduates attending the UK-based CCP5 Summer School on Molecular\nsimulation. A first key aspect of this course is that, under the same hood, it provides\ninformation on both the set-up and the analysis of MD simulations, typically presented\nseparately. A second key aspect is that it demonstrates how machine learning techniques\ncan be integrated in the analysis of MD simulations and used to extract relevant information\nfrom an MD simulation.",
+   "margin_text": "DOI: 10.21105/jose.00265\n\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 15 September 2024\nPublished: 04 May 2025\n\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2933,
+   "char_end": 5647,
+   "text": "Overview, Content, and Structure\n\nTarget Audience\nThis is a graduate-level course, aimed at beginners in biomolecular simulation. It is\nexpected that students are already familiar with key concepts of molecular dynamics\nsimulation theory, and have a basic working knowledge of Python and its core scientific\npackages (numpy, scipy, matplotlib).\n\nContent\nThe objective of this course is not to make students proficient in one or a few specific\nsoftware tools for MD simulation preparation, execution, or analysis. Instead, it is aimed\nat providing students with a general overview of the key decision-making required to\ncarry out MD simulations of biomolecules and extracting quantitative data from them.\nIn this context, the course is divided into two Units featuring practical sessions and\nlectures. Practical sessions demonstrate how key concepts in molecular modelling are\nput into practice by exposing students to authentic tasks leveraging on commonly used\nPython packages, such as MDAnalysis Alibay et al. (2023) and scikit-learn (Pedregosa et\nal., 2011). Lectures are software-agnostic and provide additional material to the course.\nWhile each practical session can be run by students on their own computer, these are\nalso available in Google Colab. This solution, requiring no local installation, is especially\nsuitable for those unfamiliar with setting up a Python environment, or having limited\naccess to computational resources.\n\nUnit 1: Simulation Preparation\n\nThe first Unit is dedicated to providing background on protein structure, and how to\nprepare a protein for biomolecular simulation. In this Unit, students learn about how to\ncritically observe a protein structure, and make informed decisions required to set-up a\nsimulation that faithfully recapitulates a biologically relevant system.\n\nSession\nMaterials\nL1: Introduction to Proteins\nLecture Slides\nL2: Understanding Protein Systems\nLecture Slides\nL3: Protein-Ligand Docking\nLecture Slides\nP: Protein-Ligand Docking\nNotebook\nL4: Simulation Setup\nLecture Slides\nP: Simulation Setup\nNotebook\n\nUnit 2: Simulation Analysis\n\nThe second Unit is dedicated to providing the students with means to extract relevant\nquantitative information from a molecular dynamics simulation trajectory. A key aspect\nof this Unit lies in the demonstration of how machine learning techniques (clustering,\ndimensionality reduction, classification) can be used to extract meaningful information\nfrom noisty and high-dimensional data associated with biomolecular MD simulations.\n\nSession\nMaterials\nL5: Simulation Basic Analyses\nLecture Slides\nP: Simulation Basic Analyses\nNotebook\nL6: Dimensionality Reduction\nLecture Slides\nP: Dimensionality Reduction, part 1\nNotebook",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5649,
+   "char_end": 8703,
+   "text": "Session\nMaterials\nP: Dimensionality Reduction, part 2\nNotebook\nL7: Clustering\nLecture Slides\nP: Clustering\nNotebook\nL8: Data Classification\nLecture Slides\nP: Data Classification\nNotebook\n\nAssessment and feedback\n\nEach Jupyter notebook contains information on a specific topic, as well as tasks the student\nis asked to carry out independently. The tasks range from interpreting data previously\nproduced, to running presented code with different parameters, to solving a specific\nproblem by implementing a short Python code. Solutions to all questions are provided in\neach notebook as drop-down cells, enabling students to self-assess their understanding.\nIn our teaching practice, we provide students with post-its of two different colours that can\nbe displayed on their computer screen - yellow indicating that everything is clear, pink\nindicating that help is required. At the end of each practical session, students are asked\nto use these same post-its to provide instructors with feedback on something they liked\n(yellow post-it), and something that requires improvement (pink post-it). In the three\nyears we have delivered this course, this approach has enabled us to gather comprehensive\nfeedback, which has helped us fine-tune both the teaching material and our delivery\nstyle. A key observation is that students, when presented with a new notebook, especially\nappreciate the instructors taking a few minutes to describe the overall structure of the\nnotebook and the tasks it contains before beginning the practical work.\n\nConclusion\n\nThanks to the increasing availability of computational power and software automating\nmany of the processes associated with biomolecular simulation and analysis, the palette of\nquestions addressable with MD is broadening. While this is positive, it remains crucial\nfor computational scientists to have a clear understanding of what is being simulated\nand how. Indeed, to date many decisions associated with system building and analysis\ncannot be delegated to a machine without human verification. In this context, we see\nour course as a first stepping-stone, detailing the key decisions that need to be made,\nproviding examples of how this can be done in practice, and directing learners to relevant\nsoftware and specialized analysis techniques for further education.\nDespite its long history, MD remains an evolving field. New techniques that push the\nboundaries of what is possible keep emerging, as exemplified by the current revolution\nassociated with the integration of modern machine learning techniques in molecular\nmodelling pipelines. While we expect the majority of the concepts presented in this course\nto remain valid for many years, we are striving to keep the course material up-to-date by\nhighlighting current methodological trends. For example, in the latest iteration of this\ncourse, we have introduced a discussion on how to interpret and use models produced by\nAlphaFold. (Jumper et al., 2021).\n\nContributions to the course\n\nMTD and ASJSM conceived the course with contributions from RJG and MM.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8705,
+   "char_end": 11629,
+   "text": "Acknowledgements\n\nParts of the material in this course have been adapted from other sources with the agreement\nof respective authors. In this context, we would like to acknowledge Matt Thompson,\nJeff Wagner, and Josh Mitchell for the material featured in the OpenFF tutorials, César\nRamírez-Sarmiento and collaborators for material featured in the Autodock tutorial.\nWe also wish to acknowledge Charlie Laughton for inspiration on discussing RMSD in\nconjunction with equilibration, and Irfan Alibay and Rohan Gorantla for help with setting\nup Colab environments.\n\nReferences\n\nAlibay, I., Barnoud, J., Beckstein, O., Gowers, R. J., Loche, P. R., MacDermott-Opeskin,\nH., Matta, M., Naughton, F. B., Reddy, T., & Wang, L. (2023). Building a communitydriven ecosystem for fast, reproducible, and reusable molecular simulation analysis\nusing mdanalysis. Biophysical Journal, 122(3), 420a. https://doi.org/10.1016/j.bpj.\n2022.11.2277\nCiccotti, G., Dellago, C., Ferrario, M., Hernández, E. R., & Tuckerman, M. E. (2022).\nMolecular simulations: Past, present, and future (a Topical Issue in EPJB). Eur. Phys.\nJ. B, 95(1), 3. https://doi.org/10.1140/epjb/s10051-021-00249-x\nGowers, Richard J., Linke, Max, Barnoud, Jonathan, Reddy, Tyler J. E., Melo, Manuel\nN., Seyler, Sean L., Domański, Jan, Dotson, David L., Buchoux, Sébastien, Kenney,\nIan M., & Beckstein, Oliver. (2016). MDAnalysis: A Python Package for the Rapid\nAnalysis of Molecular Dynamics Simulations. In Sebastian Benthall & Scott Rostrup\n(Eds.), Proceedings of the 15th Python in Science Conference (pp. 98-105). https:\n//doi.org/10.25080/Majora-629e541a-00e\nHollingsworth, S. A., & Dror, R. O. (2018). Molecular Dynamics Simulation for All.\nNeuron, 99(6), 1129-1143. https://doi.org/10.1016/j.neuron.2018.08.011\nJumper, J., Evans, R., Pritzel, A., Green, T., Figurnov, M., Ronneberger, O., Tunyasuvunakool, K., Bates, R., Žıd́ ek, A., Potapenko, A., & others. (2021). Highly\naccurate protein structure prediction with AlphaFold. Nature, 596(7873), 583-589.\nhttps://doi.org/10.1038/s41586-021-03819-2\nLevitt, M., & Warshel, A. (1975). Computer simulation of protein folding. Nature,\n253(5494), 694-698. https://doi.org/10.1038/253694a0\nLindorff-Larsen, K., Piana, S., Dror, R. O., & Shaw, D. E. (2011). How Fast-Folding\nProteins Fold. Science, 334(6055), 517-520. https://doi.org/10.1126/science.1208351\nMichaud-Agrawal, N., Denning, E. J., Woolf, T. B., & Beckstein, O. (2011). MDAnalysis:\nA toolkit for the analysis of molecular dynamics simulations. Journal of Computational\nChemistry, 32(10), 2319-2327. https://doi.org/10.1002/jcc.21787\nPedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel,\nM., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau,\nD., Brucher, M., Perrot, M., & Duchesnay, É. (2011). Scikit-learn: Machine Learning\nin Python. Journal of Machine Learning Research, 12(85), 2825-2830.",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P039",
+ "doi": "10.21105/joss.05017",
+ "title": "DeBEIR: A Python Package for Dense Bi-Encoder Information Retrieval",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.05017.pdf",
+ "pdf_sha256": "d14fdca8e41f5ad6c809441e77f0452672f464021a1d03f9b39f70232e9bac2a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 256,
+   "doc_offset": 256,
+   "heading_end": 263,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 3455
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 274,
+   "doc_offset": 3455,
+   "heading_end": 3472,
+   "bbox": [
+    166.9,
+    180.2,
+    283.6,
+    194.1
+   ],
+   "section_end": 8427
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1216,
+   "doc_offset": 8427,
+   "heading_end": 8442,
+   "bbox": [
+    166.9,
+    642.5,
+    274.6,
+    656.4
+   ],
+   "section_end": 8826
+  },
+  {
+   "heading": "Examples",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 8826,
+   "heading_end": 8834,
+   "bbox": [
+    166.9,
+    102.0,
+    223.4,
+    115.9
+   ],
+   "section_end": 8836
+  },
+  {
+   "heading": "Pipeline",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 10,
+   "doc_offset": 8836,
+   "heading_end": 8844,
+   "bbox": [
+    166.9,
+    129.6,
+    200.3,
+    139.2
+   ],
+   "section_end": 9913
+  },
+  {
+   "heading": "Training a model",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 1087,
+   "doc_offset": 9913,
+   "heading_end": 9929,
+   "bbox": [
+    166.9,
+    502.7,
+    238.1,
+    512.3
+   ],
+   "section_end": 10673
+  },
+  {
+   "heading": "Hyperparameter tuning",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 127,
+   "doc_offset": 10673,
+   "heading_end": 10694,
+   "bbox": [
+    166.9,
+    200.0,
+    264.2,
+    209.7
+   ],
+   "section_end": 11642
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1096,
+   "doc_offset": 11642,
+   "heading_end": 11652,
+   "bbox": [
+    166.9,
+    553.2,
+    231.8,
+    567.2
+   ],
+   "section_end": 15784
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3179,
+   "text": "DeBEIR: A Python Package for Dense Bi-Encoder\nInformation Retrieval\nVincent Nguyen 1,2, Sarvnaz Karimi 2, and Zhenchang Xing 1,2\n\n1 Australian National University, School of Computing 2 Commonwealth Scientific and Industrial\nResearch Organisation, Data61\n\nSummary\n\nInformation Retrieval (IR) is the task of retrieving documents given a query or information\nneed. These documents are retrieved and ranked based on a relevance function or relevance\nmodel such as Best-Matching 25 (BM25) (Robertson et al., 1995). Although deep learning\nhas been successful in other computer science fields, such as computer vision with AlexNet\n(Krizhevsky et al., 2012) and Inception (Szegedy et al., 2014) and natural language processing\nwith transformers (Devlin et al., 2019; Lee et al., 2019; Yang Liu & Lapata, 2019); success\nin information retrieval was limited due to comparisons against weak baselines (Yang et al.,\n2019). However, in 2019 (Lin, 2019), deep learning in information retrieval could surpass less\ncomputationally intensive keyword-based statistical models in terms of retrieval effectiveness,\nsparking a resurgence in the field of dense retrieval. Dense retrieval is the task of retrieving\ndocuments given a query or information need using a dense vector representation of the query\nand documents (Lin et al., 2021). The dense vector representation is obtained by passing the\nquery and documents through a neural network. The neural network is usually a pre-trained\nlanguage model such as BERT (Devlin et al., 2019) or RoBERTa (Yinhan Liu et al., 2019).\nThe dense query vector representation is then used to retrieve documents using a similarity\nfunction such as cosine similarity.\nUnlike statistical learning, tuning deep learning retrieval methods is often costly and timeconsuming. This cost makes it essential to efficently automate much of the training, tuning\nand evaluation processes.\nWe present DeBEIR a library for: (1) facilitating dense retrieval research, primarily focusing on\nbi-encoder dense retrieval where query and documents dense vectors are generated separately\n(Reimers & Gurevych, 2019), (2) expedited experimentation in dense retrieval research by\nreducing boilerplate code through an interchangeable pipeline API and code extendability\nthrough the inheritance of general classes; (3) abstractions for standard training loops and\nhyperparameter tuning from easy-to-define configuration files.\nDeBEIR is aimed at helping practitioners, researchers and data scientists experimenting with\nbi-encoders by providing them with dense retrieval methods that are easy to use out of the box\nbut also have additional extendability for more nuanced research. Furthermore, our pipeline\nruns asynchronously to reduce I/O performance bottlenecks, facilitating faster experiments\nand research.\nA brief summary of the pipeline is (Figure 2):\n1. Configuration based on Tom’s Obvious Minimal Language (TOML) files; these are loaded\nin a class factory to create pipeline objects.\n2. An executor object takes in a query builder object. The purpose of the query builder\nobject is to define the mapping of the documents and which parts of the query to use\nfor query execution.",
+   "margin_text": "DOI: 10.21105/joss.05017\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @KonradHoeffner\n• @amitkumarj441\n\nSubmitted: 17 October 2022\nPublished: 05 July 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3181,
+   "char_end": 7209,
+   "text": "3. The executor object asynchronously runs the queries.\n4. Finally, an evaluator object uses the results to list metrics defined by a configuration file\nagainst an oracle test set.\nThis pipeline is condensed into a single class that can be built from a configuration file.\n\nStatement of Need\n\nDense retrieval has been popular in Information Retrieval since 2015 (Guo et al., 2017; Hui et\nal., 2017; Yin et al., 2015). Retrieval effectiveness of these dense retrieval methods was often\ncompared against weaker baselines and was not shown significantly stronger than statistical\nmodels (Yang et al., 2019), such as a well-tuned BM25 model while being considerably slower.\nThis situation is similar to what happened in the early 2000s, where there was a slow down\nin retrieval effectiveness from the use of less robust baselines (Armstrong et al., 2009) when\nproposing new methods.\nHowever, attitudes on dense retrieval changed when transformer models were found to be\neffective once fine-tuned on Natural Language Inference tasks or Ms-Marco (T. Nguyen et al.,\n2016) as a cross-encoder (Lin, 2019), significantly overtaking even the best BM25 models.\nThere are generally two classes of dense retrieval models for IR: (1) the cross-encoder, which\nencodes queries and documents at query time and (2) the bi-encoder, which can encode\ndocuments at index time and queries at query time. The cross-encoder is generally more\neffective than the bi-encoder model for retrieval (Lin et al., 2021). However, this increased\neffectiveness requires a more substantial computation and can be a bottleneck in production\nsystems. Therefore, a less expensive model such as BM25 is typically used to retrieve smaller\ncandidate lists (first-stage retrieval) to be fed to second-stage retrieval re-ranking by a crossencoder.\nAlthough cross-encoders are more accurate than bi-encoders, bi-encoder are more effective\nthan BM25 (V. Nguyen et al., 2022) and are faster than cross-encoders. Therefore, a gap in\nthe literature in IR is to replace BM25 first-stage retrieval with a bi-encoder or otherwise used\nas the sole ranking system, without a second-stage re-ranker. However, current libraries do not\naddress this use case because it requires integration with the indexing and querying pipeline of\nthe search engine.\nDeBEIR is a library that addresses this gap by facilitating bi-encoder research and provides\nbase classes with flexible functionality through inheritance. While we provide cross-encoder\nre-rankers for feature completeness, the library’s priority is facilitating bi-encoder research.\nThe strength of bi-encoders lies in the offline indexing of dense vectors. These vectors can\nthen be used for first-stage retrieval and potentially passed to a second-stage retrieval system\nsuch as a cross-encoder. Bi-encoders can be used as the sole retrieval system when there is\na lack of training data (V. Nguyen et al., 2022) and, therefore, can be more useful in areas\nsuch as biomedical IR, where training data is expensive to annotate and therefore scarce.\nCross-encoders, however, require large amounts of training data for effectiveness.\nThe DeBEIR library offers an API for commonly used functions for training, hyper-parameter\ntuning (Figure 2) and evaluation of transformer-based models. The pipeline can be broken\nup into multiple stages: parsing, query building, query execution, serialization and evaluation\n(Figure 1). Furthermore, we package our caching mechanism for the expensive encoding\noperations to speed up the pipeline during repeated experimentation.\nAlthough similar libraries exist, such as sentence-transformers (Reimers & Gurevych, 2019), and\nopenNIR (MacAvaney, 2020), they have less of a focus on the early stages of the dense retrieval\npipeline. This stage involves indexing the textual data from the corpora and indexing dense\nvector representations, which is only helpful for bi-encoder type models over the traditional\ncross-encoder and is thus not typically explored by other libraries. Other limitations include a",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7211,
+   "char_end": 8824,
+   "text": "lack of extendability which restricts the users’ options for training customization (we provide\nbase classes that can be inherited) or the library is tailored to general-purpose machine learning\nrather than informational retrieval. Finally, these libraries have a limited caching mechanism,\nas cross-encoders typically does not require this capability as it is decoupled from the index.\nBi-encoders can have queries cached at query time to make repeated query calls to the index\nsignificantly faster.\nDeBEIR will help facilitate early-stage dense retrieval and rapid experimentation research with\nbi-encoders. It is also flexible enough for second-stage retrieval using cross-encoders from this\nlibrary or other libraries. We will continue to improve this tool over time.\n\nPipeline for experiments\nElasticsearch\n\nasync\nRaw Query\nTopics\nasync\nQuery Builder Class\n\nEvaluator or\nOutput\nAnalysis\nConfiguration\nClass\nResults\nQuery Executor Class\nClass\nFile\nFactory\n\nDense Encoder\n\nParse Results\n\nFigure 1: Standard flow of the DeEBIR query/evaluation loop.\n\nTraining pipeline\nOptuna\nWandb Logging\nhyperparameter\n\nConfiguration File\nFactory\nTrainer\nEvaluator\nResults\n\nFigure 2: Standard flow of the DeEBIR training loop.\n\nAcknowledgments\nThe DeBEIR library uses Sentence-Transformers, Hugging Face’s transformers and Datasets,\nallRank, Optuna, Elasticsearch and Trectools python packages.\nThis search is supported by CSIRO Data61, an Australian Government agency through the\nPrecision Medicine FSP program and the Australian Research Training Program. We extend\nthanks to Brian Jin (Data61) for providing a code review.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8826,
+   "char_end": 10544,
+   "text": "Examples\n\nPipeline\nThe pipeline is a single class that can be built from a configuration file. The configuration\nfile is a TOML file that defines the pipeline stages and their parameters. The pipeline is built\nusing a class factory that takes in the configuration file and creates the pipeline stages. The\npipeline stages are then executed in order.\nfrom debeir.interfaces.pipeline import NIRPipeline\nfrom debeir.interfaces.callbacks import (SerializationCallback,\nEvaluationCallback)\nfrom debeir.evaluation import Evaluator\n\np = NIRPipeline.build_from_config(config_fp=\"./tests/config.toml\",\nengine=\"elasticsearch\",\nnir_config_fp=\"./tests/nir_config.toml\")\n\n# Optional callbacks to serialize to disk\nserial_cb = SerializationCallback(p.config, p.nir_settings)\n\n# Or evaluation\nevaluator = Evaluator.build_from_config(p.config, metrics_config=p.metrics_config)\nevaluate_cb = EvaluationCallback(evaluator,\nconfig=p.config)\n\np.add_callback(serial_cb)\np.add_callback(evaluate_cb)\n\n# Asynchronously execute queries\nresults = await p.run_pipeline()\n\n# Post processing of results can go here\n\nTraining a model\n\nimport wandb\n\nfrom debeir.training.hparm_tuning.trainer import SentenceTransformerTrainer\nfrom debeir.training.hparm_tuning.config import HparamConfig\nfrom sentence_transformers import evaluation\n\n# Load a hyper-parameter configuration file\nhparam_config = HparamConfig.from_json(\n\"./configs/training/submission.json\"\n)\n\n# Integration with wandb\nwandb.wandb.init(project=\"My Project\")\n\n# Create a trainer object\ntrainer = SentenceTransformerTrainer(\ndataset=get_dataset(), # Specify some dataloading function here\nevaluator_fn=evaluation.BinaryClassificationEvaluator,\nhparams_config=hparam_config,\nuse_wandb=True",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10546,
+   "char_end": 12525,
+   "text": ")\n\n# Foward parameters to underlying SentenceTransformer model\ntrainer.fit(\nsave_best_model=True,\ncheckpoint_save_steps=179\n)\n\nHyperparameter tuning\n\nfrom sentence_transformers import evaluation\nfrom debeir.training.hparm_tuning.optuna_rank import (run_optuna_with_wandb,\nprint_optuna_stats)\nfrom debeir.training.hparm_tuning.trainer import SentenceTransformerHparamTrainer\nfrom debeir.training.hparm_tuning.config import HparamConfig\n\n# Load a hyper-parameter configuration file with optuna parameters\nhparam_config = HparamConfig.from_json(\n\"./configs/hparam/trec2021_tuning.json\"\n)\n\ntrainer = SentenceTransformerHparamTrainer(\ndataset_loading_fn=data_loading_fn,\nevaluator_fn=evaluation.BinaryClassificationEvaluator,\nhparams_config=hparam_config,\n)\n\n# Run optuna with wandb integration\nstudy = run_optuna_with_wandb(trainer, wandb_kwargs={\n\"project\": \"my-hparam-tuning-project\"\n})\n\n# Print optuna stats and best run\nprint_optuna_stats(study)\n\nMore information on the library is found on the GitHub page, DeBEIR. Any feedback and\nsuggestions are welcome by opening a thread in DeBEIR issues.\n\nReferences\n\nArmstrong, T., Moffat, A., Webber, W., & Zobel, J. (2009). Improvements that don’t add up:\nAd-hoc retrieval results since 1998. CIKM, 601-610.\nDevlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep\nbidirectional transformers for language understanding. Proceedings of the Conference of\nthe North American Chapter of the Association for Computational Linguistics: Human\nLanguage Technologies, 4171-4186. https://doi.org/10.18653/v1/N19-1423\nGuo, J., Fan, Y., Ai, Q., & Croft, B. (2017). A deep relevance matching model for ad-hoc\nretrieval. Computing Research Repository, abs/1711.08611, 55-64. http://arxiv.org/abs/\n1711.08611\nHui, K., Yates, A., Berberich, K., & Melo, G. de. (2017). A position-aware deep model for relevance matching in information retrieval. Computing Research Repository, abs/1704.03940.\nhttp://arxiv.org/abs/1704.03940",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12527,
+   "char_end": 15784,
+   "text": "Krizhevsky, A., Sutskever, I., & Hinton, G. E. (2012). ImageNet classification with deep\nconvolutional neural networks. In F. Pereira, C. J. C. Burges, L. Bottou, & K. Q. Weinberger\n(Eds.), Advances in neural information processing systems 25 (pp. 1097-1105). Curran\nAssociates, Inc. https://doi.org/10.1145/3065386\nLee, J., Yoon, W., Kim, S., Kim, D., Kim, S., So, C. H., & Kang, J. (2019). BioBERT: a pretrained biomedical language representation model for biomedical text mining. Bioinformatics,\n36(4), 1234-1240. https://doi.org/10.1093/bioinformatics/btz682\nLin, J. (2019). Neural hype, justified! A recantation. ACM SIGIR Forum, 53. http:\n//sigir.org/wp-content/uploads/2019/december/p088.pdf\nLin, J., Nogueira, R., & Yates, A. (2021). Pretrained transformers for text ranking: Bert\nand beyond. Synthesis Lectures on Human Language Technologies, 14(4), 1-325. https:\n//doi.org/10.1162/coli_r_00468\nLiu, Yang, & Lapata, M. (2019). Text summarization with pretrained encoders. Proceedings\nof the 2019 Conference on Empirical Methods in Natural Language Processing and the\n9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP),\n3730-3740. https://doi.org/10.18653/v1/D19-1387\nLiu, Yinhan, Ott, M., Goyal, N., Du, J., Joshi, M., Chen, D., Levy, O., Lewis, M., Zettlemoyer,\nL., & Stoyanov, V. (2019). RoBERTa: A robustly optimized BERT pretraining approach.\nComputing Research Repository, abs/1907.11692. http://arxiv.org/abs/1907.11692\nMacAvaney, S. (2020). OpenNIR: A complete neural ad-hoc ranking pipeline. Proceedings\nof the 13th International Conference on Web Search and Data Mining, 845-848. https:\n//doi.org/10.1145/3336191.3371864\nNguyen, T., Rosenberg, M., Song, X., Gao, J., Tiwary, S., Majumder, R., & Deng, L. (2016).\nMS MARCO: A human generated MAchine reading COmprehension dataset. CoRR,\nabs/1611.09268. http://arxiv.org/abs/1611.09268\nNguyen, V., Rybinski, M., Karimi, S., & Xing, Z. (2022). Search like an expert: Reducing\nexpertise disparity using a hybrid neural index for COVID-19 queries. Journal of Biomedical\nInformatics, 127, 104005. https://doi.org/10.1016/j.jbi.2022.104005\nReimers, N., & Gurevych, I. (2019). Sentence-BERT: Sentence embeddings using Siamese\nBERT-networks. EMNLP, 3982-3992. https://doi.org/10.18653/v1/D19-1410\nRobertson, S., Walker, S., Jones, S., Hancock-Beaulieu, M., & Gatford, M. (1995, January).\nOkapi at TREC-3. TREC. https://trec.nist.gov/pubs/trec3/t3/_proceedings.html\nSzegedy, C., Liu, W., Jia, Y., Sermanet, P., Reed, S., Anguelov, D., Erhan, D., Vanhoucke, V.,\n& Rabinovich, A. (2014). Going deeper with convolutions. IEEE Conference on Computer\nVision and Pattern Recognition, 1-9. https://doi.org/10.1109/CVPR.2015.7298594\nYang, W., Lu, K., Yang, P., & Lin, J. (2019). Critically examining the” neural hype” weak\nbaselines and the additivity of effectiveness gains from neural ranking models. Proceedings of\nthe 42nd International ACM SIGIR Conference on Research and Development in Information\nRetrieval, 1129-1132. https://doi.org/10.1145/3331184.3331340\nYin, W., Schütze, H., Xiang, B., & Zhou, B. (2015). ABCNN: Attention-based convolutional neural network for modeling sentence pairs. Computing Research Repository,\nabs/1512.05193. http://arxiv.org/abs/1512.05193",
+   "margin_text": ""
+  }
+ ]
+}

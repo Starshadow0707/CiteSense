@@ -1,0 +1,227 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P587",
+ "doi": "10.21105/joss.07754",
+ "title": "sbi reloaded: a toolkit for simulation-based inference workflows",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.07754.pdf",
+ "pdf_sha256": "1a4001e51315a07681a4be6c280c3ff3b816a40ed22bfce0975fb0ccdb7bda71",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 9,
+ "sections": [
+  {
+   "heading": "Abstract",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2070,
+   "doc_offset": 2070,
+   "heading_end": 2078,
+   "bbox": [
+    166.9,
+    525.6,
+    218.6,
+    539.5
+   ],
+   "section_end": 3522
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3522,
+   "heading_end": 3539,
+   "bbox": [
+    166.9,
+    102.0,
+    279.9,
+    115.9
+   ],
+   "section_end": 7363
+  },
+  {
+   "heading": "Description",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3841,
+   "doc_offset": 7363,
+   "heading_end": 7374,
+   "bbox": [
+    166.9,
+    690.2,
+    235.1,
+    704.1
+   ],
+   "section_end": 11971
+  },
+  {
+   "heading": "Related software",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 588,
+   "doc_offset": 11971,
+   "heading_end": 11987,
+   "bbox": [
+    166.9,
+    210.1,
+    267.2,
+    224.0
+   ],
+   "section_end": 13490
+  },
+  {
+   "heading": "Author contributions",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 2107,
+   "doc_offset": 13490,
+   "heading_end": 13510,
+   "bbox": [
+    166.9,
+    463.7,
+    291.0,
+    477.6
+   ],
+   "section_end": 14227
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 2844,
+   "doc_offset": 14227,
+   "heading_end": 14243,
+   "bbox": [
+    166.9,
+    603.6,
+    281.3,
+    617.5
+   ],
+   "section_end": 16328
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1151,
+   "doc_offset": 16328,
+   "heading_end": 16338,
+   "bbox": [
+    166.9,
+    287.3,
+    231.8,
+    301.2
+   ],
+   "section_end": 30310
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3520,
+   "text": "sbi reloaded: a toolkit for simulation-based inference\nworkflows\nJan Boelts1,2,3*¶, Michael Deistler1,2*¶, Manuel Gloeckler1,2, Álvaro\nTejero-Cantero3,4, Jan-Matthis Lueckmann5, Guy Moss1,2, Peter Steinbach6,\nThomas Moreau7, Fabio Muratore8, Julia Linhart7, Conor Durkan9, Julius\nVetter1,2, Benjamin Kurt Miller10, Maternus Herold3,11,12, Abolfazl\nZiaeemehr13, Matthijs Pals1,2, Theo Gruner14, Sebastian Bischoff1,2,15,\nNastya Krouglova16,17, Richard Gao1,2, Janne K Lappalainen1,2, Bálint\nMucsányi1,2,18, Felix Pei19, Auguste Schulz1,2, Zinovia Stefanidi1,2, Pedro\nRodrigues20, Cornelius Schröder1,2, Faried Abu Zaid3, Jonas Beck2,21,\nJaivardhan Kapoor1,2, David S. Greenberg22,23, Pedro J. Gonçalves17,24, and\nJakob H. Macke1,2,25¶\n\n1 Machine Learning in Science, University of Tübingen 2 Tübingen AI Center 3 TransferLab, appliedAI\nInstitute for Europe 4 ML Colab, Cluster ML in Science, University of Tübingen 5 Google Research 6\nHelmholtz-Zentrum Dresden-Rossendorf 7 Université Paris-Saclay, INRIA, CEA, Palaiseau, France 8\nRobert Bosch GmbH 9 School of Informatics, University of Edinburgh 10 University of Amsterdam 11\nResearch and Innovation Center, BMW Group 12 Institute for Applied Mathematics and Scientific\nComputing, University of the Bundeswehr Munich, Germany 13 Aix Marseille, INSERM, INS, France 14\nTU Darmstadt, hessian.AI, Germany 15 University Hospital Tübingen and M3 Research Center 16\nFaculty of Science, B-3000, KU Leuven, Belgium 17 VIB-Neuroelectronics Research Flanders (NERF)\nand imec, Belgium 18 Methods of Machine Learning, University of Tübingen 19 Neuroscience Institute,\nCarnegie Mellon University 20 Université Grenoble Alpes, INRIA, CNRS, Grenoble INP, LJK, France 21\nHertie Institute for AI in Brain Health, University of Tübingen 22 Institute of Coastal Systems - Analysis\nand Modeling 23 Helmholtz AI 24 Departments of Computer Science Electrical Engineering, KU Leuven,\nBelgium 25 Department Empirical Inference, Max Planck Institute for Intelligent Systems, Tübingen ¶\nCorresponding author * These authors contributed equally.\n\nAbstract\nScientists and engineers use simulators to model empirically observed phenomena. However,\ntuning the parameters of a simulator to ensure its outputs match observed data presents a\nsignificant challenge. Simulation-based inference (SBI) addresses this by enabling Bayesian\ninference for simulators, identifying parameters that match observed data and align with\nprior knowledge. Unlike traditional Bayesian inference, SBI only needs access to simulations\nfrom the model and does not require evaluations of the likelihood-function. In addition, SBI\nalgorithms do not require gradients through the simulator, allow for massive parallelization of\nsimulations, and can perform inference for different observations without further simulations or\ntraining, thereby amortizing inference. Over the past years, we have developed, maintained,\nand extended sbi, a PyTorch-based package that implements Bayesian SBI algorithms based on\nneural networks. The sbi toolkit implements a wide range of inference methods, neural network\narchitectures, sampling methods, and diagnostic tools. In addition, it provides well-tested\ndefault settings but also offers flexibility to fully customize every step of the simulation-based\ninference workflow. Taken together, the sbi toolkit enables scientists and engineers to apply\nstate-of-the-art SBI methods to black-box simulators, opening up new possibilities for aligning\nsimulations with empirically observed data.",
+   "margin_text": "DOI: 10.21105/joss.07754\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Sébastien Boisgérault\nReviewers:\n• @arnauqb\n• @francois-rozet\n\nSubmitted: 18 October 2024\nPublished: 08 April 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3522,
+   "char_end": 7656,
+   "text": "Statement of need\nBayesian inference is a principled approach for determining parameters consistent with empirical\nobservations: Given a prior over parameters, a forward-model (defining the likelihood), and\nobservations, it returns a posterior distribution. The posterior distribution captures the\nentire space of parameters that are compatible with the observations and the prior and it\nquantifies parameter uncertainty. When the forward-model is given by a stochastic simulator,\nBayesian inference can be challenging: (1) the forward-model can be slow to evaluate, making\nalgorithms that rely on sequential evaluations of the likelihood (such as Markov-Chain Monte-\nCarlo, MCMC) impractical, (2) the simulator can be non-differentiable, prohibiting the use of\ngradient-based MCMC or variational inference (VI) methods, and (3) likelihood-evaluations can\nbe intractable, meaning that we can only generate samples from the model, but not evaluate\ntheir likelihoods.\nRecently, simulation-based inference (SBI) algorithms based on neural networks have been\ndeveloped to overcome these limitations (Hermans et al., 2020; Papamakarios et al., 2019;\nPapamakarios & Murray, 2016). Unlike classical methods from Approximate Bayesian Computation (ABC, Sisson et al. (2018)), these methods use neural networks to learn the relationship\nbetween parameters and simulation outputs. Neural SBI algorithms (1) allow for massive\nparallelization of simulations (in contrast to sequential evaluations in MCMC methods), (2)\ndo not require gradients through the simulator, and (3) do not require evaluations of the\nlikelihood, but only samples from the simulator. Finally, many of these algorithms allow for\namortized inference, that is, after a large upfront cost of simulating data for the training\nphase, they can return the posterior distribution for any observation without requiring further\nsimulations or retraining.\nTo aid in the effective application of these algorithms to a wide range of problems, we developed\nthe sbi toolkit. sbi implements a variety of state-of-the-art SBI algorithms, offering both\nhigh-level interfaces, extensive documentation and tutorials for practitioners, as well as low-level\ninterfaces for experienced users and SBI researchers (giving full control over simulations, the\ntraining loop, and the sampling procedure). Since the original release of the sbi package\n(Tejero-Cantero et al., 2020), the community of contributors has expanded significantly,\nresulting in a large number of improvements that have made sbi more flexible, performant,\nand reliable. sbi now supports a wider range of amortized and sequential inference methods,\nneural network architectures (including normalizing flows, flow- and score-matching, and\nvarious embedding network architectures), samplers (including MCMC, variational inference,\nimportance sampling, and rejection sampling), diagnostic tools, visualization tools, and a\ncomprehensive set of tutorials on how to use these features.\nThe sbi package is already used extensively by the machine learning research community\n(Boelts et al., 2022; Deistler, Gonçalves, et al., 2022; Dirmeier et al., 2023; Dyer et al., 2022b;\nGloeckler et al., 2023, 2022, 2024; Hermans et al., 2022; Linhart et al., 2024; Muratore et al.,\n2022; Spurio Mancini et al., 2023; Wiqvist et al., 2021) but has also fostered the application\nof SBI in various fields of research (Avecilla et al., 2022; Bernaerts et al., 2023; Boelts et\nal., 2023; Bondarenko et al., 2023; Confavreux et al., 2023; Deistler, Macke, et al., 2022;\nDingeldein et al., 2023; Dyer et al., 2022a; Gao et al., 2024; Groschner et al., 2022; Hahn &\nMelchior, 2022; Hashemi et al., 2023; Jin et al., 2023; Lemos et al., 2024; Lowet et al., 2023;\nMishra-Sharma & Cranmer, 2022; Myers-Joseph et al., 2024; Rößler et al., 2023; Wang et al.,\n2024).\n\nDescription\nsbi is a flexible and extensive toolkit for running simulation-based Bayesian inference workflows.\nsbi supports any kind of (offline) simulator and prior, a wide range of inference methods,\nneural networks, and samplers, as well as diagnostic methods and analysis tools (Figure 1).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7658,
+   "char_end": 11381,
+   "text": "Figure 1: Features of the sbi package. Components that were added since the initial release described\nin Tejero-Cantero et al. (2020) are marked in red.\n\nA significant challenge in making SBI algorithms accessible to a broader community lies in\naccommodating diverse and complex simulators, as well as varying degrees of flexibility in each\nstep of the inference process. To address this, sbi provides pre-configured defaults for all\ninference methods, but also allows full customization of every step in the process (including\nsimulation, training, sampling, diagnostics and analysis).\nSimulator & prior: The sbi toolkit requires only simulation parameters and simulated data\nas input, without needing direct access to the simulator itself. However, if the simulator can\nbe provided as a Python callable, sbi can optionally parallelize running the simulations from\na given prior using joblib (Varoquaux, 2008). Additionally, sbi can automatically handle\nfailed simulations or missing values, it supports both discrete and continuous parameters and\nobservations (or mixtures thereof) and it provides utilities to flexibly define priors.\nMethods: sbi implements a wide range of neural network-based SBI algorithms, among them\nNeural Posterior Estimation (NPE) with various conditional estimators, Neural Likelihood\nEstimation (NLE), and Neural Ratio Estimation (NRE). Each of these methods can be run\neither in an amortized mode, where the neural network is trained once on a set of pre-existing\nsimulation results and then performs inference on any observation without further simulations\nor retraining, or in a sequential mode where inference is focused on one observation to improve\nsimulation efficiency with active learning, running simulations with parameters likely to have\nresulted in the observation.\nNeural networks and training: sbi implements a wide variety of state-of-the-art conditional\ndensity estimators for NPE and NLE, including normalizing flows (Greenberg et al., 2019;\nPapamakarios et al., 2021) (via nflows (Durkan et al., 2019) and zuko (Rozet, 2023)), diffusion\nmodels (Geffner et al., 2023; Simons et al., 2023; Song et al., 2021), mixture density networks\n(Bishop, 1994), and flow matching (Lipman et al., 2023; Wildberger et al., 2023) (via zuko),\nas well as ensembles of any of these networks. sbi also implements a large set of embedding\nnetworks that can automatically learn summary statistics of (potentially) high-dimensional\nsimulation outputs (including multilayer perceptrons, convolutional networks, and permutationinvariant networks). The neural networks can be trained with a pre-configured training loop\nwith established default values, but sbi also allows full access over the training loop when\ndesired.\nSampling: For NLE and NRE, sbi implements a large range of samplers, including MCMC (with\nchains vectorized across observations), variational inference, rejection sampling, or importance\nsampling, as well as wrappers to use MCMC samplers from Pyro and PyMC (Abril-Pla et al.,\n2023; Bingham et al., 2019). sbi can perform inference for single observations or for multiple\ni.i.d. observations, and can use importance sampling to correct for potential inaccuracies in\nthe posterior if the likelihood is available.\nDiagnostics and analysis: The sbi toolkit also implements a large set of diagnostic tools,\nsuch as simulation-based calibration (SBC) (Talts et al., 2018), expected coverage (Deistler,\nGonçalves, et al., 2022; Hermans et al., 2022), local C2ST (Linhart et al., 2024), and TARP\n(Lemos et al., 2023). Additionally, sbi offers visualization tools for the posterior, including\nmarginal and conditional corner plots to visualize high-dimensional distributions, calibration",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11383,
+   "char_end": 15175,
+   "text": "plots, and wrappers for Arviz (Kumar et al., 2019) diagnostic plots.\nWith sbi, our goal is to advance scientific discovery and computational engineering by making\nBayesian inference accessible to a broad range of models, including those with inaccessible\nlikelihoods, and to a broader range of users, including both machine learning researchers and\ndomain practitioners. We have created an open architecture and embraced community-driven\ndevelopment practices to encourage collaboration with other machine learning researchers and\napplied scientists to join us in this long-term vision.\n\nRelated software\nSimulation-based inference methods implemented in the sbi package require only access\nto simulated data, which can also be generated offline in other programming languages or\nframeworks. This sets sbi apart from toolboxes for traditional Bayesian inference, such as\nMCMC-based methods (Abril-Pla et al., 2023; Bingham et al., 2019; Gelman et al., 2015),\nwhich rely on likelihood evaluations, and from probabilistic programming languages (e.g., Pyro\n(Bingham et al., 2019), NumPyro (Phan et al., 2019), Stan (Gelman et al., 2015), or Turing.jl\n(Ge et al., 2018)), which typically require the simulator to be differentiable and implemented\nwithin their respective frameworks (Quera-Bofarull et al., 2023).\nSince the original release of the sbi package, several other packages that implement neural\nnetwork-based SBI algorithms have emerged. The lampe (Rozet et al., 2021) package offers\nneural posterior and neural ratio estimation, primarily targeting SBI researchers with a low-level\nAPI and full flexibility over the training loop. Its development has stopped in favor of the\nsbi project in July 2024. The BayesFlow package (Radev et al., 2023) focuses on a set of\namortized SBI algorithms based on posterior and likelihood estimation that have been developed\nin the respective research labs (Radev et al., 2020). The swyft package (undark-lab, 2023)\nspecializes in algorithms based on neural ratio estimation. The sbijax package (Dirmeier et\nal., 2024) implements a set of inference methods in JAX.\n\nAuthor contributions\nThis work represents a collaborative effort with contributions from a large and diverse team.\nAuthor contributions are categorized as follows: Jan Boelts and Michael Deistler are the\ncurrent maintainers and lead developers of the sbi package and contributed equally to this\nwork. Manuel Gloeckler, Álvaro Tejero-Cantero, Jan-Matthis Lueckmann, and Guy Moss have\nmade substantial and sustained core contributions to the codebase and project direction. Peter\nSteinbach, Thomas Moreau, Fabio Muratore, Julia Linhart, and Conor Durkan have made\nmajor contributions to specific features or aspects of the package. All other authors listed\nhave contributed to the sbi package through code, documentation, or discussions.\n\nAcknowledgements\nThis work has been supported by the German Federal Ministry of Education and Research\n(BMBF, projects “Simalesam”, FKZ 01IS21055 A-B and “DeepHumanVision”, FKZ:\n031L0197B, and the Tübingen AI Center FKZ: 01IS18039A), the German Research Foundation\n(DFG) through Germany’s Excellence Strategy (EXC-Number 2064/1, PN 390727645) and\nSFB1233 (PN 276693517), SFB 1089 (PN 227953431), SPP 2041 (PN 34721065), SPP 2041\n“Computational Connectomics”, SPP 2298-2 (PN 543917411), SFB 1233 “Robust Vision”,\nand Germany’s Excellence Strategy EXC-Number 2064/1/Project number 390727645, the\n“Certification and Foundations of Safe Machine Learning Systems in Healthcare” project\nfunded by the Carl Zeiss Foundation, the Else Kröner Fresenius Stiftung (Project “ClinbrAIn”),\nand the European Union (ERC, “DeepCoMechTome”, ref. 101089288). CD was supported by\nthe EPSRC Centre for Doctoral Training in Data Science, funded by the UK Engineering and",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 15177,
+   "char_end": 18781,
+   "text": "Physical Sciences Research Council (grant EP/L016427/1) and the University of Edinburgh.\nBKM is part of the ELLIS PhD program, receiving travel support from the ELISE mobility\nprogram which has received funding from the European Union’s Horizon 2020 research and\ninnovation programme under ELISE grant agreement No 951847. DSG is supported by\nHelmholtz AI. JL is a recipient of the Pierre-Aguilar Scholarship and thankful for the funding\nof the Capital Fund Management (CFM). ANK is supported by an FWO grant (G097022N).\nTG was supported by “Third Wave of AI”, funded by the Excellence Program of the Hessian\nMinistry of Higher Education, Science, Research and Art. TM and PLCR were supported\nfrom a national grant managed by the French National Research Agency (Agence Nationale\nde la Recherche) attributed to the ExaDoST project of the NumPEx PEPR program, under\nthe reference ANR-22-EXNU-0004. PS is supported by the Helmholtz Association Initiative\nand Networking Fund through the Helmholtz AI platform grant. MD, MG, GM, JV, MP, SB,\nJKL, AS, ZS, JB are members of the International Max Planck Research School for Intelligent\nSystems (IMPRS-IS).\n\nReferences\nAbril-Pla, O., Andreani, V., Carroll, C., Dong, L., Fonnesbeck, C. J., Kochurov, M., Kumar,\nR., Lao, J., Luhmann, C. C., Martin, O. A., & others. (2023). PyMC: A modern, and\ncomprehensive probabilistic programming framework in Python. PeerJ Computer Science,\n9, e1516. https://doi.org/10.7717/peerj-cs.1516\nAvecilla, G., Chuong, J. N., Li, F., Sherlock, G., Gresham, D., & Ram, Y. (2022). Neural\nnetworks enable efficient and accurate simulation-based inference of evolutionary parameters\nfrom adaptation dynamics. PLoS Biology, 20(5), e3001633. https://doi.org/10.1371/\njournal.pbio.3001633\nBernaerts, Y., Deistler, M., Gonçalves, P. J., Beck, J., Stimberg, M., Scala, F., Tolias, A. S.,\nMacke, J., Kobak, D., & Berens, P. (2023). Combined statistical-mechanistic modeling\nlinks ion channel genes to physiology of cortical neuron types. bioRxiv, 2023-2003.\nhttps://doi.org/10.1101/2023.03.02.530774\nBingham, E., Chen, J. P., Jankowiak, M., Obermeyer, F., Pradhan, N., Karaletsos, T., Singh,\nR., Szerlip, P. A., Horsfall, P., & Goodman, N. D. (2019). Pyro: Deep universal probabilistic\nprogramming. J. Mach. Learn. Res., 20, 28:1-28:6. https://doi.org/10.48550/arXiv.1810.\n09538\nBishop, C. M. (1994). Mixture density networks. Technical Report. Aston University,\nBirmingham.\nBoelts, J., Harth, P., Gao, R., Udvary, D., Yáñez, F., Baum, D., Hege, H.-C., Oberlaender, M.,\n& Macke, J. H. (2023). Simulation-based inference for efficient identification of generative\nmodels in computational connectomics. PLOS Computational Biology, 19(9), e1011406.\nhttps://doi.org/10.1101/2023.01.31.526269\nBoelts, J., Lueckmann, J.-M., Gao, R., & Macke, J. H. (2022). Flexible and efficient\nsimulation-based inference for models of decision-making. Elife, 11, e77220. https:\n//doi.org/10.7554/eLife.77220\nBondarenko, V., Nikolaev, M., Kromm, D., Belousov, R., Wolny, A., Blotenburg, M., Zeller,\nP., Rezakhani, S., Hugger, J., Uhlmann, V., & others. (2023). Embryo-uterine interaction\ncoordinates mouse embryogenesis during implantation. The EMBO Journal, 42(17),\ne113280. https://doi.org/10.15252/embj.2022113280\nConfavreux, B., Ramesh, P., Gonçalves, P. J., Macke, J. H., & Vogels, T. (2023). Meta-learning\nfamilies of plasticity rules in recurrent spiking networks using simulation-based inference.\nAdvances in Neural Information Processing Systems, 36, 13545-13558.\nDeistler, M., Gonçalves, P. J., & Macke, J. H. (2022). Truncated proposals for scalable and",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 18783,
+   "char_end": 22174,
+   "text": "hassle-free simulation-based inference. In A. H. Oh, A. Agarwal, D. Belgrave, & K. Cho\n(Eds.), Advances in neural information processing systems. https://doi.org/10.48550/\narXiv.2210.04815\nDeistler, M., Macke, J. H., & Gonçalves, P. J. (2022). Energy-efficient network activity from\ndisparate circuit parameters. Proceedings of the National Academy of Sciences, 119(44),\ne2207632119. https://doi.org/10.1073/pnas.2207632119\nDingeldein, L., Cossio, P., & Covino, R. (2023). Simulation-based inference of single-molecule\nforce spectroscopy. Machine Learning: Science and Technology, 4(2), 025009. https:\n//doi.org/10.1016/j.bpj.2022.11.920\nDirmeier, S., Albert, C., & Perez-Cruz, F. (2023). Simulation-based inference using surjective\nsequential neural likelihood estimation. arXiv Preprint. https://doi.org/10.48550/arXiv.\n2308.01054\nDirmeier, S., Ulzega, S., Mira, A., & Albert, C. (2024). Simulation-based inference with the\nPython package sbijax. https://arxiv.org/abs/2409.19435\nDurkan, C., Bekasov, A., Papamakarios, G., & Murray, I. (2019). Nflows: Normalizing flows\nin PyTorch. In GitHub repository. https://github.com/bayesiains/nflows; GitHub.\nDyer, J., Cannon, P., Farmer, J. D., & Schmon, S. (2022a). Black-box Bayesian inference\nfor economic agent-based models. arXiv Preprint arXiv:2202.00625. https://doi.org/10.\n48550/arXiv.2202.00625\nDyer, J., Cannon, P., Farmer, J. D., & Schmon, S. M. (2022b). Calibrating agent-based\nmodels to microdata with graph neural networks. ICML 2022 Workshop AI for Agent-Based\nModelling. https://doi.org/10.48550/arXiv.2206.07570\nGao, R., Deistler, M., Schulz, A., Gonçalves, P. J., & Macke, J. H. (2024). Deep inverse\nmodeling reveals dynamic-dependent invariances in neural circuit mechanisms. bioRxiv,\n2024-2008. https://doi.org/10.1101/2024.08.21.608969\nGe, H., Xu, K., & Ghahramani, Z. (2018). Turing: A language for flexible probabilistic\ninference. International Conference on Artificial Intelligence and Statistics, AISTATS\n2018, 9-11 April 2018, Playa Blanca, Lanzarote, Canary Islands, Spain, 1682-1690. http:\n//proceedings.mlr.press/v84/ge18b.html\nGeffner, T., Papamakarios, G., & Mnih, A. (2023). Compositional score modeling for simulationbased inference. International Conference on Machine Learning, 11098-11116. https:\n//doi.org/10.48550/arXiv.2209.14249\nGelman, A., Lee, D., & Guo, J. (2015). Stan: A probabilistic programming language for\nBayesian inference and optimization. Journal of Educational and Behavioral Statistics,\n40(5), 530-543. https://doi.org/10.3102/1076998615606113\nGloeckler, M., Deistler, M., & Macke, J. H. (2023). Adversarial robustness of amortized\nBayesian inference. International Conference on Machine Learning, 11493-11524. https:\n//doi.org/10.48550/arXiv.2305.14984\nGloeckler, M., Deistler, M., & Macke, J. H. (2022). Variational methods for simulation-based\ninference. International Conference on Learning Representations. https://doi.org/10.\n48550/arXiv.2203.04176\nGloeckler, M., Deistler, M., Weilbach, C. D., Wood, F., & Macke, J. H. (2024). All-in-one\nsimulation-based inference. Forty-First International Conference on Machine Learning.\nhttps://doi.org/10.48550/arXiv.2404.09636\nGreenberg, D., Nonnenmacher, M., & Macke, J. (2019). Automatic posterior transformation\nfor likelihood-free inference. International Conference on Machine Learning, 2404-2414.\nhttps://doi.org/10.48550/arXiv.1905.07488",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 22176,
+   "char_end": 25716,
+   "text": "Groschner, L. N., Malis, J. G., Zuidinga, B., & Borst, A. (2022). A biophysical account of\nmultiplication by a single neuron. Nature, 603(7899), 119-123. https://doi.org/10.1038/\ns41586-022-04428-3\nHahn, C., & Melchior, P. (2022). Accelerated Bayesian SED modeling using amortized neural\nposterior estimation. The Astrophysical Journal, 938(1), 11. https://doi.org/10.3847/\n1538-4357/ac7b84\nHashemi, M., Vattikonda, A. N., Jha, J., Sip, V., Woodman, M. M., Bartolomei, F., &\nJirsa, V. K. (2023). Amortized Bayesian inference on generative dynamical network\nmodels of epilepsy using deep neural density estimators. Neural Networks, 163, 178-194.\nhttps://doi.org/10.1016/j.neunet.2023.03.040\nHermans, J., Begy, V., & Louppe, G. (2020). Likelihood-free MCMC with amortized approximate ratio estimators. International Conference on Machine Learning, 4239-4248.\nhttps://doi.org/10.48550/arXiv.1903.04057\nHermans, J., Delaunoy, A., Rozet, F., Wehenkel, A., & Louppe, G. (2022). A crisis in\nsimulation-based inference? Beware, your posterior approximations can be unfaithful.\nTransactions on Machine Learning Research.\nJin, H., Verma, P., Jiang, F., Nagarajan, S. S., & Raj, A. (2023). Bayesian inference of a\nspectral graph model for brain oscillations. NeuroImage, 279, 120278. https://doi.org/10.\n1016/j.neuroimage.2023.120278\nKumar, R., Carroll, C., Hartikainen, A., & Martin, O. (2019). ArviZ a unified library for\nexploratory analysis of Bayesian models in Python. Journal of Open Source Software, 4(33),\n1143. https://doi.org/10.21105/joss.01143\nLemos, P., Coogan, A., Hezaveh, Y., & Perreault-Levasseur, L. (2023). Sampling-based\naccuracy testing of posterior estimators for general inference. International Conference on\nMachine Learning, 19256-19273. https://doi.org/10.48550/arXiv.2302.03026\nLemos, P., Parker, L., Hahn, C., Ho, S., Eickenberg, M., Hou, J., Massara, E., Modi, C.,\nDizgah, A. M., Blancard, B. R.-S., & others. (2024). Field-level simulation-based inference\nof galaxy clustering with convolutional neural networks. Physical Review D, 109(8), 083536.\nhttps://doi.org/10.1103/physrevd.109.083536\nLinhart, J., Gramfort, A., & Rodrigues, P. (2024). L-c2st: Local diagnostics for posterior\napproximations in simulation-based inference. Advances in Neural Information Processing\nSystems, 36. https://doi.org/10.48550/arXiv.2306.03580\nLipman, Y., Chen, R. T. Q., Ben-Hamu, H., Nickel, M., & Le, M. (2023). Flow matching for\ngenerative modeling. The Eleventh International Conference on Learning Representations.\nhttps://doi.org/10.48550/arXiv.2210.02747\nLowet, E., Sheehan, D. J., Chialva, U., Pena, R. D. O., Mount, R. A., Xiao, S., Zhou, S.\nL., Tseng, H., Gritton, H., Shroff, S., & others. (2023). Theta and gamma rhythmic\ncoding through two spike output modes in the hippocampus during spatial navigation. Cell\nReports, 42(8). https://doi.org/10.1016/j.celrep.2023.112906\nMishra-Sharma, S., & Cranmer, K. (2022). Neural simulation-based inference approach\nfor characterizing the galactic center 𝛾-ray excess. Physical Review D, 105(6), 063017.\nhttps://doi.org/10.1103/PhysRevD.105.063017\nMuratore, F., Gruner, T., Wiese, F., Belousov, B., Gienger, M., & Peters, J. (2022). Neural\nposterior domain randomization. Conference on Robot Learning, 1532-1542.\nMyers-Joseph, D., Wilmes, K. A., Fernandez-Otero, M., Clopath, C., & Khan, A. G. (2024).\nDisinhibition by VIP interneurons is orthogonal to cross-modal attentional modulation in\nprimary visual cortex. Neuron, 112(4), 628-645. https://doi.org/10.1016/j.neuron.2023.\n11.006",
+   "margin_text": ""
+  },
+  {
+   "page": 8,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 25718,
+   "char_end": 29285,
+   "text": "Papamakarios, G., & Murray, I. (2016). Fast 𝜀-free inference of simulation models with Bayesian\nconditional density estimation. Advances in Neural Information Processing Systems, 29.\nhttps://doi.org/10.48550/arXiv.1605.06376\nPapamakarios, G., Nalisnick, E., Rezende, D. J., Mohamed, S., & Lakshminarayanan, B.\n(2021). Normalizing flows for probabilistic modeling and inference. Journal of Machine\nLearning Research, 22(57), 1-64. https://doi.org/10.48550/arXiv.1912.02762\nPapamakarios, G., Sterratt, D., & Murray, I. (2019). Sequential neural likelihood: Fast\nlikelihood-free inference with autoregressive flows. The 22nd International Conference on\nArtificial Intelligence and Statistics, 837-848. https://doi.org/10.48550/arXiv.1805.07226\nPhan, D., Pradhan, N., & Jankowiak, M. (2019). Composable effects for flexible and\naccelerated probabilistic programming in NumPyro. arXiv Preprint arXiv:1912.11554.\nhttps://doi.org/10.48550/arXiv.1912.11554\nQuera-Bofarull, A., Dyer, J., Calinescu, A., Farmer, J. D., & Wooldridge, M. (2023). Black-\nBIRDS: Black-box inference foR differentiable simulators. Journal of Open Source Software,\n8(89), 5776. https://doi.org/10.21105/joss.05776\nRadev, S. T., Mertens, U. K., Voss, A., Ardizzone, L., & Köthe, U. (2020). BayesFlow:\nLearning complex stochastic models with invertible neural networks. IEEE Transactions on\nNeural Networks and Learning Systems, 33(4), 1452-1466. https://doi.org/10.1109/tnnls.\n2020.3042395\nRadev, S. T., Schmitt, M., Schumacher, L., Elsemüller, L., Pratz, V., Schälte, Y., Köthe, U.,\n& Bürkner, P.-C. (2023). BayesFlow: Amortized Bayesian workflows with neural networks.\nJournal of Open Source Software, 8(89), 5702. https://doi.org/10.21105/joss.05702\nRößler, N., Jungenitz, T., Sigler, A., Bird, A., Mittag, M., Rhee, J. S., Deller, T., Cuntz,\nH., Brose, N., Schwarzacher, S. W., & others. (2023). Skewed distribution of spines is\nindependent of presynaptic transmitter release and synaptic plasticity, and emerges early\nduring adult neurogenesis. Open Biology, 13(8), 230063. https://doi.org/10.1098/rsob.\n230063\nRozet, F. (2023). Zuko - normalizing flows in PyTorch. In GitHub repository. https:\n//github.com/probabilists/zuko; GitHub.\nRozet, F., Delaunoy, A., Miller, B., & others. (2021). LAMPE: Likelihood-free amortized\nposterior estimation. Statistical Software.\nSimons, J., Sharrock, L., Liu, S., & Beaumont, M. (2023). Neural score estimation: Likelihoodfree inference with conditional score based diffusion models. Fifth Symposium on Advances\nin Approximate Bayesian Inference. https://doi.org/10.48550/arXiv.2210.04872\nSisson, S. A., Y., F., & A., B. M. (2018). Overview of ABC. In Handbook of approximate\nbayesian computation. CRC Press, Taylor & Francis Group. https://doi.org/10.1201/\n9781315117195\nSong, Y., Sohl-Dickstein, J., Kingma, D. P., Kumar, A., Ermon, S., & Poole, B. (2021).\nScore-based generative modeling through stochastic differential equations. International\nConference on Learning Representations. https://doi.org/10.48550/arXiv.2011.13456\nSpurio Mancini, A., Docherty, M., Price, M., & McEwen, J. (2023). Bayesian model comparison\nfor simulation-based inference. RAS Techniques and Instruments, 2(1), 710-722. https:\n//doi.org/10.1093/rasti/rzad051\nTalts, S., Betancourt, M., Simpson, D., Vehtari, A., & Gelman, A. (2018). Validating Bayesian\ninference algorithms with simulation-based calibration. arXiv Preprint arXiv:1804.06788.\nhttps://doi.org/10.48550/arXiv.1804.06788\nTejero-Cantero, A., Boelts, J., Deistler, M., Lueckmann, J.-M., Durkan, C., Gonçalves, P. J.,",
+   "margin_text": ""
+  },
+  {
+   "page": 9,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 29287,
+   "char_end": 30310,
+   "text": "Greenberg, D. S., & Macke, J. H. (2020). Sbi: A toolkit for simulation-based inference.\nJournal of Open Source Software, 5(52), 2505. https://doi.org/10.21105/joss.02505\nundark-lab. (2023). Swyft: A system for scientific simulation-based inference at scale.\nhttps://github.com/undark-lab/swyft.\nVaroquaux, G. (2008). Joblib. In GitHub repository. https://github.com/joblib/joblib; GitHub.\nWang, X., Kelly, R. P., Jenner, A. L., Warne, D. J., & Drovandi, C. (2024). A comprehensive\nguide to simulation-based inference in computational biology. https://doi.org/10.2139/\nssrn.4982890\nWildberger, J. B., Dax, M., Buchholz, S., Green, S. R., Macke, J. H., & Schölkopf, B. (2023).\nFlow matching for scalable simulation-based inference. Thirty-Seventh Conference on\nNeural Information Processing Systems. https://doi.org/10.48550/arXiv.2305.17161\nWiqvist, S., Frellsen, J., & Picchini, U. (2021). Sequential neural posterior and likelihood\napproximation. arXiv Preprint arXiv:2102.06522. https://doi.org/10.48550/arXiv.2102.\n06522",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P455",
+ "doi": "10.21105/joss.03056",
+ "title": "SkyPy: A package for modelling the Universe",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.03056.pdf",
+ "pdf_sha256": "42ba2b9a2715a05a3d5f8ad86a4680197a512497deb3690b0e3f231ac54c7800",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1210,
+   "doc_offset": 1210,
+   "heading_end": 1217,
+   "bbox": [
+    166.9,
+    394.3,
+    228.2,
+    408.6
+   ],
+   "section_end": 2614
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2614,
+   "doc_offset": 2614,
+   "heading_end": 2631,
+   "bbox": [
+    166.9,
+    647.8,
+    289.7,
+    662.1
+   ],
+   "section_end": 4689
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1630,
+   "doc_offset": 4689,
+   "heading_end": 4705,
+   "bbox": [
+    166.9,
+    339.8,
+    291.7,
+    354.1
+   ],
+   "section_end": 5561
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2502,
+   "doc_offset": 5561,
+   "heading_end": 5571,
+   "bbox": [
+    166.9,
+    515.7,
+    237.6,
+    530.0
+   ],
+   "section_end": 7947
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 3057,
+   "text": "SkyPy: A package for modelling the Universe\nAdam Amara∗1, Lucia F. de la Bella1, 2, Simon Birrer3, Sarah Bridle2,\nJuan Pablo Cordero2, Ginevra Favole4, Ian Harrison5, 2, Ian W. Harry1,\nWilliam G. Hartley6, Coleman Krawczyk1, Andrew Lundgren1, Brian\nNord7, 8, 9, Laura K. Nuttall1, Richard P. Rollins†10, 2, Philipp Sudek1,\nSut-Ieng Tam11, Nicolas Tessore12, Arthur E. Tolley1, Keiichi\nUmetsu11, Andrew R. Williamson1, and Laura Wolz2\n\n1 Institute of Cosmology and Gravitation, University of Portsmouth 2 Jodrell Bank Centre for\nAstrophysics, University of Manchester 3 Kavli Institute for Particle Astrophysics and Cosmology\nand Department of Physics, Stanford University 4 Institute of Physics, Laboratory of Astrophysics,\nEcole Polytechnique Fédérale de Lausanne 5 Department of Physics, University of Oxford 6\nDepartment of Astronomy, University of Geneva 7 Fermi National Accelerator Laboratory 8 Kavli\nInstitute for Cosmological Physics, University of Chicago 9 Department of Astronomy and\nAstrophysics, University of Chicago 10 Institute for Astronomy, University of Edinburgh 11 Institute\nof Astronomy and Astrophysics, Academia Sinica 12 Department of Physics and Astronomy,\nUniversity College London\n\nSummary\n\nSkyPy is an open-source Python package for simulating the astrophysical sky. It comprises\na library of physical and empirical models across a range of observables and a command line\nscript to run end-to-end simulations. The library provides functions that sample realisations\nof sources and their associated properties from probability distributions. Simulation pipelines\nare constructed from these models using a YAML-based configuration syntax, while task\nscheduling and data dependencies are handled internally and the modular design allows users\nto interface with external software. SkyPy is developed and maintained by a diverse community\nof domain experts with a focus on software sustainability and interoperability. By fostering\nco-development, it provides a framework for correlated simulations of a range of cosmological\nprobes including galaxy populations, large scale structure, the cosmic microwave background,\nsupernovae and gravitational waves.\nVersion 0.4 implements functions that model various properties of galaxies including luminosity functions, redshift distributions and optical photometry from spectral energy distribution\ntemplates. Future releases will provide additional modules, for example to simulate populations of dark matter halos and model the galaxy-halo connection, making use of existing\nsoftware packages from the astrophysics community where appropriate.\n\nStatement of need\n\nAn open-data revolution in astronomy led by past, ongoing, and future legacy surveys such as\nEuclid (Laureijs et al., 2011), the Rubin Observatory Legacy Survey of Space and Time (Ivezić\net al., 2019), Planck (Planck Collaboration, 2020) and the Laser Interferometer Gravitational-\nWave Observatory (LIGO Scientific Collaboration, 2015) means access to data is no longer the\n\n∗adam.amara@port.ac.uk\n†richard.rollins@ed.ac.uk",
+   "margin_text": "DOI: 10.21105/joss.03056\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @cescalara\n• @rmorgan10\n\nSubmitted: 15 February 2021\nPublished: 10 September 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3059,
+   "char_end": 6655,
+   "text": "primary barrier to research. Instead, access to increasingly sophisticated analysis methods is\nbecoming a significant challenge. Researchers frequently need to model multiple astronomical\nprobes and systematics to perform a statistically rigorous analysis that fully exploits the available data. In particular, forward modelling and machine learning have emerged as important\ntechniques for the next generation of surveys and both depend on realistic simulations. However, existing software is frequently closed-source, outdated, unmaintained or developed for\nspecific projects and surveys making it unsuitable for the wider research community. As a consequence astronomers routinely expend significant effort replicating or re-developing existing\ncode. The growing need for skill development and knowledge sharing in astronomy is evidenced\nby a number of open initiatives focused on software, statistics and machine learning e.g., Astropy (Astropy Collaboration, 2018, 2013), OpenAstronomy (https://openastronomy.org),\nDark Machines (http://darkmachines.org), The Deep Skies Lab (https://deepskieslab.com),\nand the Cosmo-Statistics Initiative (https://cosmostatistics-initiative.org). Recently, the research community has developed a number of important open-source python packages that\naddress individual aspects of modelling astronomical surveys e.g. GalSim (Rowe et al., 2015),\nHalotools (Hearin et al., 2017) and popsynth (Burgess & Capel, 2021). SkyPy was established as a part of this software ecosystem to meet the need for realistic end-to-end simulations\nand enable forward modelling and machine learning applications.\n\nAcknowledgements\n\nAA and PS acknowledge support from a Royal Society Wolfson Fellowship grant. LFB, SB,\nIH, and RPR acknowledge support from the European Research Council in the form of a\nConsolidator Grant with number 681431. IH also acknowledges support from the Beecroft\nTrust. JPC acknowledges support granted by Agencia Nacional de Investigación y Desarrollo\n(ANID) DOCTORADO BECAS CHILE/2016 - 72170279. GF acknowledges financial support\nfrom the SNF 175751 “Cosmology with 3D maps of the Universe” research grant. AL and\nARW thanks the STFC for support through the grant ST/S000550/1. LKN thanks the UKRI\nFuture Leaders Fellowship for support through the grant MR/T01881X/1. This manuscript\nhas been authored by Fermi Research Alliance, LLC under Contract No. DE-AC02-07CH11359\nwith the U.S. Department of Energy, Office of Science, Office of High Energy Physics.\n\nReferences\n\nAstropy Collaboration. (2018). The Astropy Project: Building an Open-science Project and\nStatus of the v2.0 Core Package. The Astronomical Journal, 156. https://doi.org/10.\n3847/1538-3881/aabc4f\nAstropy Collaboration. (2013). Astropy: A community Python package for astronomy. Astronomy and Astrophysics, 558. https://doi.org/10.1051/0004-6361/201322068\nBurgess, J., & Capel, F. (2021). popsynth: A generic astrophysical population synthesis\nframework. The Journal of Open Source Software, 6(63), 3257. https://doi.org/10.\n21105/joss.03257\nHearin, A. P., Campbell, D., Tollerud, E., Behroozi, P., Diemer, B., Goldbaum, N. J., Jennings,\nE., Leauthaud, A., Mao, Y.-Y., More, S., Parejko, J., Sinha, M., Sipöcz, B., & Zentner,\nA. (2017). Forward Modeling of Large-scale Structure: An Open-source Approach with\nHalotools. The Astronomical Journal, 154(5), 190. https://doi.org/10.3847/1538-3881/\naa859f\nIvezić, Ž., Kahn, S. M., Tyson, J. A., Abel, B., Acosta, E., Allsman, R., Alonso, D., AlSayyad,\nY., Anderson, S. F., Andrew, J., Angel, J. R. P., Angeli, G. Z., Ansari, R., Antilogus,",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6657,
+   "char_end": 7947,
+   "text": "P., Araujo, C., Armstrong, R., Arndt, K. T., Astier, P., Aubourg, É., … Zhan, H. (2019).\nLSST: From Science Drivers to Reference Design and Anticipated Data Products. The\nAstrophysical Journal, 873, 111. https://doi.org/10.3847/1538-4357/ab042c\nLaureijs, R., Amiaux, J., Arduini, S., Auguères, J.-L., Brinchmann, J., Cole, R., Cropper, M.,\nDabin, C., Duvet, L., Ealet, A., Garilli, B., Gondoin, P., Guzzo, L., Hoar, J., Hoekstra, H.,\nHolmes, R., Kitching, T., Maciaszek, T., Mellier, Y., … Zucca, E. (2011). Euclid Definition\nStudy Report. arXiv e-Prints, arXiv:1110.3193. http://arxiv.org/abs/1110.3193\nLIGO Scientific Collaboration. (2015). Advanced LIGO. Classical and Quantum Gravity,\n32(7), 074001. https://doi.org/10.1088/0264-9381/32/7/074001\nPlanck Collaboration. (2020). Planck 2018 results. I. Overview and the cosmological legacy\nof Planck. Astronomy & Astrophysics, 641, A1. https://doi.org/10.1051/0004-6361/\n201833880\nRowe, B. T. P., Jarvis, M., Mandelbaum, R., Bernstein, G. M., Bosch, J., Simet, M., Meyers,\nJ. E., Kacprzak, T., Nakajima, R., Zuntz, J., Miyatake, H., Dietrich, J. P., Armstrong,\nR., Melchior, P., & Gill, M. S. S. (2015). GALSIM: The modular galaxy image simulation\ntoolkit. Astronomy and Computing, 10, 121-150. https://doi.org/10.1016/j.ascom.2015.\n02.002",
+   "margin_text": ""
+  }
+ ]
+}

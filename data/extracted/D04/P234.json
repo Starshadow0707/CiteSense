@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P234",
+ "doi": "10.21105/joss.08776",
+ "title": "C4DYNAMICS: The Python framework for state-space modeling and algorithm development",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.08776.pdf",
+ "pdf_sha256": "985c49c61e45e4b897d99be1abdd3c942bf196bb8e638409678073e828235675",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 130,
+   "doc_offset": 130,
+   "heading_end": 137,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 1062
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1062,
+   "doc_offset": 1062,
+   "heading_end": 1079,
+   "bbox": [
+    166.9,
+    421.3,
+    283.6,
+    435.2
+   ],
+   "section_end": 2240
+  },
+  {
+   "heading": "Comparison with Existing Software",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2240,
+   "doc_offset": 2240,
+   "heading_end": 2273,
+   "bbox": [
+    166.9,
+    644.9,
+    378.0,
+    658.8
+   ],
+   "section_end": 4415
+  },
+  {
+   "heading": "Example",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1637,
+   "doc_offset": 4415,
+   "heading_end": 4422,
+   "bbox": [
+    166.9,
+    407.3,
+    217.9,
+    421.2
+   ],
+   "section_end": 6090
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 256,
+   "doc_offset": 6090,
+   "heading_end": 6100,
+   "bbox": [
+    166.9,
+    156.3,
+    231.8,
+    170.2
+   ],
+   "section_end": 7559
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2776,
+   "text": "C4DYNAMICS: The Python framework for state-space\nmodeling and algorithm development\nZiv Meri 1\n\n1 Independent Researcher, Israel\n\nSummary\nDynamic systems play a central role across robotics, aerospace, and guidance, navigation,\nand control (GNC). The state-space model, introduced by Kalman in the mid-20th century,\nis the most common way to describe dynamic systems over time using internal variables\n(Kalman, 1959). While Python provides robust numerical tools, it lacks a dedicated framework\nspecifically designed for state-space modeling. C4DYNAMICS bridges this gap by introducing\na Python-based platform designed for state-space modeling and analysis. The framework’s\nmodular architecture, with “state objects” at its core, simplifies the development of algorithms\nfor sensors, filters, and detectors. This allows researchers, engineers, and students to effectively\ndesign, simulate, and analyze dynamic systems. By integrating state objects with a scientific\nlibrary, c4dynamics provides a scalable and efficient foundation for modeling dynamic systems.\n\nStatement of Need\nModeling and simulation of dynamical systems are essential across robotics, aerospace, and\ncontrol engineering. In these fields, engineers design state-space level algorithms, algorithms\nthat operate directly on the mathematical representation of system states (e.g., position,\nvelocity, or attitude). While Python provides powerful numerical libraries (e.g., NumPy (Harris,\n2020), SciPy (Virtanen et al., 2020)) and several domain-specific frameworks (for example,\nrobot simulators and control toolboxes), none directly support low-level algorithm development,\nwhere the state vector is explicitly modeled and manipulated.\nc4dynamics is designed for engineers who prefer code-based modeling and want to explicitly\ndefine the variables encapsulated in the system’s state vector. It streamlines mathematical\noperations (e.g. scalar multiplication or dot products), and data operations (state storage,\nhistory retrieval, plotting).\nFor example, in a guidance or control system, engineers can directly model the position and\nvelocity of a vehicle, apply Kalman filters to estimate its motion, and visualize results. All\nwithin a unified, Python-native workflow.\n\nComparison with Existing Software\nExisting tools generally fall into two categories:\n1) Block-diagram frameworks (e.g., SimuPy (Margolis, 2017), BdSim (Nevay et al., 2020))\nmimic Simulink and simplify model building through graphical interfaces, but they\nabstract away the state vector and limit direct mathematical manipulation.\n2) High-level simulators (e.g., IR-Sim, RobotDART (Chatzilygeroudis et al., 2024)) allow\nalgorithm testing in predefined environments but lack flexibility for low-level system\nmodeling and algorithm design.",
+   "margin_text": "DOI: 10.21105/joss.08776\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Sophie Beck\nReviewers:\n• @hweifluids\n• @borgesaugusto\n\nSubmitted: 23 December 2024\nPublished: 19 December 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2778,
+   "char_end": 4772,
+   "text": "Both operate at higher abstraction levels, concealing the underlying state-space formulation.\nIn block-diagram frameworks, users connect functional blocks, while individual state variables\nremain implicit. In high-level simulators, states are often predefined by the environment (e.g.,\nrobot position, velocity) rather than exposed to the user.\nIn contrast, c4dynamics brings the state-space representation back into focus, allowing engineers\nto define, manipulate, and analyze the system’s state vector directly - bridging the gap between\nphysical modeling and algorithm design.\nFor illustration, consider the modeling and simulation of a pendulum:\n• In a block-diagram framework, the user connects integrators and functional blocks,\nfocusing on signal flow rather than the physical meaning of the state variables.\n\n• High-level simulators abstract the system even further: users define parameters in\nconfiguration files and observe the resulting motion at the behavioral level, rather than\ninteracting with the underlying mathematical or algorithmic model.\n\n• In a stateful approach, the user explicitly defines the state variables and their initial\nconditions, performing algorithmic operations - both mathematical and data-related -\nwithin the main loop.\nc4dynamics adopts this stateful approach and extends it into a modular, Python-native framework for state-space modeling of dynamical systems. Built around explicit state representations\nand complemented by a scientific library of filters and sensor models, it enables reproducible\nmodeling, testing, and optimization of dynamic systems within the scientific Python ecosystem.\n\nExample\nThe following example demonstrates how to model a simple pendulum using c4dynamics. The\nstate of the pendulum consists of two variables: 𝑋 = [𝜃, 𝑞], where 𝜃 is the angular displacement\n(rod angle), and 𝑞 is the angular rate.\nInitial conditions: 𝑋 0 = [50, 0] (degrees, degrees per second, respectively).\n\nFigure 1: Simplified pendulum configuration.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4774,
+   "char_end": 5832,
+   "text": "The pendulum dynamics in state-space form is given by:\n\n𝜃̇ = 𝑞\n𝑔\n𝑞̇ =\nsin 𝜃\n𝐿\n\nFigure 1 shows a schematic of the simple pendulum, and the system parameters are listed\nbelow:\n- Rod length: 𝐿 = 1 [m] (rigid, massless)\n- Gravity: 𝑔 = 9.8 [m/s²]\n- Time step: 0.01 [s]\n- Simulation duration: 5 [s]\n- Integration function: solve_ivp (SciPy)\nThe expected result is an oscillatory motion of the angle 𝜃(𝑡) in Figure 2, representing the\npendulum swinging back and forth.\nImport required packages:\nfrom scipy.integrate import solve_ivp\nfrom matplotlib import pyplot as plt\nimport c4dynamics as c4d\nimport numpy as np\n\nDefine the state object and initial conditions:\npend\n= c4d.state(theta = 50 * c4d.d2r, q = 0)\n\nRun the simulation loop and store the state at each step:\ndt = 0.01\nfor ti in np.arange(0, 5, dt):\npend.store(ti)\npend.X = solve_ivp(lambda t, y: [y[1], -9.8 * c4d.sin(y[0])]\n, [ti, ti + dt], pend.X).y[:, -1]\n\nPlot the angular displacement history:\npend.plot('theta', scale = c4d.r2d, darkmode = False)\nplt.show()\n\nFigure 2: Pendulum angle 𝜃(𝑡) over time.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5834,
+   "char_end": 7559,
+   "text": "Through this example, we see how c4dynamics lets users describe a system’s physics directly,\nrun the simulation, and visualize results - all within a consistent, state-based framework. The\nsame workflow applies seamlessly to more advanced dynamic models.\n\nReferences\n\nChatzilygeroudis, K., Totsila, D., & Mouret, J.-B. (2024). RobotDART: A versatile robot\nsimulator for robotics and machine learning researchers. Journal of Open Source Software,\n9(102), 6771. https://doi.org/10.21105/joss.06771\nHarris, M., C. R. (2020). Array programming with NumPy. Nature, 585(7825), 357-362.\nhttps://doi.org/10.1038/s41586-020-2649-2\nKalman, R. (1959). On the general theory of control systems. IRE Transactions on Automatic\nControl, 4(3), 110-110. https://doi.org/10.1109/TAC.1959.1104873\nMargolis, B. W. (2017). SimuPy: A Python framework for modeling and simulating dynamical\nsystems. J. Open Source Software, 2(17), 396. https://doi.org/10.21105/joss.00396\nNevay, L. J., Boogert, S. T., Snuverink, J., Abramov, A., Deacon, L. C., Garcia-Morales, H.,\nLefebvre, H., Gibson, S. M., Kwee-Hinzmann, R., Shields, W., & Walker, S. D. (2020).\nBDSIM: An accelerator tracking code with particle-matter interactions. Computer Physics\nCommunications, 252, 107200. https://doi.org/10.1016/j.cpc.2020.107200\nVirtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D.,\nBurovski, E., Peterson, P., Weckesser, W., Bright, J., van der Walt, S. J., Brett, M., Wilson,\nJ., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E., … SciPy\n1.0 Contributors. (2020). SciPy 1.0: Fundamental Algorithms for Scientific Computing in\nPython. Nature Methods, 17, 261-272. https://doi.org/10.1038/s41592-019-0686-2",
+   "margin_text": ""
+  }
+ ]
+}

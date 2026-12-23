@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P203",
+ "doi": "10.21105/joss.03284",
+ "title": "s(ound)lab: An easy to learn Python package for designing and running psychoacoustic experiments.",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.03284.pdf",
+ "pdf_sha256": "8e2dd95fb9f81428ac831330b8d5bb87c6c6f0de4a9c6522ef84992937b040ee",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 306,
+   "doc_offset": 306,
+   "heading_end": 313,
+   "bbox": [
+    166.9,
+    267.1,
+    228.2,
+    281.4
+   ],
+   "section_end": 2810
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 254,
+   "doc_offset": 2810,
+   "heading_end": 2827,
+   "bbox": [
+    166.9,
+    195.2,
+    289.7,
+    209.5
+   ],
+   "section_end": 4972
+  },
+  {
+   "heading": "Audience",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2416,
+   "doc_offset": 4972,
+   "heading_end": 4980,
+   "bbox": [
+    166.9,
+    536.7,
+    226.4,
+    551.0
+   ],
+   "section_end": 5291
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2735,
+   "doc_offset": 5291,
+   "heading_end": 5301,
+   "bbox": [
+    166.9,
+    639.1,
+    237.6,
+    653.5
+   ],
+   "section_end": 6740
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2554,
+   "text": "s(ound)lab: An easy to learn Python package for\ndesigning and running psychoacoustic experiments.\nMarc Schönwiesner∗1, 2 and Ole Bialas†1\n\n1 Institute of Biology, Faculty of Life sciences, Leipzig University, Germany 2 Institute of\nPsychology, Faculty of Arts and Sciences, University of Montreal, Canada\n\nSummary\n\nSlab enables researchers and students to prototype and implement psychoacoustic experiments\nquickly. Slab implements many of the procedures for psychoacoustic research and experiment\ncontrol and is easily combined with other Python software. A secondary aim of slab is to enable\nresearchers and students without prior training in computer programming and digital signal\nprocessing to implement and conduct these experiments. Slab provides building blocks rather\nthan ready-made solutions, so that experimenters still need to carefully consider stimulation,\nsequencing and data management. This also makes slab very flexible and easy to customise.\nIn the documentation (see slab.readthedocs.io), we provide tutorials suitable for beginners.\nWe also provide experiments conducted in our lab as worked examples.\nSlab can:\n\n• generate and manipulate single- and multi-channel sounds\n• analyse sound by extracting basic sound features\n• aid experimental design through stimulus sequence management and response simulation\n• calibrate the experimental setup (loudness calibration and frequency equalisation)\n• display and manipulate head-related transfer functions\n\nBelow is an example script that estimates the detection threshold for a small change in the\nlocation of a sound source (minimum audible angle) with an amplitude-modulated pink noise\nand a staircase procedure. It illustrates the use of the Binaural and Staircase classes.\nThe method present_afc_trial is a higher-level convenience function to present several\nsounds and acquire a response from the participant, but each of these steps can be performed\nseparately in one or two lines when implementing non-standard paradigms.\n\n# 1up-2down staircase, starting at 20˚ separation:\nstairs = slab.Staircase(start_val=20, min_val=0, n_reversals=18)\nfor angle in stairs:\n# generate fresh noise in each trial:\nmidline = slab.Binaural.pinknoise(duration=0.25)\nmidline = midline.am() # apply amplitude modulation\nmidline = midline.ramp()\n# get ITD equivalent to current angle:\nitd = slab.Binaural.azimuth_to_itd(angle, head_radius=10)\nstimulus_left = midline.itd(itd) # apply the itd\n# apply smoothed head-related transfer function to\n\n∗co-first author, corresponding author\n†co-first author",
+   "margin_text": "DOI: 10.21105/joss.03284\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @hadware\n• @sneakers-the-rat\n\nSubmitted: 19 April 2021\nPublished: 25 June 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2556,
+   "char_end": 5799,
+   "text": "# evoke externalized percept:\nmidline = midline.externalize()\nstimulus_left = stimulus_left.externalize()\n# 3 alternatives (target and 2 distractors):\nstairs.present_afc_trial(target=stimulus_left, distractors=[midline]*2)\nprint(stairs.threshold(n=14))\n\nStatement of need\n\nSlab was written to address our own need for a Python package that allows incoming students\nand new researchers to implement their own experiments with clean and maintainable code.\nExperimenters should be able to write and understand the code that they are using. Many\nstudents in our lab have very quickly progressed from programming novices to completing psychoacoustic research theses using slab, and we think the package may be useful to others in the\nsame situation. Our approach differs from existing software packages for running behavioural\nexperiments, which provide a high level graphical user interface to customise the parameters\nof pre-made experiments (Carcagno, 2012; Peirce et al., 2019). In our experience, this leads\nto very little generalisable learning of Python and experimental control. Slab facilitates this\nlearning by providing basic building blocks, implemented concisely in pure Python, that can\nbe used to construct experiments of various levels of complexity. There is some overlap with\nlibrosa (McFee et al., 2015), a Python package for music analysis, but that package focuses on\nfeature extraction and does not support psychoacoustic experimentation. Slab is also one of\nvery few packages that features manipulation of head-related transfer functions and a simple\nAPI for reading a standard file format (SOFA) for such data. There is overlap with more\nrecent implementations of the complete SOFA API (Lossner, 2019; Perez-Lopez, 2019), but\nthese packages provide no methods for typical experimental manipulations of head-related\ntransfer functions. We will likely use pysofaconventions internally for handling SOFA files\nwithin slab in the near future. The architecture of the Signal class and some of the sound\ngeneration methods in the Sound class are inspired on the 1.4 version of Brian.hears (Stimberg\n& Goodman, 2019), but we made several simplifications based on learning reports from students. For instance, signal objects do not implement buffering and do not inherit from Numpy\narrays (Harris et al., 2020) directly, because these features significantly hindered students’\nunderstanding of the code.\n\nAudience\n\nSlab is directed towards students and researchers of all levels studying the perception of sound.\nResearchers and incoming students at our lab use it routinely in behavioural and neuroimaging\nexperiments, and the package and has been used in several graduate courses psychophysics\nand auditory neuroscience.\n\nReferences\n\nCarcagno, S. (2012). Pychoacoustics. In GitHub repository. https://github.com/sam81/\npychoacoustics; GitHub.\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau,\nD., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Rio, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5801,
+   "char_end": 6740,
+   "text": "Lossner, J. (2019). Spatially oriented format for acoustics (SOFA) API for python. In GitHub\nrepository. https://github.com/spatialaudio/python-sofa; GitHub.\nMcFee, B., Raffel, C., Liang, D., Ellis, D. P., McVicar, M., Battenberg, E., & Nieto, O.\n(2015). Librosa: Audio and music signal analysis in python. Proceedings of the 14th\nPython in Science Conference, 8. https://doi.org/10.25080/majora-7b98e3ed-003\nPeirce, J., Gray, J. R., Simpson, S., MacAskill, M., Höchenberger, R., Sogo, H., Kastman,\nE., & Lindeløv, J. K. (2019). PsychoPy2: Experiments in behavior made easy. Behavior\nResearch Methods, 51(1), 195-203. https://doi.org/10.3758/s13428-018-01193-y\nPerez-Lopez, A. (2019). Python implementation of the SOFA specification. In GitHub repository. https://github.com/andresperezlopez/pysofaconventions; GitHub.\nStimberg, M., & Goodman, D. (2019). Brian hears. In GitHub repository. https://github.com/brianteam/brian2hears; GitHub.",
+   "margin_text": ""
+  }
+ ]
+}

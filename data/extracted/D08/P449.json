@@ -1,0 +1,220 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P449",
+ "doi": "10.21105/joss.02425",
+ "title": "argopy: A Python library for Argo ocean data analysis",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.02425.pdf",
+ "pdf_sha256": "894f246fd069213747818971b36ff5940d33e73a1fafa1a1cacf1ba9a3e1a83a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 154,
+   "doc_offset": 154,
+   "heading_end": 161,
+   "bbox": [
+    166.9,
+    235.9,
+    228.2,
+    250.2
+   ],
+   "section_end": 939
+  },
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 939,
+   "doc_offset": 939,
+   "heading_end": 951,
+   "bbox": [
+    166.9,
+    405.5,
+    247.7,
+    419.8
+   ],
+   "section_end": 3660
+  },
+  {
+   "heading": "Why argopy ?",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 471,
+   "doc_offset": 3660,
+   "heading_end": 3672,
+   "bbox": [
+    166.9,
+    430.4,
+    257.9,
+    444.8
+   ],
+   "section_end": 5654
+  },
+  {
+   "heading": "Key features of argopy",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 135,
+   "doc_offset": 5654,
+   "heading_end": 5676,
+   "bbox": [
+    166.9,
+    148.5,
+    316.7,
+    162.8
+   ],
+   "section_end": 5943
+  },
+  {
+   "heading": "Data fetching",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 424,
+   "doc_offset": 5943,
+   "heading_end": 5956,
+   "bbox": [
+    166.9,
+    237.5,
+    242.0,
+    249.4
+   ],
+   "section_end": 7020
+  },
+  {
+   "heading": "Data formatting",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1501,
+   "doc_offset": 7020,
+   "heading_end": 7035,
+   "bbox": [
+    166.9,
+    471.1,
+    255.4,
+    483.0
+   ],
+   "section_end": 7708
+  },
+  {
+   "heading": "And more",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 2189,
+   "doc_offset": 7708,
+   "heading_end": 7716,
+   "bbox": [
+    166.9,
+    631.0,
+    220.6,
+    642.9
+   ],
+   "section_end": 8587
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 587,
+   "doc_offset": 8587,
+   "heading_end": 8597,
+   "bbox": [
+    166.9,
+    254.1,
+    237.3,
+    268.5
+   ],
+   "section_end": 8947
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 947,
+   "doc_offset": 8947,
+   "heading_end": 8963,
+   "bbox": [
+    166.9,
+    358.2,
+    291.7,
+    372.5
+   ],
+   "section_end": 9326
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1326,
+   "doc_offset": 9326,
+   "heading_end": 9336,
+   "bbox": [
+    166.9,
+    474.2,
+    237.6,
+    488.5
+   ],
+   "section_end": 10235
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 3187,
+   "text": "argopy: A Python library for Argo ocean data analysis\nGuillaume Maze1 and Kevin Balem1\n\n1 Univ Brest, Ifremer, CNRS, IRD, LOPS, F‐29280 Plouzané, France\n\nSummary\n\nArgo is a real-time global ocean in situ observing system. It provides thousands of highly\naccurate ocean measurements every day. The Argo dataset has now accumulated more than\n2.3 million vertical ocean profiles and accessing it for scientific analysis remains a challenge.\nThe Argo expert community, focused on delivering a curated dataset of the best scientific\nquality possible, has never provided its user base with a Python software package to easily\naccess and manipulate Argo measurements: the argopy software aims to fill this gap. The\nargopy software can be used to easily fetch and manipulate measurements from Argo floats.\nIt is dedicated to scientists without knowledge of the Argo data management system but is\nalso designed to accommodate expert requirements.\n\nIntroduction\n\nThe ocean is a key component of the Earth’s climate system. It therefore needs continuous\nreal-time monitoring to help scientists better understand its dynamics and to predict its evolution. All around the world, oceanographers have managed to join their efforts and set up a\nGlobal Ocean Observing System among which Argo is a key component.\nArgo is a global network of nearly 4000 autonomous probes measuring pressure, temperature\nand salinity from the surface to 2000m depth every 10 days. The localisation of these probes\nis nearly random between the 60o parallels (see live coverage here). Data from the probes\nare collected by satellite in real-time, processed by several data centers, merged in a single\ndataset (comprising of more than 2.3 million vertical profiles as of June 2020) and made freely\navailable to anyone through an ftp server or monthly zip snapshots.\nThe Argo international observation array was initiated in 1999 and soon revolutionised our\nperspective on the large scale structure and variability of the ocean by providing seasonally\nand regionally unbiased in situ temperature/salinity measurements of the ocean interior, key\ninformation that satellites can’t provide (Riser et al., 2016). The Argo array reached its full\nglobal coverage (of 1 profile per month and per 3x3 degree horizontal area) in 2007, and\npursues its evolution to fulfil new scientific requirements (Roemmich et al., 2019). Argo data\nhave been used in more than 4000 scientific publications.\nThis online figure shows the current coverage of the network. It now extends to higher latitudes\nthan the original ±60o and some of the floats are able to profile down to 4000m and 6000m.\nNew floats are also equipped with biogeochemical sensors, measuring oxygen and chlorophyll\nfor instance. All these evolutions of the network increase the total number of floats to nearly\n4000. Argo is thus providing a deluge of in situ data: more than 400 profiles per day.\nEach Argo probe is an autonomous, free drifting, profiling float, i.e. a probe that can’t control\nits trajectory but is able to control its buoyancy and thus to move up and down the water\ncolumn as it wishes. Argo floats continuously operate the same program, or cycle, illustrated",
+   "margin_text": "DOI: 10.21105/joss.02425\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kristen Thyng\nReviewers:\n• @dhruvbalwada\n• @DamienIrving\n\nSubmitted: 25 June 2020\nPublished: 01 September 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3189,
+   "char_end": 5517,
+   "text": "Figure 1. After 9 to 10 days of free drift at a parking depth of about 1000m, a typical Argo\nfloat dives down to 2000m and then rises back to the surface while profiling - measuring\npressure, temperature and salinity. Once it reaches the surface, the float sends by satellite\nits measurements to a data center, where they are processed in real time and made freely\navailable on the web in less than 24 hours.\n\nFigure 1: Typical 10 days program, cycle, of an Argo float.\n\nWhy argopy ?\n\nFor non-expert users of the Argo dataset, it is rather complicated to get access to Argo\nmeasurements. Even though data are made freely available on the web, the Argo dataset\nconsists of thousands of files organised using jargon, tens of different variables and many\nreference tables. The exhaustive Argo user manual is more than 100 pages long, which can\nbe rather intimidating to go through for new users.\nThis complexity arises from the fact that Argo operates many different models of floats\nand sensors, quality control of in situ measurements from autonomous platforms requires a\nlot of complementary information (meta-data), and the Argo data management workflow is\ndistributed between more than 10 Data Assembly Centers all around the world. The Argo\ndata management is a model for other ocean observing systems and constantly ensures the\nhighest quality of scientific measurements for the community (Wong & coauthors, 2020).\nThe result of this tremendous success in data management - in developing good practices and\nwell calibrated procedures (see all the Argo Data Management Team documentation here) -\nis a very complex Argo dataset: the argopy software aims to help users navigate this complex\nrealm.\nSince the Argo community focuses on delivering a curated dataset for science, software packages exist for Argo data operators to decode and quality control the data (e.g. Detoc, Thepault, Carval, Mahoudo, & Garo, 2017). However, no open source softwares are available for\nscientists, who therefore must develop their own machinery to download and manipulate the\ndata.\nPython is becoming widely used by the scientific community and beyond: worldwide, and\nis the most popular and fastest growing language in the last 5 years (20%, source: http:\n//pypl.github.io/PYPL.html). It offers a modern, powerful and open source framework to",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5519,
+   "char_end": 7998,
+   "text": "work with. Since, up to this point, no Python based software has been dedicated to the Argo\ndataset, it made sense to develop argopy.\n\nKey features of argopy\n\nargopy is a python software package that simplifies the process of accessing and manipulating\nArgo data. The two key features of argopy are its trivial fetching API of Argo data and its\nability to provide data formatted for both beginner and expert users of Argo.\n\nData fetching\n\nargopy provides a trivial fetching API of Argo data through a simple call to one of the 3\ndifferent ways to look at Argo data: over a space/time domain (with the region access point),\nfor one or a list of specific floats (given their unique WMO number with the float access\npoint) or for one or a list of float profiles (with the profile access point). This is as simple as:\n\nfrom argopy import DataFetcher as ArgoDataFetcher\nfetcher = ArgoDataFetcher().region([-75, -45, 20, 30, 0, 100, '2011', '2012'])\nds = fetcher.to_xarray()\n\nHere we used argopy to fetch data between 75/45W, 20/30N, from 0 to 100db and for the\nentire year 2011. Once the user has defined what they need (the fetcher class instance in\nthe example above), argopy will fetch data online and manage internally all the complicated\nprocessing of formatting the web request and creating a workable in memory data structure\n(the to_xarray() call above). By default, argopy uses the xarray data model; xarray is an\nopen source Python package to easily work with labelled multi-dimensional arrays.\n\nData formatting\n\nargopy aims to thrive in providing Argo data to non-experts. One key feature of argopy\nis the option for selecting a user mode that is either standard or expert. Standard users\nare those who want to focus on the measurements for scientific analysis; those who do not\nknow, or don’t want to be bothered with all the Argo jargon and multitude of variables and\nparameters.\nFor standard users (the default mode), argopy internally runs a series of processes that curate\nthe raw data and provide a simplified and science focused dataset. For expert users, argopy\nwill apply its data model to raw fetched data and return Argo variables that experts users are\nalready used to.\n\nAnd more\n\nargopy has features to manipulate Argo data, for instance:\n\n• the possibility to transform data from a collection of measurements to a collection of\nvertical profiles, and vice-versa;\n• the possibility to interpolate irregularly sampled measurements onto standard pressure\nlevels.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8000,
+   "char_end": 10235,
+   "text": "Another feature is the ability to cache fetched data, so that requests provide users with data\nmuch more rapidly, saving bandwidth and time.\nTwo last important features of argopy to mention here are:\n\n• the possibility to fetch data locally, from a user copy of the entire or subset of the Argo\ndatabase,\n• the possibility to fetch only meta data (organised in index lookup tables), which allows\nthe user to determine the regional Argo sampling, for instance. These more advanced\nfeatures may be more of interest for expert users, since they require more knowledge\nof the Argo dataset.\n\nConclusion\n\nargopy is filling an important gap in the ocean science community by providing an easy way\nto access a large and complex dataset that has proved to be very important in oceanographic\nstudies. For information on all the features available with argopy, the reader is referred to\nthe complete software documentation at https://argopy.readthedocs.io.\n\nAcknowledgements\n\nWe acknowledge support from the Euro-Argo ERIC community during the genesis of this\nproject. This software was created with support from the EARISE project, a European Union’s\nHorizon 2020 research and innovation programme under grant agreement no 824131. Call\nINFRADEV-03-2018-2019: Individual support to ESFRI and other world-class research infrastructures.\n\nReferences\n\nDetoc, J., Thepault, B., Carval, T., Mahoudo, P., & Garo, M. (2017). Scoop-Argo : Visual\nquality control for Argo NetCDF data files. Dataset. doi:10.17882/48531\nRiser, S. C., Freeland, H. J., Roemmich, D., Wijffels, S., Troisi, A., Belbeoch, M., Gilbert,\nD., et al. (2016). Fifteen years of ocean observations with the global Argo array. Nature\nClim. Change, 6(2), 145-153. doi:10.1038/nclimate2872\nRoemmich, D., Alford, M. H., Claustre, H., Johnson, K., King, B., Moum, J., Oke, P., et al.\n(2019). On the Future of Argo: A Global, Full-Depth, Multi-Disciplinary Array. Frontiers\nin Marine Science, 6, 439. doi:10.3389/fmars.2019.00439\nWong, A., & coauthors. (2020). Argo 1999-2019: Two million temperature-salinity profiles\nand subsurface velocity observations from a global array of profiling floats. Frontiers in\nMarine Science, section Ocean Observation, in press. doi:10.3389/fmars.2020.00700",
+   "margin_text": ""
+  }
+ ]
+}

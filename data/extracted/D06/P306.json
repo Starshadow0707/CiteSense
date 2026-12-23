@@ -1,0 +1,70 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P306",
+ "doi": "10.21105/joss.00489",
+ "title": "CoreRobotics: An object-oriented C++ library with cross-language wrappers for cross-platform robot control",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.00489.pdf",
+ "pdf_sha256": "0e22b765e212fbe9a9dec87db988464bf437babe22a92b1ef24c6c5bc6d8e276",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 189,
+   "doc_offset": 189,
+   "heading_end": 196,
+   "bbox": [
+    166.9,
+    248.3,
+    228.2,
+    262.6
+   ],
+   "section_end": 2631
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2631,
+   "doc_offset": 2631,
+   "heading_end": 2641,
+   "bbox": [
+    166.9,
+    669.1,
+    237.5,
+    683.4
+   ],
+   "section_end": 3933
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2961,
+   "text": "CoreRobotics: An object-oriented C++ library with\ncross-language wrappers for cross-platform robot control\nParker Owan1, Cameron Devine1, and W. Tony Piaskowy1\n\n1 University of Washington\n\nSummary\n\nReal-time controllers for robot manipulators are typically developed and implemented on\na custom basis due to 1) the complexity of control in real application, and 2) requirement\nof only incremental changes in hardware and software as the design matures. Modular\napproaches to actuators have made it easier to quickly assemble custom robot designs to\naddress the increasing thrust for physical automation in society. However, development\nof controllers for such robot platforms is often performed in resource-intensive software\nsuites such as Robot Operating System (ROS). This approach requires unnecessarily high\nprocessor performance when the controller does not fully utilize the suite.\nThe CoreRobotics libraries were developed in an effort to provide generalized implementations of algorithms facilitating rapid development of real-time robot control. CoreRobotics utilizes an object-oriented approach in C++ to implement fast cross-platform\nthread management and timing, core math solvers (Kreyszig 2011), manipulator control\n(Craig 2004,R. Murray and Sastry (1993),S. Buss and Kim (2005),Hourtash (2005)), and\ntrajectory shaping (Hogan 1984), and modeling for state estimation (S. Thrun and Fox\n2005,Crassidis and Junkins (2012),Arulampalam et al. (2002)).\nAn example application that makes use of the library runs a single-board computer (e.g.:\na raspberry PI or similar computer) to control the motion of a small four-jointed robot\narm. A controller that solves for the joint angles to achieve a desired position of the\nrobot tool uses the CoreRobotics InverseKinematics class. To achieve smooth motions\nbetween robot tool waypoints, the controller uses the CoreRobotics TrajectoryGenerator\nclass. The Manipulator class presents a convenient way to represent the robot and update\nthe robot kinematics quickly when new sensor data becomes available.\nCoreRobotics has been compiled on Windows 8.1, 10, Linux, and MacOS on various\nhardware architectures. Linear algebra is handled with Eigen. CMake is used to unify the\ncompile process across multi-platform developer environments, and an option is provided\nto compile Python and MATLAB wrappers using SWIG. The CoreRobotics library is\nused in several research projects at the University of Washington, Seattle.\nThe authors would like to thank Professor Santosh Devasia and Professor Joseph Garbini\nfor their support and direction during development of the software library.\n\nReferences\n\nArulampalam, M.S., S. Maskell, N. Gordon, and T. Clapp. 2002. “A Tutorial on Particle\nFilters for Online Nonlinear/Non-Gaussian Bayesian Tracking.” IEEE Transactions on\nSignal Processing 50 (2):174-88. https://doi.org/10.1109/78.978374.\nCraig, J. 2004. Introduction to Robotics: Mechanics and Control. 3rd ed. Pearson.",
+   "margin_text": "DOI: 10.21105/joss.00489\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 21 November 2017\nPublished: 05 February 2018\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2963,
+   "char_end": 3933,
+   "text": "Crassidis, J., and J. Junkins. 2012. Optimal Estimation of Dynamic Systems. 2nd ed.\nBoca Raton, FL: CRC Press.\nHogan, N. 1984. “Adaptive Control of Mechanical Impedance by Coactivation of Antagonist Muscles.” IEEE Trans. on Automatic Control AC-29, 681-90. https://doi.org/10.\n1109/TAC.1984.1103644.\nHourtash, A. 2005. “The Kinematic Hessian and Higher Derivatives.” IEEE International\nSymposium on Computational Intelligence in Robotics; Automation, 169-74. https://doi.\norg/10.1109/CIRA.2005.1554272.\nKreyszig, E. 2011. Advanced Engineering Mathematics. 10th ed. Hoboken, NJ: John\nWiley & Sons.\nR. Murray, Z. Li, and S. Sastry. 1993. A Mathematical Introduction to Robot Manipulation.\n1st ed. CRC Press.\nS. Buss, and J. Kim. 2005. “Selectively Damped Least Squares for Inverse Kinematics.” Journal of Graphics Tools 10 (3):37-49. https://doi.org/10.1080/2151237X.2005.\n10129202.\nS. Thrun, W. Burgard, and D. Fox. 2005. Probabilistic Robotics. Cambridge, MA: MIT\nPress.",
+   "margin_text": ""
+  }
+ ]
+}

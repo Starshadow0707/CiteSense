@@ -1,0 +1,145 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P592",
+ "doi": "10.21105/joss.08549",
+ "title": "jaxhps: An elliptic PDE solver built with machine learning in mind",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.08549.pdf",
+ "pdf_sha256": "11847bccedd637f117110964db4c5fba06a357ec4eaaf9a0d07caf18c9fe6d91",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 505,
+   "doc_offset": 505,
+   "heading_end": 512,
+   "bbox": [
+    166.9,
+    303.9,
+    223.2,
+    317.8
+   ],
+   "section_end": 1963
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1963,
+   "doc_offset": 1963,
+   "heading_end": 1980,
+   "bbox": [
+    166.9,
+    574.4,
+    279.9,
+    588.3
+   ],
+   "section_end": 3261
+  },
+  {
+   "heading": "Software overview",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 158,
+   "doc_offset": 3261,
+   "heading_end": 3278,
+   "bbox": [
+    166.9,
+    144.3,
+    275.8,
+    158.2
+   ],
+   "section_end": 5744
+  },
+  {
+   "heading": "Author Contributions and Disclosure",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2641,
+   "doc_offset": 5744,
+   "heading_end": 5779,
+   "bbox": [
+    166.9,
+    553.2,
+    387.3,
+    567.1
+   ],
+   "section_end": 6180
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3077,
+   "doc_offset": 6180,
+   "heading_end": 6196,
+   "bbox": [
+    166.9,
+    681.3,
+    281.3,
+    695.2
+   ],
+   "section_end": 6864
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 331,
+   "doc_offset": 6864,
+   "heading_end": 6874,
+   "bbox": [
+    166.9,
+    168.2,
+    231.8,
+    182.1
+   ],
+   "section_end": 9049
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3101,
+   "text": "jaxhps: An elliptic PDE solver built with machine\nlearning in mind\nOwen Melia 1¶, Daniel Fortunato 1,2, Jeremy Hoskins 3, and Rebecca\nWillett 3,4,5\n\n1 Center for Computational Mathematics, Flatiron Institute, USA 2 Center for Computational Biology,\nFlatiron Institute, USA 3 Computational and Applied Mathematics, Department of Statistics, University\nof Chicago, USA 4 Department of Computer Science, University of Chicago, USA 5 Data Science\nInstitute, University of Chicago, USA ¶ Corresponding author\n\nSummary\n\nElliptic partial differential equations (PDEs) can model many physical phenomena, such as\nelectrostatics, acoustics, wave propagation, and diffusion. In scientific machine learning settings,\na high-throughput PDE solver may be required to generate a training dataset, run in the inner\nloop of an iterative algorithm, or interface directly with a deep neural network. To provide value\nto machine learning users, such a PDE solver must be compatible with standard automatic\ndifferentiation frameworks, scale efficiently when run on graphics processing units (GPUs), and\nmaintain high accuracy for a large range of input parameters. We have designed the jaxhps\npackage with these use-cases in mind by implementing a highly efficient and accurate solver for\nelliptic problems with native hardware acceleration and automatic differentiation support. This\nis achieved by expressing a highly-efficient solution method for elliptic PDEs in JAX (Bradbury\net al., 2018). This software implements algorithms specifically designed for fast GPU execution\nof a family of elliptic PDE solvers, which are described in full in Melia et al. (2025).\nOur Python package can numerically compute solutions 𝑢(𝑥) to problems of the form:\nℒ𝑢(𝑥) = 𝑓(𝑥),\n𝑥 ∈ Ω,\n(1)\n𝑢(𝑥) = 𝑔(𝑥),\n𝑥 ∈ 𝜕Ω.\n(2)\nIn our setting, ℒ is a linear, elliptic, second-order partial differential operator with spatially\nvarying coefficient functions. The spatial domain, Ω, can be a 2D square or 3D cube.\n\nStatement of need\nWhile there is a vast array of PDE solvers implemented in JAX, we make a distinct contribution\nby implementing methods from the hierarchical Poincaré-Steklov (HPS) family of algorithms\n(Gillman et al., 2015; Gillman & Martinsson, 2014; Martinsson, 2013). These methods use\nmodern numerical analysis tools to resolve physical phenomena that are challenging for simpler\ntools, such as finite difference or finite element methods. One example of such a physical\nphenomenon is the oscillatory behavior of time-harmonic wave propagation simulations, which\nHPS methods resolve accurately and finite element methods do not (Babuška & Sauter, 1997;\nYesypenko & Martinsson, 2024).\nWhile open-source implementations of HPS methods exist for users of MATLAB (Fortunato,\n2024) and C++ (Chipman, 2024), these packages do not offer native hardware acceleration\nor automatic differentiation capabilities. In addition, these packages do not offer support for\nthree-dimensional problems. Yesypenko (2024) is a Python implementation of the hardwareaccelerated HPS-like method described in Yesypenko & Martinsson (2024), but it is designed",
+   "margin_text": "DOI: 10.21105/joss.08549\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Anjali Sandip\nReviewers:\n• @dc-luo\n• @abhijit-c\n\nSubmitted: 23 June 2025\nPublished: 14 November 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3103,
+   "char_end": 6531,
+   "text": "for performance on extremely large 2D systems, which requires different design choices than\nthe machine learning-focused optimizations we include in jaxhps.\n\nSoftware overview\nThe software is designed with two goals:\n• Allow users to interact with a simple interface that abstracts the complex HPS algorithms\n• Organize the flow of data to allow the user to reuse computations where possible\nA typical user of jaxhps will wish to compute a solution 𝑢(𝑥) to equations (1) and (2). The\nuser will first specify Ω by creating DiscretizationNode and Domain objects. These objects\nautomatically compute a high-order composite spectral discretization of Ω. The Domain class\nexposes utilities for interpolating between the composite spectral discretization and a regular\ndiscretization specified by the user. If 𝑓 or ℒ have local regions of high curvature, the Domain\nobject’s discretization can also be computed in an adaptive way that assigns more discretization\npoints to those parts of Ω. Additional utilities for interacting with the composite spectral\ndiscretization can be found in the quadrature module.\nAfter the Domain is initialized, a PDEProblem object is created by the user from data specifying\nℒ and (optionally) 𝑓. The PDEProblem object also stores pre-computed interpolation and\ndifferentiation operators that can be reused during repeated calls to the solver.\nThe user can then execute the HPS algorithm by calling the build_solver() method, specifying\n𝑓 and 𝑔, and finally calling the solve() method. During the build_solver() and solve()\nmethods, pointers to various solution operators are stored in the PDEProblem object. If the\nproblem size is large, and these solution operators can not all be stored simultaneously on a\nGPU, care must be taken to organize the computation and data transfer between the GPU and\nCPU memory. To facilitate this, we provide solve_subtree(), upward_pass_subtree(), and\ndownward_pass_subtree(), newly developed algorithms designed to minimize data transfer\ncosts. A full description of these algorithms can be found in Melia et al. (2025). After\ncomputing the solution, the user can use automatic differentiation to compute the gradient of\nthe solution with respect to input parameters by calling jax.jvp() or jax.vjp(). Multiple\nexamples showing these capabilities are included in the source repository and the documentation.\nFinally, some researchers may want to design new algorithms by operating on the outputs\nof various subroutines underlying these HPS methods. To facilitate this, we expose a large\ncollection of these subroutines in the local_solve, merge, up_pass, and down_pass modules.\n\nAuthor Contributions and Disclosure\n• Owen Melia: Conceptualization; Methodology; Software; Writing - original draft\n• Daniel Fortunato: Conceptualization; Methodology; Supervision; Writing - review &\nediting\n• Jeremy Hoskins: Conceptualization; Methodology; Supervision; Writing - review &\nediting\n• Rebecca Willett: Conceptualization; Methodology; Supervision; Funding acquisition;\nProject administration; Writing - review & editing\n\nAcknowledgements\nThe authors would like to thank Manas Rachh, Leslie Greengard, Vasilis Charisopoulos,\nand Olivia Tsang for many useful discussions. OM, JH, and RW gratefully acknowledge\nthe support of the NSF-Simons National Institute for Theory and Mathematics in Biology\n(NITMB) via grants NSF DMS-2235451 and Simons Foundation MP-TMPS-00005320. OM",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6533,
+   "char_end": 9049,
+   "text": "and RW gratefully acknowledge the support of NSF DMS-2023109, DOE DE-SC0022232,\nAFOSR FA9550-18-1-0166, the Physics Frontier Center for Living Systems funded by the\nNational Science Foundation (PHY-2317138), and the support of the Margot and Tom Pritzker\nFoundation. The Flatiron Institute is a division of the Simons Foundation.\n\nReferences\n\nBabuška, I. M., & Sauter, S. A. (1997). Is the pollution effect of the FEM avoidable for the\nHelmholtz equation considering high wave numbers? SIAM Journal on Numerical Analysis,\n34(6), 2392-2423. https://doi.org/10.1137/S0036142994269186\nBradbury, J., Frostig, R., Hawkins, P., Johnson, M. J., Leary, C., Maclaurin, D., Necula, G.,\nPaszke, A., VanderPlas, J., Wanderman-Milne, S., & Zhang, Q. (2018). JAX: Composable\ntransformations of Python+NumPy programs (Version 0.3.13). http://github.com/jax-ml/\njax\nChipman, D. (2024). EllipticForest: A direct solver library for elliptic partial differential\nequations on adaptive meshes. Journal of Open Source Software, 9(96), 6339. https:\n//doi.org/10.21105/joss.06339\nFortunato, D. (2024). A high-order fast direct solver for surface PDEs. SIAM Journal on\nScientific Computing, 46(4), A2582-A2606. https://doi.org/10.1137/22M1525259\nGillman, A., Barnett, A. H., & Martinsson, P.-G. (2015). A spectrally accurate direct solution\ntechnique for frequency-domain scattering problems with variable media. BIT Numerical\nMathematics, 55(1), 141-170. https://doi.org/10.1007/s10543-014-0499-8\nGillman, A., & Martinsson, P. G. (2014). A direct solver with 𝑂(𝑁) complexity for variable\ncoefficient elliptic PDEs discretized via a high-order composite spectral collocation method.\nSIAM Journal on Scientific Computing, 36(4), A2023-A2046. https://doi.org/10.1137/\n130918988\nMartinsson, P. G. (2013). A direct solver for variable coefficient elliptic PDEs discretized via a\ncomposite spectral collocation method. Journal of Computational Physics, 242, 460-479.\nhttps://doi.org/10.1016/j.jcp.2013.02.019\nMelia, O., Fortunato, D., Hoskins, J., & Willett, R. (2025). Hardware acceleration for HPS\nalgorithms in two and three dimensions. arXiv:2503.17535. https://doi.org/10.48550/\narXiv.2503.17535\nYesypenko, A. (2024). SlabLU: A two-level sparse direct solver for elliptic PDEs in Python\n(Version 1.0.1). https://doi.org/10.5281/zenodo.11238664\nYesypenko, A., & Martinsson, P.-G. (2024). SlabLU: A two-level sparse direct solver for elliptic\nPDEs. Advances in Computational Mathematics, 50(4), 90. https://doi.org/10.1007/\ns10444-024-10176-x",
+   "margin_text": ""
+  }
+ ]
+}

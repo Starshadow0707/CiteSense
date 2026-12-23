@@ -1,0 +1,161 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P155",
+ "doi": "10.21105/joss.03527",
+ "title": "ClusterValidityIndices.jl: Batch and Incremental Metrics for Unsupervised Learning",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.03527.pdf",
+ "pdf_sha256": "d68fe3c093a77889311777c330c696831452e2c48ae918a99d92c2d34af77997",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 176,
+   "doc_offset": 176,
+   "heading_end": 183,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 1043
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1043,
+   "doc_offset": 1043,
+   "heading_end": 1060,
+   "bbox": [
+    166.9,
+    409.5,
+    279.9,
+    423.4
+   ],
+   "section_end": 2058
+  },
+  {
+   "heading": "Target Audience",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 2058,
+   "doc_offset": 2058,
+   "heading_end": 2073,
+   "bbox": [
+    166.9,
+    599.8,
+    249.7,
+    611.4
+   ],
+   "section_end": 2787
+  },
+  {
+   "heading": "Comparison to Existing Implementations",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2787,
+   "heading_end": 2825,
+   "bbox": [
+    166.9,
+    101.0,
+    371.1,
+    112.6
+   ],
+   "section_end": 5143
+  },
+  {
+   "heading": "Cluster Validity Indices",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2356,
+   "doc_offset": 5143,
+   "heading_end": 5167,
+   "bbox": [
+    166.9,
+    497.5,
+    306.4,
+    511.4
+   ],
+   "section_end": 6942
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 276,
+   "doc_offset": 6942,
+   "heading_end": 6958,
+   "bbox": [
+    166.9,
+    156.3,
+    281.3,
+    170.2
+   ],
+   "section_end": 8011
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1345,
+   "doc_offset": 8011,
+   "heading_end": 8021,
+   "bbox": [
+    166.9,
+    350.0,
+    231.8,
+    363.9
+   ],
+   "section_end": 9010
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2785,
+   "text": "ClusterValidityIndices.jl: Batch and Incremental\nMetrics for Unsupervised Learning\nSasha Petrenko 1 and Donald C. Wunsch II 1\n\n1 Missouri University of Science and Technology\n\nSummary\nClusterValidityIndices.jl is a Julia package for evaluating the performance of clustering algorithms\nwithout the aid of supervised labels. Cluster Validity Indices (CVI) provide a metric of the\nover- or under-partitioning of an arbitrary clustering algorithm with only the original data and\nlabels assigned by the clustering algorithm. Furthermore, there exist formulations of every CVI\nsuch that they may run incrementally (i.e. Incremental CVIs, or ICVI), streaming alongside the\nclustering algorithm and producing the same results as in their batch implementations. Using\na standard interface, each CVI in this package can be run with any clustering algorithm to\nproduce a metric of that algorithm’s performance in scenarios where explicit supervised labels\ndo not exist, which is extremely useful in real-world applications where that is often the case.\n\nStatement of need\nCVIs are useful as one of the only methods of determining the performance of a clustering\nalgorithm in the absence of explicit labels (Arbelaitz et al., 2013). Furthermore, ICVIs can\nmeasure the performance of clustering algorithms as they are running in a computationally\ntractable manner, which is incredibly useful in a variety of streaming clustering applications\n(Brito Da Silva et al., 2020).\nThere exist many CVIs in the literature, and their algorithmic and programmatic requirements\nare often very similar. Despite their utility in machine learning applications, however, there\ndoes not exist to date a unified repository of their implementations in Julia. Furthermore, new\nincremental variations of these algorithms are regularly developed in the literature without\nthe ability to update the original implementations. The purpose of this package is to create\na unified framework and repository of CVIs so as to fill the gap left by most metrics in this\nmachine learning problem subset.\n\nTarget Audience\nThis package is principally intended as a resource for researchers in machine learning, clustering,\nand the research fields that utilize these tools to other ends, such as the statistical analysis\nof time series. However, implementing these algorithms in the Julia programming language\nbrings all of the benefits of Julia itself, such as the computational speed comparable to that of\nbeing implemented in a low-level language such as C while having the syntactic transparency\nof a high-level language such as MATLAB or Python. Being implemented in Julia allows this\npackage to be understood and expanded upon by research scientists while also being able to\nbe used in resource-demanding production environments.",
+   "margin_text": "DOI: 10.21105/joss.03527\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Adi Singh\nReviewers:\n• @rMassimiliano\n• @malmaud\n\nSubmitted: 28 May 2021\nPublished: 25 November 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2787,
+   "char_end": 6664,
+   "text": "Comparison to Existing Implementations\nMany implementations of various CVIs exist as a result of reproducibility efforts in the literature\nfor use by the machine learning research community. However, each of these implementations\nvary in degrees of programming accessibility, language, number of implemented CVIs, and\nincremental variant implementations. Due to gaps left by the incomplete feature overlap of\nexisting CVI packages, the objective of this package is to make many batch and incremental\nCVIs available in a fast, free, open-source, and documented repository.\nResearchers associated with the CRIStAL Laboratory of the University of Lille, France have\nimplemented a CVI package in the MATLAB programming language for the reproducibility\nof a survey of CVIs (José-Garcı́a, 2021; José-Garcı́a & Gómez-Flores, 2021). This repository\ncontains a large variety of CVIs from the literature, though they are lacking their incremental\nvariants.\nA variety of CVIs are also implemented in a package for time series clustering in the R\nstatistical computing language (Sarda-Espinosa, 2022). However, these CVIs are implemented\nas a submodule of the R package rather than being standalone, impeding their visibility, and\nincremental variants are also not implemented.\nAlthough each of these CVI projects and the very many and disparate implementations of\nindividual CVIs in the literature combined may implement the majority of CVI algorithms relevant\nto modern research and engineering, together they lack cohesion in programming language\nand usage. Furthermore, though software implementations in the MATLAB programming\nlanguage are syntactically accessible, this is to the detriment of those in research and industry\nwithout a private MATLAB license. In contrast, the R programming language is open and\nextremely powerful for research scientists and statisticians yet generally less suited for production\nenvironments.\nThe Julia programming langauge is selected for this open-source CVI package implementation\ndue to its high-level syntactic ease of use and speed of development without comprimising\ncomputational efficiency for production environments. Furthermore, the objective of this\npackage is to contain both batch and incremental implementations of many CVIs with clear\ndocumentation and simple usage for research scientists and engineers alike.\n\nCluster Validity Indices\n\nCluster Validity Indices (CVIs) are designed to tackle the problem of creating a metric of\nperformance for unsupervised algorithms where the true answer is unknown. Clustering is\na ubiquitous unsupervised learning paradigm, so the terminology and development of CVIs\nprincipally target clustering algorithms.\nBecause the clustering problem statement means that one does not have true labels to measure\nhow well or poorly these algorithms perform, the most that can be done is to create a metric of\nthe validity of the solution. This translates to how much an algorithm over- or under-partitions\nthe data (i.e., how eager or reticent it is to create new categories) and quantifies how the\nalgorithm structures its solution in its compactness (i.e., the density of the prescribed cluster\nregions) and its connectedness (i.e., how much disparate points in a cluster can be said to still\nbelong to the same category).\nIn general, CVIs take a set of samples and the labels prescribed to them by a clustering\nalgorithm, and they return a criterion value that is generally a positive real number. This\ncriterion value often does not have an upper bound, varies greatly in behavior between CVIs,\nand changes as new samples are labeled and the CVI is reprocessed. In fact, it is often the\ntrendlines of these values that provide the most information about the clustering process rather\nthan the values themselves.\nCVIs are originally derived to work on batches of samples and labels. However, there exist",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6666,
+   "char_end": 9010,
+   "text": "incremental variants that are proven to be mathematically equivalent to their batch counterparts\n(Brito Da Silva et al., 2020). These incremental CVIs (ICVIs) mitigate the computational\noverhead of computing these metrics online, such as in a streaming clustering scenarios.\n\nAcknowledgements\nThis package is developed and maintained with sponsorship by the Applied Computational\nIntelligence Laboratory (ACIL) of the Missouri University of Science and Technology. This\nproject is supported by grants from the Army Research Labs Night Vision Electronic Sensors\nDirectorate (NVESD), the DARPA Lifelong Learning Machines (L2M) program under Contract\nNo. FA8650-18-C-7831, Teledyne Technologies, and the National Science Foundation. The\nmaterial, findings, and conclusions here do not necessarily reflect the views of these entities.\nThis research was also sponsored by the Army Research Laboratory and was accomplished under\nCooperative Agreement Number W911NF-22-2-0209. The views and conclusions contained\nin this document are those of the authors and should not be interpreted as representing the\nofficial policies, either expressed or implied, of the Army Research Laboratory or the U.S.\nGovernment. The U.S. Government is authorized to reproduce and distribute reprints for\nGovernment purposes notwithstanding any copyright notation herein.\n\nReferences\n\nArbelaitz, O., Gurrutxaga, I., Muguerza, J., Pérez, J. M., & Perona, I. (2013). An extensive\ncomparative study of cluster validity indices. Pattern Recognition, 46(1), 243-256. https:\n//doi.org/10.1016/j.patcog.2012.07.021\nBrito Da Silva, L. E., Melton, N. M., & Wunsch, D. C. (2020). Incremental cluster validity\nindices for online learning of hard partitions: Extensions and comparative study. IEEE\nAccess, 8(i), 22025-22047. https://doi.org/10.1109/ACCESS.2020.2969849\nJosé-Garcı́a, A. (2021). Cluster validity index toolbox. https://github.com/adanjoga/\ncvik-toolbox\nJosé-Garcı́a, A., & Gómez-Flores, W. (2021). A survey of cluster validity indices for automatic\ndata clustering using differential evolution. Proceedings of the Genetic and Evolutionary\nComputation Conference, 314-322. https://doi.org/10.1145/3449639.3459341\nSarda-Espinosa, A. (2022). Time series clustering along with optimizations for the dynamic\ntime warping distance. https://cran.r-project.org/package=dtwclust",
+   "margin_text": ""
+  }
+ ]
+}

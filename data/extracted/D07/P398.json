@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P398",
+ "doi": "10.21105/joss.04265",
+ "title": "MitoHEAR: an R package for the estimation and downstream statistical analysis of the mitochondrial DNA heteroplasmy calculated from single-cell datasets",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.04265.pdf",
+ "pdf_sha256": "20e599d280607667c12f71db1af110aa07348af0efccdc266cd93fd692c6e875",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 511,
+   "doc_offset": 511,
+   "heading_end": 518,
+   "bbox": [
+    166.9,
+    315.1,
+    228.2,
+    329.4
+   ],
+   "section_end": 1999
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1999,
+   "doc_offset": 1999,
+   "heading_end": 2016,
+   "bbox": [
+    166.9,
+    562.5,
+    289.7,
+    576.8
+   ],
+   "section_end": 3341
+  },
+  {
+   "heading": "Key functions",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 195,
+   "doc_offset": 3341,
+   "heading_end": 3354,
+   "bbox": [
+    166.9,
+    144.0,
+    257.0,
+    158.3
+   ],
+   "section_end": 5746
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 939,
+   "doc_offset": 5746,
+   "heading_end": 5756,
+   "bbox": [
+    166.9,
+    594.3,
+    237.6,
+    608.6
+   ],
+   "section_end": 8531
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3144,
+   "text": "MitoHEAR: an R package for the estimation and\ndownstream statistical analysis of the mitochondrial DNA\nheteroplasmy calculated from single-cell datasets\nGabriele Lubatti∗1,2,3, Elmir Mahammadov†1,2,3, and Antonio\nScialdone1,2,3¶\n\n1 Institute of Epigenetics and Stem Cells, Helmholtz Zentrum München, Munich, Germany 2 Institute\nof Functional Epigenetics, Helmholtz Zentrum München, Neuherberg, Germany 3 Institute of\nComputational Biology, Helmholtz Zentrum München, Neuherberg, Germany ¶ Corresponding author\n\nSummary\nEukaryotic cells rely on mitochondria: organelles that are equipped with their own DNA\n(mtDNA) to produce the energy they need. Each cell includes multiple mtDNA copies that\nare not perfectly identical but have differences in their sequence; such sequence variability is\ncalled heteroplasmy. mtDNA heteroplasmy has been associated with diseases (Nissanka &\nMoraes, 2020), which can affect cellular fitness and have an impact on cellular competition\n(Lima et al., 2021). Several single-cell sequencing protocols provide the data to estimate\nmtDNA heteroplasmy, including single-cell DNA-seq, RNA-seq, and ATAC-seq, in addition\nto dedicated protocols like MAESTER (Miller et al., 2022). Here, we provide MitoHEAR\n(Mitochondrial HEteroplasmy AnalyzeR), a user-friendly software package written in R that\nallows this estimation as well as downstream statistical analysis of the mtDNA heteroplasmy\ncalculated from single-cell datasets. MitoHEAR takes as input BAM files, computes the\nfrequency of each allele and, starting from these, estimates the mtDNA heteroplasmy at each\ncovered position for each cell.\nThe analysis parameters (e.g., the filtering of the mtDNA positions based on read quality\nand coverage) are easily tuneable. Moreover, statistical tests are available to explore the\ndependency of the mtDNA heteroplasmy on continuous or discrete cell covariates (e.g., culture\nconditions, differentiation states, etc.), as extensively shown in the included detailed tutorials.\n\nStatement of need\nAlthough mtDNA heteroplasmy has important consequences on human health (Stewart &\nChinnery, 2015) and embryonic development (Floros et al., 2019), there are still many open\nquestions on how heteroplasmy affects cells’ ability to function and how cells keep it under\ncontrol. With the increasing availability of single-cell data, many questions can begin to be\nanswered. Still, it is essential to have efficient and streamlined computational tools that enable\nresearchers to estimate and analyse mtDNA heteroplasmy. Existing packages (Calabrese et al.,\n2014; Huang & Huang, 2021; Prashant et al., 2021) focus only on the first step of quantifying\nheteroplasmy from BAM files, and do not provide any specific tools for further statistical\nanalyses or plotting. MitoHEAR covers all steps of the analysis in a unique user-friendly\npackage, with highly customisable functions. Starting from BAM files, MitoHEAR estimates\nheteroplasmy and offers several options for downstream analyses. For example, statistical tests\nare provided to investigate the relationship of the mtDNA heteroplasmy with continuous or\n\n∗first author\n†co-author",
+   "margin_text": "DOI: 10.21105/joss.04265\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Charlotte Soneson\nReviewers:\n• @BatoolMM\n• @juanvillada\n\nSubmitted: 21 February 2022\nPublished: 01 June 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3146,
+   "char_end": 4805,
+   "text": "discrete cell covariates. Moreover, it includes plotting functions to visualise heteroplasmy and\nallele frequencies and to perform hierarchical clustering of cells based on heteroplasmy values.\n\nKey functions\nThe two main functions of MitoHEAR are:\n1. get_raw_counts_allele: A parallelised function that relies on Rsamtools and generates\nthe raw counts matrix starting from BAM files, with cells as rows and bases with the\nfour possible alleles as columns.\n2. get_heteroplasmy: Starting from the output of get_raw_counts_allele, this function\ncomputes the matrix with heteroplasmy values (defined as 1 minus the frequency of the\nmost common allele) and the matrix with allele frequency values, for all the cells and\nbases that pass a filtering procedure.\nAmong the downstream analyses implemented in the package are:\n• Several statistical tests (e.g., Wilcoxon rank-sum test) for the identification of the mtDNA\npositions with the most different levels of heteroplasmy between discrete groups of cells\nor along a trajectory of cells (i.e., cells sorted according to a diffusion pseudo-time)\n(Figure 1 and Figure 2).\n• Plotting functions for the visualisation of heteroplasmy and the corresponding allele\nfrequency values among cells.\n• Unsupervised hierarchical clustering of cells based on a distance matrix defined from the\nangular distance of allele frequencies that could be relevant for lineage tracing analysis\n(Ludwig et al., 2019) (Figure 3).\n\nFigure 1: Example of an output plot generated by MitoHEAR showing heteroplasmy values at a given\n\nposition estimated from single cells in three clusters indicated on the x-axis. Data from Lima et al.\n(2021).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4807,
+   "char_end": 6517,
+   "text": "Figure 2: Example of an output figure generated by MitoHEAR where the heteroplasmy is plotted\nas a function of the pseudo-time coordinate of each cell. Cells are classified into three clusters. The\nheteroplasmy shows a statistically significant change along the pseudo-time, as indicated by the\nadjusted p-value reported at the top, which is computed by a generalised additive model fit. Data\nfrom Lima et al. (2021).\n\nFigure 3: Unsupervised hierarchical clustering of cells based on a distance matrix defined from the\nangular distance of allele frequencies. The data shown is bulk RNA-seq mouse data from two mtDNA\ncell lines labelled Loser and Winner. Data from Lima et al. (2021).\n\nThe package has been used in a recently published paper (Lima et al., 2021), where we\nrevealed that cells with higher levels of heteroplasmy are eliminated by cell competition in\nmouse embryos and are characterised by specific gene expression patterns.\n\nReferences\nCalabrese, C., Simone, D., Diroma, M. A., Santorsola, M., Guttà, C., Gasparre, G., Picardi,\nE., Pesole, G., & Attimonelli, M. (2014). MToolBox: a highly automated pipeline for\nheteroplasmy annotation and prioritization analysis of human mitochondrial variants in\nhigh-throughput sequencing. Bioinformatics, 30(21), 3115-3117. https://doi.org/10.1093/\nbioinformatics/btu483\nFloros, V., Pyle, A., Dietmann, S., Wei, W., Tang, W., Irie, N., Payne, B., Capalbo, A.,\nNoli, L., Coxhead, J., Hudson, G., Crosier, M., Strahl, H., Khalaf, Y., Saitou, M., Ilic,\nD., Surani, M., & Chinnery, P. (2019). Segregation of mitochondrial DNA heteroplasmy\nthrough a developmental genetic bottleneck in human embryos. Nature Cell Biology.\nhttps://doi.org/10.1038/s41556-017-0017-8",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6519,
+   "char_end": 8531,
+   "text": "Huang, X., & Huang, Y. (2021). Cellsnp-lite: an efficient tool for genotyping single cells.\nBioinformatics. https://doi.org/10.1093/bioinformatics/btab358\nLima, A., Lubatti, G., Burgstaller, J., Hu, D., Green, A., Gregorio, A. D., Zawadzki, T.,\nPernaute, B., Mahammadov, E., Dore, M., Sanchez, J. M., Bowling, S., Sancho, M.,\nKarimi, M., Carling, D., Jones, N., Srinivas, S., Scialdone, A., & Rodriguez, T. A.\n(2021). Cell competition acts as a purifying selection to eliminate cells with mitochondrial\ndefects during early mouse development. Nature Metabolism. https://doi.org/10.1038/\ns42255-021-00422-7\nLudwig, L. S., Lareau, C. A., Ulirsch, J. C., Christian, E., Muus, C., Li, L. H., Pelka, K., Ge,\nW., Oren, Y., Brack, A., Law, T., Rodman, C., Chen, J. H., Boland, G. M., Hacohen,\nN., Rozenblatt-Rosen, O., Aryee, M. J., Buenrostro, J. D., Regev, A., & Sankaran, V. G.\n(2019). Lineage tracing in humans enabled by mitochondrial mutations and single-cell\ngenomics. Cell, 176(6), 1325-1339.e22. https://doi.org/10.1016/j.cell.2019.01.022\nMiller, T. E., Lareau, C. A., Verga, J. A., Ssozi, D., Ludwig, L. S., Farran, C. E., Griffin, G.\nK., Lane, A. A., Bernstein, B. E., Sankaran, V. G., & van Galen, P. (2022). Mitochondrial\nvariant enrichment from high-throughput single-cell RNA-seq resolves clonal populations.\nNature Biotechnology. https://doi.org/10.1038/s41587-022-01210-8\nNissanka, N., & Moraes, C. T. (2020). Mitochondrial DNA heteroplasmy in disease and\ntargeted nuclease-based therapeutic approaches. EMBO Reports, 21(3), e49612. https:\n//doi.org/10.15252/embr.201949612\nPrashant, N., Alomran, N., Chen, Y., Liu, H., Bousounis, P., Movassagh, M., Edwards, N.,\n& Horvath, A. (2021). SCReadCounts: Estimation of cell-level SNVs expression from\nscRNA-seq data. BMC Genomics. https://doi.org/10.1186/s12864-021-07974-8\nStewart, J., & Chinnery, P. (2015). The dynamics of mitochondrial DNA heteroplasmy:\nImplications for human health and disease. Nature Reviews Genetics. https://doi.org/10.\n1038/nrg3966",
+   "margin_text": ""
+  }
+ ]
+}

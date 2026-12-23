@@ -1,0 +1,102 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P275",
+ "doi": "10.21105/joss.03900",
+ "title": "cffr: Generate Citation File Format Metadata for R Packages",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.03900.pdf",
+ "pdf_sha256": "2839aa1419cbf8a561f37f39e5e7c57ca20e4e09713eed734715ae8ef960b5ce",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 107,
+   "doc_offset": 107,
+   "heading_end": 114,
+   "bbox": [
+    166.9,
+    258.8,
+    228.2,
+    273.1
+   ],
+   "section_end": 1089
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1089,
+   "doc_offset": 1089,
+   "heading_end": 1106,
+   "bbox": [
+    166.9,
+    482.9,
+    289.7,
+    497.2
+   ],
+   "section_end": 2594
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 335,
+   "doc_offset": 2594,
+   "heading_end": 2610,
+   "bbox": [
+    166.9,
+    172.4,
+    291.7,
+    186.8
+   ],
+   "section_end": 3106
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 847,
+   "doc_offset": 3106,
+   "heading_end": 3116,
+   "bbox": [
+    166.9,
+    318.4,
+    237.6,
+    332.8
+   ],
+   "section_end": 4310
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 159.0,
+   "char_start": 0,
+   "char_end": 2257,
+   "text": "cffr: Generate Citation File Format Metadata for R\nPackages\n\nDiego Hernangómez1\n\n1 Independent Researcher\n\nSummary\n\nThe Citation File Format project (Druskat et al., 2021) defines a standardized format for\nproviding software or datasets citation metadata in plaintext files that are easy to read by\nboth humans and machines.\nThis metadata format is being adopted by GitHub as the primary format for its built-in citation\nsupport (GitHub, 2021). Other leading archives for scientific software, including Zenodo and\nZotero (Druskat, 2021), have included as well support for CITATION.cff files in their GitHub\nintegration.\nThe cffr package provides utilities to generate and validate these CITATION.cff files automatically for R (R Core Team, 2021) packages by parsing the DESCRIPTION file and the native\nR citation file. The package also includes utilities and examples for parsing components as\npersons and additional citations, as well as several vignettes which illustrate both the basic\nusage of the package as well as some more technical details about the metadata extraction\nprocess.\n\nStatement of need\n\nCitation of research software on research project is often omitted (Salmon et al., 2021) .\nAmong many reasons why software is not cited, one is the lack of a clear citation information\nfrom package developers.\nSome of the main reasons for citing software used on research are:\n\n1. Reproducibility: Software and their versions are important information to include in\nany research project. It helps peers to understand and reproduce effectively the results\nof any work. Including versions is also crucial as a way of recording the context of your\nmanuscript when software changes.\n2. Developer Credit: On the context of Free and Open Source Software (FOSS), many\nof the software developers themselves are also researches. Receive credit for software\ndevelopment shouldn’t be different from the credit received on other formats, as books\nor articles.\n\nCITATION.cff files provides a clear citation rules for software. The format is easily readable\nby humans and also can be parsed by appropriate software. The adoption of GitHub of this\nformat sends a strong message that research software is something worthy of citation, and\ntherefore deserves credit.",
+   "margin_text": "DOI: 10.21105/joss.03900\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @arfon\n\nSubmitted: 08 November 2021\nPublished: 09 November 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2259,
+   "char_end": 4310,
+   "text": "The cffr package allow R software developers to create CITATION.cff files from the metadata\nalready included on the package. Additionally, the package also include validation tools via\nthe jsonvalidate package (FitzJohn et al., 2021), that allow developers to assess the validity\nof the file created using the latest CFF schema.json.\n\nAcknowledgements\n\nI would like to thank Carl Boettiger, Maëlle Salmon and the rest of contributors of the\ncodemetar package (Boettiger & Salmon, 2021). This package was the primary inspiration\nfor developing cffr and shares a common goal of increasing awareness on the efforts of software\ndevelopers.\nI would like also to thank João Martins and Scott Chamberlain for thorough reviews, that\nhelps improving the package and the documentation as well as Emily Riederer for handling\nthe review process on rOpenSci.\n\nReferences\n\nBoettiger, C., & Salmon, M. (2021). codemetar: Generate ’CodeMeta’ metadata for R\npackages. https://doi.org/10.5281/zenodo.4748266\nDruskat, S. (2021). Making software citation easi(er) - The Citation File Format and its\nintegrations. https://doi.org/10.5281/zenodo.5529914\nDruskat, S., Spaaks, J. H., Chue Hong, N., Haines, R., Baker, J., Bliven, S., Willighagen,\nE., Pérez-Suárez, D., & Konovalov, A. (2021). Citation File Format. https://doi.org/10.\n5281/zenodo.5171937\nFitzJohn, R., Ashton, R., Hill, A., Schep, A., Lyttle, I., Woo, K., library), M. B. (Author.\nof bundled imjv, & library), E. P. (Author. of bundled A. (2021). jsonvalidate: Validate\n’JSON’ schema. https://CRAN.R-project.org/package=jsonvalidate\nGitHub. (2021). About CITATION files. In GitHub Docs. https://docs.github.com/en/\nrepositories/managing-your-repositorys-settings-and-features/customizing-your-repository/\nabout-citation-files\nR Core Team. (2021). R: A language and environment for statistical computing. R Foundation\nfor Statistical Computing. https://www.R-project.org/\nSalmon, M., Chamberlain, S., & Ram, K. (2021). Make Your R Package Easier to Cite.\nhttps://ropensci.org/blog/2021/02/16/package-citation/",
+   "margin_text": ""
+  }
+ ]
+}

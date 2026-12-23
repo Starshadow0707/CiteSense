@@ -1,0 +1,215 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P109",
+ "doi": "10.21105/joss.06500",
+ "title": "quadkeyr: Tools for converting QuadKey-identified datasets (Microsoft’s Bing Maps Tile System) into raster images and analyzing Meta (Facebook) Mobility Data",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.06500.pdf",
+ "pdf_sha256": "c47514cfebaa0333c80a7b79db9bfb309f18b69069c273373d9372cfcebb06a6",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 328,
+   "doc_offset": 328,
+   "heading_end": 335,
+   "bbox": [
+    166.9,
+    312.4,
+    223.2,
+    326.3
+   ],
+   "section_end": 2049
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 517,
+   "doc_offset": 2049,
+   "heading_end": 2066,
+   "bbox": [
+    166.9,
+    660.8,
+    279.9,
+    674.7
+   ],
+   "section_end": 2068
+  },
+  {
+   "heading": "What are QuadKeys in Tile Maps?",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 536,
+   "doc_offset": 2068,
+   "heading_end": 2099,
+   "bbox": [
+    166.9,
+    688.5,
+    345.2,
+    700.0
+   ],
+   "section_end": 2689
+  },
+  {
+   "heading": "QuadKeys, tiles, pixels and geographic coordinates",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 264,
+   "doc_offset": 2689,
+   "heading_end": 2739,
+   "bbox": [
+    166.9,
+    379.8,
+    422.6,
+    391.4
+   ],
+   "section_end": 3952
+  },
+  {
+   "heading": "Converting QuadKeys to and from tiles, pixels, and geographic coordinates",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 417,
+   "doc_offset": 3952,
+   "heading_end": 4025,
+   "bbox": [
+    166.9,
+    375.1,
+    545.8,
+    386.6
+   ],
+   "section_end": 5121
+  },
+  {
+   "heading": "Raster Images",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 1586,
+   "doc_offset": 5121,
+   "heading_end": 5134,
+   "bbox": [
+    166.9,
+    576.6,
+    238.8,
+    588.2
+   ],
+   "section_end": 5729
+  },
+  {
+   "heading": "Meta (Facebook) Mobility Data and Data for Good",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 2194,
+   "doc_offset": 5729,
+   "heading_end": 5776,
+   "bbox": [
+    166.9,
+    694.4,
+    431.4,
+    706.0
+   ],
+   "section_end": 6262
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 113,
+   "doc_offset": 6262,
+   "heading_end": 6278,
+   "bbox": [
+    166.9,
+    144.3,
+    281.3,
+    158.2
+   ],
+   "section_end": 6893
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 744,
+   "doc_offset": 6893,
+   "heading_end": 6903,
+   "bbox": [
+    166.9,
+    278.4,
+    231.8,
+    292.3
+   ],
+   "section_end": 8614
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 1530,
+   "text": "quadkeyr: Tools for converting QuadKey-identified\ndatasets (Microsoft’s Bing Maps Tile System) into\nraster images and analyzing Meta (Facebook) Mobility\nData\nFlorencia D’Andrea 1¶ and Pilar Fernandez 2¶\n\n1 Independent Researcher 2 Paul G. Allen School for Global Health, Washington State University, USA\n¶ Corresponding author\n\nSummary\nThe quadkeyr R package presents a comprehensive toolkit for generating raster images from\nQuadkey-Identified data within Microsoft’s Bing Maps Tile System (Schwartz, 2022). Designed\nto integrate Quadkey-Identified data into R workflows, this package facilitates the creation of\nQuadKey grids and raster images and introduces specialized functions for the processing of\nMeta (also known as Facebook) Mobility data (Data for Good at Meta Website, 2024).\nThe goal of quadkeyr is to:\n1. Convert a QuadKey to a Simple Features data.frame (and more): quadkeyr provides\nfunctions to convert QuadKeys to an sf POINT data.frame or sf POLYGON data.frame\n(Pebesma, 2018) (Figure 1). Additionally, it offers all the R functions described in the\nofficial documentation (Schwartz, 2022) for converting QuadKeys to and from tiles,\npixels, and geographic coordinates.\n\nFigure 1: Convert a QuadKey to a Simple Features data.frame.\n\n2. Generate Raster Images from Quadkey-Identified Data: Complete a grid of QuadKeys\nwithin a specified area and zoom level, and create a stars raster (Pebesma & Bivand,\n2023). You can also directly convert QuadKeys in a data.frame column into an sf\nPOLYGON data.frame (Figure 2).",
+   "margin_text": "DOI: 10.21105/joss.06500\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Øystein Sørensen\nReviewers:\n• @osorensen\n\nSubmitted: 16 March 2024\nPublished: 25 March 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 1532,
+   "char_end": 2423,
+   "text": "Figure 2: Generate an sf POLYGON data.frame or a stars object from Quadkey-Identified datasets\n\n3. Convert Meta (Facebook) Mobility QuadKey-Identified Datasets into Raster Files:\nConvert Meta (Facebook) mobility data .csv files into .tif files by day and hour\nreported (Figure 3).\n\nFigure 3: Convert Meta (Facebook) Mobility QuadKey-Identified Datasets into Raster Files.\n\n4. Offer an App for visualizing QuadKeys on a map: Introduce a QuadKey visualization\napplication enabling users to validate function outcomes.\n\nStatement of need\n\nWhat are QuadKeys in Tile Maps?\nTile maps divide the Earth’s surface into a grid of tiles, with each tile corresponding to a\nspecific geographic area at various zoom levels.\nQuadKeys represent a location on a map by encoding its hierarchical spatial position as a\nsequence of characters (Figure 4). They provide an efficient method to address and retrieve",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2425,
+   "char_end": 3533,
+   "text": "specific map tiles, facilitating rapid display within mapping applications.\n\nFigure 4: The QuadKey of any tile starts with the QuadKey of its parent tile (the containing tile at the\nprevious level). Image extracted from Microsoft’s Bing Maps Tile System webpage.\n\nQuadKeys, tiles, pixels and geographic coordinates\nTile maps are composed of pixels that are grouped into tiles. Later, the tiles are converted\nto QuadKeys to optimize map performance, among other benefits described in detail in the\nofficial documentation (Schwartz, 2022).\n\nFigure 5: Pixels (0, 0) and (2047, 2047) for a map with zoom level 3. Image extracted from Microsoft’s\nBing Maps Tile System webpage.\n\nPixels and tiles are expressed as two-dimensional coordinates, (pixelX, pixelY) and (tileX,\ntileY), but QuadKeys are one-dimensional numeric strings. This is important to understand\nhow the conversion works.\nEach geographic pair of coordinates (latitude/longitude) will belong to a specific pixel referenced\nby coordinates (pixelX, pixelY) for each zoom level. In Figure 5, you can see pixels (0, 0)\nand (2047, 2047) for zoom level 3.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3535,
+   "char_end": 6147,
+   "text": "Figure 6: Tile coordinates. Image extracted from Microsoft’s Bing Maps Tile System webpage.\n\nFor instance, a pixel for zoom level 3 represented by the coordinates pixelX = 255 and pixelY\n= 12 is part of the tile with coordinates tileX = 0 and tileY = 0. The pixel with coordinates\n(0,0) belongs to tile (0,0), and the pixel (2047, 2047) is part of tile (7,7). You can verify this\nby comparing Figure 5 and Figure 6.\n\nConverting QuadKeys to and from tiles, pixels, and geographic coordinates\nThe conversion from QuadKey to geographic coordinates involves a series of smaller transformations that relate to the structure of Tile Maps. All of these intermediary functions, as well\nas those facilitating the reverse conversion, are available for use within the quadkeyr package.\nThere are different tools in Python, R and other programming languages that help to convert\nQuadkeys to tiles, pixel or geographic coordinates as well. The package slippymath (McBain\n& Sumner, 2019) is the sole package in the R ecosystem dedicated to analyzing tile maps.\nDespite some similarities between quadkeyr and slippymath, the packages were developed\nwith different objectives.\nThe goal of quadkeyr is to provide a new tool to facilitate the analysis of Meta (Facebook)\nMobility Data, so it has specific functions tailored for this purpose and is based solely on\nMicrosoft’s Bing Tile Maps documentation. On the other hand, slippymath is a mature and\nsmaller package featuring general functions for processing tile maps. It was designed to be\neasily incorporated as a dependency of higher-level tools.\n\nRaster Images\nRecent changes in the geospatial R ecosystem such as the retirement of rgdal (Bivand et\nal., 2023), rgeos (Bivand & Rundel, 2022) and maptools (Bivand & Lewin-Koh, 2022),\naffected packages that relied on them, as sp (Bivand et al., 2013) and raster (Hijmans, 2023),\nwhich have recently ceased being updated (Bivand et al., 2024; Pebesma & Bivand, 2022).\nThe quadkeyr package addresses this issue by adopting the more modern R stars package\n(Pebesma & Bivand, 2023), which converts the sf POLYGON data.frame provided as input to\na stars object. This object can then be saved as a raster image.\n\nMeta (Facebook) Mobility Data and Data for Good\nMeta (formerly Facebook) provides datasets in their program Data for good that are QuadKey-\nIdentified, such as the citizen mobility dataset (Data for Good at Meta Website, 2024). To\nfacilitate the processing of these data, quadkeyr offers specific functions designed to analyze\nthe .csv files by date and hour provided and generate .tif raster images using no more than",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6149,
+   "char_end": 8614,
+   "text": "three functions. So far, we are not aware of any other open-source package that provides these\nfunctionalities.\n\nAcknowledgements\nThis project was made possible by the MIDAS-NIH COVID-19 urgent grant program and\nby the cooperative agreement CDC-RFA-FT-23-0069 from the CDC’s Center for Forecasting\nand Outbreak Analytics. Its contents are solely the responsibility of the authors and do not\nnecessarily represent the official views of the Centers for Disease Control and Prevention.\nWe want to acknowledge the ROpenSci community, especially Emily Riederer, Maria Paula\nCaldas, Vincent van Hees, and Miles McBain, for their valuable comments and support during\nthe review process, and also Øystein Sørensen for proofreading of this manuscript.\n\nReferences\n\nBivand, R., Keitt, T., & Rowlingson, B. (2023). Rgdal: Bindings for the ’geospatial’ data\nabstraction library. https://CRAN.R-project.org/package=rgdal\nBivand, R., & Lewin-Koh, N. (2022). Maptools: Tools for handling spatial objects. https:\n//CRAN.R-project.org/package=maptools\nBivand, R., Pebesma, E., & Gomez-Rubio, V. (2013). Applied spatial data analysis with R,\nsecond edition. Springer, NY. https://asdar-book.org/\nBivand, R., Pebesma, E., Nowosad, J., & Hernandez, J. A. (2024). Preparing CRAN for\nthe retirement of rgdal, rgeos and maptools. In GitHub repository. https://github.com/\nr-spatial/evolution; GitHub.\nBivand, R., & Rundel, C. (2022). Rgeos: Interface to geometry engine - open source (’GEOS’).\nhttps://CRAN.R-project.org/package=rgeos\nData for good at meta website. (2024). https://dataforgood.facebook.com/.\nHijmans, R. J. (2023). Raster: Geographic data analysis and modeling. https://CRAN.\nR-project.org/package=raster\nMcBain, M., & Sumner, M. (2019). Slippymath: Slippy map tile tools. https://CRAN.\nR-project.org/package=slippymath\nPebesma, E. (2018). Simple Features for R: Standardized Support for Spatial Vector Data.\nThe R Journal, 10(1), 439-446. https://doi.org/10.32614/RJ-2018-009\nPebesma, E., & Bivand, R. (2022). R-spatial evolution: Retirement of rgdal, rgeos\nand maptools. In r-spatial.org. https://r-spatial.org/r/2022/04/12/evolution.html#\npackages-depending-on-sp-and-raster\nPebesma, E., & Bivand, R. (2023). Spatial Data Science: With applications in R. Chapman;\nHall/CRC. https://doi.org/10.1201/9780429459016\nSchwartz, J. (2022). Bing maps tile system - Bing maps. Microsoft learn website. https:\n//learn.microsoft.com/en-us/bingmaps/articles/bing-maps-tile-system.",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,253 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P269",
+ "doi": "10.21105/joss.02927",
+ "title": "bcdata: An R package for searching retrieving data from the B.C. Data Catalogue",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.02927.pdf",
+ "pdf_sha256": "7bab1af62215699d06a73134d19dfb55fa39933d5de44e5aca83299abb001cc3",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 7,
+ "sections": [
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 353,
+   "doc_offset": 353,
+   "heading_end": 370,
+   "bbox": [
+    166.9,
+    280.7,
+    293.0,
+    295.1
+   ],
+   "section_end": 1051
+  },
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1051,
+   "doc_offset": 1051,
+   "heading_end": 1063,
+   "bbox": [
+    166.9,
+    432.5,
+    247.7,
+    446.8
+   ],
+   "section_end": 2362
+  },
+  {
+   "heading": "Related Work",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2362,
+   "doc_offset": 2362,
+   "heading_end": 2374,
+   "bbox": [
+    166.9,
+    668.1,
+    256.8,
+    682.4
+   ],
+   "section_end": 3168
+  },
+  {
+   "heading": "Usage",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 343,
+   "doc_offset": 3168,
+   "heading_end": 3173,
+   "bbox": [
+    166.9,
+    172.2,
+    206.6,
+    186.5
+   ],
+   "section_end": 3716
+  },
+  {
+   "heading": "Search Records & Read Metadata",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 891,
+   "doc_offset": 3716,
+   "heading_end": 3746,
+   "bbox": [
+    166.9,
+    359.9,
+    353.9,
+    371.8
+   ],
+   "section_end": 5182
+  },
+  {
+   "heading": "Get Data",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 176,
+   "doc_offset": 5182,
+   "heading_end": 5190,
+   "bbox": [
+    166.9,
+    169.3,
+    217.8,
+    181.2
+   ],
+   "section_end": 7846
+  },
+  {
+   "heading": "Query & Read Geospatial Data",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 7846,
+   "heading_end": 7874,
+   "bbox": [
+    166.9,
+    99.5,
+    338.2,
+    111.5
+   ],
+   "section_end": 11548
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 7,
+   "page_offset": 0,
+   "doc_offset": 11548,
+   "heading_end": 11558,
+   "bbox": [
+    166.9,
+    100.2,
+    237.3,
+    114.5
+   ],
+   "section_end": 11929
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 7,
+   "page_offset": 381,
+   "doc_offset": 11929,
+   "heading_end": 11945,
+   "bbox": [
+    166.9,
+    204.3,
+    291.7,
+    218.6
+   ],
+   "section_end": 12115
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 7,
+   "page_offset": 567,
+   "doc_offset": 12115,
+   "heading_end": 12125,
+   "bbox": [
+    166.9,
+    284.4,
+    237.6,
+    298.8
+   ],
+   "section_end": 13484
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 159.0,
+   "char_start": 0,
+   "char_end": 2823,
+   "text": "bcdata: An R package for searching & retrieving data\nfrom the B.C. Data Catalogue\n\nAndrew C. Teucher1, Sam J. Albers2, and Stephanie L. Hazlitt2\n\n1 State of Environment Reporting, Ministry of Environment and Climate Change Strategy, Province\nof British Columbia 2 Data Science Partnerships, Ministry of Citizens’ Services, Province of British\nColumbia\n\nStatement of Need\n\nbcdata is an R package that connects publicly available metadata and data sets in the British\nColumbia (B.C.) Data Catalogue (DataBC Program (2020)) to the diverse array of mapping,\nmodeling and data processing capabilities of the R ecosystem. bcdata enables the efficient retrieval of British Columbia’s geospatial data, and supports repeatable and reproducible analysis\nof hundreds of open-licensed British Columbia public sector data sets. By enabling programmatic access to the B.C. Data Catalogue using familiar R dplyr syntax (Wickham et al.\n(2020)), bcdata helps both novice and experienced R users find and use British Columbia\ngovernment public and open data holdings.\n\nIntroduction\n\nThe British Columbia government hosts over 2000 tabular and geospatial data sets in the B.C.\nData Catalogue. Most provincial geospatial data is available through the B.C. Data Catalogue\nunder an open licence, via a Web Feature Service. A Web Feature Service is a powerful and\nflexible service for distributing geographic features over the web, supporting both geospatial\nand non-spatial querying. The bcdata package for the R programming language (R Core\nTeam (2017)) wraps two distinct but complimentary web application programming interfaces\n- one for the B.C. Data Catalogue and one for the Web Feature Service. This allows R\nusers to search, download and import metadata and data from the B.C. Data Catalogue, as\nwell as efficiently query and directly read geospatial data from the Web Feature Service into\ntheir R session. The bcdata package implements a novel application of dbplyr (Wickham\n& Ruiz (2020)) using a Web Feature Service backend-rather than a database backendwhere a locally constructed query is processed by a remote server. This allows for fast and\nefficient geospatial data retrieval while using dplyr syntax. Through this functionality the\nbcdata package connects British Columbia government public data holdings in the B.C. Data\nCatalogue with the vast capabilities of R.\n\nRelated Work\n\nOpen data and geospatial data science are currently popular topics in the R community.\nPackages related to bcdata include ckanr (Chamberlain et al. (2021)) for interacting with\nCKAN instances, and ows4R (Blondel (2020)) which provides a low-level R6 interface to Open\nGeospatial Consortium Web Services. bcdata seamlessly unifies these operations for B.C.\npublic data holdings, and provides a user-friendly interface using a functional programming",
+   "margin_text": "DOI: 10.21105/joss.02927\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @tweed1e\n• @MilesMcBain\n\nSubmitted: 27 November 2020\nPublished: 08 May 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2825,
+   "char_end": 5004,
+   "text": "style that is familiar to users of the popular tidyverse tools (Wickham et al. (2019)).\nThere are many packages available for other jurisdictional data portals (e.g., opendatatoronto,\nopendataes) however as far as the authors are aware, no other packages provide the dplyr\nlike syntax to large geospatial data sets via a Web Feature Service.\n\nUsage\n\nbcdata connects to the B.C. Data Catalogue and the Web Feature Service through a few key\nfunctions:\n\n• bcdc_browse() - Open the catalogue in the default browser\n• bcdc_search() - Search records in the catalogue\n• bcdc_search_facets() - List catalogue facet search options\n• bcdc_get_record() - Print a catalogue record\n• bcdc_tidy_resources() - Get a data frame of resources for a catalogue record\n• bcdc_get_data() - Get catalogue data\n• bcdc_query_geodata() - Get & query catalogue geospatial data available through a\nWeb Feature Service\n\nSearch Records & Read Metadata\n\nbcdc_search() lets you search records in the B.C. Data Catalogue, returning the search\nresults in your R session. Let’s search the catalogue for records that contain the word “scholarships,” restricting our search results to only two:\n\nbcdc_search('scholarships', n = 2)\n\nList of B.C. Data Catalogue Records\n\nNumber of records: 2\nTitles:\n1: BC Schools - District & Provincial Scholarships (xlsx, txt)\nID: 651b60c2-6786-488b-aa96-c4897531a884\nName: bc-schools-district-provincial-scholarships\n2: BC Arts Council Annual Arts Awards Listing 2009 - 2010 (csv, xls)\nID: b95fa84f-2328-4adc-aebe-9a214f741fa7\nName: bc-arts-council-annual-arts-awards-listing-2009-2010\n\nAccess a single record by calling bcdc_get_record(ID)\nwith the ID from the desired record.\n\nThe user can retrieve the metadata for a single catalogue record by using the record name or\npermanent ID with bcdc_get_record(). A catalogue record can have one or multiple data\nfiles-or “resources.” The user can use the bcdc_tidy_resources() function to return a\ndata frame listing all of the data resources and corresponding resource IDs for a catalogue\nrecord.\n\nbcdc_tidy_resources(\"bc-schools-district-provincial-scholarships\")\n\n# A tibble: 2 x 8\nname id\nformat bcdata_available url\next\npackage_id",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5006,
+   "char_end": 6904,
+   "text": "<chr> <chr> <chr> <lgl>\n<chr> <chr> <chr>\n1 Awar~ 4e87~ xlsx\nTRUE\nhttp~ xlsx 651b60c2-~\n2 Awar~ 8a2c~ txt\nTRUE\nhttp~ txt\n651b60c2-~\n# ... with 1 more variable: location <chr>\n\nGet Data\n\nOnce the user has located the B.C. Data Catalogue record with the data they want, bcdat\na::bcdc_get_data() can be used to download and read the data from the record. While\nany of the record name, permanent ID or the result from bcdc_get_record() can be used\nto specify the data record, bcdata suggests supplying the more reliable permanent ID to the\nrecord argument to guard against future name changes in an English string.\nLet’s try to access data for scholarships in B.C. school record:\n\nscholars <- bcdc_get_data('bc-schools-district-provincial-scholarships')\n\nThe record you are trying to access appears to have more\nthan one resource.\n\nResources:\n1) AwardsScholarshipsHist.xlsx\nformat: xlsx\nurl:\nhttp://www.bced.gov.bc.ca/reporting/odefiles/AwardsScholarshipsHist.xlsx\nresource:\n4e872f59-0127-4c21-9f41-52d87af9cfab\ncode:\nbcdc_get_data(record = '651b60c2-6786-488b-aa96-c4897531a884',\nresource = '4e872f59-0127-4c21-9f41-52d87af9cfab')\n\n2) AwardsScholarshipsHist.txt\nformat: txt\nurl:\nhttp://www.bced.gov.bc.ca/reporting/odefiles/AwardsScholarshipsHist.txt\nresource:\n8a2cd8d3-003d-4b09-8b63-747365582370\ncode:\nbcdc_get_data(record = '651b60c2-6786-488b-aa96-c4897531a884',\nresource = '8a2cd8d3-003d-4b09-8b63-747365582370')\n\n--------\nPlease choose one option:\n\n1: AwardsScholarshipsHist.xlsx\n2: AwardsScholarshipsHist.txt\n\nSince there are multiple data resources in the record, the user will need to specify which data\nresource they want. bcdata gives the user the option to interactively choose a resource,\nhowever for scripts it is usually better to be explicit and specify the desired data resource\nusing the resource argument. We are interested, in this case, in the .xlsx file so we choose\noption 1 or:",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6906,
+   "char_end": 7844,
+   "text": "scholars <- bcdc_get_data(record = '651b60c2-6786-488b-aa96-c4897531a884',\nresource = '4e872f59-0127-4c21-9f41-52d87af9cfab')\nhead(scholars)\n\n# A tibble: 6 x 9\nSCHOOL_YEAR_ISSU~ `Sub Pop Code` `Num Prov Schola~ `Num Prov Schola~\n<chr>\n<chr>\n<chr>\n<chr>\n1 1996/1997\nALL STUDENTS\n3509\n20\n2 1996/1997\nFEMALE\n1921\n7\n3 1996/1997\nMALE\n1588\n13\n4 1997/1998\nALL STUDENTS\n3748\n20\n5 1997/1998\nFEMALE\n2094\n11\n6 1997/1998\nMALE\n1654\n9\n# ... with 5 more variables: Num District Scholarships <chr>,\n#\nData Level <chr>, Public Or Independent <chr>,\n#\nDistrict Number <chr>, District Name <chr>\n\nThe bcdc_get_data() function can be used to download geospatial data, including that\nwhich is available from the Web Feature Service. As a simple demonstration we can download\nthe locations of airports in British Columbia:\n\nbc_airports <- bcdc_get_data(record = 'bc-airports',\nresource = '4d0377d9-e8a1-429b-824f-0ce8f363512c')\n\nggplot(bc_airports) +\ngeom_sf()",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7846,
+   "char_end": 10592,
+   "text": "Query & Read Geospatial Data\n\nWhile bcdc_get_data() will retrieve geospatial data, sometimes the geospatial file is very\nlarge-and slow to download-or the user may only want some of the data. bcdc_query_g\neodata() allows the user to query catalogue geospatial data available from the Web Feature\nService using select and filter functions (just like in dplyr, Wickham et al. (2020)).\nThe bcdc::collect() function returns the bcdc_query_geodata() query results as an\nsf object (Pebesma (2018)) in the R session. The query is processed on the server, filtering\nthe data to only those records and fields the user has specified. Once the query is complete\nand the user requests the final result, only then is the filtered data downloaded and loaded\ninto R as an ‘sf’ object, substantially reducing the size of the data being downloaded. This\nfunctionality is implemented using a custom dbplyr backend-while other dbplyr backends\ninterface with various databases (e.g., SQLite, PostgreSQL), the bcdata backend interfaces\nwith the B.C. Data Catalogue Web Feature Service.\nTo demonstrate, we will query the Vancouver Island Marmot location polygons from the\npublicly-available Species and Ecosystems at Risk Occurrences geospatial data-the whole\nfile takes over 100 seconds to download and we only need the marmot polygons, so the\nrequest can be narrowed:\n\n## Get the metadata for the Species and Ecosystems at Risk Occurrences catalogue record\nsp_eco_record <- bcdc_get_record(\"0e035e55-f257-458f-9a96-80c01c69d389\")\n\n## Have a quick look at the geospatial columns to help with filter or select\nbcdc_describe_feature(sp_eco_record)\n\n# A tibble: 59 x 5\ncol_name\nsticky remote_col_type local_col_type column_comments\n<chr>\n<lgl> <chr>\n<chr>\n<chr>\n1 id\nFALSE xsd:string\ncharacter\n<NA>\n2 OCCR_AREA~ FALSE xsd:decimal\nnumeric\n\"Primary unique numeric ide~\n3 FEATURE_C~ TRUE\nxsd:string\ncharacter\n\"A standard numeric code to~\n4 SHAPE_ID\nFALSE xsd:decimal\nnumeric\n\"Shape ID is the unique ide~\n5 OCCR_ID\nFALSE xsd:decimal\nnumeric\n\"Occurrence ID is the Eleme~\n6 SCI_NAME_F TRUE\nxsd:string\ncharacter\n\"Scientific Name Formatted ~\n7 SCI_NAME\nFALSE xsd:string\ncharacter\n\"Scientific Name in the sci~\n8 ENG_NAME_F TRUE\nxsd:string\ncharacter\n\"English Name formatted is ~\n9 ENG_NAME\nTRUE\nxsd:string\ncharacter\n\"English Name is the Common~\n10 EL_TYPE\nFALSE xsd:string\ncharacter\n\"Element Type identifies th~\n# ... with 49 more rows\n\n## Naively download the whole data object, then filter it for the\n## occurrences of Vancouver Island Marmot (Marmota vancouverensis)\nsystem.time(\nall_sp_eco <- bcdc_get_data(sp_eco_record, resource = \"f851316c-f065-47b1-a982-bcbc347164e8\")\n)\n\nuser system elapsed\n66.75 4.67 161.59\n\nformat(object.size(all_sp_eco), units = \"Mb\")\n\n[1] \"107.8 Mb\"",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10594,
+   "char_end": 11546,
+   "text": "marmots <- filter(all_sp_eco, SCI_NAME == \"Marmota vancouverensis\") %>%\narrange(OCCR_ID)\n\n## Get only the occurrences of Vancouver Island Marmot (Marmota vancouverensis),\n## using filter() before collect() to perform the filtering on the server.\nsystem.time({\nmarmots2 <- bcdc_query_geodata(sp_eco_record) %>%\nfilter(SCI_NAME == \"Marmota vancouverensis\") %>%\ncollect() %>%\narrange(OCCR_ID)\n})\n\nuser system elapsed\n0.22 0.06\n0.89\n\nformat(object.size(marmots2), units = \"Mb\")\n\n[1] \"0.1 Mb\"\n\n# Check the two final objects are the same\nall.equal(st_geometry(marmots), st_geometry(marmots2))\n\n[1] TRUE\n\n## Plot the Marmot occurrences with ggplot()\nggplot(marmots2) +\ngeom_sf(aes(fill = RANK_DESC))\n\nThis demonstrates the efficiency of the filter-first then download approach: the size of the\nobject downloaded by using bcdc_query_geodata() with filter() is 1118 times smaller\nthan downloading the entire data set using bcdc_get_data() and filtering locally.",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11548,
+   "char_end": 13484,
+   "text": "Conclusion\n\nThe bcdata R package connects R users with British Columbia government’s vast collection\nof data holdings in the B.C. Data Catalogue through an efficient and familiar interface. This\nenables the use of cutting edge statistical and plotting capabilities in a modern data science\ncontext, and provides a pathway to generate important insights from open and public data.\n\nAcknowledgements\n\nAuthor order was determined randomly using the following R code: set.seed(42); sampl\ne(c(\"Teucher\",\"Hazlitt\",\"Albers\"), 3) because all author contributions are equal.\n\nReferences\n\nBlondel, E. (2020). ows4R: Interface to OGC web-services (OWS). https://CRAN.R-project.\norg/package=ows4R\nChamberlain, S., Costigan, I., Wu, W., Mayer, F., & Gelfand, S. (2021). Ckanr: Client for\nthe comprehensive knowledge archive network (’CKAN’) API. https://CRAN.R-project.\norg/package=ckanr\nDataBC Program. (2020). B.c. Data catalogue. Province of British Columbia. https:\n//data.gov.bc.ca/\nPebesma, E. (2018). Simple Features for R: Standardized Support for Spatial Vector Data.\nIn The R Journal (No. 1; Vol. 10, pp. 439-446). https://doi.org/10.32614/RJ-2018-009\nR Core Team. (2017). R: A language and environment for statistical computing. R Foundation\nfor Statistical Computing. https://www.R-project.org/\nWickham, H., Averick, M., Bryan, J., Chang, W., McGowan, L. D., François, R., Grolemund,\nG., Hayes, A., Henry, L., Hester, J., Kuhn, M., Pedersen, T. L., Miller, E., Bache, S.\nM., Müller, K., Ooms, J., Robinson, D., Seidel, D. P., Spinu, V., … Yutani, H. (2019).\nWelcome to the tidyverse. In Journal of Open Source Software (No. 43; Vol. 4, p. 1686).\nhttps://doi.org/10.21105/joss.01686\nWickham, H., François, R., Henry, L., & Müller, K. (2020). Dplyr: A grammar of data\nmanipulation. https://CRAN.R-project.org/package=dplyr\nWickham, H., & Ruiz, E. (2020). Dbplyr: A ’dplyr’ back end for databases. https://CRAN.\nR-project.org/package=dbplyr",
+   "margin_text": ""
+  }
+ ]
+}

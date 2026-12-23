@@ -1,0 +1,237 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P720",
+ "doi": "10.21105/joss.10619",
+ "title": "utdf2gmns: A Python Package for Mobility Simulation from UTDF to SUMO",
+ "pdf_file": "data/pdfs/D12/10.21105.joss.10619.pdf",
+ "pdf_sha256": "8537cbc2e5e386ba95dce7b266d09225304394a6e74cf90f5d1cf3676dc32c1d",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 7,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 286,
+   "doc_offset": 286,
+   "heading_end": 293,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 2130
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2130,
+   "doc_offset": 2130,
+   "heading_end": 2147,
+   "bbox": [
+    166.9,
+    569.9,
+    279.9,
+    583.8
+   ],
+   "section_end": 4790
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1440,
+   "doc_offset": 4790,
+   "heading_end": 4808,
+   "bbox": [
+    166.9,
+    335.6,
+    271.1,
+    349.5
+   ],
+   "section_end": 7037
+  },
+  {
+   "heading": "Software design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3687,
+   "doc_offset": 7037,
+   "heading_end": 7052,
+   "bbox": [
+    166.9,
+    697.1,
+    261.7,
+    711.0
+   ],
+   "section_end": 9979
+  },
+  {
+   "heading": "Research impact statement",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2753,
+   "doc_offset": 9979,
+   "heading_end": 10004,
+   "bbox": [
+    166.9,
+    592.6,
+    331.5,
+    606.5
+   ],
+   "section_end": 12479
+  },
+  {
+   "heading": "Hands-On tutorial",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1547,
+   "doc_offset": 12479,
+   "heading_end": 12496,
+   "bbox": [
+    166.9,
+    353.5,
+    276.6,
+    367.4
+   ],
+   "section_end": 14418
+  },
+  {
+   "heading": "AI usage disclosure",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 601,
+   "doc_offset": 14418,
+   "heading_end": 14437,
+   "bbox": [
+    166.9,
+    299.6,
+    283.0,
+    313.5
+   ],
+   "section_end": 14932
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1115,
+   "doc_offset": 14932,
+   "heading_end": 14948,
+   "bbox": [
+    166.9,
+    415.5,
+    281.3,
+    429.4
+   ],
+   "section_end": 16264
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 2447,
+   "doc_offset": 16264,
+   "heading_end": 16274,
+   "bbox": [
+    166.9,
+    669.3,
+    231.8,
+    683.2
+   ],
+   "section_end": 20291
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3348,
+   "text": "utdf2gmns: A Python Package for Mobility Simulation\nfrom UTDF to SUMO\nXiangyong Luo 1, Yiran Zhang 2, and Xuesong (Simon) Zhou 3\n\n1 Oak Ridge National Laboratory, United States 2 University of Washington, Seattle, WA, United States\n3 Arizona State University, Tempe, AZ, United States\n\nSummary\nutdf2gmns implements an automated workflow for network coordination, traffic signal\nintegration, and traffic flow conversion from Synchro, commercial traffic signal-timing\nsoftware, to Simulation of Urban Mobility (SUMO). The process begins with a comparative\nanalysis of network topologies, data representations, and signal timing schemas in both\nenvironments. Converting Synchro Universal Traffic Data Format (UTDF) data to a network\nready for microsimulation poses several challenges, including accurate signal integration,\nspatial transformation, and preservation of turning flow fidelity. Signal conversion represents\na primary bottleneck, as it demands precise mapping of phasing plans, timing parameters,\nand coordination strategies to ensure valid simulation results.\nNetwork conversion is\nfurther complicated by translating Synchro’s relative coordinate system into georeferenced\nformats compatible with geographic information system (GIS) tools. Furthermore, accurate\ntransformation of turning movement data is essential for realistic intersection modeling.\nExisting methods address only isolated conversion tasks and lack a fully automated, scalable\nend-to-end workflow. To fill this gap, we introduce utdf2gmns, an open-source Python library\nthat automates the transformation of Synchro UTDF files into SUMO networks compliant\nwith the General Modeling Network Specification (GMNS). utdf2gmns provides automatic\ngeocoding, integration with Sigma-X for signalized-intersection analysis and visualization,\nrobust SUMO network generation, and extensibility to other microsimulation platforms. Future\nwork will extend support for adaptive signal control, integrate real-time data inputs, and\nenhance interoperability with additional simulation frameworks to promote reproducibility and\ncollaborative traffic-modeling research.\n\nStatement of need\nTraffic microsimulation is essential for evaluating and improving urban transportation systems\nby providing high-resolution analysis of flow, congestion, and infrastructure performance. Such\nsimulations depend on precise modeling of signal control, network geometry, and turning\nmovements. Although Synchro’s Universal Traffic Data Format (UTDF) delivers comprehensive\nintersection data, converting UTDF into simulation-ready networks remains manual, laborintensive, and error-prone, limiting seamless interoperability with microsimulation platforms.\nSeveral critical challenges remain when converting Synchro UTDF data into microsimulationcompatible networks, such as those required by Simulation of Urban Mobility (SUMO) (Lopez\net al., 2018). First, accurate signal conversion demands detailed extraction and mapping of\nphasing, timing, and coordination parameters into standardized control formats; errors here\ncan substantially degrade simulation fidelity. Second, network conversion requires transforming\nSynchro’s relative coordinate system into georeferenced longitude-latitude coordinates for\nseamless GIS integration, a labor-intensive and error-prone process that limits scalability. Third,",
+   "margin_text": "DOI: 10.21105/joss.10619\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Fangzhou Xie\nReviewers:\n• @anitagraser\n• @georgiastuart\n\nSubmitted: 11 April 2025\nPublished: 26 November 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3350,
+   "char_end": 7224,
+   "text": "realistic intersection dynamics hinge on precise turning movement conversion, which typically\ninvolves extensive manual preprocessing; inaccuracies at this stage can propagate through the\nsimulation, undermining the validity of subsequent analyses.\nTo address these gaps (Ban et al., 2022; Coogan & Thitsa, 2021; Singh et al., 2018; Udomsilp\net al., 2017; Zhang et al., 2024), we present utdf2gmns, an open-source Python tool that\nautomates the conversion of Synchro UTDF files into GMNS-compliant networks (Smith et\nal., 2020) and generates simulation-ready inputs for SUMO. By leveraging the GMNS, a\nrobust framework for standardized network representation (Berg et al., 2022; Lu & Zhou,\n2023; Luo, 2024; Luo et al., 2024), utdf2gmns enhances data consistency, reproducibility,\nand collaboration through four core capabilities: it automates geocoding of Synchro’s relative\ncoordinates into accurate longitude-latitude pairs; integrates with Sigma-X to extract and\noptimize key intersection metrics (phasing diagrams, turning volumes, movement capacities,\nvolume-to-capacity ratios, and control delays); generates GMNS-compliant SUMO networks\nthat fully preserve signal coordination, traffic flows, and turning movements; and provides a\nmodular architecture for extension to additional microsimulation platforms, thereby promoting\nbroader standardization and community-driven development.\nThe documentation is available at Read the Docs.\n\nState of the field\n\nTraffic microsimulation scenarios are commonly created from open GIS/map data, built directly\nin a simulator’s native formats, or derived from proprietary planning and operations tools. GISbased pipelines scale well for network geometry, but key operational inputs (turning movements,\nlane connectivity, detectors, and signal timing) are typically added manually. When a study\nstarts from Synchro exports, UTDF provides many of these operational details, but they are\nnot available in an open-source simulator-ready representation.\nSUMO offers flexible signal control modeling and is widely used for research on controller\nrepresentation and validation (Halbach & Erdmann, 2022; Schrader et al., 2022). These\ncapabilities primarily address how to represent and execute control once a scenario is specified;\nthey do not provide a standard, reusable pathway for translating Synchro’s phasing, timing,\nand coordination plans from UTDF into consistent, reproducible simulation inputs.\nTo our knowledge, there is no commonly used research software package that converts\nSynchro UTDF directly into a complete, SUMO-ready simulation scenario (network, flows,\nand signal control). Instead, published and practical workflows are typically assembled from\nproject-specific scripts and manual steps, and they often cover only subsets of the required\ninformation (e.g., geometry, turning counts, or a subset of timing). Extending general-purpose\nGIS/OpenStreetMap (OSM) import utilities is therefore insufficient: supporting UTDF requires\na dedicated parser and a semantics-preserving mapping of signal control and demand, plus\nvalidation tooling to ensure fidelity across intersections and time plans.\nutdf2gmns provides this missing conversion layer as an end-to-end workflow from Synchro\nUTDF to a standardized intermediate representation (GMNS) and then to simulation-ready\nSUMO artifacts. The software’s contribution is a reproducible translation of UTDF operational\nsemantics (signal structure, timing/coordination plans, and turning movement demand) into\nopen outputs suitable for large-scale scenario generation and comparative experiments, with\noptional Sigma-X integration to support intersection-level diagnostics and auditing.\n\nSoftware design\nThe utdf2gmns package is designed with a modular architecture to facilitate the conversion\nof Synchro UTDF data into GMNS-compliant networks and SUMO simulations. The core",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7226,
+   "char_end": 10930,
+   "text": "component is the UTDF2GMNS class, which orchestrates the entire conversion process through a\nseries of method calls. The software is organized into several key modules:\n• Main Module (_utdf2gmns.py): Contains the primary UTDF2GMNS class, which initializes\nwith UTDF file paths and region names. It provides high-level methods such as\ngeocode_utdf_intersections(), utdf_to_gmns(), and utdf_to_sumo() to perform\nthe conversions.\n• Functional Libraries (func_lib/): Divided into submodules for specific functionalities:\n- utdf/:\nHandles reading and processing UTDF data, including geocoding\nintersections and converting lane data.\n- gmns/: Manages the conversion to GMNS format, including node and link generation,\nand integration with Sigma-X for signal intersection processing.\n- sumo/: Generates SUMO-compatible Extensible Markup Language (XML) files for\nnodes, edges, connections, and traffic flows, while also handling signal controls and\nU-turn removal.\n- plot_net.py: Provides visualization capabilities using libraries like Matplotlib and\nKepler.gl.\n• Utility Libraries (util_lib/): Includes helper functions for tasks such as distance\ncalculations, time conversions, and package settings.\n• Engine (engine/): Integrates Sigma-X for advanced signalized intersection analysis,\nenabling the extraction of phasing diagrams, turning volumes, and control delays.\nThe modules are grouped by conversion stage rather than by a strict separation of input/output\n(I/O) and computation. Some helpers in func_lib/ both transform data and write files; this\nkeeps the staged workflow accessible through the high-level class, but couples those helpers\nto file formats and makes isolated testing more difficult. The architecture therefore provides\nstage-level organization, rather than complete independence between processing and I/O.\nUsing GMNS as an intermediate representation exposes node, link, lane, and movement tables\nfor inspection and reuse outside SUMO, at the cost of maintaining mappings between UTDF\nrecords, GMNS tables, and SUMO XML. SUMO-specific signal and connection handling is\nimplemented in the SUMO modules; GMNS lane generation also reuses geometry helpers\nfrom those modules, so these stages are not fully decoupled. A caller-supplied reference\nintersection coordinate avoids reliance on address-geocoding services for reproducible examples;\nautomatic address lookup remains available when a reference coordinate is unavailable. Sigma-\nX is optional because its Excel automation requires desktop Microsoft Excel on Windows or\nmacOS, while the core conversion workflow can run without it. These boundaries let users\ninspect intermediate artifacts and run the core workflow without the optional visualization and\nspreadsheet dependencies.\n\nResearch impact statement\nThe utdf2gmns package has demonstrated impact in traffic microsimulation by facilitating the\nconversion of Synchro UTDF data into SUMO-compatible networks. A peer-reviewed Winter\nSimulation Conference paper presents utdf2gmns as an automated workflow for converting\nUTDF network representation, signalized intersections, and turning volumes into GMNScompliant SUMO inputs, and reports case-study validation for complex urban corridors (Luo\net al., 2025). The same workflow directly addresses the manual Synchro-to-SUMO preparation\nsteps identified in earlier traffic simulation studies (Singh et al., 2018; Udomsilp et al., 2017;\nZhang et al., 2024). The subsequent Sim2Signal preprint cites this UTDF-to-SUMO work\nwhen describing the construction of its Tempe and Bullhead City benchmark networks from\nreal UTDF signal-plan data (Rafi et al., 2026), providing evidence of scholarly uptake in traffic\nsignal control research.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10932,
+   "char_end": 13815,
+   "text": "Furthermore, the integration of utdf2gmns with Sigma-X supports visualization and auditing\nof signalized intersections, including phasing diagrams, turning volumes, volume-to-capacity\nratios, and control delays (Luo et al., 2025). These capabilities provide practical tools for\nurban planners, traffic engineers, and researchers who need reproducible network preparation\nrather than project-specific scripts.\nThe Real-Twin project uses utdf2gmns for file conversion in its transportation simulation\nworkflow (Wang et al., 2025). This application provides a concrete example of research use.\nThe package also recorded more than 36,000 Python Package Index (PyPI) downloads as of\nJune 16, 2026 (PePy.tech, 2026), reflecting distribution through the public package index.\nThe project combines contributions to its conception, implementation, and testing. Xuesong\nZhou proposed the initial project concept and supported project funding, while Xiangyong\nLuo maintains the software implementation. In February 2025, contributor Yiran6 submitted\nfour commits through a public pull request that Luo merged.1 These changes corrected\nsignal-direction mapping, replaced SUMO traffic-light logic directly in the network XML, and\nadded simulation configuration and route files for testing. This development record documents\nsubstantive participation by another developer in signal conversion and test preparation.\nThe repository provides contribution instructions and public issue forms for reporting problems,\nrequesting support, and proposing improvements.\n\nHands-On tutorial\nRun this example from the root of a checkout of the repository’s joss branch\nafter installing the package with python -m pip install -e ..\nThe input file,\ndatasets/data_bullhead_seg4/UTDF.csv, is tracked in the repository.\nThe Python\nsource distribution and wheel do not include this example dataset; use the repository checkout\nor download the CSV separately and adjust the input path. The supplied reference coordinate\nuses longitude for x_coord and latitude for y_coord and avoids an external address lookup.\nThe default steps write GMNS comma-separated value (CSV) tables and signal data beside\nthe input file in datasets/data_bullhead_seg4/utdf_to_gmns/; the SUMO, visualization,\nand Sigma-X steps are optional.\n\nimport utdf2gmns as ug\n\nif __name__ == \"__main__\":\n\nregion_name = \"Bullhead City, AZ\"\npath_utdf = \"datasets/data_bullhead_seg4/UTDF.csv\"\n\n# Step 1: Initialize the UTDF2GMNS\nnet = ug.UTDF2GMNS(utdf_filename=path_utdf, region_name=region_name)\n\n# Step 2: Geocode intersections from one known intersection coordinate\nsingle_coord = {\n\"INTID\": \"39\",\n\"x_coord\": -114.59807666698381,\n\"y_coord\": 35.02605198650903,\n}\nnet.geocode_utdf_intersections(single_intersection_coord=single_coord)\n\n# Step 3: convert UTDF network to GMNS format (csv)\n\n1Pull request #1: Fix Signal Conversion, merged February 1, 2025.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13817,
+   "char_end": 16657,
+   "text": "net.utdf_to_gmns(incl_utdf=True)\n\n# Step 4 (optional): install SUMO and put netconvert on PATH first.\n# net.utdf_to_sumo(sim_name=\"\", remove_U_turn=True, sim_duration=7200)\n\n# Step 5 (optional): visualize the network\n# Install the base extra before enabling optional visualizations.\n# net_map = ug.plot_net_mpl(net, save_fig=True, fig_name=\"Bullhead_City.png\")\n# net_map = ug.plot_net_keplergl(net,\n#\nsave_fig=True,\n#\nfig_name=\"Bullhead_City.html\")\n\n# Step 6 (optional): Sigma-X requires desktop Excel on Windows/macOS\n# and its optional Excel-automation dependency.\n# net.utdf_to_gmns_signal_ints()\n\nAI usage disclosure\nGitHub Copilot assisted selected repository maintenance changes, including continuousintegration fixes. ChatGPT-5.2 assisted earlier manuscript polishing. OpenAI Codex assisted a\nsubsequent evidence audit and revisions to the design discussion, tutorial, API documentation,\nand test workflows, as well as final editorial corrections and bibliography verification. The\nauthors are responsible for reviewing the revised text, verifying the reported evidence, and\napproving the final submission.\n\nAcknowledgements\n\nWe thank Prof. Milan Zlatkovic (University of Wyoming) for Sigma-X, which is used to visualize\nsignalized intersections.\nWe thank Anita Graser and Georgia Stuart for independent testing and feedback during review\nfor the Journal of Open Source Software (JOSS). Their issue reports prompted clearer geocoding\ndependency errors, complete default runtime dependencies, explicit platform requirements for\nSigma-X, and a compatible Setuptools constraint for optional Kepler.gl visualization.2\nThis manuscript has been authored in part by UT-Battelle, LLC, under contract DE-AC05-\n00OR22725 with the U.S. Department of Energy (DOE). The publisher acknowledges the U.S.\ngovernment license to provide public access under the DOE Public Access Plan.\nAdditional support was provided by the DOE, Office of Energy Efficiency and Renewable Energy\n(EERE), Vehicle Technologies Office. Real-Twin is supported by the DOE Vehicle Technologies\nOffice, Energy Efficient Mobility Systems (EEMS) program under project EEMS114 (Wang\net al., 2025). Any opinions, findings, and conclusions or recommendations expressed in\nthis material are those of the author(s) and do not necessarily reflect the views of the U.S.\nDepartment of Transportation (USDOT), DOE, and the U.S. Government assumes no liability\nfor the contents or use thereof.\n\nReferences\n\nBan, J., Angah, O., Zhang, Y., & Guo, Q. (2022). A multiscale simulation platform for\nconnected and automated transportation systems. Connected Cities for Smart Mobility\ntoward Accessible and Resilient Transportation Center (C2SMART). https://rosap.ntl.bts.\ngov/view/dot/67308\n\n2Issue #15: geocoding, issue #17: Sigma-X platform requirements, and issue #18: Kepler.gl dependencies.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 16659,
+   "char_end": 20117,
+   "text": "Berg, I., Smith, S., & Zhou, X. S. (2022). GMNS: A Specification for Sharing Routable Road\nNetworks. Transportation Research Board 101st Annual Meeting. https://trid.trb.org/\nView/1909441\nCoogan, S., & Thitsa, M. (2021).\nCoordinated Anti-Congestion Control Algorithms\nfor Diverging Diamond Interchanges (FHWA-GA-21-1913).\nGeorgia Department\nof Transportation, Office of Performance-Based Management & Research.\nhttps:\n//rosap.ntl.bts.gov/view/dot/56488\nHalbach, M., & Erdmann, J. (2022). High fidelity modelling of traffic light control with XML\nlogic representation. SUMO Conference Proceedings, 3, 45-68. https://doi.org/10.52825/\nscp.v3i.114\nLopez, P. A., Behrisch, M., Bieker-Walz, L., Erdmann, J., Flötteröd, Y.-P., Hilbrich, R., Lücken,\nL., Rummel, J., Wagner, P., & Wiessner, E. (2018). Microscopic Traffic Simulation using\nSUMO. 2018 21st International Conference on Intelligent Transportation Systems (ITSC),\n2575-2582. https://doi.org/10.1109/ITSC.2018.8569938\nLu, J., & Zhou, X. S. (2023). Virtual track networks: A hierarchical modeling framework and\nopen-source tools for simplified and efficient connected and automated mobility (CAM)\nsystem design based on general modeling network specification (GMNS). Transportation\nResearch Part C: Emerging Technologies, 153, 104223. https://doi.org/10.1016/j.trc.2023.\n104223\nLuo, X. (2024). Strategic Planning for Scalable Electric Vehicle Charging Networks: Integrating\nOperational Dynamics and Spatial-Temporal Analysis [PhD thesis]. Arizona State University.\nLuo, X., Kuby, M. J., Honma, Y., Kchaou-Boujelben, M., & Zhou, X. S. (2024). Innovation\ndiffusion in EV charging location decisions: Integrating demand & supply through market\ndynamics. Transportation Research Part C: Emerging Technologies, 165, 104733. https:\n//doi.org/10.1016/j.trc.2024.104733\nLuo, X., Zhang, Y., Xu, G., Li, W., Wang, R., & Zhou, X. S. (2025). Automating Traffic\nMicrosimulation from SYNCHRO UTDF to SUMO. 2025 Winter Simulation Conference\n(WSC), 2320-2331. https://doi.org/10.1109/WSC68292.2025.11338949\nPePy.tech. (2026). utdf2gmns PyPI Download Statistics. https://pepy.tech/projects/\nutdf2gmns\nRafi, F. A., Mukherjee, S., Dekate, L. L., Lavoe, J. Y., Yao, H., Mohanty, S., Da, L., Zhou,\nX., & Wei, H. (2026). Sim2Signal: Sim-to-Real Benchmarks for Traffic Signal Control.\nhttps://doi.org/10.48550/arXiv.2609.01676\nSchrader, M., Wang, Q., & Bittle, J. (2022). Extension and Validation of NEMA-Style\nDual-Ring Controller in SUMO. SUMO Conference Proceedings, 3, 1-13. https://doi.org/\n10.52825/scp.v3i.115\nSingh, S. K., Komolkiti, P., & Aswakul, C. (2018). Impact analysis of start-up lost time at major\nintersections on sathorn road using a synchro optimization and a microscopic SUMO traffic\nsimulation. IEEE Access, 6, 6327-6340. https://doi.org/10.1109/ACCESS.2017.2739240\nSmith, S., Berg, I., & Yang, C. (2020).\nGeneral Modeling Network Specification:\ndocumentation, software, and data. Dataset and software; Volpe National Transportation\nSystems Center. https://doi.org/10.21949/1518740\nUdomsilp, K., Arayakarnkul, T., Watarakitpaisarn, S., Komolkiti, P., Rudjanakanoknad, J., &\nAswakul, C. (2017). Traffic data analysis on sathorn road with synchro optimization and\ntraffic simulation. Engineering Journal, 21(6), 57-67. https://doi.org/10.4186/ej.2017.21.\n6.57\nWang, C. R., Xu, G., Saroj, A., Luo, X. R., Yuan, J., & Shao, Y. (2025). Real-twin. U.S.\nDepartment of Energy. https://doi.org/10.11578/dc.20250602.3",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 20119,
+   "char_end": 20291,
+   "text": "Zhang, Y., Fu, M., & Ban, X. (2024). Integration Traffic Signal Control From Synchro to SUMO.\nSUMO Conference Proceedings, 5, 147-162. https://doi.org/10.52825/scp.v5i.1112",
+   "margin_text": ""
+  }
+ ]
+}

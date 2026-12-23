@@ -1,0 +1,248 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P599",
+ "doi": "10.21105/joss.10229",
+ "title": "Uno: a composable framework for nonlinearly constrained optimization",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.10229.pdf",
+ "pdf_sha256": "7ee273fcbc391e61bbfceda09880f33b89ca4b17e552e7f8e6d1d67721c49041",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 8,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 280,
+   "doc_offset": 280,
+   "heading_end": 287,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 1432
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1432,
+   "doc_offset": 1432,
+   "heading_end": 1449,
+   "bbox": [
+    166.9,
+    474.2,
+    279.9,
+    488.1
+   ],
+   "section_end": 3249
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 167,
+   "doc_offset": 3249,
+   "heading_end": 3267,
+   "bbox": [
+    166.9,
+    144.3,
+    271.1,
+    158.2
+   ],
+   "section_end": 4848
+  },
+  {
+   "heading": "Software design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1766,
+   "doc_offset": 4848,
+   "heading_end": 4863,
+   "bbox": [
+    166.9,
+    428.1,
+    261.7,
+    442.1
+   ],
+   "section_end": 9208
+  },
+  {
+   "heading": "Interfaces",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2218,
+   "doc_offset": 9208,
+   "heading_end": 9218,
+   "bbox": [
+    166.9,
+    648.8,
+    225.4,
+    662.8
+   ],
+   "section_end": 11998
+  },
+  {
+   "heading": "Research impact statement",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 2310,
+   "doc_offset": 11998,
+   "heading_end": 12023,
+   "bbox": [
+    166.9,
+    550.8,
+    331.5,
+    564.7
+   ],
+   "section_end": 14203
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1331,
+   "doc_offset": 14203,
+   "heading_end": 14218,
+   "bbox": [
+    166.9,
+    667.5,
+    274.6,
+    681.4
+   ],
+   "section_end": 14479
+  },
+  {
+   "heading": "AI usage disclosure",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 0,
+   "doc_offset": 14479,
+   "heading_end": 14498,
+   "bbox": [
+    166.9,
+    102.0,
+    283.0,
+    115.9
+   ],
+   "section_end": 14711
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 232,
+   "doc_offset": 14711,
+   "heading_end": 14721,
+   "bbox": [
+    166.9,
+    182.1,
+    231.8,
+    196.0
+   ],
+   "section_end": 21608
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3080,
+   "text": "Uno: a composable framework for nonlinearly\nconstrained optimization\nCharlie Vanaret 1¶ and Alexis Montoison ∗2\n\n1 Applied Optimization Department, Zuse-Institut Berlin, Germany 2 Mathematics and Computer\nScience Division, Argonne National Laboratory, USA ¶ Corresponding author\n\nSummary\nUno is a composable software framework for nonlinearly constrained optimization written\nin modern C++. It unifies the workflows of Lagrange-Newton methods, i.e., gradient-based\nalgorithms that iteratively solve the KKT optimality conditions using Newton’s method.\nThe central idea is to decompose these methods into reusable, interchangeable components\n(constraint reformulation, step computation, globalization techniques, and acceptance criteria)\nso that classical and hybrid algorithms can be assembled, compared, and tested within a single\nframework rather than reimplemented as separate solvers. As of July 2026, Uno supports\nsequential (convex and nonconvex) quadratic programming, interior-point (barrier) methods,\nsequential linear programming, and unconstrained optimization. For full mathematical details\nof the algorithms implemented in Uno, see Vanaret & Leyffer (2026).\nUno has interfaces to Julia, Python, C, Fortran, and AMPL, enabling interoperability across\nscientific computing environments. Precompiled artifacts are available on GitHub, and the\nsolver can be accessed directly via UnoSolver.jl in Julia or unopy in Python.\n\nStatement of need\n\nNonlinearly constrained optimization is central to engineering, optimal control (Lewis et al.,\n2012), machine learning (Sra et al., 2011), scientific modeling (Nocedal & Wright, 2006), and\nplays a key role in mixed-integer nonlinear optimization (Lee & Leyffer, 2011). The major\nsolution paradigms (sequential quadratic programming, interior-point methods, and augmented\nLagrangian methods) are usually developed and implemented as separate solver families. Yet\nthey share the same building blocks: step computation, constraint handling, Hessian models,\nand globalization strategies. Because these building blocks are rigid inside monolithic codes,\nalgorithmic ideas are typically tested at the level of complete solvers rather than building blocks:\nevaluating a new globalization strategy or Hessian approximation means reimplementing an\nentire solver or intrusively modifying an existing one.\nUno targets two audiences. For algorithm developers and optimization researchers, it makes\nthe building blocks explicit and recombinable across paradigms, so that a single new strategy\ncan be swapped into an otherwise state-of-the-art method and benchmarked in isolation. For\npractitioners and end users, it exposes those building blocks, pre-assembled into presets that\nreproduce established solvers, behind multiple language interfaces. Because these presets live\nin a single framework with a common interface, users can identify the most suitable method\nfor a given class of problems by reconfiguring strategies within Uno, rather than installing and\nbenchmarking several independent solvers.\n\n∗Now at Advanced Micro Devices (AMD).",
+   "margin_text": "DOI: 10.21105/joss.10229\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Vincent Knight\nReviewers:\n• @anugrahjo\n• @victoraalves\n\nSubmitted: 20 February 2026\nPublished: 14 July 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3082,
+   "char_end": 6988,
+   "text": "The gap Uno fills is the absence of a framework in which production-grade algorithmic\ncomponents can be composed across solver paradigms under a unified abstraction.\n\nState of the field\n\nPopular solvers such as IPOPT (Wächter & Biegler, 2006), KNITRO (Byrd et al., 2006),\nSNOPT (Gill et al., 2005), and WORHP (Büskens & Wassel, 2012) are robust and efficient\nbut monolithic: parameter tuning is exposed while internal components remain rigid. They\nare designed for end users rather than algorithmic experimentation, and testing a new variant\nusually requires intrusive modification or reimplementation. A notable exception among\nproduction codes is MadNLP.jl (Shin et al., 2024), an actively developed Julia solver, though\nit remains focused on interior-point methods.\nFrameworks that do emphasize modularity occupy a different niche. General-purpose libraries\nsuch as scipy.optimize, NLopt, pyOpt, and pyOptSparse let users select among complete\nsolvers, but they do not expose the internal algorithmic components for recombination. Closest\nin spirit is modOpt (Joshy & Hwang, 2026), a Python environment that builds optimization\nalgorithms from self-contained modules (line searches, Hessian approximations, merit functions)\nwith an educational focus.\nUno is distinct on three counts. First, its components are production-grade algorithmic building\nblocks compiled in modern C++. Second, it expresses these paradigms as instances of one\ngeneric Lagrange-Newton method, so the same components are reused across all of them\nrather than confined to a single method. Third, its presets reproduce state-of-the-art solvers at\ncompetitive performance (see below), so a component swapped into Uno is measured against\na credible baseline rather than a teaching reference.\n\nSoftware design\nWithin Uno, strategies are organized into a coherent hierarchy, illustrated in the wheel of\nstrategies (Figure 1). The outer ring lists the high-level layers of a Lagrange-Newton method\n(for example, constraint reformulation and globalization); the middle ring lists the algorithmic\ningredients that Uno combines automatically to realize each layer; and the inner ring lists the\nconcrete strategies available for each ingredient. Strategies currently implemented in Uno are\nhighlighted in green.\nIn Uno’s object-oriented architecture, the ingredients of Figure 1 are abstract classes whose\ninterfaces are implemented by subclasses (the strategies). Uno’s simplified UML diagram is\nshown in Figure 2: inheritance is represented as dashed lines with white arrows, composition\nas solid lines with black diamonds; abstract classes are written in italic and subclasses in bold.\nThis architecture separates the mathematical logic of the algorithm (problem reformulation,\nsubproblem definition, globalization) from the computational aspects (evaluating the model’s\nfunctions, solving the subproblems).\nUno implements a generic Lagrange-Newton method in which the abstract classes interact and\nexchange data while remaining agnostic to the underlying strategies. Strategies are selected\nby the user at runtime via options. Uno also provides presets: particular combinations of\nstrategies and hyperparameters that correspond to state-of-the-art solvers. Two presets are\ncurrently available: an ipopt preset mimicking the IPOPT solver (Wächter & Biegler, 2006)\n(a line-search restoration filter interior-point method with exact Hessian and primal-dual inertia\ncorrection), and a filtersqp preset mimicking the filterSQP solver (Fletcher & Leyffer, 1998)\n(a trust-region restoration filter SQP method with exact Hessian and no inertia correction). In\nprinciple all combinations of strategies can be generated, although some are not yet supported\n(e.g., an interior-point method with a trust-region globalization mechanism). When no preset is\nspecified, Uno automatically dispatches to the filtersqp or ipopt preset based on the problem",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6990,
+   "char_end": 9686,
+   "text": "size, sparing users the choice of the underlying method. Acting as an oracle, this selection\nmechanism can be readily extended to dispatch to new presets as they become available.\n\ni n e q u a l i\nt y h a\nn d l i\nr\nd e l\nn g\nef\nsubproble m\n\nm o\norm\ni a n\nu l\ns s\ntn\nd\na t\nH e\nexact\n\niop\n\ne\ni o\nn\nn\nquasi-N\n\nra i\n\ne d\no n\nroiretn\n\nn\nw t\nnst\n\nr a i\nc o\nNe\ni den\no\nst\nio n\nn\new\nc\nn\nit\ns t\nngez e\n\nt it y\nton\n\ni lity y c o m p o s\n\ng\n\nr ai n\nLagra\n\nr o\nua ali t c o\n\nL a\nt\nq qu d e\n\nt e d\nrelax\ny\ne\np\nm e n\neg\nn e t e\ng\npr\ni s a u\n\na t io n\nation\n\ntrat\n\nim a l\nr e la x\ns\n\nℓ 1\nn\no r a t i o n\ni o\n\nf e a s r e s t\nt\naz\n\np r i m a l - d u a l\ni\nr a\n\np r o x i m a l\nlu\n\nt e r m\nger\n\nt r u\ne\ns t - r\nn o n\ne g i o\nm\nn m\nmechanis\n\ne t h\nv e r\no d\ns o l\nl i\nQ P\ndo\nn e\nsolver\n\nh\ns e\nsolver\n\nn\nd\nte\na r\nlization\n\nnctio\n\no\nm\nc h\nh\ns\nL P\ntem\n\nl en\nu b\nlinear\n\nu\nn\na\np\nf\nuf\nlo b\nr o\nrit\n\nret\n\ng\nsubpro b b le m so l\n\nme\nlif\n\nl e\nv e r\nm\nn\ns o l v\nt e g y\na t io\ne r\non s t r a\nl i z\ng lobaliz a t i\no b a\ng l\n\nFigure 1: Unification framework: wheel of strategies.\n\nThese two presets perform on a par with the state-of-the-art solvers IPOPT (Uno is slightly\nless robust) and filterSQP (Uno is slightly more robust) in terms of function evaluations on a\nset of 429 small CUTE instances with fewer than 100 variables and constraints (Bongartz et\nal., 1995) translated to AMPL by Vanderbei. An up-to-date performance profile is maintained\non Uno’s documentation page. This benchmark shows that Uno’s composability does not\ncome at the cost of performance: assembling a method from modular components reproduces\nthe behavior of the hand-written solvers it mimics.\nSubproblem solvers are treated as interchangeable components that can be plugged in or\nswapped out without modifying the algorithmic logic, letting users match the solver to their\nproblem structure, licensing constraints, or performance requirements. Uno currently interfaces\nseveral established LP, QP, and linear solvers: BQPD (Fletcher, 2000), HiGHS (Huangfu &\nHall, 2018), MUMPS (Amestoy et al., 2000), MA27 (I. S. Duff & Reid, 1983), MA57 (Iain S.\nDuff, 2004), MA86 (J. Hogg & Scott, 2010), SSIDS (J. D. Hogg et al., 2016), and Krylov.jl\n(Montoison & Orban, 2023).\n\nInterfaces\nTo make Uno accessible to a wide range of users, we provide multiple language interfaces.\nThe AMPL Solver Library (Gay, 1997) interface gives access to the AMPL (Fourer et al., 1989)\nmodeling language for optimization. It is distributed as a binary that takes a compiled AMPL\nmodel (.nl file) as input, allowing users to solve problems without directly interacting with the\nC++ core.\nThe C interface provides direct access to Uno’s core functionality while maximizing",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9688,
+   "char_end": 12870,
+   "text": "interoperability with other programming languages and tools. The optimization process is\nexpressed as the interaction between two independent opaque objects: a model describing the\noptimization problem and a solver holding the algorithmic configuration and execution state.\nThe interface is therefore centered around two main structures:\n• Model: represents an optimization problem and stores information about variables,\nbounds, constraints, the objective function, and derivative information. Users create\na model and set its components (objective, constraints, derivatives, initial primal-dual\npoint).\n• Solver: represents the algorithm used to solve a given model. Users set solver options,\nattach callbacks, and access results such as primal and dual solutions, residuals, iteration\ncounts, and performance metrics.\nThe Fortran interface provides access to Uno through the C API using iso_c_binding. It\nis split into two files: uno_c.f90 for low-level C bindings, and uno_fortran.f90 for Fortranfriendly wrappers that handle string arguments. The interface can be included directly in a\nsource file or wrapped in a module for cleaner use statements. It is provided as source rather\nthan a precompiled Fortran module (.mod) to maximize portability and interoperability across\ncompilers and platforms.\nThe Julia interface is distributed as the registered package UnoSolver.jl. It integrates Uno\ninto the Julia optimization ecosystem through:\n• a thin wrapper around the full C API,\n• an interface to NLPModels.jl for solving problems following the NLPModels API, such\nas ADNLPModels.jl or ExaModels.jl,\n• an interface to MathOptInterface.jl for handling JuMP models.\nPrecompiled artifacts are downloaded automatically, making the package plug-and-play without\nrequiring user compilation.\nThe Python interface is registered on PyPI as unopy, providing Uno bindings via precompiled\nwheels on most platforms.\nMATLAB and Rust interfaces are also under development, further expanding Uno’s accessibility.\nLooking ahead, we plan to integrate Uno as a continuous relaxation solver within MINLP\nframeworks such as SCIP (Bestuzheva et al., 2023), which will require efficient reoptimization\nthat reuses internal solver state (active sets, factorizations, preallocated workspace) across\nstructurally similar solves.\n\nResearch impact statement\nUno has demonstrated value both as a research tool and as a dependency of established\nsoftware. Its original authors used it to prototype a novel globalization strategy, the funnel\nmethod (Kiessling et al., 2025). It has since been used as the lower-level solver in derivative-free\nbilevel optimization (Cesaroni et al., 2026), been benchmarked on Euclidean problems with\nbound constraints (Baran et al., 2026), and been cited in (Cederberg et al., 2026; Desef, 2025;\nGruss, 2024).\nUno is currently available as a nonlinear optimization solver in:\n• Julia:\n- the JuMP.jl ecosystem (Dunning et al., 2017),\n- control-toolbox, a collection of Julia packages for mathematical control and its\napplications (Caillau et al., 2024),\n• C++:\n- CasADi, an open-source tool for nonlinear optimization and algorithmic\ndifferentiation (Andersson et al., 2019),",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12872,
+   "char_end": 14477,
+   "text": "• Python:\n- pyOptSparse, an object-oriented framework for formulating and solving nonlinear\nconstrained optimization problems (Wu et al., 2020),\n- DNLP, an extension of CVXPY to general nonlinear programming (Cederberg et\nal., 2026),\n• Fortran:\n- CUTEst, the Constrained and Unconstrained Testing Environment with safe threads\nfor optimization software (Gould et al., 2015),\n- IMPL © /IMPL-DATA © by Industrial Algorithms Limited, a modeling and solving\nplatform used in the process industries.\n\nUno\n\nglobalization mechanism\n\nsolve()\n\nGlobalizationMechanism\n\nBacktrackingLineSearch\nconstraint relaxation strategy\nTrustRegionStrategy\n\ncompute acceptable iterate()\n\nConstraintRelaxationStrategy\n\ninequality handling method\nFeasibilityRestoration\nSubproblemSolver\ncompute feasible direction()\nis acceptable()\nsolve()\n\nInequalityHandlingMethod\nSubproblem\nGlobalizationStrategy\n\nsubproblem\nhessian model\ninertia correction strategy\ncheck acceptance()\nreformulate problem()\n\nMeritFunction\nInequalityConstrainedMethod\n\nFilterMethod\nInteriorPointMethod\nHessianModel\nInertiaCorrectionStrategy\nFunnelMethod\nevaluate\nregularize hessian\ncompute hv\nregularize augmented matrix\n\nExactHessian\nPrimalInertiaCorrection\n\nQuasiNewtonHessian\nPrimalDualInertiaCorrection\n\nIdentityHessian\nNoInertiaCorrection\n\nZeroHessian\n\nFigure 2: Uno’s UML diagram.\n\nAcknowledgments\nThis work was supported by the Applied Mathematics activity of the U.S. Department of\nEnergy Office of Science, Advanced Scientific Computing Research, under Contract No. DE-\nAC02-06CH11357. This work was also supported in part by NSF CSSI Grant No. 2104068.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14479,
+   "char_end": 17514,
+   "text": "AI usage disclosure\nNo generative AI was used in the creation of the software, interfaces, implementation of\nalgorithms, or documentation. ChatGPT was used to check spelling, grammar, and clarity of\nthe English text in this paper.\n\nReferences\n\nAmestoy, P. R., Duff, I. S., L’Excellent, J.-Y., & Koster, J. (2000). MUMPS: A general purpose\ndistributed memory sparse solver. International Workshop on Applied Parallel Computing,\n121-130. https://doi.org/10.1007/3-540-70734-4_16\nAndersson, J. A. E., Gillis, J., Horn, G., Rawlings, J. B., & Diehl, M. (2019). CasADi\n- A software framework for nonlinear optimization and optimal control. Mathematical\nProgramming Computation, 11(1), 1-36. https://doi.org/10.1007/s12532-018-0139-4\nBaran, M., Bergmann, R., & Przybysz, P. (2026). A Riemannian quasi-Newton algorithm for\noptimization with Euclidean bounds. arXiv Preprint arXiv:2605.10573. https://doi.org/10.\n48550/arXiv.2605.10573\nBestuzheva, K., Besançon, M., Chen, W.-K., Chmiela, A., Donkiewicz, T., Van Doornmalen,\nJ., Eifler, L., Gaul, O., Gamrath, G., Gleixner, A., & others. (2023). Enabling research\nthrough the SCIP optimization suite 8.0. ACM Transactions on Mathematical Software,\n49(2), 1-21. https://doi.org/10.1145/3585516\nBongartz, I., Conn, A. R., Gould, N., & Toint, P. L. (1995). CUTE: Constrained and\nunconstrained testing environment. ACM Transactions on Mathematical Software (TOMS),\n21(1), 123-160. https://doi.org/10.1145/200979.201043\nBüskens, C., & Wassel, D. (2012). The ESA NLP solver WORHP. In Modeling and optimization\nin space engineering (pp. 85-110). Springer. https://doi.org/10.1007/978-1-4614-4469-\n5_4\nByrd, R. H., Nocedal, J., & Waltz, R. A. (2006). KNITRO: An integrated package for\nnonlinear optimization. In Large-scale nonlinear optimization (pp. 35-59). Springer.\nhttps://doi.org/10.1007/0-387-30065-1_4\nCaillau, J.-B., Cots, O., Gergaud, J., Martinon, P., & Sed, S. (2024). OptimalControl.jl: a\nJulia package to model and solve optimal control problems with ODE’s. https://doi.org/\n10.5281/zenodo.13336563\nCederberg, D., Zhang, W., Nobel, P., & Boyd, S. (2026). Disciplined nonlinear programming.\narXiv Preprint arXiv:2606.02896. https://doi.org/10.48550/arXiv.2606.02896\nCesaroni, E., Liuzzi, G., & Lucidi, S. (2026). Derivative-free bilevel optimization with inexact\nlower-level solutions. arXiv Preprint arXiv:2603.20759. https://doi.org/10.48550/arXiv.\n2603.20759\nDesef, B. (2025).\nOptimization techniques in quantum information.\narXiv Preprint\narXiv:2512.15831. https://doi.org/10.48550/arXiv.2512.15831\nDuff, Iain S. (2004). MA57-a code for the solution of sparse symmetric definite and\nindefinite systems. ACM Transactions on Mathematical Software (TOMS), 30(2), 118-144.\nhttps://doi.org/10.1145/992200.992202\nDuff, I. S., & Reid, J. K. (1983). The multifrontal solution of indefinite sparse symmetric\nlinear equations. ACM Trans. Math. Softw., 9(3), 302-325. https://doi.org/10.1145/\n356044.356047\nDunning, I., Huchette, J., & Lubin, M. (2017). JuMP: A modeling language for mathematical",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 17516,
+   "char_end": 20927,
+   "text": "optimization. SIAM Review, 59(2), 295-320. https://doi.org/10.1137/15M1020575\nFletcher, R. (2000). Stable reduced Hessian updates for indefinite quadratic programming.\nMathematical Programming, 87(2), 251-264. https://doi.org/10.1007/s101070050113\nFletcher, R., & Leyffer, S. (1998). User manual for filterSQP. Numerical Analysis Report\nNA/181, Department of Mathematics, University of Dundee, Dundee, Scotland, 35.\nFourer, R., Gay, D. M., & Kernighan, B. W. (1989). AMPL: A mathematical programming\nlanguage. In S. W. Wallace (Ed.), Algorithms and model formulations in mathematical\nprogramming (pp. 150-151). Springer. https://doi.org/10.1007/978-3-642-83724-1_12\nGay, D. M. (1997). Hooking your solver to AMPL. Technical Report 93-10, AT&T Bell\nLaboratories, Murray Hill, NJ, 1993, revised.\nGill, P. E., Murray, W., & Saunders, M. A. (2005). SNOPT: An SQP algorithm for largescale constrained optimization. SIAM Review, 47(1), 99-131. https://doi.org/10.1137/\nS0036144504446096\nGould, N. I., Orban, D., & Toint, P. L. (2015). CUTEst: A constrained and unconstrained\ntesting environment with safe threads for mathematical optimization. Computational\nOptimization and Applications, 60(3), 545-557. https://doi.org/10.1007/s10589-014-\n9687-3\nGruss, L. (2024). Estimation avancée à horizon glissant, état et paramètres, pour la conduite\ndu coeur des réacteurs PWR [PhD thesis, Ecole nationale supérieure Mines-Télécom\nAtlantique]. https://doi.org/10.70675/58a06f96z5f38z4254zad92z861e4b453806\nHogg, J. D., Ovtchinnikov, E., & Scott, J. A. (2016). A sparse symmetric indefinite direct\nsolver for GPU architectures. ACM Transactions on Mathematical Software (TOMS),\n42(1), 1-25. https://doi.org/10.1145/2756548\nHogg, J., & Scott, J. (2010). An indefinite sparse direct solver for multicore machines. Tech.\nRep. TR-RAL-2010-011, Rutherford Appleton Laboratory, Chilton, Oxfordshire, UK.\nHuangfu, Q., & Hall, J. J. (2018). Parallelizing the dual revised simplex method. Mathematical\nProgramming Computation, 10(1), 119-142. https://doi.org/10.1007/s12532-017-0130-5\nJoshy, A. J., & Hwang, J. T. (2026). modOpt: A modular development environment and\nlibrary for optimization algorithms. Advances in Engineering Software, 213, 104084.\nhttps://doi.org/10.1016/j.advengsoft.2025.104084\nKiessling, D., Leyffer, S., & Vanaret, C. (2025). A unified funnel restoration SQP algorithm.\nMathematical Programming, 1-45. https://doi.org/10.1007/s10107-025-02284-3\nLee, J., & Leyffer, S. (2011). Mixed integer nonlinear programming. Springer Science &\nBusiness Media. https://doi.org/10.1007/978-1-4614-1927-3\nLewis, F. L., Vrabie, D., & Syrmos, V. L. (2012). Optimal control. John Wiley & Sons.\nhttps://doi.org/10.1002/9781118122631\nMontoison, A., & Orban, D. (2023). Krylov.jl: A Julia basket of hand-picked Krylov methods.\nThe Journal of Open Source Software, 8(89), 5187-5187. https://doi.org/10.21105/joss.\n05187\nNocedal, J., & Wright, S. J. (2006). Numerical optimization. Springer. https://doi.org/10.\n1007/978-0-387-40065-5\nShin, S., Anitescu, M., & Pacaud, F. (2024). Accelerating optimal power flow with GPUs: SIMD\nabstraction of nonlinear programs and condensed-space interior-point methods. Electric\nPower Systems Research, 236, 110651. https://doi.org/10.1016/j.epsr.2024.110651\nSra, S., Nowozin, S., & Wright, S. J. (2011). Optimization for machine learning. MIT press.\nhttps://doi.org/10.7551/mitpress/8996.001.0001",
+   "margin_text": ""
+  },
+  {
+   "page": 8,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 20929,
+   "char_end": 21608,
+   "text": "Vanaret, C., & Leyffer, S. (2026). Implementing a unified solver for nonlinearly constrained\noptimization. Mathematical Programming Computation. https://doi.org/10.1007/s12532-\n026-00310-9\nWächter, A., & Biegler, L. T. (2006). On the implementation of an interior-point filter\nline-search algorithm for large-scale nonlinear programming. Mathematical Programming,\n106(1), 25-57. https://doi.org/10.1007/s10107-004-0559-y\nWu, E., Kenway, G., Mader, C. A., Jasa, J., & Martins, J. R. R. A. (2020). pyOptSparse:\nA Python framework for large-scale constrained nonlinear optimization of sparse systems.\nJournal of Open Source Software, 5(54), 2564. https://doi.org/10.21105/joss.02564",
+   "margin_text": ""
+  }
+ ]
+}

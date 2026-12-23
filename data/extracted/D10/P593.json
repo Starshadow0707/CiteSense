@@ -1,0 +1,134 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P593",
+ "doi": "10.21105/joss.08622",
+ "title": "matlab-igraph: bringing igraph to MATLAB",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.08622.pdf",
+ "pdf_sha256": "928c549d6006930690da5c40ddb0f05fc4b4b245396273d59594353ce5b4a485",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 102,
+   "doc_offset": 102,
+   "heading_end": 109,
+   "bbox": [
+    166.9,
+    235.7,
+    223.2,
+    249.6
+   ],
+   "section_end": 931
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 931,
+   "doc_offset": 931,
+   "heading_end": 948,
+   "bbox": [
+    166.9,
+    387.4,
+    279.9,
+    401.3
+   ],
+   "section_end": 1915
+  },
+  {
+   "heading": "Use in MATLAB",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 1915,
+   "doc_offset": 1915,
+   "heading_end": 1928,
+   "bbox": [
+    166.9,
+    559.8,
+    254.2,
+    571.4
+   ],
+   "section_end": 2738
+  },
+  {
+   "heading": "Comparison to builtin graph algorithms",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 2738,
+   "doc_offset": 2738,
+   "heading_end": 2776,
+   "bbox": [
+    166.9,
+    701.7,
+    363.6,
+    713.3
+   ],
+   "section_end": 3901
+  },
+  {
+   "heading": "mxIgraph",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 862,
+   "doc_offset": 3901,
+   "heading_end": 3909,
+   "bbox": [
+    166.9,
+    236.5,
+    213.7,
+    248.1
+   ],
+   "section_end": 6383
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3344,
+   "doc_offset": 6383,
+   "heading_end": 6393,
+   "bbox": [
+    166.9,
+    627.0,
+    231.8,
+    640.9
+   ],
+   "section_end": 6959
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3037,
+   "text": "matlab-igraph: bringing igraph to MATLAB\nDavid R. Connell 1\n\n1 Independent Researcher, United States\n\nSummary\nHigh-throughput lab techniques have enabled systems biology to view medicine through\nnetworks rather than through individual genes or gene pairs (Goh et al., 2007). Using graph\napproaches, we can learn generic patterns that apply to many sets of genes, proteins, diseases,\netc. simultaneously, vastly improving the rate we can find disease genes and enabling the\ntransfer of knowledge between disorders. I created matlab-igraph, a toolbox that integrates\nthe efficient graph algorithms and tools of the igraph C library (Csardi & Nepusz, 2006)\ninto MATLAB’s environment to aid in graph based research. By representing graphs using\nMATLAB’s builtin types, I maintain a simple syntax while leveraging compiled C code to simplify\ngraph analysis without sacrificing efficiency, enabling users to focus on their experiments.\n\nStatement of need\nMATLAB is a powerful tool for numerical analysis that is widely used in academia alongside\nPython and R, but unlike Python and R, it lacked support for igraph, a gap filled by matlabigraph. Without matlab-igraph, researchers would need to rewrite algorithms specifically for\nMATLAB, which not only takes time but also risks errors. Development of matlab-igraph\nbegun with work on the SpeakEasy2 community detection algorithm (Gaiteri et al., 2023), which\nneeded to score partitions, using methods like modularity and normalized mutual information,\nand compare results to current community detection algorithms such as Leiden and InfoMAP.\nBy making graph algorithms available to MATLAB, the matlab-igraph toolbox allows easy\ncomparisons against state-of-the-art methods. This package has two goals: to bring igraph\nfunctions into MATLAB for end users, and to ease development of new graph methods in C\nusing the mxIgraph interface library and the igutils namespace.\n\nUse in MATLAB\nTo take advantage of MATLAB’s strong matrix support, I designed the toolbox to support\nrepresenting graphs as adjacency matrices, allowing cooperation between MATLAB builtins\nand igraph functions. For graphs that require more metadata, MATLAB’s own graph and\ndigraph classes can be used as well, which explicitly track directedness and can store igraph’s\nnode and edge attributes. All functions that accept a graph can read graph classes or matrices\nand functions that return a graph accept the repr keyword to choose between a full matrix,\nsparse matrix, or graph class. This design choice streamlines workflows, allowing researchers\nto combine MATLAB’s native functions with igraph’s algorithms without the need for a new\nigraph specific data type, converting between representations, or redundant coding.\n\nComparison to builtin graph algorithms\nWhile MATLAB provides graph datatypes and a few algorithms for those graphs, the set\nof available graph algorithms is limited and does not provide recently published methods.\nThe igraph library provides many missing algorithms made accessible to MATLAB through",
+   "margin_text": "DOI: 10.21105/joss.08622\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Daniel S. Katz\nReviewers:\n• @gartavanis\n• @platipodium\n\nSubmitted: 25 June 2025\nPublished: 05 September 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3039,
+   "char_end": 6959,
+   "text": "this toolbox, including those pertaining to generating graphs (such as through generate or\nrandgame for stochastic graphs), reading and writing common graph file types, community\ndetection, comparing community structure, and rewiring graphs. All methods supplied by\nmatlab-igraph work on the graph datatypes but they can also be applied directly to matrices,\nin contrast to the builtin graph algorithms which can only be used with graphs types, allowing\nusers to continue working with the matrix syntax experienced MATLAB programmers have\nbecome familiar with. For this reason, matlab-igraph provides replacements for several builtin\nfunctions like numnodes and numedges, isisomorphic, degree, etc. that will work equivalently\non both adjacency matrices and graphs, making it simple to create higher level graph functions\nthat can be used with either datatype.\n\nmxIgraph\nIn addition to the igraph functions, I provide a standard for creating new graph functions using\nMATLAB’s mex engine and the igraph C library to compile code for use in MATLAB. To\naid with this, the toolbox includes the bridge C library mxIgraph for communicating between\nMATLAB’s C API and igraph and the igutils namespace for consistent argument handling\nthroughout the toolbox. The mxIgraph library exposes functions for converting between\nMATLAB and igraph data types, predicates for working with graphs, and a set of methods\nfor parsing argument structures created by MATLAB’s argument blocks in C. When large\ngraphs are involved, C can reduce the memory demand over writing in MATLAB. Specifically,\nmemory usage can be an issue in MATLAB when using “pairwise-reduce” patterns or parallel\ncomputation. For computation on vectors, a common pattern is performing a pairwise function\n(like an outer-product) on two vectors and then reducing over an axis. For an 𝑚 × 1 and an\n𝑛 × 1 vector, this leads to an 𝑚 × 𝑛 intermediary matrix that is then reduced back down to\na vector with a sum along the rows or similar operation. By using for-loops in C instead of\nhigh-level linear algebra packages, the final vector can be created directly. This reduces the\n𝒪(𝑚𝑛) memory requirements to 𝒪(𝑚). If the code can be written to run in parallel, C supports\nmultithreading, in contrast to MATLAB’s parallel toolbox which is based on multiprocessing,\na technique that requires cloning data across each worker, potentially exhausting memory\nwhen used with large graphs, while high overhead can cause performance to be worse than\nserial processing for smaller graphs. Multithreading allows memory to be shared across threads,\nenabling efficient parallel processing on graphs of all sizes and does not require the MATLAB\nparallel toolbox.\nThe igutils namespace within the toolbox complements the mxIgraph by standardizing\nparsing of common arguments, ensuring consistency across functions. For example, igutils\nprovides argument parser classes for functions that accept graphs and a second for those that\nreturn a graph, these classes organize common arguments and define acceptable values in\na single location. If mxIgraph is extended to handle other types in the future, all MATLAB\nfunctions using the igutils classes and predicates for argument parsing will automatically be\nupdated as well. Together, these components lower the barrier to implement efficient graph\ncode for MATLAB.\n\nReferences\n\nCsardi, G., & Nepusz, T. (2006). The igraph software. Complex Syst, 1695, 1-9.\nGaiteri, C., Connell, D. R., Sultan, F. A., Iatrou, A., Ng, B., Szymanski, B. K., Zhang, A.,\n& Tasaki, S. (2023). Robust, scalable, and informative clustering for diverse biological\nnetworks. Genome Biology, 24(1), 228. https://doi.org/10.1186/s13059-023-03062-0\nGoh, K.-I., Cusick, M. E., Valle, D., Childs, B., Vidal, M., & Barabási, A.-L. (2007). The\nhuman disease network. Proceedings of the National Academy of Sciences, 104(21),\n8685-8690. https://doi.org/10.1073/pnas.0701361104",
+   "margin_text": ""
+  }
+ ]
+}

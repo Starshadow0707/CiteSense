@@ -1,0 +1,70 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P129",
+ "doi": "10.21105/joss.00100",
+ "title": "rucrdtw: Fast time series subsequence search in R",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.00100.pdf",
+ "pdf_sha256": "4005acc8fa317936b3716d9569610cb8414392f8330097163f67883bde721f5a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 159,
+   "doc_offset": 159,
+   "heading_end": 166,
+   "bbox": [
+    166.9,
+    226.3,
+    228.2,
+    240.7
+   ],
+   "section_end": 1477
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1477,
+   "doc_offset": 1477,
+   "heading_end": 1487,
+   "bbox": [
+    166.9,
+    494.2,
+    237.5,
+    508.6
+   ],
+   "section_end": 2538
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2406,
+   "text": "rucrdtw: Fast time series subsequence search in R\nPhilipp H Boersch-Supan1\n\n1 Department of Geography and Emerging Pathogens Institute, University of Florida\n\nSummary\n\nDynamic Time Warping (DTW) methods provide algorithms to optimally map a given\ntime series onto all or part of another time series (Berndt and Clifford 1994). The remaining cumulative distance between the series after the alignement is a useful distance\nmetric in time series data mining applications for tasks such as classification, clustering,\nand anomaly detection.\nCalculating a DTW alignment is computationally relatively expensive, and as a consequence DTW is often a bottleneck in time series data mining applications. The UCR\nSuite (Rakthanmanon et al. 2012) provides a highly optimized algorithm for best-match\nsubsequence searches that avoids unnecessary distance computations and thereby enables\nfast DTW and Euclidean Distance queries even in data sets containing trillions of observations.\nA broad suite of DTW algorithms is implemented in R in the dtw package (Giorgino 2009).\nThe rucrdtw R package provides complementary functionality for fast similarity searches\nby providing R bindings for the UCR Suite via Rcpp (Eddelbuettel and Francois 2011).\nIn addition to queries and data stored in text files, rucrdtw also implements methods for\nqueries and/or data that are held in memory as R objects, as well as a method to do fast\nsimilarity searches against reference libraries of time series.\n\nReferences\n\nBerndt, Donald J, and James Clifford. 1994. “Using Dynamic Time Warping to Find\nPatterns in Time Series.” In KDD Workshop, 10:359-70. 16. AAAI. http://www.aaai.\norg/Library/Workshops/1994/ws94-03-031.php.\nEddelbuettel, Dirk, and Romain Francois. 2011. “Rcpp: Seamless R and C++ Integration.” Journal of Statistical Software 40 (1): 1-18. doi:10.18637/jss.v040.i08.\nGiorgino, Toni. 2009. “Computing and Visualizing Dynamic Time Warping Alignments in R: The Dtw Package.”\nJournal of Statistical Software 31 (7):\n1-24.\ndoi:10.18637/jss.v031.i07.\nRakthanmanon, Thanawin, Bilson Campana, Abdullah Mueen, Gustavo Batista, Brandon\nWestover, Qiang Zhu, Jesin Zakaria, and Eamonn Keogh. 2012. “Searching and Mining\nTrillions of Time Series Subsequences Under Dynamic Time Warping.” In Proceedings\nof the 18th ACM SIGKDD International Conference on Knowledge Discovery and Data\nMining, 262-70. ACM. doi:10.1145/2339530.2339576.",
+   "margin_text": "DOI: 10.21105/joss.00100\nSoftware\n• Review\n• Repository\n• Archive\n\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2408,
+   "char_end": 2538,
+   "text": "Figure 1: Figure 1: UCR DTW is approximately 3 orders of magnitude faster than a naive sliding-\n\nwindow search using DTW distance.",
+   "margin_text": ""
+  }
+ ]
+}

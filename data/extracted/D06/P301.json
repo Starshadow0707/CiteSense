@@ -1,0 +1,215 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P301",
+ "doi": "10.21105/jose.00168",
+ "title": "pendsim: Developing, Simulating, and Visualizing Feedback Controlled Inverted Pendulum Dynamics",
+ "pdf_file": "data/pdfs/D06/10.21105.jose.00168.pdf",
+ "pdf_sha256": "1a17fc1fabc76c11d0b8c33a2c4515a0da5b0ec48c516503a5d35637051ce417",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 221,
+   "doc_offset": 221,
+   "heading_end": 228,
+   "bbox": [
+    166.9,
+    257.7,
+    228.2,
+    272.0
+   ],
+   "section_end": 1169
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1169,
+   "doc_offset": 1169,
+   "heading_end": 1186,
+   "bbox": [
+    166.9,
+    460.7,
+    289.7,
+    475.0
+   ],
+   "section_end": 2384
+  },
+  {
+   "heading": "Example Usage",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2384,
+   "doc_offset": 2384,
+   "heading_end": 2397,
+   "bbox": [
+    166.9,
+    704.8,
+    267.3,
+    719.1
+   ],
+   "section_end": 5293
+  },
+  {
+   "heading": "Package Features",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 5293,
+   "heading_end": 5309,
+   "bbox": [
+    166.9,
+    100.2,
+    282.4,
+    114.5
+   ],
+   "section_end": 5311
+  },
+  {
+   "heading": "A core pendulum/simulation module. (sim.py)",
+   "number": "A",
+   "level": 2,
+   "page": 4,
+   "page_offset": 18,
+   "doc_offset": 5311,
+   "heading_end": 5354,
+   "bbox": [
+    166.9,
+    134.1,
+    424.4,
+    146.3
+   ],
+   "section_end": 5695
+  },
+  {
+   "heading": "Controllers, Estimators, etc. (controller.py)",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 402,
+   "doc_offset": 5695,
+   "heading_end": 5740,
+   "bbox": [
+    166.9,
+    331.9,
+    418.1,
+    344.1
+   ],
+   "section_end": 6362
+  },
+  {
+   "heading": "Visualization (viz.py):",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 1069,
+   "doc_offset": 6362,
+   "heading_end": 6385,
+   "bbox": [
+    166.9,
+    573.4,
+    291.9,
+    585.6
+   ],
+   "section_end": 6955
+  },
+  {
+   "heading": "Example Notebooks:",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 6955,
+   "heading_end": 6973,
+   "bbox": [
+    166.9,
+    99.5,
+    280.1,
+    111.5
+   ],
+   "section_end": 7279
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 324,
+   "doc_offset": 7279,
+   "heading_end": 7289,
+   "bbox": [
+    166.9,
+    300.4,
+    237.6,
+    314.8
+   ],
+   "section_end": 7623
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2567,
+   "text": "pendsim: Developing, Simulating, and Visualizing\nFeedback Controlled Inverted Pendulum Dynamics\nMike Sutherland1 and David A. Copp1\n\n1 Department of Mechanical and Aerospace Engineering, University of California, Irvine\n\nSummary\n\nThis package is a companion tool for exploring dynamics, control, and machine learning for the canonical cart-and-pendulum system. It includes a software simulation of\nthe cart-and-pendulum system, a visualizer tool to create animations of the simulated\nsystem, and sample implementations for controllers and state estimators. The user can\nuse any platform or the browser to run the pendsim Python package. It gives the user\na plug-and-play sandbox to design and analyze controllers for the inverted pendulum,\nand is compatible with Python’s rich landscape of third-party scientific programming and\nmachine learning libraries.\nThe package is useful for a wide range of curricula, from introductory mechanics to\ngraduate-level control theory. The inverted pendulum is a canonical example in control\ntheory (See, e.g. (Aström & Murray, 2008)). A set of example notebooks provide a\nstarting point for introductory and graduate-level topics.\n\nStatement of need\n\nCurricula in the study of dynamical systems and control can be quite abstract. When a\nstudent studies the abstract mathematical model of a system they have difficulty seeing\nthe effects of control and modeling parameters. Because of this, direct experimentation\nis a natural way to better understand how these systems evolve over time given different\ncontrollers and parameters.\nPhysical laboratory setups are expensive, time-consuming, and limited to four or five\nstudents at a time. Virtual experiments are cheap, easy-to-setup, and accomodate hundreds of students at a time. Virtual experiments can augment course content, even for\nremote-only instruction. The virtual platform allows students to share their work, run\nexperiments collaboratively or individually, and develop controllers or investigate system\ndynamics in a fast design-test loop.\nInstructors can design experiments in pendsim, and subsequently measure any system\nparameter or variable, including the animation of the system. The package includes\nvisualizations and pre-built controllers. The package is a great companion to any control\nor dynamical systems course material, in either a virtual, hybrid, or in-person context.\n\nExample Usage\n\nThe software is a virtual laboratory. Users create an experiment by specifying a set\nof parameters: the pendulum (mass, length, friction, and so on), and the simulation",
+   "margin_text": "DOI: 10.21105/jose.00168\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 11 January 2022\nPublished: 04 March 2023\nLicense\nAuthors of papers retain copyright and release the work under\na Creative Commons Attribution\n4.0 International License (CC BY\n4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2569,
+   "char_end": 4403,
+   "text": "parameters (such as external forces). The user can then design and apply a control policy\nin the simulation. Finally, the user can view the results of the simulation. The ability to\nrapidly create and run experiments allows for fast design-test loops.\nThis design-test-visualize sequence also allows instructors to introduce students to new\ntopics and create interactive assignments that can augment theoretical class discussions\nand hardware experiments. Thus, pendsim may be naturally used in engineering courses\nrelated to dynamics and control that are taught in any format, including in-person, hybrid,\nand online settings. An example PID Controller Design Assignment notebook is available\nto show how students may use pendsim in a course assignment.\nThe following simple example (Example 1) shows the ease of creating, modeling, and\nvisualizing a proportional-integral-derivative controller:\n\n### Example 1\n# define simulation parameters\ndt, t_final = 0.01, 5.0\ndef forcing_func(t):\nreturn 10 * np.exp(-(((t - 2.0) / 0.2) ** 2))\n\n# define pendulum parameters\npend = sim.Pendulum(\n2.0, # Large mass, 2.0 kg\n1.0, # Small mass, 1.0 kg\n2.0, # length of arm, 2.0 meter\n# state inputs are stored as numpy arrays:\n# [x, xdot, theta, thetadot]\ninitial_state=np.array([0.0, 0.0, 0.1, 0.0]),\n)\n\n# PID gains\nkp, ki, kd = 50.0, 0.0, 5.0\n# controllers are stored in the controller module.\ncont = controller.PID((kp, ki, kd))\n\n# create simulation object\nsimu = sim.Simulation(\n# timestep, simulation time, and forcing function\ndt, t_final, forcing_func,\n# simulate gaussian noise added to state measurements\nnoise_scale=np.array([0.05, 0.05, 0.05, 0.05])\n)\n\n# run simulation with controller and pendulum objects\nresults = simu.simulate(pend, cont)\n\n# create an animation of the results\nvisu = viz.Visualizer(results, pend)\nani = visu.animate()",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4405,
+   "char_end": 5291,
+   "text": "Figure 1: A still from the animation module. Here, a force pushes to the right (shown in red) while\nthe controller pushes to the left to stabilize the pendulum (shown in blue).\n\nRich plots of any system attribute are easy to generate. This example shows the plot in\nFigure 2:\n\n### Example 2\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots()\n\nax.plot(results[(\"state\", \"t\")])\nax.scatter(\nresults.index, results[(\"measured state\", \"t\")].values,\ncolor=\"black\", marker=\".\",\n)\nax.set_ylabel(\"Angle (Radians)\")\nax.set_xlabel(\"Time (s)\")\nax.set_title(\"Pendulum Angle\")\nplt.show()\n\nFigure 2: This plot (generated by the code in Example 2) shows the angle of the pendulum over\n\ntime as it evolves in simulation. The black dots show the measured angle, while the line shows an\nUnscented Kalman Filter estimation of the angle. Such plots are easy to generate from outputs of\nthe simulation.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5293,
+   "char_end": 6953,
+   "text": "Package Features\n\nA core pendulum/simulation module. (sim.py)\n\nThis simulates the system dynamics and allows for external forces on the pendulum. Users\ncan specify:\n\n• pendulum parameters (e.g., masses, length, friction, etc.)\n\n• a time period over which to simulate\n\n• an external forcing function (e.g., push)\n\n• noise characteristics\n\n• a timestep for the simulation\n\n• a controller to use, if any\n\nControllers, Estimators, etc. (controller.py)\n\nSeveral controller implementations are pre-built. These include:\n\n• Bang Bang (On-Off) controller\n\n• Proportional-Integral-Derivative (PID) controller\n\n• Linear Quadratic Regulator (LQR) controller\n\n• State estimation using an Unscented Kalman Filter (UKF) (implemented with package filterpy (Labbe, 2021) )\n\n• Energy Swing-Up Controller\n\nThe user can implement any control policy by creating a new custom controller class.\nUsers can test new open-ended controller designs. Controllers can dump data into the\nsimulation results so that intermediate control inputs are accessible to the final results of\nthe simulation.\n\nVisualization (viz.py):\n\nThe simulation results are visualized in viz.py. The ‘matplotlib’ (Hunter, 2007) backend\ndraws animations of the inverted pendulum and plots from the simulation. The visualization uses the results of the simulation to draw the inverted pendulum, including the\nexternal and control forces applied to it. The animation module allows for the system\nto plot real-time simulation data (e.g., data used by the controller) side by side with the\nanimation.\nThe results of the simulation are easy to query and plot. This makes investigating the\nsimulation easy and intuitive.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6955,
+   "char_end": 7623,
+   "text": "Example Notebooks:\n\nThe repository includes several notebooks which show the capabilities of the package.\nExample notebooks are hosted on Google Colab:\n\n• Animated Plots\n\n• System Linearization\n\n• PID Tuning\n\n• PID Controller Design Assignment\n\n• Applying a state estimator for better control\n\n• Swing-up by Energy Control\n\nReferences\n\nAström, K. J., & Murray, R. M. (2008). Feedback systems. Princeton University Press.\nhttps://doi.org/10.1515/9781400828739\nHunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing in Science &\nEngineering, 9(3), 90-95. https://doi.org/10.1109/MCSE.2007.55\nLabbe, R. (2021). Filterpy. https://github.com/rlabbe/filterpy",
+   "margin_text": ""
+  }
+ ]
+}

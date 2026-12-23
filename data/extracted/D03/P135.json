@@ -1,0 +1,119 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P135",
+ "doi": "10.21105/joss.01075",
+ "title": "Yellowbrick: Visualizing the Scikit-Learn Model Selection Process",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.01075.pdf",
+ "pdf_sha256": "b5629fe482ecaec3a3b709d86be6694c49cadfd940d0a22aac00fc9ab77a807d",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 131,
+   "doc_offset": 131,
+   "heading_end": 138,
+   "bbox": [
+    166.9,
+    248.3,
+    228.2,
+    262.6
+   ],
+   "section_end": 6584
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 960,
+   "doc_offset": 6584,
+   "heading_end": 6600,
+   "bbox": [
+    166.9,
+    272.0,
+    291.7,
+    286.4
+   ],
+   "section_end": 7829
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 2205,
+   "doc_offset": 7829,
+   "heading_end": 7839,
+   "bbox": [
+    166.9,
+    510.6,
+    237.5,
+    524.9
+   ],
+   "section_end": 9356
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 3321,
+   "text": "Yellowbrick: Visualizing the Scikit-Learn Model Selection\nProcess\nBenjamin Bengfort1 and Rebecca Bilbro1\n\n1 Georgetown University\n\nSummary\n\nDiscussions of machine learning are frequently characterized by a singular focus on algorithmic behavior. Be it logistic regression, random forests, Bayesian methods, or artificial\nneural networks, practitioners are often quick to express their preference. However, model\nselection is more nuanced than simply picking the “right” or “wrong” algorithm. In practice, the workflow includes multiple iterations through feature engineering, algorithm\nselection, and hyperparameter tuning - summarized by Kumar et al. as a search for the\nmaximally performing model selection triple (Kumar, McCann, Naughton, & Patel, 2016).\n“Model selection,” they explain, “is iterative and exploratory because the space of [model\nselection triples] is usually infinite, and it is generally impossible for analysts to know a\npriori which [combination] will yield satisfactory accuracy and/or insights.”\nTreating model selection as search has led to automation through grid search methods,\nstandardized APIs, drag and drop GUIs, and specialized database systems. However,\nthe search problem is computationally intractable and research in both machine learning\n(Wickham, Cook, & Hofmann, 2015) and visual analytics (Liu, Wang, Liu, & Zhu, 2017)\nsuggests human intuition and guidance can more effectively hone in on quality models\nthan exhaustive optimization methods. By visualizing the model selection process, data\nscientists can interactively steer towards final, interpretable models and avoid pitfalls and\ntraps (Kapoor, Lee, Tan, & Horvitz, 2010).\nYellowbrick is a response to the call for open source visual steering tools. For data scientists, Yellowbrick helps evaluate the stability and predictive value of machine learning\nmodels and improves the speed of the experimental workflow. For data engineers, Yellowbrick provides visual tools for monitoring model performance in real world applications.\nFor users of models, Yellowbrick provides visual interpretation of the behavior of the\nmodel in high dimensional feature space. Finally, for students, Yellowbrick is a framework for understanding a large variety of algorithms and methods.\nImplemented in Python, the Yellowbrick visualization package achieves steering by extending both scikit-learn (Pedregosa et al., 2011) and Matplotlib (Hunter, 2007). Like\nYellowbrick, both scikit-learn and Matplotlib are extensions of SciPy (Jones, Oliphant,\nPeterson, & others, n.d.), libraries intended to facilitate scientific computing. Scikit-learn\nprovides a generalized API for machine learning by exposing the concept of an Estimator,\nan object that learns from data. Yellowbrick in turn extends this concept with the idea of\na Visualizer, an object that both learns from data and visualizes the result. Visualizers\nwrap Matplotlib procedures to produce publication-ready figures and rich visual analytics.\nBecause Yellowbrick is part of a rich visual and machine learning ecosystem, it provides\nvisualizations for feature and target analysis, classification, regression, and clustering\nmodel visualization, hyperparameter tuning, and text analysis. A few selected examples\nof visual diagnostics for model selection and their interpretations follow.",
+   "margin_text": "DOI: 10.21105/joss.01075\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 30 July 2018\nPublished: 24 March 2019\nLicense\nAuthors of papers retain copyright\nand release the work under a Creative Commons Attribution 4.0 International License (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3323,
+   "char_end": 5515,
+   "text": "Figure 1: Feature Analysis\n\nFigure 2: Regression Model Tuning\n\nBecause “more data beats better algorithms” (Rajaraman, 2008), the first step to creating\nvalid, predictive models is to find the minimum set of features that predicts the dependent\nvariable. Generally, this means finding features that describe data in high dimensional\nspace that are separable (i.e., by a hyperplane). Tools like RadViz, ParallelCoordinates,\nand Manifold help visualize high dimensional data for quick diagnostics. Bayesian models and regressions suffer when independent variables are collinear (i.e., exhibit pairwise\ncorrelation). Rank2D visualizations show pairwise correlations among features and can\nfacilitate feature elimination.\nRegression models hypothesize some underlying function influenced by noise whose central\ntendency can be inferred. The PredictionError visualizer shows the relationship of\nactual to predicted values, giving a sense of heteroskedasticity in the target, or regions\nof more or less error as predictions deviate from the 45 degree line. The ResidualsPlot\nshows the relationship of error in the training and test data and can also show regions of\nincreased variability in the predictive model.\nClassification analysis focuses on the precision and recall of the model’s prediction of\nindividual classes. The ClassificationReport visualizer allows for rapid comparison\nbetween models as a visual heatmap of these metrics. The DiscriminationThreshold\nvisualizer for binary classifiers shows how adjusting the threshold for positive classification\nmay influence precision and recall globally, as well as the number of points that may\nrequire manual checking for stricter determination.\nSearching for structure in unlabelled data can be challenging because evaluation is largely\nqualitative. When using K-Means models, choosing K has a large impact on the quality\nof the analysis; the KElbowVisualizer can help select the best K given computational\nconstraints. The SilhouetteVisualizer shows the relationship of points in each cluster\nrelative to other clusters and gives an overview of the composition and size of each cluster\nwhich may hint at how models group similar data points.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5517,
+   "char_end": 5622,
+   "text": "Figure 3: Classification Model Tuning\n\nFigure 4: Clustering Model Tuning\n\nFigure 5: Hyperparameter Tuning",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5624,
+   "char_end": 8864,
+   "text": "Yellowbrick also offers several other techniques for hyperparameter tuning. Model and\nregression-specific AlphaSelection visualizers help identify the impact of regularization\non linear models and the influence of complexity on the trade-off between error due to bias\nor variance. More generally, the LearningCurve visualizer shows how sensitive models\nare to the amount of data the model is trained on.\nYellowbrick includes many more visualizations, intended to fit directly into the machine\nlearning workflow, and many more are being added in each new release. From text analysisspecific visualizations to missing data analysis, to a contrib module that focuses on other\nmachine learning libraries, Yellowbrick has tools to facilitate all parts of hypothesis driven\ndevelopment. The source code for Yellowbrick has been archived to Zenodo and the most\nrecent version can be obtained with the linked DOI: (Bengfort, Bilbro, Danielsen, Gray,\n& others, 2018).\n\nAcknowledgements\n\nSince we first introduced the idea of Yellowbrick at PyCon 2016, many people have joined\nus and stuck with us through 12 releases, ensuring the success of the project. Nathan\nDanielsen joined very early on and was one of our first maintainers, bringing an engineering\nperspective to our work and giving us much needed stability in testing. Larry Gray, Neal\nHumphrey, Jason Keung, Prema Roman, Kristen McIntyre, Jessica D’Amico and Adam\nMorris have also all joined our project as maintainers and core contributors, and we can’t\nthank them enough.\nYellowbrick would not be possible without the invaluable contributions of those in the\nPython and Data Science communities. At the time of this writing, GitHub reports that\n46 contributors have submitted pull requests that have been merged and released, and we\nexpect this number to continue to grow. Every week, users submit feature requests, bug\nreports, suggestions and questions that allow us to make the software better and more\nrobust. Others write blog posts about using Yellowbrick, encouraging both newcomers\nand seasoned practitioners to more fully understand the models they are fitting. Our\nsincere thanks to the community for their ongoing support and participation.\n\nReferences\n\nBengfort, B., Bilbro, R., Danielsen, N., Gray, L., & others. (2018). Yellowbrick. doi:10.\n5281/zenodo.1206239\nHunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing In Science &\nEngineering, 9(3), 90-95. doi:10.1109/MCSE.2007.55\nJones, E., Oliphant, T., Peterson, P., & others. (n.d.). SciPy: Open source scientific tools\nfor Python. Retrieved from http://www.scipy.org/\nKapoor, A., Lee, B., Tan, D., & Horvitz, E. (2010). Interactive optimization for steering machine classification. In Proceedings of the sigchi conference on human factors in\ncomputing systems (pp. 1343-1352). ACM. doi:10.1145/1753326.1753529\nKumar, A., McCann, R., Naughton, J., & Patel, J. M. (2016). Model selection management systems: The next frontier of advanced analytics. ACM SIGMOD Record, 44(4),\n17-22. doi:10.1145/2935694.2935698\nLiu, S., Wang, X., Liu, M., & Zhu, J. (2017). Towards better analysis of machine learning\nmodels: A visual analytics perspective. Visual Informatics, 1(1), 48-56. doi:10.1016/j.\nvisinf.2017.01.006",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8866,
+   "char_end": 9356,
+   "text": "Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel,\nM., et al. (2011). Scikit-learn: Machine learning in Python. Journal of Machine Learning\nResearch, 12, 2825-2830.\nRajaraman, A. (2008). More data usually beats better algorithms. Datawocky Blog.\nWickham, H., Cook, D., & Hofmann, H. (2015). Visualizing statistical models: Removing\nthe blindfold. Statistical Analysis and Data Mining: The ASA Data Science Journal, 8(4),\n203-225. doi:10.1002/sam.11271",
+   "margin_text": ""
+  }
+ ]
+}

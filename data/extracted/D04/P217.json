@@ -1,0 +1,183 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P217",
+ "doi": "10.21105/joss.05256",
+ "title": "gemlog: Data Conversion for the Open-Source Gem Infrasound Logger",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.05256.pdf",
+ "pdf_sha256": "0d46cd3b03d019eb86dc273f56414c268897c9b3cb19fe2d4c4e087b5c70c5dc",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 314,
+   "doc_offset": 314,
+   "heading_end": 321,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 1118
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1118,
+   "doc_offset": 1118,
+   "heading_end": 1135,
+   "bbox": [
+    166.9,
+    420.9,
+    279.9,
+    434.8
+   ],
+   "section_end": 3705
+  },
+  {
+   "heading": "Use in Research",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 356,
+   "doc_offset": 3705,
+   "heading_end": 3720,
+   "bbox": [
+    166.9,
+    168.2,
+    264.2,
+    182.1
+   ],
+   "section_end": 4567
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1218,
+   "doc_offset": 4567,
+   "heading_end": 4575,
+   "bbox": [
+    166.9,
+    386.2,
+    218.1,
+    400.1
+   ],
+   "section_end": 6325
+  },
+  {
+   "heading": "Demonstrations",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2976,
+   "doc_offset": 6325,
+   "heading_end": 6339,
+   "bbox": [
+    166.9,
+    711.8,
+    261.6,
+    725.8
+   ],
+   "section_end": 7188
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 7188,
+   "heading_end": 7204,
+   "bbox": [
+    166.9,
+    102.0,
+    281.3,
+    115.9
+   ],
+   "section_end": 7253
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 65,
+   "doc_offset": 7253,
+   "heading_end": 7263,
+   "bbox": [
+    166.9,
+    158.3,
+    231.8,
+    172.2
+   ],
+   "section_end": 11663
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3347,
+   "text": "gemlog: Data Conversion for the Open-Source Gem\nInfrasound Logger\nJacob F. Anderson 1¶, Kevin S. Anderson 2, and Tamara Beschorner 3\n\n1 Department of Geosciences, Boise State University, USA 2 Independent Researcher 3 Oregon Hazards\nLab, Earth Science Department, University of Oregon, USA ¶ Corresponding author\n\nSummary\n\nInfrasound (low-frequency pressure waves in air) is widely used as a geophysical method for\nmonitoring powerful, often hazardous processes like volcanic explosions, nuclear tests, bolides,\navalanches, mudflows, and earthquakes. Infrasound can also be used to monitor changes in\natmospheric wind fields, and balloon-borne infrasound has been proposed as a means of seismic\nmonitoring on planets like Venus where ground-based monitoring is impractical. In infrasound\nresearch campaigns, signals are typically recorded to disks by unsupervised, non-telemetered\ninstruments, and recordings must be converted to standard data formats before analysis and\ndistribution. The gemlog package handles data conversion and facilitates data analysis for an\nopen-source instrument, the Gem Infrasound Logger.\n\nStatement of need\n\nThe Gem Infrasound Logger (Anderson et al., 2018) is an approach to infrasound recording\nwhere the sensor and data logger are built into a single cable-free package that is easy to\nconceal and permits arbitrary sensor network geometries. Additionally, it has a low cost and\nweight, runs for months on alkaline batteries, and has a simple, fast installation procedure.\nThese characteristics make it a good choice for temporary infrasound campaigns. By contrast,\nmost campaigns that do not use the Gem use analog infrasound sensors that, via long cables,\nconnect to multichannel data loggers built to record seismometers. This approach yields\nhigh-quality data but has several disadvantages: seismic data loggers are expensive, and sensor\ncables constrain the sensor network’s geometry, make a station prone to animal damage and\nvandalism due to their visibility and exposure, and account for a large share of a recording\nsite’s budget for weight, bulk, and setup time. These disadvantages are especially acute for\ntemporary recording campaigns (as opposed to permanent installations), which account for a\nlarge share of infrasound research.\nLike many geophysical data loggers, the Gem writes data in a non-standard raw format intended\nto balance firmware simplicity and performance, human readability, and compact file size.\nAlthough it is a human-readable text format that an expert can read and understand on\na line-by-line basis, data files consist of hundreds of thousands of lines with complicated\nformatting, meaning that reading it as a spreadsheet or data frame is impractical. Further,\noperations like clock drift corrections, data decompression, and conversion to standard file\nformats or classes must be performed to make the data accessible in standard visualization\nand analysis software. Users often need to convert data from 10 or more infrasound loggers\nspanning several weeks, meaning that thousands of files including billions of data points must\nbe processed efficiently. The gemlog Python package is a cross-platform tool to facilitate data\nconversion, and is essential for all Gem infrasound logger users.\nSome other geophysical data loggers used to record infrasound, for example the DiGOS",
+   "margin_text": "DOI: 10.21105/joss.05256\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Brian McFee\nReviewers:\n• @thelenwes\n• @hemmelig\n\nSubmitted: 18 November 2022\nPublished: 15 June 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3349,
+   "char_end": 6513,
+   "text": "DataCube-3 and Reftek RT-130, have non-standard raw data formats that must be converted\nto standard formats by software distributed by the manufacturer. Like gemlog, they conduct\ndata conversion as a simple command line operation. However, to the authors’ knowledge,\nnone of those software packages (or the raw data formats they convert) are open-source.\n\nUse in Research\n\nThe Gem Infrasound Logger (including gemlog) has been included in independent evaluations\nof infrasound instruments (Kramer et al., 2021; Slad & Merchant, 2021), and has been used\nin several past and upcoming publications, including the following:\n• Volcano monitoring (Bosa et al., 2021; Mock et al., 2020; Rosenblatt et al., 2022)\n• Monitoring atmospheric changes using infrasound (Averbuch et al., 2022; Dannemann\nDugick & Bowman, 2022)\n• Infrasound monitoring from high-altitude balloons (Bowman et al., 2020; Bowman &\nAlbert, 2018; Brissaud et al., 2021; Krishnamoorthy et al., 2020; Young et al., 2018)\n• River rapid infrasound monitoring (Gauvain et al., in prep.; Ronan, 2017; Scamfer &\nAnderson, submitted; Tatum et al., 2023)\n• Remotely monitoring earthquake ground shaking (Anderson et al., submitted; Scamfer\n& Anderson, submitted)\n\nFeatures\n\ngemlog (GPL-3 license) is a Python library that includes both terminal commands and Python\nfunctions. It is installable from PyPI and documented in terminal command help pages, Python\nfunction docstrings, and on Read the Docs.\n• Data conversion: Terminal commands gemconvert and gemconvert_single convert sets\nof raw files into standard data formats (typically miniSEED). Because infrasound analyses\nrequire sample timing to be approximately millisecond-precise, an essential part of this\nprocess is correcting clock drift using accurate times provided infrequently by the Gem’s\non-board GPS. Contiguous blocks of raw data are converted into contiguous blocks\nof output data, and the software identifies breaks in recording and includes the same\nbreaks in the output. On a typical laptop, conversion may take on the order of 10\nwall-clock seconds per day of data for one station (or, a unitless ratio of approximately\n10−4 between conversion time and data duration).\n• Instrument testing: Terminal command gem_verify_huddle_test is used to automatically examine waveform, state-of-health, and GPS data from several instruments recording\nin the same place at the same time (termed a “huddle test” in seismology/infrasound),\nand verify that all instruments are working properly.\n• Data analysis and visualization in Python: several Python functions facilitate working with\ndata, including plotting spectra of the Gem’s self-noise and standard environmental noise\nspecs set by the International Monitoring System, and deconvolving the Gem’s instrument\nresponse from recordings. gemlog is well-integrated with the common seismic/infrasound\ndata processing Python package obspy (Krischer et al., 2015) and uses its functions and\nclasses when possible.\n\nDemonstrations\ngemlog includes three demonstrations of its functionality, including example data, example\ncode, and explanations. These demonstrations cover the most common uses of gemlog.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6515,
+   "char_end": 7186,
+   "text": "• A typical data conversion, pre-processing, and inspection workflow, including using obspy\ntools to process and plot data and metadata (Figure 1).\n• Data conversion workflows that can be used for data lacking GPS data (typically\nrecorded at high-altitude, indoors, or underground) in which normal timing corrections\nare impossible.\n• A quality-control workflow to inspect an infrasound dataset from multiple instruments\nrecording simultaneously in the same location, verifying that all instruments appear to\nwork correctly and record similar data.\n\nFigure 1: Plot of an obspy.Stream of example infrasound data created by the main data conversion\n\nworkflow demonstration.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7188,
+   "char_end": 10531,
+   "text": "Acknowledgements\nThis work was funded by NSF award EAR-2122188.\n\nReferences\n\nAnderson, J. F., Johnson, J. B., Bowman, D. C., & Ronan, T. J. (2018). The Gem infrasound\nlogger and custom-built instrumentation. Seismological Research Letters, 89(1), 153-164.\nhttps://doi.org/10.1785/0220170067\nAnderson, J. F., Johnson, J. B., Mikesell, T. D., & Liberty, L. M. (submitted). Remote detection\nof earthquake ground shaking via high-resolution large-N infrasound beamforming.\nAverbuch, G., Ronac-Giannone, M., Arrowsmith, S., & Anderson, J. F. (2022). Evidence for\nshort temporal atmospheric variations observed by infrasonic signals: 1. The troposphere.\nEarth and Space Science, 9(3), e2021EA002036. https://doi.org/10.1029/2021ea002036\nBosa, A., Pineda, A., Mock, J., Roca, A., Johnson, J. B., Bejar, G., Waite, G., Gauvain, S.\nJ., & Bartel, B. (2021). Dynamics of rain-triggered lahars inferred from infrasound array\nand time-lapse camera correlation at Volcan de Fuego, Guatemala. AGU Fall Meeting\nAbstracts, 2021, V25D-0150.\nBowman, D. C., & Albert, S. A. (2018). Acoustic event location and background noise\ncharacterization on a free flying infrasound sensor network in the stratosphere. Geophysical\nJournal International, 213(3), 1524-1535. https://doi.org/10.1093/gji/ggy069\nBowman, D. C., Norman, P. E., Pauken, M. T., Albert, S. A., Dexheimer, D., Yang, X.,\nKrishnamoorthy, S., Komjathy, A., & Cutts, J. A. (2020). Multihour stratospheric flights\nwith the heliotrope solar hot-air balloon. Journal of Atmospheric and Oceanic Technology,\n37(6), 1051-1066. https://doi.org/10.1175/jtech-d-19-0175.1\nBrissaud, Q., Krishnamoorthy, S., Jackson, J. M., Bowman, D. C., Komjathy, A., Cutts, J. A.,\nZhan, Z., Pauken, M. T., Izraelevitz, J. S., & Walsh, G. J. (2021). The first detection of\nan earthquake from a balloon using its acoustic signature. Geophysical Research Letters,\n48(12), e2021GL093013. https://doi.org/10.1029/2021gl093013\nDannemann Dugick, F., & Bowman, D. (2022). Data report: TurboWave I and II data\nrelease. Sandia National Lab.(SNL-NM), Albuquerque, NM (United States). https:\n//doi.org/10.2172/1863279\nGauvain, S. J., Anderson, J. F., Yager, E. M., & McNamara, J. P. (in prep.). Effects of\ndischarge and morphology on fluvial sound.\nKramer, A., Marty, J., & Doury, B. (2021). Current PTS activities related to low-cost\ninfrasound sensors. SnT 2021 CTBT Science and Technology Conference, 2021, T3.1-221.\nKrischer, L., Megies, T., Barsch, R., Beyreuther, M., Lecocq, T., Caudron, C., & Wassermann, J.\n(2015). ObsPy: A bridge for seismology into the scientific python ecosystem. Computational\nScience & Discovery, 8(1), 014003. https://doi.org/10.1088/1749-4699/8/1/014003\nKrishnamoorthy, S., Bowman, D. C., Komjathy, A., Pauken, M. T., Cutts, J. A., Carlo, M.\nD., Ardhuin, F., & Le Pichon, A. (2020). Infrasound measurements in the Arctic on a\nlong-duration balloon. https://hdl.handle.net/2014/52499\nMock, J., Anderson, J. F., Johnson, J. B., Rosenblatt, B., & Gauvain, S. J. (2020). Topographic\neffects of infrasound wave propagation. AGU Fall Meeting Abstracts, 2020, S001-0002.\nRonan, T. J. (2017). Fluvial seismo-acoustics: Characterizing temporally dependent river\nconditions through near river seismic and acoustic signals [PhD thesis, The University of\nNorth Carolina at Chapel Hill]. https://doi.org/10.17615/nseg-wy10",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10533,
+   "char_end": 11663,
+   "text": "Rosenblatt, B. B., Johnson, J. B., Anderson, J. F., Kim, K., & Gauvain, S. J. (2022).\nControls on the frequency content of near-source infrasound at open-vent volcanoes: A\ncase study from Volcán Villarrica, Chile. Bulletin of Volcanology, 84(12), 1-17. https:\n//doi.org/10.1007/s00445-022-01607-y\nScamfer, L. T., & Anderson, J. F. (submitted). Exploring background noise with a large-N\ninfrasound array: Waterfalls, thunderstorms, and earthquakes.\nSlad, G., & Merchant, B. (2021). Evaluation of low cost infrasound sensor packages. Sandia\nNational Lab.(SNL-NM), Albuquerque, NM (United States). https://doi.org/10.2172/\n1829264\nTatum, T. A., Anderson, J. F., & Ronan, T. J. (2023). Whitewater sound dependence\non discharge and wave configuration at an adjustable wave feature. ESS Open Archive.\nhttps://doi.org/10.22541/essoar.167397475.53275976/v1\nYoung, E. F., Bowman, D. C., Lees, J. M., Klein, V., Arrowsmith, S. J., & Ballard, C.\n(2018). Explosion-generated infrasound recorded on ground and airborne microbarometers\nat regional distances. Seismological Research Letters, 89(4), 1497-1506. https://doi.org/\n10.1785/0220180038",
+   "margin_text": ""
+  }
+ ]
+}

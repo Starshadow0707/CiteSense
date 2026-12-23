@@ -1,0 +1,151 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P574",
+ "doi": "10.21105/joss.04282",
+ "title": "pySBeLT: A Python software package for stochastic sediment transport under rarefied conditions",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.04282.pdf",
+ "pdf_sha256": "feb91b2fe71e0d9fe3172c8e62711a098e44488d01ae4e928ce11dfee66cdabd",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 255,
+   "doc_offset": 255,
+   "heading_end": 262,
+   "bbox": [
+    166.9,
+    268.2,
+    228.2,
+    282.6
+   ],
+   "section_end": 1661
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1661,
+   "doc_offset": 1661,
+   "heading_end": 1678,
+   "bbox": [
+    166.9,
+    503.8,
+    289.7,
+    518.1
+   ],
+   "section_end": 7879
+  },
+  {
+   "heading": "Figures",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 7879,
+   "heading_end": 7886,
+   "bbox": [
+    166.9,
+    101.7,
+    214.0,
+    116.0
+   ],
+   "section_end": 8165
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 8165,
+   "heading_end": 8181,
+   "bbox": [
+    166.9,
+    101.7,
+    291.7,
+    116.0
+   ],
+   "section_end": 8806
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 641,
+   "doc_offset": 8806,
+   "heading_end": 8816,
+   "bbox": [
+    166.9,
+    229.8,
+    237.6,
+    244.1
+   ],
+   "section_end": 12299
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3198,
+   "text": "pySBeLT: A Python software package for stochastic\nsediment transport under rarefied conditions\nSarah Zwiep ∗1 and Shawn M. Chartrand †1,2\n\n1 School of Environmental Science, Simon Fraser University 2 Department of Earth Sciences, Simon\nFraser University\n\nSummary\nGranular sediment of various sizes moves downstream along river beds when water flow is\ncapable of entraining particles from the bed surface. This process is known as bed load\nsediment transport because the particles travel close to the boundary. It is common to treat the\ntransport process as a predictive problem in which the mean transport rate past a stationary\nobservation point is a function of local water flow conditions and the grain size distribution of\nthe bed material (Ancey, 2020; Parker, 2008; Wainwright et al., 2015). However, a predictive\napproach to the bed load problem neglects the stochastic nature of transport due to the\nmovements of individual particles (Einstein, 1937; Furbish & Doane, 2021), and interactions\nbetween moving particles and those on the bed surface (Ancey et al., 2006, 2008; Lee &\nJerolmack, 2018). Here, we present an open-source Python model, pySBeLT, which simulates\nthe kinematics of rarefied particle transport (low rates) as a stochastic process along a riverbed\nprofile. pySBeLT is short for Stochastic Bed Load Transport. The primary aim of pySBeLT is\nto offer an efficient and reasonable numerical means to probe connections between individual\nparticle motions and local transport rates, or the flux. We suggest that pySBeLT is a suitable\nteaching tool to help introduce bed load transport to advanced undergraduate and graduate\nstudents alike.\n\nStatement of need\nResearch at the intersection of geomorphology, geophysics and hydraulics is increasingly focused\non building a theoretical foundation for the treatment of bed load transport as a stochastic\nphenomenon (Ancey, 2020; Furbish & Doane, 2021). Associated theories are commonly tested\nagainst laboratory data from “rarefied” transport conditions (Furbish et al., 2016), where\ntransport rates are low to moderate, interactions between two or more moving particles are rare,\nand a relatively small fraction of particles on the bed surface participate in transport (Ancey,\n2010; Fathel et al., 2015; Roseberry et al., 2012; Wu et al., 2020). For example, laboratory\nexperiments using a downstream light table counting device and conducted at roughly twice\nthe shear stress threshold for particle motion involve the transport of less than approximately\n12% of particles on the upstream bed surface (Chartrand, 2017). This result suggests that\nthe flux measured across a boundary or within an area of bed surface is directly linked to the\nmotions of individual particles arriving from upstream locations (Furbish et al., 2012).\nParticle motions are controlled by several influencing factors including fluid turbulence, the\nirregular bed surface, and collective effects (Ancey et al., 2006, 2008; Lee & Jerolmack, 2018).\nAs a result, the connection between particle movements and the bed load transport rate\nhas been difficult to formulate mathematically. pySBeLT provides an extensible framework\n\n∗co-first author\n†co-first author",
+   "margin_text": "DOI: 10.21105/joss.04282\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Katy Barnhart\nReviewers:\n• @pfeiffea\n• @tdoane\n\nSubmitted: 21 January 2022\nPublished: 03 June 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3200,
+   "char_end": 7877,
+   "text": "within Python to numerically examine correlations between upstream particle entrainment\nrates and travel distances, with downstream flux. pySBeLT was motivated by a birth-death,\nimmigration-emigration Markov model for bed load transport (Ancey, 2010; Ancey et al., 2008).\nHere, the movements of individual particles are represented by stochastic entrainment, motion,\nand deposition processes, and sediment flux is represented as a counting phenomenon where\nthe number of particles in motion above the bed surface is a random variable (Ancey et al.,\n2008). The model supports ensemble simulations so that repeat numerical experiments can be\nconducted efficiently, or the problem can be probed across a range of input parameter values\n(discussed below).\npySBeLT is run forward in time according to default or user specified parameter values. After\ninitialization, pySBeLT first constructs a bed of fixed particles of ‘set_diam’ in both the\ndownstream and cross-stream dimensions (one particle wide in the present build), and over a\ndownstream domain length ‘bed_length’. Bed surface particles of ‘particle_diam’ are then\nrandomly placed at vertices between fixed bed particles until the‘particle_pack_frac’ is met.\nVertices are defined by a contact point between two adjacent particles. The bed of surface\nparticles is then separated into ‘num_subregions’ set by the user. Subregion boundaries\noccur at domain locations set by a distance = ‘bed_length’ / ‘num_subregions’. Following\nconstruction of the bed surface the forward simulations are ready to commence.\nSimulation iterations involve three steps (Fig. 1): (1) the number of particle entrainment\nevents per ‘num_subregions’ are drawn from a Poisson pmf, and this is done randomly for\neach numerical step up to ‘iterations’; (2) surface particles from each subregion are randomly\nselected for entrainment, and if there are insufficient surface particles available for entrainment,\nthen all available particles are moved; (3) each entrained particle moves a distance according to\na randomly sampled value from either the normal or lognormal distribution (see THEORY.md\nfor more details), and is placed at the nearest vertex between two particles that is available\nfor placement. Placed particles are permitted to stack up to the ‘level_limit’ in height.\nParticles are not permitted to travel to the same available vertex. To stop this from occuring\nthe entrained particles are moved in random order and once a particle is placed on a vertex,\nthat vertex is no longer considered available for the present iteration. Travel distances of\nparticles that exceed ‘bed_length’ are returned and queued at the upstream boundary, and\nare introduced back into the domain at the next numerical step according to travel distance\nsampling described above. This specifially means that the particle travel distance which resulted\nin crossing of the downstream domain does not influence the travel distance of the particle\nwhen queued at the upstream domain-a new travel distance for such particles will be sampled\nduring the next numerical step. This overall process repeats for the specified ‘iterations’.\npySBeLT tracks a number of different parameters through a simulation: the vertical and\nhorizontal positions of every particle center, the randomly sampled number of entrainment\nevents, the number of particles actually entrained, the actual particle travel distance, the\nparticle ‘age’, or the number of numerical steps since last entrainment for every particle, and\nthe number of particles which cross all boundaries, i.e. sub-region and downstream at x_max.\nAll values, or the values needed to derive this information, are stored in HDF5 data files using\nthe h5py package (Collette, 2013).\npySBeLT produces a time varying signal of particle flux counted at the downstream domain (as\nwell as internal subregion domains), with a particle bed that changes through particle stacking\nand pile removal, and downstream motions of travel distance (Fig. 2). An implication of\nparticle stacking within the context of the pySBeLT stochastic framework is a time varying\nsignal of the average “particle age”, as well as the average “particle age range”, defined as the\ndifference of the maximum and minimum particle ages. The model can be readily modified\nto simulate kinematics using different probability distributions (see THEORY.md for more\ndetails), or examining particle age dynamics for deeper beds of particles available for transport.\nThe relatively simple parameterization of pySBeLT execution also makes it suitable for use as\na teaching tool within advanced undergraduate and graduate courses emphasizing bed load\nsediment transport.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7879,
+   "char_end": 8163,
+   "text": "Figures\n\nFigure 1. Graphic illustrating the three steps of particle transport modelling by py_SBeLT.\nThe ‘level_limit’ in height is set to 3 in the graphic.\n\nFigure 2. Example py_SBeLT output of particle flux at downstream boundary and particle\nbed configuration at numerical step 100",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8165,
+   "char_end": 11506,
+   "text": "Acknowledgements\nS. Zwiep was funded in part through an Undergraduate Student Research Award from the\nNational Science and Engineering Research Council of Canada (NSERC). S.M. Chartrand was\nfunded through a Postdoctoral Fellowship awarded by NSERC, and through internal research\nfunding provided by Simon Fraser University. The model was inspired by discussions with\nD.J. Furbish, who also provided useful input and critical feedback at various stages of model\ndevelopment and testing. K. Pierce also provided helpful feedback during model development.\nG. Baker provided insightful mentorship for S. Zwiep during improvements to the model.\n\nReferences\nAncey, C. (2020). Bedload transport: A walk between randomness and determinism. Part\n1. The state of the art. Journal of Hydraulic Research, 58(1), 1-17. https://doi.org/10.\n1080/00221686.2019.1702594\nAncey, C. (2010). Stochastic modeling in sediment dynamics: Exner equation for planar bed\nincipient bed load transport conditions. Journal of Geophysical Research: Earth Surface,\n115(F2). https://doi.org/10.1029/2009JF001260\nAncey, C., Böhm, T., Jodeau, M., & Frey, P. (2006). Statistical description of sediment\ntransport experiments. Physical Review E, 74(1), 11302-11302. https://doi.org/10.1103/\nPhysRevE.74.011302\nAncey, C., Davison, A. C., Böhm, T., Jodeau, M., & Frey, P. (2008). Entrainment and\nmotion of coarse particles in a shallow water stream down a steep slope. Journal of Fluid\nMechanics, 595, 83-114. https://doi.org/10.1017/S0022112007008774\nChartrand, S. M. (2017). Pool-riffle dynamics in mountain streams : Implications for maintenance, formation and equilibrium [PhD thesis, University of British Columbia]. https:\n//doi.org/10.14288/1.0349138\nCollette, A. (2013). Python and HDF5. O’Reilly.\nEinstein, H. A. (1937). Bedload transport as a probability problem [PhD thesis].\nFathel, S. L., Furbish, D. J., & Schmeeckle, M. W. (2015). Experimental evidence of statistical\nensemble behavior in bed load sediment transport. Journal of Geophysical Research: Earth\nSurface, 120(11), 2298-2317. https://doi.org/10.1002/2015JF003552\nFurbish, D. J., & Doane, T. H. (2021). Rarefied particle motions on hillslopes - Part 4: Philosophy. Earth Surface Dynamics, 9(3), 629-664. https://doi.org/10.5194/esurf-9-629-2021\nFurbish, D. J., Haff, P. K., Roseberry, J. C., & Schmeeckle, M. W. (2012). A probabilistic\ndescription of the bed load sediment flux: 1. Theory. Journal of Geophysical Research:\nEarth Surface, 117(F3), F03031-F03031. https://doi.org/10.1029/2012JF002352\nFurbish, D. J., Schmeeckle, M. W., Schumer, R., & Fathel, S. L. (2016). Probability\ndistributions of bed load particle velocities, accelerations, hop distances, and travel times\ninformed by Jaynes’s principle of maximum entropy. Journal of Geophysical Research:\nEarth Surface, 121(7), 1373-1390. https://doi.org/10.1002/2016JF003833\nLee, D. B., & Jerolmack, D. (2018). Determining the scales of collective entrainment in\ncollision-driven bed load. Earth Surface Dynamics, 6(4), 1089-1099. https://doi.org/10.\n5194/esurf-6-1089-2018\nParker, G. (2008). Transport of gravel and sediment mixtures. In M. Garcia (Ed.), Sedimentation engineering: Theory, measurements, modeling and practice (ASCE manuals and\nreports on engineering practice no. 110) (pp. 165-251). ASCE. https://doi.org/10.1061/\n9780784408148.ch03",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11508,
+   "char_end": 12299,
+   "text": "Roseberry, J. C., Schmeeckle, M. W., & Furbish, D. J. (2012). A probabilistic description of the\nbed load sediment flux: 2. Particle activity and motions. Journal of Geophysical Research:\nEarth Surface, 117(F3), F03032-F03032. https://doi.org/10.1029/2012JF002353\nWainwright, J., Parsons, A. J., Cooper, J. R., Gao, P., Gillies, J. A., Mao, L., Orford, J. D., &\nKnight, P. G. (2015). The concept of transport capacity in geomorphology. Reviews of\nGeophysics, 53(4), 1155-1202. https://doi.org/10.1002/2014RG000474\nWu, Z., Furbish, D. J., & Foufoula-Georgiou, E. (2020). Generalization of Hop Distance-Time\nScaling and Particle Velocity Distributions via a Two-Regime Formalism of Bedload Particle\nMotions. Water Resources Research, 56(1), e2019WR025116. https://doi.org/10.1029/\n2019WR025116",
+   "margin_text": ""
+  }
+ ]
+}

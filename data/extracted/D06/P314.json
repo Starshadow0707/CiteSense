@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P314",
+ "doi": "10.21105/joss.01087",
+ "title": "ReinforcementLearning: A Package to Perform Model-Free Reinforcement Learning in R",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.01087.pdf",
+ "pdf_sha256": "2634b4618f04debfb0d1f22364b87991aa2181bf19c335502235bbf971979295",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 191,
+   "doc_offset": 191,
+   "heading_end": 198,
+   "bbox": [
+    166.9,
+    256.6,
+    228.2,
+    271.0
+   ],
+   "section_end": 1811
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1811,
+   "doc_offset": 1811,
+   "heading_end": 1828,
+   "bbox": [
+    166.9,
+    554.9,
+    293.0,
+    569.2
+   ],
+   "section_end": 4937
+  },
+  {
+   "heading": "Functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1855,
+   "doc_offset": 4937,
+   "heading_end": 4950,
+   "bbox": [
+    166.9,
+    380.3,
+    251.1,
+    394.6
+   ],
+   "section_end": 7415
+  },
+  {
+   "heading": "Notes on performance",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 494,
+   "doc_offset": 7415,
+   "heading_end": 7435,
+   "bbox": [
+    166.9,
+    260.1,
+    312.9,
+    274.4
+   ],
+   "section_end": 9978
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 9978,
+   "heading_end": 9988,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 10629
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3080,
+   "text": "ReinforcementLearning: A Package to Perform\nModel-Free Reinforcement Learning in R\nNicolas Pröllochs1, 2 and Stefan Feuerriegel3\n\n1 University of Giessen 2 University of Oxford 3 ETH Zurich\n\nSummary\n\nReinforcement learning refers to a group of methods from artificial intelligence where an agent\nperforms learning through trial and error (Sutton & Barto, 1998). It differs from supervised\nlearning, since reinforcement learning requires no explicit labels; instead, the agent interacts\ncontinuously with its environment. That is, the agent starts in a specific state and then\nperforms an action, based on which it transitions to a new state and, depending on the\noutcome, receives a reward. Different strategies (e.g. Q-learning) have been proposed to\nmaximize the overall reward, resulting in a so-called policy, which defines the best possible\naction in each state. As a main advantage, reinforcement learning is applicable to situations\nin which the dynamics of the environment are unknown or too complex to evaluate (e.g. Mnih\net al., 2015). However, there is currently no package available for performing reinforcement\nlearning in R. As a remedy, we introduce the ReinforcementLearning R package, which\nallows an agent to learn the optimal behavior based on sampling experience consisting of states,\nactions and rewards (Pröllochs & Feuerriegel, 2017). Based on such training examples, the\npackage allows a reinforcement learning agent to learn an optimal policy that defines the best\npossible action in each state. Main features of ReinforcementLearning include, but are\nnot limited to:\n\n• Learning an optimal policy from a fixed set of a priori known transition samples\n• Predefined learning rules and action selection modes\n• A highly customizable framework for model-free reinforcement learning tasks\n\nStatement of Need\n\nReinforcement learning techniques can primarily be categorized in two groups, namely, modelbased and model-free approaches (Sutton & Barto, 1998). The former, model-based algorithms, rely on explicit models of the environment that fully describe the probabilities of state\ntransitions, as well as the consequences of actions and the associated rewards. Specifically,\ncorresponding algorithms are built upon explicit representations of the environment given in\nthe form of Markov decision processes. These MDPs can be solved by various, well-known\nalgorithms, including value iteration and policy iteration, in order to derive the optimal behavior of an agent. These algorithms are also implemented within the statistical software R.\nFor instance, the package MDPtoolbox solves such models based on an explicit formalization\nof the MDP, i.e. settings in which the transition probabilities and reward functions are known\na priori (Chades, Chapron, Cros, Garcia, & Sabbadin, 2017).\nThe second category of reinforcement learning comprises model-free approaches that forgo\nany explicit knowledge regarding the dynamics of the environment. These approaches learn\nthe optimal behavior through trial-and-error by directly interacting with the environment. In",
+   "margin_text": "DOI: 10.21105/joss.01087\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 22 October 2018\nPublished: 12 June 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3082,
+   "char_end": 6919,
+   "text": "this context, the learner has no explicit knowledge of either the reward function or the state\ntransition function (Sutton & Barto, 1998). Instead, the optimal behavior is iteratively inferred\nfrom the consequences of actions on the basis of past experience. As a main advantage, this\nmethod is applicable to situations in which the dynamics of the environment are unknown\nor too complex to evaluate. However, the available tools in R are not yet living up to the\nneeds of users in such cases. In fact, there is currently no package available that allows one\nto perform model-free reinforcement learning in R. Hence, users that aim to teach optimal\nbehavior through trial-and-error learning must implement corresponding learning algorithms\nin a manual way.\nAs a remedy, we introduce the ReinforcementLearning package for R, which allows an\nagent to learn the optimal behavior based on sampling experience consisting of states, actions\nand rewards (Pröllochs & Feuerriegel, 2017). The training examples for reinforcement learning\ncan originate from real-world applications, such as sensor data. In addition, the package is\nshipped with the built-in capability to sample experience from a function that defines the\ndynamics of the environment. In both cases, the result of the learning process is a highly\ninterpretable reinforcement learning policy that defines the best possible action in each state.\nThe package provides a remarkably flexible framework, which makes it readily applicable to a\nwide range of different problems. Among other functions, it allows one to customize a variety\nof learning parameters and elaborates on how to mitigate common performance in common\nsolution algorithms (e.g. experience replay). The package vignette demonstrates its use by\ndrawing upon common examples from the literature (e.g. finding optimal game strategies).\n\nFunctionality\n\nThe ReinforcementLearning package utilizes different mechanisms for reinforcement learning, including Q-learning and experience replay. It thereby learns an optimal policy based on\npast experience in the form of sample sequences consisting of states, actions and rewards.\nConsequently, each training example consists of a state-transition tuple (s i ; a i ; r i+1 ; s i+1 ) as\nfollows:\n\n• s i is the current environment state.\n• a i denotes the selected action in the current state.\n• r i+1 specifies the immediate reward received after transitioning from the current state\nto the next state.\n• s i+1 refers to the next environment state.\n\nThe training examples for reinforcement learning can (1) be collected from an external source\nand inserted into a tabular data structure, or (2) generated dynamically by querying a function\nthat defines the behavior of the environment. In both cases, the corresponding input must\nfollow the same tuple structure (s i ; a i ; r i+1 ; s i+1 ).\nLearning from pre-defined observations is beneficial when the input data is pre-determined\nor one wants to train an agent that replicates past behavior. In this case, one merely needs\nto insert a tabular data structure with past observations into the package. This might be\nthe case when the state-transition tuples have been collected from an external source, such\nas sensor data, and one wants to learn an agent by eliminating further interaction with the\nenvironment.\nAn alternative strategy is to define a function that mimics the behavior of the environment.\nOne can then learn an agent that samples experience from this function. Here the environment\nfunction takes a state-action pair as input. It then returns a list containing the name of the\nnext state and the reward. In this case, one can also utilize R to access external data sources,\nsuch as sensors, and execute actions via common interfaces. The structure of such a function\nis represented by the following pseudocode:",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6921,
+   "char_end": 9976,
+   "text": "environment <- function(state, action) {\n...\nreturn(list(\"NextState\" = newState,\n\"Reward\" = reward))\n}\n\nAfter specifying the environment function, one can use sampleExperience() to collect random sequences from it. Thereby, the input specifies number of samples (N), the environment\nfunction, the set of states (i.e. S) and the set of actions (i.e. A). The return value is\nthen a data frame containing the experienced state transition tuples (s i ; a i ; r i+1 ; s i+1 ) for\ni = 1; : : : ; N.\n\nNotes on performance\n\nQ-learning is guaranteed to converge to an optimal policy. However, the method is computationally demanding as it relies on continuous interactions between an agent and its environment. To remedy this, the ReinforcementLearning package allows users to perform\nbatch reinforcement learning. In most scenarios, this reinforcement learning variant benefits\ncomputational performance as it mitigates the ‘exploration overhead’ problem in pure online\nlearning. In combination with experience replay, it speeds up convergence by collecting and\nreplaying observed state transitions repeatedly to the agent as if they were new observations\ncollected while interacting with the system. Nonetheless, due to the fact that the package\nis written purely in R, the applicability of the package to very large scale problems (such as\napplications from computer vision) is still limited. In the following, we briefly summarize scenarios the package is capable of handling and situations in which one should consider utilizing\nreinforcement learning implementations written in “faster” programming languages.\nWhat the ReinforcementLearning R package can do:\n\n• Learning optimal strategies for real-world problems with limited state and action sets\n(e.g. finding optimal strategies for simple games, training a simple stock market trading\nagent, learning polarity labels in applications from natural language processing).\n• The packages allows one to speed up performance by adjusting learning parameters and\nmaking use of experience replay.\n• The package allows one to train an agent from pre-defined observations without the\nneed for modeling the dynamics of the environment. Typically, this approach drastically\nspeeds up convergence and can be useful in situations in which the state-transition\ntuples have been collected from an external source, such as sensor data.\n• The package provides a highly customizable framework for model-free reinforcement\nlearning tasks in which the functionality can easily be extended. For example, users\nmay attempt to speed up performance by defining alternative reinforcement learning\nalgorithms and integrating them into the package code.\n\nWhat the ReinforcementLearning R package cannot do:\n\n• Solving large-scale problems with high-dimensional state-action spaces such as those\nfrom computer vision (users may consider reinforcement learning implementations written in “faster” programming languages)\n• Solving reinforcement learning problems requiring real-time interaction (e.g. real-time\ninteraction with a robot)",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9978,
+   "char_end": 10629,
+   "text": "References\n\nChades, I., Chapron, G., Cros, M.-J., Garcia, F., & Sabbadin, R. (2017). MDPtoolbox.\ndoi:10.1111/ecog.00888\nMnih, V., Kavukcuoglu, K., Silver, D., Rusu, A. A., Veness, J., Bellemare, M. G., Graves, A.,\net al. (2015). Human-level control through deep reinforcement learning. Nature, 518(7540),\n529-533. doi:10.1038/nature14236\nPröllochs, N., & Feuerriegel, S. (2017). ReinforcementLearning. Retrieved from https://\nCRAN.R-project.org/package=ReinforcementLearning\nSutton, R. S., & Barto, A. G. (1998). Reinforcement learning: An introduction. Adaptive\ncomputation and machine learning. Cambridge, MA: MIT Press. doi:10.1109/TNN.1998.\n712192",
+   "margin_text": ""
+  }
+ ]
+}

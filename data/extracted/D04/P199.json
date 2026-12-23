@@ -1,0 +1,146 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P199",
+ "doi": "10.21105/joss.02411",
+ "title": "matchms - processing and similarity evaluation of mass spectrometry data.",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.02411.pdf",
+ "pdf_sha256": "1fc12fe2ee2cb768c1b9b7261c15846500aa0d047048b14628c1ff7928f1b668",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 559,
+   "doc_offset": 559,
+   "heading_end": 566,
+   "bbox": [
+    166.9,
+    322.6,
+    228.2,
+    336.9
+   ],
+   "section_end": 5774
+  },
+  {
+   "heading": "Example workflow",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 579,
+   "doc_offset": 5774,
+   "heading_end": 5790,
+   "bbox": [
+    166.9,
+    208.3,
+    284.7,
+    222.6
+   ],
+   "section_end": 7319
+  },
+  {
+   "heading": "Processing spectrum peaks and plotting",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 256,
+   "doc_offset": 7319,
+   "heading_end": 7357,
+   "bbox": [
+    166.9,
+    465.3,
+    429.7,
+    479.7
+   ],
+   "section_end": 8412
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 289,
+   "doc_offset": 8412,
+   "heading_end": 8422,
+   "bbox": [
+    166.9,
+    542.9,
+    237.6,
+    557.3
+   ],
+   "section_end": 12208
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2909,
+   "text": "matchms - processing and similarity evaluation of mass\nspectrometry data.\n\nFlorian Huber1, Stefan Verhoeven1, Christiaan Meijer1, Hanno\nSpreeuw1, Efraín Manuel Villanueva Castilla2, Cunliang Geng1, Justin\nJ. J. van der Hooft3, Simon Rogers2, Adam Belloum1, Faruk Diblen1,\nand Jurriaan H. Spaaks1\n\n1 Netherlands eScience Center, Science Park 140, 1098XG Amsterdam, The Netherlands 2 School\nof Computing Science, University of Glasgow, Glasgow, United Kingdom 3 Bioinformatics Group,\nPlant Sciences Group, University of Wageningen, Wageningen, the Netherlands\n\nSummary\n\nMass spectrometry data is at the heart of numerous applications in the biomedical and life\nsciences. With growing use of high-throughput techniques, researchers need to analyze larger\nand more complex datasets. In particular through joint effort in the research community,\nfragmentation mass spectrometry datasets are growing in size and number. Platforms such as\nMassBank (Horai et al., 2010), GNPS (Wang et al., 2016) or MetaboLights (Haug et al., 2020)\nserve as an open-access hub for sharing of raw, processed, or annotated fragmentation mass\nspectrometry data. Without suitable tools, however, exploitation of such datasets remains\noverly challenging. In particular, large collected datasets contain data acquired using different\ninstruments and measurement conditions, and can further contain a significant fraction of\ninconsistent, wrongly labeled, or incorrect metadata (annotations).\nmatchms is an open-source Python package to import, process, clean, and compare mass\nspectrometry data (MS/MS) (see Figure 1). It allows to implement and run an easy-to-follow, easy-to-reproduce workflow from raw mass spectra to pre- and post-processed spectral\ndata. Raw data can be imported from the commonly used formats msp, mzML (Martens et\nal., 2011), mzXML, MGF (mzML, mzXML, MGF file importers are built on top of pyteomics\n(Goloborodko, Levitsky, Ivanov, & Gorshkov, 2013; Levitsky, Klein, Ivanov, & Gorshkov, 2019),\nas well as from JSON files (as provided by GNPS), but also via Universal Spectrum Identifiers\n(USI) (Wang et al., 2020). Further data formats or more extensive options regarding metadata\nparsing can best be handled by using pyteomics (Levitsky et al., 2019) or pymzml (Kösters et\nal., 2018). matchms contains numerous metadata cleaning and harmonizing filter functions\nthat can easily be stacked to construct a desired pipeline (Figure 2), which can also easily be\nextended by custom functions wherever needed. Available filters include extensive cleaning,\ncorrecting, checking of key metadata fields such as compound name, structure annotations\n(InChI, SMILES, InChIKey), ionmode, adduct, or charge. Many of the provided metadata\ncleaning filters were designed for handling and improving GNPS-style MGF or JSON datasets.\nFor future versions, however, we aim to further extend this to other commonly used public\ndatabases.",
+   "margin_text": "DOI: 10.21105/joss.02411\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @bittremieux\n• @kaibioinfo\n\nSubmitted: 26 June 2020\nPublished: 31 August 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2911,
+   "char_end": 5193,
+   "text": "Figure 1: Flowchart of matchms workflow. Reference and query spectrums are filtered using the same\nset of set filters (here: filter A and filter B). Once filtered, every reference spectrum is compared to\nevery query spectrum using the matchms.Scores object.\n\nCurrent Python tools for working with MS/MS data include pyOpenMS (Röst, Schmitt, Aebersold, & Malmström, 2014), a wrapper for OpenMS (Röst et al., 2016) with a strong focus\non processing and filtering of raw mass spectral data. pyOpenMS has a wide range of peak\nprocessing functions which can be used to further complement a matchms filtering pipeline.\nAnother, more lightweight and native Python package with a focus on spectra visualization\nis spectrum_utils (Bittremieux, 2020). matchms focuses on comparing and linking large\nnumber of mass spectra. Many of its built-in filters are aimed at handling large mass spectra\ndatasets from common public data libraries such as GNPS.\nmatchms provides functions to derive different similarity scores between spectra. Those include\nthe established spectra-based measures of the cosine score or modified cosine score (Watrous et\nal., 2012). The package also offers fast implementations of common similarity measures (Dice,\nJaccard, Cosine) that can be used to compute similarity scores between molecular fingerprints\n(rdkit, morgan1, morgan2, morgan3, all implemented using rdkit (Landrum, n.d.)). matchms\nfacilitates easily deriving similarity measures between large number of spectra at comparably\nfast speed due to score implementations based on NumPy (Walt, Colbert, & Varoquaux,\n2011), SciPy (Virtanen et al., 2020), and Numba (Lam, Pitrou, & Seibert, 2015). Additional\nsimilarity measures can easily be added using the matchms API. The provided API also allows\nto quickly compare, sort, and inspect query versus reference spectra using either the included\nsimilarity scores or added custom measures. The API was designed to be easily extensible so\nthat users can add their own filters for spectra processing, or their own similarity functions\nfor spectral comparisons. The present set of filters and similarity functions was mostly geared\ntowards smaller molecules and natural compounds, but it could easily be extended by functions\nspecific to larger peptides or proteins.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5195,
+   "char_end": 7061,
+   "text": "matchms is freely accessible either as conda package (https://anaconda.org/nlesc/matchms),\nor in form of source-code on GitHub (https://github.com/matchms/matchms). For further\ncode examples and documentation see https://matchms.readthedocs.io/en/latest/. All main\nfunctions are covered by tests and continuous integration to offer reliable functionality. We\nexplicitly value future contributions from a mass spectrometry interested community and hope\nthat matchms can serve as a reliable and accessible entry point for handling complex mass\nspectrometry datasets using Python.\n\nExample workflow\n\nA typical workflow with matchms looks as indicated in Figure 1, or as described in the following\ncode example.\n\nfrom matchms.importing import load_from_mgf\nfrom matchms.filtering import default_filters\nfrom matchms.filtering import normalize_intensities\nfrom matchms import calculate_scores\nfrom matchms.similarity import CosineGreedy\n\n# Read spectrums from a MGF formatted file\nfile = load_from_mgf(\"all_your_spectrums.mgf\")\n\n# Apply filters to clean and enhance each spectrum\nspectrums = []\nfor spectrum in file:\nspectrum = default_filters(spectrum)\nspectrum = normalize_intensities(spectrum)\nspectrums.append(spectrum)\n\n# Calculate Cosine similarity scores between all spectrums\nscores = calculate_scores(references=spectrums,\nqueries=spectrums,\nsimilarity_function=CosineGreedy())\n\n# Print the calculated scores for each spectrum pair\nfor score in scores:\n(reference, query, score, n_matching) = score\n# Ignore scores between same spectrum and\n# pairs which have less than 20 peaks in common\nif reference is not query and n_matching >= 20:\nprint(f\"Reference scan id: {reference.metadata['scans']}\")\nprint(f\"Query scan id: {query.metadata['scans']}\")\nprint(f\"Score: {score:.4f}\")\nprint(f\"Number of matching peaks: {n_matching}\")\nprint(\"----------------------------\")",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7063,
+   "char_end": 8121,
+   "text": "Figure 2: matchms provides a range of filter functions to process spectrum peaks and metadata.\nFilters can easily be stacked and combined to build a desired pipeline. The API also makes it easy to\nextend customer pipelines by adding own filter functions.\n\nProcessing spectrum peaks and plotting\n\nmatchms provides numerous filters to process mass spectra peaks. Below a simple example\nto remove low intensity peaks from a spectrum (Figure 3).\n\nfrom matchms.filtering import require_minimum_number_of_peaks\nfrom matchms.filtering import select_by_mz\nfrom matchms.filtering import select_by_relative_intensity\n\ndef process_peaks(s):\ns = select_by_mz(s, mz_from=0, mz_to=1000)\ns = select_by_relative_intensity(s, intensity_from=0.001)\ns = require_minimum_number_of_peaks(s, n_required=10)\nreturn s\n\n# Apply processing steps to spectra (here to a single \"spectrum_raw\")\nspectrum_processed = process_peaks(spectrum_raw)\n\n# Plot raw spectrum (all and zoomed in)\nspectrum_raw.plot()\nspectrum_raw.plot(intensity_to=0.02)\n\n# Plot processed spectrum (all and zoomed in)",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8123,
+   "char_end": 9394,
+   "text": "spectrum_processed.plot()\nspectrum_processed.plot(intensity_to=0.02)\n\nFigure 3: Example of matchms peak filtering applied to an actual spectrum using select_by_rel\native_intensity to remove peaks of low relative intensity. Spectra are plotted using the provided\nspectrum.plot() function.\n\nReferences\n\nBittremieux, W. (2020). Spectrum_utils: A Python Package for Mass Spectrometry Data\nProcessing and Visualization. Analytical Chemistry, 92(1), 659-661. doi:10.1021/acs.\nanalchem.9b04884\nGoloborodko, A. A., Levitsky, L. I., Ivanov, M. V., & Gorshkov, M. V. (2013). Pyteomics\n- a Python Framework for Exploratory Data Analysis and Rapid Software Prototyping in\nProteomics. Journal of the American Society for Mass Spectrometry, 24(2), 301-304.\ndoi:10.1021/jasms.8b04453\nHaug, K., Cochrane, K., Nainala, V. C., Williams, M., Chang, J., Jayaseelan, K. V., &\nO’Donovan, C. (2020). MetaboLights: A resource evolving in response to the needs of\nits scientific community. Nucleic Acids Research, 48(D1), D440-D444. doi:10.1093/nar/\ngkz1019\nHorai, H., Arita, M., Kanaya, S., Nihei, Y., Ikeda, T., Suwa, K., Ojima, Y., et al. (2010).\nMassBank: A public repository for sharing mass spectral data for life sciences. Journal of\nMass Spectrometry, 45(7), 703-714. doi:10.1002/jms.1777",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9396,
+   "char_end": 12208,
+   "text": "Kösters, M., Leufken, J., Schulze, S., Sugimoto, K., Klein, J., Zahedi, R. P., Hippler, M.,\net al. (2018). pymzML v2.0: Introducing a highly compressed and seekable gzip format.\nBioinformatics, 34(14), 2513-2514. doi:10.1093/bioinformatics/bty046\nLam, S. K., Pitrou, A., & Seibert, S. (2015). Numba: A LLVM-based Python JIT compiler.\nIn Proceedings of the Second Workshop on the LLVM Compiler Infrastructure in HPC,\nLLVM ’15 (pp. 1-6). Austin, Texas: Association for Computing Machinery. doi:10.1145/\n2833157.2833162\nLandrum, G. (n.d.). RDKit: Open-source cheminformatics. Retrieved from http://www.rdkit.\norg\nLevitsky, L. I., Klein, J. A., Ivanov, M. V., & Gorshkov, M. V. (2019). Pyteomics 4.0: Five\nYears of Development of a Python Proteomics Framework. Journal of Proteome Research,\n18(2), 709-714. doi:10.1021/acs.jproteome.8b00717\nMartens, L., Chambers, M., Sturm, M., Kessner, D., Levander, F., Shofstahl, J., Tang, W.\nH., et al. (2011). mzML-a Community Standard for Mass Spectrometry Data. Molecular\n& Cellular Proteomics, 10(1). doi:10.1074/mcp.R110.000133\nRöst, H. L., Sachsenberg, T., Aiche, S., Bielow, C., Weisser, H., Aicheler, F., Andreotti, S.,\net al. (2016). OpenMS: A flexible open-source software platform for mass spectrometry\ndata analysis. Nature Methods, 13(9), 741-748. doi:10.1038/nmeth.3959\nRöst, H. L., Schmitt, U., Aebersold, R., & Malmström, L. (2014). pyOpenMS: A Pythonbased interface to the OpenMS mass-spectrometry algorithm library. PROTEOMICS,\n14(1), 74-77. doi:10.1002/pmic.201300246\nVirtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D.,\nBurovski, E., et al. (2020). SciPy 1.0: Fundamental Algorithms for Scientific Computing\nin Python. Nature Methods, 17, 261-272. doi:10.1038/s41592-019-0686-2\nWalt, S. van der, Colbert, S. C., & Varoquaux, G. (2011). The NumPy Array: A Structure\nfor Efficient Numerical Computation. Computing in Science Engineering, 13(2), 22-30.\ndoi:10.1109/MCSE.2011.37\nWang, M., Carver, J. J., Phelan, V. V., Sanchez, L. M., Garg, N., Peng, Y., Nguyen, D. D.,\net al. (2016). Sharing and community curation of mass spectrometry data with global\nnatural products social molecular networking. Nature Biotechnology, 34(8), 828-837.\ndoi:10.1038/nbt.3597\nWang, M., Rogers, S., Bittremieux, W., Chen, C., Dorrestein, P. C., Schymanski, E. L.,\nSchulze, T., et al. (2020). Interactive MS/MS Visualization with the Metabolomics\nSpectrum Resolver Web Service. bioRxiv, 2020.05.09.086066. doi:10.1101/2020.05.09.\n086066\nWatrous, J., Roach, P., Alexandrov, T., Heath, B. S., Yang, J. Y., Kersten, R. D., Voort, M.\nvan der, et al. (2012). Mass spectral molecular networking of living microbial colonies.\nProceedings of the National Academy of Sciences of the United States of America, 109(26),\nE1743-1752. doi:10.1073/pnas.1203689109",
+   "margin_text": ""
+  }
+ ]
+}

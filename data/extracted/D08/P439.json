@@ -1,0 +1,70 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P439",
+ "doi": "10.21105/joss.00592",
+ "title": "Aronnax: An idealised isopycnal ocean model",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.00592.pdf",
+ "pdf_sha256": "ea26ebebedc17b657f3b13a5f848f19b02ce8c7c76931129f63893a820e7ca3b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 276,
+   "doc_offset": 276,
+   "heading_end": 283,
+   "bbox": [
+    166.9,
+    248.3,
+    228.2,
+    262.6
+   ],
+   "section_end": 4488
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1085,
+   "doc_offset": 4488,
+   "heading_end": 4498,
+   "bbox": [
+    166.9,
+    295.9,
+    237.5,
+    310.3
+   ],
+   "section_end": 6089
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3401,
+   "text": "Aronnax: An idealised isopycnal ocean model\nEdward W. Doddridge1 and Alexey Radul2\n\n1 Earth, Atmospheric and Planetary Science, Massachusetts Institute of Technology, Cambridge,\nMA, USA 2 Brain and Cognitive Science, Massachusetts Institute of Technology, Cambridge, MA,\nUSA\n\nSummary\n\nAronnax is a highly idealised model for simulating large-scale (100-1000km) flows in the\nocean. Aronnax is intended for theoretical and empirical oceanographers, as a (relatively)\nfast and easy-to-use simulation model, bridging the gap between pencil-and-paper on one\nhand, and more faithful (and complex) computational models on the other. The numerical\ncore is written in Fortran to improve performance, and wrapped in Python to improve\nusability.\nAronnax is an isopyncal model: it approximates the ocean as a number of discrete homogeneous layers with spatially variable thicknesses. These layers are stacked vertically and\nthe density difference between neighbouring layers is specified by the user. Other widely\nused vertical coordinates require solving the equations of motion at specified vertical levels where the density is allowed to vary (S. M. Griffies et al. 2000). Representing the\nlarge-scale ocean circulation in layers contributes to Aronnax’s speed: one needs only a\nfew layers to achieve the same fidelity as 50 or more fixed vertical levels (Stewart et al.\n2017).\nAronnax serves three distinct purposes. Firstly, many of the studies that use a model\nlike Aronnax do not provide the source code, see e.g. (Davis, Lique, and Johnson 2014,\nFévrier, Sirven, and Herbaut (2007), Johnson and Marshall (2002), Stern (1998)). This\nincreases the likelihood that coding errors go undetected, and requires that each research\ngroup spend time developing their own idealised model. Aronnax solves these problems\nby providing an open source, tested model for the community to use. Secondly, Aronnax\nfurthers the goals of scientific reproducibility since a simulation can be entirely specified\nwith a set of input files and a version number. Thirdly, Aronnax provides an easy-to-use\nmodel that may be included in future modelling hierarchies with minimal effort, thereby\nenabling new research questions to be addressed.\nThere are a number of other publicly available ocean models. Of these the most abundant\nare general circulation models and quasigeostrophic models. General circulation models\nsuch as NEMO, GOLD, MOM6, and MITgcm solve a less idealised version of the Navier-\nStokes equations and can be coupled with sea ice and atmospheric models to create\nfully coupled climate models. Because the underlying equations are derived with fewer\napproximations these models can more faithfully simulate a wider range of flow regimes.\nHowever, this comes at a price; general circulation models are extremely complex, with\nnumerous free parameters that must be specified, often prior to compiling the source code.\nIt is possible to use most of these models in idealised configurations, but doing so requires\na substantial investment of time from the user, and non-trivial computing resources. In\ncomparison, Aronnax is easy to install and cheap to run.\nThe other abundant class of models is quasigeostrophic models. Geostrophy is a balance\nbetween the Coriolis force and the horizontal gradient of the pressure field; flows in\nwhich the Coriolis force and the horizontal pressure gradient almost balance are known",
+   "margin_text": "DOI: 10.21105/joss.00592\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 12 December 2017\nPublished: 15 June 2018\nLicense\nAuthors of papers retain copyright\nand release the work under a Creative Commons Attribution 4.0 International License (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3403,
+   "char_end": 6089,
+   "text": "as quasigeostrophic. Quasigeostrophic models of the ocean make use of this near balance\nand a number of other assumptions to simplify the equations of motion from a system of\nfive coupled partial differential equations to a single partial differential equation (Vallis\n2006). Quasigeostrophic models range in complexity from QGcm, which includes the\noption of a coupled atmosphere, to doubly periodic quasigeostrophic turbulence models\nsuch as PyQG and QGModel. While quasigeostrophic models are extremely useful, there\nare some problems for which they are ill-suited. For example, the adjustment of the ocean\ncirculation often occurs through ageostrophic motions such as boundary waves (Johnson\nand Marshall 2002), which are not represented in quasigeostrophic models. In addition,\nquasigeostrophic models are limited in their representation of sloping bathymetry (depth\nof the sea floor). For these reasons it may be preferable to use an idealised non-linear\nmodel such as Aronnax.\nAronnax is MIT licensed and can be retrieved from GitHub at https://github.com/\nedoddridge/aronnax.\n\nReferences\n\nDavis, Peter E D, Camille Lique, and Helen L. Johnson. 2014. “On the link between arctic\nsea ice decline and the freshwater content of the beaufort gyre: Insights from a simple\nprocess model.” J. Clim. 27 (21):8170-84. https://doi.org/10.1175/JCLI-D-14-00090.1.\nFévrier, Sabine, Jérôme Sirven, and Christophe Herbaut. 2007. “Interaction of a Coastal\nKelvin Wave with the Mean State in the Gulf Stream Separation Area.” J. Phys.\nOceanogr. 37 (6):1429-44. https://doi.org/10.1175/JPO3062.1.\nGriffies, Stephen M, Claus Böning, Frank O. Bryan, Eric P. Chassignet, Rudiger Gerdes,\nHiroyasu Hasumi, Anthony Hirst, Anne-Marie Treguier, and David Webb. 2000. “Developments in ocean climate modelling.” Ocean Model. 2 (2000):123-92. http://www.\nsciencedirect.com/science/article/pii/S1463500300000147.\nJohnson, Helen L., and David P. Marshall.\n2002.\n“A theory for the surface\nAtlantic response to thermohaline variability.”\nJ. Phys.\nOceanogr., 1121-32.\nhttp://dx.doi.org/10.1175/1520-0485(2002)032{\\%}3C1121:ATFTSA{\\%}3E2.0.CO;2.\nStern, Melvin E. 1998. “Separation of a Density Current from the Bottom of a Continental Slope.” J. Phys. Oceanogr. 28 (10):2040-9. https://doi.org/10.1175/1520-\n0485(1998)028<2040:SOADCF>2.0.CO;2.\nStewart, K.D., A.McC. Hogg, S.M. Griffies, A.P. Heerdegen, M.L. Ward, P. Spence, and\nM.H. England. 2017. “Vertical resolution of baroclinic modes in global ocean models.”\nOcean Model. 113 (May). Elsevier Ltd:50-65. https://doi.org/10.1016/j.ocemod.2017.03.\n012.\nVallis, Geoffrey K. 2006. Atmospheric and Oceanic Fluid Dynamics. Cambridge, UK:\nCambridge University Press.",
+   "margin_text": ""
+  }
+ ]
+}

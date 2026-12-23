@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P259",
+ "doi": "10.21105/joss.01914",
+ "title": "c14bazAAR: An R package for downloading and preparing C14 dates from different source databases",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.01914.pdf",
+ "pdf_sha256": "7363117c248130f004624a435b0562ac3f680baad36185125c78f0c433a0c48d",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Background",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 358,
+   "doc_offset": 358,
+   "heading_end": 368,
+   "bbox": [
+    166.9,
+    280.7,
+    244.8,
+    295.1
+   ],
+   "section_end": 2682
+  },
+  {
+   "heading": "Code Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2682,
+   "doc_offset": 2682,
+   "heading_end": 2694,
+   "bbox": [
+    166.9,
+    665.7,
+    267.2,
+    680.1
+   ],
+   "section_end": 4479
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1444,
+   "doc_offset": 4479,
+   "heading_end": 4495,
+   "bbox": [
+    166.9,
+    337.3,
+    291.7,
+    351.6
+   ],
+   "section_end": 4734
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1699,
+   "doc_offset": 4734,
+   "heading_end": 4744,
+   "bbox": [
+    166.9,
+    427.9,
+    237.6,
+    442.3
+   ],
+   "section_end": 8013
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 159.0,
+   "char_start": 0,
+   "char_end": 3033,
+   "text": "c14bazAAR: An R package for downloading and\npreparing C14 dates from different source databases\n\nClemens Schmid1, Dirk Seidensticker2, and Martin Hinz3\n\n1 Max Planck Institute for the Science of Human History 2 Faculty of Arts and Philosophy,\nDepartment of Languages and Cultures, Ghent University 3 Institute of Archaeological Sciences,\nUniversity of Bern\n\nBackground\n\nRadiocarbon dating is one of the most important methods for absolute and relative chronological reconstruction of cultural development in prehistoric archaeology (Taylor & Bar-Yosef,\n2016). This is true for the intrasite level, for regional comparisons and also in cases, where\nprocesses that have a large spatial and temporal reach are to be investigated. Prominent\nexamples for the latter include the ‘neolithization’ of Europe or the ‘Bantu expansion’ in sub-\nSaharan Africa. They have been extensively analysed with radiocarbon data (e.g. Ammerman\n& Cavalli-Sforza (1971), Garcin et al. (2018), Jerardino, Fort, Isern, & Rondelli (2014), Lemmen, Gronenborn, & Wirtz (2011), Oslisly et al. (2013), Pinhasi, Fort, & Ammerman (2005),\nRussell, Silva, & Steele (2014), Weninger et al. (2009)).\nData selection for such models is complex and requires a thorough understanding of the\narchaeological questions. Most of the time it is not sufficient to include every date that\nvaguely fits into the context. Some dates have to be deliberately omitted. In order to\nmake this important process of data filtering as transparent and reproducible as possible, the\ncriteria for selection and especially the original data set must be generally accessible and well\ncontextualized. Otherwise, peers can not evaluate the results in a meaningful way.\nFortunately, many archaeological institutions and individual authors are sharing their radiocarbon collections online (e.g. Hinz et al. (2012), Kneisel, Hinz, & Rinne (2013), Courtney\nMustaphi (2016), Seidensticker (2016)) - some of them are archives with a long tradition of\nquality control and maintenance. Also, the boom of the Open Data movement in recent years\nhas led to an increase of publications with raw data in archaeology (e.g. Palmisano, Bevan,\n& Shennan (2017)). These collections are an important archive for future research questions.\nHowever, the entire data basis is currently highly decentralized and lacks basic standardisation. That results in an effective loss of the possible added value that could result from the\nintersection of data sets in terms of searchability, error checking and further analysis. The\ncreation of a world-wide and centralised database of radiocarbon dates which could solve these\nissues is not to be expected for the near future.\n\nCode Summary\n\nc14bazAAR is an R package that attempts to tackle the problem at hand by providing an\nindependent interface to access radiocarbon data and make it available for a reproducible\nresearch process: from modelling to publication to scientific discourse. It queries openly\navailable 14C data archives, but not those behind pay- or login-walls.",
+   "margin_text": "DOI: 10.21105/joss.01914\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @arfon\n\nSubmitted: 17 November 2019\nPublished: 25 November 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3035,
+   "char_end": 6368,
+   "text": "The package includes download functions (accessible with the main interface c14bazAAR::\nget_c14data()) that - first of all - acquire databases from different sources online. They\nthen reduce the tables to a set of common variables and store them in a dedicated R S3 class:\nc14_date_list. The c14_date_list is based on tibble::tibble to integrate well into\nthe R tidyverse ecosystem. It also establishes standardised data types for the most important\nvariables usually defined to describe radiocarbon data.\nBeyond the download functions, c14bazAAR contains a multitude of useful helpers that can be\napplied to objects of class c14_date_list. These include methods for bulk calibration of radiocarbon dates with the Bchron R package (Haslett & Parnell, 2008), removal of duplicates,\nestimation of coordinate precision, or conversion to other useful R data types (e.g. sf::sf\n(Pebesma, 2018)). For the classification of sample material c14bazAAR provides a manually curated reference list that maps the inconsistent attributions in the source databases to a\nstandardized set of material classes. Such a reference list exists as well to fix the country attribution value of dates - which is especially important in case of missing coordinate information.\nMethods to determine the source country based on coordinates fail on such dates.\nc14bazAAR was already used for data acquisition and preparation in at least one research\npaper: Schmid (2019).\n\nAcknowledgements\n\nThe package got valuable code input from several members of the ISAAKiel group (Initiative\nfor Statistical Analysis in Archaeology Kiel), most notably: Daniel Knitter, David Matzig,\nWolfgang Hamer, Kay Schmütz and Nils Müller-Scheeßel.\n\nReferences\n\nAmmerman, A. J., & Cavalli-Sforza, L. L. (1971). Measuring the rate of spread of early\nfarming in Europe. Man, 6(4), 674-688. doi:10.2307/2799190\nCourtney Mustaphi, C. (2016). Radiocarbon dates from Eastern Africa in the CARD2.0\nformat. Harvard Dataverse. doi:10.7910/DVN/NJLNRJ\nGarcin, Y., Deschamps, P., Ménot, G., de Saulieu, G., Schefuß, E., Sebag, D., Dupont, L.\nM., et al. (2018). Early anthropogenic impact on Western Central African rainforests 2,600 y\nago. Proceedings of the National Academy of Sciences of the United States of America, 30,\n201715336. doi:10.1073/pnas.1715336115\nHaslett, J., & Parnell, A. C. (2008). A simple monotone process with application to\nradiocarbon-dated depth chronologies. Journal of the Royal Statistical Society: Series C\n(Applied Statistics), 57(4), 399-418. doi:10.1111/j.1467-9876.2008.00623.x\nHinz, M., Furholt, M., Müller, J., Rinne, C., Raetzel-Fabian, D., Sjögren, K.-G., & Wotzka,\nH.-P. (2012). RADON - Radiocarbon dates online 2012. Central European database of 14C\ndates for the Neolithic and the Early Bronze Age. Journal of Neolithic Archaeology, 14.\ndoi:10.12766/jna.2012.65\nJerardino, A., Fort, J., Isern, N., & Rondelli, B. (2014). Cultural diffusion was the main\ndriving mechanism of the neolithic transition in Southern Africa. PLOS ONE, 9(12), 1-19.\ndoi:10.1371/journal.pone.0113672\nKneisel, J., Hinz, M., & Rinne, C. (2013). Radon-B. http://radon-b.ufg.uni-kiel.de.\nLemmen, C., Gronenborn, D., & Wirtz, K. W. (2011). A simulation of the neolithic transition\nin Western Eurasia. Journal of Archaeological Science, 38(12), 3459-3470. doi:10.1016/j.\njas.2011.08.008",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6370,
+   "char_end": 8013,
+   "text": "Oslisly, R., Bentaleb, I., Favier, C., Fontugne, M., Gillet, J. F., & Morin-Rivat, J. (2013). West\nCentral African peoples: Survey of radiocarbon dates over the past 5000 years. Radiocarbon,\n55(2-3). doi:10.2458/azu_js_rc.55.16385\nPalmisano, A., Bevan, A., & Shennan, S. (2017). Regional demographic trends and settlement patterns in Central Italy: Archaeological sites and radiocarbon dates. UCL Institute of\nArchaeology: London, UK. (2017). doi:10.14324/000.ds.1575442\nPebesma, E. (2018). Simple features for R: Standardized support for spatial vector data. The\nR Journal, 10(1), 439-446. doi:10.32614/RJ-2018-009\nPinhasi, R., Fort, J., & Ammerman, A. J. (2005). Tracing the origin and spread of agriculture\nin Europe. PLOS Biology, 3(12). doi:10.1371/journal.pbio.0030410\nRussell, T., Silva, F., & Steele, J. (2014). Modelling the spread of farming in the bantuspeaking regions of Africa: An archaeology-based phylogeography. PLOS ONE, 9(1), 1-9.\ndoi:10.1371/journal.pone.0087854\nSchmid, C. (2019). Evaluating cultural transmission in Bronze Age burial rites of Central,\nNorthern and Northwestern Europe using radiocarbon data. Adaptive Behavior. doi:10.1177/\n1059712319860842\nSeidensticker, D. (2016). ADRAC. Zenodo. doi:10.5281/zenodo.61113\nTaylor, R. E., & Bar-Yosef, O. (2016). Radiocarbon dating: An archaeological perspective.\nRoutledge. doi:10.4324/9781315421216\nWeninger, B., Clare, L., Rohling, E., Bar-Yosef, O., Böhner, U., Budja, M., Bundschuh, M.,\net al. (2009). The impact of rapid climate change on prehistoric societies during the Holocene\nin the Eastern Mediterranean. Documenta Praehistorica, 36, 7-59. doi:10.4312/dp.36.2",
+   "margin_text": ""
+  }
+ ]
+}

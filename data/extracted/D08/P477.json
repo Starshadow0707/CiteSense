@@ -1,0 +1,237 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P477",
+ "doi": "10.21105/joss.07420",
+ "title": "ler: LVK (LIGO-Virgo-KAGRA collaboration) event (compact-binary mergers) rate calculator and simulator",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.07420.pdf",
+ "pdf_sha256": "ccb09a2117c6cabf0a8e277a09f52e8794783ce5eec4bc1333262c51527cdbef",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 7,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1246,
+   "doc_offset": 1246,
+   "heading_end": 1253,
+   "bbox": [
+    166.9,
+    406.0,
+    223.2,
+    419.9
+   ],
+   "section_end": 3326
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3326,
+   "heading_end": 3343,
+   "bbox": [
+    166.9,
+    102.0,
+    279.9,
+    115.9
+   ],
+   "section_end": 5199
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1873,
+   "doc_offset": 5199,
+   "heading_end": 5217,
+   "bbox": [
+    166.9,
+    403.3,
+    271.1,
+    417.2
+   ],
+   "section_end": 6685
+  },
+  {
+   "heading": "Software design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3359,
+   "doc_offset": 6685,
+   "heading_end": 6700,
+   "bbox": [
+    166.9,
+    656.8,
+    261.7,
+    670.7
+   ],
+   "section_end": 9776
+  },
+  {
+   "heading": "Mathematics",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2520,
+   "doc_offset": 9776,
+   "heading_end": 9787,
+   "bbox": [
+    166.9,
+    467.1,
+    245.3,
+    481.0
+   ],
+   "section_end": 11078
+  },
+  {
+   "heading": "Research impact statement",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 268,
+   "doc_offset": 11078,
+   "heading_end": 11103,
+   "bbox": [
+    166.9,
+    159.6,
+    331.5,
+    173.5
+   ],
+   "section_end": 12454
+  },
+  {
+   "heading": "AI usage disclosure",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1644,
+   "doc_offset": 12454,
+   "heading_end": 12473,
+   "bbox": [
+    166.9,
+    401.0,
+    283.0,
+    414.9
+   ],
+   "section_end": 12595
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1785,
+   "doc_offset": 12595,
+   "heading_end": 12611,
+   "bbox": [
+    166.9,
+    469.2,
+    281.3,
+    483.1
+   ],
+   "section_end": 14340
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 14340,
+   "heading_end": 14350,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 23503
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3324,
+   "text": "ler: LVK (LIGO-Virgo-KAGRA collaboration) event\n(compact-binary mergers) rate calculator and\nsimulator\nHemantakumar Phurailatpam 1, Anupreeta More 2,3, Harsh Narola 4,5,\nLeo C. Y. Ng 1,6, Justin Janquart 4,5,7,8, Chris Van Den Broeck 4,5,\nOtto Akseli Hannuksela 1, Neha Singh 9, and David Keitel 9\n\n1 Department of Physics, The Chinese University of Hong Kong, Shatin, New Territories, Hong Kong 2\nThe Inter-University Centre for Astronomy and Astrophysics (IUCAA), Post Bag 4, Ganeshkhind, Pune\n411007, India 3 Kavli Institute for the Physics and Mathematics of the Universe (IPMU), 5-1-5\nKashiwanoha, Kashiwa-shi, Chiba 277-8583, Japan 4 Department of Physics, Utrecht University,\nPrincetonplein 1, 3584 CC Utrecht, The Netherlands 5 Nikhef - National Institute for Subatomic\nPhysics, Science Park, 1098 XG Amsterdam, The Netherlands 6 IGC, Institute for Gravitation and the\nCosmos, Pennsylvania State University, University Park, PA 16802, USA 7 Center for Cosmology,\nParticle Physics and Phenomenology - CP3, Universit'e Catholique de Louvain, Louvain-La-Neuve,\nB-1348, Belgium 8 Royal Observatory of Belgium, Avenue Circulaire, 3, 1180 Uccle, Belgium 9 IAC3,\nUniversitat de les Illes Balears, Crta. Valldemossa km 7.5, E-07122 Palma, Spain\n\nSummary\n\nGravitational waves (GWs) are ripples in spacetime produced by accelerating massive objects.\nSince 2015, the LIGO-Virgo-KAGRA (LVK) collaboration (Acernese et al., 2014; Akutsu et al.,\n2020; The LIGO Scientific Collaboration et al., 2015) has routinely detected GW transients from\ncompact-binary mergers, including binary black holes (BBHs), binary neutron stars (BNSs),\nand neutron star-black hole pairs (NSBHs), during observing runs (R. Abbott et al., 2023; The\nLIGO Scientific Collaboration, the Virgo Collaboration, and the KAGRA Collaboration, 2026;\nR. Abbott et al. 2021, PRX; B. P. Abbott et al., 2019). Most of these signals reach detectors\nunobstructed, forming a baseline unlensed population, but a small fraction can encounter\nmassive intervening objects such as galaxies or galaxy clusters. These objects act as lenses,\nsplitting the signals into multiple images that are magnified, time-shifted, and phase-shifted\nthrough strong gravitational lensing (R. Abbott et al. 2021, ApJ; Wierda et al., 2021).\nAccurate modeling of unlensed and lensed gravitational-wave populations is essential for\nastrophysical interpretation, inferring merger rate histories, and validating future lensing events\n(R. Abbott et al. 2021, ApJ; Janquart et al., 2023; The LIGO Scientific Collaboration, the Virgo\nCollaboration, and the KAGRA Collaboration, 2024; Wierda et al., 2021). The ler software is\na Python framework that provides a unified pipeline to model these populations statistically and\ncalculate their detectable rates. Producing precise results requires computationally demanding\ntasks such as large-scale sampling of source and lens attributes, solving lens equations, and\nsimulating detector responses. ler reduces these costs through optimization and parallelization,\nachieving up to a thousandfold speedup relative to an un-optimized baseline implementation\n(further details provided in the Software design section). Source code, validation examples,\nand documentation are available through the project repository, supporting examples, and\ndocumentation site.",
+   "margin_text": "DOI: 10.21105/joss.07420\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Warrick Ball\nReviewers:\n• @sibirrer\n• @Jammy2211\n\nSubmitted: 16 August 2024\nPublished: 16 August 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3326,
+   "char_end": 7254,
+   "text": "Statement of need\nler is a statistics-based Python tool designed for the joint simulation and computation of\ndetectable rates for both unlensed and lensed gravitational-wave events. It is intended for LVK\nanalyses and for astrophysics researchers working on compact-binary populations and strong\nlensing. Its core functionality integrates the sampling of compact-binary source properties and\nlens-galaxy characteristics, solving lens equations to derive image properties, and computing\ndetectable event rates. This functionality leverages NumPy (Harris et al., 2020) for array\noperations and linear algebra alongside SciPy (Virtanen et al., 2020) interpolation methods\nand Python multiprocessing. Efficiency is improved using Numba (Lam et al., 2015) for\njust-in-time compilation and multithreading, and by using inverse-transform sampling and\nimportance sampling where rejection sampling is inefficient. ler can use lenstronomy (Birrer\net al., 2021) for lensing calculations and gwsnr (Phurailatpam & Hannuksela, 2025) for efficient\ndetection-probability calculations 𝑃 det .\nler produces parameter distributions for intrinsic populations and for populations selected\nby detection criteria, including strong-lensing selection and image-level detectability. This\nsupports validation studies for lensing candidates (Janquart et al., 2023) and forecasting\nfor present and future detector networks (Ng et al., 2025). The design can be adapted to\nmulti-messenger applications by changing the detection criteria, including studies of strongly\nlensed gamma-ray bursts (More & Phurailatpam, 2025). ler also supports integration with\nexisting inference tools by providing 𝑃 det estimates that can be used to construct selection\nfunctions (see supporting examples) for hierarchical population inference frameworks (Thrane\n& Talbot, 2019) with Bilby software (Ashton et al., 2019).\n\nState of the field\nJoint population studies of unlensed and strongly lensed gravitational waves require end-to-end simulations that combine source and lens-galaxy models with detector selection effects.\nCommon inference packages such as Bilby (Ashton et al., 2019) and cosmology and rate\ntools such as gwcosmo (Gray et al., 2020, 2022, 2023) provide general-purpose likelihood\nevaluation, sampling, and population inference utilities. However, they do not provide a single,\nconfiguration-driven pipeline to generate unlensed and strongly lensed populations jointly at\nscale, nor to propagate lensing image properties into detectability. Lens-modelling tools such\nas lenstronomy (Birrer et al., 2021) implement fast analytical routines for lensing calculations\nbut are not designed as high-throughput population-level simulators.\nPrevious strong-lensing population studies often relied on pipelines tightly coupled to specific\nlens models or detection criteria (Haris et al., 2018; Wierda et al., 2021). Many studies\nreport rate estimates based on limited sample sizes without showing convergence diagnostics\nor uncertainty estimates. They also commonly neglect uncertainty in population-model\nhyperparameters, which should propagate into the detectable population and rate predictions.\nler addresses these gaps by providing an integrated, high-throughput workflow linking\npopulation draws, lensing cross-sections, image properties, and detector selection in one\nreproducible pipeline.\n\nSoftware design\nler is designed as an end-to-end population simulator with a clear separation between the\nscientific steps and the computational machinery. The pipeline is organized around two rate\ncalculations. Unlensed rates are computed by drawing compact-binary populations from\nastrophysical priors, evaluating detectability, and integrating over the detected events. Lensed\nrates extend this flow by sampling lens-galaxy and source-redshift parameters under a stronglensing condition, solving the lens equation to generate image properties, applying detectability",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7256,
+   "char_end": 10808,
+   "text": "criteria at the image level, and integrating over the detectable lensed events. This separation\nkeeps the rate logic explicit while allowing the source, lens, and detection models to be replaced\nwithout rewriting the full pipeline. The mathematical foundations for these implementations\nare detailed in the Mathematics section.\nA core design choice is modularity, with stable interfaces between modules that handle source\npopulations, lens populations, image-property calculations, and rate estimation. Users can\nselect built-in models such as BBH, BNS, or NSBH populations and lens models such as\nsingular isothermal sphere (SIS), singular isothermal ellipsoid (SIE), or elliptical power-law\nwith external shear (EPL+Shear), or provide their own distributions and detection criteria.\nDetector selection is handled through a backend interface so that signal-to-noise and detection\nprobability calculations can be delegated to gwsnr or replaced by alternative implementations.\nThis architecture supports extension and testing while keeping the scientific assumptions visible\nin configuration rather than embedded in ad hoc scripts.\nPerformance is obtained by compiling the repeatedly evaluated parts of the pipeline with\nNumba njit and parallelizing the main Monte Carlo loops. ler uses lenstronomy (Birrer et\nal., 2021) as an optional backend, but it provides an in-house analytical EPL+Shear solver and\ncaustic and cross-section calculator that are compiled with Numba and run in parallel, following\nthe same mathematical formulation as lenstronomy and Tessore & Benton Metcalf (2015).\nThis leads to two practical trade-offs. First, the rate estimates are Monte Carlo approximations,\nso accuracy is controlled by sample size rather than closed-form expressions, and ler reports\nconvergence statistics from repeated batches. Second, just-in-time compilation adds overhead\non first use, which is about 2 s for the first unlensed batch and about 25 s for the first lensed\nbatch that includes image-property calculations. After compilation, the compiled kernels reduce\nper-sample cost and make large simulations feasible. In benchmarks that disable just-in-time\ncompilation and parallelism, these choices provide speed gains of about 180× for unlensed\npopulations and 5189× for lensed populations. On a standard six-core processor (Apple M2\nPro, 16GB RAM), a batch of 105 samples takes about 300 ms for unlensed calculations and\nabout 30 s for lensed calculations, and repeated batches converge to a stable rate estimate.\n\nMathematics\nThe mathematical workflow in ler can be summarised as Monte Carlo estimates of detectable\nevent rates for unlensed and strongly lensed populations, obtained by averaging detection\nprobabilities over simulated events drawn from the relevant population models. For unlensed\nevents, the detector-frame rate of detectable events is\n\nΔ𝑁obs U\n𝜃)⃗\n= 𝒩 U ⟨𝑃(obs ∣ ⟩\nΔ𝑡\n𝜃∼⃗ 𝑃(𝜃)⃗\n\nwhere 𝒩 U is the total intrinsic merger rate in the detector frame, 𝜃⃗ denotes the source\nparameters drawn from 𝑃(𝜃)⃗ , and 𝑃(obs ∣ 𝜃)⃗ is the detection probability.\nFor strongly lensed events, the detector-frame rate of detectable lensed events is\n\nΔ𝑁obs L\n𝜃⃗ 𝜃⃗ 𝛽,⃗\n= 𝒩 L ⟨𝑃(obs ∣ U , L ,\nSL)⟩\n,\nΔ𝑡\n𝜃 U ⃗ ,𝜃 L ⃗ ∼𝑃(𝜃 U ⃗ ,𝜃 L ⃗ ∣𝑧 𝐿 ,𝑧 𝑠 ,SL)\n𝛽∼⃗ 𝑃(𝛽∣⃗ 𝑧 𝑠 ,𝜃 L ⃗ ,SL)\n\nwhere 𝒩 L is the total intrinsic merger rate in the detector frame for the lensed population,\n𝜃⃗ U and 𝜃⃗ L denote the source and lens parameters, 𝛽⃗ is the source position in the source\nplane, and 𝑧 𝐿 and 𝑧 𝑠 are the lens and source redshifts, respectively. The distributions",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10810,
+   "char_end": 14338,
+   "text": "𝑃(𝜃⃗ U , 𝜃⃗ L ∣ 𝑧 𝐿 , 𝑧 𝑠 , SL) and 𝑃(𝛽⃗ ∣ 𝑧 𝑠 , 𝜃⃗ L , SL) define the hierarchical sampling under the stronglensing condition SL, and 𝑃(obs ∣ 𝜃⃗ U , 𝜃⃗ L , 𝛽,⃗ SL) is evaluated using the image properties\nimplied by (𝜃⃗ L , 𝛽)⃗ and the chosen detectability criteria.\n\nResearch impact statement\nler has established a measurable impact within the gravitational-wave community through\nits integration into research workflows and its growing user base. The package supports a\ndiverse community ranging from students to faculty members at multiple institutions, with\ndevelopment driven by researchers across various organizations and peer-reviewed within the\nLVK Scientific Collaboration. Active community engagement is maintained through bug reports\nand feature requests on the GitHub issue tracker and through collaboration communication\nchannels such as LIGO Mattermost.\nThe software has facilitated several scientific publications related to gravitational-wave lensing\nstatistics. It has been used to analyze the distribution of time delays and magnification ratios\nfor the validation of lensing candidates (Janquart et al., 2023) and to forecast the detection of\nsub-threshold lensed events with future observatories (Ng et al., 2025). Additional research\napplications include the generation of lensed-event statistics and the calculation of posterior\nodds (Hannuksela et al., 2026), as well as forecasting electromagnetic counterparts for strongly\nlensed gamma-ray bursts (More & Phurailatpam, 2025). These implementations demonstrate\nthat the tool provides a robust framework for high-level population studies and astrophysical\nforecasting.\n\nAI usage disclosure\nNo generative AI tools were used to develop the software, write this manuscript, or prepare\nthe accompanying materials.\n\nAcknowledgements\nThe authors thank their academic advisors for guidance and support. Hemantakumar\nPhurailatpam acknowledges the Department of Physics at The Chinese University of Hong Kong\nfor the Postgraduate Studentship that facilitated this research. Hemantakumar Phurailatpam\nand Otto A. Hannuksela acknowledge support from the Research Grants Council of Hong Kong\n(Project Nos. CUHK 14304622 and 14307923), the start-up grant from The Chinese University\nof Hong Kong, and the Direct Grant for Research from the Research Committee of The\nChinese University of Hong Kong. The authors also acknowledge support from the Netherlands\nOrganisation for Scientific Research (NWO). N. Singh is supported through the Conselleria\nd’Educació i Universitats del Govern de les Illes Balears via a Vicenç Mut postdoctoral grant\n(POSTDOC2024_55) with funds from the European Social Fund+ in the framework of the\nBalearic Islands ESF+ Program 2021-2027. N. Singh and D. Keitel are supported by the\nUniversitat de les Illes Balears (UIB) with funds from the Programa de Foment de la Recerca\ni la Innovació de la UIB 2024-2026 (supported by the yearly plan of the Tourist Stay Tax\nITS2023-086); the Spanish Agencia Estatal de Investigación grants PID2022-138626NB-I00,\nRED2024-153978-E, RED2024-153735-E, funded by MICIU/AEI/10.13039/501100011033 and\nthe ERDF/EU; and the Comunitat Autònoma de les Illes Balears through the Conselleria\nd’Educació i Universitats with funds from the European Union - European Regional Development\nFund (ERDF) (SINCO2022/18146 - Plataforma HiTech-IAC3-BIO). The authors acknowledge\nthe computational resources provided by the LIGO Laboratory, supported by National Science\nFoundation Grants No. PHY-0757058 and No. PHY-0823459.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14340,
+   "char_end": 18326,
+   "text": "References\nAbbott, B. P., Abbott, R., Abbott, T. D., Abraham, S., Acernese, F., Ackley, K., Adams,\nC., Adhikari, R. X., Adya, V. B., Affeldt, C., Agathos, M., Agatsuma, K., Aggarwal, N.,\nAguiar, O. D., Aiello, L., Ain, A., Ajith, P., Allen, G., Allocca, A., … Zweizig, J. (2019).\nGWTC-1: A gravitational-wave transient catalog of compact binary mergers observed by\nLIGO and Virgo during the first and second observing runs. Physical Review X, 9(3).\nhttps://doi.org/10.1103/physrevx.9.031040\nAbbott, R., Abbott, T. D., Abraham, S., Acernese, F., Ackley, K., Adams, A., Adams, C.,\nAdhikari, R. X., Adya, V. B., Affeldt, C., Agarwal, D., Agathos, M., Agatsuma, K.,\nAggarwal, N., Aguiar, O. D., Aiello, L., Ain, A., Ajith, P., Aleman, K. M., … Zweizig,\nJ. (2021). Search for lensing signatures in the gravitational-wave observations from the\nfirst half of LIGO-Virgo’s third observing run. The Astrophysical Journal, 923(1), 14.\nhttps://doi.org/10.3847/1538-4357/ac23db\nAbbott, R., Abbott, T. D., Abraham, S., Acernese, F., Ackley, K., Adams, A., Adams,\nC., Adhikari, R. X., Adya, V. B., Affeldt, C., Agathos, M., Agatsuma, K., Aggarwal,\nN., Aguiar, O. D., Aiello, L., Ain, A., Ajith, P., Akcay, S., Allen, G., … Zweizig, J.\n(2021). GWTC-2: Compact binary coalescences observed by LIGO and Virgo during\nthe first half of the third observing run. Physical Review X, 11(2), 021053. https:\n//doi.org/10.1103/PhysRevX.11.021053\nAbbott, R., Abbott, T. D., Acernese, F., Ackley, K., Adams, C., Adhikari, N., Adhikari,\nR. X., Adya, V. B., Affeldt, C., Agarwal, D., Agathos, M., Agatsuma, K., Aggarwal,\nN., Aguiar, O. D., Aiello, L., Ain, A., Ajith, P., Akcay, S., Akutsu, T., … Zweizig, J.\n(2023). GWTC-3: Compact binary coalescences observed by LIGO and Virgo during\nthe second part of the third observing run. Physical Review X, 13(4), 041039. https:\n//doi.org/10.1103/PhysRevX.13.041039\nAcernese, F., Agathos, M., Agatsuma, K., Aisa, D., Allemandou, N., Allocca, A., Amarni, J.,\nAstone, P., Balestri, G., Ballardin, G., Barone, F., Baronick, J.-P., Barsuglia, M., Basti, A.,\nBasti, F., Bauer, T. S., Bavigadda, V., Bejger, M., Beker, M. G., … Zendri, J.-P. (2014).\nAdvanced virgo: A second-generation interferometric gravitational wave detector. Classical\nand Quantum Gravity, 32(2), 024001. https://doi.org/10.1088/0264-9381/32/2/024001\nAkutsu, T., Ando, M., Arai, K., Arai, Y., Araki, S., Araya, A., Aritomi, N., Aso, Y., Bae, S.,\nBae, Y., Baiotti, L., Bajpai, R., Barton, M. A., Cannon, K., Capocasa, E., Chan, M., Chen,\nC., Chen, K., Chen, Y., … Zhu, Z.-H. (2020). Overview of KAGRA: Detector design and\nconstruction history. Progress of Theoretical and Experimental Physics, 2021(5), 05A101.\nhttps://doi.org/10.1093/ptep/ptaa125\nAshton, G., Hübner, M., Lasky, P. D., Talbot, C., Ackley, K., Biscoveanu, S., Chu, Q., Divakarla,\nA., Easter, P. J., Goncharov, B., Vivanco, F. H., Harms, J., Lower, M. E., Meadors, G. D.,\nMelchor, D., Payne, E., Pitkin, M. D., Powell, J., Sarin, N., … Thrane, E. (2019). Bilby: A\nuser-friendly Bayesian inference library for gravitational-wave astronomy. The Astrophysical\nJournal Supplement Series, 241(2), 27. https://doi.org/10.3847/1538-4365/ab06fc\nBirrer, S., Shajib, A. J., Gilman, D., Galan, A., Aalbers, J., Millon, M., Morgan, R., Pagano,\nG., Park, J. W., Teodori, L., Tessore, N., Ueland, M., Vyvere, L. V. de, Wagner-Carena, S.,\nWempe, E., Yang, L., Ding, X., Schmidt, T., Sluse, D., … Amara, A. (2021). lenstronomy\nII: A gravitational lensing software ecosystem. Journal of Open Source Software, 6(62),\n3283. https://doi.org/10.21105/joss.03283\nGray, R., Beirnaert, F., Karathanasis, C., Revenu, B., Turski, C., Chen, A., Baker, T., Vallejo,\nS., Enea Romano, A., Ghosh, T., Ghosh, A., Leyde, K., Mastrogiovanni, S., & More, S.\n(2023). Joint cosmological and gravitational-wave population inference using dark sirens\nand galaxy catalogues. Journal of Cosmology and Astroparticle Physics, 2023(12), 023.\nhttps://doi.org/10.1088/1475-7516/2023/12/023",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 18328,
+   "char_end": 22083,
+   "text": "Gray, R., Magaña Hernandez, I., Qi, H., Sur, A., Brady, P. R., Chen, H.-Y., Farr, W. M.,\nFishbach, M., Gair, J. R., Ghosh, A., Holz, D. E., Mastrogiovanni, S., Messenger, C.,\nSteer, D. A., & Veitch, J. (2020). Cosmological inference using gravitational wave\nstandard sirens: A mock data analysis. Physical Review D, 101(12), 122001. https:\n//doi.org/10.1103/PhysRevD.101.122001\nGray, R., Messenger, C., & Veitch, J. (2022). A pixelated approach to galaxy catalogue\nincompleteness: Improving the dark siren measurement of the hubble constant. Monthly\nNotices of the Royal Astronomical Society, 512(1), 1127-1140. https://doi.org/10.1093/\nmnras/stac366\nHannuksela, O. A., Haris, K., Janquart, J., Narola, H., Phurailatpam, H., Creighton, J. D.\nE., & Van Den Broeck, C. (2026). Strong gravitational-wave lensing posterior odds. The\nAstrophysical Journal, 1002(1), 42. https://doi.org/10.3847/1538-4357/ae5816\nHaris, K., Mehta, A. K., Kumar, S., Venumadhav, T., & Ajith, P. (2018). Identifying strongly\nlensed gravitational wave signals from binary black hole mergers. https://doi.org/10.48550/\narXiv.1807.07062\nHarris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau,\nD., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., van\nKerkwijk, M. H., Brett, M., Haldane, A., Fernández del Río, J., Wiebe, M., Peterson, P.,\n… Oliphant, T. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362.\nhttps://doi.org/10.1038/s41586-020-2649-2\nJanquart, J., Wright, M., Goyal, S., Chan, J. C. L., Ganguly, A., Garrón, Á., Keitel, D., Li,\nA. K. Y., Liu, A., Lo, R. K. L., Mishra, A., More, A., Phurailatpam, H., Prasia, P., Ajith,\nP., Biscoveanu, S., Cremonese, P., Cudell, J. R., Ezquiaga, J. M., … Veitch, J. (2023).\nFollow-up analyses to the O3 LIGO-Virgo-KAGRA lensing searches. Monthly Notices of the\nRoyal Astronomical Society, 526(3), 3832-3860. https://doi.org/10.1093/mnras/stad2909\nLam, S. K., Pitrou, A., & Seibert, S. (2015). Numba: A LLVM-based Python JIT compiler.\nProceedings of the Second Workshop on the LLVM Compiler Infrastructure in HPC, 1-6.\nhttps://doi.org/10.1145/2833157.2833162\nMore, A., & Phurailatpam, H. (2025). Gravitational lensing: Towards combining the multimessengers. Philosophical Transactions of the Royal Society A: Mathematical, Physical\nand Engineering Sciences, 383(2295), 20240127. https://doi.org/10.1098/rsta.2024.0127\nNg, L. C. Y., Janquart, J., Phurailatpam, H., Narola, H., Poon, J. S. C., Van Den Broeck,\nC., & Hannuksela, O. A. (2025). Uncovering faint lensed gravitational-wave signals\nand reprioritizing their follow-up analysis using galaxy lensing forecasts with detected\ncounterparts. Monthly Notices of the Royal Astronomical Society, 540(4), 2937-2951.\nhttps://doi.org/10.1093/mnras/staf874\nPhurailatpam, H., & Hannuksela, O. A. (2025). gwsnr: A Python package for efficient signalto-noise calculation of gravitational-waves. https://doi.org/10.48550/arXiv.2412.09888\nTessore, N., & Benton Metcalf, R. (2015). The elliptical power law profile lens. Astronomy\nand Astrophysics, 580, A79. https://doi.org/10.1051/0004-6361/201526773\nThe LIGO Scientific Collaboration, the Virgo Collaboration, and the KAGRA Collaboration.\n(2024). Search for gravitational-lensing signatures in the full third observing run of the\nLIGO-Virgo network. The Astrophysical Journal, 970(2), 191. https://doi.org/10.3847/\n1538-4357/ad3e83\nThe LIGO Scientific Collaboration, the Virgo Collaboration, and the KAGRA Collaboration.\n(2026). GWTC-4.0: Updating the gravitational-wave transient catalog with observations\nfrom the first part of the fourth LIGO-Virgo-KAGRA observing run. The Astrophysical\nJournal Letters, 1004(2), L22. https://doi.org/10.3847/2041-8213/ae2c74",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 22085,
+   "char_end": 23503,
+   "text": "The LIGO Scientific Collaboration, Aasi, J., Abbott, B. P., Abbott, R., Abbott, T., Abernathy,\nM. R., Ackley, K., Adams, C., Adams, T., Addesso, P., Adhikari, R. X., Adya, V.,\nAffeldt, C., Aggarwal, N., Aguiar, O. D., Ain, A., Ajith, P., Alemic, A., Allen, B., …\nZweizig, J. (2015). Advanced LIGO. Classical and Quantum Gravity, 32(7), 074001.\nhttps://doi.org/10.1088/0264-9381/32/7/074001\nThrane, E., & Talbot, C. (2019). An introduction to Bayesian inference in gravitational-wave\nastronomy: Parameter estimation, model selection, and hierarchical models. Publications\nof the Astronomical Society of Australia, 36. https://doi.org/10.1017/pasa.2019.2\nVirtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D.,\nBurovski, E., Peterson, P., Weckesser, W., Bright, J., van der Walt, S. J., Brett, M.,\nWilson, J., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E., …\nSciPy 1.0 Contributors. (2020). SciPy 1.0: Fundamental algorithms for scientific computing\nin Python. Nature Methods, 17(3), 261-272. https://doi.org/10.1038/s41592-019-0686-2\nWierda, A. R. A. C., Wempe, E., Hannuksela, O. A., Koopmans, L. V. E., Agnello, A., Bonvin,\nC., Bucciarelli, B., Camera, C., Czoske, O., Finke, C., & others. (2021). Beyond the\ndetector horizon: Forecasting gravitational-wave strong lensing. The Astrophysical Journal,\n921(1), 154. https://doi.org/10.3847/1538-4357/ac1bb4",
+   "margin_text": ""
+  }
+ ]
+}

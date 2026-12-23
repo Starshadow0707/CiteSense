@@ -1,0 +1,81 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P619",
+ "doi": "10.21105/joss.00812",
+ "title": "DeGAUSS: Decentralized Geomarker Assessment for Multi-Site Studies",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.00812.pdf",
+ "pdf_sha256": "7f6ba6bc79d4933da9f4c770f4f75cbdd9e14e55b61a41da90ac9fd569591b7a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 161,
+   "doc_offset": 161,
+   "heading_end": 168,
+   "bbox": [
+    166.9,
+    247.8,
+    228.2,
+    262.1
+   ],
+   "section_end": 4532
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1037,
+   "doc_offset": 4532,
+   "heading_end": 4542,
+   "bbox": [
+    166.9,
+    515.8,
+    237.5,
+    530.1
+   ],
+   "section_end": 6191
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3493,
+   "text": "DeGAUSS: Decentralized Geomarker Assessment for\nMulti-Site Studies\nCole Brokamp1, 2\n\n1 Cincinnati Children’s Hospital Medical Center 2 University of Cincinnati\n\nSummary\n\nScientific studies often examine the relationships between place-based information and\nhealth outcomes; for example, air pollution and asthma, neighborhood crime and mental\nhealth, or community greenspace and IQ. Study subjects with location information, most\ncommonly a residential mailing address, are linked to databases of place-based information, or “geomarkers” in order to conduct these studies. Defined formally, a “geomarker”\nis any objective, contextual or geographic measure that influences or predicts the incidence\nof outcome or disease. “Geocoding” is the process of translating a string of text referring\nto a location (most often a mailing address) into coordinates on the earth’s surface (most\noften latitude and longitude). These coordinates are required to link participants to their\nestimated exposures to geomarkers - a process we call “geomarker assessment”. Some\nexamples of geomarker assessment commonly performed in health studies using people\ninclude distance to the nearest major roaday - a commonly used as a measure of estimated exposure to traffic related air pollution that is associated with increased risk of\nasthma - or neighborhood median household income - a commonly used as a measure of\ncommunity deprivation associated with increased bed days spent in the hospital.\nStudies that utilize geocoding and assessment of any geomarkers frequently utilize residential addresses or other geolocation data that are considered protected health information\n(PHI). The HIPAA privacy rule (United States Public Law, 1996), the HITECH Act of\n2009 (United States Public Law, 2009), and the Federal Policy for the Protection of Human Subjects (United States Public Law, 1981) establish regulations to safeguard the\nconfidentiality of patients and research subjects when health care providers or researchers\nuse PHI. While beneficial with repsect to privacy, this presents an outstanding challenge\nfor researchers by preventing them from using external third party software to analyze\nand extract information from study participants’ adddresses or locations. Furthermore,\nthis restricts scientists’ ability to collaborate by combining datasets containing any PHI.\nWe are critically missing standard ways to make this easy.\nDeGAUSS is a standalone, container-based application that can produce geocodes and derive community and environmental exposures. Usable on PC, Mac, or Linux machines,\nidentifying information never leaves the local machine. Figure 1 illustrates the process of\nusing DeGAUSS within a multi-site study. Each study site uses DeGAUSS to both independently geocode their own addresses and link in the necessary place-based characteristics.\nAfter any PHI is removed, the data including the geomarkers are no longer considered\nPHI and are available for sharing and collaboration. In addition to securing PHI, this\nguarantees that the software will always run the same, regardless of its environment,\nwhich is a vital requirement for reproducible research.\nDeGAUSS relies heavily on R (R Core Team, 2014) and the geospatial packages sp (RS\nBivand, Pebesma, & Gomez-Rubio, 2005), rgdal (Roger Bivand, Keitt, & Rowlingson,\n2014) tigris (Walker, 2017), and tidycensus (Walker, 2018). The underlying geocoder\nis based on the usaddress geocoder (Brokamp, 2017a). It was designed to be used by",
+   "margin_text": "DOI: 10.21105/joss.00812\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 29 June 2018\nPublished: 03 October 2018\nLicense\nAuthors of papers retain copyright\nand release the work under a Creative Commons Attribution 4.0 International License (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3495,
+   "char_end": 5552,
+   "text": "Figure 1: Illustration of DeGAUSS application within a multi-site study. Each site individually uses\nPHI to geocode and assign geomarkers. After PHI is removed, the dataset can be shared or combined\nwith other datasets for analysis.\n\nscientific researchers who wish to collect place-based data on study subjects and patients\nwith a residential address. A proof of concept of the application of DeGAUSS within\na multi-site study has previously been described (Brokamp, Wolfe, Lingren, Harley, &\nRyan, 2018) and this approach is currently being adopted by several other multi-site\ncohort studies. Additionally, DeGAUSS has found use within the electronic health records\nof healthcare systems to automate geocoding and assessment of community characteristics\nand environmental exposures.\nDeGAUSS is currently licensed under GNU GPLv3, archived on Zenodo with a linked DOI\n(Brokamp, 2017b), and is maintained on GitHub (https://github.com/cole-brokamp/\nDeGAUSS) where users can submit issues and propose their own extensions and additions.\n\nReferences\n\nBivand, R., Keitt, T., & Rowlingson, B. (2014). Rgdal: Bindings for the geospatial data\nabstraction library. Retrieved from http://CRAN.R-project.org/package=rgdal\nBivand, R., Pebesma, E., & Gomez-Rubio, V. (2005). Classes and methods for spatial\ndata in r. R News, 5(9).\nBrokamp, C. (2017a, March). geocoder: v2.2. doi:10.5281/zenodo.344621\nBrokamp, C. (2017b, May). Cole-brokamp/degauss v0.2. doi:10.5281/zenodo.570873\nBrokamp, C., Wolfe, C., Lingren, T., Harley, J., & Ryan, P. (2018). Decentralized and\nreproducible geocoding and characterization of community and environmental exposures\nfor multisite studies. Journal of the American Medical Informatics Association, 25(3),\n309-314. doi:10.1093/jamia/ocx128\nR Core Team. (2014). R: A language and environment for statistical computing. Vienna,\nAustria: R Foundation for Statistical Computing. Retrieved from http://www.R-project.\norg/\nUnited States Public Law. (1981). Federal Policy for the Protection of Human Subjects\n(“Common Rule”). 45 CFR part 46.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5554,
+   "char_end": 6191,
+   "text": "United States Public Law. (1996). Health Insurance Portability and Accountability Act\nof 1996 (HIPAA) Pub.L. 104-191 and the HIPAA Privacy Rule 2003. 45 CFR Part 160\nand Part 16 Subparts A and E.\nUnited States Public Law. (2009). Health Information Technology for Economic and\nClinical Health (HITECH) Act of 2009. Section 13410(d).\nWalker, K. (2017). Tigris: Load census tiger/line shapefiles into r. Retrieved from\nhttps://CRAN.R-project.org/package=tigris\nWalker, K. (2018). Tidycensus: Load us census boundary and attribute data as ’tidyverse’ and ’sf’-ready data frames. Retrieved from https://CRAN.R-project.org/package=\ntidycensus",
+   "margin_text": ""
+  }
+ ]
+}

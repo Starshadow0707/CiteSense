@@ -1,0 +1,204 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P163",
+ "doi": "10.21105/joss.05738",
+ "title": "pactus: A Python framework for trajectory classification",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.05738.pdf",
+ "pdf_sha256": "81109f761c68b0f7b858d842b120c4eab57555506576a9f8a4eb4cdbb2d7193f",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 483,
+   "doc_offset": 483,
+   "heading_end": 490,
+   "bbox": [
+    166.9,
+    304.4,
+    223.2,
+    318.3
+   ],
+   "section_end": 1763
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1763,
+   "doc_offset": 1763,
+   "heading_end": 1780,
+   "bbox": [
+    166.9,
+    522.0,
+    279.9,
+    535.9
+   ],
+   "section_end": 4141
+  },
+  {
+   "heading": "Pactus Software Library",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 983,
+   "doc_offset": 4141,
+   "heading_end": 4164,
+   "bbox": [
+    166.9,
+    257.9,
+    311.1,
+    271.8
+   ],
+   "section_end": 4298
+  },
+  {
+   "heading": "Data handling",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1140,
+   "doc_offset": 4298,
+   "heading_end": 4311,
+   "bbox": [
+    166.9,
+    322.6,
+    238.0,
+    334.2
+   ],
+   "section_end": 5457
+  },
+  {
+   "heading": "Feature extraction",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2299,
+   "doc_offset": 5457,
+   "heading_end": 5475,
+   "bbox": [
+    166.9,
+    512.4,
+    259.0,
+    524.0
+   ],
+   "section_end": 6023
+  },
+  {
+   "heading": "Classification models and Evaluation",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2865,
+   "doc_offset": 6023,
+   "heading_end": 6059,
+   "bbox": [
+    166.9,
+    636.4,
+    350.6,
+    648.0
+   ],
+   "section_end": 6521
+  },
+  {
+   "heading": "Overview",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6521,
+   "heading_end": 6529,
+   "bbox": [
+    166.9,
+    101.0,
+    213.0,
+    112.6
+   ],
+   "section_end": 6851
+  },
+  {
+   "heading": "Conclusions",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 330,
+   "doc_offset": 6851,
+   "heading_end": 6862,
+   "bbox": [
+    166.9,
+    545.0,
+    237.1,
+    558.9
+   ],
+   "section_end": 7810
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1289,
+   "doc_offset": 7810,
+   "heading_end": 7820,
+   "bbox": [
+    166.9,
+    708.8,
+    231.8,
+    722.7
+   ],
+   "section_end": 11352
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3156,
+   "text": "pactus: A Python framework for trajectory\nclassification\nG. Viera-López 1*¶, J. J. Morgado-Vega 2*, A. Reyes 3*, E.\nAltshuler 3, Yudivián Almeida-Cruz 2, and Giorgio Manganini 1\n\n1 Department of Computer Science, Gran Sasso Science Institute, L’Aquila, Italy 2 Department of\nArtificial Intelligence, University of Havana, Havana, Cuba 3 Group of Complex Systems and Statistical\nPhysics, University of Havana, Havana, Cuba ¶ Corresponding author * These authors contributed\nequally.\n\nSummary\nTrajectory classification concerns the forecasting of the class or category of a mobile entity based\non its observed motion over time. It is a problem that has been studied in many different fields,\nincluding robotics, behavior analysis, mobility pattern mining, and user activity recognition\n(Silva et al., 2019). This task presents multiple challenges for conventional classification\nmodels, such as the indeterminate length of trajectories (Li et al., 2022), the range of entities\nthat generate trajectories (Bae et al., 2022; Janczura et al., 2020; Xiao et al., 2017), and the\nabsence of established standards in trajectory datasets (Bae et al., 2022; Xiao et al., 2017).\nOur study endeavors to lay the foundation for the assessment of innovative methods and\nextend their outcomes to a broader range of datasets. We introduce a new framework,\nreferred to as pactus, which addresses the challenges of trajectory classification by providing\ndirect access to a carefully chosen collection of datasets and several trajectory classifiers.\npactus facilitates researchers’ ability to experiment with various approaches and assess their\nperformance on different types of data. A comprehensive software documentation is provided\non (https://pactus.readthedocs.io/en/latest/).\n\nStatement of need\nIn recent years, several software libraries have emerged, aiming to automate trajectory data\nanalysis. Within the R community, there are various available tools (Joo et al., 2020).\nRecognizing the popularity and extensive usage of Python, the traja software (Shenk et al.,\n2021) was developed to integrate different analysis techniques for two-dimensional trajectories,\nprimarily focusing on animal behavioral analysis. Additionally, the yupi library (Reyes et al.,\n2023) was created to handle trajectory analysis for applications involving an arbitrary number\nof dimensions.\nAlthough these libraries offer valuable tools for trajectory classification, such as classification\nmodels and feature extraction from trajectories, they were not specifically designed for this\ntask. Consequently, contemporary research on trajectory classification faces limitations in\nterms of evaluation, often considering only a limited number of datasets or reporting only a\nreduced set of metrics (Bae et al., 2022).\nThe lack of standardization in trajectory datasets, coupled with the difficulty of obtaining these\ndatasets for evaluation, poses a significant challenge to researchers working in fields related\nto trajectory classification. Moreover, the absence of a reliable and reproducible evaluation\nmethodology makes it difficult to compare different methods and assess their performance",
+   "margin_text": "DOI: 10.21105/joss.05738\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @JustinShenk\n• @miladmzdh\n\nSubmitted: 08 June 2023\nPublished: 22 September 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3158,
+   "char_end": 6519,
+   "text": "accurately. There is a pressing need for a standardized framework to facilitate the evaluation\nof trajectory classification models in an open and transparent fashion.\nIn response to these challenges, we have developed pactus, a novel framework that provides\nresearchers with direct access to a curated list of datasets and relevant trajectory classifiers.\npactus offers a user-friendly interface that encourages researchers to include their own datasets\nor methods on the platform, thereby expanding the range of datasets available for evaluation.\nThe library’s evaluation methodology ensures that results are reproducible and comparable,\nmaking it easier to identify the most effective trajectory classification methods for specific\nscenarios. Finally, it encourages the production of reproducible research by enabling researchers\nto distribute their findings as simple Python scripts, relying on pactus for all tasks related to\ndata acquisition, processing, and model evaluation.\n\nPactus Software Library\nThe functionalities of pactus can be divided into modules: Data handling, Feature extraction,\nClassification models and Evaluation.\n\nData handling\nThe library provides direct access to some of the most commonly used datasets for trajectory\nclassification. The selection of datasets was conducted with meticulous care to encompass a\nbroad range of trajectories and classification objectives. Our initial selection includes GeoLife\n(Zheng et al., 2009, 2008, 2010), The Starkey Project dataset, also known as Animals in the\ntrajectory classification community (Rapp, 2009), four different datasets from the the UCI\nrepository (Dua & Graff, 2017) and two different hurricane datasets, provided by National\nHurricane Center (Landsea & Franklin, 2013) and the China Meteorological Administration\n(Lu et al., 2021; Ying et al., 2014) respectively. To ensure consistency, all datasets were\ntransformed into a standardized format utilizing the trajectory data structures proposed in\n(Reyes et al., 2023). Datasets are not bundled with the software package, but rather will\nbe downloaded and cached automatically upon each individual access through the library. A\ncomplete guide on how to use custom datasets or requesting the inclusion of new datasets\ninto pactus can be found in the documentation.\n\nFeature extraction\nIn order to mitigate the different-length trajectories on some datasets, pactus is able to extract\nstatistical features from any trajectory and convert an arbitrary length trajectory into a fixed\nsize vector whose components are engineered features typically used in the literature (Xiao et\nal., 2017; Zheng et al., 2008).\nUsers can implement their own method to perform this conversion, and an example on how to\ndo it can be found in the documentation. However, there is a default method that uses all the\nfeatures computed by the yupi library.\n\nClassification models and Evaluation\nSeveral classification algorithms are included in pactus. Some of them can be evaluated on\nthe vectorized versions of the trajectories (e.g., Random Forest, SVM, KNN). In other cases\nthe classifiers are able to handle variable-size inputs (e.g., LSTM or Transformers (Bae et al.,\n2022)) and can be evaluated directly on the trajectory data. In both cases, typical evaluation\nmetrics for classification are computed automatically for the model being evaluated.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6521,
+   "char_end": 7996,
+   "text": "Overview\nAll the functionalities of the library can be integrated in a single script. Figure 1 shows an\nexample on how to use pactus for training and evaluating a Random Forest model using the\nStarkey Project dataset, also known as Animals.\n\nFigure 1: Overview of the resources available in pactus coupled with an usage example.\n\nConclusions\nThe software presented with this work, pactus, addresses typical challenges faced in trajectory\nclassification research. By providing researchers with direct access to curated datasets and\ntrajectory classifiers, pactus enhances the availability of resources for evaluation. It is concieved\nwith extensibility in mind, encouraging researchers to contribute their own datasets and methods.\nThe evaluation methodology ensures reproducibility and comparability of results, facilitating the\nidentification of effective trajectory classification methods for specific scenarios. Additionally,\npactus promotes reproducible research by enabling researchers to distribute their findings\nas Python scripts, relying on pactus for data acquisition, processing, and model evaluation.\nOverall, pactus offers a valuable tool for researchers in the field of trajectory classification,\naddressing key challenges and facilitating future advancements in the field.\n\nReferences\n\nBae, K., Lee, S., & Lee, W. (2022). Transformer networks for trajectory classification. 2022\nIEEE International Conference on Big Data and Smart Computing (BigComp), 331-333.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7998,
+   "char_end": 11352,
+   "text": "https://doi.org/10.1109/bigcomp54360.2022.00074\nDua, D., & Graff, C. (2017). UCI machine learning repository. University of California, Irvine,\nSchool of Information; Computer Sciences. http://archive.ics.uci.edu/ml\nJanczura, J., Kowalek, P., Loch-Olszewska, H., Szwabiński, J., & Weron, A. (2020). Classification of particle trajectories in living cells: Machine learning versus statistical testing hypothesis for fractional anomalous diffusion. Physical Review E, 102(3), 032402.\nhttps://doi.org/10.1103/physreve.102.032402\nJoo, R., Boone, M. E., Clay, T. A., Patrick, S. C., Clusella-Trullas, S., & Basille, M. (2020).\nNavigating through the r packages for movement. Journal of Animal Ecology, 89(1),\n248-267. https://doi.org/10.1111/1365-2656.13116\nLandsea, C. W., & Franklin, J. L. (2013). Atlantic hurricane database uncertainty and\npresentation of a new database format. Monthly Weather Review, 141(10), 3576-3592.\nhttps://doi.org/10.1175/mwr-d-12-00254.1\nLi, Q., He, X., Chen, K., & Ouyang, Q. (2022). A two-stage semi-supervised high maneuvering\ntarget trajectory data classification algorithm. Applied Sciences, 12(21), 10979. https:\n//doi.org/10.3390/app122110979\nLu, X., Yu, H., Ying, M., Zhao, B., Zhang, S., Lin, L., Bai, L., & Wan, R. (2021). Western\nnorth pacific tropical cyclone database created by the china meteorological administration. Advances in Atmospheric Sciences, 38(4), 690-699. https://doi.org/10.1007/\ns00376-020-0211-7\nRapp, V. (2009). Elk, deer, and cattle: The starkey project. DIANE Publishing.\nReyes, A., Viera-López, G., Morgado-Vega, J. J., & Altshuler, E. (2023). Yupi: Generation,\ntracking and analysis of trajectory data in python. Environmental Modelling & Software,\n163, 105679. https://doi.org/10.1016/j.envsoft.2023.105679\nShenk, J., Byttner, W., Nambusubramaniyan, S., & Zoeller, A. (2021). Traja: A python\ntoolbox for animal trajectory analysis. Journal of Open Source Software, 6(63), 3202.\nhttps://doi.org/10.21105/joss.03202\nSilva, C. L. da, Petry, L. M., & Bogorny, V. (2019). A survey and comparison of trajectory\nclassification methods. 2019 8th Brazilian Conference on Intelligent Systems (BRACIS),\n788-793. https://doi.org/10.1109/bracis.2019.00141\nXiao, Z., Wang, Y., Fu, K., & Wu, F. (2017). Identifying different transportation modes\nfrom trajectory data using tree-based ensemble classifiers. ISPRS International Journal of\nGeo-Information, 6(2), 57. https://doi.org/10.3390/ijgi6020057\nYing, M., Zhang, W., Yu, H., Lu, X., Feng, J., Fan, Y., Zhu, Y., & Chen, D. (2014). An overview\nof the china meteorological administration tropical cyclone database. Journal of Atmospheric\nand Oceanic Technology, 31(2), 287-301. https://doi.org/10.1175/JTECH-D-12-00119.1\nZheng, Y., Li, Q., Chen, Y., Xie, X., & Ma, W.-Y. (2008). Understanding mobility based on\nGPS data. Proceedings of the 10th International Conference on Ubiquitous Computing,\n312-321. https://doi.org/10.1145/1409635.1409677\nZheng, Y., Xie, X., Ma, W.-Y., & others. (2010). GeoLife: A collaborative social networking\nservice among user, location and trajectory. IEEE Data Eng. Bull., 33(2), 32-39.\nZheng, Y., Zhang, L., Xie, X., & Ma, W.-Y. (2009). Mining interesting locations and travel\nsequences from GPS trajectories. Proceedings of the 18th International Conference on\nWorld Wide Web, 791-800. https://doi.org/10.1145/1526709.1526816",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P058",
+ "doi": "10.21105/joss.10691",
+ "title": "pynxtools: A Python framework for generating and validating NeXus files in experimental data workflows",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.10691.pdf",
+ "pdf_sha256": "67f8d0e6b9a61d5de87ebb4174e59fe7f17ac89e6c8e2c3af5fbefa0eaa4c155",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1437,
+   "doc_offset": 1437,
+   "heading_end": 1444,
+   "bbox": [
+    166.9,
+    445.9,
+    223.2,
+    459.8
+   ],
+   "section_end": 2831
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2831,
+   "doc_offset": 2831,
+   "heading_end": 2848,
+   "bbox": [
+    166.9,
+    669.6,
+    283.6,
+    683.5
+   ],
+   "section_end": 3722
+  },
+  {
+   "heading": "State of the Field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 410,
+   "doc_offset": 3722,
+   "heading_end": 3740,
+   "bbox": [
+    166.9,
+    180.2,
+    274.8,
+    194.1
+   ],
+   "section_end": 5077
+  },
+  {
+   "heading": "Software Design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1765,
+   "doc_offset": 5077,
+   "heading_end": 5092,
+   "bbox": [
+    166.9,
+    421.7,
+    265.5,
+    435.6
+   ],
+   "section_end": 7520
+  },
+  {
+   "heading": "Implementation",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 375,
+   "doc_offset": 7520,
+   "heading_end": 7534,
+   "bbox": [
+    166.9,
+    180.2,
+    260.8,
+    194.1
+   ],
+   "section_end": 8847
+  },
+  {
+   "heading": "Research Impact",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1702,
+   "doc_offset": 8847,
+   "heading_end": 8862,
+   "bbox": [
+    166.9,
+    415.7,
+    267.4,
+    429.6
+   ],
+   "section_end": 11245
+  },
+  {
+   "heading": "Funding",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 130,
+   "doc_offset": 11245,
+   "heading_end": 11252,
+   "bbox": [
+    166.9,
+    144.3,
+    214.9,
+    158.2
+   ],
+   "section_end": 11378
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 263,
+   "doc_offset": 11378,
+   "heading_end": 11394,
+   "bbox": [
+    166.9,
+    213.0,
+    281.3,
+    226.9
+   ],
+   "section_end": 11878
+  },
+  {
+   "heading": "AI Usage Disclosure",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 763,
+   "doc_offset": 11878,
+   "heading_end": 11897,
+   "bbox": [
+    166.9,
+    329.4,
+    290.0,
+    343.3
+   ],
+   "section_end": 12465
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1350,
+   "doc_offset": 12465,
+   "heading_end": 12475,
+   "bbox": [
+    166.9,
+    457.4,
+    231.8,
+    471.3
+   ],
+   "section_end": 21010
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3310,
+   "text": "pynxtools: A Python framework for generating and\nvalidating NeXus files in experimental data workflows\n\nSherjeel Shabih 1*, Lukas Pielsticker 1,2*, Florian Dobener 1,3, Andrea\nAlbino 1, Theodore Chang 1, Carola Emminger 1,4, Lev Ginzburg 1,\nRon Hildebrandt 1,4, Markus Kühbach 1, Rubel Mozumder 1, Tommaso\nPincelli 5, Martin Aeschlimann 3, Marius Grundmann 4, Walid\nHetaba 2, Carlos-Andres Palma 1,6, Laurenz Rettig 5, Markus\nScheidgen 1, Sandor Brockhauser 1, José Antonio Márquez Prieto 1,\nClaudia Draxl 1, Christoph T. Koch 1, and Heiko B. Weber 7\n\n1 Physics Department and CSMB, Humboldt-Universität zu Berlin, Zum Großen Windkanal 2, D-12489\nBerlin, Germany\n2 Department Heterogeneous Reactions, Max Planck Institute for Chemical Energy\nConversion, Stiftstraße 34-36, D-45470 Mülheim an der Ruhr, Germany\n3 Department of Physics,\nRPTU Kaiserslautern-Landau, Erwin-Schrödinger-Str. 46, D-67663 Kaiserslautern, Germany\n4 Felix\nBloch Institute for Solid State Physics, Leipzig University, Linnestr. 5, D-04103 Leipzig, Germany\n5\nDepartment of Physical Chemistry, Fritz Haber Institute of the Max Planck Society, Faradayweg 4-6,\nD-14195 Berlin, DE\n6 Institute of Physics, Chinese Academy of Sciences, No.8, 3rd South Street,\nZhongguancun, Haidian District, Beijing, China\n7 Lehrstuhl für Angewandte Physik,\nFriedrich-Alexander-Universität Erlangen-Nürnberg, Staudtstr. 7, D-91058 Erlangen, Germany\n*\nThese authors contributed equally.\n\nSummary\nScientific data across physics, materials science, and materials engineering often lacks adherence\nto FAIR principles (Barker et al., 2022; Jacobsen et al., 2020; M. D. Wilkinson et al., 2016;\nS. R. Wilkinson et al., 2025) due to incompatible instrument-specific formats and diverse\nstandardization practices. pynxtools is a Python software development framework with a\ncommand line interface (CLI) that standardizes data conversion for scientific experiments to the\nNeXus format (Klosowski et al., 1997; Könnecke, 2006; Könnecke et al., 2015) across diverse\nscientific domains including atom probe tomography, electron microscopy, optical spectroscopy,\nphotoemission spectroscopy, scanning probe microscopy, and X-ray diffraction. Through its\nmodular plugin architecture, pynxtools converts data and metadata from instruments and\nelectronic lab notebooks to unified NeXus application definitions, which are standardized\nschemas that specify how data and metadata for a particular type of experiment are organized\nwithin NeXus, while performing automated validation to ensure compliance. The framework is\ndeployed in production as part of the NOMAD (Draxl & Scheffler, 2019; Scheidgen et al., 2023)\nresearch data management platform and is used across multiple NOMAD Oasis installations in\nexperimental laboratories, by external Python packages, and in dataset publications on Zenodo.\n\nStatement of Need\n\nAchieving FAIR (Findable, Accessible, Interoperable, and Reproducible) data principles in\nexperimental physics and materials science requires consistent implementation of standardized\ndata formats. NeXus provides comprehensive specifications for structured storage of scientific\ndata through technique-specific application definitions. However, leveraging its full breadth\nand detailed NXDL documentation can require careful implementation. pynxtools addresses",
+   "margin_text": "DOI: 10.21105/joss.10691\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Blake Rayfield\nReviewers:\n• @Grant-Xue\n• @marjanalbooyeh\n\nSubmitted: 14 October 2025\nPublished: 07 October 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3312,
+   "char_end": 7143,
+   "text": "this by transforming NeXus from a complex specification into a practical solution through\nguided workflows, automated validation with detailed error reporting for missing required\ndata points, and clear implementation pathways via configuration files and extensible plugins.\nThis approach enables researchers to achieve true data interoperability without deep technical\nexpertise in the underlying standards.\n\nState of the Field\nExisting tools in the NeXus ecosystem typically address isolated aspects of adoption. For\nexample, nxconvert supports backend conversion between NeXus representations (e.g., HDF5\nto XML), nxbrowse enables inspection of file contents, and cnxvalidate (Könnecke et al., 2024)\ntogether with punx (Jemian et al., 2025) provide validation of NeXus files. In addition, some\ndomain-specific software packages implement technique-specific routines for writing NeXus\nfiles.\npynxtools fills this gap by dynamically integrating any version of NXDL application definitions\ndirectly from their source repositories and validating conversions against the complete\ninheritance structure of the chosen definition. Rather than just offering an additional\nreader/writer, it operationalizes NeXus as an executable specification with automated,\nexhaustive validation and structured error reporting. The validation layer is paired with\na plugin ecosystem that enables format-to-NeXus conversion for diverse instruments.\nContributing comparable functionality to existing tools would require substantial architectural\nmodifications, whereas pynxtools was, from the outset, designed as a dedicated framework\nthat provides a cohesive, extensible solution to transform NeXus adoption from a manual,\ndocumentation-heavy task into a guided, programmatic workflow.\n\nSoftware Design\nThe core design decision in pynxtools is to treat NeXus application definitions not as static\ndocumentation but as machine-actionable schemas that drive the entire conversion workflow.\nWe chose a plugin-based architecture to decouple instrument-specific parsing logic from\nspecification-aware validation. Each plugin declares the file formats it supports and the NXDL\napplication definitions it can target, enabling modular growth without central code modification.\nThis design supports an evolving ecosystem where new techniques and file formats can be\nadded independently.\nA key architectural choice is the internal Template object: a subclass of Python’s native\ndictionary that serves as a form for reader plugins to fill. By preserving the standard Python\ndict API, developers interact with a familiar data structure while benefiting from deep validation\nfeatures. The Template embeds structural awareness of required, recommended, and optional\nNeXus fields, pre-populating and organizing them according to the selected application definition.\nBecause the structure maps naturally to JSON, it can be serialized, inspected, and edited\noutside the runtime environment, supporting tools such as JSON/YAML mappers and electronic\nlab notebook integration.\ndataconverter, the core module of pynxtools that provides the transformation workflow,\nvalidates reader output against the selected NeXus application definition, checking for instances\nof required concepts, complex dependencies (like inheritance and nested group rules), and data\nintegrity (type, shape, constraints). All reader plugins are tested using the pynxtools.testing\nsuite, which runs automatically via GitHub CI to ensure compatibility with the dataconverter,\nthe NeXus specification, and integration across plugins.\nThis modularity comes with some additional complexity compared with implementing\ninstrument-specific conversion logic directly in a monolithic workflow, particularly in managing\nplugin dependencies and maintaining consistency across extensions. Likewise, schema-driven",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7145,
+   "char_end": 11113,
+   "text": "validation and the construction of the Template require additional processing compared with\nsimpler, format-specific conversion approaches. We accepted these costs because they provide\na common validation framework, early detection of structural and data errors, and greater\ninteroperability and maintainability as the number of supported techniques and file formats\ngrows.\n\nImplementation\nThe dataconverter combines instrument output files and data from electronic lab notebooks\ninto NeXus-compliant HDF5 files. It provides a command-line interface (CLI) supporting\nboth built-in readers for general-purpose functionality and technique-specific reader plugins\ndistributed as separate Python packages. For developers, the dataconverter provides an\nabstract reader class for building plugins that process experiment-specific formats and populate\nthe NeXus specification through the Template interface.\nThe dataconverter includes a tool called eln_mapper that creates either a fillable YAML file or a\nNOMAD ELN schema based on a selected NeXus application definition.\nThe read_nexus module enables semantic access to NeXus files by linking data items to\nNeXus concepts, allowing applications to locate relevant data without hardcoding file paths. It\nsupports concept-based queries that return all data items associated with a specific NeXus\nvocabulary term. Each data item is annotated by traversing its group path and resolving its\ncorresponding NeXus concept, including inherited definitions. Items not part of the NeXus\nschema are explicitly marked as such, aiding in validation and debugging. The tool also\nidentifies and summarizes the file’s default plottable data based on the NXdata definition.\n\nResearch Impact\npynxtools is integrated into production systems, demonstrating real-world impact across\nmultiple deployment contexts. It is designed as a plugin for NOMAD to support NeXus and the\nfeatures that come with our framework. Within the NOMAD platform, it underpins NeXus-based\ningestion, validation, and search of experimental datasets, enabling automatic unit handling,\nmetadata linking, and advanced search over NeXus-defined quantities. The framework is also\ndistributed with NOMAD Oasis installations operated in experimental laboratories, demonstrating\nits suitability for decentralized, on-premise data management.\nThe NOMAD integration consists of several key components: the NOMAD’s data schema (Metainfo\n(Ghiringhelli et al., 2017)) is extended by integrating NeXus definitions as a Schema Package,\nintroducing NeXus-specific quantities and enabling interoperability with other standardized\ndata representations. The NexusParser module within pynxtools extracts structured data\nfrom NeXus HDF5 files to populate NOMAD with Metainfo object instances. Parsed data\nis post-processed using NOMAD’s Normalization pipeline, including automatic handling of\nunits, linking references (sample and instrument identifiers), and populating derived quantities\nneeded for advanced search and visualization. An integrated Search Application powered by\nElasticsearch (Elasticsearch B.V., 2025) provides a dashboard for filtering uploaded data\nbased on experiment type, upload timestamp, and domain-specific quantities. The entire\nworkflow is exemplified in a representative Example Upload shipped with the package.\nBeyond NOMAD, pynxtools supports external Python packages that rely on its validation and\nconversion capabilities and has been used in preparing datasets for publication on repositories\nsuch as Zenodo (Beaulieu, Schüler, et al., 2021; Beaulieu, Dong, et al., 2021; Dendzik &\nothers, 2022; Julian Maklar et al., 2020, 2022; J. Maklar et al., 2023; Pincelli et al., 2022;\nXian et al., 2020). Its continuous integration testing across plugins ensures robustness against\nupdates in both NXDL definitions and dependent packages, signaling community readiness\nand maintainability. By lowering the technical barrier to rigorous NeXus compliance, pynxtools",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11115,
+   "char_end": 13902,
+   "text": "enables reproducible, interoperable experimental data workflows that are already operational\nacross multiple scientific domains.\n\nFunding\n\nThe work is funded by the Deutsche Forschungsgemeinschaft (DFG, German Research\nFoundation) - project 460197019 (FAIRmat).\n\nAcknowledgements\n\nWe acknowledge the following software packages our package depends on: h5py (Collette &\nal., 2008), numpy (Harris et al., 2020), click (The Pallets development team, 2014) , CFF\n(Druskat et al., 2021), xarray (S. Hoyer & Hamman, 2017), (Stephan Hoyer et al., 2025),\npandas (The pandas development team, 2020), scipy (McKinney, 2010), lxml (Behnel et\nal., 2005), mergedeep (Clarke, 2019), Atomic Simulation Environment (Larsen et al., 2017),\npint (The Pint development team, 2012).\n\nAI Usage Disclosure\nMost of pynxtools was developed before AI assistance became part of the project’s development\nworkflow. More recent development has made use of AI-assisted software engineering tools,\nincluding Claude Code and GitHub Copilot, for tasks such as exploratory code generation,\nrefactoring, and documentation updates. Development decisions, software design, and\nacceptance of contributions have so far remained under human control. All AI-generated\ncontent has been reviewed, modified where necessary, and validated by the authors prior to\nintegration into the codebase.\n\nReferences\nBarker, M., Chue Hong, N. P., Katz, D. S., Lamprecht, A.-L., Martinez-Ortiz, C., Psomopoulos,\nF., Harrow, J., Castro, L. J., Gruenpeter, M., & Martinez, P. A. et. al. (2022). Introducing\nthe FAIR principles for research software. Scientific Data, 9(1), 622. https://doi.org/10.\n1038/s41597-022-01710-x\nBeaulieu, S., Dong, S., Tancogne-Dejean, N., Dendzik, M., Pincelli, T., Maklar, J., Xian, R.\nP., Sentef, M. A., Wolf, M., Rubio, A., Rettig, L., & Ernstorfer, R. (2021). Time- and\nangle-resolved photoemission spectroscopy (trARPES) data of td-MoTe2 across an ultrafast\ndynamical lifshitz transition [Data set]. Zenodo. https://doi.org/10.5281/zenodo.4632480\nBeaulieu, S., Schüler, M., Schusser, J., Dong, S., Pincelli, T., Maklar, J., Neef, A., Reinert,\nF., Wolf, M., Rettig, L., Minár, J., & Ernstorfer, R. (2021). Multidimensional XUV\nphotoemission spectroscopy of 1T-TiTe2 for different crystal orientations [Data set].\nZenodo. https://doi.org/10.5281/zenodo.5541489\nBehnel, S., Faassen, M., & Bicking, I. (2005). lxml: XML and HTML with python. https:\n//lxml.de\nClarke, T. (2019). Mergedeep: A deep merge function for python. https://github.com/\nclarketm/mergedeep\nCollette, A., & al., et. (2008). h5py: HDF5 for python. https://doi.org/10.5281/zenodo.\n6575970\nDendzik, M., & others. (2022). Synchrotron bulk photoemission data from au(111) and DFT\ncalculations [Data set]. Zenodo. https://doi.org/10.5281/zenodo.7305241",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13904,
+   "char_end": 17538,
+   "text": "Draxl, C., & Scheffler, M. (2019). The NOMAD laboratory: From data sharing to artificial\nintelligence. Journal of Physics: Materials, 2(3), 036001. https://doi.org/10.1088/2515-\n7639/ab13bb\nDruskat, S., Spaaks, J. H., Chue Hong, N., Haines, R., Baker, J., Bliven, S., Willighagen, E.,\nPérez-Suárez, D., & Konovalov, O. (2021). Citation file format. https://doi.org/10.5281/\nzenodo.1003149\nElasticsearch B.V. (2025). Elasticsearch-py: Official python client for elasticsearch. In GitHub\nrepository. GitHub. https://github.com/elastic/elasticsearch-py\nGhiringhelli, L. M., Carbogno, C., Levchenko, S., Mohamed, F., Huhs, G., Lüders, M., Oliveira,\nM., & Scheffler, M. (2017). Towards efficient data exchange and sharing for big-data\ndriven materials science: Metadata and data formats. Npj Computational Materials, 3(1),\n46. https://doi.org/10.1038/s41524-017-0048-5\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau, D.,\nWieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Río, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nHoyer, S., & Hamman, J. (2017). Xarray: N-D labeled arrays and datasets in Python. J. Open\nRes. Software. https://doi.org/10.5334/jors.148\nHoyer, Stephan, Roos, M., Joseph, H., Magin, J., Cherian, D., Fitzgerald, C., Hauser, M.,\nFujii, K., Maussion, F., Imperiale, G., Clark, S., Kleeman, A., Nicholas, T., Kluyver, T.,\nWestling, J., Munroe, J., Amici, A., Barghini, A., Banihirwe, A., … Littlejohns, O. (2025).\nXarray (Version v2025.03.1). Zenodo. https://doi.org/10.5281/zenodo.15110615\nJacobsen, A., Miranda Azevedo, R. de, Juty, N., Batista, D., Coles, S., Cornet, R., Courtot, M.,\nCrosas, M., Dumontier, M., & Evelo, C. T. et. al. (2020). FAIR principles: Interpretations\nand implementation considerations. Data Intelligence, 2(1-2), 10-29. https://doi.org/10.\n1162/dint_r_00024\nJemian, P. R., Ching, D., De Nolf, W., & Stöckli, P. (2025). Prjemian/punx. https:\n//doi.org/10.5281/zenodo.1471686\nKlosowski, P., Koennecke, M., Tischler, J. Z., & Osborn, R. (1997). NeXus: A common\nformat for the exchange of neutron and synchroton data. Physica B: Condensed Matter,\n241-243, 151-153. https://doi.org/10.1016/S0921-4526(97)00865-X\nKönnecke, M. (2006). The state of the NeXus data format. Physica B: Condensed Matter,\n385-386, 1343-1345. https://doi.org/10.1016/j.physb.2006.06.106\nKönnecke, M., Akeroyd, F. A., Bernstein, H. J., Brewster, A. S., Campbell, S. I., Clausen,\nB., Cottrell, S., Hoffmann, J. U., Jemian, P. R., & Männicke, D. et. al. (2015). The\nNeXus data format. Applied Crystallography, 48(1), 301-305. https://doi.org/10.1107/\nS1600576714027575\nKönnecke, M., Bernstein, H. J., Richter, T., Caswell, T. A., Jemian, P. R., & Levinsen, Y.\n(2024). Nexusformat/cnxvalidate. https://github.com/nexusformat/cnxvalidate\nLarsen, A. H., Mortensen, J. J., Blomqvist, J., Castelli, I. E., Christensen, R., Dułak, M.,\nFriis, J., Groves, M. N., Hammer, B., Hargus, C., Hermes, E. D., Jennings, P. C.,\nJensen, P. B., Kermode, J., Kitchin, J. R., Kolsbjerg, E. L., Kubal, J., Kaasbjerg, K.,\nLysgaard, S., … Jacobsen, K. W. (2017). The atomic simulation environment-a python\nlibrary for working with atoms. Journal of Physics: Condensed Matter, 29(27), 273002.\nhttps://doi.org/10.1088/1361-648X/aa680e\nMaklar, Julian, Dong, S., Beaulieu, S., Pincelli, T., Dendzik, M., Windsor, Y. W., Xian, R. P.,\nWolf, M., Ernstorfer, R., & Rettig, L. (2020). Time-resolved ARPES data of bulk WSe2",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 17540,
+   "char_end": 21010,
+   "text": "for a quantitative comparison of time-of-flight momentum microscopes and hemispherical\nanalyzers [Data set]. Zenodo. https://doi.org/10.5281/zenodo.4067967\nMaklar, Julian, Dong, S., Beaulieu, S., Pincelli, T., Dendzik, M., Windsor, Y. W., Xian, R.\nP., Wolf, M., Ernstorfer, R., & Rettig, L. (2022). Time-resolved ARPES RAW data of\nbulk WSe2 for a quantitative comparison of time-of-flight momentum microscopes and\nhemispherical analyzers: RAW MM data [Data set]. Zenodo. https://doi.org/10.5281/\nzenodo.6369727\nMaklar, J., Sarkar, J., Dong, S., Gerasimenko, Y. A., Pincelli, T., Beaulieu, S., Kirchmann, P. S.,\nSobota, J. A., Yang, S.-L., Leuenberger, D., Moore, R. G., Shen, Z.-X., Wolf, M., Mihailovic,\nD., Ernstorfer, R., & Rettig, L. (2023). Time- and angle-resolved photoemission data of\n1T-TaS 2 [Data set]. Zenodo, Dataset; Zenodo. https://doi.org/10.5281/zenodo.8238530\nMcKinney, Wes. (2010). Data Structures for Statistical Computing in Python. In Stéfan van\nder Walt & Jarrod Millman (Eds.), Proceedings of the 9th Python in Science Conference\n(pp. 56-61). https://doi.org/10.25080/Majora-92bf1922-00a\nPincelli, T., Vasileiadis, T., Dong, S., Beaulieu, S., Dendzik, M., Zahn, D., Lee, S.-E., Seiler,\nH., Qi, Y., Xian, R. P., Maklar, J., Coy, E., Mueller, N. S., Okamura, Y., Reich, S., Wolf,\nM., Rettig, L., & Ernstorfer, R. (2022). Time and momentum resolved characterization of\nhybrid plasmonic heterostructure au/WSe 2 [Data set]. Zenodo. https://doi.org/10.5281/\nzenodo.7441231\nScheidgen, M., Himanen, L., Ladines, A. N., Sikter, D., Nakhaee, M., Fekete, Á., Chang, T.,\nGolparvar, A., Márquez, J. A., Brockhauser, S., Brückner, S., Ghiringhelli, L. M., Dietrich,\nF., Lehmberg, D., Denell, T., Albino, A., Näsström, H., Shabih, S., Dobener, F., … Draxl, C.\n(2023). NOMAD: A distributed web-based platform for managing materials science research\ndata. Journal of Open Source Software, 8(90), 5388. https://doi.org/10.21105/joss.05388\nThe Pallets development team. (2014). Click: Command line interface creation kit. https:\n//github.com/pallets/click\nThe pandas development team. (2020). Pandas-dev/pandas: pandas. Zenodo. https:\n//doi.org/10.5281/zenodo.3509134\nThe Pint development team. (2012). Pint: Operate and manipulate physical quantities in\nPython. https://github.com/hgrecco/pint. https://github.com/hgrecco/pint\nWilkinson, M. D., Dumontier, M., Aalbersberg, Ij. J., Appleton, G., Axton, M., Baak, A.,\nBlomberg, N., Boiten, J.-W., Silva Santos, L. B. da, & Bourne, P. E. et. al. (2016). The\nFAIR guiding principles for scientific data management and stewardship. Scientific Data,\n3(1), 1-9. https://doi.org/10.1038/sdata.2016.18\nWilkinson, S. R., Aloqalaa, M., Belhajjame, K., Crusoe, M. R., Paula Kinoshita, B. de, Gadelha,\nL., Garijo, D., Gustafsson, O. J. R., Juty, N., Kanwal, S., Khan, F. Z., Köster, J., Peters-von\nGehlen, K., Pouchard, L., Rannow, R. K., Soiland-Reyes, S., Soranzo, N., Sufi, S., Sun, Z.,\n… Goble, C. (2025). Applying the FAIR principles to computational workflows. Sci. Data,\n12(1), 328. https://doi.org/10.1038/s41597-025-04451-9\nXian, R. P., Acremann, Y., Agustsson, S. Y., Dendzik, M., Bühlmann, K., Curcio, D.,\nKutnyakhov, D., Pressacco, F., Heber, M., Dong, S., Pincelli, T., Demsar, J., Wurth, W.,\nHofmann, P., Wolf, M., Scheidgen, M., Rettig, L., & Ernstorfer, R. (2020). Datasets for\nthe computational workflow of multidimensional photoemission spectroscopy [Data set].\nZenodo. https://doi.org/10.5281/zenodo.3987303",
+   "margin_text": ""
+  }
+ ]
+}

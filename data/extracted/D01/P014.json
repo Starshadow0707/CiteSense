@@ -1,0 +1,193 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P014",
+ "doi": "10.21105/joss.01345",
+ "title": "UralicNLP: An NLP Library for Uralic Languages",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.01345.pdf",
+ "pdf_sha256": "fa444cb967010d4d37811df09f1f496d9b533c150b8c16fc833810a44dd9931d",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 126,
+   "doc_offset": 126,
+   "heading_end": 138,
+   "bbox": [
+    166.9,
+    248.3,
+    247.7,
+    262.6
+   ],
+   "section_end": 1236
+  },
+  {
+   "heading": "Functionalities",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1236,
+   "doc_offset": 1236,
+   "heading_end": 1251,
+   "bbox": [
+    166.9,
+    484.3,
+    261.4,
+    498.6
+   ],
+   "section_end": 1474
+  },
+  {
+   "heading": "Morphology",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 1474,
+   "doc_offset": 1474,
+   "heading_end": 1484,
+   "bbox": [
+    166.9,
+    573.4,
+    231.4,
+    585.3
+   ],
+   "section_end": 2883
+  },
+  {
+   "heading": "Disambiguation",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 362,
+   "doc_offset": 2883,
+   "heading_end": 2897,
+   "bbox": [
+    166.9,
+    181.2,
+    251.6,
+    193.2
+   ],
+   "section_end": 3505
+  },
+  {
+   "heading": "Lexical Lookup",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 984,
+   "doc_offset": 3505,
+   "heading_end": 3519,
+   "bbox": [
+    166.9,
+    329.2,
+    248.8,
+    341.1
+   ],
+   "section_end": 4208
+  },
+  {
+   "heading": "Semantics",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1687,
+   "doc_offset": 4208,
+   "heading_end": 4217,
+   "bbox": [
+    166.9,
+    489.0,
+    222.4,
+    501.0
+   ],
+   "section_end": 4982
+  },
+  {
+   "heading": "Universal Dependency Parser",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2461,
+   "doc_offset": 4982,
+   "heading_end": 5009,
+   "bbox": [
+    166.9,
+    660.9,
+    326.3,
+    672.8
+   ],
+   "section_end": 5364
+  },
+  {
+   "heading": "Distribution",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5364,
+   "heading_end": 5376,
+   "bbox": [
+    166.9,
+    100.2,
+    244.3,
+    114.5
+   ],
+   "section_end": 5547
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 183,
+   "doc_offset": 5547,
+   "heading_end": 5557,
+   "bbox": [
+    166.9,
+    180.2,
+    237.6,
+    194.6
+   ],
+   "section_end": 7546
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2519,
+   "text": "UralicNLP: An NLP Library for Uralic Languages\n\nMika Hämäläinen1\n\n1 Department of Digital Humanities, University of Helsinki\n\nIntroduction\n\nIn the past years the natural language processing (NLP) tools and resources for the\nsmall Uralic languages have received a major uplift. The open-source infrastructure by\nGiellatekno (Moshagen, Pirinen, & Trosterud, 2013) has served a key role in gathering\nthese tools and resources in an open environment for researchers to use.\nHowever, the many of the crucially important NLP tools, such as FSTs (finite-state transducers) (cf. Beesley & Karttunen, 2003) for processing morphology and CGs (constraint\ngrammars) (cf. Karlsson, Voutilainen, Heikkilä, & Anttila, 1995) for syntax, require specialized tools with a learning curve. Their use for a researcher who is not familiar with\nthem can be challenging, and ultimately lead to simply ignoring the existence of the\nresources.\nThis paper presents UralicNLP, a Python library, the goal of which is to mask the actual\nimplementation behind a Python interface. This not only lowers the threshold to use the\ntools provided in the Giellatekno infrastructure but also makes it easier to incorporate\nthem as a part of research code written in Python.\n\nFunctionalities\n\nThis section describes the current functionalities of the Python library. At the time of\nwriting, the library focuses on low-level NLP tasks. Additionally, semantic models are\nprovided for a limited number of languages.\n\nMorphology\n\nThe FST models provided in the Giellatekno infrastructure are built on HFST (Helsinki\nFinite-State Technology) (Lindén et al., 2013), which is an open-source tool for compiling and running scripts that follow the FST formalism. UralicNLP uses the compiled\nFST models available through the Online Dictionary of Uralic Languages (Hämäläinen &\nRueter, 2018).\nThe library provides morphological analysis on a word level for all supported languages.\nThis means that it will output all the possible morphological readings for an input word\nform. The morphological analyzers provide typically a lemma, part-of-speech tag and a\nlist morphological tags such as the number and case of the word from. The list of possible\nreadings may include weights indicating the probability of the analysis. However, these\nare not currently implemented in any of the FST models. For example, for the Finnish\nword voit, the analyzer gives readings voi (butter) as a noun in the plural of nominative\nand voida (can) as a verb in the second person of singular.",
+   "margin_text": "DOI: 10.21105/joss.01345\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 09 March 2019\nPublished: 09 May 2019\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2521,
+   "char_end": 5362,
+   "text": "Given a lemma, part-of-speech tag and morphological tags separated by a plus sign, it\nis possible to use UralicNLP to generate word forms. This inflection mechanism can\nbe useful in various natural language generation tasks. For instance, giving the Finnish\nword kissa, and the morphological tags plural and genitive, the library inflects the word\nas kissojen.\n\nDisambiguation\n\nWhereas the morphological functionality does the analysis only on the word level, the disambiguator applies CG rules to rule out the morphological readings that are not suitable\nin the context by using the VISL CG-3 tool (Bick & Didriksen, 2015). These CG rules\noriginate from the Giellatekno repository, but they are downloaded through the Online\nDictionary of Uralic Languages.\nDepending on the language, the disambiguator can often output multiple readings because\nthe rules are not sufficient to fully disambiguate the sentence. It is important to take this\ninto account when using the functionality.\n\nLexical Lookup\n\nThe API of the Online Dictionary of Uralic Languages provides essentially the same\ndata as in the Giellatekno multilingual XML dictionaries in a JSON format. The actual\ncontents of the data depend on the language, but information such as semantic tags, URLs\nto audio files, example sentences and translations in multiple languages is oftentimes\nprovided.\nIn order to use the lexical lookup, the ISO code of the minority language needs to be\nspecified. This will limit the query into the dictionary of that language. Queries can be\ndone either with a lemma or with an inflectional form. It is also possible to query in one\nof the languages the minority language words are translated to.\n\nSemantics\n\nUralicNLP provides an easy to use programmatic interface to SemFi and SemUr databases\n(Hämäläinen, 2018a). These databases contain semantic information of words given their\nsyntactic relations. For example, the database can be used to list out all the verbs that can\nhave koira (dog) as a subject together with the frequency of the co-occurrence of the verbs\nand the noun koira in a corpus. SemFi has previously been used in the computationally\ncreative task of poem generation (Hämäläinen, 2018b).\nSemUr consists of databases for endangered Uralic languages that have been translated\nautomatically from SemFi. Both of SemFi and SemUr are structurally identical SQLite\ndatabases which makes it possible to query them with the same methods provided by\nUralicNLP.\n\nUniversal Dependency Parser\n\nUralicNLP comes with functionality to parse Treebanks. The parsed Treebanks can be\nqueried effectively with the different universal dependency annotations such as part-of-speech, dependency relation and lemma. The queries support regular expressions. This\nfunctionality is useful with the growing number of UD Treebanks available for Uralic\nlanguages.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5364,
+   "char_end": 7546,
+   "text": "Distribution\n\nUralicNLP is distributed as an installable package through PyPi with the name uralic-\nNLP1. The source code is released under the Apache open source license on GitHub.\n\nReferences\n\nBeesley, K. R., & Karttunen, L. (2003). Finite-state morphology. In (pp. 451-454).\nStanford, CA: CSLI Publications.\nBick, E., & Didriksen, T. (2015). CG-3 - beyond classical constraint grammar. In Proceedings of the 20th nordic conference of computational linguistics, NODALIDA 2015, may\n11-13, 2015, vilnius, lithuania (pp. 31-39). University of Southern Denmark, Denmark;\nLinköping University Electronic Press, Linköpings universitet.\nHämäläinen, M. (2018a). Extracting a semantic database with syntactic relations for\nFinnish to boost resources for endangered Uralic languages. In Proceedings of the logic\nand engineering of natural language semantics 15 (LENLS15). Retrieved from https:\n//helda.helsinki.fi/handle/10138/282733\nHämäläinen, M. (2018b). Harnessing NLG to create Finnish poetry automatically. In\nProceedings of the ninth international conference on computational creativity (pp. 9-15).\nHämäläinen, M., & Rueter, J. (2018). Advances in synchronized XML-MediaWiki dictionary development in the context of endangered Uralic languages. In Proceedings of the\neighteenth EURALEX international congress (pp. 967-978).\nKarlsson, F., Voutilainen, A., Heikkilä, J., & Anttila, A. (1995). Constraint grammar: A\nlanguage-independent system for parsing unrestricted text. Walter de Gruyter.\nLindén, K., Axelson, E., Drobac, S., Hardwick, S., Kuokkala, J., Niemi, J., Pirinen, T.\nA., et al. (2013). HFST a system for creating NLP tools. In International workshop on\nsystems and frameworks for computational morphology (pp. 53-71). Springer. doi:10.\n1007/978-3-642-40486-3_4\nMoshagen, S. N., Pirinen, T. A., & Trosterud, T. (2013). Building an open-source development infrastructure for language technology projects. In Proceedings of the 19th nordic\nconference of computational linguistics (NODALIDA 2013); may 22-24; 2013; oslo university; norway. NEALT proceedings series 16 (pp. 343-352). University of Tromsø,\nNorway; Linköping University Electronic Press.\n\n1pip install uralicNLP",
+   "margin_text": ""
+  }
+ ]
+}

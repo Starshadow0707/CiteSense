@@ -1,0 +1,258 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P291",
+ "doi": "10.21105/joss.07728",
+ "title": "EvoVis: Dashboard for Visualizing Evolutionary Neural Architecture Search Algorithms",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.07728.pdf",
+ "pdf_sha256": "51ff0f0514c41ae1f24dfc1dc54a4cf84019c0f9b0c659bab6a510a92ef60fff",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 218,
+   "doc_offset": 218,
+   "heading_end": 225,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 1044
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1044,
+   "doc_offset": 1044,
+   "heading_end": 1061,
+   "bbox": [
+    166.9,
+    409.4,
+    279.9,
+    423.4
+   ],
+   "section_end": 4598
+  },
+  {
+   "heading": "EvoVis Key Features",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1640,
+   "doc_offset": 4598,
+   "heading_end": 4617,
+   "bbox": [
+    166.9,
+    470.9,
+    293.9,
+    484.8
+   ],
+   "section_end": 5205
+  },
+  {
+   "heading": "Generic Interface",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2247,
+   "doc_offset": 5205,
+   "heading_end": 5222,
+   "bbox": [
+    166.9,
+    595.5,
+    253.2,
+    607.1
+   ],
+   "section_end": 6138
+  },
+  {
+   "heading": "Hyperparameter Overview",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 38,
+   "doc_offset": 6138,
+   "heading_end": 6161,
+   "bbox": [
+    166.9,
+    242.2,
+    298.2,
+    253.8
+   ],
+   "section_end": 6722
+  },
+  {
+   "heading": "Gene Pool Graph",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 622,
+   "doc_offset": 6722,
+   "heading_end": 6737,
+   "bbox": [
+    166.9,
+    589.0,
+    254.5,
+    600.6
+   ],
+   "section_end": 7445
+  },
+  {
+   "heading": "Family Tree Graph",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 26,
+   "doc_offset": 7445,
+   "heading_end": 7462,
+   "bbox": [
+    166.9,
+    348.1,
+    261.3,
+    359.7
+   ],
+   "section_end": 7966
+  },
+  {
+   "heading": "Run Results Plots",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 547,
+   "doc_offset": 7966,
+   "heading_end": 7983,
+   "bbox": [
+    166.9,
+    699.9,
+    257.5,
+    711.5
+   ],
+   "section_end": 8645
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 395,
+   "doc_offset": 8645,
+   "heading_end": 8655,
+   "bbox": [
+    166.9,
+    424.0,
+    231.6,
+    437.9
+   ],
+   "section_end": 9168
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 918,
+   "doc_offset": 9168,
+   "heading_end": 9183,
+   "bbox": [
+    166.9,
+    540.0,
+    274.6,
+    553.9
+   ],
+   "section_end": 9760
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1510,
+   "doc_offset": 9760,
+   "heading_end": 9770,
+   "bbox": [
+    166.9,
+    668.1,
+    231.8,
+    682.0
+   ],
+   "section_end": 12532
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2956,
+   "text": "EvoVis: Dashboard for Visualizing Evolutionary Neural\nArchitecture Search Algorithms\nLea Dang 1¶, René Groh 1, and Andreas M. Kist 1\n1 Friedrich-Alexander-Universität Erlangen-Nürnberg, Germany ¶ Corresponding author\n\nSummary\nEvoVis is a dashboard designed to visualize the key components of Evolutionary Neural\nArchitecture Search (ENAS) algorithms. ENAS is an optimization method that mimics\nbiological evolution to optimize one or multiple objectives, ultimately discovering novel neural\nnetwork architectures tailored to specific tasks. EvoVis offers a holistic view of the ENAS\nprocess: It provides insights into hyperparameters, potential neural architecture topologies, the\nfamily tree of architectures across generations, and performance trends. Key features include\ninteractive gene pool and family tree graphs, as well as performance plots for monitoring\nthe ENAS runs. The dashboard’s generic data structure interface facilitates integration with\nvarious ENAS algorithms. The code is available at https://github.com/ankilab/EvoVis.\n\nStatement of need\nIn the past few years, the field of data science has gained a lot of attention in the public media,\nindustry, and academia. One essential part is the rise of deep learning with neural networks as\nthe state-of-the-art method for solving a variety of highly cognitive and, until now, hard-to-automate tasks (LeCun et al., 2015; White et al., 2023). However, one drawback of these\nmodels is that the architectural design is a bottleneck in the overall performance, as manual\ndesign approaches involve time-consuming trial-and-error processes (White et al., 2023). They\nlack the expertise and depth of exploration required to tackle complex applications, especially\nthose with multiple conflicting optimization objectives. This limitation has spurred the rise\nof automated approaches for discovering neural architectures, known as Neural Architecture\nSearch (NAS) algorithms (S. Liu et al., 2022). The use of NAS not only reduces the manual\neffort required, but also enables a more efficient exploration of the architectural search space,\nwhich in turn leads to the generation of superior models for specialized tasks.\nAmong others (reinforcement learning (Zoph & Le, 2016), Bayesian optimization (White et al.,\n2021)), Evolutionary Neural Architecture Search (ENAS) is one NAS optimization method\nwhich mimics biological evolution, relying on the principle of survival of the fittest. Initially,\nthe algorithm selects a starting population from the given gene pool (search space). In each\ngeneration, including the initial one, every individual in the population is evaluated to determine\nits fitness. The processes of selection, crossover (combining the structure of high-performing\narchitectures), and mutation (introducing random structural changes) are then applied to\nprogressively enhance the objective value (fitness) over time until a stopping criterion is fulfilled\n(Y. Liu et al., 2023).",
+   "margin_text": "DOI: 10.21105/joss.07728\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mehmet Hakan Satman\n\nReviewers:\n• @B3J4y\n• @dheshanm\n\nSubmitted: 13 November 2024\nPublished: 23 July 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2958,
+   "char_end": 6098,
+   "text": "Figure 1: Evolutionary neural architecture search overview\n\nENAS algorithms have demonstrated remarkable success in generating state-of-the-art neural\narchitectures (Lu et al., 2019; Real et al., 2019, 2017; Sun et al., 2020). However, understanding\ntheir behavior and interpreting the results pose significant challenges. There is a need for\ncomprehensive visualization of both the overall process and the individual neural architectures\ngenerated. First, the visualization of the process settings, from the hyperparameters to the\nsearch space of possible neural architectures, helps to understand the origins of the ENAS’ run\nperformances and the diversity of architectures explored, which can be used for hyperparameter\ntuning. Secondly, visualizing a family tree of neural architectures enables researchers to\ninvestigate the network structure of individuals that have successfully inherited traits while\nconverging toward an optimal solution. Finally, by visualizing aggregated performance trends\nof individuals across generations, researchers can gain insight into the evolutionary trajectory\nand intervene if necessary.\nPopular machine learning tools like TensorBoard, Neptune, and MLFlow excel at visualizing\ncertain aspects of the ENAS pipeline, such as real-time monitoring of training metrics and\nvisualizing model architectures (Budras et al., 2022; Goldsborough, 2016). However, they\nlack the capability to track the relationships and evolutionary progress of architectures over\ntime. This gap underscores the need for a comprehensive tool that integrates all these features,\nwhich EvoVis is specifically designed to provide.\n\nEvoVis Key Features\nThis paper presents a new dashboard tailored for ENAS algorithms named EvoVis. EvoVis\nprovides continuous updates on performance metrics for concurrent trend analysis and quick\nidentification of issues. EvoVis is built with Plotly Dash, enabling rapid development of\ninteractive web applications with minimal code, seamless integration with CSS and frameworks\nlike Bootstrap and Mantine for a polished user interface, and support for interactive graph\ncomponents like Cytoscape.js to provide dynamic visualizations of the gene pool and family\ntree graphs for enhanced user interaction.\n\nGeneric Interface\nEvoVis features a generic interface by accepting a standardized data structure as input to\nensure compatibility with different ENAS algorithms. EvoVis requires the ENAS run to output a\ndirectory named according to a selected run identifier. The run directory contains subdirectories\nrepresenting all generations that have been processed. The generation subdirectories store each\nindividual of the generation along with its fitness values and the chromosome specifying the\nindividual’s neural architecture. In addition to the collection of generations, a configuration file\ncontaining the hyperparameters, a crossover log, and the search space configuration specifying\nthe gene pool directed acyclic graph (DAG) is stored in the run directory. A more detailed\ndescription of the folder and file structure as well as a sample dataset is provided in the\ndocumentation of EvoVis.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6100,
+   "char_end": 7417,
+   "text": "Figure 2: Run Results File Structure\n\nHyperparameter Overview\nThe default view of EvoVis is the Hyperparameters page, which enables users to understand the\nconfigurations of an ENAS run and provides clarity on the inputs that influence the evolutionary\ntrajectory from the beginning. Users can access additional descriptions by hovering over\nthe hyperparameter component icons, revealing tooltips that clarify the purpose of each\nhyperparameter. This comprehensive experiment logging enhances reproducibility, thereby\nincreasing the reliability of research results (Quaranta et al., 2022).\n\nFigure 3: Hyperparameter Page\n\nGene Pool Graph\nThe Gene Pool page generates a graph representing potential neural architectures that form\neach individual and thus each population of an ENAS run. Each chromosome is derived from\nthis gene pool, resulting in a wide variety of neural architectures. This feature serves both as\nan analytical support and as an experiment log of ENAS experiments (Quaranta et al., 2022).\nIt not only captures the logic of the search space but also presents it in a comprehensive graph\nformat. This automated visualization of the DAG reduces the time spent manually identifying\nthe structure, thereby enhancing reproducibility by transparently documenting the exploration\nof the architectural space.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7419,
+   "char_end": 8248,
+   "text": "Figure 4: Gene Pool Page\n\nFamily Tree Graph\nAnother component of EvoVis is a family tree, which illustrates the relationships between\ndifferent architectures, allowing users to quickly identify the ancestors of each architecture. By\nnavigating through the family tree, users can access performance metrics and chromosomes for\neach architecture. This feature facilitates tracing the lineage of successful architectures and\nhelps diagnose training problems by enabling fine-grained analysis of the evolutionary process.\n\nFigure 5: Family Tree Page\n\nRun Results Plots\nArguably the most important page in EvoVis is the Run Results page, which provides an\naggregated analysis of an ENAS run. This page features a variety of plots, including performance metrics across generations, fitness values and accuracies as well as metrics like",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8250,
+   "char_end": 10136,
+   "text": "power consumption and memory usage. For multi-objective problems, a graph illustrating the\ntrade-off between competing objectives in the fitness function is presented so that users can\nidentify optimal solutions. Additionally, the run results include the best individuals of each\ngeneration, along with their corresponding architectures and performance evaluations.\n\nFigure 6: Run Results Page\n\nConclusion\nWe present EvoVis, a novel dashboard for visualizing hyperparameters, gene pools, family trees,\nand optimization results of ENAS algorithms. By providing an intuitive Python-based interface,\nEvoVis aims to improve the workflow of researchers developing innovative ENAS algorithms.\nFuture work will extend its capabilities to include visualizations of results from prominent\nENAS algorithms, fostering greater integration with the existing literature and increasing the\nutility of EvoVis for the ENAS community.\n\nAcknowledgments\nWe would like to thank Mateo Avila Pava and Stefan Dendorfer for their valuable feedback\nduring the development phase of EvoVis. We received funding from the Bavarian State\nMinistry of Science and the Arts (StMWK) and Fonds de recherche du Québec (FRQ) under\nthe Collaborative Bilateral Research Program Bavaria - Québec managed by WKS at Bavarian\nResearch Alliance (BayFOR) and Fonds de recherche du Québec - Santé (FRQS). The presented\ncontent is solely the responsibility of the authors and does not necessarily represent the official\nviews of the above funding agencies.\n\nReferences\n\nBudras, T., Blanck, M., Berger, T., & Schmidt, A. (2022). Comparison of experiment tracking\nframeworks in machine learning environments. Proceedings of the Fourteenth International\nConference on Advances in Databases, Knowledge, and Data Applications, 21-28.\nGoldsborough, P. (2016). A tour of TensorFlow. arXiv e-Prints. https://doi.org/10.48550/\narXiv.1610.01178",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10138,
+   "char_end": 12532,
+   "text": "LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521(7553), 436-444.\nhttps://doi.org/10.1038/nature14539\nLiu, S., Zhang, H., & Jin, Y. (2022). A survey on computationally efficient neural architecture\nsearch. Journal of Automation and Intelligence, 1(1), 100002. https://doi.org/10.1016/j.\njai.2022.100002\nLiu, Y., Sun, Y., Xue, B., Zhang, M., Yen, G. G., & Tan, K. C. (2023). A survey on evolutionary\nneural architecture search. IEEE Transactions on Neural Networks and Learning Systems,\n34(2), 550-570. https://doi.org/10.1109/TNNLS.2021.3100554\nLu, Z., Whalen, I., Boddeti, V., Dhebar, Y., Deb, K., Goodman, E., & Banzhaf, W. (2019).\nNSGA-net: Neural architecture search using multi-objective genetic algorithm. Proceedings\nof the Genetic and Evolutionary Computation Conference, 419-427. https://doi.org/10.\n1145/3321707.3321729\nQuaranta, L., Calefato, F., Lanubile, F., & others. (2022). A taxonomy of tools for reproducible\nmachine learning experiments. CEUR Workshop Proceedings, 3078, 65-76. https://ricerca.\nuniba.it/handle/11586/380827\nReal, E., Aggarwal, A., Huang, Y., & Le, Q. V. (2019). Regularized evolution for image\nclassifier architecture search. Proceedings of the AAAI Conference on Artificial Intelligence,\n33, 4780-4789. https://doi.org/10.1609/aaai.v33i01.33014780\nReal, E., Moore, S., Selle, A., Saxena, S., Suematsu, Y. L., Tan, J., Le, Q. V., & Kurakin, A.\n(2017). Large-scale evolution of image classifiers. Proceedings of the 34th International\nConference on Machine Learning, 70, 2902-2911.\nSun, Y., Xue, B., Zhang, M., Yen, G. G., & Lv, J. (2020). Automatically designing CNN\narchitectures using the genetic algorithm for image classification. IEEE Transactions on\nCybernetics, 50(9), 3840-3854. https://doi.org/10.1109/TCYB.2020.2983860\nWhite, C., Neiswanger, W., & Savani, Y. (2021). Bananas: Bayesian optimization with\nneural architectures for neural architecture search. Proceedings of the AAAI Conference on\nArtificial Intelligence, 35, 10293-10301. https://doi.org/10.1609/aaai.v35i12.17233\nWhite, C., Safari, M., Sukthanker, R., Ru, B., Elsken, T., Zela, A., Dey, D., & Hutter, F.\n(2023). Neural architecture search: Insights from 1000 papers. arXiv e-Prints. https:\n//doi.org/10.48550/arXiv.2301.08727\nZoph, B., & Le, Q. (2016). Neural architecture search with reinforcement learning. International\nConference on Learning Representations.",
+   "margin_text": ""
+  }
+ ]
+}

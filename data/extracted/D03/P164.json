@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P164",
+ "doi": "10.21105/joss.06060",
+ "title": "xeofs: Comprehensive EOF analysis in Python with xarray",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.06060.pdf",
+ "pdf_sha256": "ccc25d787472298774222ca5ad82c6f5556867970e6507f973c8d82cb3d12ab3",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 339,
+   "doc_offset": 339,
+   "heading_end": 346,
+   "bbox": [
+    166.9,
+    279.5,
+    223.2,
+    293.4
+   ],
+   "section_end": 949
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 949,
+   "doc_offset": 949,
+   "heading_end": 966,
+   "bbox": [
+    166.9,
+    407.5,
+    283.6,
+    421.4
+   ],
+   "section_end": 3207
+  },
+  {
+   "heading": "Implementation",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 389,
+   "doc_offset": 3207,
+   "heading_end": 3221,
+   "bbox": [
+    166.9,
+    342.5,
+    260.8,
+    356.4
+   ],
+   "section_end": 3658
+  },
+  {
+   "heading": "Available Methods",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 840,
+   "doc_offset": 3658,
+   "heading_end": 3675,
+   "bbox": [
+    166.9,
+    446.6,
+    279.3,
+    460.5
+   ],
+   "section_end": 4909
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 458,
+   "doc_offset": 4909,
+   "heading_end": 4925,
+   "bbox": [
+    166.9,
+    259.3,
+    281.3,
+    273.2
+   ],
+   "section_end": 5444
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 993,
+   "doc_offset": 5444,
+   "heading_end": 5454,
+   "bbox": [
+    166.9,
+    393.2,
+    231.8,
+    407.2
+   ],
+   "section_end": 10580
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2816,
+   "text": "xeofs: Comprehensive EOF analysis in Python with\nxarray\nNiclas Rieger 1,2,3 and Samuel J. Levang4\n\n1 Centre de Recerca Matemàtica (CRM), Bellaterra, Spain 2 Departament de Física, Universitat\nAutònoma de Barcelona, Bellaterra, Spain 3 Instituto de Ciencias del Mar (ICM) - CSIC, Barcelona,\nSpain 4 Salient Predictions, Cambridge, MA, USA\n\nSummary\nxeofs is a Python package tailored for the climate science community, designed to streamline\nadvanced data analysis using dimensionality reduction techniques like Empirical Orthogonal\nFunctions (EOF) analysis - often called Principal Component Analysis (PCA) in other domains.\nIntegrating seamlessly with xarray objects (Hoyer & Hamman, 2017), xeofs makes it easier\nto analyze large, labeled, multi-dimensional datasets. By harnessing Dask’s capabilities (Dask\nDevelopment Team, 2016), it scales computations efficiently across multiple cores or clusters,\napt for extensive climate data applications.\n\nStatement of Need\nClimate science routinely deals with analyzing large, multi-dimensional datasets, whose complexity mirrors the intricate dynamics of the climate system itself. The extraction of meaningful\ninsights from such vast datasets is challenging and often requires the application of dimensionality reduction techniques like EOF analysis (PCA outside climate science). Packages\nsuch as scikit-learn (Pedregosa et al., 2011) offer a range of reduction techniques, yet they\noften fall short of meeting the specific needs of climate scientists who work with variants of\nPCA (Hannachi, 2021) including ROCK-PCA (Bueso et al., 2020) and spectral, rotated PCA\n(Guilloteau et al., 2020).\nClimate datasets are inherently multi-dimensional, usually involving time, longitude and latitude,\nand often include missing values representing geographical features like oceans or land. These\ncharacteristics require meticulous data transformations and tracking of missing values and\ndimension coordinates, which can be cumbersome and prone to error, increasing the workload,\nespecially for smaller-scale projects. Furthermore, the size of climate datasets often necessitates\nout-of-memory processing.\nWhile xMCA (He, 2019) and eofs (Dawson, 2016) have addressed some of these issues by\noffering analysis tools compatible with xarray and Dask, xeofs expands on these by including\na broader range of techniques such as rotated (Kaiser, 1958), complex/Hilbert (Rasmusson\net al., 1981), and extended (Weare & Nasstrom, 1982) PCA/EOF analysis. xeofs operates\nnatively with xarray objects, preserving data labels and structure, and handles datasets with\nmissing values adeptly. It also integrates seamlessly with Dask and shows improved performance\nin particular for larger datasets (Figure 1) due to its usage of randomized Singular Value\nDecomposition (SVD) (Halko et al., 2011).",
+   "margin_text": "DOI: 10.21105/joss.06060\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Samuel Forbes\nReviewers:\n• @DamienIrving\n• @malmans2\n\nSubmitted: 01 November 2023\nPublished: 02 January 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2818,
+   "char_end": 4449,
+   "text": "Figure 1: (A) Evaluation of xeofs computation times for processing 3D data sets of varying sizes. (B)\nPerformance comparison between xeofs and eofs across different data set dimensions. Dashed black\nline indicates the contour of datasets approximately 3 MiB in size. Tests conducted 1 on an Intel(R)\nCore(TM) i7-8750H CPU @ 2.20GHz, 12 threads (6 cores), with 16GB DDR4 RAM at 2667 MT/s.\n\nImplementation\nxeofs adopts the familiar scikit-learn style, delivering an intuitive interface where each\nmethod is a class with fit, and when applicable, transform and inverse_transform methods.\nIt also offers flexibility by allowing users to introduce custom dimensionality reduction methods\nvia a streamlined entry point to its internal pipeline. Additionally, the package includes a\nbootstrapping module for straightforward PCA model evaluation.\n\nAvailable Methods\nAt the time of publication, xeofs provides the following methods:\n\nMethod\nAlternative name\nReference\nPCA\nEOF analysis\nRotated PCA\n-\nKaiser (1958), Hendrickson &\nWhite (1964)\nComplex PCA\nHilbert EOF (HEOF)\nRasmusson et al. (1981), Barnett\nanalysis\n(1983), Horel (1984)\nComplex Rotated PCA\n-\n(Horel, 1984)\nExtended PCA\nEEOF analysis /\nWeare & Nasstrom (1982),\nMultichannel Singular\nBroomhead & King (1986)\nSpectrum Analysis\n(M-SSA)\nOptimal Persistence\nOPA\nDelSole (2001), DelSole (2006)\nAnalysis\nGeographically-Weighted\nGWPCA\nHarris et al. (2011)\nPCA\nMaximum Covariance\nMCA, SVD analysis\nBretherton et al. (1992)\nAnalysis\nRotated MCA\n-\nCheng & Dunkerton (1995)\n\n1The\nscript\nused\nto\ngenerate\nthese\nresults\nis\navailable\nat\nhttps://github.com/nicrie/xeofs/blob/main/docs/perf/ .",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4451,
+   "char_end": 7186,
+   "text": "Method\nAlternative name\nReference\nComplex MCA\nHilbert MCA/Analytical\nElipot et al. (2017)\nSVD\nComplex Rotated MCA\n-\nRieger et al. (2021)\nCanonical Correlation\nCCA\nHotelling (1936), Vinod (1976),\nAnalysis\nBretherton et al. (1992)\n\nAdditionally, we are actively developing further enhancements to xeofs, with plans to incorporate\nadvanced methods such as ROCK-PCA (Bueso et al., 2020) and spectral, rotated PCA\n(Guilloteau et al., 2020) in upcoming releases.\n\nAcknowledgements\nWe express our sincere thanks to the individuals who have enhanced our software through their\nvaluable issue reports and insightful feedback.\nThis work forms part of the Climate Advanced Forecasting of sub-seasonal Extremes (CAFE)\nproject, undertaken within the Physics doctoral program at the Autonomous University of\nBarcelona. NR acknowledges the support of the European Union’s Horizon 2020 research and\ninnovation program, which has funded this work under the Marie Skłodowska-Curie grant\n(agreement No 813844).\n\nReferences\n\nBarnett, T. P. (1983). Interaction of the Monsoon and Pacific Trade Wind System at\nInterannual Time Scales Part I: The Equatorial Zone. Monthly Weather Review, 111(4),\n756-773. https://doi.org/10.1175/1520-0493(1983)111%3C0756:IOTMAP%3E2.0.CO;2\nBretherton, C., Smith, C., & Wallace, J. (1992). An intercomparison of methods for finding\ncoupled patterns in climate data. Journal of Climate, 5(6), 541-560. https://doi.org/10.\n1175/1520-0442(1992)005%3C0541:AIOMFF%3E2.0.CO;2\nBroomhead, D. S., & King, G. P. (1986). Extracting qualitative dynamics from experimental\ndata. Physica D: Nonlinear Phenomena, 20(2), 217-236. https://doi.org/10.1016/\n0167-2789(86)90031-X\nBueso, D., Piles, M., & Camps-Valls, G. (2020). Nonlinear PCA for Spatio-Temporal Analysis\nof Earth Observation Data. IEEE Transactions on Geoscience and Remote Sensing, 1-12.\nhttps://doi.org/10.1109/TGRS.2020.2969813\nCheng, X., & Dunkerton, T. J. (1995). Orthogonal Rotation of Spatial Patterns Derived\nfrom Singular Value Decomposition Analysis. Journal of Climate, 8(11), 2631-2643.\nhttps://doi.org/10.1175/1520-0442(1995)008%3C2631:OROSPD%3E2.0.CO;2\nDask Development Team. (2016). Dask: Library for dynamic task scheduling. https://dask.org\nDawson, A. (2016). eofs: A Library for EOF Analysis of Meteorological, Oceanographic, and\nClimate Data. 4(1), e14. https://doi.org/10.5334/jors.122\nDelSole, T. (2001). Optimally Persistent Patterns in Time-Varying Fields. Journal of the\nAtmospheric Sciences, 58(11), 1341-1356. https://doi.org/10.1175/1520-0469(2001)\n058%3C1341:OPPITV%3E2.0.CO;2\nDelSole, T. (2006). Low-Frequency Variations of Surface Temperature in Observations and\nSimulations. Journal of Climate, 19(18), 4487-4507. https://doi.org/10.1175/JCLI3879.1",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7188,
+   "char_end": 10580,
+   "text": "Elipot, S., Frajka-Williams, E., Hughes, C. W., Olhede, S., & Lankhorst, M. (2017). Observed Basin-Scale Response of the North Atlantic Meridional Overturning Circulation to\nWind Stress Forcing. Journal of Climate, 30(6), 2029-2054. https://doi.org/10.1175/\nJCLI-D-16-0664.1\nGuilloteau, C., Mamalakis, A., Vulis, L., Georgiou, T. T., & Foufoula-Georgiou, E. (2020).\nRotated spectral principal component analysis (rsPCA) for identifying dynamical modes\nof variability in climate systems. arXiv:2004.11411 [Physics]. https://doi.org/10.1175/\nJCLI-D-20-0266.1\nHalko, N., Martinsson, P. G., & Tropp, J. A. (2011). Finding Structure with Randomness:\nProbabilistic Algorithms for Constructing Approximate Matrix Decompositions. SIAM\nReview, 53(2), 217-288. https://doi.org/10.1137/090771806\nHannachi, A. (2021). Patterns Identification and Data Mining in Weather and Climate.\nSpringer International Publishing. https://doi.org/10.1007/978-3-030-67073-3\nHarris, P., Brunsdon, C., & Charlton, M. (2011). Geographically weighted principal components\nanalysis. International Journal of Geographical Information Science, 25(10), 1717-1736.\nhttps://doi.org/10.1080/13658816.2011.554838\nHe, C. (2019). xMCA: Maximum Covariance Analysis in xarray for Climate Science. In GitHub\nrepository. GitHub. https://github.com/Yefee/xMCA\nHendrickson, A. E., & White, P. O. (1964). Promax: A Quick Method for Rotation to\nOblique Simple Structure. British Journal of Statistical Psychology, 17(1), 65-70. https:\n//doi.org/10.1111/j.2044-8317.1964.tb00244.x\nHorel, J. (1984). Complex Principal Component Analysis: Theory and Examples. Journal of Climate and Applied Meteorology, 23(12), 1660-1673. https://doi.org/10.1175/\n1520-0450(1984)023%3C1660:CPCATA%3E2.0.CO;2\nHotelling, H. (1936). Relations Between Two Sets of Variates. Biometrika, 28(3), 321-377.\nhttps://doi.org/10.2307/2333955\nHoyer, S., & Hamman, J. (2017). Xarray: N-D labeled arrays and datasets in Python. Journal\nof Open Research Software, 5(1). https://doi.org/10.5334/jors.148\nKaiser, H. F. (1958). The varimax criterion for analytic rotation in factor analysis. Psychometrika, 23(3), 187-200. https://doi.org/10.1007/BF02289233\nPedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel,\nM., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau,\nD., Brucher, M., Perrot, M., & Duchesnay, E. (2011). Scikit-learn: Machine Learning in\nPython. Journal of Machine Learning Research, 12, 2825-2830.\nRasmusson, E. M., Arkin, P. A., Chen, W.-Y., & Jalickee, J. B. (1981). Biennial variations\nin surface temperature over the United States as revealed by singular decomposition.\nMonthly Weather Review, 109(3), 587-598. https://doi.org/10.1175/1520-0493(1981)\n109%3C0587:BVISTO%3E2.0.CO;2\nRieger, N., Corral, Á., Olmedo, E., & Turiel, A. (2021). Lagged Teleconnections of Climate\nVariables Identified via Complex Rotated Maximum Covariance Analysis. Journal of Climate,\n34(24), 9861-9878. https://doi.org/10.1175/JCLI-D-21-0244.1\nVinod, H. D. (1976). Canonical ridge and econometrics of joint production. Journal of\nEconometrics, 4(2), 147-166. https://doi.org/10.1016/0304-4076(76)90010-5\nWeare, B. C., & Nasstrom, J. S. (1982). Examples of Extended Empirical Orthogonal\nFunction Analyses. Monthly Weather Review, 110(6), 481-485. https://doi.org/10.1175/\n1520-0493(1982)110%3C0481:EOEEOF%3E2.0.CO;2",
+   "margin_text": ""
+  }
+ ]
+}

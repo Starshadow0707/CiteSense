@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P463",
+ "doi": "10.21105/joss.04569",
+ "title": "python-ags4: A Python library to read, write, and validate AGS4 geodata files",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.04569.pdf",
+ "pdf_sha256": "a8e4b0a9c808e42730bfaedb4ad89d35ab5878bd124599a9439b9631dc400141",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 340,
+   "doc_offset": 340,
+   "heading_end": 347,
+   "bbox": [
+    166.9,
+    282.5,
+    223.2,
+    296.4
+   ],
+   "section_end": 1647
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 32,
+   "doc_offset": 1647,
+   "heading_end": 1664,
+   "bbox": [
+    166.9,
+    446.0,
+    283.6,
+    459.9
+   ],
+   "section_end": 4164
+  },
+  {
+   "heading": "Ongoing Projects",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 790,
+   "doc_offset": 4164,
+   "heading_end": 4180,
+   "bbox": [
+    166.9,
+    234.0,
+    272.3,
+    247.9
+   ],
+   "section_end": 4594
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1220,
+   "doc_offset": 4594,
+   "heading_end": 4610,
+   "bbox": [
+    166.9,
+    373.9,
+    281.3,
+    387.8
+   ],
+   "section_end": 4949
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1575,
+   "doc_offset": 4949,
+   "heading_end": 4959,
+   "bbox": [
+    166.9,
+    466.1,
+    231.8,
+    480.0
+   ],
+   "section_end": 6809
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 1613,
+   "text": "python-ags4: A Python library to read, write, and\nvalidate AGS4 geodata files\nAsitha I. Senanayake 1, Roger J. Chandler2, Tony Daly3, and Edward\nLewis 4\n\n1 Norwegian Geotechnical Institute (formerly Fugro USA Marine, Inc.) 2 Seequent 3 Association of\nGeotechnical and Geoenvironmental Specialists 4 British Geological Survey, Keyworth, UK\n\nSummary\nData gathered from geotechnical, geoenvironmental, and geophysical investigations can be\nbroadly described as “geodata”. The AGS4 data format (Association of Geotechnical and\nGeoenvironmental Specialists, 2011, 2017, 2021b, 2022) is one of the most widely used data\ntransmittal formats for geodata and is used across the world. It is a plain text format consisting\nof multiple tables of comma-separated values, tied together with a robust data schema and a\ncomprehensive suite of validation rules. The basic structure of an AGS4 file is shown in Figure\n1.\n\nFigure 1: Simplified schematic of AGS4 data structure\n\nSource: Association of Geotechnical and Geoenvironmental Specialists (2022)\npython-ags4 is a Python library that provides functionality to read, write, and validate AGS4\ngeodata files. It provides users with a gateway to access the full power of the Python ecosystem\nto explore, analyze, and visualize geodata. Pandas DataFrame (The pandas development team,\n2020) is the primary data structure used within the library, therefore it can handle relatively\nlarge datasets reasonably fast. The data validation module checks the file for compliance with\nthe validation rules and provides a detailed error report. An example error report is shown in\nFigure 2.",
+   "margin_text": "DOI: 10.21105/joss.04569\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Jed Brown\nReviewers:\n• @PaulDebus\n• @banesullivan\n• @snakesonabrain\n\nSubmitted: 16 April 2022\nPublished: 04 November 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 1615,
+   "char_end": 3372,
+   "text": "Figure 2: Example error report\n\nStatement of Need\nThis library fulfills the following needs of the engineering and scientific community that uses\nAGS4 geodata files:\n• Provide a transparent and easily accessible tool to validate AGS4 geodata files.\n• Provide access to the Python ecosystem to users of AGS4 geodata.\n• Provide a cross-platform tool to work with AGS4 geodata files.\nHaving a free and open-source tool that can validate AGS4 files will help producers and\nreceivers of data check that the geodata file is of the required standard. It also lowers the\nbarrier to entry for those who are not familiar with this data format and fosters data sharing\nand collaboration. python-ags4 has already been adopted by the British Geological Survey to\nwork with its large repository of publicly available AGS4 geodata files.\nPython has a rich ecosystem of packages that can be utilized to analyze and visualize data. The\nability to easily import geodata from AGS4 files will greatly enhance the ability of engineers and\nscientists to interpret data and improve knowledge of ground conditions. A Jupyter Notebook\nwith examples of how to import data to Pandas and GeoPandas (Jordahl et al., 2020) for\nstatistical and spatial analyses and visualize using Matplotlib (Hunter, 2007) is provided in the\ngit repo of this library. We provide an example for users in the git repo.\nThe command-line interface included with the library is a convenient and easy to use tool to\nwork with AGS4 geodata files. It is cross-platform and has been tested in Linux, Windows,\nand Mac environments.\nThe current state of practice for validation of AGS4 files is to use one of two proprietary\nsoftware, namely KeyAGS Checker, which is freeware, and gINT AGS Checker, which is part of",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3374,
+   "char_end": 6271,
+   "text": "the widely used gINT geotechnical data management suite. They are only available for the\nWindows operating system and can provide slightly different results in some cases. Therefore,\nvalidators based on python-ags4 are expected to become the standard in the future and\nprovide a single source of truth for the validity of AGS4 files (Association of Geotechnical and\nGeoenvironmental Specialists, 2021a; Chandler, 2021).\nThe open-source geotechnical software package groundhog also provides functionality to import\nAGS4 data to Pandas DataFrames, therefore it can be used as an alternative to python-ags4\nin this regard. However, the main focus of that package is general purpose geotechnical\nengineering calculations so it does not provide functionality to validate and export AGS4 files.\n\nOngoing Projects\npython-ags4 has been implemented in two free and open-source software projects, making the\nlibrary more accessible to non technical users.\n• Windows application offering the functionality of the library\n• API and GUI developed by the British Geological Survey, offering the functionality of\nthe library on the web.\nIt has also been used in commercial projects. (e.g. https://digitalgeotechnical.com/\napps-home/)\n\nAcknowledgements\nThe authors acknowledge the work done by the AGS Data Format Working Group to develop\nthe AGS4 data format and the support it has extended to develop this library. Contributions by\nEdward Lewis to this project and the development of https://agsapi.bgs.ac.uk/ were supported\nby the British Geological Survey via NERC national capability.\n\nReferences\n\nAssociation of Geotechnical and Geoenvironmental Specialists. (2011). Electronic Transfer of\nGeotechnical and Geoenvironmental Data Edition 4 Addendum 3. https://www.ags.org.\nuk/data-format/ags4-data-format\nAssociation of Geotechnical and Geoenvironmental Specialists. (2017). Electronic Transfer of\nGeotechnical and Geoenvironmental Data Edition 4 Addendum 4. https://www.ags.org.\nuk/data-format/ags4-data-format\nAssociation of Geotechnical and Geoenvironmental Specialists. (2021a). AGS validator (beta).\nhttps://www.ags.org.uk/data-format/ags-validator\nAssociation of Geotechnical and Geoenvironmental Specialists. (2021b). Electronic Transfer of Geotechnical and Geoenvironmental Data Edition 4.1. https://www.ags.org.uk/\ndata-format/ags4-data-format\nAssociation of Geotechnical and Geoenvironmental Specialists. (2022). Electronic Transfer\nof Geotechnical and Geoenvironmental Data Edition 4.1.1. https://www.ags.org.uk/\ndata-format/ags4-data-format\nChandler, R. (2021).\nAGS checkers, DIGGS and the future world of data transfer.\nhttps://communities.bentley.com/products/geotechnical1/b/geoblog/posts/\nags-checkers-diggs-and-the-future-world-of-data-transfer\nHunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing in Science &\nEngineering, 9(3), 90-95. https://doi.org/10.1109/MCSE.2007.55",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6273,
+   "char_end": 6809,
+   "text": "Jordahl, K., Bossche, J. V. den, Fleischmann, M., Wasserman, J., McBride, J., Gerard, J.,\nTratner, J., Perry, M., Badaracco, A. G., Farmer, C., Hjelle, G. A., Snow, A. D., Cochran,\nM., Gillies, S., Culbertson, L., Bartos, M., Eubank, N., maxalbert, Bilogur, A., … Leblanc,\nF. (2020). Geopandas/geopandas: v0.8.1 (Version v0.8.1) [Computer software]. Zenodo.\nhttps://doi.org/10.5281/zenodo.3946761\nThe pandas development team. (2020). Pandas-dev/pandas: pandas (latest) [Computer\nsoftware]. Zenodo. https://doi.org/10.5281/zenodo.3509134",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P443",
+ "doi": "10.21105/joss.01506",
+ "title": "OceanSpy: A Python package to facilitate ocean model data analysis and visualization",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.01506.pdf",
+ "pdf_sha256": "6f889312c8881a4b92f48000aaaeddbb4bbd080df8335400b404e3e1187146e0",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 258,
+   "doc_offset": 258,
+   "heading_end": 275,
+   "bbox": [
+    166.9,
+    272.7,
+    293.0,
+    287.1
+   ],
+   "section_end": 1074
+  },
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1074,
+   "doc_offset": 1074,
+   "heading_end": 1081,
+   "bbox": [
+    166.9,
+    436.7,
+    228.2,
+    451.0
+   ],
+   "section_end": 2052
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2052,
+   "doc_offset": 2052,
+   "heading_end": 2060,
+   "bbox": [
+    166.9,
+    624.5,
+    222.6,
+    638.9
+   ],
+   "section_end": 2062
+  },
+  {
+   "heading": "Extraction of oceanographic properties",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 2062,
+   "doc_offset": 2062,
+   "heading_end": 2100,
+   "bbox": [
+    166.9,
+    658.5,
+    379.0,
+    670.4
+   ],
+   "section_end": 3017
+  },
+  {
+   "heading": "Computation of useful diagnostics",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 355,
+   "doc_offset": 3017,
+   "heading_end": 3050,
+   "bbox": [
+    166.9,
+    169.3,
+    353.0,
+    181.2
+   ],
+   "section_end": 5072
+  },
+  {
+   "heading": "Easy visualization",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2410,
+   "doc_offset": 5072,
+   "heading_end": 5090,
+   "bbox": [
+    166.9,
+    711.4,
+    262.6,
+    723.4
+   ],
+   "section_end": 5453
+  },
+  {
+   "heading": "Model compatibility",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 182,
+   "doc_offset": 5453,
+   "heading_end": 5472,
+   "bbox": [
+    166.9,
+    145.4,
+    275.8,
+    157.3
+   ],
+   "section_end": 5931
+  },
+  {
+   "heading": "An oceanographic example: The Kögur section",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 660,
+   "doc_offset": 5931,
+   "heading_end": 5974,
+   "bbox": [
+    166.9,
+    251.4,
+    424.9,
+    263.4
+   ],
+   "section_end": 6896
+  },
+  {
+   "heading": "Relation to ongoing research projects",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1625,
+   "doc_offset": 6896,
+   "heading_end": 6933,
+   "bbox": [
+    166.9,
+    432.4,
+    411.6,
+    446.7
+   ],
+   "section_end": 7168
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1897,
+   "doc_offset": 7168,
+   "heading_end": 7183,
+   "bbox": [
+    166.9,
+    524.6,
+    284.4,
+    539.0
+   ],
+   "section_end": 7594
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2323,
+   "doc_offset": 7594,
+   "heading_end": 7604,
+   "bbox": [
+    166.9,
+    640.7,
+    237.6,
+    655.1
+   ],
+   "section_end": 9269
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2660,
+   "text": "OceanSpy: A Python package to facilitate ocean model\ndata analysis and visualization\n\nMattia Almansi1, Renske Gelderloos1, Thomas W. N. Haine1, Atousa\nSaberi1, and Ali H. Siddiqui1\n\n1 Department of Earth and Planetary Sciences, The Johns Hopkins University\n\nStatement of Need\n\nSimulations of ocean currents using numerical circulation models are becoming increasingly\nrealistic. At the same time, these models generate increasingly large volumes of model output\ndata. These trends make analysis of the model data harder for two reasons. First, researchers\nmust use high-performance data-analysis clusters to access these large data sets. Second,\nthey must post-process the data to extract oceanographically-useful information. Moreover,\nthe increasing model realism encourages researchers to compare simulations to observations of\nthe natural ocean. To achieve this task model data must be analyzed in the way observational\noceanographers analyze field measurements; and, ideally, by the observational oceanographers\nthemselves. The OceanSpy package addresses these needs.\n\nSummary\n\nOceanSpy is an open-source and user-friendly Python package that enables scientists and interested amateurs to analyze and visualize oceanographic data sets. OceanSpy builds on software\npackages developed by the Pangeo community, in particular Xarray (Hoyer & Hamman, 2017),\nDask (Dask Development Team, 2016), and Xgcm (“Xgcm,” n.d.). The integration of Dask\nfacilitates scalability, which is important for the petabyte-scale simulations that are becoming\navailable. OceanSpy can be used as a standalone package for analysis of local circulation\nmodel output, or it can be run on a remote data-analysis cluster, such as the Johns Hopkins\nUniversity SciServer system (Medvedev, Lemson, & Rippin, 2016), which hosts several simulations and is publicly available. OceanSpy enables extraction, processing, and visualization\nof model data to (i) compare with oceanographic observations, and (ii) portray the kinematic\nand dynamic space-time properties of the circulation.\n\nFeatures\n\nExtraction of oceanographic properties\n\nOceanSpy can extract information from the model data at user-defined points, along synthetic\nship ‘surveys’, or at synthetic ‘mooring arrays’. Model fields, such as, temperature, salinity,\nand velocity, can be extracted at arbitrary locations in the model 4D space. Thus, simulations\ncan be compared with observations from Lagrangian (drifting) instruments in the ocean.\nThe ‘survey’ extraction mode mimics a sequence of arbitrary hydrographic ‘stations’ (vertical\nprofiles) connected by great-circle paths. The data on the vertical profiles are interpolated",
+   "margin_text": "DOI: 10.21105/joss.01506\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 03 June 2019\nPublished: 07 July 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2662,
+   "char_end": 5269,
+   "text": "from the regular model grid onto the ‘station’ locations. The ‘mooring array’ mimics a set\nof oceanographic moorings at arbitrary locations. It differs from a ‘survey’ because data is\nextracted on the native model grid. This mode enables exact calculation of the model material\nfluxes through an arbitrary curve in latitude/longitude space, for example.\n\nComputation of useful diagnostics\n\nOceanSpy can compute new diagnostics that are not part of the model output. These diagnostics include vector calculus and oceanographic quantities, as shown in Table 1. For\nexample, OceanSpy can calculate the Ertel potential vorticity field and the component of\nthe velocity vector perpendicular to a ‘survey’ section. In addition, OceanSpy can calculate\nvolume-weighted averages. When the required model output fields are available, it can also\ncalculate heat and salt budget terms to machine precision.\n\nTable 1: OceanSpy diagnostics. The vector velocity field is u = (u; v; w), which is written (for\nconvenience) as a function of Cartesian position xx^ + yy^ + zz^; χ is an arbitrary scalar field; seawater\ndensity is ρ, a function of salinity S, temperature θ, and pressure; σ θ is the potential density anomaly;\nϵ nh is the non-hydrostatic parameter, which is 0 for a hydrostatic and 1 for a non-hydrostatic model;\nthe overline denotes a time average; and the Coriolis parameter has magnitude (f; e) in the (z^; y^)\ndirections. Subscript H indicates a vector in the 2D (x^; y^) plane. See, for instance, (Klinger & Haine,\n2019) for further information.\n\nDiagnostic name\nDescription\n\n∇χ\n@χ\n@χ\n@χ\nGradient\n=\nx^ +\ny^ +\n^z\n@x\n@y\n@z\n∇ ·\n@F x\n@F y\n@F z\nDivergence\nF =\n+\n+\n( @x\n@y )\n@z\n(\n)\nCurl\n∇ × F = @Fz − @Fy x^+(@Fx − @Fz )y^+ @Fy − @Fx ^z\n@y\n@z\n@z\n@x\n@x\n@y\nScalar Laplacian\n∇2χ∫= ∇ · ∫ ∇χ\nIntegral\nI =\n· · ·\nχ dx 1 · · · dx n\nPotential density anomaly\nσ = ρ (S; θ; pressure = 0 db) − 1000 kgm −3\nθ\n(\n)\ng @σ\n1=2\nBrunt-Väisälä frequency\nN = −\nθ\n( ρ 0 @z\n)\njjujj\nu2\nv2\nw2 1=2\nVelocity magnitude\n=\n+\n+\nRelative vorticity\n! = (ζ H ; ζ) = ∇ × u\n1 (\n)\nKinetic energy\nKE =\nu2 + v2 + ϵ nh w2\n2 [\n]\n1 −\n−\n−\nEddy kinetic energy\nEKE =\n(u\nu)2 + (v\nv)2 + ϵ nh (w\nw)2\n2\n∇ ·\n@u\n@v\nHorizontal divergence\nH u =\n+\n@x\n@y\n@v\n@u\nHorizontal shear strain\nS s =\n+\n@x\n@y\n@u − @v\nHorizontal normal strain\nS n =\n@x\n@y\nOkubo-Weiss parameter\nOW = S2 + S2 − ζ2\nn\ns\n! · ∇ρ\nN2\n(ζ H + ey^) · ∇ H ρ\nErtel potential vorticity\nQ = −\n=(f + ζ)\n+\nρ\ng\nρ 0\n\nEasy visualization\n\nOceanSpy interfaces with matplotlib and xarray plotting functions and customizes them for\noceanography. The most common visualizations, such as a temperature/salinity (T/S) dia-",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5271,
+   "char_end": 7978,
+   "text": "grams, maps of the sea-surface temperature, or hydrographic transects along ‘survey’ sections,\ncan be made with a single command. A minor change to the syntax creates an animation.\n\nModel compatibility\n\nOceanSpy has been developed and tested using output of the Massachusets Institute of Technology General Circulation Model (MITgcm; Marshall, Adcroft, Hill, Perelman, & Heisey,\n1997). However, it is designed to work with any (structured grid) ocean general circulation\nmodel. OceanSpy’s architecture allows to easily implement model-specific features, such as\ndifferent grids, numerical schemes for vector calculus, budget closures, and equations of state.\n\nAn oceanographic example: The Kögur section\n\nConsider a specific application of OceanSpy. The Kögur section is a frequently-occupied\nhydrographic transect between Iceland and Greenland. It has also been instrumented by\nmoorings for at least a year (Figure 1a). A typical task concerns comparing simulation data\nto these observations, for example to quantify the simulation realism and to understand how\nthe sparse measurements represent (and distort) the 4D fields. Using the ‘mooring’ and\n‘survey’ functionality of OceanSpy, one easily samples the model output on the Kögur section,\ncomputes and visualizes the velocity field orthogonal to the section (Figure 1b), computes a\ntime series of the volume flux of dense water (σ θ ≥ 27:8 kgm−3, which selects water that\nsubsequently overflows through the Denmark Strait downstream of the Kögur section, Figure\n1c), and explores the T/S properties of, for instance, the velocity orthogonal to the section\n(Figure 1d).\n\nRelation to ongoing research projects\n\nOceanSpy is part of an ongoing effort to democratize large numerical ocean simulation data\nsets, which is funded through NSF (#1835640: Collaborative Research: Framework: Data:\nToward Exascale Community Ocean Circulation Modeling).\n\nAcknowledgments\n\nThis material is based upon work supported by the National Science Foundation under Grant\nNumber OAC-1835640, OCE-1633124, and OCE-1756863 and by the Institute for Data Intensive Engineering and Science at John Hopkins University. The authors thank Aleksi Nummelin\nand Ryan Abernathey for providing constructive comments that helped us improve the code,\nand Salvatore Palena for designing the OceanSpy logo.\n\nReferences\n\nDask Development Team. (2016). Dask: Library for dynamic task scheduling. Retrieved from\nhttps://dask.org\nHoyer, S., & Hamman, J. (2017). Xarray: N-D labeled arrays and datasets in Python. Journal\nof Open Research Software, 5(1). doi:10.5334/jors.148\nKlinger, B. A., & Haine, T. W. N. (2019). Ocean Circulation in Three Dimensions (1st ed.).\ncup. doi:10.1017/9781139015721",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7980,
+   "char_end": 8577,
+   "text": "Figure 1: Extracted information for September 2007 on the Kögur section. (a) Location of the\n\nsection (red line) and sea floor topography; (b) time-mean horizontal current orthogonal to the\nsection (positive values towards the northeast); (c) volume transport (flux, in Sv=106 m3s−1) of\ndense water (σ θ ≥ 27:8 kgm−3) through the section computed following the two possible paths, with\na mean southward transport of 1.69 Sv (black line); (d) T/S diagram, colored by orthogonal velocity,\nwhich shows the relatively warm salty water travels northeast, whereas the cold fresh water travels\nsouthwest.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8579,
+   "char_end": 9269,
+   "text": "Marshall, J., Adcroft, A., Hill, C., Perelman, L., & Heisey, C. (1997). A finite-volume,\nincompressible navier stokes model for studies of the ocean on parallel computers. Journal of\nGeophysical Research: Oceans, 102(C3), 5753-5766. doi:10.1029/96JC02775\nMedvedev, D., Lemson, G., & Rippin, M. (2016). SciServer compute: Bringing analysis\nclose to the data. In Proceedings of the 28th international conference on scientific and\nstatistical database management, SSDBM ’16 (pp. 27:1-27:4). New York, NY, USA: ACM.\ndoi:10.1145/2949689.2949700\nXgcm: General circulation model postprocessing with xarray. (n.d.). https://github.com/\nxgcm/xgcm/blob/master/doc/index.rst. doi:10.5281/zenodo.826926",
+   "margin_text": ""
+  }
+ ]
+}

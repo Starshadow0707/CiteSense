@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P025",
+ "doi": "10.21105/joss.03153",
+ "title": "TRUNAJOD: A text complexity library to enhance natural language processing",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.03153.pdf",
+ "pdf_sha256": "116d3c67cf1cab0154b040e31f08e0268a390ee8268517a19c8ad76f5abee184",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 192,
+   "doc_offset": 192,
+   "heading_end": 199,
+   "bbox": [
+    166.9,
+    267.9,
+    228.2,
+    282.3
+   ],
+   "section_end": 951
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 951,
+   "doc_offset": 951,
+   "heading_end": 968,
+   "bbox": [
+    166.9,
+    431.0,
+    289.7,
+    445.3
+   ],
+   "section_end": 7530
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 458,
+   "doc_offset": 7530,
+   "heading_end": 7546,
+   "bbox": [
+    166.9,
+    339.1,
+    291.7,
+    353.4
+   ],
+   "section_end": 7817
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 745,
+   "doc_offset": 7817,
+   "heading_end": 7827,
+   "bbox": [
+    166.9,
+    431.6,
+    237.6,
+    446.0
+   ],
+   "section_end": 9615
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2789,
+   "text": "TRUNAJOD: A text complexity library to enhance\nnatural language processing\nDiego A. Palma1, Christian Soto1, Mónica Veliz1, Bruno Karelovic1,\nand Bernardo Riffo1\n\n1 Universidad de Concepción\n\nSummary\n\nWe present TRUNAJOD, a text complexity analysis tool that includes a wide variety of linguistics\nmeasurements that can be extracted from texts as an approximation for readability, coherence,\nand cohesion. The features that TRUNAJOD can extract from the text are based on the literature\nand can be separated into the following categories: discourse markers, emotions, entity gridbased measurements, givenness, lexical-semantic norms, semantic measures, surface proxies,\netc. In this first version of TRUNAJOD, we mainly support the Spanish language, but several\nfeatures support any language that has proper natural language processing POS tagging and\ndependency parsing capabilities. Finally, we show how TRUNAJOD could be used in applied\nresearch.\n\nStatement of need\n\nTRUNAJOD aims to address three challenges:\n\n1. A standardized API for text complexity measurements\n2. An open-source code, so any researcher in the linguistics field could contribute to it\n3. Easy-to-build applications and tools that rely upon text complexity assessment\n\nOther tools aim to make it easy for the public to get coherence and cohesion metrics. One\nsuch tool is TAACO (Crossley et al., 2019), which is written in Python and can be freely\ndownloaded. A problem with TAACO is that it is a desktop application, which encloses the\ncode. This makes it impossible to contribute modifications or new features, as it is a closed\nsystem. Moreover, it does not implement other relevant features to assess cohesion and\ncoherence of discourse, for example, entity grid-based features. One open-source project with\nthis purpose is the Cohere framework (Smith et al., 2016), which is written in a mixture\nof Java and Python. However, it does not seem to be actively maintained and it does not\nimplement other measurements that could be used by other researchers. On the other hand,\nmost of the tools only support English languages and do not provide support for a plethora of\nmetrics available in a comprehensible API. TRUNAJOD aims to be different, in the sense that\nwe do not present a closed system, but rather, an open-source project, trying to follow the\nbest Python development patterns. Furthermore, we rely on spaCy, enabling us to support\nnot only one language but multiple languages for coherence and cohesion tasks, which enables\nTRUNAJOD to improve its performance when spaCy does, promoting collaboration.\nMoreover, TRUNAJOD not only implements state-of-the-art measurements for text complexity\nassessment, but also bundles new sets of predictors for this task. In this sense, TRUNAJOD ́s\ncontributions are:",
+   "margin_text": "DOI: 10.21105/joss.03153\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Daniel S. Katz\nReviewers:\n• @mbdemoraes\n• @apiad\n\nSubmitted: 16 March 2021\nPublished: 21 April 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2791,
+   "char_end": 7070,
+   "text": "• Fixing periphrasis of texts, because many NLP tools have issues dealing with periphrasis.\nIn this release, this only applies to Spanish.\n• Adding heuristics for measurements based on clause count. TRUNAJOD provides a new\nalgorithm for clause segmentation.\n• TRUNAJOD provides several approximations to narrativity in these new clause\nsegmentation-dependent indices.\n\nText complexity assessment is a natural language processing task that can be applied to\nmultiple problems, such as automatic summarization, automatic essay scoring, automatic\nsummary evaluation, intelligent tutoring systems, and so on. Text complexity is usually related\nto the readability of a text, which is dependent on several of its intrinsic properties, mainly\ncohesion and coherence.\nAutomatic coherence evaluation is an open problem, and there have been several studies addressing it. On one side, text coherence assessment has been related to how sentences connect\neither semantically, or by co-referencing noun phrases. In the semantic view of coherence,\nLatent Semantic Analysis (LSA) (Foltz et al., 1998) has been widely used because of its\nsimplicity. In essence, sentences are represented as vectors, and the coherence of the text is\ncomputed as the average sentence similarity, using similarity vector measurements (such as\ncosine distance). This approach has drawbacks, such as that sentence ordering does not matter. To solve this issue, other methodologies have been proposed based on discourse theory, in\nparticular the centering theory. One such approach is entity grids (Barzilay & Lapata, 2008)\nand entity graphs (Guinaudeau & Strube, 2013) that treat coherence as to how are entities\ntake different roles between sentences and how are they connected in the text. TRUNAJOD\nimplements all these models, and thus TRUNAJOD can compute coherence based on sentence\nsimilarities using word vectors. TRUNAJOD also provides an API for dealing with entity grids\nand entity graphs, to extract such measurements.\nA downside of the previous approaches for text complexity is that they only capture either\nCORPUS-based semantics or relationships between entities. Additionally, entity grids rely\nheavily on the dependency parser at hand and the co-reference resolution used because an\nentity might be mentioned in several ways across a text. The problem with this is that these\nmeasurements might be noisy depending on the use case, and simpler measurements would\nfit better in such cases. In TRUNAJOD, we compute several surface proxies that have been used\nby several state-of-the-art text assessment tools (McNamara et al., 2014) (Page, 1994). Such\nsurface proxies try to approximate intrinsic properties of the text such as narrativity, connectiveness, givenness, cohesion, and coherence. TRUNAJOD includes classical measurements such\nas word count, sentence count, pronoun-noun ratio, type-token ratios, frequency index, etc.\nMoreover, TRUNAJOD comes bundled with heuristics to compute clause count-based metrics,\nsuch as subordination and clause length, among others. To achieve this, TRUNAJOD adds\nperiphrasis tags to the text to heuristically segment clauses.\nOne drawback of using surface proxies (shallow measurements) is that they do not capture all\nthe properties of the text, and just rely on approximations that are captured from raw text.\nIn some use cases, this is not desirable (e.g., automatic essay scoring, intelligent tutoring\nsystems), and these measurements should be complemented with other measurements that\nare desirable in those use cases, such as lexical-semantic norms and word emotions. Lexical\nsemantic norms are norms for words that are related to the psychological degree of activation of a word in the reader (Guasch et al., 2016). Some examples of such variables are\nconcreteness, imageability, familiarity, arousal, valence. These variables might be used for\nreading comprehension tools (e.g., in reading comprehension assessments, it is desirable that\nfeedback is concrete). Moreover, emotions could be used in such cases, and even in opinion\nmining (Sidorov et al., 2012). TRUNAJOD comes bundled with both types of features, and\nthus, average lexical-semantic norms and emotions could be extracted from the text.\nTRUNAJOD architectural design is shown in Figure 1.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7072,
+   "char_end": 9318,
+   "text": "Figure 1: TRUNAJOD architectural design.\n\nBasically, TRUNAJOD API takes as input a spaCy Doc and TRUNAJOD models (lemmatizer,\nsynonym map, lexical-semantic norm map, etc.) and then it can compute supported text\ncomplexity metrics. It is worth noting that TRUNAJOD has available downloadable models\nfrom its GitHub repository, but currently only Spanish models are available. Nevertheless, it\nshould be straightforward adding models for different languages.\n\nAcknowledgements\n\nThis research was supported by FONDEF (Chile) under Grant IT17I0051 “Desarrollo de una\nherramienta computacional para evaluación automática de textos del Sistema escolar chileno”\n(“Development of a computational tool for automatic assessment of Chilean school texts”)\n\nReferences\n\nBarzilay, R., & Lapata, M. (2008). Modeling local coherence: An entity-based approach.\nComputational Linguistics, 34(1), 1-34.\nCrossley, S. A., Kyle, K., & Dascalu, M. (2019). The tool for the automatic analysis of Cohesion 2.0: Integrating semantic similarity and text overlap. Behavior Research Methods,\n51(1), 14-27. https://doi.org/10.3758/s13428-018-1142-4\nFoltz, P. W., Kintsch, W., & Landauer, T. K. (1998). The measurement of textual coherence\nwith latent semantic analysis. Discourse Processes, 25(2-3), 285-307. https://doi.org/\n10.1080/01638539809545029\nGuasch, M., Ferré, P., & Fraga, I. (2016). Spanish norms for affective and lexico-semantic\nvariables for 1,400 words. Behavior Research Methods, 48(4), 1358-1369. https://doi.\norg/10.3758/s13428-015-0684-y\nGuinaudeau, C., & Strube, M. (2013). Graph-based local coherence modeling. Proceedings\nof the 51st Annual Meeting of the Association for Computational Linguistics (Volume 1:\nLong Papers), 93-103.\nMcNamara, D. S., Graesser, A. C., McCarthy, P. M., & Cai, Z. (2014). Automated evaluation\nof text and discourse with Coh-Metrix. Cambridge University Press.\nPage, E. B. (1994). Computer grading of student prose, using modern concepts and software. The Journal of Experimental Education, 62(2), 127-142. https://doi.org/10.1080/\n00220973.1994.9943835\nSidorov, G., Miranda-Jiménez, S., Viveros-Jiménez, F., Gelbukh, A., Castro-Sánchez, N.,\nVelásquez, F., Dıaz-Rangel, I., Suárez-Guerra, S., Trevino, A., & Gordon, J. (2012).",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9320,
+   "char_end": 9615,
+   "text": "Empirical study of opinion mining in Spanish tweets. MICAI 2012. Lect. Notes Comput.\nSci., 7629, 1-14.\nSmith, K. S., Aziz, W., & Specia, L. (2016). Cohere: A toolkit for local coherence. Proceedings of the Tenth International Conference on Language Resources and Evaluation\n(LREC’16), 4111-4114.",
+   "margin_text": ""
+  }
+ ]
+}

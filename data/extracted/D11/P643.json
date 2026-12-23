@@ -1,0 +1,161 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P643",
+ "doi": "10.21105/joss.05165",
+ "title": "ctbench - compile-time benchmarking and analysis",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.05165.pdf",
+ "pdf_sha256": "3d3893313693e5ce8bb8fef1e267fcc7f976edc1e86b9b217fe3b0650ea6feda",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 198,
+   "doc_offset": 198,
+   "heading_end": 205,
+   "bbox": [
+    166.9,
+    246.6,
+    223.2,
+    260.5
+   ],
+   "section_end": 1501
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1501,
+   "doc_offset": 1501,
+   "heading_end": 1518,
+   "bbox": [
+    166.9,
+    494.6,
+    279.9,
+    508.5
+   ],
+   "section_end": 4097
+  },
+  {
+   "heading": "Functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1249,
+   "doc_offset": 4097,
+   "heading_end": 4110,
+   "bbox": [
+    166.9,
+    473.9,
+    244.1,
+    487.8
+   ],
+   "section_end": 5525
+  },
+  {
+   "heading": "Statement of interest",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5525,
+   "heading_end": 5546,
+   "bbox": [
+    166.9,
+    102.0,
+    296.8,
+    115.9
+   ],
+   "section_end": 5851
+  },
+  {
+   "heading": "Related projects",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 326,
+   "doc_offset": 5851,
+   "heading_end": 5867,
+   "bbox": [
+    166.9,
+    194.5,
+    264.5,
+    208.4
+   ],
+   "section_end": 6133
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 608,
+   "doc_offset": 6133,
+   "heading_end": 6149,
+   "bbox": [
+    166.9,
+    292.6,
+    281.3,
+    306.5
+   ],
+   "section_end": 6246
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 721,
+   "doc_offset": 6246,
+   "heading_end": 6256,
+   "bbox": [
+    166.9,
+    360.8,
+    231.8,
+    374.7
+   ],
+   "section_end": 7748
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2846,
+   "text": "ctbench - compile-time benchmarking and analysis\nJules Penuchot 1 and Joel Falcou 1\n\n1 Université Paris-Saclay, CNRS, Laboratoire Interdisciplinaire des Sciences du Numérique, 91400, Orsay,\nFrance\n\nSummary\n\nWith libraries like Eigen (Guennebaud et al., 2010), Blaze (Iglberger, 2012), and CTRE\n(Dusíková, 2018) being developed with a large tempalte metaprogrammed implementation,\nwe’re seeing increasing computing needs at compile time. These needs might grow even larger\nas C++ embeds more features over time to support and extend these kinds of practices,\nlike compile-time containers (Dimov et al., 2019) and static reflection (Vandevoorde et al.,\n2022). However, there is still no clear cut methodology to compare the performance impact of\ndifferent metaprogramming strategies. And as new C++ features allows for new techniques\nwith claimed better compile-time performance, no proper methodologies are provided to back\nup those claims.\nThis paper introduces ctbench, a set of tools for compile-time benchmarking and analysis\nin C++. It aims to provide developer-friendly tools to declare and run benchmarks, then\naggregate, filter out, and plot the data to analyze it. As such, ctbench is meant to become\nthe first layer of a proper scientific methodology for analyzing compile-time program behavior.\nWe’ll first have a look at current tools for compile-time profiling and benchmarking and\nestablish the limits of current tooling, then we’ll explain what ctbench brings to overcome\nthese limits.\n\nStatement of need\nC++ template metaprogramming raised interest for allowing computing libraries to offer great\nperformance with a very high level of abstraction. As a tradeoff for interpreting representations\nof calculations at runtime, they are represented at compile time, and transformed directly into\ntheir own programs.\nAs metaprogramming became easier with C++11 and C++17, it became more mainstream\nand consequently, developers have to bear with longer compilation times without being able to\nexplain them. Therefore, being able to measure compilation times is increasingly important, as\nis being able to explain them as well. A first generation of tools aims to tackle this issue with\ntheir own specific methodologies:\n• Buildbench (Tingaud, 2017) measures compiler execution times for basic A-B compiletime comparisons in a web browser,\n• Metabench (Dionne et al., 2017) instantiates variably sized benchmarks using embedded\nRuby (ERB) templating and plots compiler execution time, allowing scaling analyses of\nmetaprograms,\n• Templight (Porkoláb et al., 2009) adds Clang template instantiation inspection capabilities\nwith debugging and profiling tools.\nAdditionally, Clang has a built-in profiler (Afanasyev, 2019) that provides in-depth time\nmeasurements of various compilation steps, which can be enabled by passing the -ftime-trace",
+   "margin_text": "DOI: 10.21105/joss.05165\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Patrick Diehl\nReviewers:\n• @dirmeier\n• @weilewei\n\nSubmitted: 01 February 2023\nPublished: 23 August 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2848,
+   "char_end": 5523,
+   "text": "flag. Its output contains data that can be directly linked to symbols in the source code, making\nit easier to study the impact of specific symbols on various stages of compilation. The output\nformat is a JSON file meant to be compatible with Chrome’s flame graph visualizer, which\ncontains a series of time events with optional metadata like the mangled C++ symbol or the\nfile related to an event. The profiling data can then be visualized using tools such as Google’s\nPerfetto UI.\n\nFigure 1: Perfetto UI displaying a sample Clang time trace file\n\nClang’s profiler data is very exhaustive and insightful; however, there is no tooling to make\nsense of it in the context of variable size compile-time benchmarks. ctbench tries to bridge the\ngap by providing a tool to analyze this valuable data. It also improves upon existing tools by\nproviding a solution that’s easy to integrate into existing CMake projects, and generates graphs\nin various formats that are trivially embeddable in documents like research papers, web pages,\nand documentation. Additionally, relying on persistent configuration, benchmark declaration\nand description files provide strong guarantees for benchmark reproductibility, as opposed to\nweb tools or interactive profilers.\n\nFunctionality\n\nOriginally inspired by Metabench (Dionne et al., 2017), ctbench development was driven by\nthe need for a similar tool observes Clang’s time-trace files to help get a more comprehensive\nview on the impact of metaprogramming techniques on compile times. A strong emphasis was\nput on developer friendliness, project integration, and component reusability.\nctbench provides:\n• a well documented CMake API for benchmark declaration, which can be generated using\nthe C++ pre-processor,\n• a set of JSON-configurable plotters with customizable data aggregation features and\nboilerplate code for data handling, which can be reused as a C++ library.\nIn addition to ctbench’s time-trace handling, it has a compatibility mode for compilers that\ndo not support it like GCC. This mode works by measuring compiler execution time just\nlike Metabench (Dionne et al., 2017) and generating a time-trace file that contains compiler\nexecution time. Moreover, the tooling allows setting different compilers per target within a\nsame CMake build, allowing black-box compiler performance comparisons between GCC and\nClang for example or comparisons between different versions of a compiler.\nAll these features make ctbench a very complete toolkit for compile-time benchmarking, making\ncomprehensive benchmark quick and easy, and the only compile-time benchmarking tool that\ncan use Clang profiling data for metaprogram scaling analysis.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5525,
+   "char_end": 7748,
+   "text": "Statement of interest\n\nctbench was first presented at the CPPP 2021 conference (Penuchot, 2021), which is the main\nC++ technical conference in France. It is being used to benchmark examples from the poacher\n(Penuchot, 2020) project, which was briefly presented at the Meeting C++ 2022 (Paul Keir,\n2022) technical conference.\n\nRelated projects\n• Poacher: Experimental constexpr parsing and code generation for the integration of\narbitrary syntax DSL in C++20\n• Rule of Cheese: A collection of compile-time microbenchmarks to help set better C++\nmetaprogramming guidelines to improve compile-time performance\n\nAcknowledgements\nWe acknowledge contributions and insightful suggestions from Philippe Virouleau and Paul\nKeir.\n\nReferences\n\nAfanasyev, A. (2019). Adds ‘-ftime-trace‘ option to clang that produces chrome ‘chrome://tracing‘ compatible JSON profiling output dumps. https://reviews.llvm.org/D58675\nDimov, P., Dionne, L., Ranns, N., Smith, R., & Vandevoorde, D. (2019). More constexpr\ncontainers. https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2019/p0784r7.html\nDionne, L., Dutra, B., Holmes, O., & others. (2017). Metabench: A simple framework for\ncompile-time microbenchmarks. https://github.com/ldionne/metabench/\nDusíková, H. (2018). Compile time regular expression in C++. https://github.com/\nhanickadot/compile-time-regular-expressions\nGuennebaud, G., Jacob, B., & others. (2010). Eigen. 3. https://eigen.tuxfamily.org\nIglberger, K. (2012). Blaze C++ linear algebra library. https://bitbucket.org/blaze-lib\nPaul Keir, J. P., Joel Falcou. (2022). Meeting C++ - a totally constexpr standard library.\nhttps://www.youtube.com/watch?v=ekFPm7e__vI\nPenuchot, J. (2020). Poacher: C++ compile-time compiling experiments. https://github.\ncom/jpenuchot/poacher/\nPenuchot, J. (2021). Ctbench: Compile time benchmarking for clang. https://www.youtube.\ncom/watch?v=1RZY6skM0Rc\nPorkoláb, Z., Mihalicza, J., & Pataki, N. (2009). Measuring compilation time of C++ template\nmetaprograms. http://aszt.inf.elte.hu/~gsd/s/cikkek/abel/comptime.pdf\nTingaud, F. (2017). Build-bench. https://build-bench.com/\nVandevoorde, D., Childers, W., Sutton, A., & Vali, F. (2022). P1240R2: Scalable reflection.\nhttps://wg21.link/p1240r2; WG21.",
+   "margin_text": ""
+  }
+ ]
+}

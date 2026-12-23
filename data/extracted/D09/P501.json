@@ -1,0 +1,81 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P501",
+ "doi": "10.21105/joss.01539",
+ "title": "pulse: A python package based on FEniCS for solving problems in cardiac mechanics",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.01539.pdf",
+ "pdf_sha256": "8d20c69e1dbc8c6cb76abe8d0b9d296ca885d0aea1784e181c63d423dffcf32e",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 160,
+   "doc_offset": 160,
+   "heading_end": 167,
+   "bbox": [
+    166.9,
+    258.8,
+    228.2,
+    273.1
+   ],
+   "section_end": 3035
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1049,
+   "doc_offset": 3035,
+   "heading_end": 3045,
+   "bbox": [
+    166.9,
+    542.8,
+    237.6,
+    557.1
+   ],
+   "section_end": 4929
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 1984,
+   "text": "pulse: A python package based on FEniCS for solving\nproblems in cardiac mechanics\n\nHenrik Nicolay Topnes Finsberg1\n\n1 Simula Research Laboratory, Oslo, Norway\n\nSummary\n\npulse is a software package based on FEniCS (Logg, Mardal, & Wells, 2012) that aims to\nsolve problems in cardiac mechanics (but is easily extended to solve more general problems in\ncontinuum mechanics). pulse is a result of the author’s PhD thesis (H. N. Finsberg, 2017),\nwhere most of the relevant background for the code can be found.\nWhile FEniCS offers a general framework for solving PDEs, pulse specifically targets problems\nin continuum mechanics. Therefore, most of the code for applying compatible boundary\nconditions, formulating the governing equations, choosing appropriate spaces for the solutions\nand applying iterative strategies, etc., are already implemented, so that the user can focus on\nthe actual problem he/she wants to solve rather than implementing all the necessary code for\nformulating and solving the underlying equations.\nThe user can pick any of the built-in meshes or choose a custom user-defined mesh. The user\nalso need to provide appropriate markers for the boundaries where the boundary conditions\nwill be applied, as well as microstructural information (i.e., information about muscle fiber\norientations) if an anisotropic model is to be used. Examples of how to create custom idealized\ngeometries as well as appropriate microstructure can be found in another repository called\nldrb, which uses the Laplace-Dirichlet Rule-Based (LDRB) algorithm (Bayer, Blake, Plank, &\nTrayanova, 2012) for assigning myocardial fiber orientations.\nNext the user needs to select a material model or create a custom material model, and define\nappropriate boundary conditions (Dirichlet, Neumann, or Robin boundary conditions). Finally\na MechanicsProblem is built using the geometry, material, and boundary conditions. Figure\n1 shows the different components involved as well as how they are related.",
+   "margin_text": "DOI: 10.21105/joss.01539\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 25 May 2019\nPublished: 24 September 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 1986,
+   "char_end": 4073,
+   "text": "Figure 1: Visualization of the different components that are part of the pulse library.\n\nThe problem is solved using some iterative strategy, either with an incremental load technique\nwith fixed or adaptive stepping and/or using with a continuation technique (H. N. Finsberg,\n2017).\nIt is also possible to estimate the unloaded zero-pressure geometry (Bols et al., 2013). This\nis of particular importance if the geometry being used is taken from a medical image of a\npatient. In this case, the geometry is subjected to some load due to the blood pressure, and\ntherefore in order to correctly assess the stresses, one need to first find the unloaded geometry.\nPapers using this code includes (H. Finsberg et al., 2018a) and (H. Finsberg et al., 2018b).\nA collection of different demos showing how to use the pulse library is found in the repository,\nincluding an implementation of a cardiac mechanics bechmark (Land et al., 2015), how to\nuse a custom material model, and how to use a compressible model rather than the default\nincompressible model.\n\nReferences\n\nBayer, J. D., Blake, R. C., Plank, G., & Trayanova, N. A. (2012). A novel rule-based algorithm\nfor assigning myocardial fiber orientation to computational heart models. Annals of Biomedical\nEngineering, 40(10), 2243-2254. doi:10.1007/s10439-012-0593-5\nBols, J., Degroote, J., Trachet, B., Verhegghe, B., Segers, P., & Vierendeels, J. (2013). A\ncomputational method to assess the in vivo stresses and unloaded configuration of patientspecific blood vessels. Journal of Computational and Applied Mathematics, 246, 10-17.\ndoi:10.1016/j.cam.2012.10.034\nFinsberg, H. N. (2017). Patient-specific computational modeling of cardiac mechanics. Series\nof dissertations submitted to the Faculty of Mathematics and Natural Sciences, University of\nOslo.\nFinsberg, H., Balaban, G., Ross, S., Håland, T. F., Odland, H. H., Sundnes, J., & Wall,\nS. (2018a). Estimating cardiac contraction through high resolution data assimilation of a\npersonalized mechanical model. Journal of Computational Science, 24, 85-90. doi:10.1016/\nj.jocs.2017.07.013",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4075,
+   "char_end": 4929,
+   "text": "Finsberg, H., Xi, C., Tan, J. L., Zhong, L., Genet, M., Sundnes, J., Lee, L. C., et al.\n(2018b). Efficient estimation of personalized biventricular mechanical function employing\ngradient-based optimization. International Journal for Numerical Methods in Biomedical Engineering, 34(7), e2982. doi:10.1002/cnm.2982\nLand, S., Gurev, V., Arens, S., Augustin, C. M., Baron, L., Blake, R., Bradley, C., et al. (2015).\nVerification of cardiac mechanics software: Benchmark problems and solutions for testing\nactive and passive material behaviour. Proceedings of the Royal Society A: Mathematical,\nPhysical and Engineering Sciences, 471(2184), 20150641. doi:10.1098/rspa.2015.0641\nLogg, A., Mardal, K.-A., & Wells, G. (2012). Automated solution of differential equations by\nthe finite element method: The FEniCS book (Vol. 84). Springer Science & Business Media.",
+   "margin_text": ""
+  }
+ ]
+}

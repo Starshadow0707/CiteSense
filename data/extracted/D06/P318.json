@@ -1,0 +1,183 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P318",
+ "doi": "10.21105/joss.01524",
+ "title": "RL: Generic reinforcement learning codebase in TensorFlow",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.01524.pdf",
+ "pdf_sha256": "7c738a5cee8ffc703d5a806b1510a9b65d69c8d5e29794efe297dbeb1a62c63f",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Abstract",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 244,
+   "doc_offset": 244,
+   "heading_end": 252,
+   "bbox": [
+    166.9,
+    274.2,
+    223.0,
+    288.6
+   ],
+   "section_end": 1148
+  },
+  {
+   "heading": "Related Work",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1148,
+   "doc_offset": 1148,
+   "heading_end": 1160,
+   "bbox": [
+    166.9,
+    448.4,
+    256.8,
+    462.8
+   ],
+   "section_end": 3200
+  },
+  {
+   "heading": "Introduction: for-ai/rl",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3200,
+   "heading_end": 3223,
+   "bbox": [
+    166.9,
+    100.2,
+    310.0,
+    114.5
+   ],
+   "section_end": 6897
+  },
+  {
+   "heading": "Full Example",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2090,
+   "doc_offset": 6897,
+   "heading_end": 6909,
+   "bbox": [
+    166.9,
+    626.3,
+    251.2,
+    640.6
+   ],
+   "section_end": 7832
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 523,
+   "doc_offset": 7832,
+   "heading_end": 7842,
+   "bbox": [
+    166.9,
+    327.8,
+    237.3,
+    342.2
+   ],
+   "section_end": 8584
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1275,
+   "doc_offset": 8584,
+   "heading_end": 8600,
+   "bbox": [
+    166.9,
+    491.7,
+    291.7,
+    506.0
+   ],
+   "section_end": 8692
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1383,
+   "doc_offset": 8692,
+   "heading_end": 8702,
+   "bbox": [
+    166.9,
+    559.9,
+    237.6,
+    574.2
+   ],
+   "section_end": 11991
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3198,
+   "text": "RL: Generic reinforcement learning codebase in\nTensorFlow\nBryan M. Li1, Alexander Cowen-Rivers1, Piotr Kozakowski1, David\nTao1, Siddhartha Rao Kamalakara1, Nitarshan Rajkumar1, Hariharan\nSezhiyan1, Sicong Huang1, and Aidan N. Gomez1\n\n1 FOR.ai\n\nAbstract\n\nVast reinforcement learning (RL) research groups, such as DeepMind and OpenAI, have their\ninternal (private) reinforcement learning codebases, which enable quick prototyping and comparing of ideas to many state-of-the-art (SOTA) methods. We argue the five fundamental\nproperties of a sophisticated research codebase are: modularity, reproducibility, many RL algorithms pre-implemented, speed and ease of running on different hardware/ integration with\nvisualization packages. Currently, there does not exist any RL codebase, to the author’s\nknowledge, which contains all the five properties, particularly with TensorBoard logging and\nabstracting away cloud hardware such as TPU’s from the user. The codebase aims to help\ndistil the best research practices into the community as well as ease the entry access and\naccelerate the pace of the field. More detailed documentation can be found here.\n\nRelated Work\n\nThere are currently various implementations available for reinforcement learning codebase\nlike OpenAI baselines (Dhariwal et al., 2017), Stable baselines (Hill, 2019), Tensorforce\n(Schaarschmidt, Kuhnle, & Fricke, 2017), Ray rllib (Liang et al., 2017), Intel Coach (Caspi,\nLeibovich, & Novik, 2017), Keras-RL (Plappert, 2019), Dopamine baselines (Castro, Moitra,\nGelada, Kumar, & Bellemare, 2018) and TF-Agents (Sergio Guadarrama, 2018). Ray rllib\n(Liang et al., 2017) is amongst the strongest of existing RL frameworks, supporting; distributed operations, TensorFlow (Abadi et al., 2016), PyTorch (Paszke et al., 2017) and\nmulti-agent reinforcement learning (MARL). Unlike Ray rllib, we choose to focus on Tensorflow support, allowing us to integrate specific framework visualisation and experiment tracking\ninto our codebase. On top of this, we are developing a Kuberenetes script for MacOS and\nLinux users to connect to any cloud computing platform, such as Google TPU’s, Amazon\nAWS etc. Most other frameworks are plagued with problems like usability issues (difficult\nto get started and increment over), very little modularity in code (no/ little hierarchy and\ncode reuse), no asynchronous training support, weak support for TensorBoard logging and so\non. All these problems are solved by our project, which is a generic codebase built for reinforcement learning (RL) research in Tensorflow (Schaarschmidt et al., 2017), with favoured\nRL agents pre-implemented as well as integration with OpenAI Gym (Brockman et al., 2016)\nenvironment focusing on quick prototyping and visualisation.\nDeep Reinforcement Learning Reinforcement learning refers to a paradigm in artificial intelligence where an agent performs a sequence of actions in an environment to maximise rewards\n(Sutton & Barto, 1998). It is in many ways more general and challenging than supervised\nlearning since it requires no labels to train on; instead, the agent interacts continuously with\nthe environment, gathering more and more data and guiding its learning process.",
+   "margin_text": "DOI: 10.21105/joss.01524\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 13 June 2019\nPublished: 04 October 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3200,
+   "char_end": 4805,
+   "text": "Introduction: for-ai/rl\n\nFurther to the core ideas mentioned in the beginning, a good research codebase should enable\ngood development practices such as continually checkpointing the model’s parameters as well\nas instantly restoring them to the latest checkpoint when available. Moreover, it should be\ncomposed of simple, interchangeable building blocks, making it easy to understand and to\nprototype new research ideas.\nWe will first introduce the framework for this project, and then we will detail significant\ncomponents. Lastly, we will discuss how to get started with training an agent under this\nframework.\nThis codebase allows training RL agents by a training script as simple as the below for loop.\n\nfor epoch in range(epochs):\nstate = env.reset()\nfor step in range(max_episode_steps):\nlast_state = state\naction = agent.act(state)\nstate, reward, done = env.step(action)\nagent.observe(last_state, action, reward, state)\nagent.update()\n\nTo accomplish this, we chose to modularise the codebase in the hierarchy shown below.\n\nrl_codebase\n|- train.py\n|---> memory\n|\n|- registry.py\n|---> hparams\n|\n|- registry.py\n|---> envs\n|\n|- registry.py\n|---> models\n|\n|- registry.py\n|---> agents\n|\n|- registry.py\n|\n|---> algos\n|\n|\n|- registry.py\n|\n|\n|---> act_select\n|\n|\n|\n|- registry.py\n|\n|\n|---> grad_comp\n|\n|\n|\n|- registry.py\n\nOur modularisation enables simple and easy-to-read implementation of each component, such\nas the Agent, Algo and Environment class, as shown below.\n\nclass Agent:\nself.model: Model\nself.algo: Algo\n\ndef observe(last_state, action, reward, new_state)\ndef act(state) -> action\ndef update()",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4807,
+   "char_end": 7307,
+   "text": "class Algo(Agent):\ndef select_action(distribution) -> action\ndef compute_gradients(trajectory, parameters) -> gradients\n\nclass Environment:\ndef reset() -> state\ndef step(action) -> state, reward, done\n\nThe codebase includes agents like Deep Q Network (Mnih et al., 2013), Noisy DQN (Plappert et al., 2017), Vanilla Policy Gradient (???), Deep Deterministic Policy Gradient (Silver\net al., 2014) and Proximal Policy Optimization (Schulman, Wolski, Dhariwal, Radford, &\nKlimov, 2017). The project also includes simple random sampling and proportional prioritized\nexperience replay approaches, support for Discrete and Box environments, option to render\nenvironment replay and record the replay in a video. The project also gives the possibility\nto conduct model-free asynchronous training, setting hyperparameters for your algorithm of\nchoice, modularized action and gradient update functions and option to show your training\nlogs in a TensorBoard summary.\nIn order to run an experiment, run:\npython train.py --sys ... --hparams ... --output_dir ....\nIdeally, “train.py” should never need to be modified for any of the typical single agent environments. It covers the logging of reward, checkpointing, loading, rendering environment/\ndealing with crashes and saving the experiments hyperparameters, which takes a significant\nworkload off the average reinforcement learning researcher.\n\n“--sys”(str) defines the system chosen to run experiment with;\ne.g. “local” for running on the local machine.\n“--env”(str) specifies the environment.\n“--hparam_override”(str) overrides hyperparameters.\n“--train_steps”(int) sets training length.\n“--test_episodes”(int) tests episodes.\n“--eval_episodes”(int) sets Validation episodes.\n“--training\"(bool) freeze model weights is set to False.\n“--copies”(int) set the number of times to perform multiple\nversions of training/testing.\n“--render”(bool) turns rendering on/ off.\n“--record_video”(bool) records the video with, which outputs a .mp4\nof each recorded episode.\n“--num_workers\"(int) seamlessly brings our synchronous agent\ninto an asynchronous agent.\n\nFull Example\n\nBefore you run a full examples, it would be to your benefit to install the following:\n\n• Nvidia CUDA on machines with GPUs to enable faster training. Installation instructions\nhere\n• Tensorboard for training visualization. Install by running pip install tensorboard\n\nThis tuturial will make use of a Conda environment as the preferred package manager. Installation instructions can be found here.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7309,
+   "char_end": 9561,
+   "text": "After installing Conda, create and activate an environment, and install all dependencies within\nthat environment:\n\nconda create -n rl python=3.6\nconda activate rl\nsh setup.sh\n\nTo run locally, we will train DQN on the Carpole-v1 Gym environment:\n\n# start training\npython train.py --sys local --hparams dqn_cartpole --output_dir /tmp/rl-testing\n# run tensorboard\ntensorboard --logdir /tmp/rl-testing\n# test agent\npython train.py --sys local --hparams dqn_cartpole --output_dir /tmp/rl-testing\n--training False --render True\n\nConclusion\n\nWe have outlined the benefits of using a highly modularised reinforcement learning codebase.\nThe next stages of development for the RL codebase are implementing more SOTA model-free\nRL techniques (GAE, Rainbow, SAC, IMPALA), introducing model-based approaches, such as\nWorld Models (Ha & Schmidhuber, 2018), integrating into an open-sourced experiment managing tool and expanding the codebases compatibility with a broader range of environments,\nsuch as Habitat (Savva et al., 2019). We would also like to see automatic hyperparameter\noptimization techniques to be integrated, such as Bayesian Optimization method which was\ncrucial to the success of some of DeepMinds most considerable reinforcement learning feats\n(Y. Chen et al., 2018).\n\nAcknowledgements\n\nWe would like to thank all other members of For.ai, for useful discussions and feedback.\n\nReferences\n\nAbadi, M., Barham, P., Chen, J., Chen, Z., Davis, A., Dean, J., Devin, M., et al. (2016).\nTensorflow: A system for large-scale machine learning. In 12th usenix symposium on operating\nsystems design and implementation osdi 16) (pp. 265-283).\nBrockman, G., Cheung, V., Pettersson, L., Schneider, J., Schulman, J., Tang, J., & Zaremba,\nW. (2016). Openai gym. arXiv preprint arXiv:1606.01540.\nCaspi, I., Leibovich, G., & Novik, G. (2017). Reinforcement learning coach.(Dec. 2017),\n1134899. doi:10.5281/zenodo.1134899\nCastro, P. S., Moitra, S., Gelada, C., Kumar, S., & Bellemare, M. G. (2018). Dopamine: A\nresearch framework for deep reinforcement learning. arXiv preprint arXiv:1812.06110.\nChen, Y., Huang, A., Wang, Z., Antonoglou, I., Schrittwieser, J., Silver, D., & Freitas, N. de.\n(2018). Bayesian optimization in alphago. arXiv preprint arXiv:1812.06855.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9563,
+   "char_end": 11991,
+   "text": "Dhariwal, P., Hesse, C., Klimov, O., Nichol, A., Plappert, M., Radford, A., Schulman, J., et\nal. (2017). Openai baselines. Retrieved from https://github.com/openai/baselines\nHa, D., & Schmidhuber, J. (2018). Recurrent world models facilitate policy evolution. In\nAdvances in neural information processing systems (pp. 2450-2462).\nHill.\n(2019, June).\nHill-a/stable-baselines.\nRetrieved from https://github.com/hill-a/\nstable-baselines\nLiang, E., Liaw, R., Nishihara, R., Moritz, P., Fox, R., Gonzalez, J., Goldberg, K., et al.\n(2017). Ray rllib: A composable and scalable reinforcement learning library. arXiv preprint\narXiv:1712.09381.\nMnih, V., Kavukcuoglu, K., Silver, D., Graves, A., Antonoglou, I., Wierstra, D., & Riedmiller,\nM. (2013). Playing atari with deep reinforcement learning. arXiv preprint arXiv:1312.5602.\nPaszke, A., Gross, S., Chintala, S., Chanan, G., Yang, E., DeVito, Z., Lin, Z., et al. (2017).\nAutomatic differentiation in pytorch. In NIPS autodiff workshop.\nPlappert, M. (2019, March). Keras-rl/keras-rl. GitHub. Retrieved from https://github.com/\nkeras-rl/keras-rl\nPlappert, M., Houthooft, R., Dhariwal, P., Sidor, S., Chen, R. Y., Chen, X., Asfour, T., et al.\n(2017). Parameter space noise for exploration. arXiv preprint arXiv:1706.01905.\nSavva, M., Kadian, A., Maksymets, O., Zhao, Y., Wijmans, E., Jain, B., Straub, J., et al.\n(2019). Habitat: A platform for embodied ai research. arXiv preprint arXiv:1904.01201.\nSchaarschmidt, M., Kuhnle, A., & Fricke, K. (2017). Tensorforce: A tensorflow library for\napplied reinforcement learning. Retrieved from https://github.com/tensorflow/tensorflow\nSchulman, J., Wolski, F., Dhariwal, P., Radford, A., & Klimov, O. (2017). Proximal policy\noptimization algorithms. arXiv preprint arXiv:1707.06347.\nSergio Guadarrama, O. R., Anoop Korattikara. (2018). TF-agents: A library for reinforcement\nlearning in tensorflow. Retrieved from ”https://github.com/tensorflow/agents”\nSilver, D., Lever, G., Heess, N., Degris, T., Wierstra, D., & Riedmiller, M. (2014). Deterministic policy gradient algorithms. In E. P. Xing & T. Jebara (Eds.), Proceedings of the\n31st International Conference on Machine Learning, Proceedings of machine learning research\n(Vol. 32, pp. 387-395). Bejing, China: PMLR. Retrieved from http://proceedings.mlr.press/\nv32/silver14.html\nSutton, R. S., & Barto, A. G. (1998). Introduction to reinforcement learning. Vol. 135.\nCambridge: MIT press.",
+   "margin_text": ""
+  }
+ ]
+}

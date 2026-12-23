@@ -1,0 +1,102 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P400",
+ "doi": "10.21105/joss.04369",
+ "title": "Magphi: Sequence extraction tool from FASTA and GFF3 files using seed pairs",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.04369.pdf",
+ "pdf_sha256": "5ee2aaaf1375ad784e9d570a4629a170f8933ea868873efb1706195a556f1cdc",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 292,
+   "doc_offset": 292,
+   "heading_end": 299,
+   "bbox": [
+    166.9,
+    268.2,
+    228.2,
+    282.6
+   ],
+   "section_end": 1181
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1181,
+   "doc_offset": 1181,
+   "heading_end": 1198,
+   "bbox": [
+    166.9,
+    432.1,
+    289.7,
+    446.4
+   ],
+   "section_end": 2891
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2891,
+   "heading_end": 2907,
+   "bbox": [
+    166.9,
+    101.7,
+    291.7,
+    116.0
+   ],
+   "section_end": 3065
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 174,
+   "doc_offset": 3065,
+   "heading_end": 3075,
+   "bbox": [
+    166.9,
+    170.0,
+    237.6,
+    184.3
+   ],
+   "section_end": 4205
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 2889,
+   "text": "Magphi: Sequence extraction tool from FASTA and GFF3\nfiles using seed pairs\nMagnus G. Jespersen 1, Andrew Hayes 1, and Mark R. Davies 1\n\n1 Department of Microbiology and Immunology, University of Melbourne at the Peter Doherty\nInstitute for Infection and Immunity, Melbourne, VIC, Australia\n\nSummary\nResearchers working with genomes originating from microorganisms often work with multiple\ngenomes in a single analysis. The number of genomes in datasets can pose challenges when it\ncomes to extracting specific regions of interest from multiple genomes. Manual extraction of\nregions becomes impractical and time consuming when datasets exceed 10-20 genomes. The\ncomplexity of this task increases when working within complex regions of genomes that may\nnot assemble into a single contiguous sequence using some existing technologies such as short\nread-based sequencing technologies. Therefore, automation is required as datasets of microbial\ngenomes routinely consist of tens or hundreds of genomes. Here we present Magphi, a BLAST\n(Altschul et al., 1990; Mount, 2007) based contig aware genome extraction tool utilising seed\nsequences to identify and extract regions of interest.\n\nStatement of need\nMagphi extracts genomic regions of interest from FASTA and Gene Feature Format 3 (GFF3)\nfiles, both being common file types in bioinformatics. Packages such as Seqkit (Shen, 2016)\nallow for extraction and manipulation of FASTA and FASTQ files; However, such tools do not\nwork with GFF3, or when regions of interest may span across contigs. Handling of GFF3 files\nare often necessary when researchers examine annotated genomes, as these are not included in\nFASTA formatted files.\nMagphi is a command-line tool written in Python 3. It uses the Basic Local Alignment Search\nTool (BLAST) (Altschul et al., 1990; Mount, 2007), BEDtools (Quinlan & Hall, 2010) and\nimplements logic to identify possible connections between given seed sequences to return the\noptimal solution in terms of genetic sequence and possible annotations between a set of seed\nsequences. Magphi can handle FASTA or GFF 3 files with included genomes, as given by the\nmicrobial annotation tool Prokka (Seemann, 2014). Magphi is contig aware, and will return a\nfile containing the confidence level for each pair of seed sequences and genomes, providing the\nresearcher with feedback on their run. The file containing confidence levels, distances between\nseed sequences, and number of annotations can be imported into Phandango (Hadfield et al.,\n2017), along with a phylogenetic tree of genomes for quick and visual inference of patterns\nor potential problems. Magphi also produces an output folder for each seed sequence pair,\ncontaining FASTA and GFF3 files when possible.\nMagphi is scalable and can take multiple genomes and pairs of seed sequences. Outputs are\ndivided by the input seed sequences for easier file management.",
+   "margin_text": "DOI: 10.21105/joss.04369\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mark A. Jensen\nReviewers:\n• @gtonkinhill\n• @DavidNickle\n\nSubmitted: 17 December 2021\nPublished: 13 July 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2891,
+   "char_end": 4205,
+   "text": "Acknowledgements\nMGJ is supported by The Melbourne Research Scholarship from The University of Melbourne.\nMRD is supported by a University of Melbourne CR Roper Fellowship.\n\nReferences\nAltschul, S. F., Gish, W., Miller, W., Myers, E. W., & Lipman, D. J. (1990). Basic local\nalignment search tool. Journal of Molecular Biology, 215(3), 403-410. https://doi.org/\n10.1016/S0022-2836(05)80360-2\nHadfield, J., Croucher, N. J., Goater, R. J., Abudahab, K., Aanensen, D. M., & Harris, S. R.\n(2017). Phandango: an interactive viewer for bacterial population genomics. Bioinformatics,\n34(2), 292-293. https://doi.org/10.1093/bioinformatics/btx610\nMount, D. W. (2007). Using the basic local alignment search tool (BLAST). Cold Spring\nHarbor Protocols, 2007(7), pdb-top17. https://doi.org/10.1101/pdb.top17\nQuinlan, A. R., & Hall, I. M. (2010). BEDTools: a flexible suite of utilities for comparing genomic features. Bioinformatics, 26(6), 841-842. https://doi.org/10.1093/bioinformatics/\nbtq033\nSeemann, T. (2014). Prokka: Rapid prokaryotic genome annotation. Bioinformatics, 30(14),\n2068-2069. https://doi.org/10.1093/bioinformatics/btu153\nShen, S. A. L., Wei AND Le. (2016). SeqKit: A cross-platform and ultrafast toolkit for\nFASTA/q file manipulation. PLOS ONE, 11(10), 1-10. https://doi.org/10.1371/journal.\npone.0163962",
+   "margin_text": ""
+  }
+ ]
+}

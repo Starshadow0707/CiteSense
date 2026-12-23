@@ -1,0 +1,161 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P530",
+ "doi": "10.21105/joss.06758",
+ "title": "open-mastr: A Python Package to Download and Process the German Energy Registry Marktstammdatenregister",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.06758.pdf",
+ "pdf_sha256": "6f960c98b03bd87b95ffc924c75e4530c73f0af67a8fc5d30780430a796b1427",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 486,
+   "doc_offset": 486,
+   "heading_end": 493,
+   "bbox": [
+    166.9,
+    315.4,
+    223.2,
+    329.3
+   ],
+   "section_end": 1095
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1095,
+   "doc_offset": 1095,
+   "heading_end": 1112,
+   "bbox": [
+    166.9,
+    443.3,
+    279.9,
+    457.2
+   ],
+   "section_end": 3682
+  },
+  {
+   "heading": "Package description",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1102,
+   "doc_offset": 3682,
+   "heading_end": 3701,
+   "bbox": [
+    166.9,
+    331.0,
+    286.9,
+    344.9
+   ],
+   "section_end": 5616
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3036,
+   "doc_offset": 5616,
+   "heading_end": 5626,
+   "bbox": [
+    166.9,
+    692.2,
+    231.6,
+    706.1
+   ],
+   "section_end": 6089
+  },
+  {
+   "heading": "CRediT Authorship Statement",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 192,
+   "doc_offset": 6089,
+   "heading_end": 6116,
+   "bbox": [
+    166.9,
+    156.3,
+    352.2,
+    170.2
+   ],
+   "section_end": 6465
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 568,
+   "doc_offset": 6465,
+   "heading_end": 6481,
+   "bbox": [
+    166.9,
+    248.4,
+    281.3,
+    262.3
+   ],
+   "section_end": 6737
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 840,
+   "doc_offset": 6737,
+   "heading_end": 6747,
+   "bbox": [
+    166.9,
+    328.6,
+    231.8,
+    342.5
+   ],
+   "section_end": 8300
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2578,
+   "text": "open-mastr: A Python Package to Download and\nProcess the German Energy Registry\nMarktstammdatenregister\nFlorian Kotthoff 1,2¶, Christoph Muschner 3, Deniz Tepe 2, Guido\nPleßmann 3, and Ludwig Hülk 3\n\n1 OFFIS Institute for Information Technology, Escherweg 2, 26121 Oldenburg, Germany 2 fortiss,\nResearch Institute of the Free State of Bavaria, Guerickestraße 25, 80805 München, Germany 3 Reiner\nLemoine Institut gGmbH, Rudower Chaussee 12, 12489 Berlin, Germany ¶ Corresponding author\n\nSummary\nThe Python Package open-mastr provides an interface for accessing and cleaning the German\nEnergy Unit dataset called Marktstammdatenregister (MaStR). The MaStR is a central registry\nwith detailed information about renewable and conventional power plants in the German energy\nsystem. open-mastr enables the creation and updating of a local database of the entire registry,\nas well as processing the data for further evaluation. Ultimately, the package offers methods to\nreduce the registry’s parsing time and thus enables energy system researchers to start working\nwith the entire dataset right away.\n\nStatement of need\nopen-mastr has been built to facilitate the process of downloading, parsing, and cleaning the\nMaStR dataset. The MaStR is a German registry provided by the German Federal Network\nAgency (Bundesnetzagentur / BNetzA) (Bundesnetzagentur, 2019). It was first published\nin 2019 and includes detailed information about more than 8.2 million data points covering\nelectricity and gas production units, electricity and gas consumers, storages, grids, and energy\nmarket participants. Kotthoff et al. (2024) found 83 papers in the fields of sustainability\nstudies, energy politics, energy data, energy system analysis, and energy economics that used\nthe MaStR dataset in their research.\nBesides its relevance in research, the raw MaStR dataset provided by BNetzA bears some\nobstacles: First, the documentation of the data model and download methods are only provided\nin German. Second, many entries in the dataset are encoded. Third, information that belongs\ntogether is distributed over several tables. And finally, the provision of the raw MaStR dataset\nas xml files is not optimal for fast and simple access. The Python Package open-mastr\naddresses those issues as shown in Table 1.\nTable 1. Summary of benefits provided by ‘open-mastr‘\n\nBenefit\nDescription\nData download and parsing\nDownload, decode, and write data to a\nlocal database\n\nTranslation to English\nTranslate table names and columns from\nGerman to English as well as an English\ndocumentation page of the dataset",
+   "margin_text": "DOI: 10.21105/joss.06758\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Antonia Mey\nReviewers:\n• @rafmudaf\n• @cpschau\n\nSubmitted: 11 December 2023\nPublished: 27 August 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2580,
+   "char_end": 5895,
+   "text": "Benefit\nDescription\n\nData processing\nMerge relevant information about\ndifferent technologies to single csv files\n\nBesides open-mastr, no other software solution exists that provides an interface to download\nand clean the MaStR dataset. For other energy-related data, similar solutions exist: The\niotools module from pvlib implements access to different raw data sources via its get methods\n(Holmgren et al., 2018). Data platforms offer another approach to provide cleansed datasets:\nThis is done by the Open Energy Platform (Hülk, Glauer, et al., 2022), the Open Power System\nData (Wiese et al., 2019), the Global Power Plant Database (Byers et al., 2018), or the Public\nUtility Data Liberation Project (Selvans et al., 2020). The advantage of aforementioned data\nplatforms is their simplicity in accessing data for end users, as users can simply download\nfiles in standardized formats, such as csv. The disadvantage is that end users have to rely on\nplatform maintainers for data currency and correctness. Here, open-mastr comes at hand by\nproviding direct access for end users to the original data.\n\nPackage description\nThe first and main use-case of the open-mastr package is to download and parse the MaStR\nregistry to a local database. The open_mastr.Mastr class and its download methods are used\nto achieve this. The whole MaStR registry is downloaded from the MaStR website as zipped\nxml files when running the download method.\nThe downloaded xml files are extracted and parsed to a sqlite database. This results in a local\ndatabase of the MaStR with a size larger than 5GB. However, many textual data points are\nstill encoded by IDs. Thus, as a last step, the Mastr.download method decodes the IDs to\ntheir actual meaning.\nThe local database is then ready for further processing. Its columns can be translated to\nEnglish with the Mastr.translate method. Relevant information about different technologies,\nlike wind turbines or PV systems, can be merged from multiple tables and written to csv using\nthe Mastr.to_csv method.\n\nA second use-case is the wrapper for the MaStR SOAP API. Calling the SOAP API directly\ncan be interesting for specific users who do not need to download the whole registry. All\npossible API requests, as described in the official documentation are callable as methods of an\nsoap_api.download.MaStRAPI object. The classes soap_api.download.MaStRDownload and\nsoap_api.mirror.MaStRMirror use the API to download some tables or the whole registry.\nBoth classes offer very similar functionalities to the basic Mastr.download function with\nthe differences, that they require an API key and a daily API request limit exists. Hence,\nthe use-cases of the MaStRDownload and MaStRMirror are limited since BNetzA offers a\nway to download the whole registry as zipped xml files, as implemented in aforementioned\nMastr.download.\n\nAs an extra service for people that are not familiar with Python, the developers offer the\ncleaned and reduced dataset created with Mastr.to_csv on Zenodo (Hülk, Pleßmann, et al.,\n2022).\n\nConclusion\nIn summary, open-mastr gathers community developed code to work with the Marktstammdatenregister. It simplifies the data parsing and cleaning process and thus facilitates data-based\nresearch and energy system planning. In the future, a steady maintenance of the Python",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5897,
+   "char_end": 8300,
+   "text": "package is needed to handle BNetzA induced changes in the dataset and its data model. It is\nalso planned to enhance MaStR’s metadata in the future to further comply with FAIR data\nstandards.\n\nCRediT Authorship Statement\nFK: Writing original draft, creating and maintaining code for bulk download, writing documentation page CM: Creating and maintaining code for API download, Review of draft,\nwriting documentation page DT: Maintaining code for API, bulk download, and csv export\nGP: Creating code for API download LH: Creating code for API download, Review of draft\n\nAcknowledgements\nFK and DT acknowledge support by “Bayerische Staatsministerium für Wirtschaft, Landesentwicklung und Energie” as part of “Bayerischen Verbundförderprogramms (BayVFP) -\nFörderlinie Digitalisierung - Förderbereich Informations- und Kommunikationstechnik”.\n\nReferences\n\nBundesnetzagentur. (2019). Marktstammdatenregister. https://www.marktstammdatenregister.\nde/MaStR\nByers, L., Friedrich, J., Hennig, R., Kressig, A., Li, X., McCormick, C., & Valeri, L. M. (2018).\nA global database of power plants. World Resources Institute, 18.\nHolmgren, W. F., Hansen, C. W., & Mikofski, M. A. (2018). Pvlib python: A python\npackage for modeling solar energy systems. Journal of Open Source Software, 3(29), 884.\nhttps://doi.org/10.21105/joss.00884\nHülk, L., Glauer, M., Huber, J., & Winger, C. (2022). Open Energy Family - Open Energy\nPlatform (OEP) (Version 0.14.2). https://github.com/OpenEnergyPlatform/oeplatform/\nHülk, L., Pleßmann, G., Muschner, C., Kotthoff, F., & Tepe, D. (2022). Open-MaStR -\nmarktstammdatenregister (Version 2022-12-01_B) [Data set]. Zenodo. https://doi.org/\n10.5281/zenodo.7387843\nKotthoff, F., Muschner, C., Tepe, D., Vogt, E., & Hülk, L. (2024). Monitoring germany’s\ncore energy system dataset: A data quality analysis of the marktstammdatenregister.\nhttps://doi.org/10.48550/arXiv.2304.10581\nSelvans, Z., Gosnell, C., Sharpe, A., Winter, S., Rousik, J., Welty, E., Bush, T., & Norman,\nB. (2020). The Public Utility Data Liberation (PUDL) Project (Version 0.5.0). https:\n//doi.org/10.5281/zenodo.5677623\nWiese, F., Schlecht, I., Bunke, W.-D., Gerbaulet, C., Hirth, L., Jahn, M., Kunz, F., Lorenz, C.,\nMühlenpfordt, J., Reimann, J., & others. (2019). Open power system data-frictionless\ndata for electricity system modelling. Applied Energy, 236, 401-409. https://doi.org/10.\n1016/j.apenergy.2018.11.097",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P200",
+ "doi": "10.21105/joss.02599",
+ "title": "A Short Introduction to PF: A C++ Library for Particle Filtering",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.02599.pdf",
+ "pdf_sha256": "d1bcf2ce444ff390f8aa5d57e177a7d32e55f6520b75472eadc154fffb200411",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 181,
+   "doc_offset": 181,
+   "heading_end": 188,
+   "bbox": [
+    166.9,
+    231.9,
+    228.2,
+    246.2
+   ],
+   "section_end": 1627
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1627,
+   "doc_offset": 1627,
+   "heading_end": 1644,
+   "bbox": [
+    166.9,
+    497.4,
+    293.0,
+    511.7
+   ],
+   "section_end": 4404
+  },
+  {
+   "heading": "Examples",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1285,
+   "doc_offset": 4404,
+   "heading_end": 4412,
+   "bbox": [
+    166.9,
+    304.4,
+    228.3,
+    318.8
+   ],
+   "section_end": 8093
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1268,
+   "doc_offset": 8093,
+   "heading_end": 8109,
+   "bbox": [
+    166.9,
+    310.9,
+    291.7,
+    325.2
+   ],
+   "section_end": 8343
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1518,
+   "doc_offset": 8343,
+   "heading_end": 8353,
+   "bbox": [
+    166.9,
+    391.4,
+    237.6,
+    405.8
+   ],
+   "section_end": 10151
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3117,
+   "text": "A Short Introduction to PF: A C++ Library for Particle\nFiltering\nTaylor R. Brown1\n\n1 Department of Statistics, University of Virginia, PO Box 400135, Charlottesville, VA 22904, USA\nSummary\nThe PF library provides class and function templates that offer fast implementations for a\nvariety of particle filtering algorithms. Each of these algorithms is useful for a wide range of\ntime series models.\nIn this library, each available particle filtering algorithm is provided as an abstract base class\ntemplate. Once the data analyst has a specific state-space or hidden Markov model in mind,\nshe will pick which type(s) of particle filtering algorithm(s) to associate with that model by\nincluding the appropriate header file. For each model-particle filter pair, she will write a class\ntemplate for her model that inherits from the particle filter’s base class template.\nThe details of each algorithm are abstracted away, and each algorithm’s class template’s\nrequired functions are pure virtual methods, meaning that the data analyst will not be able\nto omit any function that is required by the algorithm.\nThis is by no means the first C++ library to be offered that provides particle filter implementations. Other options include LibBi (Murray, 2013), Biips (Todeschini et al., 2014), Nimble\n(Valpine et al., 2017) and SMCTC (Johansen, 2009). The goals of most of these software packages are different, though-users of these libraries typically write their models in a scripting\nlanguage, and that model file gets parsed into C++ code. This library, on the other hand, is\ndesigned for users that prefer to work in C++ directly.\n\nStatement of Need\nState-space models describe a partially-observed Markov chain {(x t , y t )} t≥1 that possesses\na hidden/latent variable at each time point (denoted by x t ), as well as an observed variable (denoted by y t ). “Filtering” is defined as obtaining the distribution of each unobserved\nstate/code random variable, conditioning on all of the observed information up to that point\nin time. In other words, it is the task of finding\n\np(x t | y t , y t−1 , . . . , y 1 ).\n(1)\n\n“Particle filters” are a class of algorithms that approximate this sequence of distributions with\nweighted samples (termed particles). Filtering is a useful tool for a variety of applications in a\nvariety of fields, and it should also be mentioned that they can be used for real-time forecasting,\nand they are critical component of more advanced parameter estimation algorithms.\nUnfortunately, it takes time and effort to implement different particle filters well, and this is\ntrue for two reasons. First, the mathematical notation used to describe them can be complex.\nThe second reason is that, even if they are correctly implemented, they can be quite slow,\nlimiting the number of tasks that they would be feasible for. This library attempts to provide\nspeed and abstraction to mitigate these two difficulties.\nAdditionally, this software is designed in an object-oriented manner. This allows for individual\nparticle filters to be used in isolation, and it also facilitates the implementation of more",
+   "margin_text": "DOI: 10.21105/joss.02599\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Patrick Diehl\nReviewers:\n• @ziotom78\n• @andremrsantos\n\nSubmitted: 08 August 2020\nPublished: 09 October 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3119,
+   "char_end": 6823,
+   "text": "complicated algorithms that update many particle filters through many iterations in a stateful\nway, possibly in parallel. For this second class of algorithms, there are usually two necessary\nloops: the “outer” loop that loops over time, and the “inner” loop that iterates over each\ndistinct particle filter. Without an object-oriented design, there would be a third loop, which\nloops over all particle samples in each particle filter. Some examples of algorithms that run\nmany particle filters within the overall algorithm are particle filters with parallelized resampling\nschemes (Bolic et al., 2005, p. 1309.2918), particle Markov chain Monte Carlo algorithms\n(Andrieu et al., 2010), importance sampling “squared” (Tran et al., 2013), and the particle\nswarm algorithm (Brown, 2020).\nFinally, this library is “header-only.” This will allow some users to build their own C++ project by\n#include-ing relevant headers from this library and pointing the compiler at the include/pf/\ndirectory (this is “Option 2” described in the README.md file). On the other hand, other uses\nwill prefer to use the CMake build procedure (this is “Option 1” in the README.md file), as\nthis will help build the included unit tests and more closely follows the style of the provided\nexample code projects.\n\nExamples\nA fully-worked example is provided with this software and is made available in the examples/\ndirectory in the Github repository. This example considers modeling a financial time series\nwith a simple stochastic volatility model (Taylor, 2018) with three parameters: β, ϕ and σ. For\nthis model, the observable rate of return y t is normally distributed after conditioning on the\ncontemporaneous state random variable x t . The mean parameter of this normal distribution\nwill remain fixed at 0. However, the scale of this distribution will vary with the evolving x t .\nWhen x t is relatively high, the returns will have a high conditional variance and be “volatile.”\nWhen x t is low, the returns will be much less volatile.\nThe observation equation is\ny t = βext/2z t\n(2)\nwhere {z t }T t=1 are independent and identically distributed (iid) normal random variates.\nThe state evolves randomly through time as an autoregressive process of order one:\n\nx = ϕx\n+ σz ′ .\n(3)\nt\nt−1\nt\nThe collection {z ′}T\nare also assumed to be iid normal random variates.√At time 1, we\nt t=1\nassume the first state follows a mean zero normal distribution: x 1 = sigma/ 1 − ϕ2z′ 1 . For\nsimplicity, all of our proposal distributions are chosen to be the same as the state transitions.\nThe file examples/svol_sisr.h provides an example of writing a class template called\nsvol_sisr for this model-algorithm pair. Any model-algorithm pair will make use of a\nresampler type (found in include/pf/resamplers.h), sampler functions (found in incl\nude/pf/rv_samp.h), and density evaluator functions (found in include/pf/rv_eval.h).\nBecause you are writing a class template instead of a class, the decision of what to pass in as\ntemplate parameters will be pushed back to the instantiation site. These template parameters\nare often changed quite frequently, so this design allows them to be changed only in one\nlocation of the project. Instantiating an object after the class template has been written is\nmuch easier than writing the class template itself. Just provide the template parameters and\nthe constructor parameters in the correct order. For example,\nusing Mod = svol_sisr<5000,1,1,mn_resampler<5000,1,double>,double>;\nMod sisrsvol(.91,.5,1.0);\ninstantiates the object called sisrsvol, which performs the SISR algorithm for the stochastic\nvolatility model using multinomial sampling on 5, 000 particles. It sets ϕ = .91, β = .5 and\nσ = 1.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6825,
+   "char_end": 10151,
+   "text": "As (possibly real-time, streaming) data becomes available, updating the model is accomplished\nwith the filter method. The call at each time point would look something like\nsisrsvol.filter(yt);\nThe repository also provides an implementation of the “almost constant velocity model” that\nis comparable to the one described in section 5.1 of (Johansen, 2009). This can be found\nin the smctc_comparison_example/ directory. Comparing the two implementations, ours\nmakes use of more modern and higher-level C++ types and features and is slightly faster at\nfirst glance. Our implementation is written to match as many aspects of the one provided in\nSMCTC sample code as possible: both use a bootstrap filter proposal distribution, both only\nretain the most recent particles instead of the entire particle trajectory, both use the same\nparameters, both iterate across the same data set, and both use 100, 000 particles. Both\nprograms were run on Ubuntu 18.04 with an Intel(R) Xeon(R) CPU E3-1241 v3 @ 3.50GHz\nchip. Ours ran in 2.883 seconds, while the SMCTC-provided implementation ran in 5.605\nseconds. However, this test is far from conclusive: these packages make use of different\nrandom number generators, different data-reading functions, and different build procedures.\n\nAcknowledgements\n\nThe author acknowledges Research Computing at The University of Virginia (https://rc.\nvirginia.edu) for providing computational resources and technical support that have contributed to the results reported within this publication.\n\nReferences\n\nAndrieu, C., Doucet, A., & Holenstein, R. (2010). Particle Markov chain Monte Carlo methods.\nJournal of the Royal Statistical Society: Series B (Statistical Methodology), 72(3), 269-\n342. https://doi.org/10.1111/j.1467-9868.2009.00736.x\nBolic, M., Djuric, P. M., & Sangjin Hong. (2005). Resampling algorithms and architectures\nfor distributed particle filters. IEEE Transactions on Signal Processing, 53(7), 2442-2450.\nhttps://doi.org/10.1109/TSP.2005.849185\nBrown, T. R. (2020). Approximating Posterior Predictive Distributions by Averaging Output\nFrom Many Particle Filters. In arXiv preprint arXiv:2006.15396.\nJohansen, A. M. (2009). SMCTC: Sequential Monte Carlo in C++. Journal of Statistical\nSoftware, 30(6), 1-41. http://www.jstatsoft.org/v30/i06\nMurray, L. M. (2013). Bayesian State-Space Modelling on High-Performance Hardware Using\nLibBi. In arXiv preprint arXiv:1306.3277.\nTaylor, S. J. (2018). Financial Returns Modelled by the Product of Two Stochastic Processes,\nA Study of Daily Sugar Prices. In T. Andersen & T. Bollerslev (Eds.), Volatility (pp.\n423-446). Edward Elgar. ISBN: 9781788110617\nTodeschini, A., Caron, F., Fuentes, M., Legrand, P., & Del Moral, P. (2014). Biips: Software\nfor Bayesian Inference with Interacting Particle Systems. arXiv Preprint arXiv:1412.3779.\nTran, M.-N., Scharth, M., Pitt, M., & Kohn, R. (2013). Importance Sampling Squared for\nBayesian Inference in Latent Variable Models. SSRN Electronic Journal. https://doi.org/\n10.2139/ssrn.2386371\nValpine, P. de, Turek, D., Paciorek, C. J., Anderson-Bergman, C., Lang, D. T., & Bodik,\nR. (2017). Programming With Models: Writing Statistical Algorithms for General Model\nStructures With NIMBLE. Journal of Computational and Graphical Statistics, 26(2), 403-\n413. https://doi.org/10.1080/10618600.2016.1172487",
+   "margin_text": ""
+  }
+ ]
+}

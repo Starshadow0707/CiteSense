@@ -1,0 +1,172 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P119",
+ "doi": "10.21105/joss.11163",
+ "title": "Edge Addition Planarity Suite and Generalized Graph Library",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.11163.pdf",
+ "pdf_sha256": "83093ec67e0692fadacd9f83dfd327a38033a828f01f2517e87ac97727ffd81f",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 157,
+   "doc_offset": 157,
+   "heading_end": 164,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 2473
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2473,
+   "doc_offset": 2473,
+   "heading_end": 2490,
+   "bbox": [
+    166.9,
+    624.6,
+    279.9,
+    638.5
+   ],
+   "section_end": 3832
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 650,
+   "doc_offset": 3832,
+   "heading_end": 3850,
+   "bbox": [
+    166.9,
+    222.0,
+    271.1,
+    235.9
+   ],
+   "section_end": 5386
+  },
+  {
+   "heading": "Software design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2204,
+   "doc_offset": 5386,
+   "heading_end": 5401,
+   "bbox": [
+    166.9,
+    469.6,
+    261.7,
+    483.6
+   ],
+   "section_end": 8090
+  },
+  {
+   "heading": "Research impact statement",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1022,
+   "doc_offset": 8090,
+   "heading_end": 8115,
+   "bbox": [
+    166.9,
+    269.8,
+    331.5,
+    283.8
+   ],
+   "section_end": 10088
+  },
+  {
+   "heading": "AI usage disclosure",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 3020,
+   "doc_offset": 10088,
+   "heading_end": 10107,
+   "bbox": [
+    166.9,
+    595.5,
+    283.0,
+    609.4
+   ],
+   "section_end": 11571
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 445,
+   "doc_offset": 11571,
+   "heading_end": 11581,
+   "bbox": [
+    166.9,
+    180.2,
+    231.8,
+    194.1
+   ],
+   "section_end": 14302
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3180,
+   "text": "Edge Addition Planarity Suite and Generalized Graph\nLibrary\nJohn M. Boyer 1¶ and Wanda B. K. Boyer1\n1 Independent Researcher, Canada ¶ Corresponding author\n\nSummary\nA graph is a mathematical structure comprising a set 𝑉 of vertices and a set 𝐸 of edges, with\neach edge 𝑒 corresponding to a pair of vertices called the endpoints of 𝑒. A graph is planar if\nits vertices can be placed in distinct locations on a plane surface and its edges can be drawn\non the plane without the edges intersecting, except at their common vertex endpoints. For\na planar graph, a planarity algorithm typically outputs a combinatorial data structure that\nvalidation code can use to certify the planarity of the input graph. A planar graph drawing\nis typically produced by a separate algorithm. On the other hand, if an input graph is not\nplanar, then a planarity algorithm typically outputs a minimal subgraph of the input graph\nthat obstructs planarity. Validation code can use a minimal planarity-obstructing subgraph\nto certify the non-planarity of an input graph. Moreover, a minimal subgraph obstructing\nplanarity can be used to help decide how to amend an input graph to planarize it.\nGraphs are used to model a very wide array of real-world problems in which there are objects\nand relationships between the objects. In artificial intelligence, graphs are used to help with\nreasoning tasks, such as about the relationship pathways between persons of interest in law\nenforcement or between genes, tissues, diseases, and medications in bioinformatics research.\nIn physics, graphs and planarity are used to help compute material phase transitions, particle\ninteractions, and electromagnetic duality. Similarly, in chemistry, graphs may be used to\nrepresent atoms and their valence bonds in molecules. Planarity testing can help determine\nfeasible molecular arrangements because the molecular graphs for many compounds of interest\nmust be planar. In electronics, a graph may be used to represent the electrical components\nand wiring in a circuit, such as transistors and etchings on a silicon wafer. The graph of a\ncircuit must be planar or planarized to eliminate short circuits.\nThe open source software described in this paper provides a highly performant generalized\ngraph library that also implements state-of-the-art algorithms for planarity-related problems.\nThe generalized graph library and planarity-related algorithms are available to C/C++ and\nPython graph application developers.\n\nStatement of need\nThe Edge Addition Planarity Suite is an open source software package that was originally\ndeveloped to implement a new planarity algorithm in Boyer & Myrvold (2004). The Edge\nAddition Planarity Algorithm is currently regarded as one of two state-of-the-art planarity\nalgorithms due to its conceptual simplicity as well as its speed of execution (Contributors to\nWikipedia, 2026). The software package is available from the edge-addition-planarity-suite GitHub repository under a 3-clause BSD license.\nTo enable development of the Edge Addition Planarity Algorithm, as well as the other planarityrelated algorithms in Boyer (2006) and Boyer (2012), it was necessary to develop an extensible,",
+   "margin_text": "DOI: 10.21105/joss.11163\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Daniel S. Katz\nReviewers:\n• @Deln0r\n• @MODSetter\n\nSubmitted: 05 August 2026\nPublished: 13 September 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3182,
+   "char_end": 7066,
+   "text": "generalized graph library. This generalized graph library provides a high-performance solution\nfor the graph algorithm representation and processing needs of a very wide array of graph\napplications.\nIn addition to enabling graph application development in C/C++, the popularity of Python as\na scientific application development language has prompted the need for making this\ngraph library and the algorithms it implements available to Python developers. The source code\nmay be accessed by the planarity Github repository, and the planarity Python package may\nbe installed via the Python Package Index (PyPI) by simply running pip install planarity.\n\nState of the field\nSeveral large scientific software packages offer a graph planarity algorithm, which is a complex\ngraph algorithm suitable for benchmarking graph libraries. Mathematica and Wolfram Alpha\ninclude planarity algorithms, but these packages are not meant for high-performance graph\nalgorithms, so the Library for Efficient Data Types and Algorithms (LEDA) is significantly\nfaster than they are because it is an industrial library designed for computational efficiency. Yet,\nin Boyer et al. (2004), all planarity algorithms implemented in LEDA were shown to be several\ntimes slower than the Edge Addition Planarity Algorithm implementation. LEDA also has the\ndisadvantage of being C++ only and has a proprietary license. The only graph library shown\n(in Boyer et al. (2004)) to have similar performance to the Edge Addition Planarity Suite is the\nPublic Implementation of a Graph Algorithm Library and Editor (PIGALE). However, PIGALE is\nalso C++ only, has a GPLv2 license, and lacks advanced algorithms for homeomorphic subgraph\nsearch. For example, torus embedding algorithms and torus obstruction isolation algorithms\nare able to operate differently based on whether a search for a subgraph homeomorphic to\n𝐾 3,3 finds a result (Myrvold & Kocay, 2011; Myrvold & Woodcock, 2018). Similarly, several\ngraph theoretic results are applicable to graphs that are known to be 𝐾 3,3 -free, including\nresults related to graph isomorphism, reachability, and finding matching cuts (Datta et al.,\n2009; Feghali et al., 2025; Thierauf & Wagner, 2014).\n\nSoftware design\nThe generalized graph library in the Edge Addition Planarity Suite has a carefully curated API\nand an object-oriented architecture. The base Graph class structure includes\n• base graph, vertex, and edge structure definitions and getter/setter methods;\n• graph, vertex and edge allocation, deallocation, and reset methods;\n• methods for iterating through all vertices, edges, and edge adjacency lists;\n• graph readers and writers for several formats; and\n• a dynamic subclassing/extension mechanisms and virtual function table.\nThe base Graph is extendable with utility methods for exploring a graph, labelling vertices and\nedges according to a depth-first search (DFS), and for managing connectivity and biconnectivity\ninformation. The vertex and edge structures are extended to enable storage of the information\ngenerated by the utility methods.\nA Graph structure extended with the DFS-related utilities is further extendable to a Planarity\nGraph, which also further extends the vertex and edge structures. The main additional method\nprovided by a Planarity Graph is gp_Embed(), which takes a Planarity Graph as input and\noutputs either a combinatorial planar embedding or a minimal planarity-obstructing subgraph.\nGiven a Planarity Graph, a number of subclass extensions are available for planarity-related\nproblems. One extension solves outerplanarity. Another implements the planar graph drawing\nalgorithm in Boyer (2006). Three other extensions provide Graph subclasses that solve the\nhomeomorphic subgraph search algorithms appearing in Boyer (2012). All of these extensions\nfurther extend the vertex and edge structures and overload the gp_Embed() function.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7068,
+   "char_end": 11124,
+   "text": "In addition to being available to C and C++ developers, the APIs of the Edge Addition\nPlanarity Suite and Generalized Graph Library are also made available via the planarity\nPython package with the source code made available in the planarity Github repository.\nCython is used to preserve high performance while also broadening availability to the Python\ndeveloper community.\nA final aspect of this open source software project is our emphasis on software reliability. We\nperform validation code on gp_Embed() and its five overloads on billions of randomly generated\ngraphs up to 10 million vertices and 30 million edges. The GitHub actions that run on every\npull request include sanitizer tests on all graphs on 8 vertices. Finally, the edge-addition-planarity-suite-testing GitHub repository provides our multithreaded Python code for\nvalidating gp_Embed() and its five overloads on the more than one billion graphs having 11 or\nfewer vertices, as generated by the geng tool in Nauty and Traces (McKay & Piperno, 2025).\n\nResearch impact statement\n\nThe journal publication of the Edge Addition Planarity Algorithm (Boyer & Myrvold, 2004)\ncurrently has over 360 scholarly citations according to Google Scholar. The algorithm has\nbeen implemented in several large open source projects, including Boost, Magma, nauty and\nTraces (McKay & Piperno, 2025), and the Open Graph Drawing Framework (web archive).\nAn executable program built from the source code was used to build a knot theory software\npackage (Jablan & Sazdanović, 2007, pp. 7, 38). The source code from the Edge Addition\nPlanarity Suite repository has been directly included in several large open source projects,\nincluding SageMath, Digraphs, and over 80 Linux platforms releases including for Debian,\nDevuan, Kali, openSUSE, Raspbian, Ubuntu, Alpine, ALT, Fedora, FreeBSD, Gentoo, Manjaro,\nMSYS2, and Parabola, according to repology/edge-addition-planarity-suite (web archive) and\nrepology/planarity (web archive).\nThe Python package named planarity was originally developed in 2013 by Aric Hagberg as a\nway to get the planarity testing and drawing algorithms from Boyer & Myrvold (2004) and\nBoyer (2006) to work with graphs from NetworkX (Hagberg et al., 2008). Recently, Hagberg\ntransferred the planarity Github repository to the GitHub Graph Algorithms Organization\nand the planarity Python package to the PyPI Graph Algorithms Organization, which are\nboth maintained by the authors. On August 1, 2026, the Top PyPI Packages website indicated\nthat the planarity Python package had over 700,000 downloads for the preceding month and\nwas ranked in the top 1% of PyPI package downloads (ranked 5262 out of 864,036 projects).\nAccording to pepy.tech (web archive) the planarity Python package has been downloaded\nover 2 million times in total. The planarity Python package has now been included as a\nstandard Python package in several versions of Linux including Debian, Devuan, Kali, Raspbian,\nand Ubuntu, according to repology/python:planarity (web archive).\n\nAI usage disclosure\nNo generative AI tools were used in the writing of this manuscript, nor in the preparation\nof supporting materials. The authors are not aware of any substantive use of generative AI\ntooling yet in the development of the open source software projects reported in this paper.\nHowever, in light of the proliferation of availability and use of generative AI tooling in software\ndevelopment, we assert that it is our pull request (PR) review process, performed with no\ngenerative AI tooling, that protects the projects and their consumers from low quality or\nharmful contributions. As the project owners, we amend PRs with further commits or request\ncontributor changes as needed, and we use our own holistic project expertise to ensure that\nthe code contribution meets our quality requirements. Specifically, a code contribution must\ncover all parts of the project that it should, its code must be consistent with the rest of the\ncode in the module(s) containing it, it must be a good solution conforming to every aspect",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11126,
+   "char_end": 14302,
+   "text": "of the technical specifications in the issue(s) it solves, the tests also given in the technical\nspecifications must be correctly coded, the coded solution must pass the coded tests, and all\ncode in the contribution must pass our sanitizer and compiler-warning-sensitive automated\ntests. Only once a project owner has determined that these requirements are met by the pull\nrequest’s code contribution is the pull request approved to be merged.\n\nReferences\n\nBoyer, J. M. (2006). A new method for efficiently generating planar graph visibility\nrepresentations. In P. Eades & P. Healy (Eds.), Proceedings of the 13𝑡ℎ international\nsymposium on graph drawing 2005 (Vol.\n3843, pp.\n508-511).\nSpringer-Verlag.\nhttps://doi.org/10.1007/11618058_47\nBoyer, J. M. (2012). Subgraph homeomorphism via the edge addition planarity algorithm.\nJournal of Graph Algorithms and Applications, 16(2), 381-410. https://doi.org/10.7155/\njgaa.00268\nBoyer, J. M., Cortese, P. F., Patrignani, M., & Di Battista, G. (2004). Stop minding your\nP’s and Q’s: Implementing a fast and simple DFS-based planarity testing and embedding\nalgorithm. In G. Liotta (Ed.), Proceedings of the 11𝑡ℎ international symposium on graph\ndrawing 2003 (Vol. 2912, pp. 25-36). Springer-Verlag. https://doi.org/10.1007/978-3-\n540-24595-7_3\nBoyer, J. M., & Myrvold, W. J. (2004). On the cutting edge: Simplified 𝑂(𝑛) planarity\nby edge addition. Journal of Graph Algorithms and Applications, 8(3), 241-273. https:\n//doi.org/10.7155/jgaa.00091\nContributors to Wikipedia. (2026). Planarity testing. In Wikipedia, the free encyclopedia.\nWikipedia.\nhttps://en.wikipedia.org/w/index.php?title=Planarity_testing&oldid=\n1336627782\nDatta, S., Nimbhorkar, P., Thierauf, T., & Wagner, F. (2009). Graph isomorphism for\n𝐾 3,3 -free and 𝐾 5 -free graphs is in log-space. Proceedings of the 29th Annual Conference\non Foundation of Software Technology and Theoretical Computer Science (FSTTCS),\n145-156. https://doi.org/10.4230/LIPIcs.FSTTCS.2009.2314\nFeghali, C., Lucke, F., Paulusma, D., & Ries, B. (2025). Matching cuts in graphs of high girth\nand 𝐻-free graphs. Algorithmica, 87, 1199-1221. https://doi.org/10.1007/s00453-025-\n01318-8\nHagberg, A. A., Schult, D. A., & Swart, P. J. (2008). Exploring network structure, dynamics,\nand function using NetworkX. Python in Science Conference. https://doi.org/10.25080/\nTCWV9851\nJablan, S., & Sazdanović, R. (2007). LinKnot: Knot theory by computer (Vol. 21). World\nScientific. https://doi.org/10.1142/6623\nMcKay, B. D., & Piperno, A. (2025). Nauty and traces user’s guide (version 2.9.0). https:\n//pallini.di.uniroma1.it/nug29.pdf\nMyrvold, W., & Kocay, W. (2011). Errors in graph embedding algorithms. Journal of Computer\nand System Sciences, 77(2), 430-438. https://doi.org/10.1016/j.jcss.2010.06.002\nMyrvold, W., & Woodcock, J. (2018). A large set of torus obstructions and how they were\ndiscovered. The Electronic Journal of Combinatorics, 25(1), 1-17. https://doi.org/10.\n37236/3797\nThierauf, T., & Wagner, F. (2014). Reachability in 𝐾 3,3 -free and 𝐾 5 -free graphs is in\nunambiguous logspace. Chicago Journal of Theoretical Computer Science, 2014, 1-29.\nhttps://doi.org/10.4086/cjtcs.2014.002",
+   "margin_text": ""
+  }
+ ]
+}

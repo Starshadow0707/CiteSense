@@ -1,0 +1,215 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P588",
+ "doi": "10.21105/joss.07793",
+ "title": "EKF_CAL: Extended Kalman Filter-based Calibration and Localization",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.07793.pdf",
+ "pdf_sha256": "55d02d55860c2ba70f89a7abe780ff57621868f2bf782f092797a349203d9a90",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 161,
+   "doc_offset": 161,
+   "heading_end": 168,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 2459
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2459,
+   "doc_offset": 2459,
+   "heading_end": 2476,
+   "bbox": [
+    166.9,
+    606.7,
+    279.9,
+    620.6
+   ],
+   "section_end": 4365
+  },
+  {
+   "heading": "Capabilities",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1069,
+   "doc_offset": 4365,
+   "heading_end": 4377,
+   "bbox": [
+    166.9,
+    305.7,
+    235.8,
+    319.6
+   ],
+   "section_end": 4932
+  },
+  {
+   "heading": "IMU",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1636,
+   "doc_offset": 4932,
+   "heading_end": 4935,
+   "bbox": [
+    166.9,
+    506.8,
+    186.9,
+    516.5
+   ],
+   "section_end": 5774
+  },
+  {
+   "heading": "Cameras",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5774,
+   "heading_end": 5781,
+   "bbox": [
+    166.9,
+    102.4,
+    202.9,
+    112.0
+   ],
+   "section_end": 6619
+  },
+  {
+   "heading": "GPS",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 845,
+   "doc_offset": 6619,
+   "heading_end": 6622,
+   "bbox": [
+    166.9,
+    343.4,
+    186.6,
+    353.1
+   ],
+   "section_end": 7280
+  },
+  {
+   "heading": "Plotting and Analysis",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1506,
+   "doc_offset": 7280,
+   "heading_end": 7301,
+   "bbox": [
+    166.9,
+    536.6,
+    256.6,
+    546.3
+   ],
+   "section_end": 8245
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 401,
+   "doc_offset": 8245,
+   "heading_end": 8255,
+   "bbox": [
+    166.9,
+    510.9,
+    231.6,
+    524.8
+   ],
+   "section_end": 9402
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1558,
+   "doc_offset": 9402,
+   "heading_end": 9412,
+   "bbox": [
+    166.9,
+    710.6,
+    231.8,
+    724.5
+   ],
+   "section_end": 11223
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3294,
+   "text": "EKF_CAL: Extended Kalman Filter-based Calibration\nand Localization\nJacob Hartzer 1¶ and Srikanth Saripalli 1\n1 Texas A&M University, USA ¶ Corresponding author\n\nSummary\nThe increasing complexity of autonomous systems operating in challenging environments\ndemands robust and accurate calibration methods. Modern autonomous systems use multiple\ntypes of sensors to handle a wide variety of environments. To improve system robustness in\nthese challenging environments, redundant sensors are often used to protect against erroneous\nsensor measurements or outright sensor failures. However, the underlying navigation system\nmust be designed in such a way as to handle these duplicate measurement streams and\nthe addition of each sensor introduces parameters that must be properly calibrated before\nthese sensors’ measurements can be effectively used. Moreover, these underlying calibration\nparameters can change, and often must be estimated online. Kalman filters are a common\nand near-optimal method to estimate a system’s state given a series of measurements and\ntransitions through time. Improper tuning can lead to filter instability and poor performance.\nAs such, it is important to verify a filters performance and stability across a large set of runs\nin the desired operating environment with various initial errors in state estimates.\nThis software package, ekf_cal, seeks to provide a framework for testing multi-sensor Kalman\nfilters using Monte Carlo techniques. By running a given sensor configuration through a large\nsample of runs, each with varying initial conditions and errors, stability is verified. By looking\nat the resulting error distributions in any of the system states, the expected system bias and\nerror are estimated. In addition to the simulation running framework, additional scripts are\nprovided that calculate the distribution of errors for a Monte Carlo and generate a report\nshowing state values and errors across the run to aid in analysis. The Multi-State Constraint\nKalman Filter (MSCKF) formulation used in this work was originally proposed proposed in\n(Mourikis & Roumeliotis, 2007). Additionally, this work heavily utilizes the Eigen (Guennebaud\net al., 2010) and OpenCV libraries (Bradski, 2000). Lastly, this software package provides\nexample implementations of state-of-the-art Kalman filter-based calibration routines and is\ncurrently used for ongoing research Hartzer & Saripalli (2022) and Hartzer & Saripalli (2023).\n\nStatement of need\nCurrently, there are not many software packages for prototyping and evaluating Kalman\nFilter-based calibration and localization algorithms. The most popular, which also includes a\nsimulation architecture, is Open-VINS (Geneva et al., 2020), which makes use of interpolated\nB-splines to define true motion data. Inertial measurements are sampled from the second\nderivative of the spline path, and bearing camera measurements are generated using global\nfixed features which are projected onto the camera sensor frame. The primary limitation of\nOpen-VINS is the limited types of sensors available and the constraint to a single IMU for\nfiltering.\nThere exist other batch-based (offline) calibration packages, such as the Matlab Camera\nCalibration Toolbox (Inc., 2024) for mono and stereo camera setups, where the primary",
+   "margin_text": "DOI: 10.21105/joss.07793\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @abougouffa\n• @gareth-cross\n• @mhu48\n\nSubmitted: 10 September 2024\nPublished: 29 May 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3296,
+   "char_end": 5772,
+   "text": "limitations are the limited sensor types and closed-source codebase. Additionally, there are\nbatch-based optimizers such as Kalibr (Rehder et al., 2016) or OpenCalib (Yan et al., 2022)\nthat provide tools for performing calibration of multi-sensor systems but do not provide these\ncalibrations online. These software applications are therefore susceptible to changing calibration\nparameters, such as drifts or shifts in mounting.\nThe ekf_cal package, in contrast, seeks to provide additional avenues for testing Kalman\nfilter based calibration and localization techniques while supporting multi-IMU filtering, GNSS\nsensors, and fiducial markers. Similar to existing work, this is all done on top of a B-spline\nbased truth model and global feature points.\nIn summary, this package\n• Provides examples of the filtering techniques outlined in Hartzer & Saripalli (2022) and\nHartzer & Saripalli (2023)\n• Provides a Monte Carlo architecture for testing filter-based calibration techniques\n• Provides analysis tools for plotting results and evaluating performance statistics\n\nCapabilities\nThe ekf_cal package supports any number or combination of the sensors listed in the following\nsections. Errors in sensor measurements and calibrations are varied across Monte Carlo\nruns, which allow for more robust testing of calibration and localization algorithms. The key\nparameters supported by all sensors are\n\nSensor Parameter\nDescription\nname\nIdentifying sensor name\ntopic\nROS topic to subscribe to\nrate\nSensor update rate\ndata_logging_on\nFlag to enable data logging\ndata_log_rate\nData logging rate\noutput_directory\nData logging output directory\n\nIMU\nThe ekf_cal package supports the use of multiple IMU for updating the state estimate of\nacceleration and angular rates. A single IMU can be selected to provide state predictions, or\nall IMU can be used to provide state updates within an Extended Kalman Filter framework.\nThe key IMU parameters supported are\n\nIMU Parameter\nDescription\nacc_bias_stability\nIntrinsic accelerometer bias stability\nacc_bias\nAccelerometer bias vector\nang_i_to_b\nIMU Angular offset quaternion in body frame\nang_stability\nExtrinsic angular stability\nis_extrinsic\nFlag to enable extrinsic calibration\nis_intrinsic\nFlag to enable intrinsic calibration\nomg_bias_stability\nIntrinsic gyroscope bias stability\nomg_bias\nGyroscope bias vector\npos_i_in_b\nIMU Position offset vector in body frame\npos_stability\nExtrinsic position stability\nvariance\nInitial state variance",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5774,
+   "char_end": 7842,
+   "text": "Cameras\nThe ekf_cal package supports the use of multiple cameras, which can simultaneously use\nMSCKF-based feature tracking and/or fiducial marker tracking for measurement updates. For\nvisual inertial odometry, the package is designed to support the use of any feature tracker,\ndescriptor, or matcher made available through the OpenCV package (Bradski, 2000). For\nfiducial measurements, the package supports the use of Aruco or Charuco grid boards. The\nkey camera parameters supported are\n\nCamera Parameter\nDescription\nang_c_to_b\nCamera angular offset quaternion in body frame\nang_stability\nExtrinsic angular stability\nfiducial\nName of Fiducial to load\nintrinsics\nCamera intrinsics\npos_c_in_b\nCamera position offset vector in body frame\npos_stability\nExtrinsic position stability\ntracker\nName of Tracker to load\nvariance\nInitial state variance\n\nGPS\nThe ekf_cal package supports the use of multiple GPS antenna for updating the state estimate\nof position in the global frame. The currently implemented filter can utilize these measurements\nto estimate the initial global to local frame transformation as well as provide online estimates\nof the heading of the local frame. The key GPS parameters supported are\n\nGPS Parameter\nDescription\nang_l_to_g\nLocal angle to global frame\nis_extrinsic\nFlag to enable extrinsic calibration\npos_a_in_b\nGPS antenna position offset vector in body frame\npos_l_in_g\nLocal LLA position in global frame\npos_stability\nExtrinsic position stability\nvariance\nInitial state variance\n\nPlotting and Analysis\nekf_cal provides various tools for evaluating the performance of multi-sensor Kalman filters.\nThese include Monte Carlo testing, report generation, and statistical summary functions that\nsimplify the analysis of algorithm changes and development. Perturbations are automatically\nadded to not only sensor measurements, but the underlying truth model. This allows for\nvariations in paths taken, sensor measurement times, and measurement values themselves,\namong others. An example of perturbations in true body positions is shown in Figure 1.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7844,
+   "char_end": 9491,
+   "text": "Figure 1: Simulated positions generated from spline inputs.\n\nThe main goal of this software is the evaluation of calibration kalman filters for stability and\naccuracy. Therefore, error plots are generated with respect to truth to show convergence over\ntime for key parameters such as shown in Figure 2\n\nFigure 2: Convergence of filtered GPS antenna position over course of multiple Monte Carlo runs.\n\nConclusion\nIn conclusion, the ekf_cal package provides a comprehensive framework for testing multi-sensor\nKalman filters using Monte Carlo techniques. By running a given sensor configuration through\na large sample of runs, each with varying initial conditions and errors, stability is verified. The\npackage’s capabilities include the provision of example implementations of state-of-the-art\nKalman filter-based calibration routines and analysis tools for plotting results and evaluating\nperformance statistics. In contrast to existing software packages that are limited by their\nscope or batch-based optimization methods, ekf_cal offers a flexible and online calibration\nframework that can be tailored to specific research needs. As demonstrated by its successful\napplication in past and ongoing research projects, the ekf_cal package has the potential\nto significantly improve the robustness and accuracy of autonomous systems operating in\nchallenging environments. Future work will focus on expanding the package’s capabilities,\nincluding the integration of new sensors and optimization methods, as well as exploring its\napplications in various domains.\n\nReferences\n\nBradski, G. (2000). The OpenCV Library. Dr. Dobb’s Journal of Software Tools.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9493,
+   "char_end": 11223,
+   "text": "Geneva, P., Eckenhoff, K., Lee, W., Yang, Y., & Huang, G. (2020). OpenVINS: A research\nplatform for visual-inertial estimation. Proc. Of the IEEE International Conference on\nRobotics and Automation. https://doi.org/10.1109/ICRA40945.2020.9196524\nGuennebaud, G., Jacob, B., & others. (2010). Eigen v3. http://eigen.tuxfamily.org.\nHartzer, J., & Saripalli, S. (2022). Online multi camera-IMU calibration. 2022 IEEE\nInternational Symposium on Safety, Security, and Rescue Robotics (SSRR), 360-365.\nhttps://doi.org/10.1109/SSRR56537.2022.10018692\nHartzer, J., & Saripalli, S. (2023). Online multi-IMU calibration using visual-inertial odometry.\n2023 IEEE Symposium Sensor Data Fusion and International Conference on Multisensor Fusion and Integration (SDF-MFI). https://doi.org/10.1109/SDF-MFI59545.2023.10361310\nInc., T. M. (2024). Computer vision toolbox version: 24.1 (R2022b). The MathWorks Inc.\nhttps://www.mathworks.com\nMourikis, A. I., & Roumeliotis, S. I. (2007). A multi-state constraint kalman filter for visionaided inertial navigation. Proceedings 2007 IEEE International Conference on Robotics\nand Automation, 3565-3572. https://doi.org/10.1109/ROBOT.2007.364024\nRehder, J., Nikolic, J., Schneider, T., Hinzmann, T., & Siegwart, R. (2016). Extending kalibr:\nCalibrating the extrinsics of multiple IMUs and of individual axes. 2016 IEEE International\nConference on Robotics and Automation (ICRA), 4304-4311. https://doi.org/10.1109/\nICRA.2016.7487628\nYan, G., Liu, Z., Wang, C., Shi, C., Wei, P., Cai, X., Ma, T., Liu, Z., Zhong, Z., Liu, Y., Zhao,\nM., Ma, Z., & Li, Y. (2022). OpenCalib: A multi-sensor calibration toolbox for autonomous\ndriving. arXiv Preprint arXiv:2205.14087. https://doi.org/10.48550/arXiv.2205.14087",
+   "margin_text": ""
+  }
+ ]
+}

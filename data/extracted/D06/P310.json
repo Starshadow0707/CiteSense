@@ -1,0 +1,102 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P310",
+ "doi": "10.21105/joss.00699",
+ "title": "qicharts2: Quality Improvement Charts for R",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.00699.pdf",
+ "pdf_sha256": "fccea843aadd3de8431e12c0963944574715c2cb305de9d6c0c1a83ac80e625c",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 111,
+   "doc_offset": 111,
+   "heading_end": 118,
+   "bbox": [
+    166.9,
+    226.3,
+    228.2,
+    240.7
+   ],
+   "section_end": 930
+  },
+  {
+   "heading": "Common cause variation",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 930,
+   "doc_offset": 930,
+   "heading_end": 952,
+   "bbox": [
+    166.9,
+    410.0,
+    290.7,
+    420.0
+   ],
+   "section_end": 1151
+  },
+  {
+   "heading": "Special cause variation",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 1151,
+   "doc_offset": 1151,
+   "heading_end": 1174,
+   "bbox": [
+    166.9,
+    479.7,
+    280.8,
+    489.7
+   ],
+   "section_end": 2702
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 212,
+   "doc_offset": 2702,
+   "heading_end": 2712,
+   "bbox": [
+    166.9,
+    377.4,
+    237.5,
+    391.7
+   ],
+   "section_end": 3457
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2488,
+   "text": "qicharts2: Quality Improvement Charts for R\nJacob Anhøj1\n\n1 Rigshospitalet, University of Copenhagen, Denmark\n\nSummary\n\nqicharts2 is an R package for making statistical process control (SPC) charts for continuous quality improvement.\nSPC charts are point-and-line graphs showing a measure over time and employing statistical tests for identification of non-random variation, e.g. quality improvement or degradation. Central to SPC is the understanding of process variation over time.\nThe purpose of analysing process data is to know when a change occurs so that we can\ntake appropriate action. However, numbers may change even if the process stays the same\n(and vice versa). So how do we distinguish changes in numbers that represent change of\nthe underlying process from those that are essentially noise?\nWalther A. Shewhart, who founded SPC, described two types of variation, common cause\nvariation and special cause variation:\nCommon cause variation\n• is also called natural/random variation or noise,\n• is present in all processes,\n• is caused by phenomena that are always present within the system,\n• makes the process predictable within limits.\nSpecial cause variation\n• is also called non-random variation or signal,\n• is present in some processes,\n• is caused by phenomena that are not normally present in the system,\n• makes the process unpredictable.\nThe overall purpose of SPC charts is to tell the two types of variation apart.\nSpecial cause variation in the form of minor to moderate persistent shifts in data over\ntime is identified by the Anhoej rules for unusually long runs and unusually few crossings\n(Anhøj and Olesen 2014; Anhøj 2015).\nSpecial cause variation in the form of larger, possibly transient, shifts is identified by\nShewhart’s 3-sigma rule (Mohammed, Worthington, and Woodall 2009) as coloured data\npoints outside the control limits.\nThe control chart shown in Figure 1 displays common cause variation. This means that\nthe process is stable and predictable, and that in the future - if nothing changes - we\nshould expect on average 19 infections per month, and that as few as 6 and as many as\n32 would be within the expected range.\nThe main function of qicharts2, qic(), has a simple interface with only one mandatory\nargument (the numbers to plot). Many more optional arguments allow for customisation\nof the plot, including selection of control chart type, one and two dimensional facetting,\nand splitting of charts into pre and post intervention periods.",
+   "margin_text": "DOI: 10.21105/joss.00699\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 19 April 2018\nPublished: 17 May 2018\nLicence\nAuthors of papers retain copyright\nand release the work under a Creative Commons Attribution 4.0 International License (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2490,
+   "char_end": 3457,
+   "text": "Figure 1: Figure 1: Control chart of hospital infections showing random variation\n\nWith qicharts2 comes a vignette, Get started (Jacob Anhøj 2018), that explains the\ntheory behind SPC and typical uses of qic().\n\nReferences\n\nAnhøj, Jacob. 2015. “Diagnostic Value of Run Chart Analysis: Using Likelihood Ratios\nto Compare Run Chart Rules on Simulated Data Series.” PLoS ONE. https://doi.org/10.\n1371/journal.pone.0121349.\nAnhøj, Jacob, and Anne Vingaard Olesen. 2014. “Run Charts Revisited: A Simulation Study of Run Chart Rules for Detection of Non-Random Variation in Health Care\nProcesses.” PLoS ONE. https://doi.org/10.1371/journal.pone.0113825.\nJacob Anhøj. 2018. “Get Started with Qicharts2: A Vignette.” https://anhoej.github.io/\nqicharts2/articles/qicharts2.html.\nMohammed, M A, P Worthington, and W H Woodall. 2009. “Plotting Basic Control\nCharts: Tutorial Notes for Healthcare Practitioners.” BMJ Qual Saf 17:137-45. https:\n//doi.org/10.1136/qshc.2004.012047.",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P586",
+ "doi": "10.21105/joss.07127",
+ "title": "ASTE: An artificial solver testing environment for partitioned coupling with preCICE",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.07127.pdf",
+ "pdf_sha256": "969a42502147006f013230feb2dd3cf1ea716634694839824fa47db45ad9b9aa",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 362,
+   "doc_offset": 362,
+   "heading_end": 369,
+   "bbox": [
+    166.9,
+    282.5,
+    223.2,
+    296.4
+   ],
+   "section_end": 2105
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2105,
+   "doc_offset": 2105,
+   "heading_end": 2122,
+   "bbox": [
+    166.9,
+    554.0,
+    279.9,
+    567.9
+   ],
+   "section_end": 6232
+  },
+  {
+   "heading": "Functionality & Use",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6232,
+   "heading_end": 6251,
+   "bbox": [
+    166.9,
+    102.0,
+    288.6,
+    115.9
+   ],
+   "section_end": 7925
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1693,
+   "doc_offset": 7925,
+   "heading_end": 7941,
+   "bbox": [
+    166.9,
+    385.5,
+    281.3,
+    399.4
+   ],
+   "section_end": 8236
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2004,
+   "doc_offset": 8236,
+   "heading_end": 8246,
+   "bbox": [
+    166.9,
+    478.0,
+    231.8,
+    491.9
+   ],
+   "section_end": 11488
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3160,
+   "text": "ASTE: An artificial solver testing environment for\npartitioned coupling with preCICE\nDavid Schneider 1¶, Muhammed Kürşat Yurt 2, Frédéric Simonis 1, and\nBenjamin Uekermann 1\n\n1 Institute for Parallel and Distributed Systems, University of Stuttgart, Germany 2 TUM School of\nEngineering and Design, Technical University of Munich, Germany ¶ Corresponding author\n\nSummary\nSimulating multi-physics phenomena for real-world applications states various challenges in\nscientific computing. Each individual physical domain has behavior that is often described\nthrough a distinct set of partial-differential equations that needs to be solved in that domain.\nTheir interaction is then achieved through bidirectional exchange of suitable coupling data\nbetween all involved domains. Partitioned coupling tackles multi-physics simulations by glueing\ntogether separate models, typically implemented in separate software environments. To facilitate\nsuch partitioned multi-physics simulations effectively, so-called coupling libraries offer commonly\nrequired functionality. We focus in particular on coupling through the open-source library\npreCICE (Chourdakis et al., 2022), which offers functionality for data communication, data\nmapping, coupling schemes, and more. In the most basic setup, at least two executables\ncall preCICE to perform a coupled simulation. As additional software components, so-called\nadapters bridge the gap between the preCICE API and the software environments used by\nthe coupled models. Creating and using this overall setup for early development purposes\nis not only cumbersome, but also very inefficient. The artificial solver testing environment\n(ASTE) allows for replacing models coupled via preCICE with artificial ones, potentially in\nparallel distributed across multiple ranks on distributed memory. This helps in the development\nof preCICE, adapters, or simulation setups by reducing the necessary software components,\nsimplifying execution workflows, and reducing runtime of the case. In addition, ASTE provides\nperformance and accuracy metrics of the configured simulation setup.\n\nStatement of need\nFigure 1 illustrates the software stack required for a coupled simulation setup using FEniCS\nand OpenFOAM as examples, and compares it to a simulation setup using ASTE. Besides\npreCICE itself, core ingredients for practical applications are preCICE API language bindings,\npreCICE adapters, the simulation frameworks, and their dependencies. ASTE, on the other\nhand, replaces coupled models and only requires a reduced set of dependencies. It abstracts\nthe computational complexity of the models away by extracting the relevant information from\nVTK files instead and passing extracted data to preCICE, potentially in parallel on distributed\nmemory. While the VTK files may stem from actual simulations, ASTE can also generate\nartificial VTK files with prescribed coupling data. On top of that, the entire tool chain of\nASTE enables easily altering the simulation setup through different mesh partitionings, and\nspecifically for the configuration of data mappings in preCICE, ASTE can evaluate additional\naccuracy metrics of used mappings.",
+   "margin_text": "DOI: 10.21105/joss.07127\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Patrick Diehl\nReviewers:\n• @asalmgren\n• @hverhelst\n\nSubmitted: 01 August 2024\nPublished: 14 November 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3162,
+   "char_end": 6230,
+   "text": "Coupled simulation\nCoupled simulation\n\nFEniCS Model 1\nOpenFOAM Model 2\nModel N\nArtificial Model 1,...,N\n\npreCICE library\npreCICE library\npreCICE library\npreCICE library\n\npreCICE python\nOpenFOAMpreCICE API\nASTE\nbindings\npreCICE adapter\nbindings\n\nFEniCSpreCICE\nOpenFOAM\nVTK\npreCICE adapter\nadapter\n\nOpenFOAM\nsolver\nFEniCS\ndependencies\nframework\n\nFEniCS\nframework\ndependencies\ndependencies\n\nFigure 1: Dependency graph between models, applications, and libraries for a coupled simulation with\nFEniCS and OpenFOAM compared to a dependency graph using ASTE.\n\nFrom an application standpoint, ASTE provides a reproducible environment which enables\nsharing and rerunning of scenarios, regardless of the availability of involved software components.\nThis capability is particularly useful for debugging issues reported by users of preCICE, who\ncan share their scenarios (e.g., through the preCICE forum) for developers to analyze, even\nwhen the involved software is unavailable due to licensing terms or being closed-source.\nA further crucial argument for emulating models with ASTE is computational efficiency. For\ncoupled simulations, the main computational load is typically carried by the models instead of\nthe coupling library. Hence, running the original models repeatedly for development purposes\nof preCICE or adapter components is both time-consuming and inefficient. This inefficiency\nnot only complicates software development, but also applies to parameter tuning for real-world\napplications, where the execution of involved models might become prohibitively expensive\nalready due to the problem size.\nIn this regard, ASTE provides a lightweight and valuable tool. It enables the efficient development of preCICE by testing new features on real-world applications in an artificial solver-like\nsetup, e.g., for developing new communication algorithms (Lindner, 2019; Totounferoush et\nal., 2021) or to develop new mapping methods, e.g., (Ariguib, 2022; Chourdakis et al., 2022;\nMartin, 2022; Schneider et al., 2023). In fact, testing and developing preCICE was the use case\nbehind the first prototype of ASTE, which was developed as part of Lindner (2019). Beyond\nthe development in preCICE, ASTE also fosters the development of new adapter codes to\nbe coupled via preCICE, as it aids in debugging and enhances the transparency of data flow.\nMoreover, combining preCICE’s performance instrumentation with the ASTE’s flexibility and\ninsight, it enables finding appropriate settings for specific scenarios, as effectively demonstrated\nin the large-scale example in Lindner et al. (2020).\nAlthough coupling libraries like MUI offer their own testing and benchmarking infrastructure,\ne.g., MUI’s testing framework, many tools do not provide such testing environments at all.\nInstead, evaluating, testing and benchmarking of these libraries relies on hard-coded solutions\ntailored to individual test setups, e.g., the benchmarking performed by Valcke et al. (2022).\nASTE covers a comprehensive, flexible and resuable toolchain for development, testing, and\nparameter tuning.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6232,
+   "char_end": 9681,
+   "text": "Functionality & Use\nThe central interface of ASTE is given through a VTK mesh file, which contains information\nabout the geometric shape of the model we emulate. The VTK files can be generated from\nmesh generation tools (e.g., GMSH (Geuzaine & Remacle, 2009)), included Python scripts,\nother simulation software, or directly reused from a completed preCICE simulation. Given a\nVTK file, ASTE offers different algorithms to repartition them (e.g., through METIS (Karypis\n& Kumar, 2009)) for parallel runs. Moreover, ASTE can generate artificial data using pre- or\nuser-defined functions on the mesh and store them in the VTK file format. The core module\nof ASTE then reads the VTK file and passes the data to preCICE, potentially in every time\nstep of the coupled simulation. Once the simulation is finished, the generated data is stored\nin another VTK file and can be compared against the original artificial data. Performance\nmetrics are accessible through the preCICE performance framework.\nWhile the core module of ASTE is written in C++, the pre- and postprocessing scripts are\nimplemented in Python. The core module relies on VTK (Schroeder et al., 2006), Boost, and\nMPI for parallel execution. It provides a command line interface for simple simulations and\ncan be configured in JSON (Lohmann, 2023) for more complex scenarios.\nASTE is hosted on GitHub and releases are published using GitHub releases. The documentation\nis part of the ASTE repository and rendered on the preCICE website. In addition, a tutorial\nand ready-to-use examples are available. Building is handled via CMake and, as part of the\npreCICE distribution (Chen et al., 2024), ASTE can be used through a Vagrant box.\n\nAcknowledgements\n\nThe authors are funded by the Deutsche Forschungsgemeinschaft (DFG, German Research\nFoundation) under project numbers 515015468 and 528693298, and under Germany’s Excellence\nStrategy - EXC 2075 - 390740016. We acknowledge the support of the Stuttgart Center for\nSimulation Science (SimTech).\n\nReferences\n\nAriguib, B. (2022). Second-order projection-based mapping methods for coupled multiphysics simulations [Bachelor's thesis]. University of Stuttgart. https://doi.org/10.18419/\nopus-12128\nChen, J., Chourdakis, G., Desai, I., Homs-Pons, C., Rodenberg, B., Schneider, D., Simonis,\nF., Uekermann, B., Davis, K., Jaust, A., Kelm, M., Kotarsky, N., Kschidock, H., Mishra,\nD., Mühlhäußer, M., Schrader, T. P., Schulte, M., Seitz, V., Signorelli, J., … Zonta, E.\n(2024). preCICE distribution version v2404.0 (Version V1) [Data set]. DaRUS. https:\n//doi.org/10.18419/darus-4167\nChourdakis, G., Davis, K., Rodenberg, B., Schulte, M., Simonis, F., Uekermann, B., Abrams,\nG., Bungartz, H., Cheung Yau, L., Desai, I., Eder, K., Hertrich, R., Lindner, F., Rusch, A.,\nSashko, D., Schneider, D., Totounferoush, A., Volland, D., Vollmer, P., & Koseomur, O.\n(2022). PreCICE v2: A sustainable and user-friendly coupling library [version 2; peer review:\n2 approved]. Open Research Europe, 2(51). https://doi.org/10.12688/openreseurope.\n14445.2\nGeuzaine, C., & Remacle, J.-F. (2009). Gmsh: A 3-D finite element mesh generator with\nbuilt-in pre-and post-processing facilities. International Journal for Numerical Methods in\nEngineering, 79(11), 1309-1331. https://doi.org/10.1002/nme.2579\nKarypis, G., & Kumar, V. (2009). MeTis: Unstructured graph partitioning and sparse\nmatrix ordering system, version 4.0. University of Minnesota, Minneapolis, MN; http:",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9683,
+   "char_end": 11488,
+   "text": "//www.cs.umn.edu/~metis.\nLindner, F. (2019). Data transfer in partitioned multi-physics simulations: Interpolation & communication [Dissertation, University of Stuttgart]. https://doi.org/10.18419/opus-10581\nLindner, F., Totounferoush, A., Mehl, M., Uekermann, B., Pour, N. E., Krupp, V., Roller, S.,\nReimann, T., C. Sternel, D., Egawa, R., Takizawa, H., & Simonis, F. (2020). ExaFSA:\nParallel fluid-structure-acoustic simulation. In H.-J. Bungartz, S. Reiz, B. Uekermann, P.\nNeumann, & W. E. Nagel (Eds.), Software for exascale computing - SPPEXA 2016-2019 (pp.\n271-300). Springer International Publishing. https://doi.org/10.1007/978-3-030-47956-5_\n10\nLohmann, N. (2023). JSON for modern C++. In GitHub repository (Version 3.11.3).\nhttps://github.com/nlohmann; GitHub. https://json.nlohmann.me\nMartin, B. G. (2022). Robust and efficient barycentric cell-interpolation for volumetric coupling\nwith preCICE [Master’s thesis, Technical University of Munich]. https://mediatum.ub.tum.\nde/doc/1685618/1685618.pdf\nSchneider, D., Schrader, T., & Uekermann, B. (2023). Data-parallel radial-basis-function\ninterpolation in preCICE. X International Conference on Computational Methods for Coupled\nProblems in Science and Engineering. https://doi.org/10.23967/c.coupled.2023.016\nSchroeder, W., Martin, K., & Lorensen, B. (2006). The visualization toolkit (4th ed.). Kitware.\nISBN: 978-1-930934-19-1\nTotounferoush, A., Simonis, F., Uekermann, B., & Schulte, M. (2021). Efficient and scalable\ninitialization of partitioned coupled simulations with preCICE. Algorithms, 14(6). https:\n//doi.org/10.3390/a14060166\nValcke, S., Piacentini, A., & Jonville, G. (2022). Benchmarking regridding libraries used in\nearth system modelling. Mathematical and Computational Applications, 27(2). https:\n//doi.org/10.3390/mca27020031",
+   "margin_text": ""
+  }
+ ]
+}

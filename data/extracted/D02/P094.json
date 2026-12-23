@@ -1,0 +1,178 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P094",
+ "doi": "10.21105/joss.04180",
+ "title": "mxnorm: An R Package to Normalize Multiplexed Imaging Data",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.04180.pdf",
+ "pdf_sha256": "e4da859a8b0b292c0ad284e81911847c2e586c439efd03db82eae5c8e69841b2",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 359,
+   "doc_offset": 359,
+   "heading_end": 366,
+   "bbox": [
+    166.9,
+    279.2,
+    228.2,
+    293.5
+   ],
+   "section_end": 2857
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2857,
+   "doc_offset": 2857,
+   "heading_end": 2874,
+   "bbox": [
+    166.9,
+    652.1,
+    289.7,
+    666.5
+   ],
+   "section_end": 6102
+  },
+  {
+   "heading": "Functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2662,
+   "doc_offset": 6102,
+   "heading_end": 6115,
+   "bbox": [
+    166.9,
+    490.7,
+    251.1,
+    505.1
+   ],
+   "section_end": 8105
+  },
+  {
+   "heading": "A minimal example",
+   "number": "A",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1644,
+   "doc_offset": 8105,
+   "heading_end": 8122,
+   "bbox": [
+    166.9,
+    353.2,
+    292.9,
+    367.6
+   ],
+   "section_end": 9155
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 9155,
+   "heading_end": 9171,
+   "bbox": [
+    166.9,
+    101.7,
+    291.7,
+    116.0
+   ],
+   "section_end": 9495
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 340,
+   "doc_offset": 9495,
+   "heading_end": 9505,
+   "bbox": [
+    166.9,
+    193.9,
+    237.6,
+    208.2
+   ],
+   "section_end": 16381
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3438,
+   "text": "mxnorm: An R Package to Normalize Multiplexed\nImaging Data\nColeman Harris1¶, Julia Wrobel2*, and Simon Vandekar1*\n\n1 Department of Biostatistics, Vanderbilt University Medical Center, Nashville, TN, USA 2\nDepartment of Biostatistics & Informatics, Colorado School of Public Health, Aurora, CO, USA ¶\nCorresponding author * These authors contributed equally.\n\nSummary\nMultiplexed imaging is an emerging single-cell assay that can be used to understand and analyze\ncomplex processes in tissue-based cancers, autoimmune disorders, and more. These imaging\ntechnologies, which include co-detection by indexing (CODEX), multiplexed ion beam imaging\n(MIBI), and multiplexed immunofluorescence imaging (MxIF), provide detailed information\nabout spatial interactions between cells (Angelo et al., 2014; Gerdes et al., 2013; Goltsev\net al., 2018). Multiplexed imaging experiments generate data across hundreds of slides and\nimages, often resulting in terabytes of complex data to analyze through imaging analysis\npipelines. Methods are rapidly developing to improve particular parts of the pipeline, including\nsoftware packages in R and Python like spatialTime, imcRtools, MCMICRO, and Squidpy\n(Creed et al., 2021; Palla et al., 2021; Schapiro et al., 2021; Windhager et al., 2021). An\nimportant, but understudied component of this pipeline is the analysis of technical variation\nwithin this complex data source - intensity normalization is one way to remove this technical\nvariability. The combination of disparate pre-processing pipelines, imaging variables, optical\neffects, and within-slide dependencies create batch and slide effects that can be reduced via\nnormalization methods. Current state-of-the-art methods vary heavily across research labs\nand image acquisition platforms, without one singular method that is uniformly robust -\noptimal statistical methods seek to improve similarity across images and slides by removing\nthis technical variability while maintaining the underlying biological signal in the data.\nmxnorm is open-source software built with R and S3 methods that implements, evaluates, and\nvisualizes normalization techniques for multiplexed imaging data. Extending methodology\ndescribed in Harris et al. (2022), we intend to set a foundation for the evaluation of multiplexed\nimaging normalization methods in R. This easily allows users to extend normalization methods\ninto the field, and provides a robust evaluation framework to measure both technical variability\nand the efficacy of various normalization methods. One key component of the R package is\nthe ability to supply user-defined normalization methods and thresholding algorithms to assess\nnormalization in multiplexed imaging data. Core features, usage details, and extensive tutorials\nare available in the package documentation and vignette on CRAN and the software repository.\n\nStatement of need\nMultiplexed imaging measures intensities of dozens of antibody and protein markers at the\nsingle-cell level while preserving cell spatial coordinates. This allows single-cell analyses to be\nperformed on biological samples like tissues and tumors, much like single-cell RNA sequencing,\nwith the added benefit of in situ coordinates to better capture spatial interactions between\nindividual cells (Chen et al., 2021; McKinley et al., 2022). Current research using platforms\nlike MxIF and MIBI demonstrate this growing field that seeks to better understand cell-cell",
+   "margin_text": "DOI: 10.21105/joss.04180\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Øystein Sørensen\nReviewers:\n• @askerdb\n• @tijeco\n\nSubmitted: 15 February 2022\nPublished: 30 March 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3440,
+   "char_end": 6459,
+   "text": "populations in cancer, pre-cancer, and various biological research contexts (Gerdes et al., 2013;\nPtacek et al., 2020).\nIn contrast to the field of sequencing & micro-array data and the established software,\nanalysis, and methods therein, multiplexed imaging lacks established analysis standards,\npipelines, and methods. Recent developments in multiplexed imaging seek to address the broad\nlack of standardized tools - the MCMICRO pipeline seeks to provide a set of open-source,\nreproducible analyses to transform whole-slide images into single-cell data (Schapiro et al., 2021).\nResearchers in the field have also developed a ground truth dataset to evaluate differences in\nbatch effects and normalization methods (Graf et al., 2022), while other open issues in the\nfield that may produce open-source solutions include tissue segmentation, end-to-end image\nprocessing, and removal of image artifacts. With this diversity of open issues in multiplexed\nimaging, our work focuses specifically on normalization methods and evaluating these results\nin multiplexed imaging data. Namely, standard normalization software in the sequencing\nfield includes open-source packages in R and Python like sva, limma, and Scanorama (Hie et\nal., 2019; Leek et al., 2012; Smyth, 2005), but an analogue for evaluating and developing\nnormalization methods does not exist for multiplexed imaging data.\nWe recently proposed and evaluated several normalization methods for multiplexed imaging\ndata, which along with other recent work shows that normalization methods are important\nin reducing slide-to-slide variation (Burlingame et al., 2021; Chang et al., 2020; Harris et al.,\n2022). These recently developed algorithms are the beginning of contributions to normalization\nliterature, but lack a simple, user-friendly implementation. Further, there is no software\nresearchers can use to develop and evaluate normalization methods in their own multiplexed\nimaging data; multiplexed imaging software is limited mostly to Matlab, Python, and only a\nscattered few R packages exist. Two prominent packages, cytomapper and giotto, contain\nopen-source implementations for analysis and visualization of highly multiplexed images (Dries\net al., 2021; Eling et al., 2020), but do not explicitly address normalization of the single-cell\nintensity data. Hence, there is a major lack of available tools for researchers to explore, evaluate,\nand analyze normalization methods in multiplexed imaging data. The mxnorm package provides\nthis framework, with easy-to-implement and customizable normalization methods along with a\nfoundation for evaluating their utility in the multiplexed imaging field.\n\nFunctionality\n\nFigure 1: Basic structure of the mxnorm package and associated functions\n\nAs shown in Figure 1, there are three main types of functions implemented in the mxno\nrm package - infrastructure, analysis, and visualization. The first infrastructure function,\nmx_dataset(), specifies and creates the S3 object used throughout the analysis, while the",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6461,
+   "char_end": 9153,
+   "text": "mx_normalize() function provides a routine to normalize the multiplexed imaging data, which\nspecifically allows for normalization algorithms defined by the user. Each of the three analysis\nfunctions provides methods to run specific analyses that test for slide-to-slide variation and\npreservation of biological signal for the normalized and unnormalized data, while the four\nvisualization functions provide methods to generate ggplot2 plots to assess the results. We\nalso extend the summary() generic function to the mx_dataset S3 object to provide further\nstatistics and summaries.\nThe statistical methodology underlying the methods we implemented in mxnorm builds upon\nexisting work in both R and Python. Normalization algorithms available in mx_normalize()\nleverage methodology derived in the ComBat paper, the fda package, and the tidyverse\nframework (Johnson et al., 2007; Ramsay et al., 2021; Wickham et al., 2019). The threshold\ndiscordance methods available in run_otsu_discordance() leverage methodology from Otsu’s\noriginal paper and the scikit-image implementation of Otsu thresholding in Python (Otsu,\n1979; Walt et al., 2014). Our implementation of the UMAP algorithm in run_reduce_umap()\nleverages both the UMAP paper and the uwot implementation of the UMAP algorithm in\nR (McInnes et al., 2018; Melville, 2021). The random effects modeling options available\nin run_var_proportions() leverage the lme4 R package (Bates et al., 2015). Even more\ninformation for the statistical methodology behind these normalization and analysis methods\nare detailed further in our package vignette and in the methods paper (Harris et al., 2022).\n\nA minimal example\nThe following code is a simplified example of a normalization analysis applied to the sample\ndataset included in the mxnorm package, mx_sample. Here we specify the creation of the\nS3 object, normalize using the mean_divide method, run a set of analyses to compare our\nnormalized data with the unnormalized data, and finally generate summary statistics and plots\nto understand the results.\n## load package\nlibrary(mxnorm)\n\n## create S3 object & normalize\nmx_data = mx_dataset(mx_sample, ”slide_id”, ”image_id”,\n\nc(”marker1_vals”,”marker2_vals”,”marker3_vals”),\nc(”metadata1_vals”))\nmx_data = mx_normalize(mx_data, ”mean_divide”, ”None”)\n\n## run analyses\nmx_data = run_otsu_discordance(mx_data, ”both”)\nmx_data = run_reduce_umap(mx_data, ”both”,\nc(”marker1_vals”,”marker2_vals”,”marker3_vals”))\nmx_data = run_var_proportions(mx_data, ”both”)\n\n## results and plots\nsumm_mx_data = summary(mx_data)\np1 = plot_mx_density(mx_data)\np2 = plot_mx_discordance(mx_data)\np3 = plot_mx_umap(mx_data, ”slide_id”)\np4 = plot_mx_proportions(mx_data)",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9155,
+   "char_end": 12601,
+   "text": "Acknowledgements\nWe would like to extend sincere thanks to Samantha Bowell for her feedback on the mxnorm\npackage. We would also like to thank Eliot McKinley, Joseph Roland, Qi Liu, Martha Shrubsole,\nKen Lau, and Robert Coffey for their help in making this work possible. This work was supported\nby NIH grants U2CCA233291 and R01MH123563.\n\nReferences\nAngelo, M., Bendall, S. C., Finck, R., Hale, M. B., Hitzman, C., Borowsky, A. D., Levenson,\nR. M., Lowe, J. B., Liu, S. D., Zhao, S., & others. (2014). Multiplexed ion beam imaging\nof human breast tumors. Nature Medicine, 20(4), 436-442. https://doi.org/10.1038/nm.\n3488\nBates, D., Maechler, M., & Bolker, B. (2015). Fitting linear mixed-effects models using lme4.\nJournal of Statistical Software, 67(1), 1-48. https://doi.org/10.18637/jss.v067.i01\nBurlingame, E. A., Eng, J., Thibault, G., Chin, K., Gray, J. W., & Chang, Y. H. (2021). Toward\nreproducible, scalable, and robust data analysis across multiplex tissue imaging platforms.\nCell Reports Methods, 1(4), 100053. https://doi.org/10.1016/j.crmeth.2021.100053\nChang, Y. H., Chin, K., Thibault, G., Eng, J., Burlingame, E., & Gray, J. W. (2020). RESTORE:\nRobust intEnSiTy nORmalization mEthod for multiplexed imaging. Communications\nBiology, 3(1), 1-9. https://doi.org/10.1038/s42003-020-0828-1\nChen, B., Cherie’R, S., McKinley, E. T., Simmons, A. J., Ramirez-Solano, M. A., Zhu, X.,\nMarkham, N. O., Heiser, C. N., Vega, P. N., Rolong, A., & others. (2021). Differential\npre-malignant programs and microenvironment chart distinct paths to malignancy in human\ncolorectal polyps. Cell, 184(26), 6262-6280. https://doi.org/10.1016/j.cell.2021.11.031\nCreed, J. H., Wilson, C. M., Soupir, A. C., Colin-Leitzinger, C. M., Kimmel, G. J., Ospina,\nO. E., Chakiryan, N. H., Markowitz, J., Peres, L. C., Coghill, A., & others. (2021).\nspatialTIME and iTIME: R package and shiny application for visualization and analysis of\nimmunofluorescence data. Bioinformatics, 37(23), 4584-4586. https://doi.org/10.1093/\nbioinformatics/btab757\nDries, R., Zhu, Q., Dong, R., Eng, C.-H. L., Li, H., Liu, K., Fu, Y., Zhao, T., Sarkar, A.,\nBao, F., & others. (2021). Giotto: A toolbox for integrative analysis and visualization\nof spatial expression data. Genome Biology, 22(1), 1-31. https://doi.org/10.1186/\ns13059-021-02286-2\nEling, N., Damond, N., Hoch, T., & Bodenmiller, B. (2020). Cytomapper: An R/Bioconductor\npackage for visualization of highly multiplexed imaging data. Bioinformatics, 36(24),\n5706-5708. https://doi.org/10.1093/bioinformatics/btaa1061\nGerdes, M. J., Sevinsky, C. J., Sood, A., Adak, S., Bello, M. O., Bordwell, A., Can, A., Corwin,\nA., Dinn, S., Filkins, R. J., & others. (2013). Highly multiplexed single-cell analysis of\nformalin-fixed, paraffin-embedded cancer tissue. Proceedings of the National Academy of\nSciences, 110(29), 11982-11987. https://doi.org/10.1073/pnas.1300136110\nGoltsev, Y., Samusik, N., Kennedy-Darling, J., Bhate, S., Hale, M., Vazquez, G., Black, S., &\nNolan, G. P. (2018). Deep profiling of mouse splenic architecture with CODEX multiplexed\nimaging. Cell, 174(4), 968-981. https://doi.org/10.1016/j.cell.2018.07.010\nGraf, J., Cho, S., McDonough, E., Corwin, A., Sood, A., Lindner, A., Salvucci, M., Stachtea,\nX., Van Schaeybroeck, S., Dunne, P. D., & others. (2022). FLINO: A new method\nfor immunofluorescence bioimage normalization. Bioinformatics, 38(2), 520-526. https:\n//doi.org/10.1093/bioinformatics/btab686",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12603,
+   "char_end": 16207,
+   "text": "Harris, C. R., McKinley, E. T., Roland, J. T., Liu, Q., Shrubsole, M. J., Lau, K. S., Coffey,\nR. J., Wrobel, J., & Vandekar, S. N. (2022). Quantifying and correcting slide-to-slide\nvariation in multiplexed immunofluorescence images. Bioinformatics, btab877. https:\n//doi.org/10.1093/bioinformatics/btab877\nHie, B., Bryson, B., & Berger, B. (2019). Efficient integration of heterogeneous singlecell transcriptomes using Scanorama. Nature Biotechnology, 37(6), 685-691. https:\n//doi.org/10.1038/s41587-019-0113-3\nJohnson, W. E., Li, C., & Rabinovic, A. (2007). Adjusting batch effects in microarray\nexpression data using empirical bayes methods. Biostatistics, 8(1), 118-127. https:\n//doi.org/10.1093/biostatistics/kxj037\nLeek, J. T., Johnson, W. E., Parker, H. S., Jaffe, A. E., & Storey, J. D. (2012). The sva package\nfor removing batch effects and other unwanted variation in high-throughput experiments.\nBioinformatics, 28(6), 882-883. https://doi.org/10.1093/bioinformatics/bts034\nMcInnes, L., Healy, J., & Melville, J. (2018). Umap: Uniform manifold approximation and\nprojection for dimension reduction. arXiv Preprint arXiv:1802.03426 [Stat.ML]. https:\n//doi.org/10.48550/arXiv.1802.03426\nMcKinley, E. T., Shao, J., Ellis, S. T., Heiser, C. N., Roland, J. T., Macedonia, M. C., Vega,\nP. N., Shin, S., Coffey, R. J., & Lau, K. S. (2022). MIRIAM: A machine and deep learning\nsingle-cell segmentation and quantification pipeline for multi-dimensional tissue images.\nCytometry Part A. https://doi.org/10.1002/cyto.a.24541\nMelville, J. (2021). Uwot: The uniform manifold approximation and projection (UMAP)\nmethod for dimensionality reduction. https://CRAN.R-project.org/package=uwot\nOtsu, N. (1979). A threshold selection method from gray-level histograms. IEEE Transactions\non Systems, Man, and Cybernetics, 9(1), 62-66. https://doi.org/10.1109/tsmc.1979.\n4310076\nPalla, G., Spitzer, H., Klein, M., Fischer, D., Schaar, A. C., Kuemmerle, L. B., Rybakov, S.,\nIbarra, I. L., Holmberg, O., Virshup, I., & others. (2021). Squidpy: A scalable framework\nfor spatial single cell analysis. bioRxiv. https://doi.org/10.1101/2021.02.19.431994\nPtacek, J., Locke, D., Finck, R., Cvijic, M.-E., Li, Z., Tarolli, J. G., Aksoy, M., Sigal, Y.,\nZhang, Y., Newgren, M., & others. (2020). Multiplexed ion beam imaging (MIBI)\nfor characterization of the tumor microenvironment across tumor types. Laboratory\nInvestigation, 100(8), 1111-1123. https://doi.org/10.1038/s41374-020-0417-4\nRamsay, J. O., Graves, S., & Hooker, G. (2021). fda: Functional data analysis. https:\n//CRAN.R-project.org/package=fda\nSchapiro, D., Sokolov, A., Yapp, C., Chen, Y.-A., Muhlich, J. L., Hess, J., Creason, A. L.,\nNirmal, A. J., Baker, G. J., Nariya, M. K., & others. (2021). MCMICRO: A scalable,\nmodular image-processing pipeline for multiplexed tissue imaging. Nature Methods, 1-5.\nhttps://doi.org/10.1101/2021.03.15.435473\nSmyth, G. K. (2005). Limma: Linear models for microarray data. In Bioinformatics and\ncomputational biology solutions using R and Bioconductor (pp. 397-420). Springer.\nhttps://doi.org/10.1007/0-387-29362-0_23\nWalt, S. van der, Schönberger, J. L., Nunez-Iglesias, J., Boulogne, F., Warner, J. D., Yager,\nN., Gouillart, E., Yu, T., & contributors, the scikit-image. (2014). scikit-image: Image\nprocessing in Python. PeerJ, 2, e453. https://doi.org/10.7717/peerj.453\nWickham, H., Averick, M., Bryan, J., Chang, W., McGowan, L. D., François, R., Grolemund,\nG., Hayes, A., Henry, L., Hester, J., & others. (2019). Welcome to the tidyverse. Journal\nof Open Source Software, 4(43), 1686. https://doi.org/10.21105/joss.01686",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 16209,
+   "char_end": 16381,
+   "text": "Windhager, J., Bodenmiller, B., & Eling, N. (2021). An end-to-end workflow for multiplexed\nimage processing and analysis. bioRxiv. https://doi.org/10.1101/2021.11.12.468357",
+   "margin_text": ""
+  }
+ ]
+}

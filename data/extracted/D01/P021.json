@@ -1,0 +1,97 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P021",
+ "doi": "10.21105/joss.02168",
+ "title": "Jabberwocky: an ontology-aware toolkit for manipulating text",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.02168.pdf",
+ "pdf_sha256": "2049f4a99cf0732c7f5ef2bd73a166884d1b83829f429180ed289bce88f669fe",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 247,
+   "doc_offset": 247,
+   "heading_end": 254,
+   "bbox": [
+    166.9,
+    258.4,
+    228.2,
+    272.8
+   ],
+   "section_end": 5467
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1855,
+   "doc_offset": 5467,
+   "heading_end": 5483,
+   "bbox": [
+    166.9,
+    396.7,
+    291.7,
+    411.1
+   ],
+   "section_end": 5619
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2007,
+   "doc_offset": 5619,
+   "heading_end": 5629,
+   "bbox": [
+    166.9,
+    475.2,
+    237.6,
+    489.6
+   ],
+   "section_end": 7727
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3610,
+   "text": "Jabberwocky: an ontology-aware toolkit for manipulating\ntext\nSamantha C Pendleton1, 2 and Georgios V Gkoutos1, 2\n\n1 Institute of Cancer and Genomic Sciences, University of Birmingham, UK 2 University Hospitals\nBirmingham NHS Foundation Trust, UK\n\nSummary\n\nUnstructured textual data is underused, as extracting the key textual elements is complicated\nby a lack of structured terms, e.g., collecting the sentences from a corpus that are discussing\na particular topic. To extract valuable text about a topic from a corpus, a user will need to\ngather a set of related terms. For example, when analysing clinical documents we can extract\nsentences by using specific clinicial terms. However this can miss additional valuable sentences\nwhere synonyms are used instead (e.g., physician notes that use shorthand). By considering\nterms and their synonyms we can extract more sentences from a corpus, making more data\navailable for analysis. One way to do this and represent our knowledge of terms associated\nwith a domain is to create an ontology. Ontologies allow us to formalise our knowledge of a\ndomain in a condensed manner by using controlled terms, called classes (Hoehndorf, Schofield,\n& Gkoutos, 2015). Classes can be annotated with metadata, including synonyms. Ontologies\ncan include relationships between terms, and annotations such as cross-references to other\nontologies (Hoehndorf et al., 2015).\nClearly, ontologies are valuable for the analysis of textual data. Unfortunately, despite the\nexistence of many well-established ontologies, such as the “Human Phenotype Ontology”\n(Robinson et al., 2008) and the “Disease Ontology” (Schriml et al., 2012), there remains a\nlack of tools that can take advantage of ontologies, especially for general text manipulation.\nExisting tools for annotating text, such as “spaCy” (Honnibal & Montani, 2017), “tagtog”\n(Cejuela et al., 2014), and “Stanford CoreNLP” (Manning et al., 2014) cannot interrogate\ntext with an ontology directly, and require ontologies to be pre-processed into other formats\n(leaving the time-consuming task of extracting labels and tags from an ontology into a suitable\nintermediate format as an exercise for the end-user). These are specialist tools, returning all\ntext in the document with every word tagged, as “noun”, “verb”, and other customised tags.\nThere exists a niche for users who want to leverage an ontology to retrieve textual data from\na corpus without having to perform any pre-processing, or parse away unwanted tags.\nWe introduce Jabberwocky, a Python-based (Rossum, 1995), open-source toolkit (accessible\nvia https://github.com/sap218/jabberwocky) that allows users to query text in an ontologyaware fashion, and to modify those ontologies based on their findings. For example, with\nJabberwocky’s catch command, a user provides textual data, their chosen ontology, and\na set of classes from the ontology to use as search terms. Jabberwocky cleans the input\ntext, collects the annotated synonyms for the user-specified target classes (using “Beautiful\nSoup” to read the ontology’s XML structure (Richardson, 2007)), and then returns the key\nelements (e.g., lines from a corpus) which match one of the target terms, or a synonym from\nthe ontology. The catch command will help users retrieve more matches for their chosen\nterms from the corpus, without users having to explicitly define all the possible synonyms or\nalternative spellings beforehand.\nJabberwocky also helps ontology developers to iteratively improve their ontology. The bite\ncommand allows a user to provide textual data and rank the important terms by using the",
+   "margin_text": "DOI: 10.21105/joss.02168\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mark A. Jensen\nReviewers:\n• @wdduncan\n• @balhoff\n\nSubmitted: 02 March 2020\nPublished: 01 July 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3612,
+   "char_end": 7000,
+   "text": "term frequency-inverse document frequency (tf-idf) method from “scikit-learn” (Pedregosa\net al., 2011), which calculates an importance metric for a term based on the frequency of its\noccurrence and the document size. Providing an ontology will exclude terms already described\nin the ontology, meaning the result of bite will be a CSV of candidate terms to potentially\nbe added to the ontology, exported by “pandas” (McKinney & Others, 2010). Once an\nexpert has reviewed the terms and associated them to a class in the ontology, Jabberwocky’s\nthird command, arise, will annotate the classes in the ontology, adding the newly identified\nsynonyms. Iteratively performing multiple rounds of bite and arise can help the development\nand maintenance of ontologies. A user could use the catch command to confirm the modified\nontology now captures more of the corpus.\nJabberwocky’s test repository (see Jabberwocky repo for further instructions), shows examples\nof each command separately. The ‘process’ directory shows an example that combines all three\ncommands to demonstrate an example workflow. With 24 blog posts, the first use of catch\nreturned 11 posts with the provided keywords. The example uses bite to review the CSV\nof ranked terms and curated new synonyms, simply by adding the corresponding class label\nfrom the ontology. It then uses arise to add the identified synonyms into the ontology. With\nthe second round of catch the number of posts returned for the same keywords increased to\n16. This is a basic and straightforward example, but powerful. With Jabberwocky, users can\nefficiently search their text and gain more instances, providing new insight.\nJabberwocky leverages the strength of ontologies and text for a wide range of tasks. It will\nbe useful to users who want to manipulate textual data using controlled vocabulary from\nontologies.\n\nAcknowledgements\n\nProject was funded by the Medical Research Council (MRC) (MR/S502431/1) & supported\nby Health Data Research (HDR) UK (HDRUK/CFC/01).\n\nReferences\n\nCejuela, J. M., McQuilton, P., Ponting, L., Marygold, S. J., Stefancsik, R., Millburn, G. H.,\nRost, B., et al. (2014). Tagtog: Interactive and text-mining-assisted annotation of gene\nmentions in PLOS full-text articles. Database, 2014(0). doi:10.1093/database/bau033\nHoehndorf, R., Schofield, P. N., & Gkoutos, G. V. (2015). The role of ontologies in biological\nand biomedical research: A functional perspective. Brief. Bioinform., 16(6), 1069-1080.\ndoi:10.1093/bib/bbv011\nHonnibal, M., & Montani, I. (2017). spaCy 2: Natural language understanding with Bloom\nembeddings, convolutional neural networks and incremental parsing. Retrieved from https:\n//github.com/explosion/spaCy\nManning, C., Surdeanu, M., Bauer, J., Finkel, J., Bethard, S., & McClosky, D. (2014). The\nStanford CoreNLP natural language processing toolkit. In Proceedings of 52nd Annual\nMeeting of the Association for Computational Linguistics: System Demonstrations (pp.\n55-60). doi:10.3115/v1/p14-5010\nMcKinney, W., & Others. (2010). Data structures for statistical computing in Python. In\nProceedings of the 9th Python in Science Conference (Vol. 445, pp. 51-56). Austin, TX.\ndoi:10.25080/majora-92bf1922-00a\nPedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M.,\net al. (2011). Scikit-learn: Machine learning in Python. J. Mach. Learn. Res., 12(Oct),\n2825-2830.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7002,
+   "char_end": 7727,
+   "text": "Richardson, L. (2007). Beautiful soup documentation. April. Retrieved from https://\nbeautiful-soup-4.readthedocs.io/en/latest/\nRobinson, P. N., Köhler, S., Bauer, S., Seelow, D., Horn, D., & Mundlos, S. (2008). The\nhuman phenotype ontology: A tool for annotating and analyzing human hereditary disease.\nAm. J. Hum. Genet., 83(5), 610-615. doi:10.1016/j.ajhg.2008.09.017\nRossum, G. van. (1995). Python tutorial, technical report CS-R9526. Centrum voor Wiskunde\nen Informatica (CWI), Amsterdam.\nSchriml, L. M., Arze, C., Nadendla, S., Chang, Y.-W. W., Mazaitis, M., Felix, V., Feng, G.,\net al. (2012). Disease ontology: A backbone for disease semantic integration. Nucleic\nAcids Res., 40(Database issue). doi:10.1093/nar/gkr972",
+   "margin_text": ""
+  }
+ ]
+}

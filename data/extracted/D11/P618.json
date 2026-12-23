@@ -1,0 +1,102 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P618",
+ "doi": "10.21105/joss.00754",
+ "title": "sjmisc: Data and Variable Transformation Functions",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.00754.pdf",
+ "pdf_sha256": "8f0345bb2685e5424d95e6c2f4b69bb32f45cd3f17684a8438a77ea4a28d3811",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 116,
+   "doc_offset": 116,
+   "heading_end": 123,
+   "bbox": [
+    166.9,
+    226.3,
+    228.2,
+    240.7
+   ],
+   "section_end": 1595
+  },
+  {
+   "heading": "The design of data transformation functions",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 1595,
+   "doc_offset": 1595,
+   "heading_end": 1638,
+   "bbox": [
+    166.9,
+    507.4,
+    408.5,
+    519.4
+   ],
+   "section_end": 2226
+  },
+  {
+   "heading": "Conversion of Variable Types",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 2226,
+   "doc_offset": 2226,
+   "heading_end": 2254,
+   "bbox": [
+    166.9,
+    635.4,
+    326.1,
+    647.4
+   ],
+   "section_end": 2660
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2660,
+   "heading_end": 2670,
+   "bbox": [
+    166.9,
+    100.2,
+    237.5,
+    114.5
+   ],
+   "section_end": 3208
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2658,
+   "text": "sjmisc: Data and Variable Transformation Functions\nDaniel Lüdecke1\n\n1 University Clinical Center Hamburg-Eppendorf\n\nSummary\n\nData preparation is a common task in research, which usually takes the most amount\nof time in the analytical process. There are typically two types of data transformation:\narranging and reshaping data sets (like filtering observations or selecting variables, combining data sets etc.) and recoding and converting variables. Statistical software packages\nshould provide convenient tools to fulfil these tasks.\nFor the R Project for Statistical Computing, packages have been released recently that are\nknown to be part of the tidyverse. Some of those packages focus on the transformation of\ndata sets. Packages with special focus on transformation of variables, which fit into the\nworkflow and design-philosophy of the tidyverse, are missing.\nsjmisc is a package for the statistical progamming language R, which tries to fill this gap.\nBasically, this package complements the dplyr package (Wickham et al. 2017) in that\nsjmisc takes over data transformation tasks on variables, like recoding, dichotomizing or\ngrouping variables, setting and replacing missing values, etc.\nThe data transformation functions in this package all support labelled data (or labelled\nvectors), which is a common data structure in other statistical environments to store\nmeta-information about variables, like variable names, value labels or multiple defined\nmissing values. Working with labelled data is featured by packages like haven (Wickham\nand Miller 2018) or sjlabelled (Lüdecke 2018a).\n\nThe design of data transformation functions\n\nThe design of data transformation functions in this package follows, where appropriate,\nthe tidyverse-approach, with the first argument of a function always being the data (either\na data frame or vector), followed by variable names that should be processed by the\nfunction. If no variables are specified as argument, the function applies to the complete\ndata that was indicated as first function argument. This design-philosophy makes it\npossible to combine functions from sjmisc and the “pipe-workflow”, i.e. to create chains\nof function calls connected with magrittrs pipe-operator.\n\nConversion of Variable Types\n\nThere are also functions that convert variable types, e.g. from factors to numeric (or vice\nversa). These functions mimic R base functions, but also share the previously mentioned\nadvantages of supporting labelled data and integrating seamlessly into the well-known\npipe-workflow from tidyverse-packages.\nThe source code for sjmisc has been archived to Zenodo and linked with a DOI (see\nLüdecke 2018b).",
+   "margin_text": "DOI: 10.21105/joss.00754\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 18 May 2018\nPublished: 20 June 2018\nLicense\nAuthors of papers retain copyright\nand release the work under a Creative Commons Attribution 4.0 International License (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2660,
+   "char_end": 3208,
+   "text": "References\n\nLüdecke, Daniel. 2018a. “Sjlabelled: Labelled Data Utility Functions,” May. Zenodo.\nhttps://doi.org/10.5281/zenodo.1249216.\n---. 2018b. “Sjmisc: Data and Variable Transformation Functions,” May. Zenodo.\nhttps://doi.org/10.5281/zenodo.1249192.\nWickham, Hadley, and Evan Miller. 2018. Haven: Import and Export ’Spss’, ’Stata’ and\n’Sas’ Files. https://CRAN.R-project.org/package=haven.\nWickham, Hadley, Romain Francois, Lionel Henry, and Kirill Müller. 2017. Dplyr: A\nGrammar of Data Manipulation. https://CRAN.R-project.org/package=dplyr.",
+   "margin_text": ""
+  }
+ ]
+}

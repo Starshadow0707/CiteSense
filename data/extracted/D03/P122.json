@@ -1,0 +1,226 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P122",
+ "doi": "10.21105/jose.00115",
+ "title": "Take a moderndive into introductory linear regression with R",
+ "pdf_file": "data/pdfs/D03/10.21105.jose.00115.pdf",
+ "pdf_sha256": "f6209d733e940a1716779e2b35d0799bd9274243bb9d838c5cb8a3c340ec95e4",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 294,
+   "doc_offset": 294,
+   "heading_end": 301,
+   "bbox": [
+    166.9,
+    278.7,
+    228.2,
+    293.0
+   ],
+   "section_end": 1205
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1205,
+   "doc_offset": 1205,
+   "heading_end": 1222,
+   "bbox": [
+    166.9,
+    466.0,
+    293.0,
+    480.4
+   ],
+   "section_end": 2100
+  },
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2100,
+   "doc_offset": 2100,
+   "heading_end": 2112,
+   "bbox": [
+    166.9,
+    641.4,
+    247.7,
+    655.8
+   ],
+   "section_end": 3455
+  },
+  {
+   "heading": "Regression analysis the “good old-fashioned” way",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1205,
+   "doc_offset": 3455,
+   "heading_end": 3503,
+   "bbox": [
+    166.9,
+    417.4,
+    438.1,
+    429.4
+   ],
+   "section_end": 4612
+  },
+  {
+   "heading": "Regression analysis using moderndive",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 247,
+   "doc_offset": 4612,
+   "heading_end": 4648,
+   "bbox": [
+    166.9,
+    181.2,
+    370.4,
+    193.5
+   ],
+   "section_end": 8181
+  },
+  {
+   "heading": "Repository README",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 113,
+   "doc_offset": 8181,
+   "heading_end": 8198,
+   "bbox": [
+    166.9,
+    360.9,
+    305.9,
+    375.2
+   ],
+   "section_end": 8942
+  },
+  {
+   "heading": "Author contributions",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 874,
+   "doc_offset": 8942,
+   "heading_end": 8962,
+   "bbox": [
+    166.9,
+    601.2,
+    302.2,
+    615.6
+   ],
+   "section_end": 9283
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1215,
+   "doc_offset": 9283,
+   "heading_end": 9298,
+   "bbox": [
+    166.9,
+    704.4,
+    284.4,
+    718.8
+   ],
+   "section_end": 9618
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 151,
+   "doc_offset": 9618,
+   "heading_end": 9628,
+   "bbox": [
+    166.9,
+    148.5,
+    237.6,
+    162.8
+   ],
+   "section_end": 10934
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2248,
+   "text": "Take a moderndive into introductory linear regression\nwith R\nAlbert Y. Kim1, Chester Ismay2, and Max Kuhn3\n\n1 Assistant Professor of Statistical and Data Sciences, Smith College, Northampton, MA, USA. 2\nData Science Evangelist, DataRobot, Portland, OR, USA. 3 Software Engineer, RStudio, USA.\n\nSummary\n\nWe present the moderndive R package of datasets and functions for tidyverse-friendly\nintroductory linear regression (Wickham, Averick, et al., 2019). These tools leverage the\nwell-developed tidyverse and broom packages to facilitate 1) working with regression\ntables that include confidence intervals, 2) accessing regression outputs on an observation level (e.g. fitted/predicted values and residuals), 3) inspecting scalar summaries of\nregression fit (e.g. R2, R a 2 dj , and mean squared error), and 4) visualizing parallel slopes\nregression models using ggplot2-like syntax (Robinson & Hayes, 2019; Wickham, Chang,\net al., 2019). This R package is designed to supplement the book “Statistical Inference\nvia Data Science: A ModernDive into R and the Tidyverse” (Ismay & Kim, 2019). Note\nthat the book is also available online at https://moderndive.com and is referred to as\n“ModernDive” for short.\n\nStatement of Need\n\nLinear regression has long been a staple of introductory statistics courses. While the curricula of introductory statistics courses has much evolved of late, the overall importance of\nregression remains the same (American Statistical Association Undergraduate Guidelines\nWorkgroup, 2016). Furthermore, while the use of the R statistical programming language for statistical analysis is not new, recent developments such as the tidyverse suite\nof packages have made statistical computation with R accessible to a broader audience\n(Wickham, Averick, et al., 2019). We go one step further by leveraging the tidyverse\nand the broom packages to make linear regression accessible to students taking an introductory statistics course (Robinson & Hayes, 2019). Such students are likely to be new\nto statistical computation with R; we designed moderndive with these students in mind.\n\nIntroduction\n\nLet’s load all the R packages we are going to need.\n\nlibrary(moderndive)\nlibrary(ggplot2)\nlibrary(dplyr)\nlibrary(knitr)\nlibrary(broom)",
+   "margin_text": "DOI: 10.21105/jose.00115\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 19 March 2020\nPublished: 21 July 2021\nLicense\nAuthors of papers retain copyright and release the work under\na Creative Commons Attribution\n4.0 International License (CC BY\n4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2250,
+   "char_end": 4363,
+   "text": "Let’s consider data gathered from end of semester student evaluations for a sample of 463\ncourses taught by 94 professors from the University of Texas at Austin (Diez et al., 2015).\nThis data is included in the evals data frame from the moderndive package.\nIn the following table, we present a subset of 9 of the 14 variables included for a random\nsample of 5 courses1:\n\n1. ID uniquely identifies the course whereas prof_ID identifies the professor who taught\nthis course. This distinction is important since many professors taught more than\none course.\n2. score is the outcome variable of interest: average professor evaluation score out of\n5 as given by the students in this course.\n3. The remaining variables are demographic variables describing that course’s instructor, including bty_avg (average “beauty” score) for that professor as given by a\npanel of 6 students.2\n\nID\nprof_ID\nscore\nage\nbty_avg\ngender\nethnicity\nlanguage\nrank\n129\n23 3.7\n62 3.000\nmale\nnot minority\nenglish\ntenured\n109\n19 4.7\n46 4.333\nfemale\nnot minority\nenglish\ntenured\n28\n6 4.8\n62 5.500\nmale\nnot minority\nenglish\ntenured\n434\n88 2.8\n62 2.000\nmale\nnot minority\nenglish\ntenured\n330\n66 4.0\n64 2.333\nmale\nnot minority\nenglish\ntenured\n\nRegression analysis the “good old-fashioned” way\n\nLet’s fit a simple linear regression model of teaching score as a function of instructor age\nusing the lm() function.\n\nscore_model <- lm(score ~ age, data = evals)\n\nLet’s now study the output of the fitted model score_model “the good old-fashioned\nway”: using summary() which calls summary.lm() behind the scenes (we’ll refer to them\ninterchangeably throughout this paper).\n\nsummary(score_model)\n##\n## Call:\n## lm(formula = score ~ age, data = evals)\n##\n## Residuals:\n##\nMin\n1Q Median\n3Q\nMax\n## -1.9185 -0.3531 0.1172 0.4172 0.8825\n##\n## Coefficients:\n##\nEstimate Std. Error t value Pr(>|t|)\n## (Intercept) 4.461932\n0.126778 35.195\n<2e-16 ***\n## age\n-0.005938\n0.002569 -2.311\n0.0213 *\n## ---\n\n1For details on the remaining 5 variables, see the help file by running ?evals.\n2Note that gender was collected as a binary variable at the time of the study (2005).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4365,
+   "char_end": 6419,
+   "text": "## Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n##\n## Residual standard error: 0.5413 on 461 degrees of freedom\n## Multiple R-squared: 0.01146,\nAdjusted R-squared: 0.009311\n## F-statistic: 5.342 on 1 and 461 DF, p-value: 0.02125\n\nRegression analysis using moderndive\n\nAs an improvement to base R’s regression functions, we’ve included three functions in\nthe moderndive package that take a fitted model object as input and return the same\ninformation as summary.lm(), but output them in tidyverse-friendly format (Wickham,\nAverick, et al., 2019). As we’ll see later, while these three functions are thin wrappers to\nexisting functions in the broom package for converting statistical objects into tidy tibbles,\nwe modified them with the introductory statistics student in mind (Robinson & Hayes,\n2019).\n\n1. Get a tidy regression table with confidence intervals:\n\nget_regression_table(score_model)\n## # A tibble: 2 x 7\n##\nterm\nestimate std_error statistic p_value lower_ci upper_ci\n##\n<chr>\n<dbl>\n<dbl>\n<dbl>\n<dbl>\n<dbl>\n<dbl>\n## 1 intercept\n4.46\n0.127\n35.2 0\n4.21 4.71\n## 2 age\n-0.006\n0.003\n-2.31\n0.021\n-0.011\n-0.001\n\n2. Get information on each point/observation in your regression, including fitted/predicted values and residuals, in a single data frame:\n\nget_regression_points(score_model)\n## # A tibble: 463 x 5\n##\nID score\nage score_hat residual\n##\n<int> <dbl> <int>\n<dbl>\n<dbl>\n## 1\n1 4.7\n36\n4.25 0.452\n## 2\n2 4.1\n36\n4.25 -0.148\n## 3\n3 3.9\n36\n4.25 -0.348\n## 4\n4 4.8\n36\n4.25 0.552\n## 5\n5 4.6\n59\n4.11 0.488\n## 6\n6 4.3\n59\n4.11 0.188\n## 7\n7 2.8\n59\n4.11 -1.31\n## 8\n8 4.1\n51\n4.16 -0.059\n## 9\n9 3.4\n51\n4.16 -0.759\n## 10\n10 4.5\n40\n4.22 0.276\n## # ... with 453 more rows\n\n3. Get scalar summaries of a regression fit including R2 and R2 adj but also the (root)\nmean-squared error:\n\nget_regression_summaries(score_model)\n## # A tibble: 1 x 9\n##\nr_squared adj_r_squared\nmse rmse sigma statistic p_value\ndf\n##\n<dbl>\n<dbl> <dbl> <dbl> <dbl>\n<dbl>\n<dbl> <dbl>\n## 1\n0.011\n0.009 0.292 0.540 0.541\n5.34 0.021\n1\n## # ... with 1 more variable: nobs <dbl>",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6421,
+   "char_end": 8066,
+   "text": "Furthermore, say you would like to create a visualization of the relationship between two\nnumerical variables and a third categorical variable with k levels. Let’s create this using\na colored scatterplot via the ggplot2 package for data visualization (Wickham, Chang,\net al., 2019). Using geom_smooth(method = \"lm\", se = FALSE) yields a visualization\nof an interaction model where each of the k regression lines has their own intercept and\nslope. For example in Figure 1, we extend our previous regression model by now mapping\nthe categorical variable ethnicity to the color aesthetic.\n\n# Code to visualize interaction model:\nggplot(evals, aes(x = age, y = score, color = ethnicity)) +\ngeom_point() +\ngeom_smooth(method = \"lm\", se = FALSE) +\nlabs(x = \"Age\", y = \"Teaching score\", color = \"Ethnicity\")\n\n5\n\n4\nEthnicity\nminority\n\nnot minority\n\n3\n\n30\n40\n50\n60\n70\nAge\n\nFigure 1: Visualization of interaction model.\n\nHowever, many introductory statistics courses start with the easier to teach “common\nslope, different intercepts” regression model, also known as the parallel slopes model.\nHowever, no argument to plot such models exists within geom_smooth().\nEvgeni Chasnovski thus wrote a custom geom_ extension to ggplot2 called geom_pa\nrallel_slopes(); this extension is included in the moderndive package. Much like\ngeom_smooth() from the ggplot2 package, you add geom_parallel_slopes() as a layer\nto the code, resulting in Figure 2.\n\n# Code to visualize parallel slopes model:\nggplot(evals, aes(x = age, y = score, color = ethnicity)) +\ngeom_point() +\ngeom_parallel_slopes(se = FALSE) +\nlabs(x = \"Age\", y = \"Teaching score\", color = \"Ethnicity\")",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8068,
+   "char_end": 9465,
+   "text": "5\n\n4\nEthnicity\nminority\n\nnot minority\n\n3\n\n30\n40\n50\n60\n70\nAge\n\nFigure 2: Visualization of parallel slopes model.\n\nRepository README\n\nIn the GitHub repository README, we present an in-depth discussion of six features of\nthe moderndive package:\n\n1. Focus less on p-value stars, more confidence intervals\n2. Outputs as tibbles\n3. Produce residual analysis plots from scratch using ggplot2\n4. A quick-and-easy Kaggle predictive modeling competition submission!\n5. Visual model selection: plot parallel slopes & interaction regression models\n6. Produce metrics on the quality of regression model fits\n\nFurthermore, we discuss the inner-workings of the moderndive package:\n\n1. It leverages the broom package in its wrappers\n2. It builds a custom ggplot2 geometry for the geom_parallel_slopes() function\nthat allows for quick visualization of parallel slopes models in regression.\n\nAuthor contributions\n\nAlbert Y. Kim and Chester Ismay contributed equally to the development of the modernd\nive package. Albert Y. Kim wrote a majority of the initial version of this manuscript with\nChester Ismay writing the rest. Max Kuhn provided guidance and feedback at various\nstages of the package development and manuscript writing.\n\nAcknowledgments\n\nMany thanks to Jenny Smetzer @smetzer180, Luke W. Johnston @lwjohnst86, and Lisa\nRosenthal @lisamr for their helpful feedback for this paper and to Evgeni Chasnovski",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9467,
+   "char_end": 10934,
+   "text": "@echasnovski for contributing the geom_parallel_slopes() function via GitHub pull\nrequest. The authors do not have any financial support to disclose.\n\nReferences\n\nAmerican Statistical Association Undergraduate Guidelines Workgroup. (2016). “Guidelines for Assessment and Instruction in Statistics Education (GAISE) in Statistics\nEducation (GAISE) College Report College Report 2016”. American Statistical Association.\nDiez, D. M., Barr, C. D., & Çetinkaya-Rundel, M. (2015). OpenIntro statistics. OpenIntro, Incorporated. https://doi.org/10.5070/T573020084\nIsmay, Chester., & Kim, A. Y. (2019). Statistical inference via data science: A Modern-\nDive into r and the tidyverse. CRC Press. https://doi.org/10.1080/00224065.2020.\n1848366\nRobinson, D., & Hayes, A. (2019). Broom: Convert statistical analysis objects into tidy\ntibbles. https://CRAN.R-project.org/package=broom\nWickham, H., Averick, M., Bryan, J., Chang, W., McGowan, L. D., François, R., Grolemund, G., Hayes, A., Henry, L., Hester, J., Kuhn, M., Pedersen, T. L., Miller, E.,\nBache, S. M., Müller, K., Ooms, J., Robinson, D., Seidel, D. P., Spinu, V., … Yutani,\nH. (2019). Welcome to the tidyverse. Journal of Open Source Software, 4(43), 1686.\nhttps://doi.org/10.21105/joss.01686\nWickham, H., Chang, W., Henry, L., Pedersen, T. L., Takahashi, K., Wilke, C., Woo, K.,\n& Yutani, H. (2019). ggplot2: Create elegant data visualisations using the grammar\nof graphics. https://doi.org/10.1007/978-0-387-98141-3",
+   "margin_text": ""
+  }
+ ]
+}

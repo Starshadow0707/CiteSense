@@ -1,0 +1,161 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P694",
+ "doi": "10.21105/jose.00303",
+ "title": "NemoGB: An R Package for Calculating Course Grades",
+ "pdf_file": "data/pdfs/D12/10.21105.jose.00303.pdf",
+ "pdf_sha256": "5419259e2bb4a3cdd9d089043cd5505f5dfb66fbf686b8bf38e04b0d3aba30b8",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 245,
+   "doc_offset": 245,
+   "heading_end": 252,
+   "bbox": [
+    166.9,
+    261.2,
+    221.6,
+    274.7
+   ],
+   "section_end": 792
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 792,
+   "doc_offset": 792,
+   "heading_end": 809,
+   "bbox": [
+    166.9,
+    389.2,
+    280.2,
+    402.7
+   ],
+   "section_end": 2557
+  },
+  {
+   "heading": "Story of the Project",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 62,
+   "doc_offset": 2557,
+   "heading_end": 2577,
+   "bbox": [
+    166.9,
+    302.2,
+    285.3,
+    315.7
+   ],
+   "section_end": 3168
+  },
+  {
+   "heading": "Underlying Principle",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 673,
+   "doc_offset": 3168,
+   "heading_end": 3188,
+   "bbox": [
+    166.9,
+    430.3,
+    285.4,
+    443.8
+   ],
+   "section_end": 5159
+  },
+  {
+   "heading": "Comparison to Other Packages",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 157,
+   "doc_offset": 5159,
+   "heading_end": 5187,
+   "bbox": [
+    166.9,
+    144.6,
+    350.5,
+    158.1
+   ],
+   "section_end": 6169
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1167,
+   "doc_offset": 6169,
+   "heading_end": 6185,
+   "bbox": [
+    166.9,
+    332.4,
+    277.9,
+    345.9
+   ],
+   "section_end": 6489
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1487,
+   "doc_offset": 6489,
+   "heading_end": 6499,
+   "bbox": [
+    166.9,
+    430.4,
+    229.9,
+    443.9
+   ],
+   "section_end": 7549
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2493,
+   "text": "NemoGB: An R Package for Calculating Course Grades\nNikita Jayaprakash 1*, Monika Voutov 1,2*, Zach Turner 1, and Andrew\nBray 1*\n\n1 UC Berkeley, Department of Statistics 2 UC Berkeley, College of Engineering * These authors contributed\nequally.\n\nSummary\n\nNemoGB allows for accurate and systematic computations of the final course letter grades.\nThese computations require two inputs: a specifically structured YAML file representing\nthe grading policy from the class syllabus and the assignment grades in CSV (commaseparated value) format from Gradescope (Singh et al., 2017) or other similar learning\nmanagement systems, like Canvas (Canvas Community, 2024). The package uses these\ntwo inputs to break down any complex syllabi into methodical computations that can be\ndocumented and tested.\n\nStatement of Need\n\nWhile the final grade at the end of a course is an elementary part of most college courses,\nthe computations for these grades quickly become deceptively intricate, especially with\nlarger STEM classes that use various complexities to accommodate a diverse student\nbody. Even though most classes use slight variations of the same policies, many learning\nmanagement systems (LMS) cannot sustain these complex computations. In response,\ninstructors may turn to hard-coded scripts. These scripts can quickly accumulate hundreds\nof lines of code, and there is no clear method to assess accuracy of the final computation.\nNemoGB is an R package that maintains the structure and complexity of a course grade while\nguaranteeing accuracy through comprehensive unit-testing. The challenges of consistency\nand precision in grading systems are addressed by applying the practices of data analysis\nand the principles of software development. The rigorous unit-testing in the package\nminimizes computational error and reduces the manual inputs, significantly lowering the\nrisks of typographic and logical errors in scripts. Because of this, course grades can be\ncomputed accurately and quickly: the accuracy allows course instructors to have reliable\ngrade computations, and the speed allows them to compute grades throughout the semester\nin order to monitor student progress. The structure of the package - and the open-source\nnature of it - allows for instructors to contribute functionality that is unique to their\ncourse. This R package also functions as the backend of the NemoGB Shiny app (Voutov*\net al., 2024), which lets the user create their grading policy file in a straightforward way.",
+   "margin_text": "DOI: 10.21105/jose.00303\n\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 12 March 2025\nPublished: 11 December 2025\n\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2495,
+   "char_end": 5000,
+   "text": "Grading Workflow WITH NemoGB\nGrading Workflow WITHOUT NemoGB\n\nStory of the Project\n\nAs students, we understand the importance of having an informed instructor who understands how we stand in their course. This began as an independent study centered around\nusing R Shiny in order to create a web-based grading tool that allowed for the computation\nof course grades for diverse course and assessment structures. We wanted to develop a\ntool that allowed for flexibility in course structure and precision in computations. This\nled to the development of this package, which operates as the backend of the NemoGB\napp but can also be used independently to compute course grades.\n\nUnderlying Principle\n\nNemoGB breaks down the calculation of a course grade into a series of nested aggregations.\nIt accommodates the generic policies included in most syllabi: applying lateness penalties,\ndropping the n lowest scores in a category, and using averages or weighted averages to\naggregate assignment scores into overarching category scores. As previously mentioned,\nthe structure of this package also allows for outside contribution of unique policies in order\nfor any course structure to be computed with this package.\nThe details of the course grading structure - usually detailed in the syllabus or on the class\nwebsite - can be articulated in YAML format using a series of accepted keys (e.g. score,\naggregation, lateness, drop_n_lowest, etc.). More direction about creating a policy file\nis provided in the Building a Policy File vignette. The nested structure of this policy\nfile reflects the nested structure of the course grade. The assignment scores come directly\nfrom Gradescope or Canvas in a .csv file. These two files (the YAML policy file and the\nLMS grade data) function as the two inputs for NemoGB’s primary and overarching function:\nget_grades(). After reading in the assignment data from Gradescope or Canvas using\nread_gs()and reading in the YAML policy file (that reflects grading policies from the\nsyllabus) using read_policy(), this singular function computes the entirety of the final\ncourse grade computation.\nWhile get_grades() encapsulates the entire computational functionality of the R package,\nit is comprised of four sequential functions:\n• process_gs() ensures the correct format of the .csv file from Gradescope or Canvas.\n• process_policy() similarly ensures the correct format of the policy file.\n• reconcile_policy_with_gs() checks the compatibility of the policy file and .csv file.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5002,
+   "char_end": 7549,
+   "text": "• calculate_grades() computes the course grades and returns the final grade (and the\nscores for every intermediate category) appended to the original data.\n\nComparison to Other Packages\n\nMost other commonly-used packages - particularly for R packages - are used for grading\non an assignment-level basis. For example, the gradeR package “helps grade your students’s\nassignment submissions that are R Scripts” (Brown, 2021) whereas NemoGB is used for the\ncomputations of the final, overall course grade. The software that has the most similar\ncomputational purpose as NemoGB are popular LMS used in higher education. These include\nCanvas, Moodle (Moodle Docs, 2024), Blackboard Learn (Blackboard Help, 2024), and\nD2L Brightspace (D2L Brightspace Community, 2024), all of which provide an integrated\ngradebook that allow the instructor to specify the manner in which assessment scores\nare used to calculate a final course grade. What makes NemoGB unique is its flexibility of\nfunctionality and its capacity for instructor collaboration and contribution: the flexible\nYAML structure allows for the former and the open-source nature of the project allows for\nthe latter.\n\nAcknowledgements\n\nThe authors would like to thank Iain Carmichael and Calvin Carter for helpful ideas and\ndiscussions throughout the development of this project.\nAs of summer 2024, this project was funded by an Instructional Technology and Innovation\nMicro Grant Program through the University of California, Berkeley.\n\nReferences\n\nBlackboard Help.\n(2024).\nCalculate grades.\nhttps://help.blackboard.com/Learn/\nInstructor/Ultra/Grade/Grading_Tasks/Calculate_Grades\nBrown, T. (2021). gradeR: Helps grade assignment submissions that are R scripts. In\nGitHub repository. https://github.com/tbrown122387/gradeR.git; GitHub.\nCanvas Community. (2024). How do I use the gradebook? https://community.canvaslms.\ncom/t5/Instructor-Guide/How-do-I-use-the-Gradebook/ta-p/701\nD2L Brightspace Community. (2024). About grades. https://community.d2l.com/\nbrightspace/kb/articles/3305-about-grades\nMoodle Docs. (2024). Grade calculations. https://docs.moodle.org/404/en/Grade_\ncalculations\nSingh, A., Karayev, S., Gutowski, K., & Abbeel, P. (2017). Gradescope: A fast, flexible,\nand fair system for scalable assessment of handwritten work. Proceedings of the Fourth\n(2017) ACM Conference on Learning @ Scale, 81-88. https://doi.org/10.1145/3051457.\n3051466\nVoutov*, M., Jayaprakash*, N., & Bray, A. (2024). NemoGB web app. In GitHub\nrepository. https://github.com/nemogb-dev/nemogb-app.git; GitHub.",
+   "margin_text": ""
+  }
+ ]
+}

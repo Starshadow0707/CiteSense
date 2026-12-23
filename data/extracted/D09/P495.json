@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P495",
+ "doi": "10.21105/joss.00825",
+ "title": "Calliope: a multi-scale energy systems modelling framework",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.00825.pdf",
+ "pdf_sha256": "49242a4e778cb32bfbacc07b5e4a4de82694fcc666dbb3686d0358202a6cc7ee",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 211,
+   "doc_offset": 211,
+   "heading_end": 218,
+   "bbox": [
+    166.9,
+    259.2,
+    228.2,
+    273.6
+   ],
+   "section_end": 3694
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 469,
+   "doc_offset": 3694,
+   "heading_end": 3710,
+   "bbox": [
+    166.9,
+    299.7,
+    291.7,
+    314.0
+   ],
+   "section_end": 3954
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 729,
+   "doc_offset": 3954,
+   "heading_end": 3964,
+   "bbox": [
+    166.9,
+    390.2,
+    237.5,
+    404.6
+   ],
+   "section_end": 5617
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3223,
+   "text": "Calliope: a multi-scale energy systems modelling\nframework\nStefan Pfenninger1 and Bryn Pickering2\n\n1 Department of Environmental Systems Science, ETH Zürich 2 Department of Engineering,\nUniversity of Cambridge\n\nSummary\n\nEnergy system models create coherent quantitative descriptions of how energy is converted, transported, and consumed, at scales ranging from urban districts to entire continents. Formulating such models as optimisation problems allows a modeller to asses the\neffect of constraints, such as limited land availability for wind power deployment, the cost\nof battery electricity storage, or the elimination of fossil fuels from a country or a city, on\nthe feasibility or cost of the modelled system. These models are particularly important in\nplanning and policy-making for the transformation of the global energy system to address\nclimate change.\nCalliope is a framework to build energy system models, designed to analyse systems\nwith arbitrarily high spatial and temporal resolution, with a scale-agnostic mathematical\nformulation permitting analyses ranging from single urban districts to countries and continents. Its formulation of energy system components was influenced by the power nodes\nmodelling framework by Heussen et al. (Heussen, Koch, Ulbig, & Andersson, 2010), but\ngeneralised to consider energy carriers other than electricity. Calliope’s key features include the ability to handle high spatial and temporal resolution and to easily run on\nhigh-performance computing systems. Its design cleanly separates the general framework\n(code) from the problem-specific model (data). It provides both a command-line interface\nand an API for programmatic use, to be useful both for users experienced with Python\nand those with no Python knowledge.\nA Calliope model consists of a collection of YAML and CSV files that define technologies,\nlocations, links between locations, resource potentials, and other constraints. Calliope\ntakes these files, constructs an optimisation problem, solves it, and reports results in the\nform of xarray (xarray, 2018) Datasets, which can easily be saved to NetCDF files for\nfurther processing. It uses Pyomo (Pyomo, 2018) as a backend to interface with both open\nand commercial solvers, currently handling linear and mixed-integer problems, although\nnonlinear components could be implemented if necessary for new kinds of problems. Calliope’s built-in tools allow interactive exploration of results using Plotly (Plotly, 2018),\nas shown in Figure 1.\nCalliope has been used in various studies, for example, analyses of the national-scale\npower systems in Britain (Pfenninger & Keirstead, 2015a) and South Africa (Pfenninger\n& Keirstead, 2015b), and in methodological development for piecewise linearisation of\ncharacteristic technology performance curves for district-scale energy system analysis\n(Pickering & Choudhary, 2017). Ongoing research projects using Calliope include the\neffect of increased resilience to uncertain future demand and the interaction between\nlocal and national actors in the clean energy transition.\nCalliope is developed in the open on GitHub (Pfenninger & Pickering, 2018) and each\nrelease is archived on Zenodo (Pfenninger & Pickering, n.d.).",
+   "margin_text": "DOI: 10.21105/joss.00825\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 30 April 2018\nPublished: 12 September 2018\nLicense\nAuthors of papers retain copyright\nand release the work under a Creative Commons Attribution 4.0 International License (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3225,
+   "char_end": 5617,
+   "text": "HVDC import\n50M\nOnshore wind\nOffshore wind\n40M\nUtility-scale solar PV\nSmall-scale solar PV\nOCGT\n30M\nCCGT\nHydro\nBattery energy storage\n20M\nPumped hydro storage\nCoal\n10M\nNuclear\nElectricity demand\n\n0\n\nJan 1\nJan 2\nJan 3\nJan 4\nJan 5\nJan 6\nJan 7\nJan 8\n2012\n\nFigure 1: Example time series visualisation of aggregated generation decisions at hourly time scale\nfrom a national-scale model of the UK power system, created with the Plotly-based visualisation tools\nin Calliope.\n\nAcknowledgements\n\nThe authors acknowledge funding via the European Research Council (grant StG 2012-\n313553), the Grantham Institute for Climate Change at Imperial College London, and\nthe Engineering and Physical Sciences Research Council (ref EP/L016095/1).\n\nReferences\n\nHeussen, K., Koch, S., Ulbig, A., & Andersson, G. (2010). Energy storage in power\nsystem operation:\nThe power nodes modeling framework.\nIn Innovative smart\ngrid technologies conference Europe (ISGT Europe), 2010 IEEE PES (pp.\n1-8).\ndoi:10.1109/ISGTEUROPE.2010.5638865\nPfenninger, S., & Keirstead, J. (2015a). Renewables, nuclear, or fossil fuels? Scenarios\nfor Great Britain’s power system considering costs, emissions and import dependency.\nApplied Energy, 152, 83-93. doi:10.1016/j.apenergy.2015.04.102\nPfenninger, S., & Keirstead, J. (2015b). Comparing concentrating solar and nuclear\npower as baseload providers using the example of South Africa. Energy, 87, 303-314.\ndoi:10.1016/j.energy.2015.04.077\nPfenninger, S., & Pickering, B. (2018). Calliope. Retrieved April 27, 2018, from https:\n//github.com/calliope-project/calliope\nPfenninger, S., & Pickering, B. (n.d.). Calliope. https://doi.org/10.5281/zenodo.593292.\ndoi:10.5281/zenodo.593292\nPickering, B., & Choudhary, R. (2017). Applying piecewise linear characteristic curves\nin district energy optimisation. In Proceedings of the 30th ECOS conference, San Diego,\nCA, 2-6 july 2017. https://www.researchgate.net/publication/319334427_Applying_\nPiecewise_Linear_Characteristic_Curves_in_District_Energy_Optimisation.\nPlotly. (2018). Plotly - modern visualization for the data era. Retrieved April 27, 2018,\nfrom https://plot.ly/\nPyomo. (2018). Pyomo - flexible modeling of optimization problems in Python. Retrieved\nApril 27, 2018, from https://www.pyomo.org/\nxarray. (2018). Xarray: N-d labeled arrays and datasets in Python. Retrieved April 27,\n2018, from https://xarray.pydata.org/en/stable/",
+   "margin_text": ""
+  }
+ ]
+}

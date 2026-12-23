@@ -1,0 +1,70 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P185",
+ "doi": "10.21105/joss.00505",
+ "title": "Finch: a tool adding dynamic abundance filtering to genomic MinHashing",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.00505.pdf",
+ "pdf_sha256": "8a0d14730d3674dec144d2073d704535664773e1c0c49d2d1fbce0a79500b226",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 154,
+   "doc_offset": 154,
+   "heading_end": 161,
+   "bbox": [
+    166.9,
+    248.3,
+    228.2,
+    262.6
+   ],
+   "section_end": 3926
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 513,
+   "doc_offset": 3926,
+   "heading_end": 3936,
+   "bbox": [
+    166.9,
+    212.2,
+    237.5,
+    226.6
+   ],
+   "section_end": 5430
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3411,
+   "text": "Finch: a tool adding dynamic abundance filtering to\ngenomic MinHashing\nRoderick Bovee1 and Nick Greenfield1\n\n1 One Codex, San Francisco, California, USA\n\nSummary\n\nMinHash (Broder 1997) is a document similarity estimation technique that has been\napplied to problems in genomics including sequence search, phylogenetic reconstruction\n(Ondov et al. 2016; Brown and Irber 2016), and evaluating outbreaks of hospital acquired infections (HAIs) (Sim et al. 2017). We developed the finch-rs library (https:\n//github.com/onecodex/finch-rs) and finch command line tool for creating, filtering, and\nmanipulating MinHash sketches from genomics data, including both FASTA sequence\nfiles and FASTQ raw read data from next-generation sequencing (NGS) instruments. We\nextend existing MinHash schemes for genomics data with two major additions: (1) calculation of abundances (i.e., minmer counts) during the generation of the MinHash sketches;\nand (2) adaptive correction of biases introduced due to variable sequencing depths. These\nfeatures greatly improve the utility of MinHashing when applied directly to raw read data\n(i.e., FASTQ files) and allows more robust estimation between both isolates and complex\nmetagenomic samples.\nFinch and similar genomic MinHashing software works by breaking sequence data up into\nk-length nucleotide or amino acid subsequences (“k-mers”), computing a hash of each\nk-mer, and then taking the n lowest hash values. Collectively these n smallest values\n(“minmers”) comprise a “sketch” of the input sample. By default, previous MinHash\nimplementations for genomics data work by creating sketches from all k-mers from an\ninput genomic dataset (though the original Mash tool does enable filtering out k-mers\nthat appear only once using a Bloom filter (Ondov et al. 2016)). While this works well for\nhigh-quality sequences such as genome assemblies (i.e., FASTA files), it quickly becomes\nproblematic when working with raw FASTQ data where errors from NGS instruments can\nlead to a far larger number of unique observed k-mers than are truly present biologically.\nSimilarly, this also leads to the inclusion of sequencing errors and k-mers from minor\ncommunity members when comparing complex, mixed genomic samples (i.e., microbiome\nsamples). In both cases, non-representative k-mers (either direct products of sequencing\nerror or low abundance organisms) come to dominate sketches and confound inter-sample\ndistance estimates.\nWe address this filtering challenge by “over-sketching” the input genomic data. First, we\ncreate a sketch substantially larger than the desired final size (n), tracking the abundances\nof each k-mer in the sketch, and using the abundances in the large sketch to determine\na dynamic filtering threshold. We also track how often each k-mer is seen in its forward\nversus its reverse orientation. These two metrics allow us to both: (1) estimate the\nempirical sequencing error in the sample and remove k-mers that may not be biologically\npresent; and (2) remove k-mers that exhibit unbalanced forward and reverse orientation\nratios. The former addresses the challenges of comparing data sequenced to varying depths\n(or samples of varying natural complexity) while the latter can correct for errors that\nmay stem from measurement artifacts such as reads that include adapters and barcode\nsequences. By removing these error k-mers from a final, reduced sketch (size n), finch",
+   "margin_text": "DOI: 10.21105/joss.00505\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 24 August 2017\nPublished: 01 February 2018\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3413,
+   "char_end": 5430,
+   "text": "more robustly estimates distances between sets of both isolates and complex metagenomic\nsamples.\nFinch is written in the Rust programming language (Matsakis and Klock 2014) which\nreduces programming errors through static type checking, allows greater control over\nperformance, and easily integrates into higher-level languages such as Python or R. We\nhave integrated Finch into our One Codex platform (S. S. Minot, Krumm, and Greenfield\n2015) and are using it to power clustering and similarity search features.\n\nReferences\n\nBroder, Andrei Z. 1997. “On the Resemblance and Containment of Documents.” In\nProceedings. Compression and Complexity of Sequences 1997 (Cat. No.97TB100171),\n21-29. Institute of Electrical; Electronics Engineers (IEEE). https://doi.org/10.1109/\nsequen.1997.666900.\nBrown, C. Titus, and Luiz Irber. 2016. “Sourmash: A Library for Minhash Sketching of\nDna.” The Journal of Open Source Software 1 (5). The Open Journal. https://doi.org/\n10.21105/joss.00027.\nMatsakis, Nicholas D., and Felix S. Klock II. 2014. “The Rust Language.” Ada Lett. 34\n(3). ACM:103-4. https://doi.org/10.1145/2692956.2663188.\nMinot, Samuel S, Niklas Krumm, and Nicholas B Greenfield. 2015. “One Codex: A\nSensitive and Accurate Data Platform for Genomic Microbial Identification.” bioRxiv.\nCold Spring Harbor Laboratory. https://doi.org/10.1101/027607.\nOndov, Brian D., Todd J. Treangen, Pall Melsted, Adam B. Mallonee, Nicholas H.\nBergman, Sergey Koren, and Adam M. Phillippy. 2016. “Mash: Fast Genome and\nMetagenome Distance Estimation Using Minhash.” Genome Biology 17 (1). Springer\nNature. https://doi.org/10.1186/s13059-016-0997-x.\nSim, James Heng Chiak, Cynthia Truong, Samuel S. Minot, Nick Greenfield, Indre Budvytiene, Akshar Lohith, Victoria Anikst, Nader Pourmand, and Niaz Banaei. 2017. “Determining the Cause of Recurrent Clostridium Difficile Infection Using Whole Genome\nSequencing.” Diagnostic Microbiology and Infectious Disease 87 (1). Elsevier:11-16.\nhttps://doi.org/10.1016/j.diagmicrobio.2016.09.023.",
+   "margin_text": ""
+  }
+ ]
+}

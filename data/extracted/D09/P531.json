@@ -1,0 +1,199 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P531",
+ "doi": "10.21105/joss.06919",
+ "title": "Osier: A Python package for multi-objective energy system optimization",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.06919.pdf",
+ "pdf_sha256": "822e049d047fcd8d7d195361b94a846c20f3e85f0bbdfb966b2aa528917d3c54",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 244,
+   "doc_offset": 244,
+   "heading_end": 251,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 1963
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1963,
+   "doc_offset": 1963,
+   "heading_end": 1980,
+   "bbox": [
+    166.9,
+    540.0,
+    283.6,
+    553.9
+   ],
+   "section_end": 3447
+  },
+  {
+   "heading": "Design and Implementation",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3447,
+   "heading_end": 3472,
+   "bbox": [
+    166.9,
+    102.0,
+    333.7,
+    115.9
+   ],
+   "section_end": 4773
+  },
+  {
+   "heading": "Key Features",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1326,
+   "doc_offset": 4773,
+   "heading_end": 4785,
+   "bbox": [
+    166.9,
+    532.9,
+    233.7,
+    544.4
+   ],
+   "section_end": 6317
+  },
+  {
+   "heading": "Sample Results and Interpretation",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 277,
+   "doc_offset": 6317,
+   "heading_end": 6350,
+   "bbox": [
+    166.9,
+    152.8,
+    339.2,
+    164.4
+   ],
+   "section_end": 7071
+  },
+  {
+   "heading": "Documentation",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 68,
+   "doc_offset": 7071,
+   "heading_end": 7084,
+   "bbox": [
+    166.9,
+    395.2,
+    244.3,
+    406.8
+   ],
+   "section_end": 7174
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 171,
+   "doc_offset": 7174,
+   "heading_end": 7190,
+   "bbox": [
+    166.9,
+    444.9,
+    281.3,
+    458.8
+   ],
+   "section_end": 8289
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1286,
+   "doc_offset": 8289,
+   "heading_end": 8299,
+   "bbox": [
+    166.9,
+    644.7,
+    231.8,
+    658.6
+   ],
+   "section_end": 10994
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3445,
+   "text": "Osier: A Python package for multi-objective energy\nsystem optimization\nSamuel G. Dotson 1¶ and Madicken Munk 1\n\n1 Department of Nuclear, Plasma, and Radiological Engineering, University of Illinois\nUrbana-Champaign, USA ¶ Corresponding author\n\nSummary\nTransitioning to a clean energy economy will require expanded energy infrastructure. An\nequitable, or just, transition further requires the recognition of the people and communities\ndirectly affected by this transition. However, public preferences may be ignored during decisionmaking processes related to energy infrastructure due to a lack of technical rigor or expertise\n(Johnson et al., 2021). This challenge is further complicated by the fact that people have\nand express preferences over many dimensions simultaneously. Multi-objective optimization\noffers a method to help decision makers and stakeholders understand the problem and analyze\ntradeoffs among solutions (Liebman, 1976). Although, to date, no open-source multi-objective\nenergy modeling frameworks exist. Open-source multi-objective energy system framework\n(osier) is a Python package for designing and optimizing energy systems across an arbitrary\nnumber of dimensions. osier was designed to help localized communities articulate their\nenergy preferences in a technical manner without requiring extensive technical expertise. In\norder to facilitate more robust tradeoff analysis, osier generates a set of solutions, called a\nPareto front, that are composed of a number of technology portfolios. The Pareto front is\ncalculated using multi-objective optimization using evolutionary algorithms. osier also extends\nthe common modeling-to-generate-alternatives (MGA) algorithm into N-dimensional objective\nspace, as opposed to the conventional single-objective MGA. This allows users to investigate\nthe near-optimal space for appealing alternative solutions. In this way, osier may aid modelers\nin addressing procedural and recognition justice.\n\nStatement of Need\n\nThere are myriad open- and closed-source energy system optimization models (ESOMs)\navailable (Pfenninger et al., 2022). ESOMs can be used for a variety of tasks but are most\nfrequently used for prescriptive analyses meant to guide decision-makers in planning processes.\nHowever, virtually all of these tools share a fundamental characteristic: Optimization over a\nsingle economic objective (e.g., total cost or social welfare). Simultaneously, there is growing\nawareness of energy justice and calls for its inclusion in energy models (Pfenninger et al.,\n2014; Vågerö & Zeyringer, 2023). Two well known open-source ESOMs, Calliope (Pfenninger\n& Pickering, 2018) and Python for Power Systems Analysis (PyPSA) (Brown et al., 2018),\npartially address equity issues by implementing MGA, but this does not resolve the limitations\nof mono-objective optimization. Some studies incorporate local preferences into energy system\ndesign through multi-criteria decision analysis (MCDA) and community focus groups (Bertsch\n& Fichtner, 2016; McKenna et al., 2018; Zelt et al., 2019). But these studies rely on tools with\npre-defined objectives which are difficult to modify. Without the ability to add objectives that\nreflect the concerns of a community, the priorities of that community will remain secondary to\nthose of modelers and decision makers. A flexible and extensible multi-objective framework\nthat fulfills this need has not yet been developed. osier closes this gap.",
+   "margin_text": "DOI: 10.21105/joss.06919\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Prashant Jha\nReviewers:\n• @fredshone\n• @victoraalves\n\nSubmitted: 05 April 2024\nPublished: 06 December 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3447,
+   "char_end": 6038,
+   "text": "Design and Implementation\nThe fundamental object in osier is an osier.Technology object, which contains all of the\nnecessary cost and performance data for different technology classes. osier comes pre-loaded\nwith a variety of technologies described in the National Renewable Energy Laboratory’s (NREL)\nAnnual Technology Baseline (ATB) dataset (National Renewable Energy Laboratory, 2023)\nbut users are also able to define their own. In order to run osier, users are required to supply\nan energy demand time series and a list of osier.Technology objects. Users can optionally\nprovide weather data to incorporate solar or wind energy.\nA set of osier.Technology objects, along with user-supplied demand data, can be tested\nindependently with the osier.DispatchModel. The osier.DispatchModel is a linear programming model implemented with the pyomo library (Hart et al., 2011). For investment\ndecisions and tradeoff analysis, users can pass their portfolio of osier.Technology objects,\nenergy demand, and their desired objectives to the osier.CapacityExpansion model, the\nhighest level model in osier. The osier.CapacityExpansion model is implemented with the\nmulti-objective optimization framework, pymoo (Blank & Deb, 2020). Figure 1 overviews the\nflow of data through osier.\n\nFigure 1: The flow of data into and within osier.\n\nKey Features\nIn addition to being the first and only open-source multi-objective energy modeling framework,\nosier has a few key features that further distinguishes it from other modeling frameworks. First,\nsince osier.Technology objects are Python objects, users can modify values and assumptions,\nor assign new attributes to the tested technologies. Second, contrary to conventional energy\nsystem models, osier has no required objectives. While users may choose from a variety of\npre-defined objectives, they may also declare their own objectives based on any quantifiable\nmetric. The requirements for a bespoke objective are:\n1. The first argument must be a list of osier.Technology objects.\n2. The second argument must be the results from an osier.DispatchModel. But this may\nbe a simple placeholder with a default value of None.\n3. The function must return a single numerical value.\n4. The final requirement, is that all osier.Technology objects possess the attribute being\noptimized.\nThese two features acknowledge that a modeler cannot know a priori all possible objectives or\nparameters of interest. Allowing users to define their own objectives and modify technology\nobjects (or simply build their own by inheriting from the osier.Technology class) accounts",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6040,
+   "char_end": 7001,
+   "text": "for this limitation and expands the potential for incorporating localized preferences. Lastly, in\norder to account for unmodeled or unmodelable objectives, osier extends the conventional\nMGA algorithm into N-dimensions by using a farthest-first-traversal in the design space.\n\nSample Results and Interpretation\nWhen solving a multi-objective problem, osier generates a set of co-optimal solutions rather\nthan a global optimum, called a Pareto front. Figure 2 shows a Pareto front from a problem\nthat simultaneously minimizes total cost and lifecylce carbon emissions.\n\nFigure 2: A Pareto front generated byosier.\n\nEach point on this Pareto front represents a different technology portfolio (i.e., different\ncombination of wind, natural gas, and battery storage). Figure 3 illustrates the variation in\nsolutions from the Pareto front in Figure 2. In this case, the range of wind capacity is wider\nthan the range of capacities for natural gas and battery storage.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7003,
+   "char_end": 8747,
+   "text": "Figure 3: The variance in technology options along a Pareto front.\n\nDocumentation\nosier offers robust documentation with detailed usage examples at osier.readthedocs.io.\n\nAcknowledgements\nSamuel Dotson, the corresponding and lead author of this publication is responsible for the\nconceptualization of osier, developing osier as a software, in preparing this manuscript\nfor publication, and for performing analysis to validate osier. Madicken Munk provided\nresources and supervision for the work, as well as assisted in the review and editing of the\nmanuscript. Samuel Dotson was supported by the Nuclear Regulatory Commission Fellowship\nprogram. This research was part of the Advanced Reactors and Fuel Cycles (ARFC) group in\nthe Department of Nuclear, Plasma, and Radiological Engineering (NPRE) at the University of\nIllinois Urbana-Champaign. To that end, the authors would like to acknowledge ARFC members\nOleksander Yardas, Luke Seifert, Nathan Ryan, Amanda Bachmann, and Sun Myung Park for\ntheir contributions in reviewing pull requests supporting the creation of osier. Additionally,\nSamuel Dotson was supported by the Felix T. Adler Fellowship through NPRE. Finally, the\nauthors would like to thank the JOSS reviewers for their time and commentary in reviewing\nthis manuscript.\n\nReferences\n\nBertsch, V., & Fichtner, W. (2016). A participatory multi-criteria approach for power generation\nand transmission planning. Annals of Operations Research, 245(1), 177-207. https:\n//doi.org/10.1007/s10479-015-1791-y\nBlank, J., & Deb, K. (2020). Pymoo: Multi-Objective Optimization in Python. IEEE Access,\n8, 89497-89509. https://doi.org/10.1109/ACCESS.2020.2990567\nBrown, T., Hörsch, J., & Schlachtberger, D. (2018). PyPSA: Python for Power System",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8749,
+   "char_end": 10994,
+   "text": "Analysis. Journal of Open Research Software, 6(1), 4. https://doi.org/10.5334/jors.188\nHart, W. E., Watson, J.-P., & Woodruff, D. L. (2011). Pyomo: Modeling and solving mathematical programs in Python. Mathematical Programming Computation, 3(3), 219-260.\nhttps://doi.org/10.1007/s12532-011-0026-8\nJohnson, M. F., Sveinsdóttir, A. G., & Guske, E. L. (2021). The Dakota Access Pipeline\nin Illinois: Participation, power, and institutional design in United States critical energy\ninfrastructure governance. Energy Research & Social Science, 73, 101908. https://doi.\norg/10.1016/j.erss.2021.101908\nLiebman, J. C. (1976). Some Simple-Minded Observations on the Role of Optimization in Public\nSystems Decision-Making. Interfaces, 6(4), 102-108. https://doi.org/10.1287/inte.6.4.102\nMcKenna, R., Bertsch, V., Mainzer, K., & Fichtner, W. (2018). Combining local preferences\nwith multi-criteria decision analysis and linear optimization to develop feasible energy\nconcepts in small communities. European Journal of Operational Research, 268(3),\n1092-1110. https://doi.org/10.1016/j.ejor.2018.01.036\nNational Renewable Energy Laboratory. (2023). 2023 Annual Technology Baseline (ATB).\nhttps://atb.nrel.gov/\nPfenninger, S., Hawkes, A., & Keirstead, J. (2014). Energy systems modeling for twentyfirst century energy challenges. Renewable and Sustainable Energy Reviews, 33, 74-86.\nhttps://doi.org/10.1016/j.rser.2014.02.003\nPfenninger, S., & Pickering, B. (2018). Calliope: A multi-scale energy systems modelling\nframework. Journal of Open Source Software, 3(29), 825. https://doi.org/10.21105/joss.\n00825\nPfenninger, S., Schlect, I., Trondle, T., & Brown, T. (2022). Openmod - Open Energy\nModelling Initiative. In openmod-initiative. https://www.openmod-initiative.org/.\nVågerö, O., & Zeyringer, M. (2023). Can we optimise for justice? Reviewing the inclusion of\nenergy justice in energy system optimisation models. Energy Research & Social Science,\n95, 102913. https://doi.org/10.1016/j.erss.2022.102913\nZelt, O., Krüger, C., Blohm, M., Bohm, S., & Far, S. (2019). Long-Term Electricity Scenarios\nfor the MENA Region: Assessing the Preferences of Local Stakeholders Using Multi-Criteria\nAnalyses. Energies, 12(16), 3046. https://doi.org/10.3390/en12163046",
+   "margin_text": ""
+  }
+ ]
+}

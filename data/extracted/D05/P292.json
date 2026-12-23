@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P292",
+ "doi": "10.21105/joss.08199",
+ "title": "LMDiskANN.jl: An Implementation of the Low Memory Disk Approximate Nearest Neighbors Search Algorithm",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.08199.pdf",
+ "pdf_sha256": "0d0aaf6b6d953e0b740eefe16fb3003c65d92c7cef4eb302946f1c05918d8d1b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 215,
+   "doc_offset": 215,
+   "heading_end": 222,
+   "bbox": [
+    166.9,
+    279.5,
+    223.2,
+    293.4
+   ],
+   "section_end": 1616
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1616,
+   "doc_offset": 1616,
+   "heading_end": 1633,
+   "bbox": [
+    166.9,
+    569.3,
+    279.9,
+    583.2
+   ],
+   "section_end": 3097
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 566,
+   "doc_offset": 3097,
+   "heading_end": 3115,
+   "bbox": [
+    166.9,
+    212.6,
+    253.8,
+    224.2
+   ],
+   "section_end": 3897
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1366,
+   "doc_offset": 3897,
+   "heading_end": 3913,
+   "bbox": [
+    166.9,
+    358.0,
+    281.3,
+    371.9
+   ],
+   "section_end": 4216
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1685,
+   "doc_offset": 4216,
+   "heading_end": 4226,
+   "bbox": [
+    166.9,
+    450.1,
+    231.8,
+    464.0
+   ],
+   "section_end": 5982
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2529,
+   "text": "LMDiskANN.jl: An Implementation of the Low\nMemory Disk Approximate Nearest Neighbors Search\nAlgorithm\nAlexander V. Mantzaris 1\n\n1 Department of Statistics and Data Science, University of Central Florida (UCF), USA\n\nSummary\n\nLMDiskANN.jl is a Julia (Bezanson et al., 2017) package that implements the Low Memory\nDisk Approximate Nearest Neighbor search algorithm (LM-DiskANN) (Pan et al., 2023),\nextending DiskANN-based methods (Jayaram Subramanya et al., 2019; Singh et al., 2021)\nfor fast, accurate billion-point nearest neighbor search while significantly reducing in-memory\nusage. By leveraging memory-mapped files, a dynamic graph-based index, and tunable BFS\nexpansions, LMDiskANN.jl enables large-scale similarity search on commodity hardware. This\npackage integrates well with embedding-based workflows common in vector databases and\nmodern machine learning pipelines. It also allows for insertions and deletions after the index\nhas been constructed with operations to keep the index pruned of unnecessary connections in\nthe graph.\nFeatures include:\n• Low-memory adjacency storage on disk using memory maps.\n• Dynamic insert and delete operations on the graph index, adapting to changes in datasets.\n• Configurable to tune performance vs. recall.\n• Optional user-key LevelDB mapping for flexible ID to and from key lookups.\nBy combining these capabilities, LMDiskANN.jl aims to reduce the memory footprint and\noverhead for large-scale nearest neighbor searches. It can be incorporated into any workflow\nthat requires efficient embedding retrieval or similarity search for vectors in high-dimensional\nspaces.\n\nStatement of need\n\nApproximate Nearest Neighbor (ANN) search is a crucial component in domains such as\nrecommendation systems, information retrieval, and representation learning (e.g., embeddings\nfor natural language or computer vision). Traditional approaches can suffer from excessive\nmemory usage and slow scaling when dealing with billions of points (Nene & Nayar, 1997; Wang\net al., 2021). By persisting adjacency structures on disk rather than in memory, LMDiskANN.jl\naddresses some of these bottlenecks, providing:\n1. Reduced Memory Overhead: Only a minimal fraction of data needs to reside in RAM,\nmaking it feasible to handle larger datasets on modest machines.\n2. Dynamic Updates: Graph-based insertions and deletions support real-time or streaming\nscenarios where data is continually changing.\n3. High Recall: Tuning BFS expansions and adjacency degrees can yield high-quality nearest\nneighbor results.",
+   "margin_text": "DOI: 10.21105/joss.08199\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mehmet Hakan Satman\n\nReviewers:\n• @oxinabox\n• @findmyway\n\nSubmitted: 19 March 2025\nPublished: 12 June 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2531,
+   "char_end": 5757,
+   "text": "4. Insertions and Deletions: Ability to insert and delete from a built index.\n5. Scalable Architecture: Built on Julia’s high-performance ecosystem, bridging native disk\noperations and advanced numeric libraries.\nThis approach benefits practitioners who need large-scale nearest neighbor indexing without\nspecialized cluster infrastructures or extremely large memory capacities. The set up is made to\nhave minimal requirements and has a simple installation procedure. Using the package involves\na few number of steps and examples are provided in the documentation.\n\nState of the field\nThere are various open source ANN implementations and variants in other languages that are\nstandalone or reside within different packages. Within the Julia ecosystem there are fewer\noptions for users to choose from. The package SimilaritySearch.jl (Tellez & Ruiz, 2022a,\n2022b), offers the most mature codebase. Other notable options exist such as HNSW.jl and\nNearestNeighborDescent.jl. For applications involving massive datasets that exceed available\nRAM, these options do not leverage disk space. These alternatives do not offer the user the\nsame flexibility to both insert and delete entries from an already constructed index which is\nessential for online framework integrations. This was the main motivation for Singh et al.\n(2021) which describes the need for such utility.\n\nAcknowledgements\nThanks to the Julia community for their continued support of open-source scientific computing.\nWe also acknowledge the authors of LMDiskANN (Pan et al., 2023) and other works it is\nbased on, Jayaram Subramanya et al. (2019) and Singh et al. (2021) for foundational ideas in\ndisk-based graph indexing.\n\nReferences\n\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A fresh approach to\nnumerical computing. SIAM Review, 59(1), 65-98. https://doi.org/10.1137/141000671\nJayaram Subramanya, S., Devvrit, F., Simhadri, H. V., Krishnawamy, R., & Kadekodi, R.\n(2019). Diskann: Fast accurate billion-point nearest neighbor search on a single node.\nAdvances in Neural Information Processing Systems, 32.\nNene, S. A., & Nayar, S. K. (1997). A simple algorithm for nearest neighbor search in\nhigh dimensions. IEEE Transactions on Pattern Analysis and Machine Intelligence, 19(9),\n989-1003. https://doi.org/10.1109/34.615448\nPan, Y., Sun, J., & Yu, H. (2023). Lm-diskann: Low memory footprint in disk-native dynamic\ngraph-based ann indexing. 2023 IEEE International Conference on Big Data (BigData),\n5987-5996. https://doi.org/10.1109/BigData59044.2023.10386517\nSingh, A., Subramanya, S. J., Krishnaswamy, R., & Simhadri, H. V. (2021). Freshdiskann: A\nfast and accurate graph-based ann index for streaming similarity search. arXiv Preprint\narXiv:2105.09613. https://doi.org/10.48550/arXiv.2105.09613\nTellez, E. S., & Ruiz, G. (2022a). Similarity search on neighbor graphs with automatic Pareto\noptimal performance and minimum expected quality setups based on hyperparameter\noptimization. CoRR, abs/2201.07917. https://doi.org/10.48550/arXiv.2201.07917\nTellez, E. S., & Ruiz, G. (2022b). SimilaritySearch.jl: Autotuned nearest neighbor indexes for\nJulia. Journal of Open Source Software, 7(75), 4442. https://doi.org/10.21105/joss.04442",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5759,
+   "char_end": 5982,
+   "text": "Wang, M., Xu, X., Yue, Q., & Wang, Y. (2021). A comprehensive survey and experimental comparison of graph-based approximate nearest neighbor search. arXiv Preprint\narXiv:2101.12631. https://doi.org/10.48550/arXiv.2101.12631",
+   "margin_text": ""
+  }
+ ]
+}

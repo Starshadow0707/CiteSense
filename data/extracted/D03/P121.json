@@ -1,0 +1,172 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P121",
+ "doi": "10.21105/jose.00059",
+ "title": "mLEARn: An Implementation of Multi-layer Perceptron in C++",
+ "pdf_file": "data/pdfs/D03/10.21105.jose.00059.pdf",
+ "pdf_sha256": "2075e745e3703be00affc54bf7a34200730578c2d4b21d5a41f9308b7dd0ac8f",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Abstract",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 134,
+   "doc_offset": 134,
+   "heading_end": 142,
+   "bbox": [
+    166.9,
+    270.2,
+    223.0,
+    284.5
+   ],
+   "section_end": 611
+  },
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 611,
+   "doc_offset": 611,
+   "heading_end": 623,
+   "bbox": [
+    166.9,
+    398.2,
+    247.7,
+    412.5
+   ],
+   "section_end": 1009
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1009,
+   "doc_offset": 1009,
+   "heading_end": 1026,
+   "bbox": [
+    166.9,
+    514.6,
+    293.0,
+    529.0
+   ],
+   "section_end": 1726
+  },
+  {
+   "heading": "Architecture of mLEARn",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1726,
+   "doc_offset": 1726,
+   "heading_end": 1748,
+   "bbox": [
+    166.9,
+    678.9,
+    330.0,
+    693.2
+   ],
+   "section_end": 3303
+  },
+  {
+   "heading": "Use in Teaching and Learning Context",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1297,
+   "doc_offset": 3303,
+   "heading_end": 3339,
+   "bbox": [
+    166.9,
+    654.5,
+    419.5,
+    668.8
+   ],
+   "section_end": 5177
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1693,
+   "doc_offset": 5177,
+   "heading_end": 5193,
+   "bbox": [
+    166.9,
+    534.5,
+    291.7,
+    548.8
+   ],
+   "section_end": 5510
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2026,
+   "doc_offset": 5510,
+   "heading_end": 5520,
+   "bbox": [
+    166.9,
+    638.4,
+    237.6,
+    652.7
+   ],
+   "section_end": 7519
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2004,
+   "text": "mLEARn: An Implementation of Multi-layer Perceptron\nin C++\n\nKalu U. Ogbureke1\n\n1 GRLMC, Rovira i Virgili University, Tarragona Spain\n\nAbstract\n\nThis paper presents mLEARn, an open-source implementation of multi-layer perceptron\nin C++. The techniques and algorithms implemented represent existing approaches in\nmachine learning. mLEARn is written using simple C++ constructs. The aim of mLE\nARn is to provide a simple and extendable machine learning platform for students in\ncourses involving C++ and machine learning. The source code and documentation can\nbe downloaded from https://github.com/kalu-o/mLEARn.\n\nIntroduction\n\nArtificial neural networks (ANNs) comprise a well-studied area of deep learning. This\nis because of their importance in many areas, from autonomous driving through speech\ntechnologies (Graves et al., 2013). The two main categories are usually recurrent (feedback) and feed-forward architectures (Bishop, 1995). Deep learning is currently an active\nresearch area in machine learning.\n\nStatement of Need\n\nCurrently, popular deep learning frameworks are available, such as MXNet (Chen et\nal., 2015), Caffe (Jia et al., 2014) and TensorFlow (Abadi et al., 2016). Students often\nuse these as off-the-shelf machine learning tools and have little or no control over the\nimplementation. One of the reasons for this is because the codes are advanced and\nproduction ready. mLEARn addresses this and it can be used as an off-the-shelf machine\nlearning tool. Furthermore, the coding style makes it easier to apply what was learnt in\nmachine learning/C++ courses and extend the functionalities. This makes it easier to\nunderstand machine learning algorithms from first principles and extend the state-of-the-art.\n\nArchitecture of mLEARn\n\nThe classes implemented in mLEARn are Node, NetNode, Activation, CostFunction, Layer,\nNetwork, DataReader and Optimizer. The Node class is the fundamental data structure\nused; and NetNode is an extension of the Node class used for multi-layer perceptron.",
+   "margin_text": "DOI: 10.21105/jose.00059\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 22 May 2019\nPublished: 14 July 2021\nLicense\nAuthors of papers retain copyright and release the work under\na Creative Commons Attribution\n4.0 International License (CC BY\n4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2006,
+   "char_end": 3482,
+   "text": "The Activation class handles activation functions in the network. Currently, the functions implemented are sigmoid, tanh, rectified linear unit (ReLU), leaky ReLU, identity,\nsoftmax and exponential linear unit (ELU). The CostFunction class is responsible for objective/loss functions. Cost functions implemented are mean squared error (MSE), mean\nabsolute error (MAE) and cross entropy.\n\nFigure 1: The Node class\n\nFigure 2: The CostFunction class\nThe Network class is a classic MLP consisting of sequences of layers, i.e., one or more\nhidden layers and an output layer. The DataReader class is the base class responsible\nfor reading train/test datasets into features and labels. Three different readers are implemented, namely MNISTReader, GenericReader and IrisReader. The Optimizer class\nis the base class responsible for the training algorithms. Three optimizers are currently\nimplemented: mini-batch stochastic gradient descent (Kiefer & Wolfowitz, 1952; Ruder,\n2016), adaptive gradient (Adagrad) (Duchi et al., 2011) and root mean square propagation\n(RMSProp) (Tieleman & Hinton, 2012).\n\nFigure 3: The DataReader class\n\nFigure 4: The Optimizer class\nA number of new enhancements such as automatic differentiation, distributed computing\nand GPU support are planned to be added in the future.\n\nUse in Teaching and Learning Context\n\nThe following describes some use cases in the context of teaching and learning, as example\nassigned student tasks.\n\n1. Read a custom data set",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3484,
+   "char_end": 6073,
+   "text": "This will involve extending the DataReader class in data_reader.cpp to read a custom\ndata set. The learning objective is to enable students to extend the functionalities of a\nbase class.\n\n2. Activation functions\n\nAt the end of this exercise, students are expected to implement common activation functions and their derivatives. A number of activation functions such as Sigmoid, Tanh, etc.\nare already provided. Possible course assignments include: * Removing the implementations of these functions and asking students, for example, to implement the Sigmoid\nfunction and its derivative. * Extending with a novel activation function.\n\n3. Understanding basic learning algorithms (back-propagation)\n\nThe back-propagation algorithm is a basic machine learning algorithm often taught in\nfoundation courses in deep learning. Students should be able to Implement the forward\nand backward pass. These are already implemented in the Layer class.\n\n4. Advanced deep Learning algorithms (RMS-Prop, Adagrad, etc.)\n\nAdaptive learning algorithms are an active research area in deep learning. The Optimizer\nclass provided contains an implementation of RMS-Prop and Adagrad. These implementations could be removed and students asked to implement these learning algorithms.\nFurthermore, others such as Adams, Adadelta, etc., are not implemented yet. Their\nimplementation is a good exercise that will demonstrate grounding in adaptive learning\nalgorithms.\n\n5. Extending the architecture of the network (advanced)\n\nThe current implementation of the architecture needs improvement. One such area is\nrefactoring the ‘Layer’ class into a base class and deriving sigmoid, tanh, relu and convolution layers from this.\n\nAcknowledgements\n\nThe core work in neural networks and convergence was done as part of the DEA thesis\n“Training Multi-layer Perceptron using Genetic Algorithms,” while the author was with\nGRLMC at Rovira i Virgili University, Tarragona. The author would like to acknowledge\nsupport for the speech and language technologies program.\n\nReferences\n\nAbadi, M., Barham, P., Chen, J., Chen, Z., Davis, A., Dean, J., Devin, M., Ghemawat, S.,\nIrving, G., Isard, M., Kudlur, M., Levenberg, J., Monga, R., Moore, S., Murray, D. G.,\nSteiner, B., Tucker, P., Vasudevan, V., Warden, P., … Zheng, X. (2016). TensorFlow:\nA system for large-scale machine learning. 12th USENIX Symposium on Operating\nSystems Design and Implementation (OSDI 16), 265-283. https://www.usenix.org/\nsystem/files/conference/osdi16/osdi16-abadi.pdf\nBishop, C. M. (1995). Neural networks for pattern recognition. Oxford University Press.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6075,
+   "char_end": 7519,
+   "text": "Chen, T., Li, M., Li, Y., Lin, M., Wang, N., Wang, M., Xiao, T., Xu, B., Zhang, C.,\n& Zhang, Z. (2015). MXNet: A flexible and efficient machine learning library for\nheterogeneous distributed systems. CoRR, abs/1512.01274. http://dblp.uni-trier.de/\ndb/journals/corr/corr1512.html#ChenLLLWWXXZZ15\nDuchi, J., Hazan, E., & Singer, Y. (2011). Adaptive subgradient methods for online\nlearning and stochastic optimization. J. Mach. Learn. Res., 12, 2121-2159. http:\n//dl.acm.org/citation.cfm?id=1953048.2021068\nGraves, A., Mohamed, A. R., & Hinton, G. E. (2013). Speech recognition with deep recurrent neural networks. CoRR, abs/1303.5778. http://dblp.uni-trier.de/db/journals/\ncorr/corr1303.html#abs-1303-5778\nJia, Y., Shelhamer, E., Donahue, J., Karayev, S., Long, J., Girshick, R., Guadarrama,\nS., & Darrell, T. (2014). Caffe: Convolutional architecture for fast feature embedding. Proceedings of the 22Nd ACM International Conference on Multimedia, 675-678.\nhttps://doi.org/10.1145/2647868.2654889\nKiefer, J., & Wolfowitz, J. (1952). Stochastic estimation of the maximum of a regression\nfunction. The Annals of Mathematical Statistics, 23, 462-466.\nRuder, S. (2016). An overview of gradient descent optimization algorithms. CoRR,\nabs/1609.04747. http://arxiv.org/abs/1609.04747\nTieleman, T., & Hinton, G. (2012). Lecture 6.5-RmsProp: Divide the gradient by a\nrunning average of its recent magnitude. COURSERA: Neural Networks for Machine\nLearning.",
+   "margin_text": ""
+  }
+ ]
+}

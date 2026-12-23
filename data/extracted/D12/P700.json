@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P700",
+ "doi": "10.21105/joss.01322",
+ "title": "UTDEventData: An R package to access political event data",
+ "pdf_file": "data/pdfs/D12/10.21105.joss.01322.pdf",
+ "pdf_sha256": "8a1b2e679458c7d7c6b0e2b3b9683ac06d3b125d1bf143227baef51e89938a27",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 402,
+   "doc_offset": 402,
+   "heading_end": 414,
+   "bbox": [
+    166.9,
+    305.2,
+    247.7,
+    319.6
+   ],
+   "section_end": 1902
+  },
+  {
+   "heading": "The UTD political event data API server",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1902,
+   "doc_offset": 1902,
+   "heading_end": 1941,
+   "bbox": [
+    166.9,
+    564.5,
+    437.1,
+    578.8
+   ],
+   "section_end": 2481
+  },
+  {
+   "heading": "The UTDEventData R package",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2481,
+   "doc_offset": 2481,
+   "heading_end": 2507,
+   "bbox": [
+    166.9,
+    704.2,
+    362.0,
+    718.9
+   ],
+   "section_end": 4889
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2211,
+   "doc_offset": 4889,
+   "heading_end": 4905,
+   "bbox": [
+    166.9,
+    495.2,
+    291.7,
+    509.6
+   ],
+   "section_end": 5031
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2353,
+   "doc_offset": 5031,
+   "heading_end": 5041,
+   "bbox": [
+    166.9,
+    575.4,
+    237.6,
+    589.7
+   ],
+   "section_end": 6539
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2676,
+   "text": "UTDEventData: An R package to access political event\ndata\n\nHyoungAh Kim1, Vito D’Orazio1, Patrick T. Brandt1, Jared Looper1,\nSayeed Salam2, Latifur Khan2, and Michael Shoemate3\n\n1 School of Economic, Political and Policy Sciences, University of Texas at Dallas 2 Department of\nComputer Science, University of Texas at Dallas 3 School of Natural Sciences and Mathematics,\nUniversity of Texas at Dallas\n\nIntroduction\n\nPolitical event data record interactions among social and political actors. Researchers use\nthese data to understand relations among actors, predict outcomes of interest, and forecast\ntrends (Schrodt, 2012). As automated technologies have become better able to extract\nevents from text, event data projects and repositories have increased in number. For\nexample, the Cline Center at the University of Illinois contains events from 1945 to 2015\ncoded from three different news sources (Althaus, Bajjalieh, Carter, Peyton, & Shalmon,\n2017). The Integrated Crisis Early Warning System (ICEWS) program regularly delivers\nupdates to their repository on Harvard’s Dataverse (Boschee et al., 2015). The Temporally\nExtended, Regular, Reproducible International Event Records (TERRIER) database at\nthe University of Oklahoma contains 73 million political event records from 1979 to 2016\n(Halterman et al., 2017). At the University of Texas at Dallas (UTD), we have built\nan automated political event data system called “Spark-based Political Event Coding\n(SPEC)”, that extracts and processes political event data from over 380 different English\nwritten news media on a daily basis, and has been doing so since October 2017 (Solaimani\net al., 2016). Technologies for accessing event data resources exist (D’Orazio, Deng, &\nShoemate, 2018), but not directly through R. The UTDEventData R library provides\naccess to these event data and is flexible to access new sources as they become available.\n\nThe UTD political event data API server\n\nThe server is hosted in XSEDE’s JetStream cloud and provides access to six datasets:\nthree from the Cline Center, the ICEWS data, TERRIER data, and the real-time data\ncoded by SPEC at UTD. We use a Flask API to handle web requests, data is accessed\nfrom MongoDB, and served in JSON format (Salam, Brandt, Holmes, & Khan, 2018).\nUsers are required to obtain an API key for access http://eventdata.utdallas.edu/signup.\nMore details about this repository, including how to obtain an API key, may be found at\nhttp://eventdata.utdallas.edu/.\n\nThe UTDEventData R package\n\nUTDEventData enables direct access to the UTD event data repository through R. It\nincludes functions to explore, to query, and to download event data from any table in",
+   "margin_text": "DOI: 10.21105/joss.01322\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 13 March 2019\nPublished: 22 April 2019\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2678,
+   "char_end": 5760,
+   "text": "the repository. Exploratory functions include DataTables(), which provides a list of all\navailable datasets, tableVar(), which lists the variables in a particular data table, and\npreviewData(), which downloads a sample of the data for browsing. This centralization of\nevent data resources, and a single interface for access, facilitates workflows for researchers\nworking with these datasets. It also provides a convenient way to handle large datasets\nwhen only a subset is of interest.\nUsers can subset and download the data using one of two functions: pullData() or\nsendQuery(). The pullData() function is simpler, and provides a fixed way to retrieve\ndata using only date and location information. sendQuery() is more flexible, and allows\nusers to build up a query element-by-element. For example, helper functions such as\nreturnDyad() returns the query element to ask for a pair of actors as source and target,\nand returnRegExp() allows for virtually any single query element using MongoDB regular\nexpressions. These single elements are then combined using either their intersection (andL\nist()) or their union (orList()), which forms the query to submit with the sendQuery()\nmethod.\nA user is required to enter his or her API key as an argument for each of the aforementioned\nfunctions. For convenience, we have a reference class called Table that includes a field for\nstoring the user’s API key, and has methods that mirror the above functions pullData(),\ntableVar(), and DataTables(). With Table, users are only required to submit their\nAPI key once.\nThis R library has additional functions to cite the data table (citeData()), gauge the\nsize of a query (getQuerySize()), and to download an entire data table directly to\ndisk (entireData()). More information about the UTDEventData package, along with\nthe package vignette, can be found at the project’s Github page, https://github.com/\nKateHyoung/UTDEventData.\nUTDEventData provides an accessible and user-friendly environment to access political\nevent data. As automated methods develop, and event datasets proliferate in number\nand expand in magnitude, we expect new and larger tables to be added to the repository\nand accessed through our interface.\n\nAcknowledgements\n\nThis R library has been developed upon the work funded by the National Science Foundation under Grant No. SBE-SMA-1539302.\n\nReferences\n\nAlthaus, S., Bajjalieh, J., Carter, J. F., Peyton, B., & Shalmon, D. A. (2017). Cline\nCenter historical Phoenix event data. V.1.0.0. Retrieved from http://www.clinecenter.\nillinois.edu/data/event/phoenix/\nBoschee, E., Lautenschlager, J., O’Brien, S., Shellman, S., Starz, J., & Ward, M. (2015).\nICEWS coded event data. doi:10.7910/DVN/28075\nD’Orazio, V., Deng, M., & Shoemate, M. (2018). TwoRavens for event data. In 2018\nIEEE International Conference on Information Reuse and Integration (IRI) (pp. 394-\n401). IEEE. doi:10.1109/iri.2018.00065\nHalterman, A., Irvine, J., Landis, M., Jalla, P., Liang, Y., Grant, C., & Solaimani, M.\n(2017). Adaptive scalable pipelines for political event data generation. In 2017 IEEE",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5762,
+   "char_end": 6539,
+   "text": "International Conference on Big Data (pp. 2879-2883). IEEE. doi:10.1109/bigdata.2017.\n8258256\nSalam, S., Brandt, P. T., Holmes, J., & Khan, L. (2018). Distributed framework for\npolitical event coding in real-time. In 2nd European Conference on Electrical Engineering\nand Computer Science (EECS), Bern, Switzerland. EECS. Retrieved from http://www.\neecs-conf.org/\nSchrodt, P. A. (2012). Precedents, progress, and prospects in political event data. International Interactions, 38(4), 546-569. doi:10.1080/03050629.2012.697430\nSolaimani, M., Salam, S., Mustafa, A. M., Khan, L., Brandt, P. T., & Thuraisingham, B.\n(2016). Near real-time atrocity event coding. In 2016 IEEE Conference on Intelligence\nand Security Informatics (ISI) (pp. 139-144). IEEE. doi:10.1109/isi.2016.7745457",
+   "margin_text": ""
+  }
+ ]
+}

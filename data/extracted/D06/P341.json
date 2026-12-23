@@ -1,0 +1,231 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P341",
+ "doi": "10.21105/joss.05693",
+ "title": "Zoomerjoin: Superlatively-Fast Fuzzy Joins",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.05693.pdf",
+ "pdf_sha256": "47c2126736863cddc2da65676e5b4ea0857b3804156e263543fc525f5b19d9bf",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 109,
+   "doc_offset": 109,
+   "heading_end": 116,
+   "bbox": [
+    166.9,
+    235.7,
+    223.2,
+    249.6
+   ],
+   "section_end": 1289
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1289,
+   "doc_offset": 1289,
+   "heading_end": 1306,
+   "bbox": [
+    166.9,
+    453.3,
+    283.6,
+    467.2
+   ],
+   "section_end": 3362
+  },
+  {
+   "heading": "Implementation Details:",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 72,
+   "doc_offset": 3362,
+   "heading_end": 3385,
+   "bbox": [
+    166.9,
+    128.9,
+    287.9,
+    140.5
+   ],
+   "section_end": 5001
+  },
+  {
+   "heading": "Benchmarks",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1711,
+   "doc_offset": 5001,
+   "heading_end": 5011,
+   "bbox": [
+    166.9,
+    477.5,
+    227.7,
+    489.1
+   ],
+   "section_end": 7217
+  },
+  {
+   "heading": "Example Usage:",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 974,
+   "doc_offset": 7217,
+   "heading_end": 7231,
+   "bbox": [
+    166.9,
+    538.8,
+    248.0,
+    550.4
+   ],
+   "section_end": 8236
+  },
+  {
+   "heading": "State of the Field:",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 170,
+   "doc_offset": 8236,
+   "heading_end": 8255,
+   "bbox": [
+    166.9,
+    140.9,
+    260.4,
+    152.5
+   ],
+   "section_end": 9125
+  },
+  {
+   "heading": "Other Functionalities",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 1059,
+   "doc_offset": 9125,
+   "heading_end": 9146,
+   "bbox": [
+    166.9,
+    312.7,
+    272.6,
+    324.3
+   ],
+   "section_end": 10324
+  },
+  {
+   "heading": "Limitations and Future Work",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 2258,
+   "doc_offset": 10324,
+   "heading_end": 10351,
+   "bbox": [
+    166.9,
+    520.4,
+    313.4,
+    532.0
+   ],
+   "section_end": 10877
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 2811,
+   "doc_offset": 10877,
+   "heading_end": 10893,
+   "bbox": [
+    166.9,
+    626.5,
+    262.2,
+    638.1
+   ],
+   "section_end": 11060
+  },
+  {
+   "heading": "References :",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 2994,
+   "doc_offset": 11060,
+   "heading_end": 11072,
+   "bbox": [
+    166.9,
+    688.2,
+    241.2,
+    702.1
+   ],
+   "section_end": 13568
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3288,
+   "text": "Zoomerjoin: Superlatively-Fast Fuzzy Joins\nBeniamino Green 1¶\n1 Yale University, USA ¶ Corresponding author\n\nSummary\nResearchers often have to link large datasets without access to a unique identifying key, or on\nthe basis of a field that contains misspellings, small errors, or is otherwise inconsistent. In these\ncases, “fuzzy” matching techniques are employed, which are resilient to minor corruptions in\nthe fields meant to identify observations between datasets. Most popular methods involve\ncomparing all possible pairs of matches between each dataset, incurring a computational cost\n𝒪(𝑚𝑛).\nproportional to the product of the rows in each dataset\nAs such, these methods do\nnot scale to large datasets.\nZoomerjoin is an R package that empowers users to fuzzily-join massive datasets with millions\nof rows in seconds or minutes. Backed by two performant, mutlithreaded Locality-Sensitive\nHash algorithms (Broder, 1997; Datar et al., 2004), zoomerjoin saves time by not comparing\ndistant pairs of observations and typically runs in linear (𝒪(𝑚 + 𝑛)) time. The algorithmic\ndetails are technical but the results are transformational; for the distance-metrics it supports,\nzoomerjoin takes seconds or minutes to join datasets that would have taken other matching\npackages hours or years.\n\nStatement of Need\nFuzzy matching is typically taken to mean identifying all pairs of observations between two\ndatasets that have distance less than a specified threshold. Existing fuzzy-joining methods\nin R do not scale to large datasets as they exhaustively compare all possible pairs of units\nand recording all matching pairs, incurring a quadratic 𝒪(𝑚𝑛) time cost. Perhaps worse, the\nmost widely-used software packages typically also have a space complexity of 𝑂(𝑚𝑛), meaning\nthat a patient user cannot simply wait for the join to complete, as the memory of even large\nmachines will be quickly exhausted (Robinson, 2020 ).\nZoomerjoin solves this problem by implementing two Locality-Sensitive Hashing algorithms\n(Broder, 1997; Datar et al., 2004) which sort observations into buckets using a bespoke hash\nfunction which assigns similar entries the same key with high probability, while dissimilar items\nare unlikely to be assigned the same key. After this initial sorting step, the algorithm checks\npairs of records in the same bucket to see if they are close enough to be considered a match.\nRecords in different buckets are never compared, so the algorithm takes 𝑂(max 𝑖𝑗 𝑚 𝑖 𝑛 𝑗 ) time\nto run (time proportional to the size of the largest bucket). In the ordinary case that each\nobservation matches to few points in another dataset, the running time is dominated by the\nhashing step, and the program finishes in linear time using linear memory.\nWith this remarkable increase in speed comes two costs: Locality-Sensitive hashing is a\nprobabilistic algorithm, so there is some probability that some true matches may be discarded\nby chance. This said, the chance that any matches are discarded by chance can be made\narbitrarily low by changing parameters of the hash. Additionally, the LSH algorithms are more\ncomplex to implement than exhaustive searches; zoomerjoin only provides hashing schemes for\ntwo common distances, the Jaccard distance (for strings and other data that can be represented",
+   "margin_text": "DOI: 10.21105/joss.05693\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Samuel Forbes\nReviewers:\n• @cjbarrie\n• @wincowgerDEV\n\nSubmitted: 06 June 2023\nPublished: 26 September 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3290,
+   "char_end": 6241,
+   "text": "as a set) and the Euclidean distance (for vectors or points in space).\n\nImplementation Details:\nZoomerjoin allows users to fuzzily-join on the basis of two distance measures, the Euclidean\ndistance and the Jaccard distance. The Jaccard similarity is defined over two sets, 𝒜 and ℬ,\nas the cardinality of their intersection over the cardinality of their union. It can take values in\nthe inverval [0,1].\n\n|𝒜 ∩ ℬ|\n𝑠𝑖𝑚(𝒜, ℬ) =\n|𝒜 ∪ ℬ|\n\nTwo strings can be compared by transforming them into sets of characters or sets of consecutive\n“shingles” of characters, then comparing them using the Jaccard distance.\nThe Euclidean distance, defined over two vectors, 𝑎,⃗ and 𝑏⃗ is defined as the square root of the\nsum of squares of their componentwise distances, and can take values in the interval [0, ∞):\n\n𝑑𝑖𝑠𝑡(𝑎,⃗ 𝑏⃗) = ||𝑎⃗ − 𝑏⃗|| 2\n\nIntegration between R and rust is managed by the extendr and rextendr Rust and R packages\n(Wilke et al., 2023). Instrumental to the package’s fast performance is the relentlessly-optimized\ndashmap Rust crate (Wejdenstal, 2023), which provides a fast hash map that can be populated\nby many threads working in parallel. Dashmap’s concurrent hash maps are used to quickly\nstore the hashes associated with each observation and allow multiple threads to compute\nhashes and write to the hash map at the same time. Parallel computation of the hashes is\nscheduled using the parallel iterators provided by the rayon crate (Matsakis & Stone, 2023).\nThe Locality-Sensitive Hash implementation for the Jaccard distance is modeled after the\ntextbook description by Leskovec et al. (2014), including the technique of storing the hashes\nof the tokens rather than the tokens themselves to save memory.\n\nBenchmarks\nI show how the runtime and memory consumption of the programs scale with the number of\nobservations in the datasets being joined. I choose to include the fuzzyjoin package as a\npoint of comparison as its superlative tidy syntax and fast underlying implementation backed\nby the multithreaded stringdist package (Loo, 2014) make it the de-facto standard for\nfuzzy-matching in R.\nI compare both packages’ time and memory usage joining two datasets using the Jaccard\ndistance for strings and the Euclidean distance for points.\nFor the Jaccard distance benchmarks, I use both R packages to join rows of donor names from\nthe Database on Ideology, Money in Politics, and Elections (DIME) (Bonica, 2016), a database\nof donors to interest groups, a dataset used to benchmark other matching / joining algorithms\n(Kaufman & Klevs, 2021).\nFor the Euclidean distance, I use the programs to link datasets of points drawn from a\nmultivariate gaussian with 50 dimensions to a copy of this dataset with dataset with each\nobservation shifted by adding a small 𝜀 along each axis. The exact code to generate this\ndataset can be seen below:\n\n# R Code to create synthetic dataset for Euclidean Joining\nn <- 10^5\np <- 50\nX <- matrix(rnorm(n * p), n, p)",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6243,
+   "char_end": 8064,
+   "text": "# First dataframe to join\nX_1 <- as.data.frame(X)\n# Second dataframe to join\nX_2 <- as.data.frame(X + .000000001)\n\nFor both types of joins, I adjust the hyperparameters until the false-negative rate is less than\n.1%, meaning that fewer than .1% of all matches are discarded by random chance. More\ndetails, including the complete benchmarking code can be seen in the package’s benchmarking\nvignette.\n\nFigure 1: Memory Use and Runtime Comparison of Fuzzy-Joining Methods in R\n\nZoomerjoin achieves almost linear scaling in both runtime and memory, while fuzzyjoin scales\nquadratically in both quantities. Even for datasets with 2500 rows, zoomerjoin finishes in\nunder a second. By contrast, the Jaccard-distance joins implemented in fuzzyjoin take over\nthree minutes to join. For the largest Euclidean datasets, fuzzyjoin almost exhausts the 8GB\nmemory capacity of the laptop used for benchmarking, while zoomerjoin’s memory rises above\nabove 8 MB - a thousand-fold decrease.\n\nExample Usage:\nZoomerjoin is designed to be easy to use for R users familiar with the popular dplyr grammar\nof data manipulation (Wickham et al., 2023). To give an example, I show how to use the\neuclidean_inner_join function (the fuzzy analogue of dplyr’s inner_join) to join the two\ndatasets from the benchmarking example:\neuclidean_inner_join(\nX_1, X_2,\nthreshold = .1,\nn_bands = 90,\nband_width = 2,\nr = .1\n)\n\nThe first two arguments are exactly the same as those in the corresponding dplyr function,\nand should be familiar to most R users. The remaining arguments, threshold, n_bands,\nband_width, and r are specific to zoomerjoin, and determine how close units must be\nto be considered a match, as well as the performance / recall of the LSH scheme. As\nwith dplyr, the package also allows users to perform other types of logical joins using the",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8066,
+   "char_end": 11215,
+   "text": "euclidean_(outer|left|right|full)_join family of functions functions. A corresponding\nfamily of functions also exists for the fuzzy joins based on the Jaccard distance.\n\nState of the Field:\nTo the best of my knowledge, no other packages exist for fuzzy-joining in sub-quadratic time\nin R. Two similar packages are the aforementioned fuzzyjoin, which provides fast, tidy joins\nfor small to medium datasets, and the textreuse package (Mullen, 2020) which implements\nLocality-Sensitive Hashing, but does not offer a joining functionality, and is implimented mostly\nin R.\nZoomerjoin draws from both packages, and aims to synthesize and extend aspects of both to\ncreate a powerful joining toolset. The package combines the functionality of the tidy, dplyr-style\nfuzzyjoins provided by fuzzyjoin with the performance offered by a Rust implimentation\nthe same Locality-Sensitive Hashing algorithm used in textreuse. The core of the package is\nwritten in performant Rust code, which makes the package suitable for datasets with hundreds\nof millions of observations.\n\nOther Functionalities\nThe flagship feature of zoomerjoin is its fast, dplyr-style joins, but it also implements two other\nalgorithms improved by locality-sensitive hashing: a fuzzy-string grouping function which is\nbacked by locality-sensitive hashing, and an implementation of the probabilistic record-linkage\nalgorithm based on the Fellegi-Sunter model (Fellegi & Sunter, 1969) developed by Enamorado\net al. (2018).\nThe fuzzy-string-grouping algorithm provides a principled way to correct misspellings in\nadministrative datasets by combining similar pairs of strings into groups with a standardized\nname. The probabilistic record-linkage algorithm described by Enamorado et al. (2018) provides\na way to link entities between two datasets but involves comparing all possible pairs between\neach datasets. A simple pre-processing step with the Locality-Sensitive Hashing methods of\nzoomerjoin can drastically decrease the runtime by considering as potential matches units that\nhave similar values of the blocking fields. This allows the algorithm to scale almost linearly\nwith the size of the input datasets, at the cost of discarding a small amount of true matches\nexcluded by the blocking scheme.\n\nLimitations and Future Work\nZoomerjoin currently provides locality-sensitive hashing implementations for two distances:\nthe Jaccard and the Euclidean distance. While these distance metrics are suitable for many if\nnot most applications, researchers may wish to use other metrics, or bespoke combinations of\ndistance metrics. Further work could extend the functionality of the package to also support\nLSH-backed joins based on other notions of distance such as the edit distance (Marçais et al.,\n2019) for strings, or the Manhattan distance for points.\n\nAcknowledgements\nI thank Jack Green, Cleo Falvey, John Cho, Matthew Dahl, and Amelia Malpas for their\nfeedback and suggestions in designing the package and revising this manuscript.\n\nReferences :\n\nBonica, A. (2016). Database on ideology, money in politics, and elections: Public version 2.0\n[computer file]. https://data.stanford.edu/dime",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11217,
+   "char_end": 13568,
+   "text": "Broder, A. Z. (1997). On the resemblance and containment of documents. Proceedings.\nCompression and Complexity of SEQUENCES 1997 (Cat. No.97TB100171). https:\n//doi.org/10.1109/sequen.1997.666900\nDatar, M., Immorlica, N., Indyk, P., & Mirrokni, V. S. (2004, June). Locality-sensitive hashing\nscheme based on p-stable distributions. Proceedings of the Twentieth Annual Symposium\non Computational Geometry. https://doi.org/10.1145/997817.997857\nEnamorado, T., Fifield, B., & Imai, K. (2018). Using a probabilistic model to assist merging\nof large-scale administrative records. SSRN Electronic Journal. https://doi.org/10.2139/\nssrn.3214172\nFellegi, I. P., & Sunter, A. B. (1969). A theory for record linkage. Journal of the American\nStatistical Association, 64(328), 1183-1210. https://doi.org/10.1080/01621459.1969.\n10501049\nKaufman, A. R., & Klevs, A. (2021). Adaptive fuzzy string matching: How to merge\ndatasets with only one (messy) identifying field. Political Analysis, 30(4), 590-596.\nhttps://doi.org/10.1017/pan.2021.38\nLeskovec, J., Rajaraman, A., & Ullman, J. D. (2014). Mining of massive datasets (2nd ed.).\nCambridge University Press. https://doi.org/10.1017/CBO9781139924801\nLoo, M. P. J. van der. (2014). The stringdist Package for Approximate String Matching. The\nR Journal, 6(1), 111-122. https://doi.org/10.32614/RJ-2014-011\nMarçais, G., DeBlasio, D., Pandey, P., & Kingsford, C. (2019). Locality-sensitive hashing for the\nedit distance. Bioinformatics, 35(14), i127-i135. https://doi.org/10.1093/bioinformatics/\nbtz354\nMatsakis, N., & Stone, J. (2023). Rayon: Simple work-stealing parallelism for rust. https:\n//github.com/rayon-rs/rayon\nMullen, L. (2020). Textreuse: Detect text reuse and document similarity. https://CRAN.\nR-project.org/package=textreuse\nRobinson, D. (2020). Fuzzyjoin: Join tables together on inexact matching. https://CRAN.\nR-project.org/package=fuzzyjoin\nWejdenstal, J. (2023). Dashmap: Blazing fast concurrent HashMap for rust. https://github.\ncom/xacrimon/dashmap\nWickham, H., François, R., Henry, L., Müller, K., & Vaughan, D. (2023). Dplyr: A grammar\nof data manipulation. https://CRAN.R-project.org/package=dplyr\nWilke, C. O., Thomason, A., Reimert, M. M., Kosenkov, I., Yutani, H., & Barrett, M. (2023).\nRextendr: Call rust code from r using the ’extendr’ crate. https://CRAN.R-project.org/\npackage=rextendr",
+   "margin_text": ""
+  }
+ ]
+}

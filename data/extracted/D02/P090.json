@@ -1,0 +1,151 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P090",
+ "doi": "10.21105/joss.02995",
+ "title": "covid19.analytics: An R Package to Obtain, Analyze and Visualize Data from the 2019 Coronavirus Disease Pandemic",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.02995.pdf",
+ "pdf_sha256": "44087094d25f0df205a07bc5ba1fc147ed49653e508cf5d9a2c37e7b3a3c47d5",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 230,
+   "doc_offset": 230,
+   "heading_end": 237,
+   "bbox": [
+    166.9,
+    280.7,
+    228.2,
+    295.1
+   ],
+   "section_end": 2488
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2488,
+   "heading_end": 2505,
+   "bbox": [
+    166.9,
+    100.2,
+    289.7,
+    114.5
+   ],
+   "section_end": 4562
+  },
+  {
+   "heading": "Functionalities and Main Features",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2074,
+   "doc_offset": 4562,
+   "heading_end": 4595,
+   "bbox": [
+    166.9,
+    461.4,
+    389.9,
+    475.8
+   ],
+   "section_end": 8080
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 972,
+   "doc_offset": 8080,
+   "heading_end": 8095,
+   "bbox": [
+    166.9,
+    286.0,
+    284.4,
+    300.3
+   ],
+   "section_end": 8358
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1250,
+   "doc_offset": 8358,
+   "heading_end": 8368,
+   "bbox": [
+    166.9,
+    378.2,
+    237.6,
+    392.6
+   ],
+   "section_end": 11258
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2486,
+   "text": "covid19.analytics: An R Package to Obtain, Analyze and\nVisualize Data from the 2019 Coronavirus Disease\nPandemic\n\nMarcelo Ponce∗1 and Amit Sandhel2\n\n1 SciNet HPC Consortium, University of Toronto, Canada 2 Independent Researcher\n\nSummary\n\nWith the emergence of a new pandemic worldwide, novel strategies attempting to understand\nits evolution and dynamics, empowered by computational techniques such as data analysis and\ncomputational modelling, have also emerged. Several initiatives under the umbrella of open\nscience are contributing to tackle this unprecedented situation. In particular, the R Language\n(Ihaka & Gentleman, 1996; R Core Team, 2016) could be an excellent tool and ecosystem\nfor approaches focusing on open science and reproducible research. Hence it is not surprising\nthat with the onset of the pandemic, a large number of R packages and resources were made\navailable for researchers working in the pandemic.\nIn this paper, we present the covid19.analytics R package, which allows users to access\nand analyze worldwide data from publicly available resources.\nThe covid19.analytics R package allows users to obtain live1 worldwide data of reported\ncases from the novel Coronavirus Disease (COVID-19), as well as related datasets, such as\ngenomics data, testing and vaccinations records, and historical pandemics records. It does\nthis by accessing and retrieving data publicly available and published by several sources, such\nas:\n\n• The “COVID-19 Data Repository by the Center for Systems Science and Engineering\n(CSSE) at Johns Hopkins University” (COVID-19 Data Repository by the Center for\nSystems Science and Engineering (CSSE) at Johns Hopkins University, 2020) for the\nworldwide and US data\n• Health Canada (Health Canada - COVID-19 cases in Canada, 2020), for Canada specific\ndata\n• The city of Toronto for Toronto data (COVID-19: Status of Cases in Toronto, 2020)\n• Open Data Toronto for Toronto data (Open Data Toronto - COVID-19 cases in the\nCity of Toronto, 2020)\n• Our World In Data for testing and vaccination data (Our World In Data, 2020)\n• NCBI servers for genomics datasets (NCBI Resource Coordinators, 2017)\n• Visual Capitalist infographics for historical pandemic records (Visual Capitalist, 2020)\n\nThe package also provides basic analysis and visualization tools and functions to investigate\nthese datasets and other structured in a similar fashion.\n\n∗corresponding author\n1The data usually is accessible from the repositories with a 24 hours delay.",
+   "margin_text": "DOI: 10.21105/joss.02995\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Frederick Boehm\nReviewers:\n• @LogIN-\n• @JDRomano2\n\nSubmitted: 25 January 2021\nPublished: 05 April 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2488,
+   "char_end": 5699,
+   "text": "Statement of need\n\nOne important element to consider in the case of an ongoing and unfolding pandemic is the\nrapid data accessibility and its prompt availability. One of the main goals of the covid19.\nanalytics package is to make the latest data related to the COVID19 pandemic promptly\navailable to researchers and the scientific community.\nAs of today, there are a few dozen other packages also in the CRAN repository that allow\nusers to gain access to different datasets about the COVID-19 pandemic. Some packages\njust provide access to data from specific geographical locations or the approach to the data\nstructure in which the data is presented is different from the one presented here. Nevertheless,\nhaving a variety of packages that users can try and probably combine is an important and\ncrucial element in data analysis. Moreover, it has been reported that there are cases of data\nmisuse/misinterpretation due to different issues, such as erroneous metadata or data formats\n(Ledford & Van Noorden, 2020), in some cases resulting in articles being retracted (Schriml et\nal., 2020). Therefore providing additional functionalities to check the integrity and consistency\nof the data, as our covid19.analytics package does, is paramount. This is especially true\nin a situation where the unfolding of events and data availability is flowing so fast that it\nsometimes is even hard to keep track of all the changes.\nAs of today and to the best of our knowledge, there isn’t any other R package that provides\ndirect access to genomics data of the COVID-19 virus. The covid19.analytics package is\nindeed capable of retrieving genomics data, and it does this by incorporating a novel, more\nreliable and robust way of accessing and designing different pathways to the data sources.\nMoreover, the covid19.analytics package offers a modular and versatile approach to the\ndata by allowing users to input their own data for which most of the functions in the package\ncan be applied when the data is structured using a time series format as described in the\npackage documentation.\n\nFunctionalities and Main Features\n\nThe covid19.analytics package is an open source tool; its main goal is to offer users\nprompt and quick access to different data sources related to the unfolding pandemic. Its main\nimplementation and API is the R package (Ponce, 2020) which is available on CRAN (Hornik,\n2012).\nIn addition to this, the package has a few more add-ons:\n\n• A central GitHub repository, https://github.com/mponce0/covid19.analytics, where the\nlatest development version and source code of the package are available. Users can\nalso submit tickets for bugs, suggestions, or comments using the “issues” tab in this\nrepository.\n\n• A rendered version with live examples and documentation also hosted at GitHub pages,\nhttps://mponce0.github.io/covid19.analytics/\n\n• A dashboard for interactive usage of the package with extended capabilities for users\nwithout any coding expertise, https://covid19analytics.scinet.utoronto.ca\n\n• A backup data repository hosted at GitHub, https://github.com/mponce0/\ncovid19analytics.datasets, where replicas of the live datasets are stored for redundancy\nand robust accessibility (see Figure 1).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5701,
+   "char_end": 7106,
+   "text": "SARS-CoV-2 Genomic Data\n\nGenBank\n\nsrc=“livedata”\n“internal” scripts\nNCBI\nsrc=“repo”\nBackup repo\ncovid19.analytics\nhttps://github.com/mponce0/covid19analytics.datasets\n\nsrc=“local”\nJHU/CCSEGIS\n\nLocal data\nCity of Toronto\ngoogle-drive\nCoViD19 Cases Data\nHealth Canada\n\n“internal” rsync/git - when a new release is push to CRAN\nPandemics Data\n\nVisual\nOWID\nCapitalist\nVaccination Data\n\nFigure 1: Schematic of the data acquisition flows between the covid19.analytics package and\nthe different sources of data. Dark and solid/dashed lines represent API functions provided by the\npackage accessible to the users. Dotted lines are “internal” mechanisms employed by the package to\nsynchronize and update replicas of the data.\n\nThe package also incorporates a dashboard to facilitate access to its functionalities to less\nexperienced users (see Figure 2). This can be accessed interactively in a local session or\nthrough the public deployed dashboard at the URL described above.\n\nFigure 2: Screenshot of a covid19.analytics dashboard implementation - the dashboard can be\nused through a web-interface or deployed locally on the users’ machine.\n\nAnother unique feature of this package is the ability to incorporate models to estimate the\ndisease spread by using the actual data. The covid19.analytics package allows users to\nmodel the dispersion of the disease by implementing a simple Susceptible-Infected-Recovered",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7108,
+   "char_end": 9969,
+   "text": "(SIR) model (Kermack & McKendrick, 1927; Smith et al., 2004). The package can also\ngenerate multiple SIR models by varying some of the parameters used to select the actual\ndata to be used in the model and some additional visualizations tools.\nThere are several plotting and visualization functions within the covid19.analytics package, generating both static and interactive visualizations.\nFurther details, documentation, examples, and tutorials of the covid19.analytics package\ncan be found on the package repository and (Ponce & Sandhel, 2020).\nUsers can submit bug reports and improvements requests or seek for support using the “issues\ntracker” tab in the GitHub repository. Contributions from users and the community are\nwelcome and can be made using “pull requests” in the repository as well. We will continue\nworking on adding and developing new features to the package; a glimpse and brief description\nabout these can be found on the repository’s Projects area.\n\nAcknowledgments\n\nMP wants to thank all his colleagues at SciNet, especially Daniel Gruner for his continuous and\nunconditional support, and Marco Saldarriaga who helped us setting up the VM for installing\nthe shiny server hosting the covid19.analytics dashboard web interface.\n\nReferences\n\nCOVID-19 Data Repository by the Center for Systems Science and Engineering (CSSE) at\nJohns Hopkins University. (2020). https://github.com/CSSEGISandData/COVID-19\nCOVID-19: Status of Cases in Toronto. (2020). https://www.toronto.ca/home/covid-19/\ncovid-19-latest-city-of-toronto-news/covid-19-status-of-cases-in-toronto/\nHealth Canada - COVID-19 cases in Canada. (2020). https://health-infobase.canada.ca/\nsrc/data/covidLive\nHornik, K. (2012). The Comprehensive R Archive Network. WIREs Computational Statistics,\n4(4), 394-398. https://doi.org/10.1002/wics.1212\nIhaka, R., & Gentleman, R. (1996). R: A Language for Data Analysis and Graphics. Journal of Computational and Graphical Statistics, 5(3), 299-314. https://doi.org/10.1080/\n10618600.1996.10474713\nKermack, W. O., & McKendrick, A. G. (1927). A contribution to the mathematical theory of\nepidemics. Proceedings of the Royal Society of London. Series A, Containing Papers of a\nMathematical and Physical Character, 115(772), 700-721.\nLedford, H., & Van Noorden, R. (2020). High-profile coronavirus retractions raise concerns about data oversight. Nature, 582(7811), 160-160. https://doi.org/10.1038/\nd41586-020-01695-w\nNCBI Resource Coordinators. (2017). Database resources of the National Center for Biotechnology Information. Nucleic Acids Research, 46(D1), D8-D13. https://doi.org/10.1093/\nnar/gkx1095\nOpen Data Toronto - COVID-19 cases in the City of Toronto. (2020). https://open.toronto.\nca/dataset/covid-19-cases-in-toronto/\nOur World In Data. (2020). Our World In Data - COVID-19 Data Repository. https:\n//github.com/owid/covid-19-data/",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9971,
+   "char_end": 11258,
+   "text": "Ponce, M. (2020). covid19.analytics: Load and Analyze Live Data from the CoViD-19 Pandemic. https://CRAN.R-project.org/package=covid19.analytics\nPonce, M., & Sandhel, A. (2020). covid19.analytics: An R Package to Obtain, Analyze and\nVisualize Data from the Coronavirus Disease Pandemic. http://arxiv.org/abs/2009.01091\nR Core Team. (2016). R: A Language and Environment for Statistical Computing. R Foundation for Statistical Computing. https://www.R-project.org/\nSchriml, L. M., Chuvochina, M., Davies, N., Eloe-Fadrosh, E. A., Finn, R. D., Hugenholtz,\nP., Hunter, C. I., Hurwitz, B. L., Kyrpides, N. C., Meyer, F., Mizrachi, I. K., Sansone,\nS.-A., Sutton, G., Tighe, S., & Walls, R. (2020). COVID-19 pandemic reveals the peril\nof ignoring metadata standards. Scientific Data, 7(1), 188. https://doi.org/10.1038/\ns41597-020-0524-5\nSmith, D., Moore, L., & others. (2004). The SIR model for spread of disease: the differential\nequation model. Loci.(originally Convergence.). https://www.maa.org/press/periodicals/\nloci/joma/the-sir-model-for-spread-of-disease-the-differential-equation-model\nVisual Capitalist. (2020). Visualizing the History of Pandemics & The Race to Save\nLives: Comparing Vaccine Development Timelines. https://www.visualcapitalist.com/\nhistory-of-pandemics-deadliest/",
+   "margin_text": ""
+  }
+ ]
+}

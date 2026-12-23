@@ -1,0 +1,81 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P493",
+ "doi": "10.21105/joss.00473",
+ "title": "Xbim.Essentials: a library for interoperable building information applications",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.00473.pdf",
+ "pdf_sha256": "66eb9941ff160531e7187db6ef59326d44d799464dab6418fb4b734e971a4202",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 157,
+   "doc_offset": 157,
+   "heading_end": 164,
+   "bbox": [
+    166.9,
+    248.3,
+    228.2,
+    262.6
+   ],
+   "section_end": 3039
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 534,
+   "doc_offset": 3039,
+   "heading_end": 3049,
+   "bbox": [
+    166.9,
+    381.9,
+    237.5,
+    396.2
+   ],
+   "section_end": 6221
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2503,
+   "text": "Xbim.Essentials: a library for interoperable building\ninformation applications\nSteve Lockley1, Claudio Benghi1, and Martin Černý1\n\n1 Northumbria University\n\nSummary\n\nThe Xbim.Essentials library offers data extraction, data transformation and data validation functions for Building Information Models (BIM); its robust and optimised implementation allows efficient operations on gigabyte-range files for researchers and practitioners\ninterested in the built environment.\nThe library implements the complete object model of BuildingSMART’s IFC schemas\n(2017) along with APIs for their management under the terms of the CDDL (Sun Microsystems 2005), which makes it also suitable for commercial research and development\nprojects.\nRelevant fields of research span from social sciences to construction engineering and applied mathematics on account of the breadth of domains covered in the over 800 classes\nof the schema across building lifecycles.\nThe project implements public APIs for:\n• Federating, merging and splitting models and entities within models (non-trivial\nbecause of cyclic and bi-directional relationships defined in the schemas).\n• Verification of data quality through EXPRESS WHERE clauses and metadata constraints.\n• programmatic management of IFC properties and relations through Schema Metadata.\n• Single point management of any IFC file, including XML, STEP21 and IFCZIP\nformats.\nArchitectural features of the solution include:\n• Full access to the models through C# interfaces, allowing schema-agnostic data\nlogic on any supported version.\n• Disk-based and in-memory options to suit diverse workflow infrastructures.\n• Log management for notification events where exceptions are not appropriate.\nAdditionally, the Xbim.IO.TableStore namespace supports similar APIs, when conceptually suitable, on BuildingSMART’s COBie object model (buildingSMART 2013), extending the domain of relevance to construction operations and facility management.\nWhere appropriate, classes in the codebase are generated programmatically from the formal EXPRESS specification files (ISO 2013) ensuring full compliance with the standards.\nSchemas currently implemented are: ‘IFC2x3 Technical Corrigendum 1’ (Model Support\nGroup 2007), ‘IFC4 Addendum 1’ (Model Support Group 2015) and ‘COBie MVD’ (buildingSMART 2013).\nThe library has been developed over many years and has supported several research\nprojects such as iCAT (2010), 4BIM (2012), Digital tool for Bim (2014), Decc-MR (2015a)\nand Tier2Tier (2015b).",
+   "margin_text": "DOI: 10.21105/joss.00473\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 05 September 2017\nPublished: 07 December 2017\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2505,
+   "char_end": 4692,
+   "text": "Figure 1: Internal DLL dependencies graph.\n\nXbim.Essentials also enabled the work of several scholars who, in absence of clear guidelines, have informally referenced its usage, such as Thomson and Boehm (2015), Porter\n(2014), Braun et al. (2017), Černỳ (2014), Weise et al. (2017) and Roupé et al. (2014).\nThe source code is written in C# and its repository is hosted on Github (xBimTeam\n2017b), online documentation is available (xBimTeam 2017a) and compiled binaries can\nbe installed via Nuget.org searching for “Xbim.Essentials”.\n\nReferences\n\nBraun, A., A. Borrmann, S. Tuttas, and U. Stilla. 2017. “Classification of Detection\nStates in Construction Progress Monitoring.” In eWork and eBusiness in Architecture,\nEngineering and Construction: ECPPM 2016, 473. Limassol, Cyprus: CRC Press.\nbuildingSMART. 2013. “COBie - Model View Definition.” October 30. http://docs.\nbuildingsmartalliance.org/MVD_COBIE/.\n---. 2017. “Summary of IFC Releases.” Technical Documentation. buildingSMART-\nTech.org. http://www.buildingsmart-tech.org/specifications/ifc-releases/summary.\nČernỳ, Martin. 2014. “GIS Analỳzy V Prostředí Informačních Modelŭ Staveb.” Brno\nUniversity of Technology, Faculty of Civil Engineering, Institute of Geodesy. https://\ndspace.vutbr.cz/bitstream/handle/11012/36237/22440.pdf?sequence=2.\nInnovateUK. 2010. “Interoperable Carbon Assessment Toolkit (iCAT).” March. http:\n//gtr.rcuk.ac.uk/projects?ref=400144.\n---. 2012. “4BIM.” February. http://gtr.rcuk.ac.uk/projects?ref=101150.\n---. 2014. “A Digital Tool for Building Information Modelling.” October. http:\n//gtr.rcuk.ac.uk/projects?ref=972199.\n---. 2015a. “DECC-MR Digital Engineering for Customised Compliance in Maintenance Regimes.” April. http://gtr.rcuk.ac.uk/projects?ref=102062.\n---. 2015b. “Tier2Tier A Collaboration Interface Between Construction Main Contractors and Their Supply Chain Specialist Sub-Contractors.” April. http://gtr.rcuk.ac.\nuk/projects?ref=102053.\nISO. 2013. “ISO-10303-11:2004 Industrial Automation Systems and Integration - Product\nData Representation and Exchange - Part 11: Description Methods: The EXPRESS\nLanguage Reference Manual.” International Organization for Standardization. https:",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4694,
+   "char_end": 6221,
+   "text": "//www.iso.org/standard/38047.html.\nModel Support Group. 2007. “IFC2x3 Technical Corrigendum 1 - Final Documentation.”\nhttp://www.buildingsmart-tech.org/ifc/IFC2x3/TC1/html/index.htm.\n---. 2015. “IFC4 Addendum 1 - Final Documentation.” http://www.buildingsmart-tech.\norg/ifc/IFC4/Add1/html/.\nPorter, Stuart Ross. 2014. “Breaking into BIM Physical Security Simulation Utilising\nBuilding Information Models.” M.Phil., Perth: Curtin University. https://espace.curtin.\nedu.au/handle/20.500.11937/963.\nRoupé, Mattias, Mikael Viklund Tallgren, Mikael Johansson, and Roger Andersson.\n2014.\n“Virtuell Produktionsplanering Med BIM Och Visualisering.”\nChalmers University of Technology.\nhttp://publications.lib.chalmers.se/publication/\n205896-virtuell-produktionsplanering-med-bim-och-visualisering.\nSun Microsystems. 2005. “Common Development and Distribution License 1.0.” Open\nSource Initiative. https://opensource.org/licenses/CDDL-1.0.\nThomson, Charles, and Jan Boehm. 2015. “Automatic Geometry Generation from Point\nClouds for BIM.” Remote Sensing 7 (9): 11753-75. doi:10.3390/rs70911753.\nWeise, Matthias, Thomas Liebich, Nicholas Nisbet, and Claudio Benghi. 2017. “IFC\nModel Checking Based on mvdXML 1.1.” In eWork and eBusiness in Architecture, Engineering and Construction: ECPPM 2016, 19-26. Limassol, Cyprus: CRC Press.\nxBimTeam. 2017a. “xBIM Toolkit Documentation.” Xbim Toolkit Documentation. http:\n//docs.xbim.net/.\n---. 2017b. “XbimEssentials Source Code Repository.” August 18. https://github.\ncom/xBimTeam/XbimEssentials.",
+   "margin_text": ""
+  }
+ ]
+}

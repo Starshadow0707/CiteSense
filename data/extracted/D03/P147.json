@@ -1,0 +1,231 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P147",
+ "doi": "10.21105/joss.02705",
+ "title": "DeepReg: a deep learning toolkit for medical image registration",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.02705.pdf",
+ "pdf_sha256": "9d10fc6a2222ec041e98762aabe998617bc4c092fd9cc517a65845bffbfede8a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 936,
+   "doc_offset": 936,
+   "heading_end": 943,
+   "bbox": [
+    166.9,
+    375.4,
+    228.2,
+    389.8
+   ],
+   "section_end": 2757
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2757,
+   "doc_offset": 2757,
+   "heading_end": 2774,
+   "bbox": [
+    166.9,
+    692.5,
+    289.7,
+    706.9
+   ],
+   "section_end": 3429
+  },
+  {
+   "heading": "Implementation",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 380,
+   "doc_offset": 3429,
+   "heading_end": 3443,
+   "bbox": [
+    166.9,
+    184.4,
+    269.6,
+    198.7
+   ],
+   "section_end": 4629
+  },
+  {
+   "heading": "DeepReg Demos",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1580,
+   "doc_offset": 4629,
+   "heading_end": 4642,
+   "bbox": [
+    166.9,
+    396.5,
+    276.6,
+    410.8
+   ],
+   "section_end": 4823
+  },
+  {
+   "heading": "Paired images",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1774,
+   "doc_offset": 4823,
+   "heading_end": 4836,
+   "bbox": [
+    166.9,
+    473.5,
+    243.3,
+    485.4
+   ],
+   "section_end": 5642
+  },
+  {
+   "heading": "Unpaired images",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2593,
+   "doc_offset": 5642,
+   "heading_end": 5657,
+   "bbox": [
+    166.9,
+    627.4,
+    257.8,
+    639.3
+   ],
+   "section_end": 6183
+  },
+  {
+   "heading": "Grouped images",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6183,
+   "heading_end": 6197,
+   "bbox": [
+    166.9,
+    99.5,
+    255.1,
+    111.5
+   ],
+   "section_end": 6951
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 768,
+   "doc_offset": 6951,
+   "heading_end": 6961,
+   "bbox": [
+    166.9,
+    256.6,
+    237.3,
+    270.9
+   ],
+   "section_end": 7307
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1124,
+   "doc_offset": 7307,
+   "heading_end": 7323,
+   "bbox": [
+    166.9,
+    360.6,
+    291.7,
+    375.0
+   ],
+   "section_end": 8061
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1878,
+   "doc_offset": 8061,
+   "heading_end": 8071,
+   "bbox": [
+    166.9,
+    524.9,
+    237.6,
+    539.2
+   ],
+   "section_end": 14918
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 160.0,
+   "char_start": 0,
+   "char_end": 3047,
+   "text": "DeepReg: a deep learning toolkit for medical image\nregistration\nYunguan Fu1, 2, 3, Nina Montaña Brown1, 2, Shaheer U. Saeed1, 2, Adrià\nCasamitjana2, Zachary M. C. Baum1, 2, Rémi Delaunay1, 4, Qianye\nYang1, 2, Alexander Grimwood1, 2, Zhe Min1, Stefano B. Blumberg2,\nJuan Eugenio Iglesias2, 5, 6, Dean C. Barratt1, 2, Ester Bonmati1, 2,\nDaniel C. Alexander2, Matthew J. Clarkson1, 2, Tom Vercauteren4, and\nYipeng Hu1, 2\n\n1 Wellcome/EPSRC Centre for Surgical and Interventional Sciences, University College London,\nLondon, UK 2 Centre for Medical Image Computing, University College London, London, UK 3\nInstaDeep, London, UK 4 Department of Surgical & Interventional Engineering, King’s College\nLondon, London, UK 5 Martinos Center for Biomedical Imaging, Massachusetts General Hospital\nand Harvard Medical School, Boston, USA 6 Computer Science and Artificial Intelligence\nLaboratory, Massachusetts Institute of Technology, Boston, USA\n\nSummary\n\nImage fusion is a fundamental task in medical image analysis and computer-assisted intervention. Medical image registration, computational algorithms that align different images\ntogether (Hill et al., 2001), has in recent years turned the research attention towards deep\nlearning. Indeed, the representation ability to learn from population data with deep neural\nnetworks has opened new possibilities for improving registration generalisability by mitigating\ndifficulties in designing hand-engineered image features and similarity measures for many realworld clinical applications (Fu et al., 2020; Haskins et al., 2020). In addition, its fast inference\ncan substantially accelerate registration execution for time-critical tasks.\nDeepReg is a Python package using TensorFlow (Abadi et al., 2015) that implements multiple registration algorithms and a set of predefined dataset loaders, supporting both labelledand unlabelled data. DeepReg also provides command-line tool options that enable basic and\nadvanced functionalities for model training, prediction and image warping. These implementations, together with their documentation, tutorials and demos, aim to simplify workflows\nfor prototyping and developing novel methodology, utilising latest development and accessing quality research advances. DeepReg is unit tested and a set of customised contributor\nguidelines are provided to facilitate community contributions.\nA submission to the MICCAI Educational Challenge has utilised the DeepReg code and demos\nto explore the link between classical algorithms and deep-learning-based methods (Montana\nBrown et al., 2020), while a recently published research work investigated temporal changes\nin prostate cancer imaging, by using a longitudinal registration adapted from the DeepReg\ncode (Yang et al., 2020).\n\nStatement of need\n\nCurrently, popular packages focusing on deep learning methods for medical imaging, such as\nNiftyNet (Gibson et al., 2018) and MONAI (https://monai.io/), do not support image registration. The existing open-sourced registration projects either implement specific published",
+   "margin_text": "DOI: 10.21105/joss.02705\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kevin M. Moerman\nReviewers:\n• @ethanwharris\n• @lbrea\n• @zhangfanmark\n\nSubmitted: 01 September 2020\nPublished: 04 November 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3049,
+   "char_end": 6181,
+   "text": "algorithms without automated testing, such as the VoxelMorph (Balakrishnan et al., 2019), or\nfocus on classical methods, such as NiftiReg (Modat et al., 2010), SimpleElastix (Marstal et\nal., 2016) and AirLab (Sandkühler et al., 2018). Therefore an open-sourced project focusing\non image registration with deep learning is much needed for general research and education\npurposes.\n\nImplementation\n\nDeepReg implements a framework for unsupervised learning (Balakrishnan et al., 2019; Vos\net al., 2019), weakly-supervised learning (Hu, Modat, Gibson, Li, et al., 2018; Hu, Modat,\nGibson, Ghavami, et al., 2018) and their combinations and variants, e.g. (Hu et al., 2019).\nMany options are included for major components of these approaches, such as different imageand label dissimilarity functions, transformation models (Ashburner, 2007; Hill et al., 2001;\nVercauteren et al., 2009), deformation regularisation (Rueckert et al., 1999) and different\nneural network architectures (He et al., 2016; Hu, Modat, Gibson, Li, et al., 2018; Simonyan\n& Zisserman, 2014). Details of the implemented methods are described in the documentation.\nThe provided dataset loaders adopt staged random sampling strategy to ensure unbiased\nlearning from groups, images and labels (Hu, Modat, Gibson, Li, et al., 2018; Yang et al.,\n2020). These algorithmic components together with the flexible dataset loaders are building\nblocks of many other registration tasks, such as group-wise registration and morphological\ntemplate construction (Dalca et al., 2019; Luo & Zhuang, 2020; Siebert & Heinrich, 2020).\n\nDeepReg Demos\n\nIn addition to the tutorials and documentation, DeepReg provides a collection of demonstrations, DeepReg Demos, using open-accessible data with real-world clinical applications.\n\nPaired images\n\nMany clinical applications for tracking organ motion and other temporal changes require intrasubject single-modality image registration. Registering lung CT images for the same patient,\nacquired at expiratory and inspiratory phases (Hering et al., 2020), is such an example of both\nunsupervised (without labels) and combined supervision (trained with additional label dissimilarity based on anatomical segmentation). Furthermore, registering prostate MR, acquired\nbefore surgery, and intra-operative ultrasound images is an example of weakly-supervised\nlearning for multimodal image registration (Hu, Modat, Gibson, Li, et al., 2018). Another\nDeepReg Demo illustrates MR-to-ultrasound image registration is to track tissue deformation\nand brain tumour resection during neurosurgery (Xiao et al., 2017).\n\nUnpaired images\n\nUnpaired images are found in applications such as single-modality inter-subject registration.\nOne demo registers different brain MR images from different subjects (Simpson et al., 2019),\nfundamental to population studies. Two other applications align unpaired inter-subject CT\nimages for lung (Hering et al., 2020) and abdominal organs (Dalca et al., 2020). Additionally,\nthe support for cross-validation in DeepReg has been included in a demo, which registers 3D\nultrasound images from different prostate cancer patients.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6183,
+   "char_end": 9105,
+   "text": "Grouped images\n\nUnpaired images may also be grouped in applications such as single-modality intra-subject\nregistration. In this case, each subject has multiple images acquired, for instance, at two\nor more time points. For demonstration, multi-sequence cardiac MR images, acquired from\nmyocardial infarction patients (Zhuang et al., 2020), are registered, where multiple images\nwithin each subject are considered as grouped images. Prostate longitudinal MR registration\nis proposed to track the cancer progression during active surveillance programme (Yang et al.,\n2020). Using segmentation from this application, another demo application illustrates aligning\nintra-patient prostate gland masks - also an example of feature-based registration based on\ndeep learning.\n\nConclusion\n\nDeepReg provides a collection of deep learning algorithms and dataset loaders to train image\nregistration networks, which provides a reference of basic functionalities. In its permissible\nopen-source format, DeepReg not only provides a tool for scientific research and higher education, but also welcomes contributions from wider communities.\n\nAcknowledgements\n\nThis work is supported by the Wellcome/EPSRC Centre for Interventional and Surgical Sciences (203145Z/16/Z). Support was also from the Engineering and Physical Sciences Research Council (EPSRC) (EP/M020533/1, NS/A000049/1), National Institute for Health Research University College London Hospitals Biomedical Research Centre and Wellcome Trust\n(203148/Z/16/Z). TV is supported by a Medtronic / Royal Academy of Engineering Research\nChair (RCSRF1819\\7\\34). NMB, ZB, RD are also supported by the EPSRC CDT i4health\n(EP/S021930/1). ZB is supported by the Natural Sciences and Engineering Research Council\nof Canada Postgraduate Scholarships-Doctoral Program and the University College London\nOverseas and Graduate Research Scholarships.\n\nReferences\n\nAbadi, M., Agarwal, A., Barham, P., Brevdo, E., Chen, Z., Citro, C., Corrado, G. S., Davis,\nA., Dean, J., Devin, M., Ghemawat, S., Goodfellow, I., Harp, A., Irving, G., Isard, M., Jia,\nY., Jozefowicz, R., Kaiser, L., Kudlur, M., … Zheng, X. (2015). TensorFlow: Large-scale\nmachine learning on heterogeneous systems. https://www.tensorflow.org/\nAshburner, J. (2007). A fast diffeomorphic image registration algorithm. Neuroimage, 38(1),\n95-113. https://doi.org/10.1016/j.neuroimage.2007.07.007\nBalakrishnan, G., Zhao, A., Sabuncu, M. R., Guttag, J., & Dalca, A. V. (2019). VoxelMorph:\nA learning framework for deformable medical image registration. IEEE Transactions on\nMedical Imaging, 38(8), 1788-1800. https://doi.org/10.1109/TMI.2019.2897538\nDalca, A., Hu, Y., Vercauteren, T., Heinrich, M., Hansen, L., Modat, M., Vos, B. de, Xiao,\nY., Rivaz, H., Chabanas, M., Reinertsen, I., Landman, B., Cardoso, J., Ginneken, B.\nvan, Hering, A., & Murphy, K. (2020). Learn2Reg - the challenge. Zenodo. https:\n//doi.org/10.5281/zenodo.3715652",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9107,
+   "char_end": 12530,
+   "text": "Dalca, A., Rakic, M., Guttag, J., & Sabuncu, M. (2019). Learning conditional deformable\ntemplates with convolutional networks. Advances in Neural Information Processing Systems, 806-818.\nFu, Y., Lei, Y., Wang, T., Curran, W. J., Liu, T., & Yang, X. (2020). Deep learning in\nmedical image registration: A review. Physics in Medicine & Biology. https://doi.org/10.\n1088/1361-6560/ab843e\nGibson, E., Li, W., Sudre, C., Fidon, L., Shakir, D. I., Wang, G., Eaton-Rosen, Z., Gray,\nR., Doel, T., Hu, Y., & others. (2018). NiftyNet: A deep-learning platform for medical\nimaging. Computer Methods and Programs in Biomedicine, 158, 113-122. https://doi.\norg/10.1016/j.cmpb.2018.01.025\nHaskins, G., Kruger, U., & Yan, P. (2020). Deep learning in medical image registration:\nA survey.\nMachine Vision and Applications, 31(1), 8.\nhttps://doi.org/10.1007/\ns00138-020-01066-5\nHe, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition.\nProceedings of the Ieee Conference on Computer Vision and Pattern Recognition, 770-778.\nhttps://doi.org/10.1109/CVPR.2016.90\nHering, A., Murphy, K., & Ginneken, B. van. (2020). Lean2Reg Challenge: CT Lung Registration - Training Data [Data set]. Zenodo. https://doi.org/10.5281/zenodo.3835682\nHill, D. L., Batchelor, P. G., Holden, M., & Hawkes, D. J. (2001). Medical image registration.\nPhysics in Medicine & Biology, 46(3), R1. https://doi.org/10.1088/0031-9155/46/3/201\nHu, Y., Gibson, E., Barratt, D. C., Emberton, M., Noble, J. A., & Vercauteren, T. (2019).\nConditional segmentation in lieu of image registration. International Conference on Medical Image Computing and Computer-Assisted Intervention, 401-409. https://doi.org/10.\n1007/978-3-030-32245-8_45\nHu, Y., Modat, M., Gibson, E., Ghavami, N., Bonmati, E., Moore, C. M., Emberton, M.,\nNoble, J. A., Barratt, D. C., & Vercauteren, T. (2018). Label-driven weakly-supervised\nlearning for multimodal deformable image registration. 2018 Ieee 15th International Symposium on Biomedical Imaging (Isbi 2018), 1070-1074. https://doi.org/10.1109/ISBI.\n2018.8363756\nHu, Y., Modat, M., Gibson, E., Li, W., Ghavami, N., Bonmati, E., Wang, G., Bandula,\nS., Moore, C. M., Emberton, M., & others. (2018). Weakly-supervised convolutional\nneural networks for multimodal image registration. Medical Image Analysis, 49, 1-13.\nhttps://doi.org/10.1016/j.media.2018.07.002\nLuo, X., & Zhuang, X. (2020).\nMvMM-regnet: A new image registration framework\nbased on multivariate mixture model and neural network estimation. arXiv Preprint\narXiv:2006.15573. https://doi.org/10.1007/978-3-030-59716-0_15\nMarstal, K., Berendsen, F., Staring, M., & Klein, S. (2016). SimpleElastix: A user-friendly,\nmulti-lingual library for medical image registration. 134-142. https://doi.org/10.1109/\nCVPRW.2016.78\nModat, M., Ridgway, G. R., Taylor, Z. A., Lehmann, M., Barnes, J., Hawkes, D. J., Fox,\nN. C., & Ourselin, S. (2010). Fast free-form deformation using graphics processing units.\nComputer Methods and Programs in Biomedicine, 98(3), 278-284. https://doi.org/10.\n1016/j.cmpb.2009.09.002\nMontana Brown, N., Fu, Y., Saeed, S. U., Casamitjana, A., Baum, Z. M. C., Delaunay, R., Yang, Q., Grimwood, A., Min, Z., Bonmati, E., Vercauteren, T., Clarkson,\nM. J., & Hu, Y. (2020). Introduction to medical image registration with deepreg, between old and new. https://github.com/DeepRegNet/DeepReg/blob/main/docs/Intro_\nto_Medical_Image_Registration.ipynb",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12532,
+   "char_end": 14918,
+   "text": "Rueckert, D., Sonoda, L. I., Hayes, C., Hill, D. L., Leach, M. O., & Hawkes, D. J. (1999).\nNonrigid registration using free-form deformations: Application to breast mr images. IEEE\nTransactions on Medical Imaging, 18(8), 712-721. https://doi.org/10.1109/42.796284\nSandkühler, R., Jud, C., Andermatt, S., & Cattin, P. C. (2018). AirLab: Autograd image\nregistration laboratory. arXiv Preprint arXiv:1806.09907.\nSiebert, H., & Heinrich, M. P. (2020). Deep groupwise registration of mri using deforming\nautoencoders. In Bildverarbeitung für die medizin 2020 (pp. 236-241). Springer. https:\n//doi.org/10.1007/978-3-658-29267-6_53\nSimonyan, K., & Zisserman, A. (2014). Very deep convolutional networks for large-scale\nimage recognition. arXiv Preprint arXiv:1409.1556.\nSimpson, A. L., Antonelli, M., Bakas, S., Bilello, M., Farahani, K., Van Ginneken, B., Kopp-\nSchneider, A., Landman, B. A., Litjens, G., Menze, B., & others. (2019). A large\nannotated medical image dataset for the development and evaluation of segmentation\nalgorithms. arXiv Preprint arXiv:1902.09063.\nVercauteren, T., Pennec, X., Perchant, A., & Ayache, N. (2009). Diffeomorphic demons:\nEfficient non-parametric image registration. NeuroImage, 45(1), S61-S72. https://doi.\norg/10.1016/j.neuroimage.2008.10.040\nVos, B. D. de, Berendsen, F. F., Viergever, M. A., Sokooti, H., Staring, M., & Išgum, I. (2019).\nA deep learning framework for unsupervised affine and deformable image registration.\nMedical Image Analysis, 52, 128-143. https://doi.org/10.1016/j.media.2018.11.010\nXiao, Y., Fortin, M., Unsgård, G., Rivaz, H., & Reinertsen, I. (2017). REtroSpective evaluation\nof cerebral tumors (resect): A clinical database of pre-operative mri and intra-operative\nultrasound in low-grade glioma surgeries. Medical Physics, 44(7), 3875-3882. https:\n//doi.org/10.1002/mp.12268\nYang, Q., Fu, Y., Giganti, F., Ghavami, N., Chen, Q., Noble, J. A., Vercauteren, T., Barratt,\nD., & Hu, Y. (2020). Longitudinal image registration with temporal-order and subjectspecificity discrimination. https://doi.org/10.1007/978-3-030-59716-0_24\nZhuang, X., Xu, J., Luo, X., Chen, C., Ouyang, C., Rueckert, D., Campello, V. M., Lekadir,\nK., Vesal, S., RaviKumar, N., & others. (2020). Cardiac segmentation on late gadolinium enhancement mri: A benchmark study from multi-sequence cardiac mr segmentation\nchallenge. arXiv Preprint arXiv:2006.12434.",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P089",
+ "doi": "10.21105/joss.02800",
+ "title": "Rdataretriever: R Interface to the Data Retriever",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.02800.pdf",
+ "pdf_sha256": "b051b96641a87d640d82b5f44490a0ba51cd69e22084c8972017d11f696e3a34",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1137,
+   "doc_offset": 1137,
+   "heading_end": 1144,
+   "bbox": [
+    166.9,
+    392.6,
+    217.9,
+    404.6
+   ],
+   "section_end": 2256
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2256,
+   "doc_offset": 2256,
+   "heading_end": 2273,
+   "bbox": [
+    166.9,
+    580.2,
+    272.0,
+    592.1
+   ],
+   "section_end": 3433
+  },
+  {
+   "heading": "Implementation",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3433,
+   "heading_end": 3447,
+   "bbox": [
+    166.9,
+    99.5,
+    252.5,
+    111.5
+   ],
+   "section_end": 5198
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1765,
+   "doc_offset": 5198,
+   "heading_end": 5214,
+   "bbox": [
+    166.9,
+    402.9,
+    270.9,
+    414.8
+   ],
+   "section_end": 5445
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2012,
+   "doc_offset": 5445,
+   "heading_end": 5455,
+   "bbox": [
+    166.9,
+    485.0,
+    225.8,
+    497.0
+   ],
+   "section_end": 6296
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3431,
+   "text": "Rdataretriever: R Interface to the Data Retriever\nHenry Senyondo1, Daniel J. McGlinn2, Pranita Sharma3, David J.\nHarris1, Hao Ye4, Shawn D. Taylor1, 5, Jeroen Ooms6, Francisco\nRodríguez-Sánchez7, Karthik Ram6, Apoorva Pandey8, Harshit\nBansal9, Max Pohlman10, and Ethan P. White1, 11, 12\n\n1 Department of Wildlife Ecology and Conservation, University of Florida 2 Department of Biology,\nCollege of Charleston 3 North Carolina State University, Department of Computer Science 4 Health\nScience Center Libraries, University of Florida 5 USDA-ARS Jornada Experimental Range 6\nBerkeley Institute for Data Science, University of California, Berkeley 7 Department of Agricultural\nEconomics, Sociology, and Education, Penn State University 8 Department of Electronics and\nCommunication, Indian Institute of Technology, Roorkee 9 Ajay Kumar Garg Engineering College,\nGhaziabad 10 Departamento de Biología Vegetal y Ecología, Universidad de Sevilla. 11 Informatics\nInstitute, University of Florida 12 Biodiversity Institute, University of Florida\n\nrdataretriever: An R package for downloading, cleaning,\nand installing publicly available datasets\n\nSummary\n\nThe rdataretriever provides an R interface to the Python-based Data Retriever software. The\nData Retriever automates the multiple steps of data analysis including downloading, cleaning,\nstandardizing, and importing datasets into a variety of relational databases and flat file formats.\nIt also supports provenance tracking for these steps of the analysis workflow by allowing\ndatasets to be committed at the time of installation and allowing them to be reinstalled with\nthe same data and processing steps in the future. Finally, it supports the installation of\nspatial datasets into relational databases with spatial support. The rdataretriever provides an\nR interface to this functionality and also supports importing of datasets directly into R for\nimmediate analysis. The system also supports the use of custom data processing routines to\nsupport complex datasets that require custom data manipulation steps. The Data Retriever\nand rdataretriever are focused on scientific data applications including a number of widely\nused, but difficult to work with, datasets in ecology and the environmental sciences.\n\nStatement of Need\n\nFinding, cleaning, standardizing, and importing data into efficient data structures for modeling\nand visualization represents a major component of most research workflows. This is a timeconsuming process for researchers even when working with relatively simple datasets. For\nmore complex datasets, these steps can be so complex as to prevent domain experts from\nengaging with the dataset at all. Systems that operate like package managers for scientific\ndata can overcome these barriers, allowing researchers to move quickly to the final steps\nin the data analysis workflow (visualization and modeling) and allowing domain experts to\nleverage the most complex data appropriate to their research questions. The rdataretriever\nallows R users to automatically conduct these early steps of the analysis workflow for over 200\ndatasets including a number of the most widely used and difficult to work with datasets in the\nenvironmental sciences including the North American Breeding Bird Survey and the Forest\nInventory and Analysis datasets. This actively facilitates research on important ecological and\nenvironmental questions that would otherwise be limited.",
+   "margin_text": "DOI: 10.21105/joss.02800\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Frederick Boehm\nReviewers:\n• @rmhogervorst\n• @jsgalan\n\nSubmitted: 05 October 2020\nPublished: 06 January 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3433,
+   "char_end": 6296,
+   "text": "Implementation\n\nThe main Data Retriever software is written in Python (Morris & White, 2013), (Senyondo\net al., 2017). The rdataretriever allows R users to access this data processing workflow\nthrough a combination of the reticulate package (Allaire et al., 2017) and custom features\ndeveloped for working in R (R Core Team, 2020). Because many R users, including the\ndomain researchers most strongly supported by this package, are not familiar with Python\nand its package management systems, a strong emphasis has been placed on simplifying the\ninstallation process for this package so that it can be done entirely from R. Installation requires\nno direct use of Python or the command line. Detailed documentation has been developed to\nsupport users in both installation and use of the software. A Docker-based testing system and\nassociated test suite has also been implemented to ensure that the interoperability of the R\npackage and Python package are maintained, which is challenging due to frequent changes in\nreticulate and complexities in supporting cross-language functionality across multiple operating\nsystems (Windows, Mac OS, Linux) and R programming environments (terminal-based R and\nRStudio).\nFor tabular datasets requiring relatively simple workflows the software uses the JSON based\nFrictionless Data tabular data metadata package standard (Frictionlessdata, 2017). For more\ncomplex data processing workflows, custom Python code is used to process the data into\ncleaned and standardized formats. Spatial data support is available for PostgreSQL using\nPostGIS. The information required for handling these datasets is based on a customized version\nof the Frictionless Data Geo Data schema (Frictionlessdata, 2017) that also supports raster\ndatasets.\n\nAcknowledgements\n\nDevelopment of this software was funded by the Gordon and Betty Moore Foundation’s Data-\nDriven Discovery Initiative through Grant GBMF4563 to Ethan White and the National Science\nFoundation CAREER Award 0953694 to Ethan White.\n\nReferences\n\nAllaire, J., Ushey, K., Tang, Y., & Eddelbuettel, D. (2017). Reticulate: R interface to python.\nhttps://github.com/rstudio/reticulate\nFrictionlessdata. (2017). Specs: Specifications for frictionless data. https://github.com/\nfrictionlessdata/specs\nMorris, B. D., & White, E. P. (2013). The EcoData retriever: Improving access to existing\necological data. PLoS ONE. https://doi.org/10.1371/journal.pone.0065848\nR Core Team. (2020). R: A language and environment for statistical computing. R Foundation\nfor Statistical Computing. https://www.R-project.org/\nSenyondo, H., Morris, B. D., Goel, A., Zhang, A., Narasimha, A., Negi, S., Harris, D. J.,\nDigges, D. G., Kumar, K., Jain, A., Pal, K., Amipara, K., & White, E. P. (2017). Retriever:\nData retrieval tool. Journal of Open Source Software, 2(19), 451. https://doi.org/10.\n21105/joss.00451",
+   "margin_text": ""
+  }
+ ]
+}

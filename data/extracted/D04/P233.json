@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P233",
+ "doi": "10.21105/joss.08175",
+ "title": "mcsm-benchs: Benchmarking methods for multi-component signal processing",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.08175.pdf",
+ "pdf_sha256": "8eea92a1a0d5f8dc71859c73011a64519352dfbc7e9ffa817edaf6247d66729a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 453,
+   "doc_offset": 453,
+   "heading_end": 460,
+   "bbox": [
+    166.9,
+    293.4,
+    223.2,
+    307.3
+   ],
+   "section_end": 2023
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2023,
+   "doc_offset": 2023,
+   "heading_end": 2040,
+   "bbox": [
+    166.9,
+    583.2,
+    279.9,
+    597.1
+   ],
+   "section_end": 5380
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2223,
+   "doc_offset": 5380,
+   "heading_end": 5396,
+   "bbox": [
+    166.9,
+    467.1,
+    281.3,
+    481.0
+   ],
+   "section_end": 5611
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2454,
+   "doc_offset": 5611,
+   "heading_end": 5621,
+   "bbox": [
+    166.9,
+    547.4,
+    231.8,
+    561.3
+   ],
+   "section_end": 9500
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3155,
+   "text": "mcsm-benchs: Benchmarking methods for\nmulti-component signal processing\nJuan M. Miramont 1,2¶, Rémi Bardenet 1, Pierre Chainais 1, and\nFrançois Auger 2\n\n1 Université de Lille, CNRS, Centrale Lille, UMR 9189 Centre de Recherche en Informatique, Signal et\nAutomatique de Lille (CRIStAL), Lille, France. 2 Nantes Université, Institut de Recherche en Énergie\nÉlectrique de Nantes Atlantique (IREENA, UR 4642), Saint-Nazaire, France. ¶ Corresponding author\n\nSummary\n\nTime-frequency (TF) representations are natural encodings of non-stationary time series, also\ntermed signals, helping to discern patterns that reveal their time-varying frequency structure\n(Flandrin, 1998). The model one usually has in mind when discussing TF representations is a\nso-called multi-component signal (MCS), where the latter is thought to be the sum of several\ncomponents of individual interest.\nmcsm-benchs is an open-source Python library for creating reproducible benchmarks of methods\nthat aim at extracting information from MCSs.\nBenchmark objects can be created by simply passing a series of simulation parameters, a\ndictionary of methods and a set of performance metrics, while a SignalBank instance can be\nused to standardize comparisons across benchmarks. The SignalBank class can synthesize\nseveral MCSs as objects from a custom Signal class that behave like regular arrays in Python\nbut also contain information about the components.\nAdditionally, mcsm-benchs includes a ResultsInterpreter class that can produce humanreadable reports, the functionality of which underpins collaborative benchmarks (Moreau et al.,\n2022). These are based on online repositories (see here for an example) and can be periodically\nupdated by members of the research community, fostering open and collaborative science.\nSeveral examples are given in the documentation, as well as a GitHub repository template that\nrelies heavily on mcsm-benchs and continuous integration/deployment workflows, in order to\nautomatize the process of publishing new benchmarks.\n\nStatement of need\nMCS processing is an area with a long history, and is still a field of methodological innovation\n(Bardenet et al., 2020; Bardenet & Hardy, 2021; Colominas et al., 2020; Ghosh et al., 2022;\nKrémé et al., 2020; Legros et al., 2024; Legros & Fourer, 2022; Pascal & Bardenet, 2022a,\n2022b). In such a context, systematically comparing existing methods while keeping a record\nof how they performed on a predefined set of representative problems, i.e., benchmarking, can\nshed light on novel avenues of research and set clear baselines for new approaches. This is\na widely adopted strategy in neighboring fields such as optimization (Bartz-Beielstein et al.,\n2020; Hansen et al., 2021; Moreau et al., 2022) and machine learning (Mattson et al., 2020),\nyet, to the best of our knowledge, there are no benchmarking tools for MCS processing.\nIdeally, researchers would show the superior performance of their novel techniques by 1) selecting\na number of competing approaches to compare with, 2) choosing synthetic or real-world signals\nthat pose a challenge to the selected methods, 3) contaminating the signals with white or",
+   "margin_text": "DOI: 10.21105/joss.08175\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Marcel Stimberg\nReviewers:\n• @nmy2103\n• @tsbinns\n\nSubmitted: 20 February 2025\nPublished: 22 September 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3157,
+   "char_end": 6524,
+   "text": "colored noise, and 4) comparing the performance of the novel approaches under different\nsignal-to-noise ratios. There are two problems with this pipeline. First, it is sometimes not\nclear which the state-of-the-art methods are. Second, the comparisons are commonly limited\nto very few signals selected to show the strengths of the new method.\nmcsm-benchs brings a common framework to the table to easily carry out extensive comparisons\nbetween MCS-based approaches in a unified and objective way. It can be used to benchmark\nany number of approaches and create clear baselines for new methods that are accessible to\nthe whole research community.\nThe toolbox is versatile enough to allow comparisons between many kinds of methods. For\ninstance, mcsm-benchs was used to compare statistical tests for signal detection (Juan M.\nMiramont et al., 2022) and for denoising of synthetic and realistic signals under different\nscenarios, such as white noise or even real-world noises (Juan M. Miramont et al., 2024).\nAs another example, many approaches within MCS processing focus instead on retrieving\nindividual components and estimating their instantaneous frequencies. These methods can be\neasily benchmarked using mcsm-benchs as well (see Juan M. Miramont et al., 2023).\nWhile the aforementioned cases illustrate the most typical applications in MCS processing,\nmethods are in fact always treated like black boxes by mcsm-benchs. The only constraint\nimposed by the software is that the outputs of a method should match the inputs of the\nperformance metrics given by the user. Thanks to this feature, mcsm-benchs has significant\npotential, as it could be used to systematically compare any signal processing algorithm. Large\nstudies of methods for specific applications can thus be created and kept updated by the signal\nprocessing community using mcsm-benchs, hopefully leading to widely adopted procedures for\nevaluating new approaches that are transparent, less time-consuming, and straightforward for\nresearchers to use.\nFinally, in order to ease the adoption of this package by the community, mcsm-benchs also\nsupports methods coded in Octave/Matlab, so that these can be seamlessly integrated into\nPython-based benchmarks.\n\nAcknowledgements\nThis work was supported by grant ERC-2019-STG-851866, and French projects ANR20-CHIA-\n0002 and ASCETE-ANR19-CE48-0001. JMM would like to thank Guillaume Gautier and Yusuf\nYiğit Pilavcı for their valuable insight.\n\nReferences\n\nBardenet, R., Flamant, J., & Chainais, P. (2020). On the zeros of the spectrogram of\nwhite noise. Applied and Computational Harmonic Analysis, 48(2), 682-705. https:\n//doi.org/10.1016/j.acha.2018.09.002\nBardenet, R., & Hardy, A. (2021). Time-frequency transforms of white noises and Gaussian\nanalytic functions. Applied and Computational Harmonic Analysis, 50, 73-104. https:\n//doi.org/10.1016/j.acha.2019.07.003\nBartz-Beielstein, T., Doerr, C., Berg, D. van den, Bossek, J., Chandrasekaran, S., Eftimov,\nT., Fischbach, A., Kerschke, P., La Cava, W., Lopez-Ibanez, M., & others. (2020).\nBenchmarking in optimization: Best practice and open issues. arXiv. https://doi.org/10.\n48550/arXiv.2007.03488\nColominas, M. A., Meignen, S., & Pham, D.-H. (2020). Fully adaptive ridge detection\nbased on STFT phase information. IEEE Signal Processing Letters, 27, 620-624. https:\n//doi.org/10.1109/lsp.2020.2987166",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6526,
+   "char_end": 9500,
+   "text": "Flandrin, P. (1998). Time-frequency/time-scale analysis. Academic Press. ISBN: 9780080543031\nGhosh, S., Lin, M., & Sun, D. (2022). Signal analysis via the stochastic geometry of\nspectrogram level sets. IEEE Transactions on Signal Processing, 70, 1104-1117. https:\n//doi.org/10.1109/tsp.2022.3153596\nHansen, N., Auger, A., Ros, R., Mersmann, O., Tušar, T., & Brockhoff, D. (2021). COCO: A\nplatform for comparing continuous optimizers in a black-box setting. Optimization Methods\nand Software, 36, 114-144. https://doi.org/10.1080/10556788.2020.1808977\nKrémé, A. M., Emiya, V., Chaux, C., & Torresani, B. (2020). Filtering out time-frequency areas\nusing Gabor multipliers. ICASSP 2020-2020 IEEE International Conference on Acoustics,\nSpeech and Signal Processing (ICASSP), 5790-5794. https://doi.org/10.1109/icassp40776.\n2020.9053482\nLegros, Q., & Fourer, D. (2022). Time-frequency ridge estimation of multi-component signals\nusing sparse modeling of signal innovation. https://doi.org/10.48550/arXiv.2212.11343\nLegros, Q., Fourer, D., Meignen, S., & Colominas, M. A. (2024). Instantaneous frequency\nand amplitude estimation in multicomponent signals using an EM-based algorithm. IEEE\nTransactions on Signal Processing, 72, 1130-1140. https://doi.org/10.1109/TSP.2024.\n3361713\nMattson, P., Cheng, C., Diamos, G., Coleman, C., Micikevicius, P., Patterson, D., Tang, H.,\nWei, G.-Y., Bailis, P., Bittorf, V., & others. (2020). MLPerf training benchmark. In\nProceedings of Machine Learning and Systems (Vol. 2, pp. 336-349). https://doi.org/10.\n48550/arXiv.1910.01500\nMiramont, Juan M., Bardenet, R., Chainais, P., & Auger, F. (2022). A public benchmark for\ndenoising and detection methods. XXVIIIème Colloque Francophone Du GRETSI, 1-4.\nMiramont, Juan M., Bardenet, R., Chainais, P., & Auger, F. (2024). Benchmarking multicomponent signal processing methods in the time-frequency plane. arXiv. https://doi.org/\n10.48550/arXiv.2402.08521\nMiramont, Juan M., Legros, Q., Fourer, D., & Auger, F. (2023). Benchmarks of multicomponent signal analysis methods. EUSIPCO, 1783-1787. https://doi.org/10.23919/\neusipco58844.2023.10290093\nMoreau, T., Massias, M., Gramfort, A., Ablin, P., Bannier, P.-A., Charlier, B., Dagréou, M.,\nDupré la Tour, T., Durif, G., F. Dantas, C., Klopfenstein, Q., Larsson, J., Lai, E., Lefort,\nT., Malézieux, B., Moufad, B., T. Nguyen, B., Rakotomamonjy, A., Ramzi, Z., … Vaiter,\nS. (2022). Benchopt: Reproducible, efficient and collaborative optimization benchmarks.\nNeurIPS. https://doi.org/10.48550/arXiv.2206.13424\nPascal, B., & Bardenet, R. (2022a). Une famille de représentations covariantes de signaux\ndiscrets et son application à la détection de signaux à partir de leurs zéros. XXVIIIème\nColloque Francophone Du GRETSI, 1-4.\nPascal, B., & Bardenet, R. (2022b). A covariant, discrete time-frequency representation tailored\nfor zero-based signal detection. IEEE Transactions on Signal Processing, 70, 2950-2961.\nhttps://doi.org/10.1109/tsp.2022.3181342",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P321",
+ "doi": "10.21105/joss.02050",
+ "title": "SpiceyPy: a Pythonic Wrapper for the SPICE Toolkit",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.02050.pdf",
+ "pdf_sha256": "b6f104092d2e2b2026fe25bec5b45d827d2085e070e226b8c89c885222d09c1e",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 843,
+   "doc_offset": 843,
+   "heading_end": 860,
+   "bbox": [
+    166.9,
+    343.9,
+    293.0,
+    358.2
+   ],
+   "section_end": 2060
+  },
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2060,
+   "doc_offset": 2060,
+   "heading_end": 2067,
+   "bbox": [
+    166.9,
+    567.0,
+    228.2,
+    581.3
+   ],
+   "section_end": 3849
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 638,
+   "doc_offset": 3849,
+   "heading_end": 3865,
+   "bbox": [
+    166.9,
+    208.3,
+    291.7,
+    222.6
+   ],
+   "section_end": 4326
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1115,
+   "doc_offset": 4326,
+   "heading_end": 4336,
+   "bbox": [
+    166.9,
+    324.7,
+    237.6,
+    339.1
+   ],
+   "section_end": 7321
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3209,
+   "text": "SpiceyPy: a Pythonic Wrapper for the SPICE Toolkit\nAndrew M. Annex1, Ben Pearson2, Benoît Seignovert3, Brian T.\nCarcich4, Helge Eichhorn5, Jesse A. Mapel6, Johan L. Freiherr von\nForstner7, Jonathan McAuliffe8, Jorge Diaz del Rio9, Kristin L. Berry6,\nK.-Michael Aye10, Marcel Stefko11, Miguel de Val-Borro12, Shankar\nKulumani13, and Shin-ya Murakami14\n\n1 Johns Hopkins University 2 None 3 Jet Propulsion Laboratory, California Institute of Technology\n4 Latchmoor Services, LLC 5 Planetary Transportation Systems GmbH 6 USGS Astrogeology\nScience Center 7 Institute of Experimental and Applied Physics, University of Kiel 8 DLR\nGesellschaft für Raumfahrtanwendungen (GfR) mbH 9 ODC Space 10 Laboratory for Atmospheric\nand Space Physics, University of Colorado 11 ETH Zurich 12 Planetary Science Institute 13 Collins\nAerospace 14 GFD Dennou Club\n\nStatement of Need\n\nOperating in space necessitates quantifying the positions, velocities, geometries, and other\nproperties of spacecraft and planetary bodies through time. Scientists and engineers working\nwith robotic planetary spacecraft missions use the Spacecraft, Planet, Instrument, Cameramatrix, Events (SPICE) Toolkit (Acton, Bachman, Semenov, & Wright, 2018) to help plan\nobservations and to quantify the positions of planetary bodies and spacecraft through time.\nSPICE is developed at the Jet Propulsion Laboratory by NASA’s Navigation and Ancillary\nInformation Facility (NAIF). Scientists also use SPICE to analyze data returned by these\nmissions and to plan hypothetical orbital trajectories for future missions (Acton et al., 2018).\nFor example, SPICE can calculate future occultations of planets relative to a camera on a\nrover or spacecraft. The NAIF provides SPICE in Fortran 77, C, and they also provide Matlab\nand IDL wrappers; however, as of 2014, they did not offer a Python interface. The growth\nof Python and movement away from proprietary interpreted languages (Burrell et al., 2018)\nmotivated the development of SpiceyPy so that planetary scientists and engineers can use\nSPICE within Python.\n\nSummary\n\nSpiceyPy is an open-source, MIT licensed Python package that provides a pythonic interface\nto nearly all of the C SPICE toolkit N66. SpiceyPy was developed in Python using the\nctypes module of the CPython standard library to wrap the underlying C SPICE shared\nlibrary. Developing SpiceyPy in Python enabled the SpiceyPy API to expose simplified and\nmore pythonic interactions with the underlying C API for SPICE. SpiceyPy relies on the\nNumPy library for numeric arrays and tight integration with the SciPy stack.\nSpiceyPy is extensively tested using a combination of unit and integration tests, which run\nusing continuous integration services. The tests also serve as code examples translated from\nthe NAIF documentation. Continuous deployment updates documentation and deploys artifacts of releases to PyPI and the conda-forge. Every SPICE function wrapper in SpiceyPy\ncontains docstrings that provide short descriptions of the function duplicated from the SPICE\ndocumentation. Docstrings in SpiceyPy also contain links to the corresponding CSPICE documentation page hosted by the NAIF to provide additional details regarding the function.",
+   "margin_text": "DOI: 10.21105/joss.02050\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Monica Bobra\nReviewers:\n• @hayesla\n• @jessie-dotson\n\nSubmitted: 24 January 2020\nPublished: 21 February 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3211,
+   "char_end": 6503,
+   "text": "SpiceyPy enables scientists to utilize the full functionality of SPICE within Python and the\necosystem of visualization and scientific packages available. SpiceyPy has been utilized\nin peer-reviewed research (Attree et al., 2019; Behar, Nilsson, Alho, Goetz, & Tsurutani,\n2017; Behar et al., 2016; Porter et al., 2018; Zangari, Finley, Alan Stern, & Tapley, 2018),\nmasters and doctoral theses (Albin, 2019; Hackett, 2019), spacecraft mission operations, as\na dependency in other Python libraries (Stansby, Rai, Broll, Shaw, & others, 2019 ), and for\na variety of other projects (Costa & Grass, 2018; Wilson, 2017; Wilson & Xiong, 2016).\n\nAcknowledgements\n\nThe authors would like to acknowledge members of the NAIF (Charles Acton, Ed Wright,\nBoris Semenov, Nat Bachman) for continued support for SpiceyPy and for providing to users\na SpiceyPy translation of their excellent “Hands-on” lessons. The first author also thanks all\nof the contributors and users of SpiceyPy; they motivate further improvements to the project.\nCo-authors other than the first author are ordered solely alphabetically by their first name.\n\nReferences\n\nActon, C., Bachman, N., Semenov, B., & Wright, E. (2018). A look towards the future in\nthe handling of space science mission geometry. Planetary and Space Science, 150(2018),\n9-12. doi:10.1016/j.pss.2017.02.013\nAlbin, T. (2019). Machine learning and monte carlo based data analysis methods in cosmic\ndust research (PhD thesis). University of Stuttgart.\nAttree, N., Jorda, L., Groussin, O., Mottola, S., Thomas, N., Brouet, Y., Kührt, E., et\nal. (2019). Constraining models of activity on comet 67P/churyumov-gerasimenko with\nrosetta trajectory, rotation, and water production measurements. Astronomy and astrophysics. doi:10.1051/0004-6361/201834415\nBehar, E., Nilsson, H., Alho, M., Goetz, C., & Tsurutani, B. (2017). The birth and growth\nof a solar wind cavity around a comet-rosetta observations. Monthly Notices of the Royal\nAstronomical Society, 469(Suppl_2), S396-S403. doi:10.1093/mnras/stx1871\nBehar, E., Nilsson, H., Wieser, G. S., Nemeth, Z., Broiles, T., & Richter, I. (2016). Mass\nloading at 67P/churyumov-gerasimenko: A case study. Geophysical Research Letters,\n43(4), 1411-1418. doi:10.1002/2015gl067436\nBurrell, A. G., Halford, A., Klenzing, J., Stoneback, R., Morley, S. K., Annex, A., Laundal,\nK., et al. (2018). Snakes on a spaceship-an overview of python in heliophysics. Journal\nof Geophysical Research: Space Physics, 123(12), 10-384. doi:10.1029/2018ja025877\nCosta, M., & Grass, M. (2018). SPICE-based python packages for solar system exploration\ngeometry exploitation. In European planetary science congress (Vol. 12, pp. EPSC2018-\n53). Retrieved from https://ui.adsabs.harvard.edu/abs/2018EPSC...12...53C\nHackett, T. M. (2019). Applying artificial intelligence to space communications networks:\nCognitive real-time link layer adaptations through rapid orbit planning (PhD thesis).\nThe Pennsylvania State University. Retrieved from https://etda.libraries.psu.edu/catalog/\n16634tmh5344\nPorter, S. B., Buie, M. W., Parker, A. H., Spencer, J. R., Benecchi, S., Tanga, P., Verbiscer,\nA., et al. (2018). High-precision Orbit Fitting and Uncertainty Analysis of (486958) 2014\nMU69. The Astronomical Journal, 156(1), 20. doi:10.3847/1538-3881/aac2e1",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6505,
+   "char_end": 7321,
+   "text": "Stansby, D., Rai, Y., Broll, J., Shaw, S., & others. (2019). HelioPy: Heliospheric and\nplanetary physics library. Astrophysics Source Code Library. doi:10.5281/zenodo.1009079\nWilson, C. (2017). See how the solar eclipse will look from anywhere in the u.s. Time Magazine. Retrieved from https://time.com/4882923/total-solar-eclipse-map-places-view/\nWilson, T., & Xiong, X. (2016). Scheduling observations of celestial objects for Earth observing sensor calibration. In R. Meynart, S. P. Neeck, T. Kimura, & H. Shimoda (Eds.),\nSensors, Systems, and Next-Generation Satellites XX. SPIE. doi:10.1117/12.2240648\nZangari, A. M., Finley, T. J., Alan Stern, S., & Tapley, M. B. (2018). Return to the kuiper\nbelt: Launch opportunities from 2025 to 2040. Journal of Spacecraft and Rockets, 56(3),\n919-930. doi:10.2514/1.a34329",
+   "margin_text": ""
+  }
+ ]
+}

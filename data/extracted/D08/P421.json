@@ -1,0 +1,102 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P421",
+ "doi": "10.21105/jose.00037",
+ "title": "Python for Atmosphere and Ocean Scientists",
+ "pdf_file": "data/pdfs/D08/10.21105.jose.00037.pdf",
+ "pdf_sha256": "96942ff76af1a3e7f39f2098f9d1585869d42fa58643acce05d5afcb3db2c337",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 133,
+   "doc_offset": 133,
+   "heading_end": 140,
+   "bbox": [
+    166.9,
+    246.0,
+    228.2,
+    260.3
+   ],
+   "section_end": 2518
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 2518,
+   "doc_offset": 2518,
+   "heading_end": 2535,
+   "bbox": [
+    166.9,
+    639.3,
+    269.2,
+    651.2
+   ],
+   "section_end": 5032
+  },
+  {
+   "heading": "Future directions",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1817,
+   "doc_offset": 5032,
+   "heading_end": 5049,
+   "bbox": [
+    166.9,
+    390.5,
+    259.4,
+    402.4
+   ],
+   "section_end": 5631
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2416,
+   "doc_offset": 5631,
+   "heading_end": 5641,
+   "bbox": [
+    166.9,
+    523.6,
+    237.6,
+    537.9
+   ],
+   "section_end": 6524
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 3213,
+   "text": "Python for Atmosphere and Ocean Scientists\nDamien B Irving1\n\n1 Commonwealth Scientific and Industrial Research Organisation (CSIRO)\n\nSummary\n\nPython is rapidly emerging as the programming language of choice for data analysis in\nthe atmosphere and ocean sciences. By consulting online tutorials and help pages, most\nresearchers in this community are able to pick up the basic syntax and programming\nconstructs (e.g., loops, lists and conditionals). This self-taught knowledge is sufficient to\nget work done, but it often involves spending hours to do things that should take minutes,\nreinventing a lot of wheels, and a nagging uncertainty at the end of it all regarding the\nreliability and reproducibility of the results. To help address these issues, the Python\nfor Atmosphere and Ocean Scientists educational materials cover a suite of programming\nand data management best practices that are not so easy to glean from a quick Google\nsearch.\nThe materials contain everything required to run a one-day workshop. This includes\ndata files, software installation instructions and lesson plans (complete with exercises and\nsolutions), which double as teaching notes for instructors and a reference for learners to\nrefer back to. For those unable to attend a workshop, it is also possible to work through the\nlessons independently. The skills covered in the lessons are presented in the context of a\ntypical data analysis task: creating a command line program that plots the average rainfall\nfor any given month, so that the output from two different global climate models can be\ncompared visually. After giving an overview of the PyAOS stack (i.e., the ecosystem of\nlibraries used in the atmosphere and ocean sciences) and the management of software\nenvironments using conda, the lessons introduce the basic Python commands required\nto create the plot. Those commands are then refactored to be more modular/reusable\n(using functions) before being transferred to a stand-alone script that can be executed\nfrom the command line. Changes to that script are then tracked using version control as\nfurther edits are made to implement common defensive programming strategies and to\nrecord the provenance of the input data files and output figures. Along the way, the basics\nof the Network Common Data Form (netCDF) file format and associated “climate and\nforecasting” metadata convention are introduced. The raster (or “gridded”) output from\nweather, climate and/or ocean models is almost universally archived using this format.\n\nStatement of need\n\nThe inspiration for the materials was the world-renowned Software Carpentry initiative\n(G. Wilson, 2014). In 2013, the author was involved in organising the first ever Software\nCarpentry workshops outside of Europe and North America, one of which was held alongside the annual conference of the Australian Meteorological and Oceanographic Society\n(AMOS) in Melbourne, Australia. He then trained up as a Software Carpentry instructor and taught workshops alongside the AMOS conference from 2014-2017, as well as\nother ad hoc workshops in various meteorology and oceanography departments. While\nthese workshops were very popular and well received, there was clearly demand for a",
+   "margin_text": "DOI: 10.21105/jose.00037\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 22 October 2018\nPublished: 21 January 2019\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3215,
+   "char_end": 6524,
+   "text": "workshop designed specifically for atmosphere and ocean scientists. Instead of teaching\ngeneric skills in the hope that people would figure out how to apply them in their own\ncontext (i.e., in the context of netCDF files, the PyAOS stack, etc.), such a workshop\nwould teach programming (G. Wilson et al., 2014), data management and reproducible\nresearch (Irving, 2016) skills in the atmosphere and ocean science context. This idea of\ndiscipline (or data-type) specific workshops was the driving force behind the establishment of the Data Carpentry initiative, so it was with their assistance that these materials\nwere developed. The first pilot workshops were held in 2018 at the AMOS Conference\nin Sydney and at Woods Hole Oceanographic Institution in Massachusetts. The materials have since been formally endorsed and released for use by the wider Data Carpentry\ninstructor community.\nCarpentries workshops (i.e., Data Carpentry and Software Carpentry) are taught by\nvolunteer instructors, trained in pedagogy (G. Wilson, 2018), who focus on creating a\nmotivating and engaging environment for learners. The one-day Python for Atmosphere\nand Ocean Scientists workshop is no different, and incorporates a number of teaching\npractices that make it effective and enjoyable. These include a code of conduct to ensure\nthe workshop is welcoming, live coding by the instructor, peers teaching peers, continuous\nopportunity for feedback, collaborative note taking, a lesson design that avoids cognitive\noverload, regular challenges/quizzes and learners work in a familiar environment by using\ntheir own laptop (G. Wilson, 2014). Of course, the materials can also be adapted and\nused in other forums. The first few modules, for instance, are being used in a third year\nundergraduate subject at the University of Wollongong.\n\nFuture directions\n\nGoing forward, it is hoped that these materials can be collaboratively updated and improved (at the associated GitHub repository) by the atmosphere and ocean science community (Devenyi et al., 2018). Additional topics that could be covered include strategies\nand best practices for remapping data from one grid to another, processing very large\ndata arrays (i.e., to reduce processing time and to avoid memory errors) and workflow\nmanagement. These topics are especially relevant for the oceanography community, as\nocean models tend to output large data arrays on complex grids.\n\nReferences\n\nDevenyi, G. A., Emonet, R., Harris, R. M., Hertweck, K. L., Irving, D., Milligan, I.,\n& Wilson, G. (2018). Ten simple rules for collaborative lesson development. PLOS\nComputational Biology, 14, e1005963. doi:10.1371/journal.pcbi.1005963\nIrving, D. (2016). A minimum standard for publishing computational results in the\nweather and climate sciences. Bulletin of the American Meteorological Society, 97, 1149-\n1158. doi:10.1175/BAMS-D-15-00010.1\nWilson, G. (2014). Software Carpentry: lessons learned. F1000Research, 3, 62. doi:10.\n12688/f1000research.3-62.v2\nWilson, G. (2018). Teaching tech together (p. 300). lulu.com. Retrieved from http:\n//teachtogether.tech/\nWilson, G., Aruliah, D. A., Brown, C. T., Chue Hong, N. P., Davis, M., Guy, R. T.,\nHaddock, S. H. D., et al. (2014). Best practices for scientific computing. PLoS Biology,\n12, e1001745. doi:10.1371/journal.pbio.1001745",
+   "margin_text": ""
+  }
+ ]
+}

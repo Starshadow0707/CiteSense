@@ -1,0 +1,183 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P347",
+ "doi": "10.21105/joss.07098",
+ "title": "Mango.jl: A Julia-Based Multi-Agent Simulation Framework",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.07098.pdf",
+ "pdf_sha256": "8281efbda8aa3f8fa0f3a62ae96f5319ca2c5706f93face4e2c6d763999a1928",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 325,
+   "doc_offset": 325,
+   "heading_end": 332,
+   "bbox": [
+    166.9,
+    279.2,
+    223.2,
+    293.2
+   ],
+   "section_end": 1815
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1815,
+   "doc_offset": 1815,
+   "heading_end": 1832,
+   "bbox": [
+    166.9,
+    568.4,
+    279.9,
+    582.3
+   ],
+   "section_end": 3572
+  },
+  {
+   "heading": "Related Frameworks",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 653,
+   "doc_offset": 3572,
+   "heading_end": 3590,
+   "bbox": [
+    166.9,
+    222.0,
+    289.1,
+    235.9
+   ],
+   "section_end": 4809
+  },
+  {
+   "heading": "Performance",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1890,
+   "doc_offset": 4809,
+   "heading_end": 4820,
+   "bbox": [
+    166.9,
+    445.6,
+    242.4,
+    459.5
+   ],
+   "section_end": 6060
+  },
+  {
+   "heading": "Basic Example",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 809,
+   "doc_offset": 6060,
+   "heading_end": 6073,
+   "bbox": [
+    166.9,
+    234.0,
+    255.2,
+    247.9
+   ],
+   "section_end": 8184
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 606,
+   "doc_offset": 8184,
+   "heading_end": 8200,
+   "bbox": [
+    166.9,
+    323.6,
+    281.3,
+    337.6
+   ],
+   "section_end": 8322
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 744,
+   "doc_offset": 8322,
+   "heading_end": 8332,
+   "bbox": [
+    166.9,
+    392.3,
+    231.8,
+    406.2
+   ],
+   "section_end": 11890
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2917,
+   "text": "Mango.jl: A Julia-Based Multi-Agent Simulation\nFramework\nJens Sager 1,2* and Rico Schrage 1,2*\n\n1 Digitalized Energy Systems Group, Carl von Ossietzky Universität Oldenburg, 26129 Oldenburg,\nGermany 2 Energy Division, OFFIS Institute for Information Technology, 26121 Oldenburg, Germany *\nThese authors contributed equally.\n\nSummary\nMulti-agent simulations are inherently complex, making them difficult to implement, maintain,\nand optimize. An agent, as defined by Russell & Norvig (2010), is software that perceives\nits environment through sensors and acts upon it using actuators. Mango.jl is a simulation\nframework for multi-agent systems implemented in Julia (Bezanson et al., 2017). It enables\nquick implementations of multiple communicating agents, either spanning multiple devices or\nin a single local environment.\nFor the design process, Mango.jl provides a general structure and a role concept to help\ndevelop modular and loosely coupled agents. This is aided by the built-in task scheduler,\nwith convenience methods to easily schedule timed and repeated tasks that are executed\nasynchronously.\nAgents communicate with each other via message exchange. Each agent is associated with\na container that handles network operations for one or more agents. Messages may be sent\ndirectly via TCP connections or indirectly using an MQTT broker. This way, Mango.jl makes\nit easy to set up multi-agent simulations on multiple hardware devices.\nMango agents can run in real-time or using simulated time, with either discrete event or\nstepped time versions. This is useful for simulations, where simulated time should run much\nfaster than real-time. These non-real-time simulation modes also enable the user to simulate\nthe communication to validate the robustness of multi-agent systems against communication\nissues.\n\nStatement of need\nApplications of multi-agent systems can be found in various fields, such as in distributed\noptimization (Yang et al., 2019), reinforcement learning (Gronauer & Diepold, 2022), robotics\n(Chen et al., 2019), and more. Many of these systems are highly complex and feature\nheterogeneous and interacting actors. This makes them inherently difficult to model and\ndevelop. Therefore, a structured development framework to support this process is a valuable\nasset.\nWhile Mango.jl is a general purpose multi-agent framework, we will focus on energy systems\nin the following as this is the domain the authors are most familiar with.\nMany of the ideas for Mango.jl are based on the existing Python framework mango (Schrage et\nal., 2024). The main reason for this Julia-based version is to allow better focus on simulation\nperformance, enabling larger scales of multi-agent simulations. This is especially relevant\nin the energy domain, where an increasing amount of energy resources (e.g., batteries and\nPV-generators) have distributed ownership, competing goals and contribute to the same power",
+   "margin_text": "DOI: 10.21105/joss.07098\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mehmet Hakan Satman\n\nReviewers:\n• @aurorarossi\n• @Tortar\n\nSubmitted: 07 August 2024\nPublished: 01 October 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2919,
+   "char_end": 5249,
+   "text": "grid. Large scale multi-agent simulations allow researchers to study the behavior of these\nparticipants in energy markets and grid simulations.\nThe Python version of mango has already been successfully applied to various research areas\nin the energy domain, including coalition formation in multi-energy networks (Schrage &\nNieße, 2023), distributed market participation of battery storage units (Tiemann et al., 2022),\ndistributed black start (Stark et al., 2021), and investigating the impact of communication\ntopologies on distributed optimization heuristics (Holly & Nieße, 2021). New Julia-based\nprojects using Mango.jl are in active development.\n\nRelated Frameworks\nTo our knowledge, there is no Julia-based multi-agent framework with a focus on agent\ncommunication and distributed operation like Mango.jl.\nAgents.jl (Datseris et al., 2022) is a multi-agent framework for modeling agent interactions in\na defined space to observe emergent properties like in animal flocking behavior or the spreading\nof diseases. This puts it in line with frameworks like mesa (Kazil et al., 2020) and NetLogo\n(Tisue & Wilensky, 2004). These have a different scope than Mango.jl, which is more focused\non agent communication and internal agent logic for software applications.\nJADE (Bellifemine et al., 2001) and JIAC (Lützenberger et al., 2013) are Java frameworks\nof similar scope but are not actively developed anymore. JACK (Winikoff, 2005) provides a\nlanguage and tools to implement communicating agents but is discontinued and proprietary.\nThe agentframework (Zhang, 2022) is based on JavaScript and has less focus on communication\nthan Mango.jl. Lastly, the original Python version of mango (Schrage et al., 2024) is of course\nmost similar in scope, but makes it more difficult to write high performance simulations, due\nto the use of asyncio and the lack of native multi-threading in Python.\n\nPerformance\n\nFigure 1: Performance comparison of Python and Julia mango.\n\nThe performance of the Python and Julia versions of mango were benchmarked against each\nother. The results are shown in Figure 1 and the relevant code is available at mango_benchmark.\nThe aim of these scenarios is to measure the performance of the frameworks’ core features.\nThis mainly means it measures how efficiently tasks are scheduled and messages are sent and",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5251,
+   "char_end": 7576,
+   "text": "handled. To achieve this, benchmark scenarios have agents set up in a small world topology\ncommunicating a fixed number of messages between each other while performing simulated\nworkloads. All workloads in the agents are entirely simulated by static delays. Thus, the\nbenchmarks assume that workloads in Python and Julia are identical.\nThe main advantage of Mango.jl is in the ease of parallelization. Python can, in some cases,\nreach similar performance using subprocesses for parallel execution to circumvent the limitations\nof the Python global interpreter lock. Compared to native threads in Julia, however, this is\nmore prone to issues with the operating system, because it requires large numbers of file handles\nto operate the subprocesses. Overall, it is easier to get high performance from Mango.jl.\n\nBasic Example\n\nIn this example, we define two agents in two containers (i.e., at different addresses) that pass\nmessages to each other directly via TCP. Containers can be set up and equipped with the\nnecessary TCP protocol.\nusing Mango\n\n# Create the container instances with TCP protocol\ncontainer = create_tcp_container(\"127.0.0.1\", 5555)\ncontainer2 = create_tcp_container(\"127.0.0.1\", 5556)\n\nNow, we need to define the agents. An agent in Mango.jl is a struct defined with the @agent\nmacro. We define a TCPPingPongAgent that has an internal counter for incoming messages.\n@agent struct TCPPingPongAgent\ncounter::Int\nend\n\nAfter creation, agents have to be registered to their respective container.\n# Create instances of ping pong agents\nping_agent = TCPPingPongAgent(0)\npong_agent = TCPPingPongAgent(0)\n\n# register each agent to a container and give them a name\nregister(container, ping_agent, \"Agent_1\")\nregister(container2, pong_agent, \"Agent_2\")\n\nWhen an incoming message is addressed to an agent, its container will call the handle_message\nfunction for it. Using Julia’s multiple dispatch, we can define a new handle_message method\nfor our agent.\n\n# Override the default handle_message function for ping pong agents\nfunction Mango.handle_message(agent::TCPPingPongAgent, message::Any, meta::Any)\nagent.counter += 1\n\nprintln(\n\"$(agent.aid) got a message: $message.\" *\n\"This is message number: $(agent.counter) for me!\"\n)\n\n# doing very important work\nsleep(0.5)\n\nif message == \"Ping\"\nreply_to(agent, \"Pong\", meta)",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7578,
+   "char_end": 10183,
+   "text": "elseif message == \"Pong\"\nreply_to(agent, \"Ping\", meta)\nend\nend\n\nWith all this in place, we can send a message to the first agent to start the repeated message\nexchange. To do this, we need to start the containers so that they listen for incoming messages\nand send the initiating message. The best way to start the container message loops and ensure\nthey are correctly shut down in the end is the activate(containers) function.\nactivate([container, container2]) do\nsend_message(ping_agent, \"Ping\", address(pong_agent))\n\n# wait for 5 messages to have been sent\nwhile ping_agent.counter < 5\nsleep(1)\nend\nend\n\nAcknowledgements\n\nThis work has been partly funded by the Deutsche Forschungsgemeinschaft (DFG, German\nResearch Foundation) - 359941476.\n\nReferences\n\nBellifemine, F., Poggi, A., & Rimassa, G. (2001). JADE: A FIPA2000 compliant agent development environment. Proceedings of the Fifth International Conference on Autonomous\nAgents, 216-217. https://doi.org/10.1145/375735.376120\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A fresh approach to\nnumerical computing. SIAM Review, 59(1), 65-98. https://doi.org/10.1137/141000671\nChen, F., Ren, W., & others. (2019). On the control of multi-agent systems: A survey.\nFoundations and Trends® in Systems and Control, 6(4), 339-499. https://doi.org/10.\n1561/2600000019\nDatseris, G., Vahdati, A. R., & DuBois, T. C. (2022). Agents.jl: A performant and\nfeature-full agent-based modeling software of minimal code complexity. SIMULATION,\n003754972110688. https://doi.org/10.1177/00375497211068820\nGronauer, S., & Diepold, K. (2022). Multi-agent deep reinforcement learning: A survey. Artificial Intelligence Review, 55(2), 895-943. https://doi.org/10.1007/s10462-021-09996-w\nHolly, S., & Nieße, A. (2021). Dynamic communication topologies for distributed heuristics in\nenergy system optimization algorithms. 2021 16th Conference on Computer Science and\nIntelligence Systems (FedCSIS), 191-200. https://doi.org/10.15439/2021F60\nKazil, J., Masad, D., & Crooks, A. (2020). Utilizing Python for agent-based modeling: The\nmesa framework. In R. Thomson, H. Bisgin, C. Dancy, A. Hyder, & M. Hussain (Eds.),\nSocial, cultural, and behavioral modeling (pp. 308-317). Springer International Publishing.\nhttps://doi.org/10.1007/978-3-030-61255-9_30\nLützenberger, M., Küster, T., Konnerth, T., Thiele, A., Masuch, N., Heßler, A., Keiser, J.,\nBurkhardt, M., Kaiser, S., & Albayrak, S. (2013). JIAC V: A MAS framework for industrial\napplications. Proceedings of the 2013 International Conference on Autonomous Agents\nand Multi-Agent Systems, 1189-1190.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10185,
+   "char_end": 11890,
+   "text": "Russell, S. J., & Norvig, P. (2010). Artificial intelligence: A modern approach. Prentice Hall.\nSchrage, R., & Nieße, A. (2023). Influence of adaptive coupling points on coalition formation in multi-energy systems. Applied Network Science, 8(1). https://doi.org/10.1007/\ns41109-023-00553-8\nSchrage, R., Sager, J., Hörding, J. P., & Holly, S. (2024). Mango: A modular Python-based\nagent simulation framework. SoftwareX, 27, 101791. https://doi.org/10.1016/j.softx.2024.\n101791\nStark, S., Volkova, A., Lehnhoff, S., & Meer, H. de. (2021). Why your power system\nrestoration does not work and what the ICT system can do about it. Proceedings of\nthe Twelfth ACM International Conference on Future Energy Systems, 269-273. https:\n//doi.org/10.1145/3447555.3465415\nTiemann, P. H., Nebel-Wenner, M., Holly, S., Frost, E., Jimenez Martinez, A., & Nieße, A.\n(2022). Operational flexibility for multi-purpose usage of pooled battery storage systems.\nEnergy Informatics, 5(1), 1-13. https://doi.org/10.1186/s42162-022-00209-4\nTisue, S., & Wilensky, U. (2004). Netlogo: A simple environment for modeling complexity.\nInternational Conference on Complex Systems, 21, 16-21.\nWinikoff, M. (2005). JACK™ intelligent agents: An industrial strength platform. Multi-Agent\nProgramming: Languages, Platforms and Applications, 175-193. https://doi.org/10.1007/\n0-387-26350-0_7\nYang, T., Yi, X., Wu, J., Yuan, Y., Wu, D., Meng, Z., Hong, Y., Wang, H., Lin, Z., &\nJohansson, K. H. (2019). A survey of distributed optimization. Annual Reviews in Control,\n47, 278-305. https://doi.org/10.1016/j.arcontrol.2019.05.006\nZhang, L. (2022). Agentframework (2.0.1) [last access 07-08-2024]. https://github.com/\nagentframework/agentframework",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P097",
+ "doi": "10.21105/joss.04747",
+ "title": "LenslessPiCam: A Hardware and Software Platform for Lensless Computational Imaging with a Raspberry Pi",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.04747.pdf",
+ "pdf_sha256": "d541e987bc5cc492dd51af5d5bd458bee3874f0c4474f27f7778bd73964b2a64",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 9,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 230,
+   "doc_offset": 230,
+   "heading_end": 237,
+   "bbox": [
+    166.9,
+    271.5,
+    223.2,
+    285.4
+   ],
+   "section_end": 1849
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1849,
+   "doc_offset": 1849,
+   "heading_end": 1866,
+   "bbox": [
+    166.9,
+    530.9,
+    279.9,
+    544.8
+   ],
+   "section_end": 5584
+  },
+  {
+   "heading": "Contributions",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 443,
+   "doc_offset": 5584,
+   "heading_end": 5597,
+   "bbox": [
+    166.9,
+    657.6,
+    247.9,
+    671.5
+   ],
+   "section_end": 8015
+  },
+  {
+   "heading": "High-level, modular functionality for reconstructions",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1993,
+   "doc_offset": 8015,
+   "heading_end": 8068,
+   "bbox": [
+    166.9,
+    670.0,
+    480.5,
+    683.9
+   ],
+   "section_end": 9661
+  },
+  {
+   "heading": "Efficient reconstruction",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1183,
+   "doc_offset": 9661,
+   "heading_end": 9685,
+   "bbox": [
+    166.9,
+    377.4,
+    307.2,
+    391.4
+   ],
+   "section_end": 11336
+  },
+  {
+   "heading": "Quantifying performance",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 149,
+   "doc_offset": 11336,
+   "heading_end": 11359,
+   "bbox": [
+    166.9,
+    143.8,
+    315.9,
+    157.8
+   ],
+   "section_end": 13223
+  },
+  {
+   "heading": "Measured and simulated data",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 2036,
+   "doc_offset": 13223,
+   "heading_end": 13250,
+   "bbox": [
+    166.9,
+    711.7,
+    345.8,
+    725.6
+   ],
+   "section_end": 15154
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 8,
+   "page_offset": 109,
+   "doc_offset": 15154,
+   "heading_end": 15164,
+   "bbox": [
+    166.9,
+    144.3,
+    231.6,
+    158.2
+   ],
+   "section_end": 15749
+  },
+  {
+   "heading": "Acknowledgements and disclosure of funding",
+   "number": "",
+   "level": 1,
+   "page": 8,
+   "page_offset": 704,
+   "doc_offset": 15749,
+   "heading_end": 15791,
+   "bbox": [
+    166.9,
+    314.1,
+    436.6,
+    328.0
+   ],
+   "section_end": 16318
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 8,
+   "page_offset": 1273,
+   "doc_offset": 16318,
+   "heading_end": 16328,
+   "bbox": [
+    166.9,
+    448.1,
+    231.8,
+    462.0
+   ],
+   "section_end": 19927
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3175,
+   "text": "LenslessPiCam: A Hardware and Software Platform for\nLensless Computational Imaging with a Raspberry Pi\nEric Bezzam 1, Sepand Kashani 1, Martin Vetterli 1, and Matthieu\nSimeoni 1\n\n1 École Polytechnique Fédérale de Lausanne (EPFL)\n\nSummary\nLensless imaging seeks to replace or remove the lens in a conventional imaging system. The\nearliest cameras were in fact lensless, relying on long exposure times to form images on the other\nend of a small aperture in a darkened room/container (camera obscura). The introduction of\na lens allowed for more light throughput and therefore shorter exposure times, while retaining\nsharp focus. The incorporation of digital sensors readily enabled the use of computational\nimaging techniques to post-process and enhance raw images (e.g. via deblurring, inpainting,\ndenoising, sharpening). Recently, imaging scientists have started leveraging computational\nimaging as an integral part of lensless imaging systems, allowing them to form viewable images\nfrom the highly multiplexed raw measurements of lensless cameras (see (Boominathan et\nal., 2022) and references therein for a comprehensive treatment of lensless imaging). This\nrepresents a real paradigm shift in camera system design as there is more flexibility to cater the\nhardware to the application at hand (e.g., lightweight or flat designs). This increased flexibility\ncomes, however, at the price of a more demanding post-processing of the raw digital recordings\nand a tighter integration of sensing and computation, often difficult to achieve in practice\ndue to inefficient interactions between the various communities of scientists involved. With\nLenslessPiCam, we provide an easily accessible hardware and software framework to enable\nresearchers, hobbyists, and students to implement and explore practical and computational\naspects of lensless imaging.\n\nStatement of need\nBeing at the interface of hardware, software, and algorithm design, the field of lensless imaging\nnecessitates a broad array of competences that might deter newcomers to the field. The\npurpose of LenslessPiCam is to provide a complete toolkit with low-cost, accessible hardware\ndesigns and open-source software, to quickly enable the exploration of novel ideas for hardware,\nsoftware, and algorithm design.\nThe DiffuserCam tutorial (Biscarrat et al., 2018) served as a great starting point to the present\ntoolkit as it demonstrates that a working lensless camera can be built with cheap hardware: a\nRaspberry Pi, the Camera Module 2, and double-sided tape. The authors also provide Python\nimplementations of two image reconstruction algorithms: variants of gradient descent (GD)\nwith a non-negativity constraint; and the alternating direction method of multipliers (ADMM)\n(Boyd et al., 2011) with an additional total variation (TV) prior.\nThe resolution and quality of the reconstructed images for the DiffuserCam tutorial is poor\nand the processing pipeline is limited to grayscale reconstruction. With LenslessPiCam, we\nimprove the reconstruction by using the newer HQ camera as well as a more versatile and\ngeneric RGB computational imaging pipeline. See Figure 1 for a comparison between the two\ncameras.",
+   "margin_text": "DOI: 10.21105/joss.04747\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Dana Solav\nReviewers:\n• @raolivei13\n• @siddiquesalman\n\nSubmitted: 21 March 2022\nPublished: 26 June 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3177,
+   "char_end": 5139,
+   "text": "Figure 1: ADMM reconstruction of (a) an image of thumbs-up on a phone 40 cm away for (b) the\noriginal DiffuserCam tutorial (Biscarrat et al., 2018) and (c) our camera with RGB support.\n\nSimilar to (Biscarrat et al., 2018), the core image reconstruction functionality of LenslessPiCam\ndepends on NumPy (Harris et al., 2020) and SciPy (Virtanen et al., 2020). Moreover,\nLenslessPiCam also provides support for Pycsou (Simeoni, 2021), a universal and reusable\nsoftware environment providing key computational imaging functionalities and tools with\ngreat modularity and interoperability. This results in a more flexible reconstruction workflow,\nallowing for the quick prototyping of advanced post-processing schemes with more sophisticated\nimage priors. PyTorch (Paszke et al., 2017) support also enables the use of GPUs for faster\nreconstruction, and the use of deep learning for image reconstruction.\nLenslessPiCam is designed to be used by researchers, hobbyists, and students. In the past,\nwe have found such open-source hardware and software platforms to be a valuable resource\nfor researchers (Bezzam et al., 2017) and students alike (Bezzam et al., 2019). Moreover,\nwe have used LenslessPiCam in our own work for performing measurements, simulating data,\nand image reconstruction (Bezzam et al., 2022), and in our graduate-level signal processing\ncourse as a final project. Figure 2 demonstrates reconstructed images of our students using\nLenslessPiCam and images that were projected on a monitor 40cm away; the figure is adapted\nfrom this report.\n\nFigure 2: Reconstructions of images displayed on a monitor. “Original” is displayed on the monitor, and\n\neach subsequent row represents a reconstruction with (1) an L2 data fidelity between the measurement\nand the propagated image estimate (using a measured PSF) and (2) different priors/regularizers on the\nimage estimate: L2 sparsity, non-negativity and total variation (TV), non-negativity, and L1 sparsity.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5141,
+   "char_end": 6020,
+   "text": "As opposed to Figure 1 and Figure 2, which show reconstructions of back-illuminated objects,\nFigure 3 demonstrates reconstructions of objects illuminated with an external source.\n\nFigure 3: Reconstruction of objects 25cm away, illuminated with a lamp.\n\nFigure 4 demonstrates the field-of-view (FOV) of the proposed system with double-sided tape.\nObjects are 40cm away.\n\nFigure 4: Experimental field-of-view (FOV) of tape-based LenslessPiCam.\n\nContributions\n\nWith respect to the DiffuserCam tutorial (Biscarrat et al., 2018), we have made the following\ncontributions. In terms of hardware, as shown in Figure 5, we:\n• make use of the HQ camera sensor ($50): 4056 x 3040 pixels (12.3 MP) and 7.9 mm\nsensor diagonal, compared to 3280 × 2464 pixels (8.1 MP) and 4.6 mm sensor diagonal\nfor the Camera Module 2 ($30). A tutorial for building our proposed camera can be\nfound on Medium;",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6022,
+   "char_end": 8476,
+   "text": "• provide the design and firmware for a cheap point source generator (needed for calibration),\nwhich consists of an Arduino, a white LED, and a cardboard box. A tutorial for building\nthis system can be found on Medium.\n\nFigure 5: (a) LenslessPiCam, (b) point source generator (inside) and (c) (outside).\n\nWith respect to reconstruction algorithms, we:\n• provide significantly faster implementations of GD and ADMM;\n• extend the above reconstructions to RGB;\n• provide PyTorch / GPU support;\n• provide an object-oriented structure that is easy to extend for exploring new algorithms;\n• provide an object-oriented interface to Pycsou for solving lensless imaging inverse\nproblems. Pycsou is a Python package for solving inverse problems of the form\nmin 𝐹(y, Gx)\n+\n𝜆ℛ(x),\n(1)\nx∈ℝ𝑁\nwhere 𝐹 is a data-fidelity term between the observed and predicted measurements y\nand Gx, respectively, ℛ is a regularization component (could consist of more than one\nprior), and 𝜆 > 0 controls the amount of regularization.\nWe also provide functionalities to:\n• remotely display data on an external monitor (as done for Figure 2), which can be used\nto automate raw data measurements to, e.g., gather a dataset;\n• simulate measurements, given a point spread function (PSF) of a lensless camera. A\ntutorial can be found on Medium;\n• evaluate reconstructions on a variety of metrics: mean squared error (MSE), peak\nsignal-to-noise ratio (PSNR), structural similarity index measure (SSIM), and learned\nperceptual image patch similarity (LPIPS). A tutorial can be found on Medium;\n• quantitatively evaluate the PSF of the lensless camera.\nAs previous noted, we have written a set of Medium articles to guide users through the process\nof building and using the proposed lensless camera. An overview of these articles can be found\nhere. A ReadTheDocs page also provides an overview of all the available features.\nIn the following sections, we describe some of these contributions, and quantify them (where\nappropriate).\n\nHigh-level, modular functionality for reconstructions\nThe core algorithmic component of LenslessPiCam is the abstract class lensless.ReconstructionAlgorithm.\nThe three reconstruction strategies available in LenslessPiCam derive from this class:\n• lensless.GradientDescient: projected GD with a non-negativity constraint. Two accelerated approaches are also available: lensless.NesterovGradientDescent (Nesterov,\n1983) and lensless.FISTA (Beck & Teboulle, 2009);",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8478,
+   "char_end": 11185,
+   "text": "• lensless.ADMM: ADMM with a non-negativity constraint and a TV regularizer;\n• lensless.APGD: accelerated proximal GD with Pycsou as a backend. Any differentiable\nor proximal operator can be used as long as it is compatible with Pycsou, namely derives\nfrom one of DiffFunc or ProxFunc.\n\nOne major advantage of deriving from lensless.ReconstructionAlgorithm is that code\nduplication across algorithm can be minimized as it handles most of the common functionality,\ni.e., efficiently computing 2D Fourier transforms (needed to solve Equation 1), iteration logic,\nsaving intermediate outputs, and visualization. Using a reconstruction algorithm that derives\nfrom it boils down to three steps:\n1. Creating an instance of the reconstruction algorithm.\n2. Setting the data.\n3. Applying the algorithm.\nFor example, for ADMM (full example in scripts/recon/admm.py):\nrecon = ADMM(psf)\nrecon.set_data(data)\nres = recon.apply(n_iter=n_iter)\n\nExample reconstruction scripts can be found in scripts/recon. The Hydra framework (Yadan,\n2019) is used to configure the various reconstruction algorithms, with the default configuration\n(defaults_recon.yaml) and others located in the configs folder.\n\nEfficient reconstruction\nIn Table 1, we compare the processing time of DiffuserCam’s and LenslessPiCam’s implementations for grayscale reconstruction of:\n1. GD using FISTA with a non-negativity constraint.\n2. ADMM with a non-negativity constraint and a TV regularizer.\nThe DiffuserCam implementations can be found here, while lensless.APGD and lensless.ADMM\nare used for LenslessPiCam. The comparison is done on a Dell Precision 5820 Tower X-Series\n(08B1) machine with an Intel i9-10900X 3.70 GHz processor (10 cores, 20 threads), running\nUbuntu 20.04.5 LTS and (when applicable) an NVIDIA RTX A5000 GPU.\n\nTable 1: Benchmark grayscale reconstruction. 300 iterations for gradient descent (GD) and 5 iterations\nfor alternating direction method of multipliers (ADMM).\n\nGD\nADMM\nDiffuserCam\n246 s\n6.81 s\nLenslessPiCam (numpy)\n21.1 s\n1.26 s\nLenslessPiCam (torch, CPU)\n4.32 s\n272 ms\nLenslessPiCam (torch, GPU)\n274 ms\n2.88 ms\n\nIn Table 1, we observe an 11.7x reduction in computation time for GD and a 2.4x reduction\nfor ADMM. This comes from:\n• our object-oriented implementation of the algorithms, which allocates all the necessary\nmemory beforehand and pre-computes data-independent terms, such as forward operators\nfrom the point spread function (PSF);\n• our use of the real-valued fast Fourier transform (FFT), which is possible since we are\nworking with image intensities. Our convolver/deconvolver is implemented as an object -\nRealFFTConvolve2D - that pre-computes the FFT of the PSF and supports SciPy and\nPyTorch backends.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11187,
+   "char_end": 13421,
+   "text": "When using a GPU (through PyTorch), we observe a significant reduction in computation time:\n898x and 2360x reduction for GD and ADMM, respectively.\n\nQuantifying performance\nTo methodically compare different reconstruction approaches, it is necessary to quantify the\nperformance. To this end, LenslessPiCam provides functionality to extract regions of interest\nfrom the reconstruction and compare them with the original image via multiple metrics:\n• Mean-squared error (MSE), where lower is better and the minimum value is 0;\n• Peak signal-to-noise ratio (PSNR), where higher is better with values given in decibels\n(dB);\n• Structural similarity index measure (SSIM), where values are within [-1, 1] and higher is\nbetter;\n• Learned perceptual image patch similarity (LPIPS) (Zhang et al., 2018a), where values\nare within [0, 1] and lower is better.\nMSE, PSNR, and SSIM are computed using skimage.metrics (Van der Walt et al., 2014),\nwhile LPIPS is computed using lpips (Zhang et al., 2018b). MSE and PNSR compare images\npixel-wise, while SSIM and LPIPS compare images patch-wise.\nFigure 6 and Table 2 show how a reconstruction can be evaluated against an original image,\nusing scripts/compute_metrics_from_original.py.\n\nFigure 6: Comparing lensless reconstruction (left) with original image displayed on a screen (right).\n\nTable 2: Metrics for Figure 6.\n\nMSE\nPSNR\nSSIM\nLPIPS\n0.164\n7.85 0.405\n0.645\n\nOne limitation with comparing the reconstructed image (from measurements) directly with the\noriginal image is that the lighting during measurement can lead to rather poor results on the\nmetrics, even though the content is visually similar (as in Figure 6). To mitigate this difference,\nwe can compare the reconstructed image with the image displayed on the screen, but captured\nwith a lensed camera. In the next section, we describe the functionalities LenslessPiCam\nprovides for collecting such data and using existing datasets. Alternatively, simulation can be\nused to compare reconstruction algorithms without having to collect data.\n\nMeasured and simulated data\nSometimes it may be of interest to perform an exhaustive evaluation on a large dataset.\nLenslessPiCam could be used for collecting such a dataset with the proposed camera",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13423,
+   "char_end": 15043,
+   "text": "by using the remote display and capture scripts, i.e. scripts/remote_display.py and\nscripts/remote_capture.py, respectively.\n\nMoreover, the authors of (Monakhova et al., 2019b) have already collected a dataset of\n25,000 parallel measurements, namely 25,000 pairs of DiffuserCam and lensed camera images\n(Monakhova et al., 2019a). LenslessPiCam offers functionality to evaluate a reconstruction\nalgorithm on the full dataset (100 GB), or a subset of 200 files (725 MB) that we have prepared.\nNote that this dataset is collected with a different lensless camera, but is nonetheless useful\nfor exploring reconstruction techniques.\nTable 3 shows the average metric results after applying 100 iterations of ADMM to the subset\nwe have prepared, using scripts/evaluate_mirflickr_admm.py.\n\nTable 3: Average metrics for 100 iterations of ADMM on a subset (200 files) of the DiffuserCam Lensless\nMirflickr Dataset.\n\nMSE\nPSNR\nSSIM\nLPIPS\n0.0797\n12.7 0.535\n0.585\n\nOne can also visualize the performance on a single file of the dataset, e.g., by using\nscripts/apply_admm_single_mirflickr.py to show how the reconstruction changes as the\nnumber of iterations increase.[^9] The final reconstruction and outputed metrics are shown in\nFigure 7 and Table 4.\n\nFigure 7: Visualizing performance of ADMM (100 iterations) on a single file of the DiffuserCam Lensless\nMirflickr Dataset.\n\nTable 4: Metrics for Figure 7.\n\nMSE\nPSNR\nSSIM\nLPIPS\n0.0682\n11.7 0.486\n0.504\n\nScripts inside scripts/sim show how to simulate lensless camera measurements given a PSF,\nmost notably with PyTorch compatibility for easy integration with machine learning tasks.",
+   "margin_text": ""
+  },
+  {
+   "page": 8,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 15045,
+   "char_end": 17879,
+   "text": "This approach can be used to conveniently compare reconstruction algorithms without having\nto collect data.\n\nConclusion\nIn summary, LenslessPiCam provides all the necessary hardware designs and software to build,\nuse, and evaluate a lensless camera with low-cost and accessible components. Furthermore, a\nsimulation framework allows users to experiment with lensless imaging without having to build\nthe camera. As we continue to use LenslessPiCam as a research and educational platform, we\nhope to investigate and incorporate:\n• computational refocusing and 3D imaging;\n• video reconstruction;\n• on-device reconstruction;\n• programmable masks;\n• data-driven, machine learning reconstruction techniques.\n\nAcknowledgements and disclosure of funding\nWe acknowledge feedback from Julien Fageot and the students during the first iteration of\nthis project in our graduate course.\nThis work was in part funded by the Swiss National Science Foundation (SNSF) under grants\nCRSII5 193826 “AstroSignals - A New Window on the Universe, with the New Generation\nof Large Radio-Astronomy Facilities” (M. Simeoni), 200 021 181 978/1 “SESAM - Sensing\nand Sampling: Theory and Algorithms” (E. Bezzam) and CRSII5 180232 “FemtoLippmann -\nDigital twin for multispectral imaging” (S. Kashani).\n\nReferences\n\nBeck, A., & Teboulle, M. (2009). A fast iterative shrinkage-thresholding algorithm for\nlinear inverse problems. SIAM Journal on Imaging Sciences, 2(1), 183-202. https:\n//doi.org/10.1137/080716542\nBezzam, E., Hoffet, A., & Prandoni, P. (2019). Teaching practical DSP with off-the-shelf\nhardware and free software. ICASSP 2019 - 2019 IEEE International Conference on\nAcoustics, Speech and Signal Processing (ICASSP), 7660-7664. https://doi.org/10.1109/\nICASSP.2019.8682923\nBezzam, E., Scheibler, R., Azcarreta, J., Pan, H., Simeoni, M., Beuchat, R., Hurley, P., Bruneau,\nB., Ferry, C., & Kashani, S. (2017). Hardware and software for reproducible research in\naudio array signal processing. 2017 IEEE International Conference on Acoustics, Speech and\nSignal Processing (ICASSP), 6591-6592. https://doi.org/10.1109/ICASSP.2017.8005297\nBezzam, E., Vetterli, M., & Simeoni, M. (2022). Privacy-enhancing optical embeddings for\nlensless classification. arXiv Preprint arXiv:2211.12864.\nBiscarrat, C., Parthasarathy, S., Kuo, G., & Antipa, N. (2018). Build your own DiffuserCam:\nTutorial. https://waller-lab.github.io/DiffuserCam/tutorial.html\nBoominathan, V., Robinson, J. T., Waller, L., & Veeraraghavan, A. (2022). Recent advances\nin lensless imaging. Optica, 9(1), 1-16. https://doi.org/10.1364/OPTICA.431361\nBoyd, S., Parikh, N., Chu, E., Peleato, B., & Eckstein, J. (2011). Distributed optimization\nand statistical learning via the alternating direction method of multipliers. Found. Trends\nMach. Learn., 3(1), 1-122. https://doi.org/10.1561/2200000016",
+   "margin_text": ""
+  },
+  {
+   "page": 9,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 17881,
+   "char_end": 19927,
+   "text": "Harris, C. R., Millman, K. J., Van Der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau,\nD., Wieser, E., Taylor, J., Berg, S., Smith, N. J., & others. (2020). Array programming\nwith NumPy. Nature, 585(7825), 357-362.\nMonakhova, K., Yurtsever, J., Kuo, G., Antipa, N., Yanny, K., & Waller, L. (2019a). Diffuser-\nCam lensless Mirflickr dataset. https://waller-lab.github.io/LenslessLearning/dataset.html\nMonakhova, K., Yurtsever, J., Kuo, G., Antipa, N., Yanny, K., & Waller, L. (2019b). Learned\nreconstructions for practical mask-based lensless imaging. Optics Express, 27(20), 28075.\nhttps://doi.org/10.1364/OE.27.028075\nNesterov, Y. E. (1983). A method for solving the convex programming problem with convergence rate 𝑂(1/𝑘2). Dokl. Akad. Nauk SSSR, 269, 543-547.\nPaszke, A., Gross, S., Chintala, S., Chanan, G., Yang, E., DeVito, Z., Lin, Z., Desmaison, A.,\nAntiga, L., & Lerer, A. (2017). Automatic differentiation in pytorch.\nSimeoni, M. (2021). Pycsou. In GitHub repository. GitHub. https://github.com/matthieumeo/\npycsou\nVan der Walt, S., Schönberger, J. L., Nunez-Iglesias, J., Boulogne, F., Warner, J. D., Yager,\nN., Gouillart, E., & Yu, T. (2014). Scikit-image: Image processing in python. PeerJ, 2,\ne453.\nVirtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D.,\nBurovski, E., Peterson, P., Weckesser, W., Bright, J., & others. (2020). SciPy 1.0:\nFundamental algorithms for scientific computing in python. Nature Methods, 17(3),\n261-272.\nYadan, O. (2019). Hydra - a framework for elegantly configuring complex applications. Github.\nhttps://github.com/facebookresearch/hydra\nZhang, R., Isola, P., Efros, A. A., Shechtman, E., & Wang, O. (2018a). The unreasonable\neffectiveness of deep features as a perceptual metric. 2018 IEEE/CVF Conference on\nComputer Vision and Pattern Recognition, 586-595. https://doi.org/10.1109/CVPR.2018.\n00068\nZhang, R., Isola, P., Efros, A. A., Shechtman, E., & Wang, O. (2018b). Perceptual similarity\nmetric and dataset. Github. https://github.com/richzhang/PerceptualSimilarity",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P286",
+ "doi": "10.21105/joss.06277",
+ "title": "REDCapTidieR: Extracting complex REDCap databases into tidy tables",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.06277.pdf",
+ "pdf_sha256": "f3b1c46bedd7e22b8aef8753bb90633326fac0e659949481b488a61147124413",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 920,
+   "doc_offset": 920,
+   "heading_end": 927,
+   "bbox": [
+    166.9,
+    348.2,
+    223.2,
+    362.1
+   ],
+   "section_end": 2621
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2621,
+   "doc_offset": 2621,
+   "heading_end": 2638,
+   "bbox": [
+    166.9,
+    650.0,
+    283.6,
+    663.9
+   ],
+   "section_end": 5009
+  },
+  {
+   "heading": "Design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1864,
+   "doc_offset": 5009,
+   "heading_end": 5015,
+   "bbox": [
+    166.9,
+    533.0,
+    208.1,
+    546.9
+   ],
+   "section_end": 7508
+  },
+  {
+   "heading": "Installation",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1932,
+   "doc_offset": 7508,
+   "heading_end": 7520,
+   "bbox": [
+    166.9,
+    692.9,
+    233.1,
+    706.8
+   ],
+   "section_end": 7609
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 7609,
+   "heading_end": 7625,
+   "bbox": [
+    166.9,
+    102.0,
+    281.3,
+    115.9
+   ],
+   "section_end": 7844
+  },
+  {
+   "heading": "Conflict of interest",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 235,
+   "doc_offset": 7844,
+   "heading_end": 7864,
+   "bbox": [
+    166.9,
+    200.1,
+    281.1,
+    214.0
+   ],
+   "section_end": 7922
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 313,
+   "doc_offset": 7922,
+   "heading_end": 7932,
+   "bbox": [
+    166.9,
+    256.3,
+    231.8,
+    270.2
+   ],
+   "section_end": 10487
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3143,
+   "text": "REDCapTidieR: Extracting complex REDCap\ndatabases into tidy tables\nRichard Hanna 1, Ezra Porter 1, Stephany Romero1, Paul Wildenhain6,\nWilliam Beasley 7, and Stephan Kadauke 2,3,4,5\n\n1 Division of Oncology, Children’s Hospital of Philadelphia, Philadelphia, Pennsylvania 2 Department of\nBiomedical and Health Informatics, Children’s Hospital of Philadelphia, Philadelphia, Pennsylvania 3\nDepartment of Pathology and Laboratory Medicine, Perelman School of Medicine at the University of\nPennsylvania, Philadelphia, Pennsylvania 4 Division of Transfusion Medicine, Children’s Hospital of\nPhiladelphia, Pennsylvania 5 Division of Pathology Informatics, Children’s Hospital of Philadelphia,\nPennsylvania 6 Division of Pediatrics, Children’s Hospital of Philadelphia, Philadelphia, Pennsylvania 7\nDepartment of Pediatrics, The University of Oklahoma Health Sciences Center, College of Medicine,\nOklahoma City, Oklahoma, USA\n\nSummary\n\nCapturing and storing electronic data is integral in the research world. REDCap (Harris et\nal., 2009, 2019) offers a secure web application that lets users build databases and surveys\nwith a robust front-end interface that can support data of any type, including data requiring\ncompliance with standards for protected information.\nMany REDCap users use the R programming language (R Core Team, 2020) to extract\nand analyze their data. The REDCapR (Beasley, 2023) and redcapAPI (Garbett et al., 2024)\npackages allow R users to extract data directly into their programming environment. While\nthis works well for simple REDCap databases, it becomes cumbersome for complex databases,\nbecause the REDCap API outputs a “block matrix”-a single table with varied granularity\nlevels, which conflicts with the “tidy data” framework (Wickham, 2014) that advocates for\nstandardized data organization.\nTo address this, we introduce REDCapTidieR, an open-source package that streamlines data\nextraction and restructures it into an intuitive format compatible with the tidy data principles.\nThis facilitates seamless data analysis in R, especially for complex longitudinal studies.\nWhile there are several tools available for REDCap data management, REDCapTidieR introduces\na unique solution by transforming the challenging block matrix into a standardized tidy data\nstructure that we term the “supertibble”. This approach not only aligns with good data science\npractice but also caters to databases of any complexity. By providing a suite of utility functions\nto work with the supertibble, REDCapTidieR provides a complete framework for extracting\nREDCap data designed with user-friendliness at its core.\n\nStatement of Need\nAs of 2023, the REDCap Consortium boasts nearly 3 million users across over 150 countries.\nREDCap databases range from single-instrument projects to complex builds that use both\nrepeating instruments and repeating events. These data structures are needed to capture\nmultiple items related to a specific visit, such as concomitant medications, or events that\ncannot be planned ahead of time, such as adverse events.\nREDCap databases that contain repeating events and instruments require significant manual",
+   "margin_text": "DOI: 10.21105/joss.06277\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Michael Mahoney\nReviewers:\n• @RhysPeploe\n• @spgarbet\n\nSubmitted: 05 December 2023\nPublished: 17 February 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3145,
+   "char_end": 5574,
+   "text": "pre-processing, a major pain point for researchers and analysts. This is because the REDCap\nAPI returns a single table (Figure 1) that includes data from instruments that record data at\ndifferent levels of granularity.\nWhile several existing REDCap packages are available (Table 1), REDCapTidieR distinguishes\nitself by offering analysts a unique framework that returns a tidy data structure regardless of\nthe size or complexity of the extracted database. Packages such as tidyREDCap (Balise et\nal., 2023) and REDCapDM (Carmezim et al., 2023) also offer tools for data processing, while\nredcapAPI gives a wealth of options for data export in addition to features that break apart\nthe block matrix using a base R framework. However, only REDCapTidieR deconstructs the\nblock matrix into easily joinable tidy tables that form their own composite primary keys to\npreserve the relationships between each other in accordance with their unique granularity.\nREDCapTidieR is built with production readiness in mind. In addition to an extensive 98%\ncoverage test suite, REDCapTidieR execution is evaluated against 15 test databases that cover\nmany complex configuration scenarios. It also provides ample documentation through a\npkgdown site (Hanna et al., 2023). It is also built on top of REDCapR, which contains its own\nextensive test suite, and evaluated against an additional 26 test databases. REDCapTidieR\nmeets the rigorous requirements of the OpenSSF Best Practices Badge (Open Source Security\nFoundation, 2023), which certifies open-source projects that adhere to criteria for delivering\nhigh-quality, robust, and secure software.\n\nExports from\nImports into\nTidy\nExtensive Test\nPackage\nREDCap\nREDCap\nReformatting\nSuite\nredcapAPI\nx\nx\nx\nREDCapR\nx\nx\nx\ntidyREDx\nCap\nREDx\nCapDM\nREDCapTix\nx\nx\ndieR\n\nTable 1: Comparative breakdown of the landscape for REDCap tools in R.\n\nDesign\nThe REDCapTidieR::read_redcap() function leverages REDCapR to make API calls to query\nthe data and metadata of a REDCap project and returns the supertibble (Figure 1). The\nsupertibble, named after the tibble package (Müller & Wickham, 2023), is an alternative\npresentation of the data in which multiple tables are linked together in a single object in\na fashion consistent with tidy data principles. Specific data tibbles within the supertibble,\nrepresenting the data of individual REDCap instruments, can be easily joined using their\ncomposite primary keys.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5576,
+   "char_end": 7607,
+   "text": "Figure 1: The REDCapTidieR Supertibble\n\nFigure 1: The REDCapTidieR supertibble shown in the Data Viewer of the RStudio IDE. The\n“Superhero database” (ter Lingen, 2023) contains two instruments, one nonrepeating and\none repeating. A. The REDCap API outputs a “Block Matrix”. Note an abundance of NA\nvalues, which do not represent missing values but rather fields that do not apply due to the\ndata structure. B. The read_redcap() function returns a “Supertibble”. Note that each row\nrepresents one instrument, identified by the redcap_form_name column. The redcap_data\ncolumn is a list column that links to tibbles containing the data from a specific instrument. The\nData Viewer allows drilling down into individual tibbles by clicking on the table icon, allowing\nfor rapid and intuitive data exploration without any preprocessing. Since each instrument has\na consistent granularity, these tibbles can be tidy. Two data tibbles are shown, one from a\nnonrepeating and one from a repeating instrument. Note the differences in granularity between\nthe instruments.\nREDCapTidieR provides utility functions to work with the supertibble, all designed to work\nwith the R pipe operator |>. The extract_tibble() function takes a supertibble object and\nreturns a specific data tibble. The make_labelled() function leverages the labelled package\n(Larmarange, 2023) to apply variable labels to the supertibble. The add_skimr_metadata()\nfunction uses the skimr package (Waring et al., 2023) to add summary statistics. Using the\nwrite_redcap_xlsx() function, which leverages the openxlsx2 (Barbone & Garbuszus, 2023)\npackage, users can easily export an the supertibble into a collaborator-friendly Excel document,\nin which each Excel sheet contains the data for an instrument.\nREDCapTidieR cannot be used to write data to a REDCap project. We refer the reader to an\nexcellent guide of how to accomplish this using REDCapR (Beasley & Balise, 2023).\n\nInstallation\nREDCapTidieR is available on GitHub and CRAN and works on all major operating systems.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7609,
+   "char_end": 10200,
+   "text": "Acknowledgements\nWe would like to thank Jan Marvin and Raymond Balise for their feedback and support in\ndevelopment.\nThis package was developed by the Cell and Gene Therapy Informatics Team of the Children’s\nHospital of Philadelphia.\n\nConflict of interest\nThe authors declare no financial conflicts of interest.\n\nReferences\n\nBalise, R., Odom, G., Calderon, A., Bouzoubaa, L., DeFreitas, W., & Grealis, K. (2023).\ntidyREDCap: Helper functions for working with ’REDCap’ data. https://raymondbalise.\ngithub.io/tidyREDCap/index.html\nBarbone, J. M., & Garbuszus, J. M. (2023). openxlsx2: Read, write and edit ’xlsx’ files.\nhttps://janmarvin.github.io/openxlsx2/\nBeasley, W. (2023). REDCapR: Interaction Between R and REDCap. https://ouhscbbmc.\ngithub.io/REDCapR/\nBeasley, W., & Balise, R. (2023). Writing to a REDCap project. https://ouhscbbmc.github.\nio/REDCapR/articles/workflow-write.html\nCarmezim, J., Peñafiel, J., Satorra, P., García, E., Pallarés, N., & Tebé, C. (2023). REDCapDM:\n’REDCap’ data management. https://bruigtp.github.io/REDCapDM/\nGarbett, S., Nutter, B., Lane, S., Beasley, W., Horner, J., Stephens, J., Lehr, M., Beck, C.,\n& Obregon, S. (2024). redcapAPI: Accessing data from REDCap projects using the API.\nhttps://doi.org/10.5281/zenodo.10564837\nHanna, R., Porter, E., & Kadauke, S. (2023). REDCapTidieR. https://chop-cgtinformatics.\ngithub.io/REDCapTidieR/index.html\nHarris, P. A., Taylor, R., Minor, B. L., Elliott, V., Fernandez, M., O’Neal, L., McLeod, L.,\nDelacqua, G., Delacqua, F., Kirby, J., & Duda, S. N. (2019). The REDCap consortium:\nBuilding an international community of software platform partners. Journal of Biomedical\nInformatics, 95, 103208. https://doi.org/10.1016/j.jbi.2019.103208\nHarris, P. A., Taylor, R., Thielke, R., Payne, J., Gonzalez, N., & Conde, J. G. (2009). Research\nelectronic data capture (REDCap)-a metadata-driven methodology and workflow process\nfor providing translational research informatics support. Journal of Biomedical Informatics,\n42(2), 377-381. https://doi.org/10.1016/j.jbi.2008.08.010\nLarmarange, J. (2023). labelled: Manipulating labelled data. https://larmarange.github.io/\nlabelled/\nMüller, K., & Wickham, H. (2023). tibble: Simple data frames. https://tibble.tidyverse.org/\nOpen Source Security Foundation. (2023). OpenSSF Best Practices badge program. The\nLinux Foundation. https://www.bestpractices.dev/\nR Core Team. (2020). R: A language and environment for statistical computing. R Foundation\nfor Statistical Computing. https://www.R-project.org/\nter Lingen, J. (2023). Superhero database. https://www.superherodb.com/",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10202,
+   "char_end": 10487,
+   "text": "Waring, E., Quinn, M., McNamara, A., Arino de la Rubia, E., Zhu, H., & Ellis, S. (2023).\nskimr: Compact and flexible summaries of data. https://docs.ropensci.org/skimr/\nWickham, H. (2014). Tidy data. Journal of Statistical Software, 59(10), 1-23. https:\n//doi.org/10.18637/jss.v059.i10",
+   "margin_text": ""
+  }
+ ]
+}

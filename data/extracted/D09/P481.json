@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P481",
+ "doi": "10.21105/jose.00021",
+ "title": "CFD Python: the 12 steps to Navier-Stokes equations",
+ "pdf_file": "data/pdfs/D09/10.21105.jose.00021.pdf",
+ "pdf_sha256": "50630e653c0b49a482d3802545297a083d5d39b8e74bc75771ab025017cce523",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 148,
+   "doc_offset": 148,
+   "heading_end": 155,
+   "bbox": [
+    166.9,
+    248.3,
+    228.2,
+    262.6
+   ],
+   "section_end": 1842
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1842,
+   "doc_offset": 1842,
+   "heading_end": 1859,
+   "bbox": [
+    166.9,
+    611.4,
+    289.7,
+    625.7
+   ],
+   "section_end": 5407
+  },
+  {
+   "heading": "Notes on instructional design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2763,
+   "doc_offset": 5407,
+   "heading_end": 5436,
+   "bbox": [
+    166.9,
+    554.3,
+    358.7,
+    568.6
+   ],
+   "section_end": 6939
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 877,
+   "doc_offset": 6939,
+   "heading_end": 6949,
+   "bbox": [
+    166.9,
+    262.1,
+    237.6,
+    276.4
+   ],
+   "section_end": 7790
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2642,
+   "text": "CFD Python: the 12 steps to Navier-Stokes equations\n\nLorena A. Barba1 and Gilbert F. Forsyth1, 2\n\n1 The George Washington University 2 Capital One\n\nSummary\n\nThe CFD Python learning module is a set of Jupyter notebooks, consisting of 12 “core”\nlessons, 3 “bonus” lessons, and a “lesson zero” as a quick intro to Python for numerical\ncomputing. This practical module takes students through 12 steps, incrementally guiding\nthem to program a solution to the two-dimensional Navier-Stokes equation, using finite\ndifferences. The steps are the following:\n\n• Steps 1-4 are in one dimension: (i) linear convection with a step-function initial\ncondition (IC) and appropriate boundary conditions (BC); with the same IC/BCs:\n(ii) nonlinear convection, and (iii) diffusion only; (iv) Burgers’ equation, with a\nsaw-tooth IC and periodic BCs.\n• Steps 5-10 are in two dimensions: (v) linear convection with a square function IC\nand appropriate BCs; with the same IC/BCs: (vi) nonlinear convection, and (vii)\ndiffusion only; (viii) Burgers’ equation; (ix) Laplace equation, with zero IC and both\nNeumann and Dirichlet BCs; (x) Poisson equation in 2D.\n• Steps 11-12 solve the Navier-Stokes equation in 2D: (xi) cavity flow; (xii) channel\nflow.\n\nStudents learn many valuable lessons as the module guides them through these steps\n(they should not skip any!). The incremental nature of the exercises means they get\na sense of achievement at the end of each lesson, and they feel they are learning with\nlow effort. As they progress, they naturally practice code re-use and they incrementally\nlearn programming and plotting techniques. As they analyze their results, they learn\nabout numerical diffusion, accuracy, and convergence. In about four weeks, they become\nmoderately proficient programmers and are motivated to start discussing more theoretical\nmatters.\n\nStatement of need\n\nMany university courses in computational fluid dynamics (CFD) follow a similar order\nof topics. As reflected in various textbooks, the course usually starts with the subject\nof interpolation, going on to numerical integration of ordinary differential equations, and\ncontinuing to standard material on partial differential equations. Students encounter\ntheory of stability, order of convergence, and numerical diffusion, but they often do not\ngain much experience programming. This learning module places emphasis on practical\nexperience with the programming of numerical solutions to fundamental mathematical\nmodels that can represent fluid behavior. It is unique in its approach of taking a beginner in a step-by-step fashion to complete the solution of a fairly complex numerical",
+   "margin_text": "DOI: 10.21105/jose.00021\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 01 July 2018\nPublished: 12 November 2018\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2644,
+   "char_end": 6060,
+   "text": "problem: two-dimensional cavity flow via the Navier-Stokes equations, discretized with\nfinite differences.\nThe “12 steps to Navier-Stokes” lessons have proved effectiveness. They were used in the\nclassroom as part of a university course for four years in a row (Boston University, 2009 to\n2013), guiding several dozen students to develop their Navier-Stokes solutions. Written\nas a set of Jupyter notebooks, the module was the backbone of an intensive tutorial\nheld as part of the 2013 Latin American Symposium on High-Performance Computing in\nMendoza, Argentina (http://ecar2013.hpclatam.org).\nThe module is complete and can be easily adopted by other instructors who wish to teach\nCFD using a practical approach. An instructor can complement the lessons with brief\npresentations, class discussions, and readings. For example, after students experiment\nwith different values of the parameters in the first two steps, they will encounter situations\nwhen the solution blows up, due to numerical instability. As they become perplexed of\nthis behavior, the instructor can use the “bonus” lesson about the stability criterion of\nCourant-Friedrichs-Lewy (CFL), and complement with a brief lecture on the concepts of\nconsistency, stability and convergence.\nWe know that instructors around the world have already adopted these lessons: many\nof them have written us with expressions of gratitude (or with improvement suggestions). The collection was translated to Spanish by a volunteer (Fran Navarro) in 2015\n(https://github.com/franktoffel/CFDPython-ES), another user (Manuel Ramsaier) made\nscreencast videos with Matlab versions of the lessons (https://youtu.be/QOeTk6C6dZI),\nand a professor in Singapore (Claus-Dieter Ohl) incorporates the lessons in his local CFD\ncourse (http://cav2012.sg/cdohl/CFD_course/). After Barba left Boston University, the\ninstructor who took over the CFD course there continued to use the module. She writes:\n“The 12 steps are great for building a student’s computational toolbox, building her understanding of numerical methods, and providing some benchmark solutions for validating\nfull CFD simulations. I use these 12 steps in the beginning weeks of my graduate level\nCFD course every year. They help lay the perfect foundation for further analysis and use\nof available CFD tools.” (Prof. Sheryl Grace, 2018.)\nThe lessons are also often mentioned in posts on sites like CFD Online, Quora, and\nothers, and they are cited in a SciPy Conference paper (Ketcheson, 2014) and a book\n(Rossant, 2018). A portion of the module was translated to use the Devito package (a\nfinite-difference code-generation tool based on SymPy), as part of their tutorials. Various\ntranslations of the lessons to other programming languages can be found online.\n\nNotes on instructional design\n\nBased on the experience of the authors after developing the CFD Python learning\nmodule, and other modules following a similar approach, we adopted this basic design\npattern for creating lessons using computable content:\n\n1. Break it down into small steps\n2. Chunk small steps into bigger steps\n3. Add narrative and connect\n4. Link out to documentation\n5. Interleave easy exercises\n6. Spice with challenge questions/tasks\n7. Publish openly online\n\nRegarding the inclusion of step-by-step, incremental code exposition, some critics are\nhesitant with “giving the solution” to the learners, and propose an alternative approach",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6062,
+   "char_end": 7790,
+   "text": "where the learners have to struggle and build their code solutions from scratch. When\nteaching novices, however, several studies show significant learning improvements when\nusing worked examples, versus problem-solving with no guidance. This is called the\n“worked-example effect,” and it is a widely studied cognitive-load effect (Sweller, 2006,\nChen, Kalyuga, & Sweller (2015)). It applies particularly when teaching complex material\nto novice learners, resulting in heavy working-memory load: strong guidance is likely to\nresult in enhanced performance, in this case.\nOther learning modules following this design pattern include the AeroPython lessons in\nclassical aerodynamics (https://github.com/barbagroup/AeroPython) and the five modules of the course “Practical Numerical Methods with Python,” a.k.a., Numerical MOOC\n(https://github.com/numerical-mooc/numerical-mooc).\n\nReferences\n\nChen, O., Kalyuga, S., & Sweller, J. (2015). The worked example effect, the generation effect, and element interactivity. Journal of Educational Psychology, 107(3), 689.\ndoi:10.1037/edu0000018\nKetcheson, D. I. (2014). Teaching numerical methods with IPython notebooks and\ninquiry-based learning. In Stéfan van der Walt & James Bergstra (Eds.), Proceedings of the 13th Python in Science Conference (pp. 19-25). Retrieved from http:\n//hdl.handle.net/10754/346689\nRossant, C. (2018). IPython interactive computing and visualization cookbook: Over 100\nhands-on recipes to sharpen your skills in high-performance numerical computing and data\nscience in the jupyter notebook. Packt Publishing Ltd.\nSweller, J. (2006). The worked example effect and human cognition. Learning and instruction, 16(2), 165-169. doi:10.1016/j.learninstruc.2006.02.005",
+   "margin_text": ""
+  }
+ ]
+}

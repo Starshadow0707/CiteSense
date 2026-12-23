@@ -1,0 +1,178 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P451",
+ "doi": "10.21105/joss.02597",
+ "title": "qgs: A flexible Python framework of reduced-order multiscale climate models",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.02597.pdf",
+ "pdf_sha256": "30d04d891e8ff3a8298f642387dfc592b14e861968a31d08f3daab881cbf5d5d",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 229,
+   "doc_offset": 229,
+   "heading_end": 236,
+   "bbox": [
+    166.9,
+    257.2,
+    228.2,
+    271.6
+   ],
+   "section_end": 3758
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 498,
+   "doc_offset": 3758,
+   "heading_end": 3775,
+   "bbox": [
+    166.9,
+    202.3,
+    289.7,
+    216.7
+   ],
+   "section_end": 5635
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2375,
+   "doc_offset": 5635,
+   "heading_end": 5653,
+   "bbox": [
+    166.9,
+    551.4,
+    279.2,
+    565.8
+   ],
+   "section_end": 7351
+  },
+  {
+   "heading": "Performance",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 812,
+   "doc_offset": 7351,
+   "heading_end": 7362,
+   "bbox": [
+    166.9,
+    250.1,
+    249.2,
+    264.5
+   ],
+   "section_end": 10732
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 930,
+   "doc_offset": 10732,
+   "heading_end": 10748,
+   "bbox": [
+    166.9,
+    704.0,
+    291.7,
+    718.3
+   ],
+   "section_end": 10861
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 10861,
+   "heading_end": 10871,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 16956
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 157.0,
+   "char_start": 0,
+   "char_end": 3258,
+   "text": "qgs: A flexible Python framework of reduced-order\nmultiscale climate models\nJonathan Demaeyer1, Lesley De Cruz1, and Stéphane Vannitsem1\n\n1 Royal Meteorological Institute of Belgium, Avenue Circulaire, 3, 1180 Brussels, Belgium\n\nSummary\n\nqgs is a a Python implementation of a set of idealized reduced-order models representing\natmospheric mid-latitude variability. It consists of a two-layer quasi-geostrophic spectral (qgs)\nmodel of the atmosphere on a beta-plane, coupled either to a simple land surface or to\na shallow-water ocean. The model’s dynamical fields include the atmospheric and oceanic\nstreamfunction and temperature fields, and the land temperature field.\n\n• In the case where it is coupled to an ocean, it reproduces the Modular Arbitrary-Order\nOcean-Atmosphere Model (MAOOAM), described in De Cruz et al. (2016). In Vannitsem et al. (2015), a 36-variable configuration of this model was shown to reproduce a\nlow-frequency variability (LFV) typical of the coupled ocean-atmosphere system. This\ncoupling consists in both mechanical and heat exchange interactions between the two\ncomponents. The model has already been used in different contexts, in particular for\ndata assimilation (Penny et al., 2019; Tondeur et al., 2020), and predictability studies\n(Vannitsem et al., 2019; Vannitsem & Duan, 2020)\n• In the case of a land surface coupling, it emulates the model proposed in Reinhold &\nPierrehumbert (1982) and Cehelsky & Tung (1987) with a simple thermal relaxation\ntoward a climatological temperature and a mechanical coupling due to the friction\nbetween the land and the atmosphere. It can also emulate the model proposed in\nLi et al. (2018), with mechanical coupling and heat exchange. In addition, the number\nof dynamical spectral modes can be configured by the user, as is the case for the\nMAOOAM model.\n\nIn the qgs framework, the partial differential equations (PDEs) that govern the time evolution\nof its fields are projected on a basis of functions defined on its spatial domain. This kind of\ndecomposition transforms the PDEs into a set of ordinary differential equations (ODEs) which\ncan then be solved with the usual integration techniques. Presently in qgs, the functions of\nthe basis are chosen amongst the orthogonal Fourier modes compatible with the boundary\nconditions of each subcomponent of the system, namely the atmosphere, and the ocean or the\nland surface coupled to it. A future development is planned that will enable the user to specify\nthe basis of functions for each component, depending on the required boundary conditions.\nThe model implementation consists of submodules to set up the model’s parameters and to\ncompute the tensor that defines the coefficients of the system of ODEs1. This tensor is used\nby the code to compute the tendencies function and its Jacobian matrix. These functions can\nthen be fed to the qgs built-in Runge-Kutta integrator or to another integrator implemented by\nthe user. As an example, the usage of the Julia DifferentialEquations.jl (Rackauckas &\nNie, 2017) integration package through the Python diffeqpy (Rackauckas & Arakaki, 2020)\n\n1More details about the implementation can be found in De Cruz et al. (2016) and in the Code Description\nsection of the included documentation.",
+   "margin_text": "DOI: 10.21105/joss.02597\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Alice Harpole\nReviewers:\n• @eviatarbach\n• @sadielbartholomew\n\nSubmitted: 05 August 2020\nPublished: 24 December 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3260,
+   "char_end": 6537,
+   "text": "package is provided. The tangent linear and adjoint models (Kalnay, 2003) are also available\nand allow one to easily conduct data assimilation and linear sensitivity analysis experiments.\nThe model implementation uses NumPy (Harris et al., 2020; Oliphant, 2006) and SciPy\n(Virtanen et al., 2020) for arrays and computations support, as well as Numba (Lam et al.,\n2015) and sparse (Sparse developers, 2020) to considerably accelerate the tensor products\ncomputation used to compute the tendencies.\n\nStatement of need\n\nIn atmospheric and climate sciences, research and development is often first conducted with\na simple idealized system like the Lorenz-N models (N 2 f63; 84; 96g) (Edward N. Lorenz,\n1996, 1984; Edward N. Lorenz, 1963) which are toy models of atmospheric variability. The\nfirst two models are heavily truncated systems (3-variable) describing the very large synopticscale dynamics of the single-component atmosphere, that neglect the interaction with other\ncomponents of the climate system and with smaller scales. The third one is based on reasonable heuristic assumptions on the spatial dynamics along a latitude, which may however lead\nto unrealistic statistical features.\nReduced-order spectral quasi-geostrophic models of the atmosphere with a large number of\nmodes offer better representations of the dry atmospheric dynamics (O’Brien & Branscome,\n1989). The dynamics thus obtained allow one to identify typical features of the atmospheric\ncirculation, such as blocked and zonal circulation regimes, and low-frequency variability. However, these models are less often considered in literature, despite their demonstration of more\nrealistic behavior.\nqgs aims to popularize these systems by providing a fast and easy-to-use Python framework\nfor researchers and teachers to integrate this kind of model. For an efficient handling of the\nmodel by users, its documentation is conceived such that its equations and parameters are\nexplained and linked to the code. In the future, its development will be done in a modular\nfashion which enables the connection of the atmosphere to various other subsystems and the\nuse of built-in and external toolboxes.\nThe choice to use Python was specifically made to facilitate its use in Jupyter Notebooks\n(Kluyver et al., 2016) and with the multiple recent machine learning libraries that are available\nin this language.\n\nState of the field\n\nOther software might interest the reader in need of an easy-to-use idealized atmospheric model.\n\n• MAOOAM: The Modular Arbitrary-Order Ocean-Atmosphere Model, a coupled oceanatmosphere model included in qgs (De Cruz & Demaeyer, 2020). Code available in\nLua, Fortran and Python.\n• q-gcm: A mid-latitude grid-based quasi-geostrophic ocean-atmosphere model with two\noceanic layers. Code in Fortran, interface in Python (Hogg et al., 2014).\n• pyqg: A pseudo-spectral Python solver for quasi-geostrophic systems (Jansen et al.,\n2019). Allow one to create and solve multiple-layers quasi-geostrophic systems.\n• Isca: A research General Circulation Model (GCM) to simulate global dynamics. Written\nin Fortran and largely configurable with Python scripts, with internal coding changes\nrequired for non-standard cases (Isca development team, University of Exeter, 2020;\nVallis et al., 2018).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6539,
+   "char_end": 9800,
+   "text": "qgs distinguishes itself from these other models by the combination of a simplified and configurable geometry, a spectral discretization, an efficient numerical implementation of the ODE\nsystem by a sparse tensor multiplication, and the availability of the tangent linear and adjoint\nmodels. As such it is very suitable to quickly simulate very long time periods while capturing\nkey aspects of the climate dynamics at mid-latitudes.\nThe mechanically coupled atmosphere-land configuration of qgs was used to test new ideas\nusing response theory to adapt statistical postprocessing schemes to model changes (Demaeyer\n& Vannitsem, 2020). The MAOOAM model configuration of qgs was recently considered\nto perform strongly-coupled data assimilation experiments in the ocean-atmosphere system\n(Carrassi et al., 2020).\n\nPerformance\n\nThe performance of the qgs MAOOAM implementation has been benchmarked against the\nLua and Fortran implementations of this model (De Cruz & Demaeyer, 2020). This comparison\nwas done on a recent Intel CPU with 12 cores, with two different model resolutions: one used\nin Vannitsem et al. (2015) and one truncated at the wavenumber 6 for both the oceanic and\natmospheric components. The former leads to a 36-dimensional system of ODEs while the\nlatter is higher-dimensional, using 228 variables.\nIn both cases, all the different code implementations have been initialized with the same\ninitial data and parameters, except for the length of the trajectory being computed. The\nlow-dimensional system was integrated for 107 timeunits (roughly ∼ 1850 years) while the\nhigher-dimensional one was integrated over 106 timeunits (∼ 185 years). In the case of\nthe Fortran implementation, two different compilers (GNU Gfortran and Intel Ifort) with two\ndifferent levels of optimization (O2 and O3) have been tested, but no significant differences\nbetween these compilers and options were found. In addition, two different built-in integration\nmodules of qgs have been considered: a non-parallel integrator located in the module integr\nators.integrate and a parallel one located in the module integrators.integrator. The\nlatter can integrate multiple trajectories simultaneously, but for the purpose of the benchmark,\nonly one trajectory was computed with it, the other implementations being non-parallel.\nThe results of this benchmark are depicted on Figure 1 and show that qgs, while not the fastest\nimplementation of MAOOAM available, is a fair competitor. The time difference is in general\nnot greater than a factor 5 and tends to be less for high-dimensional model configurations,\nwith an integration time roughly the same as the Lua implementation. We note that there is\nalso a significant difference between the parallel and non-parallel implementation of qgs, but\nthis difference also seems to vanish for higher-resolution model configurations. In any case, the\nparallel integrator of qgs can straightforwardly integrate multiple trajectories simultaneously\nand therefore has an advantage over the non-parallel one (provided that multiple CPU cores are\navailable). A final remark is that the initial Python version of MAOOAM (found in De Cruz &\nDemaeyer, 2020) takes 283 minutes to integrate the low-resolution model configuration (not\nshown).",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9802,
+   "char_end": 10859,
+   "text": "Computational time by language\n1000\n(a)\n\n800\n\n600\n\n400\n\n200\n\n0\naJI T\n\nO 2\nO 3\nO 2\nO 3\nl e l\nle l\nu\nn\nn\nort\nort\n\nr a l r e)\nr a l re s)\nL\nortr a\n\nortr a\n\na c o\na o\nif\nif\nn- p\np c\no ( 1\ngs 2\ngf\ngf\nn\nq ( 1\nq gs\n\n2500\n(b)\n\n2000\n\n1500\n\n1000\n\n500\n\n0\naJI T\n\nO 2\nO 3\nO 2\nO 3\nl e l\nle l\nu\nn\nn\nort\nort\n\nr a l r e)\nr a l re s)\nL\nortr a\n\nortr a\n\na c o\na o\nif\nif\nn- p\np c\no ( 1\ngs 2\ngf\ngf\nn\nq ( 1\nq gs\n\nFigure 1: Computational times in seconds of different MAOOAM implementations: (a) time to\ncompute a 107 timeunits trajectory with a low-order model configuration (36 variables). (b) time to\ncompute a 106 timeunits trajectory with a higher-order model configuration (228 variables).\n\nIn conclusion, qgs is a sufficiently fast Python implementation as compared to the other\nimplementations of the MAOOAM model. In addition, it has the benefit of being more\nflexible, extensible, and easier to use in the general Python scientific ecosystem.\n\nAcknowledgements\n\nThis research has been partly supported by EUMETNET (Postprocessing module of the NWP\nCooperation Programme).",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10861,
+   "char_end": 13931,
+   "text": "References\n\nCarrassi, A., Bocquet, M., Demaeyer, J., Grudzien, C., Raanes, P., & Vannitsem, S. (2020).\nData assimilation for chaotic dynamics. arXiv Preprint arXiv:2010.07063.\nCehelsky, P., & Tung, K. K. (1987). Theories of multiple equilibria and weather regimes - A\ncritical reexamination. Part II: Baroclinic two-layer models. Journal of the Atmospheric\nSciences, 44(21), 3282-3303. https://doi.org/10.1175/1520-0469(1987)044\nDe Cruz, L., & Demaeyer, J. (2020). MAOOAM: Modular arbitrary-order ocean-atmosphere\nmodel. In GitHub repository. GitHub. https://github.com/Climdyn/MAOOAM\nDe Cruz, L., Demaeyer, J., & Vannitsem, S. (2016). The modular arbitrary-order oceanatmosphere model: maooam v1.0. Geoscientific Model Development, 9(8), 2793-2808.\nhttps://doi.org/10.5194/gmd-9-2793-2016\nDemaeyer, J., & Vannitsem, S. (2020). Correcting for model changes in statistical postprocessing - an approach based on response theory. Nonlinear Processes in Geophysics,\n27(2), 307-327. https://doi.org/10.5194/npg-27-307-2020\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau,\nD., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., R’ıo, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nHogg, A., Dewar, B., Blundell, J., & Chapman, C. (2014). Q-gcm. http://q-gcm.org/\nIsca development team, University of Exeter. (2020). Isca. In GitHub repository. GitHub.\nhttps://github.com/ExeClim/Isca\nJansen, M., Abernathey, R., Rocha, C., & Poulin, F. (2019). Pyqg. In GitHub repository.\nGitHub. https://github.com/pyqg/pyqg\nKalnay, E. (2003). Atmospheric modeling, data assimilation and predictability. Cambridge\nuniversity press.\nKluyver, T., Ragan-Kelley, B., Pérez, F., Granger, B., Bussonnier, M., Frederic, J., Kelley,\nK., Hamrick, J., Grout, J., Corlay, S., Ivanov, P., Avila, D., Abdalla, S., & Willing, C.\n(2016). Jupyter notebooks - a publishing format for reproducible computational workflows\n(F. Loizides & B. Schmidt, Eds.; pp. 87-90). IOS Press. https://doi.org/10.3233/\n978-1-61499-649-1-87\nLam, S. K., Pitrou, A., & Seibert, S. (2015). Numba: A LLVM-based python JIT compiler.\nProceedings of the Second Workshop on the LLVM Compiler Infrastructure in HPC, 1-6.\nhttps://doi.org/10.1145/2833157.2833162\nLi, D., He, Y., Huang, J., Bi, L., & Ding, L. (2018). Multiple equilibria in a land-atmosphere\ncoupled system. Journal of Meteorological Research, 32(6), 950-973. https://doi.org/10.\n1007/s13351-018-8012-y\nLorenz, Edward N. (1996). Predictability: A problem partly solved. Proc. Seminar on\nPredictability, 1.\nLorenz, Edward N. (1963). Deterministic Nonperiodic Flow. Journal of the Atmospheric Sciences, 20(2), 130-141. https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%\n3E2.0.CO;2\nLorenz, Edward N. (1984). Irregularity: A fundamental property of the atmosphere. Tellus A,\n36(2), 98-110. https://doi.org/10.1111/j.1600-0870.1984.tb00230.x",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13933,
+   "char_end": 16956,
+   "text": "O’Brien, E., & Branscome, L. (1989). Minimal modeling of the extratropical general circulation. Tellus A: Dynamic Meteorology and Oceanography, 41(4), 292-307. https:\n//doi.org/10.3402/tellusa.v41i4.11842\nOliphant, T. E. (2006). A guide to NumPy (Vol. 1). Trelgol Publishing USA.\nPenny, S., Bach, E., Bhargava, K., Chang, C.-C., Da, C., Sun, L., & Yoshida, T. (2019).\nStrongly coupled data assimilation in multiscale media: Experiments using a quasigeostrophic coupled model. Journal of Advances in Modeling Earth Systems, 11(6),\n1803-1829. https://doi.org/10.1029/2019MS001652\nRackauckas, C., & Arakaki, T. (2020). Diffeqpy. In GitHub repository. GitHub. https:\n//github.com/SciML/diffeqpy\nRackauckas, C., & Nie, Q. (2017). Differentialequations.jl - a performant and feature-rich\necosystem for solving differential equations in julia. Journal of Open Research Software,\n5(1). https://doi.org/10.5334/jors.151\nReinhold, B., & Pierrehumbert, R. (1982). Dynamics of weather regimes: Quasi-stationary\nwaves and blocking. Monthly Weather Review, 110, 1105-1145. https://doi.org/10.\n1175/1520-0493(1982)110\nSparse developers. (2020). Sparse. In GitHub repository. GitHub. https://github.com/\npydata/sparse\nTondeur, M., Carrassi, A., Vannitsem, S., & Bocquet, M. (2020). On temporal scale separation in coupled data assimilation with the ensemble kalman filter. Journal of Statistical\nPhysics, 179, 1161-1185. https://doi.org/10.1007/s10955-020-02525-z\nVallis, G. K., Colyer, G., Geen, R., Gerber, E., Jucker, M., Maher, P., Paterson, A., Pietschnig,\nM., Penn, J., & Thomson, S. I. (2018). Isca, v1.0: A framework for the global modelling\nof the atmospheres of earth and other planets at varying levels of complexity. Geoscientific\nModel Development, 11(3), 843-859. https://doi.org/10.5194/gmd-11-843-2018\nVannitsem, S., Demaeyer, J., De Cruz, L., & Ghil, M. (2015). Low-frequency variability and\nheat transport in a low-order nonlinear coupled ocean-atmosphere model. Physica D:\nNonlinear Phenomena, 309, 71-85. https://doi.org/10.1016/j.physd.2015.07.006\nVannitsem, S., & Duan, W. (2020). On the use of near-neutral backward lyapunov vectors to\nget reliable ensemble forecasts in coupled ocean-atmosphere systems. Climate Dynamics.\nhttps://doi.org/10.1007/s00382-020-05313-3\nVannitsem, S., Solé-Pomies, R., & De Cruz, L. (2019). Routes to long-term atmospheric predictability in reduced-order coupled ocean-atmosphere systems: Impact of the ocean basin\nboundary conditions. Quarterly Journal of the Royal Meteorological Society, 145(723),\n2791-2805. https://doi.org/10.1002/qj.3594\nVirtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D.,\nBurovski, E., Peterson, P., Weckesser, W., Bright, J., van der Walt, S. J., Brett, M.,\nWilson, J., Jarrod Millman, K., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R.,\nLarson, E., … Contributors, S. 1. 0. (2020). SciPy 1.0: Fundamental Algorithms for\nScientific Computing in Python. Nature Methods, 17, 261-272. https://doi.org/10.1038/\ns41592-019-0686-2",
+   "margin_text": ""
+  }
+ ]
+}

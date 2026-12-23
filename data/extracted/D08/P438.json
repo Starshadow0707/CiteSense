@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P438",
+ "doi": "10.21105/joss.00511",
+ "title": "tidyhydat: Extract and Tidy Canadian Hydrometric Data",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.00511.pdf",
+ "pdf_sha256": "b303bb438efaf6cca297e5bcfa7b932b6f1cbb98850cb06964c46a66a2c00de9",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 294,
+   "doc_offset": 294,
+   "heading_end": 306,
+   "bbox": [
+    166.9,
+    266.2,
+    247.6,
+    280.5
+   ],
+   "section_end": 1625
+  },
+  {
+   "heading": "Why use R in hydrology?",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 1625,
+   "doc_offset": 1625,
+   "heading_end": 1648,
+   "bbox": [
+    166.9,
+    514.0,
+    304.4,
+    526.0
+   ],
+   "section_end": 3170
+  },
+  {
+   "heading": "Why use tidy data?",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 409,
+   "doc_offset": 3170,
+   "heading_end": 3188,
+   "bbox": [
+    166.9,
+    180.2,
+    273.9,
+    192.2
+   ],
+   "section_end": 7636
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1918,
+   "doc_offset": 7636,
+   "heading_end": 7646,
+   "bbox": [
+    166.9,
+    526.1,
+    237.5,
+    540.4
+   ],
+   "section_end": 8679
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2759,
+   "text": "tidyhydat: Extract and Tidy Canadian Hydrometric Data\nSam J. Albers1\n\n1 Hydrology and Hydrometric Programs, Ministry of Environment and Climate Change Strategy,\nBritish Columbia Provincial Government\nTidy datasets are all alike but every messy dataset is messy in its own way -\nWickham (2014)\n\nIntroduction\n\nEnvironment and Climate Change Canada (ECCC) through the Water Survey of Canada\n(WSC) maintains several national hydrometric data sources. These data are partially\nfunded by provincial partners and constitute the main data products of a national integrated hydrometric network. Historical data are stored in the HYDAT database. HYDAT\nis the Canadian national Water Data Archive, published quarterly by the Government of\nCanada’s Department of Environment and Climate Change. It is a relational database\nthat contains daily, monthly and annual data on water flow, water levels and sediment.\nReal-time data are provided by ECCC over the web. Files are updated to a datamart on\nan hourly basis though the lag between actual hydrometric measurement and the availability of hydrometric data is approximately 2.5 hours. The objective of this document is\nto outline the usage of tidyhydat (Albers 2017), an R package that accesses these hydrometric data sources and tidies them. tidyhydat is part of the rOpenSci suite of packages\nand resides at https://github.com/ropensci/tidyhydat. The objective of tidyhydat is to\nprovide a standard method of accessing ECCC data sources using a consistent and easy\nto use interface that employs tidy data principles developed by Wickham (2014) within\nthe R project (R Core Team 2017).\n\nWhy use R in hydrology?\n\nThere are many statistical computing projects that offer great functionality for users.\nFor tidyhydat I have chosen to use R. R is a mature open-source project that provides\nsignificant potential for advanced modelling, visualization and data manipulation. For\nhydrologists considering data analysis tools there are several commonly cited reasons to\nuse R:\n• R is and always will be free to use and modify.\n• R is easily extensible and comprehensive. It is complimented by a rich suite of\npackages that implement a vast array of classical and modern statistical methods,\nexceptionally high-quality graphing capabilities and powerful data manipulation\ntools to handle a wide variety of data formats.\n• R facilitates the scientific method by allowing for a fully reproducible data workflow\nthat can be repeated by others when code is shared.\n\n• R has a friendly community which is an important infrastructure element of any\nopen source project.\nThere have been recent calls to use R more broadly in the field of hydrology (Moore\nand Hutchinson 2017). The tidyhydat package is an effort to push this call forward",
+   "margin_text": "DOI: 10.21105/joss.00511\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 14 December 2017\nPublished: 15 December 2017\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2761,
+   "char_end": 5716,
+   "text": "by being a standard package by which hydrologists and other users interact with WSC\ndata in R. Conducting hydrological analysis in a programming environment like R allows\nhydrologists the ability to create fully reproducible workflows, automate repetitive tasks\nand provide the same rigour to the data analysis process that hydrologists apply to field\nequipment and experimental design (Wilson et al. 2014).\n\nWhy use tidy data?\n\nEmbedded within tidyhydat is the principle of tidy data. Wickham (2014) defines tidy\ndata by three principles:\n• Each variable forms a column\n• Each observation forms a row\n• Each type of observational unit forms a table\nIt is illustrative here to provide an example of the types of data tidying processes that\ntidyhydat does for you automatically. The raw DLY_FLOWS table in the HYDAT database\nreturns data that looks like this:\n## # Source:\ntable<DLY_FLOWS> [?? x 73]\n## # Database: sqlite 3.19.3\n## # [C:\\Users\\salbers\\R\\win-library\\3.4\\tidyhydat\\test_db\\tinyhydat.sqlite3]\n##\nSTATION_NUMBER YEAR MONTH FULL_MONTH NO_DAYS MONTHLY_MEAN\n##\n<chr> <int> <int>\n<int>\n<int>\n<dbl>\n## 1\n05AA008 1910\n7\n0\n31\nNA\n## 2\n05AA008 1910\n8\n1\n31\n3.08\n## 3\n05AA008 1910\n9\n1\n30\n3.18\n## 4\n05AA008 1910\n10\n1\n31\n5.95\n## 5\n05AA008 1911\n1\n1\n31\n1.42\n## 6\n05AA008 1911\n2\n1\n28\n1.31\n## 7\n05AA008 1911\n3\n1\n31\n1.65\n## 8\n05AA008 1911\n4\n1\n30\n6.33\n## 9\n05AA008 1911\n5\n1\n31\n18.20\n## 10\n05AA008 1911\n6\n1\n30\n24.20\n## # ... with more rows, and 67 more variables: MONTHLY_TOTAL <dbl>,\n## #\nFIRST_DAY_MIN <int>, MIN <dbl>, FIRST_DAY_MAX <int>, MAX <dbl>,\n## #\nFLOW1 <dbl>, FLOW_SYMBOL1 <chr>, FLOW2 <dbl>, FLOW_SYMBOL2 <chr>,\n## #\nFLOW3 <dbl>, FLOW_SYMBOL3 <chr>, FLOW4 <dbl>, FLOW_SYMBOL4 <chr>,\n## #\nFLOW5 <dbl>, FLOW_SYMBOL5 <chr>, FLOW6 <dbl>, FLOW_SYMBOL6 <chr>,\n## #\nFLOW7 <dbl>, FLOW_SYMBOL7 <chr>, FLOW8 <dbl>, FLOW_SYMBOL8 <chr>,\n## #\nFLOW9 <dbl>, FLOW_SYMBOL9 <chr>, FLOW10 <dbl>, FLOW_SYMBOL10 <chr>,\n## #\nFLOW11 <dbl>, FLOW_SYMBOL11 <chr>, FLOW12 <dbl>, FLOW_SYMBOL12 <chr>,\n## #\nFLOW13 <dbl>, FLOW_SYMBOL13 <chr>, FLOW14 <dbl>, FLOW_SYMBOL14 <chr>,\n## #\nFLOW15 <dbl>, FLOW_SYMBOL15 <chr>, FLOW16 <dbl>, FLOW_SYMBOL16 <chr>,\n## #\nFLOW17 <dbl>, FLOW_SYMBOL17 <chr>, FLOW18 <dbl>, FLOW_SYMBOL18 <chr>,\n## #\nFLOW19 <dbl>, FLOW_SYMBOL19 <chr>, FLOW20 <dbl>, FLOW_SYMBOL20 <chr>,\n## #\nFLOW21 <dbl>, FLOW_SYMBOL21 <chr>, FLOW22 <dbl>, FLOW_SYMBOL22 <chr>,\n## #\nFLOW23 <dbl>, FLOW_SYMBOL23 <chr>, FLOW24 <dbl>, FLOW_SYMBOL24 <chr>,\n## #\nFLOW25 <dbl>, FLOW_SYMBOL25 <chr>, FLOW26 <dbl>, FLOW_SYMBOL26 <chr>,\n## #\nFLOW27 <dbl>, FLOW_SYMBOL27 <chr>, FLOW28 <dbl>, FLOW_SYMBOL28 <chr>,\n## #\nFLOW29 <dbl>, FLOW_SYMBOL29 <chr>, FLOW30 <dbl>, FLOW_SYMBOL30 <chr>,\n## #\nFLOW31 <dbl>, FLOW_SYMBOL31 <chr>\nThis data structure clearly violates the principles of tidy data - this is messy data. For\nexample, column headers (e.g. FLOW1) contain the day number - a value. HYDAT is\nstructured like this for very reasonable historical reasons. It does, however, significantly",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5718,
+   "char_end": 8453,
+   "text": "limit a hydrologists ability to efficiently use hydrometric data.\ntidyhydat aims to make interacting with WSC data sources simpler. I have applied tidy\ndata principles so that users can avoid thinking about the basic data process of importing\nand tidying and focus on the iterative process of visualizing and modelling their data\n(Wickham and Grolemund 2016). After loading tidyhydat itself, we simply need to\nsupply a station_number argument to the hy_daily_flows() function:\nlibrary(tidyhydat)\nhy_daily_flows(station_number = \"08MF005\")\n## # A tibble: 37,561 x 5\n##\nSTATION_NUMBER\nDate Parameter Value Symbol\n##\n<chr>\n<date>\n<chr> <dbl> <chr>\n## 1\n08MF005 1912-03-01\nFLOW\n538\n<NA>\n## 2\n08MF005 1912-03-02\nFLOW\n538\n<NA>\n## 3\n08MF005 1912-03-03\nFLOW\n538\n<NA>\n## 4\n08MF005 1912-03-04\nFLOW\n538\n<NA>\n## 5\n08MF005 1912-03-05\nFLOW\n538\n<NA>\n## 6\n08MF005 1912-03-06\nFLOW\n538\n<NA>\n## 7\n08MF005 1912-03-07\nFLOW\n479\n<NA>\n## 8\n08MF005 1912-03-08\nFLOW\n479\n<NA>\n## 9\n08MF005 1912-03-09\nFLOW\n459\n<NA>\n## 10\n08MF005 1912-03-10\nFLOW\n459\n<NA>\n## # ... with 37,551 more rows\nAs you can see, this is much tidier data and is much easier to work with. In addition to\nthese tidy principles, specific to tidyhydat, we can also define that for a common data\nsource, variables should be referred to by a common name. For example, hydrometric stations are given a unique 7 digit identifier that contains important watershed information.\nThis identifier is variously referred to as STATION_NUMBER or ID depending on the exact\nECCC data source. To tidy this hydrometric data, we have renamed, where necessary,\neach instance of the unique identifier as STATION_NUMBER. This consistency to data formats, and in particular tidy data, situates tidyhydat well to interact seamlessly with the\npowerful tools being developed in the tidyverse (Wickham 2017) and provides a path\nin R to realize some of the goals outlined by Moore and Hutchinson (2017).\n\nReferences\n\nAlbers, Sam. 2017. Tidyhydat: Extract and Tidy Canadian Hydrometric Data. https:\n//github.com/ropensci/tidyhydat.\nMoore, RD Dan, and David Hutchinson. 2017. “Why Watershed Analysts Should Use\nR for Data Processing and Analysis.” Confluence: Journal of Watershed Science and\nManagement 1 (1).\nR Core Team. 2017. R: A Language and Environment for Statistical Computing. Vienna,\nAustria: R Foundation for Statistical Computing. https://www.R-project.org/.\nWickham, Hadley. 2014. “Tidy Data.” Journal of Statistical Software 59 (10). Foundation\nfor Open Access Statistics:1-23.\n---. 2017. Tidyverse: Easily Install and Load ’Tidyverse’ Packages. https://CRAN.\nR-project.org/package=tidyverse.\nWickham, Hadley, and Garrett Grolemund. 2016. “R for Data Science.” Sebastopol, CA:\nO’Reilly. http://r4ds.had.co.nz.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8455,
+   "char_end": 8679,
+   "text": "Wilson, Greg, Dhavide A Aruliah, C Titus Brown, Neil P Chue Hong, Matt Davis, Richard\nT Guy, Steven HD Haddock, et al. 2014. “Best Practices for Scientific Computing.” PLoS\nBiology 12 (1). Public Library of Science:e1001745.",
+   "margin_text": ""
+  }
+ ]
+}

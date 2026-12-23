@@ -1,0 +1,264 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P565",
+ "doi": "10.21105/joss.02392",
+ "title": "multivar_horner: A Python package for computing Horner factorisations of multivariate polynomials",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.02392.pdf",
+ "pdf_sha256": "b5318457a5df79dcd59cd220ee055a9b969b0916c27376ead329e5ec94a881ac",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 8,
+ "sections": [
+  {
+   "heading": "Abstract",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 254,
+   "doc_offset": 254,
+   "heading_end": 262,
+   "bbox": [
+    166.9,
+    269.8,
+    223.0,
+    284.1
+   ],
+   "section_end": 921
+  },
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 921,
+   "doc_offset": 921,
+   "heading_end": 933,
+   "bbox": [
+    166.9,
+    421.6,
+    247.7,
+    436.0
+   ],
+   "section_end": 3037
+  },
+  {
+   "heading": "Functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3037,
+   "heading_end": 3050,
+   "bbox": [
+    166.9,
+    100.2,
+    251.1,
+    114.5
+   ],
+   "section_end": 5161
+  },
+  {
+   "heading": "Usage",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2124,
+   "doc_offset": 5161,
+   "heading_end": 5166,
+   "bbox": [
+    166.9,
+    477.8,
+    206.6,
+    492.1
+   ],
+   "section_end": 7056
+  },
+  {
+   "heading": "Degrees of multivariate polynomials",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 903,
+   "doc_offset": 7056,
+   "heading_end": 7091,
+   "bbox": [
+    166.9,
+    285.7,
+    402.1,
+    300.1
+   ],
+   "section_end": 8305
+  },
+  {
+   "heading": "Benchmarks",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 562,
+   "doc_offset": 8305,
+   "heading_end": 8315,
+   "bbox": [
+    166.9,
+    214.3,
+    246.4,
+    228.6
+   ],
+   "section_end": 10619
+  },
+  {
+   "heading": "Related work",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 85,
+   "doc_offset": 10619,
+   "heading_end": 10631,
+   "bbox": [
+    166.9,
+    436.9,
+    252.6,
+    451.3
+   ],
+   "section_end": 12660
+  },
+  {
+   "heading": "Further reading",
+   "number": "",
+   "level": 1,
+   "page": 7,
+   "page_offset": 129,
+   "doc_offset": 12660,
+   "heading_end": 12675,
+   "bbox": [
+    166.9,
+    148.5,
+    268.2,
+    162.8
+   ],
+   "section_end": 14102
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 7,
+   "page_offset": 1571,
+   "doc_offset": 14102,
+   "heading_end": 14118,
+   "bbox": [
+    166.9,
+    437.9,
+    291.7,
+    452.2
+   ],
+   "section_end": 14518
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 7,
+   "page_offset": 1987,
+   "doc_offset": 14518,
+   "heading_end": 14528,
+   "bbox": [
+    166.9,
+    554.3,
+    237.6,
+    568.7
+   ],
+   "section_end": 18228
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3035,
+   "text": "multivar_horner: A Python package for computing\nHorner factorisations of multivariate polynomials\n\nJannik Michelfeit1, 2\n\n1 Technische Universität Dresden, Dresden, Germany 2 Max Planck Institute of Molecular Cell\nBiology and Genetics, Dresden, Germany\n\nAbstract\n\nMany applications in the sciences require numerically stable and computationally efficient\nevaluation of multivariate polynomials. Finding beneficial representations of polynomials,\nsuch as Horner factorisations, is therefore crucial. multivar_horner (Michelfeit, 2018), the\nPython package presented here, is, as far as we are aware, the first open-source software for\ncomputing multivariate Horner factorisations. This paper briefly outlines the functionality of\nthe package and places it in context with respect to previous work in the field. Benchmarks\nadditionally demonstrate the advantages of the implementation and Horner factorisations in\ngeneral.\n\nIntroduction\n\nPolynomials are a central concept in mathematics and find application in a wide range of fields\n(Akritas, 1989; Boumova, 2002; Cools, 2002; Hecht et al., 2018; Prasolov, 2009). (Multivariate) polynomials have different possible mathematical representations and the beneficial\nproperties of some representations are in great demand in many applications (Hecht et al.,\n2018; Lee, 2013; Leiserson, Li, Maza, & Xie, 2010).\nThe Horner factorisation is such a representation with beneficial properties. Compared to\nthe unfactorised representation of a multivariate polynomial, in the following called canonical\nform, this representation offers some important advantages. Firstly, the Horner factorisation is\nmore compact, in the sense that it requires fewer mathematical operations in order to evaluate\nthe polynomial (cf. Figure 4). Consequently, evaluating a multivariate polynomial in Horner\nfactorisation is faster and numerically more stable (Ceberio & Kreinovich, 2004; Peña & Sauer,\n2000a, 2000b) (cf. Figure 2). These advantages come at the cost of an initial computational\neffort required to find the factorisation.\nThe multivar_horner Python package implements a multivariate Horner scheme (“Horner’s\nmethod”, “Horner’s rule”) (Horner, 1819) to compute Horner factorisations of multivariate\npolynomials given in canonical form. The package offers the functionality of representing multivariate polynomials of arbitrary degree in Horner factorisation as well as in canonical form.\nAdditionally it allows to compute the partial derivatives of a polynomial and to evaluate a\npolynomial at a given point. Accordingly the package presented here is useful whenever (multivariate) polynomials have to be evaluated efficiently, the numerical error of the polynomial\nevaluation has to be small, or a compact representation of the polynomial is required. This\nholds true for many applications applying numerical analysis. One example use case where\nthis package is already being employed are novel response surface methods (Michelfeit, 2019)\nbased on multivariate Newton interpolation (Hecht et al., 2018).",
+   "margin_text": "DOI: 10.21105/joss.02392\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: David P. Sanders\nReviewers:\n• @henrik227\n• @saschatimme\n\nSubmitted: 20 May 2020\nPublished: 02 October 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3037,
+   "char_end": 6151,
+   "text": "Functionality\n\nmultivar_horner implements a multivariate Horner scheme using the greedy heuristic presented in (Ceberio & Kreinovich, 2004). In the following the key functionality of this package\nis outlined. For more details on polynomials and Horner factorisations please refer to the\nliterature, e.g. (Neumaier, 2001).\nA polynomial in canonical form is a sum of monomials. For a univariate polynomial f(x) =\na 0 + a 1 x + a 2 x2 + · · · + a d xd (canonical form), the Horner factorisation is unique: f(x) =\na 0 +x(a 1 +x(· · · x(a d ) · · · ). In the multivariate case, however, the factorisation is ambiguous,\nas there are multiple possible factors to factorise with. The key functionality of multivar_hor\nner is finding a good instance among the many possible Horner factorisations of a multivariate\npolynomial.\nLet’s consider the example multivariate polynomial given in canonical form by p(x) = 5 +\nx3x 1 2 + 2x2x 1 3 + 3x 1 x 2 x 3 . The polynomial p is the sum of 4 monomials, has dimensionality 3\nand can also be written as p(x) = 5x0x0x0 1 2 3 +1x3x1x0 1 2 3 +2x2x0x1 1 2 3 +3x1x1x1. 1 2 3 The coefficients\nof the monomials are 5, 1, 2 and 3 respectively.\nFrom this formulation it is straightforward to represent a multivariate polynomial with a single\nvector of coefficients and one exponent matrix. Due to its simplicity and universality this kind\nof representation is used for defining polynomials as input. It should be noted that this most\ntrivial representation is computationally expensive to evaluate.\nThe number of additions of a polynomial remains constant irrespective of the polynomial\nfactorisation, since it depends solely on the number of monomials and a factorisation does\nnot influence the number of monomials. This holds true only without taking common subexpression elimination into account. Hence the number of additions is irrelevant for evaluating\nthe quality of a factorisation. In the following we accordingly only count the number of multiplications for a less biased comparison to other polynomial representations. Note that each\nexponentiation is counted as (exponent - 1) operations.\n\nUsage\n\nThe following code snippet shows how to use multivar_horner to compute a Horner factorisation of p:\n\nfrom multivar_horner import HornerMultivarPolynomial\ncoefficients = [5.0, 1.0, 2.0, 3.0]\nexponents = [[0, 0, 0], [3, 1, 0], [2, 0, 1], [1, 1, 1]]\np = HornerMultivarPolynomial(coefficients, exponents, rectify_input=True,\ncompute_representation=True)\n\nThe factorisation computed by multivar_horner is p(x) = x 1 (x 1 (x 1 (1x 2 )+2x 3 )+3x 2 x 3 )+5\nand requires 7 multiplications for every polynomial evaluation. The human readable representation of the polynomial can be accessed with:\n\nprint(p.representation)\n# [#ops=7] p(x) = x_1 (x_1 (x_1 (1.0 x_2) + 2.0 x_3) + 3.0 x_2 x_3) + 5.0\n\nIt should be noted that the implemented factorisation procedure is coefficient-agnostic and\nhence does not, for example, optimise multiplications with 1. This design choice has been made\nin order to have the ability to change the coefficients of a computed polynomial representation\na posteriori.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6153,
+   "char_end": 7741,
+   "text": "With the default settings a Horner factorisation is computed by recursively factorising with\nrespect to the factor most commonly used in all monomials. When no leaves of the resulting\nbinary “Horner factorisation tree” can be factorised any more, a “recipe” for evaluating the\npolynomial is compiled. This recipe encodes all operations required to evaluate the polynomial\nin numpy arrays (Walt, Colbert, & Varoquaux, 2011). This enables the use of functions justin-time compiled by numba (Lam, Pitrou, & Seibert, 2015), which allow the polynomial\nevaluation to be computationally efficient. The just-in-time compiled functions are always\nused, since a pure-Python polynomial evaluation would to some extent outweigh the benefits\nof Horner factorisation representations.\nmultivar_horner allows to evaluate the polynomial p at a point x:\n\nx = [-2.0, 3.0, 1.0]\np_x = p.eval(x, rectify_input=True) # -29.0\n\nDegrees of multivariate polynomials\n\nFigure 1: The number of coefficients of fully occupied polynomials of different degrees in 3 dimensions.\n\nIn contrast to the one-dimensional case, there are several concepts of degree for polynomials\nin multiple dimensions. Following the notation of (Trefethen, 2017) the usual notion of degree\nof a polynomial, the total degree, is the maximal sum of exponents of all monomials. This\nis equal to the maximal l 1 -norm of all exponent vectors of the monomials. Accordingly the\neuclidean degree is the maximal l 2 -norm and the maximal degree is the maximal l1-norm of\nall exponent vectors. Please refer to (Trefethen, 2017) for precise definitions.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7743,
+   "char_end": 9412,
+   "text": "A polynomial is called fully occupied with respect to a certain degree if all possible monomials\nhaving a smaller or equal degree are present. The occupancy of a polynomial can then be\ndefined as the number of monomials present, relative to the fully-occupied polynomial of this\ndegree. A fully-occupied polynomial hence has an occupancy of 1.\nThe number of coefficients (equal to the number of possible monomials) in multiple dimensions\nhighly depends on the type of degree a polynomial has (cf. Figure 1). This effect intensifies\nas the dimensionality grows.\n\nBenchmarks\n\nFigure 2: Numerical error of evaluating randomly-generated polynomials of varying sizes.\n\nFor benchmarking our method the following procedure is used: In order to sample polynomials\nwith uniformly random occupancy, the probability of monomials being present is picked randomly. For a fixed maximal degree n in m dimensions there are (n + 1)m possible exponent\nvectors corresponding to monomials. Each of these monomials is included with the chosen\nprobability.\nFive polynomials were sampled randomly for each maximal degree up to 7 and dimensionality\nup to 7. In order to compute the numerical error, each polynomial is evaluated at a point\nsampled uniformly from [−1; 1]m with the different methods. The polynomial evaluation\nalgorithms use 64-bit floating point numbers, whereas the ground truth is computed with\n128-bit accuracy in order to avoid numerical errors in the ground truth value. To obtain more\nrepresentative results, the numerical error is averaged over 100 runs with uniformly-random\ncoefficients each in the range [−1; 1]. All errors are displayed relative to the ground truth.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9414,
+   "char_end": 10532,
+   "text": "Figure 3: Numerical error of evaluating randomly generated polynomials in canonical form relative\nto the Horner factorisation.\n\nNote that even though the original monomials are not actually present in a Horner factorisation,\nthe number of coefficients is nonetheless identical to the number of coefficients of its canonical\nform. With increasing size in terms of the number of included coefficients, the numerical error\nof both the canonical form and the Horner factorisation found by multivar_horner grow\nexponentially (cf. Figure 2). However, in comparison to the canonical form, the Horner\nfactorisation is more numerically stable, as visualised in Figure 3. The numerical stability of\nHorner factorisations has theoretically been shown in (Ceberio & Kreinovich, 2004; Peña &\nSauer, 2000a, 2000b).\nEven though the number of operations required for evaluating the polynomials grows exponentially with their size, irrespective of the considered representation, Figure 4 shows that the\nrate of growth is lower for the Horner factorisation. As a result, the Horner factorisations are\ncomputationally easier to evaluate.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10534,
+   "char_end": 12529,
+   "text": "Figure 4: Number of operations required to evaluate randomly generated polynomials.\n\nRelated work\n\nThis package has been created due to the recent advances in multivariate polynomial interpolation (Hecht et al., 2018; Hecht & Sbalzarini, 2018). High-dimensional interpolants of\nlarge degrees create the demand for evaluating multivariate polynomials in a computationally efficient and numerically stable way. These advances enable modeling the behaviour of\n(physical) systems with polynomials. Obtaining an analytical, multidimensional and nonlinear\nrepresentation of a system opens up many possibilities. With so-called “interpolation response\nsurface methods” (Michelfeit, 2019), for example, a system can be analysed and optimised.\nThe commercial software Maple offers the ability to compute multivariate Horner factorisations. However multivar_horner is, as far as we are aware, the first open-source implementation of a multivariate Horner scheme. The Wolfram Mathematica framework supports\nunivariate Horner factorisations. The Julia package StaticPolynomials has a functionality\nsimilar to multivar_horner, but does not support computing Horner factorisations.\nNumPy (Walt et al., 2011) offers functionality to represent and manipulate polynomials of\ndimensionality up to 3. SymPy offers the dedicated module sympy.polys for symbolically\noperating with polynomials. As stated in the documentation, SymPy does not use Horner\nfactorisations for polynomial evaluation in the multivariate case. Sage covers the algebraic\nside of polynomials.\nmultivar_horner has no functions to directly interoperate with other software packages.\nThe generality of the required input parameters (coefficients and exponents), however, still\nensures the compatibility with other approaches. It is, for example, easy to manipulate a\npolynomial with other libraries and then compute the Horner factorisation representation of\nthe resulting output polynomial with multivar_horner afterwards, by simply transferring",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12531,
+   "char_end": 15214,
+   "text": "coefficients and exponents. Some intermediate operations to convert the parameters into the\nrequired format might be necessary.\n\nFurther reading\n\nThe documentation of the package is hosted on readthedocs.io. Any bugs or feature requests\ncan be filed on GitHub (Michelfeit, 2018). The contribution guidelines can be found there as\nwell.\nThe underlying basic mathematical concepts are explained in numerical analysis textbooks like\n(Neumaier, 2001). The Horner scheme at the core of multivar_horner has been theoretically\noutlined in (Ceberio & Kreinovich, 2004).\nInstead of using a heuristic to choose the next factor, one could instead search over all\npossible Horner factorisations in order to arrive at a minimal factorisation. The number of\npossible factorisations, however, increases exponentially with the degree and dimensionality of\na polynomial (number of monomials). One possibility to avoid computing each factorisation is\nto employ a version of A-star search (Hart, Nilsson, & Raphael, 1968) adapted for factorisation\ntrees. multivar_horner also implements this approach, which is similar to the branch-and-bound method suggested in (Kojima, 2008, ch. 3.1).\n(Carnicer & Gasca, 1990) shows how factorisation trees can be used to evaluate multivariate\npolynomials and their derivatives. In (Kuipers, Plaat, Vermaseren, & Herik, 2013) Monte\nCarlo tree search has been used to find more performant factorisations than with greedy\nheuristics. Other beneficial representations of polynomials are specified, for example, in (Lee,\n2013) and (Leiserson et al., 2010).\n\nAcknowledgements\n\nThanks to Michael Hecht (Max Planck Institute of Molecular Cell Biology and Genetics) and\nSteve Schmerler (Helmholtz-Zentrum Dresden-Rossendorf) for valuable input enabling this\npublication. I also thank the editor David P. Sanders (Universidad Nacional Autónoma de\nMéxico) as well as the reviewers Henrik Barthels (RWTH Aachen University) and Sascha\nTimme (TU Berlin) for their helpful feedback.\n\nReferences\n\nAkritas, A. (1989). Elements of computer algebra with applications. John Wiley & Sons, Inc.\nBoumova, S. (2002). Applications of polynomials to spherical codes and designs (PhD thesis).\nTechnische Universiteit Eindhoven.\nCarnicer, J., & Gasca, M. (1990).\nEvaluation of multivariate polynomials and their\nderivatives.\nMathematics of Computation, 54(189), 231-243.\ndoi:10.1090/\ns0025-5718-1990-0993925-1\nCeberio, M., & Kreinovich, V. (2004). Greedy algorithms for optimizing multivariate Horner\nschemes. doi:10.1145/980175.980179\nCools, R. (2002). Advances in multidimensional integration. Journal of computational and\napplied mathematics, 149(1), 1-12. doi:10.1016/s0377-0427(02)00517-4",
+   "margin_text": ""
+  },
+  {
+   "page": 8,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 15216,
+   "char_end": 18228,
+   "text": "Hart, P. E., Nilsson, N. J., & Raphael, B. (1968). A formal basis for the heuristic determination\nof minimum cost paths. IEEE transactions on Systems Science and Cybernetics, 4(2),\n100-107.\nHecht, M., Hoffmann, K. B., Cheeseman, B. L., & Sbalzarini, I. F. (2018). Multivariate\nNewton interpolation. arXiv preprint arXiv:1812.04256.\nHecht, M., & Sbalzarini, I. F. (2018). Fast interpolation and Fourier transform in highdimensional spaces. In K. Arai, S. Kapoor, & R. Bhatia (Eds.), Intelligent computing.\nProc. 2018 ieee computing conf., vol. 2, Advances in intelligent systems and computing\n(Vol. 857, pp. 53-75). London, UK: Springer Nature. doi:10.1007/978-3-030-01177-2_5\nHorner, W. G. (1819). XXI. A new method of solving numerical equations of all orders, by\ncontinuous approximation. Philosophical Transactions of the Royal Society of London,\n(109), 308-335. doi:10.1098/rstl.1819.0023\nKojima, M. (2008). Efficient evaluation of polynomials and their partial derivatives in homotopy continuation methods. Journal of the Operations Research Society of Japan, 51(1),\n29-54. doi:10.15807/jorsj.51.29\nKuipers, J., Plaat, A., Vermaseren, J., & Herik, H. J. van den. (2013). Improving multivariate Horner schemes with Monte Carlo tree search. Computer Physics Communications,\n184(11), 2391-2395. doi:10.1016/j.cpc.2013.05.008\nLam, S. K., Pitrou, A., & Seibert, S. (2015). Numba: A llvm-based python jit compiler. In\nProceedings of the second workshop on the llvm compiler infrastructure in hpc, LLVM\n’15. New York, NY, USA: Association for Computing Machinery. doi:10.1145/2833157.\n2833162\nLee, M. M.-D. (2013, June 13). Factorization of multivariate polynomials (PhD thesis).\nTechnische Universität Kaiserslautern.\nLeiserson, C. E., Li, L., Maza, M. M., & Xie, Y. (2010). Efficient evaluation of large polynomials. In International congress on mathematical software (pp. 342-353). Springer.\ndoi:10.1007/978-3-642-15582-6_55\nMichelfeit, J. (2018). Retrieved May 28, 2020, from https://github.com/MrMinimal64/\nmultivar_horner\nMichelfeit, J. (2019). A response surface method based on multivariate newton interpolation\n(Student Thesis). Retrieved from https://mosaic.mpi-cbg.de/docs/Michelfeit2019.pdf\nNeumaier, A. (2001). Introduction to numerical analysis. Cambridge University Press. doi:10.\n1017/CBO9780511612916\nPeña, J. M., & Sauer, T. (2000a). On the multivariate Horner scheme. SIAM journal on\nnumerical analysis, 37(4), 1186-1197.\nPeña, J. M., & Sauer, T. (2000b). On the multivariate Horner scheme II: Running error\nanalysis. Computing, 65(4), 313-322. doi:10.1007/s006070070002\nPrasolov, V. V. (2009). Polynomials (Vol. 11). Springer Science & Business Media.\nTrefethen, L. (2017). Multivariate polynomial approximation in the hypercube. Proceedings\nof the American Mathematical Society, 145(11), 4837-4844.\nWalt, S. van der, Colbert, S. C., & Varoquaux, G. (2011). The numpy array: A structure\nfor efficient numerical computation. Computing in Science and Engg., 13(2), 22-30.\ndoi:10.1109/MCSE.2011.37",
+   "margin_text": ""
+  }
+ ]
+}

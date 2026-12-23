@@ -1,0 +1,242 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P391",
+ "doi": "10.21105/joss.02706",
+ "title": "c212: An R Package for the Detection of Safety Signals in Clinical Trials Using Body-Systems (System Organ Classes)",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.02706.pdf",
+ "pdf_sha256": "9c509064531a6eaedffdd3a1c38246b5f312801fffc3d59836f2540b29001131",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 493,
+   "doc_offset": 493,
+   "heading_end": 500,
+   "bbox": [
+    166.9,
+    319.7,
+    228.2,
+    334.0
+   ],
+   "section_end": 4444
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1157,
+   "doc_offset": 4444,
+   "heading_end": 4461,
+   "bbox": [
+    166.9,
+    398.2,
+    293.0,
+    412.6
+   ],
+   "section_end": 6125
+  },
+  {
+   "heading": "Overview",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2838,
+   "doc_offset": 6125,
+   "heading_end": 6133,
+   "bbox": [
+    166.9,
+    699.5,
+    226.9,
+    713.9
+   ],
+   "section_end": 7715
+  },
+  {
+   "heading": "Multiple Hypothesis Testing",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1408,
+   "doc_offset": 7715,
+   "heading_end": 7742,
+   "bbox": [
+    166.9,
+    312.4,
+    320.8,
+    324.4
+   ],
+   "section_end": 8779
+  },
+  {
+   "heading": "Berry and Berry End of Trial Analysis",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 2472,
+   "doc_offset": 8779,
+   "heading_end": 8816,
+   "bbox": [
+    166.9,
+    660.2,
+    372.5,
+    672.1
+   ],
+   "section_end": 10153
+  },
+  {
+   "heading": "Interim Analysis",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 1101,
+   "doc_offset": 10153,
+   "heading_end": 10169,
+   "bbox": [
+    166.9,
+    520.3,
+    254.7,
+    532.2
+   ],
+   "section_end": 10612
+  },
+  {
+   "heading": "Software Details and Availability",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1560,
+   "doc_offset": 10612,
+   "heading_end": 10645,
+   "bbox": [
+    166.9,
+    692.2,
+    379.8,
+    706.6
+   ],
+   "section_end": 11601
+  },
+  {
+   "heading": "Performance",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 679,
+   "doc_offset": 11601,
+   "heading_end": 11612,
+   "bbox": [
+    166.9,
+    229.1,
+    235.4,
+    241.0
+   ],
+   "section_end": 12569
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1647,
+   "doc_offset": 12569,
+   "heading_end": 12585,
+   "bbox": [
+    166.9,
+    433.9,
+    291.7,
+    448.3
+   ],
+   "section_end": 12741
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1819,
+   "doc_offset": 12741,
+   "heading_end": 12751,
+   "bbox": [
+    166.9,
+    514.5,
+    237.6,
+    528.9
+   ],
+   "section_end": 17331
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 160.0,
+   "char_start": 0,
+   "char_end": 3285,
+   "text": "c212: An R Package for the Detection of Safety Signals\nin Clinical Trials Using Body-Systems (System Organ\nClasses)\n\nRaymond Carragher1, 2, 4 and Chris Robertson2, 3\n\n1 Strathclyde Institute of Pharmacy and Biomedical Sciences, University of Strathclyde, Glasgow,\nUK 2 Department of Mathematics and Statistics, University of Strathclyde, Glasgow, UK 3 Health\nProtection Scotland, NHS National Services Scotland, Glasgow, UK 4 Health Data Research (UK),\nUniversity of Strathclyde, Glasgow, UK\n\nSummary\n\nSafety in clinical trials may be characterised by the incidence or occurrence of adverse events.\nThe statistical analysis of this data is complicated by the large number of adverse events\nrecorded, with low event rates, small effect sizes and low power all contributing to the difficulty\nin determining a robust safety profile for a treatment during the trial process.\nIn addition to end of trial analyses, a number of interim analyses may take place at different\ntime points during the trial lifecycle. These offer the additional statistical challenge of testing\naccumulating data, with possibly differing recruitment rates on trial arms contributing to a\nlack of balance in the data.\nAdverse events are typically defined by medical dictionaries, which provide a common reference\nterminology for use in and between clinical trials. There are a number of medical dictionaries\nin current use, all of which provide similar services. One such dictionary is MedDRA (Medical\nDictionary for Regulatory Activities), which was developed by the ICH (International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use) and\nis widely used by regulatory bodies, clinical research organisations (CROs), and pharmaceutical companies. WHO-ART (World Health Organisation Adverse Reaction Terminology) is\na similar dictionary maintained by the Uppsala Monitoring Centre for the World Health Organisation Collaborating Centre for International Drug Monitoring. MedDRA and WHO-ART\nhave a similar hierarchical structure consisting of System Organ Classes (SOC) and various\ngrouping and descriptor terms.\nThe MedDRA hierarchical structure consists of five levels: System Organ Class (SOC), High\nLevel Group Terms (HLGT), High Level Terms (HLT), Preferred Terms (PT), and Lower Level\nTerms (LLT). The PT is a single medical description of a symptom or observation while the\nLLT is how a patient or data recorder would describe a symptom or observation. Each LLT\nbelongs to one PT and, in general, data will be recorded at the LLT level but reported at the\nPT level (the adverse event). As of 2020 there are 27 SOCs and over 80,000 LLTs.\nThe grouping of adverse events by SOC (or body-system) provides for possible relationships\nbetween the adverse events within a SOC. One consequence of this is the possibility that,\nfor treatments which may affect a particular SOC, there may be raised rates for a number of\nadverse events within that SOC. A number of methods have recently been proposed to address\nthe statistical issues in adverse event analysis by using these groupings of adverse events\nby body-system or SOC, taking into account the additional information provided by these\nrelationships to increase the power of detecting real adverse event effects. These methods,",
+   "margin_text": "DOI: 10.21105/joss.02706\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Charlotte Soneson\nReviewers:\n• @rrrlw\n• @MelvinSMunsaka\n\nSubmitted: 09 September 2020\nPublished: 04 December 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3287,
+   "char_end": 6305,
+   "text": "which include both error controlling procedures for multiple hypothesis testing (Benjamini &\nHochberg, 1995; Hu et al., 2010; Matthews, 2006; Mehrotra & Adewale, 2012; Yekutieli,\n2008), and Bayesian modelling approaches (Amy Xia et al., 2011; Berry & Berry, 2004;\nCarragher, 2017b), are implemented in the R package c212 (Table 1).\n\nTable 1: Methods in the c212 package.\n\nMethod\nDescription\nBenjamini-Hochberg procedure (Benjamini &\nControl of False Discovery Rate\nHochberg, 1995)\nGroup Benjamini-Hochberg procedure (Hu et al.,\nControl of False Discovery Rate\n2010)\nDouble false discovery rate (Mehrotra & Adewale,\nControl of False Discovery Rate\n2012)\nSubset BH-procedure (Yekutieli, 2008)\nControl of False Discovery Rate\nBonferroni correction (Matthews, 2006)\nControl of Familywise Error Rate\nBerry and Berry model (Berry & Berry, 2004)\nBayesian model for end of trial data\nBerry and Berry model without point-mass (Amy Xia\nBayesian model for end of trial data\net al., 2011)\nInterim analysis model (Carragher, 2017b)\nBayesian model for interim trial data\nInterim analysis model without point-mass\nBayesian model for interim trial data\n(Carragher, 2017b)\n\nStatement of Need\n\nThe detection of safety issues in the post-marketing phase of a treatment’s life cycle, as\nopposed to the trial phase, can have a serious effect on the health of patients and also a\nfinancial impact both for the companies developing the treatments, and the regulatory bodies\nresponsible for overseeing them.\nThe R package c212 provides a self-contained set of methods for clinical trial safety investigators, statisticians and researchers, to aid in the early detection of adverse events. It is\ndesigned to be easy to use with a simple data input format and interface.\nThe primary use case for the software is in the statistical analysis of adverse event incidence\nand occurrence data during clinical trials. A second goal of the package is to provide reference\nimplementations of the methods in Table 1 for use by researchers, both in the area of safety in\nclinical trials, as well those developing or testing methods for handling error rates when testing\nmultiple hypotheses. Beyond safety in clinical trials, the package will be useful to any project\nwhich deals with multiple hypothesis testing, or projects where two groups of comparative data\nmay be modelled by hierarchical Bayesian binomial or Poisson models, with recent extensions\nof the Bayesian models to observational data being developed (Carragher et al., 2020).\nThe c212 package is currently being used both for clinical trial safety analysis (Fries et al.,\n2016; Munsaka, 2018; Wang et al., 2018) and as a research tool in the investigation and\ndevelopment of new safety methods (Tan et al., 2019, 2020). It has also been implemented\nas part of an ASA Biopharm Safety Working Group workstream.\n\nOverview\n\nThe Bayesian models, under assumptions of conditional independence, are fitted using a\nGibbs sampling Markov Chain Monte-Carlo (MCMC) method (Robert & Casella, 1999). The",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6307,
+   "char_end": 9050,
+   "text": "posterior distributions of the model parameters are used to assess which adverse events may\nhave increased rates on the treatment arm. In the case of the Berry and Berry model, which\nis binomial, the theta model parameter, representing the increase in the log-odds of an event\noccurring on the treatment arm, is used for this purpose (Berry & Berry, 2004). For the\ninterim analysis models, which are Poisson based, the increase in the log rate of an event on\nthe treatment arm is used for adverse event assessment. As in the Berry and Berry model\nthis is represented by the parameter theta (Carragher, 2017b). Functions for generating\nsummary statistics and highest probability intervals are provided using the services of the\ncoda package (Plummer et al., 2006). The main convergence diagnostics available directly\nwithin the package are the Gelman-Rubin and Geweke statistics (Gelman et al., 2004), again\nfrom the coda package. Access to the raw samples is available for further processing should\nthat be required. The error controlling procedures included in the package follow exactly the\nmethod definitions in the papers which introduced them (Benjamini & Hochberg, 1995; Hu\net al., 2010; Matthews, 2006; Mehrotra & Adewale, 2012; Yekutieli, 2008). The following\nsections contain examples which cover the main uses of the software. The data sets and\nfunctions used are fully documented in the package.\n\nMultiple Hypothesis Testing\n\nThe data set c212.FDR.data contains the results from a set of multiple hypothesis tests for\nadverse events grouped by body-system. The Group Benjamini-Hochberg procedure is applied\nto the data with control of the False Discovery Rate set at the 5% level. The c212.err.cntrl\nfunction, which provides the interface to the error controlling methods, returns the set of p-\nvalues/hypotheses deemed significant.\n\nlibrary(c212)\ndata(c212.FDR.data, package=\"c212\")\nhead(c212.FDR.data, 2)\nB j AE p\n1 Bdy-sys_5 7 Adv-Ev_24 1.000000\n2 Bdy-sys_6 9 Adv-Ev_34 0.358949\n\np.sig <- c212.err.cntrl(c212.FDR.data, method = \"GBH\", alpha = 0.05)\nprint(p.sig)\nB j\nAE\np p_weighted\n1 Bdy-sys_3 6 Adv-Ev_911 0.000079\n0.000000\n2 Bdy-sys_3 3\nAdv-Ev_8 0.000021\n0.000000\n3 Bdy-sys_3 1\nAdv-Ev_6 0.000000\n0.000000\n4 Bdy-sys_3 5 Adv-Ev_910 0.000039\n0.000000\n5 Bdy-sys_3 2\nAdv-Ev_7 0.000011\n0.000000\n6 Bdy-sys_3 4\nAdv-Ev_9 0.010411\n0.000000\n7 Bdy-sys_3 7 Adv-Ev_912 0.003554\n0.000000\n8 Bdy-sys_2 1\nAdv-Ev_2 0.005333\n0.005333\n9 Bdy-sys_2 2\nAdv-Ev_3 0.016013\n0.016013\n\nBerry and Berry End of Trial Analysis\n\nThe data set c212.trial.data contains sample end of trial adverse event incidence counts.\nThe data is modelled using the Berry and Berry model as follows:\n\nlibrary(c212)\ndata(c212.trial.data, package=\"c212\")\nhead(c212.trial.data, 2)",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9052,
+   "char_end": 10920,
+   "text": "B j AE Group Count Total\n1 Bdy-sys_2 1 Adv-Ev_2 1 20 450\n2 Bdy-sys_2 4 Adv-Ev_5 2 21 450\n\nmod.BB <- c212.BB(c212.trial.data)\n\nmod.BB contains the raw samples generated from the model fitting procedure. To perform a\nconvergence check:\n\nconv.BB = c212.convergence.diag(mod.BB)\nc212.print.convergence.summary(conv.BB)\n\nIn order to assess which adverse events may be associated with treatment the function c21\n2.ptheta is used. This calculates the posterior probability of an increase in log-odds of an\nevent occurring on the treatment arm. A threshold may be used to view the adverse events\nwhich exceed some defined level, for example: 0.90:\n\ntheta.pos_BB <- c212.ptheta(mode.BB)\n\ntheta_pos.BB[theta_pos.BB$ptheta > 0.9,]\nB AE ptheta\n2 Bdy-sys_2 Adv-Ev_2 0.9410417\n6 Bdy-sys_3 Adv-Ev_6 1.0000000\n7 Bdy-sys_3 Adv-Ev_7 1.0000000\n8 Bdy-sys_3 Adv-Ev_8 1.0000000\n9 Bdy-sys_3 Adv-Ev_9 0.9873500\n10 Bdy-sys_3 Adv-Ev_910 0.9999333\n11 Bdy-sys_3 Adv-Ev_911 0.9999917\n12 Bdy-sys_3 Adv-Ev_912 0.9964917\n\nThe high posterior probabilities may indicate a possible association with treatment for these\nadverse events.\n\nInterim Analysis\n\nApart from the function used to fit the model, the procedure for fitting and accessing interim\nanalysis data is exactly the same as for the Berry and Berry model.\n\nlibrary(c212)\ndata(c212.trial.interval.data1)\nhead(c212.trial.interval.data1, 2)\nInterval I_index\nB\nAE Group Count Exposure\n0.0-180.0\n0 Bdy-sys_1 Adv-Ev_1\n1 87 160133.7\n0.0-180.0\n0 Bdy-sys_1 Adv-Ev_1\n2 103 163224.6\nmod.BB.interim <- c212.BB.interim(c212.trial.interval.data1)\n\nSoftware Details and Availability\n\nThe c212 package was initially released to CRAN in 2017 and has been through a number of\nrelease cycles. Before each release a full set of unit and functional tests are performed on the\npackage development system, including memory checks with valgrind (Seward & Nethercote,",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10922,
+   "char_end": 13830,
+   "text": "2005) and Google address sanitizer (Serebryany et al., 2012). The package documentation\nalso contains tests and examples based on data included in the package.\nThe c212 package is most easily downloaded and installed directly from CRAN (Carragher,\n2017a) or, alternatively, from the corresponding GitHub repository (Carragher, 2020).\nThe authors are interested in extending the software to include new methods, particularly in\nthe area of safety analysis, and would welcome collaborations in this area. Any support issues\nor questions can be addressed directly to the corresponding author, through the associated\nCRAN maintainer email address, or through the Github repository.\n\nPerformance\n\nThe Bayesian models are expensive to fit in terms of both computation and memory. The\nmain issue is the number of parameters in the model. For the Berry and Berry model with\nN adverse events, and B SOCs there are (2 × N + 5 × B + 6) parameters in total. With\nC parallel MCMC chains and I iterations of the MCMC sampler, this will require space for\nC × I × (2 × N + 5 × B + 6) double precision numbers to store the samples. For larger\ndatasets, the calculation of the convergence diagnostics and summary statistics may be time\nconsuming as the samples are passed to the coda package.\nExample: A trial with 23 SOCs and 497 AEs, 5 parallel chains and 40,000 iterations after\nburn-in, will require space for 133,800,000 doubles, equating to approximately 1GB of memory\nstorage for the samples alone (assuming 8 bytes per double).\nIt is recommended that at least twice the storage required for the samples be available for\nfitting any of the Bayesian models.\n\nAcknowledgements\n\nThis work was funded by the Engineering and Physical Sciences Research Council (EPSRC)\nUK (award reference 1521741) and Frontier Science (Scotland) Ltd.\n\nReferences\n\nAmy Xia, H., Ma, H., & Carlin, B. P. (2011). Bayesian hierarchical modeling for detecting\nsafety signals in clinical trials [Journal Article]. Journal of Biopharmaceutical Statistics,\n21(5), 1006-1029. https://doi.org/10.1080/10543406.2010.520181\nBenjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: A practical and\npowerful approach to multiple testing [Journal Article]. Journal of the Royal Statistical Society. Series B (Methodological), 57(1), 289-300. https://doi.org/10.1111/j.2517-6161.\n1995.tb02031.x\nBerry, S. M., & Berry, D. A. (2004). Accounting for multiplicities in assessing drug safety:\nA three-level hierarchical mixture model [Journal Article]. Biometrics, 60(2), 418-426.\nhttps://doi.org/10.1111/j.0006-341X.2004.00186.x\nCarragher, R. (2017a). c212: Methods for detecting safety signals in clinical trials using bodysystems (system organ classes). In CRAN repository. CRAN. https://CRAN.R-project.\norg/package=c212\nCarragher, R. (2017b). Detecting safety signals in randomised controlled trials [PhD thesis].\nUniversity of Strathclyde.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13832,
+   "char_end": 17331,
+   "text": "Carragher, R. (2020). c212: Methods for detecting safety signals in clinical trials using bodysystems (system organ classes). In GitHub repository. GitHub. https://github.com/\nrcarragh/c212\nCarragher, R., Mueller, T., Bennie, M., & Robertson, C. (2020). A Bayesian hierarchical approach for multiple outcomes in routinely collected healthcare data. Statistics in Medicine,\n39, 2639-2654. https://doi.org/10.1002/sim.8563\nFries, M., Kracht, K. K., Li, J., Munsaka, M. S., Sanchez-Kam, M., Singh, K. P., Wang,\nW., Whalen, E., & Zhou, K. (2016). Safety monitoring methodology in the premarketing\nsetting. JSM Proceedings, Biopharmaceutical Section, 2247-2269. https://ww2.amstat.\norg/MembersOnly/proceedings/2016/data/assets/pdf/389675.pdf\nGelman, A., Carlin, J. B., Stern, H. S., & Rubin, D. B. (2004). Bayesian Data Analysis\n[Book]. Chapman & Hall/CRC.\nHu, J. X., Zhao, H., & Zhou, H. H. (2010). False discovery rate control with groups [Journal\nArticle]. Journal of the American Statistical Association, 105(491), 1215-1227. https:\n//doi.org/10.1198/jasa.2010.tm09329\nMatthews, J. N. S. (2006). Introduction to randomized controlled clinical trials, second edition\n[Book]. Chapman & Hall/CRC. https://doi.org/doi:10.1201/9781420011302.fmatt\nMehrotra, D. V., & Adewale, A. J. (2012). Flagging clinical adverse experiences: Reducing\nfalse discoveries without materially compromising power for detecting true signals [Journal\nArticle]. Statistics in Medicine, 31(18), 1918-1930. https://doi.org/10.1002/sim.5310\nMunsaka, M. S. (2018). A question-based approach to the analysis of safety data. In K. E.\nPeace, D.-G. Chen, & S. Menon (Eds.), Biopharmaceutical applied statistics symposium\n: Volume 2 biostatistical analysis of clinical trials (pp. 193-216). Springer Singapore.\nhttps://doi.org/10.1007/978-981-10-7826-2_11\nPlummer, M., Best, N., Cowles, K., & Vines, K. (2006). CODA: Convergence diagnosis and\noutput analysis for MCMC. R News, 6(1), 7-11. http://CRAN.R-project.org/doc/Rnews/\nRobert, C. P., & Casella, G. (1999). Monte Carlo statistical methods [Book]. Springer New\nYork.\nSerebryany, K., Bruening, D., Potapenko, A., & Vyukov, D. (2012). AddressSanitizer: A fast\naddress sanity checker. Proceedings of the 2012 USENIX Conference on Annual Technical\nConference, 28.\nSeward, J., & Nethercote, N. (2005). Using valgrind to detect undefined value errors with bitprecision. Proceedings of the Annual Conference on USENIX Annual Technical Conference,\n2.\nTan, X., Chen, B. E., Sun, J., Patel, T., & Ibrahim, J. G. (2020). A hierarchical testing\napproach for detecting safety signals in clinical trials. Statistics in Medicine, 39(10),\n1541-1557. https://doi.org/10.1002/sim.8495\nTan, X., Liu, G. F., Zeng, D., Wang, W., Diao, G., Heyse, J. F., & Ibrahim, J. G. (2019).\nControlling false discovery proportion in identification of drug-related adverse events from\nmultiple system organ classes. Statistics in Medicine, 38(22), 4378-4389. https://doi.\norg/10.1002/sim.8304\nWang, W., Whalen, E., Munsaka, M., Li, J., Fries, M., Kracht, K., Sanchez-Kam, M.,\nSingh, K., & Zhou, K. (2018). On quantitative methods for clinical safety monitoring\nin drug development. Statistics in Biopharmaceutical Research, 10(2), 85-97. https:\n//doi.org/10.1080/19466315.2017.1409134\nYekutieli, D. (2008). False discovery rate control for non-positively regression dependent test\nstatistics [Journal Article]. Journal of Statistical Planning and Inference, 138(2), 405-415.\nhttps://doi.org/10.1016/j.jspi.2007.06.006",
+   "margin_text": ""
+  }
+ ]
+}

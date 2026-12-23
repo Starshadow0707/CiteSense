@@ -1,0 +1,97 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P319",
+ "doi": "10.21105/joss.01611",
+ "title": "Agents.jl: agent-based modeling framework in Julia",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.01611.pdf",
+ "pdf_sha256": "fedffb855e74dc957931aa99dc32206835d9c441f6f26156b96b18dd9b31072c",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 141,
+   "doc_offset": 141,
+   "heading_end": 148,
+   "bbox": [
+    166.9,
+    216.0,
+    228.2,
+    230.3
+   ],
+   "section_end": 3697
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 813,
+   "doc_offset": 3697,
+   "heading_end": 3705,
+   "bbox": [
+    166.9,
+    544.8,
+    213.3,
+    556.8
+   ],
+   "section_end": 4201
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1317,
+   "doc_offset": 4201,
+   "heading_end": 4211,
+   "bbox": [
+    166.9,
+    701.9,
+    237.6,
+    716.2
+   ],
+   "section_end": 5511
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2882,
+   "text": "Agents.jl: agent-based modeling framework in Julia\nAli R. Vahdati1\n\n1 Department of Anthropology, University of Zurich, Zurich, Switzerland\n\nSummary\n\nAgent-based modeling involves designing a system of autonomous agents that interact based\non a set of given rules (Grimm et al., 2006). It is used for studying complex systems whose\nbehavior cannot be easily identified using classical mathematical approaches.\nAgent-based modeling provides a bottom-up approach for studying complex systems, whereas\nanalytical models have a top-down one (Bonabeau, 2002). The two approaches are complementary and they both can benefit from insights that the other approach contributes.\nAnalytical models make many simplifying assumptions about the systems they study. This\nresults in systems that are tractable and lead to clear conclusions. Agent-based models, on\nthe other hand, are more difficult to make sense of because they relax many assumptions of\nequation-based approaches. This is at the same time an advantage of agent-based models\nbecause it allows observing the effect of agent and environment heterogeneity and stochasticity, which can change a model’s behavior (Farmer & Foley, 2009). Agent-based modeling is\na particularly important tool for studying complex systems where a system’s behavior cannot\nbe predicted and has to be explored.\nThere are currently several agent-based modeling frameworks available (notable examples are\nNetLogo (Wilensky, 1999), Repast (North et al., 2013), MASON (Luke, Cioffi-Revilla, Panait,\nSullivan, & Balan, 2005), and Mesa (Masad & Kazil, 2015)), but not for the Julia language,\na new language designed with the needs of scientific computing in mind. Julia provides a\ncombination of features that have historically been mutually exclusive. Specifically, languages\nthat were fast to write, such as Python, were slow to run. And languages that were fast to run,\nsuch as C/C++, were slow to write. The combination of speed, expressiveness, and support\nfor interactive computing makes Julia a desirable choice for scientific purposes. Agent-based\nmodels can involve hundreds of thousands of agents, each performing certain computations\nat each time step, thus speed is essential. Agents.jl is the first high-performance agentbased modeling framework to be written in Julia, and offers key advantages relative to the\nexisting frameworks in other languages. First, unlike NetLogo, Agents.jl uses a general-purpose\nlanguage rather than custom one, which reduces the learning curve and unifies the modeling\nand analysis language. Second, Julia is an easy to learn and easy to write language, unlike\nJava that is used for Repast and MASON, and provides a REPL (Read-Eval-Print-Loop) to\nbuild and analyze models interactively. Third, Julia is fast to run, unlike Python, which is\nused for Mesa (see Figure 1). This can be important in large agent-based models.",
+   "margin_text": "DOI: 10.21105/joss.01611\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 25 June 2019\nPublished: 08 October 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2884,
+   "char_end": 4386,
+   "text": "Figure 1: Speed comparison of a version of the “forest fire” model in Agents.jl vs Mesa. The\nsame implementation of the model in Agents.jl (originally taken from Mesa’s example and then reimplemented in Agents.jl) shows more than 8x speed gain. See the documentation for more details.\nThe comparison was performed on a Windows machine with a i7-6500U CPU and 16 GB of RAM.\n\nAgents.jl allows users to only think about what needs to happen during each step of their\nmodel, and the rest will be managed by the framework. Future development can include\nbuilding a GUI to help users with less programming knowledge, and implementing real-time\nvisualization of simulations. The documentation contains a tutorial and several example agentbased models to demonstrate the features and workflows supported by the package.\n\nFeatures\n\n• Built-in 2D and 3D regular grids with Moore and von Neumann neighborhoods and\nperiodic edges.\n• Automatic data collection into a “DataFrame”.\n• Automatic aggregation of collected data with user defined functions.\n• Automatic aggregation of raw outputs with user-defined summary statistics.\n• Interactive visualization of simulation outputs with “DataVoyager”.\n• Running and aggregating simulation replicates.\n• Visualizing cellular automata.\n• Parallel computation of simulation replicates.\n\nReferences\n\nBonabeau, E. (2002). Agent-based modeling: Methods and techniques for simulating human\nsystems. Proceedings of the National Academy of Sciences, 99(Supplement 3), 7280-7287.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4388,
+   "char_end": 5511,
+   "text": "doi:10.1073/pnas.082080899\nFarmer, J. D., & Foley, D. (2009). The economy needs agent-based modelling. Nature,\n460(7256), 685-686. doi:10.1038/460685a\nGrimm, V., Berger, U., Bastiansen, F., Eliassen, S., Ginot, V., Giske, J., Goss-Custard, J.,\net al. (2006). A standard protocol for describing individual-based and agent-based models.\nEcological Modelling, 198(1-2), 115-126. doi:10.1016/j.ecolmodel.2006.04.023\nLuke, S., Cioffi-Revilla, C., Panait, L., Sullivan, K., & Balan, G. (2005). MASON: a multiagent\nsimulation environment. Simulation, 81(7), 517-527. doi:10.1177/0037549705058073\nMasad, D., & Kazil, J. (2015). Mesa: an agent-based modeling framework. In Proceedings of the 14th python in science conference (pp. 53-60). SciPy. doi:10.25080/\nmajora-7b98e3ed-009\nNorth, M. J., Nicholson, T. C., Ozik, J., Tatara, E. R., Macal, C. M., Bragen, M., & Sydelko,\nP. (2013). Complex adaptive systems modeling with Repast Simphony. Complex Adaptive\nSystems Modeling, 1(3). doi:10.1186/2194-3206-1-3\nWilensky, U. (1999). NetLogo. Center for Connected Learning; Computer-Based Modeling,\nNorthwestern University, Evanston, IL.",
+   "margin_text": ""
+  }
+ ]
+}

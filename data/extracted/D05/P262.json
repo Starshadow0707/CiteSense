@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P262",
+ "doi": "10.21105/joss.02107",
+ "title": "SampleDB: A sample and measurement metadata database",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.02107.pdf",
+ "pdf_sha256": "a9d4e356036f92b5f3b5db9e36b276c882509b970cc9084a117993834209d358",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 110,
+   "doc_offset": 110,
+   "heading_end": 117,
+   "bbox": [
+    166.9,
+    252.0,
+    228.2,
+    266.3
+   ],
+   "section_end": 4424
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1193,
+   "doc_offset": 4424,
+   "heading_end": 4440,
+   "bbox": [
+    166.9,
+    297.9,
+    291.7,
+    312.3
+   ],
+   "section_end": 4610
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1379,
+   "doc_offset": 4610,
+   "heading_end": 4620,
+   "bbox": [
+    166.9,
+    378.1,
+    237.6,
+    392.4
+   ],
+   "section_end": 5722
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 3229,
+   "text": "SampleDB: A sample and measurement metadata\ndatabase\nFlorian Rhiem1\n\n1 PGI/JCNS-TA, Forschungszentrum Jülich\n\nSummary\n\nOne of the key aspects of good scientific practice is the handling of research data (German\nResearch Foundation, 2019). Archiving research data and making it findable, accessible,\ninteroperable and re-usable by other researchers is crucial for reproducibility and can also yield\nnew findings (Wilkinson et al., 2016). This is not only true for research data resulting from\nexperiments or simulations, but particularly for information on how a sample was created, how\na measurement was performed and which parameters were used for a simulation.\nSampleDB is a web-based sample and measurement metadata database developed at Jülich\nCentre for Neutron Science (JCNS) and Peter Grünberg Institute (PGI). Researchers can\nuse SampleDB to store and retrieve information on samples, measurements and simulations,\nanalyze them using Jupyter notebooks, track sample storage locations and responsibilities and\nview sample life cycles.\nThe application was designed to support the wide variety of instruments and processes found\nat PGI, JCNS and other institutes by allowing users to define the metadata of new processes\nusing a graphical editor or a JSON-based schema language. These schemas can contain\ncommon datatypes such as booleans, texts and arrays, but also more specialized datatypes\nsuch as physical quantities and references to existing samples. Using these schemas, the\napplication can generate forms for entering the information and then validate the information,\nincluding support for using regular expressions as constraints for text input. By storing the\ninformation using the JSONB datatype of PostgreSQL (The PostgreSQL Global Development\nGroup, 2019), the built-in search function can support complex expressions and search for\nquantities with differing units but equal dimensionality.\nIn addition to the process-specific metadata, users can also store other information, including\nthe location of a sample, auxiliary files, publications and additional comments. To provide a\ncomplete history of the metadata on an object, all previous versions are stored and can be\naccessed by users.\nA Web API allows automated data entry using already existing information, e.g. by integrating\nit into an instrument control system or by monitoring log files, thereby archiving the information without additional overhead for the scientists. The Web API can also be used for\nautomated data retrieval, e.g. for accessing measurement parameters during data analysis.\nThe latter is further simplified if SampleDB is used in conjunction with a JupyterHub server.\nInstrument scientists can provide Jupyter notebook templates for analyzing data from their\ninstruments, along with a list of schema entries containing the necessary metadata. Users can\nthen use these templates to create Jupyter notebooks from within SampleDB, which will copy\nthe required metadata from its SampleDB entry into the notebook, preparing a process-specific\ndata analysis.\nUsing a schema system for process-specific metadata allows SampleDB to support a wide\nvariety of processes and presents an advantage over alternative applications, such as the",
+   "margin_text": "DOI: 10.21105/joss.02107\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @stuartcampbell\n• @dvanic\n\nSubmitted: 10 December 2019\nPublished: 10 February 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3231,
+   "char_end": 5722,
+   "text": "JuliaBase project (Bronger, 2015), which define instruments and processes as part of the\napplication code. That approach inherently limits the group of users that can define or alter\nprocesses to those users with administrative access. Keeping application logic and processspecific metadata separate has the disadvantage that SampleDB cannot provide built-in data\nanalysis tools the way other applications such as the JuliaBase project or BikaLIMS (Bika\nLIMS Collective, 2020) / Senaite (RIDING BYTES GmbH & NARALABS S.L., 2020) can,\nhowever the support for Jupyter notebook templates can be used as an alternative to these\ndata analysis tools. Using pre-defined calculations as they are offered by BikaLIMS / Senaite\ncould also be explored for SampleDB in the future.\nSampleDB was developed using Python 3, the Flask web framework (Ronacher, 2019) and the\nSQLAlchemy package (Bayer, 2019). To run SampleDB, we recommend using the provided\nDocker images along with a PostgreSQL container, though it can also be run directly from\nsource. Information on setting up a SampleDB instance can be found on the GitHub project\nsite and a more in-depth guide can be found in the project documentation.\n\nAcknowledgements\n\nWe thank Dorothea Henkel for her contributions, Daniel Kaiser for code review, and Paul\nZakalek and Jörg Perßon for their feedback during the development of SampleDB.\n\nReferences\n\nBayer, M. (2019). SQLAlchemy. https://pypi.org/project/SQLAlchemy/\nBika LIMS Collective. (2020). The bika open source LIMS project. https://www.bikalims.\norg/\nBronger, T. (2015). The JuliaBase project. https://juliabase.org/project.html\nGerman Research Foundation. (2019). Handling of research data. https://www.dfg.de/en/\nresearch_funding/proposal_review_decision/applicants/research_data/index.html\nRIDING BYTES GmbH, & NARALABS S.L. (2020). SENAITE enterprise open source laboratory system. https://www.senaite.com/\nRonacher, A. (2019). Flask. https://pypi.org/project/Flask/\nThe PostgreSQL Global Development Group. (2019). PostgreSQL. https://www.postgresql.\norg/\nWilkinson, M. D., Dumontier, M., Aalbersberg, Ij. J., Appleton, G., Axton, M., Baak, A.,\nBlomberg, N., Boiten, J.-W., Silva Santos, L. B. da, Bourne, P. E., Bouwman, J., Brookes,\nA. J., Clark, T., Crosas, M., Dillo, I., Dumon, O., Edmunds, S., Evelo, C. T., Finkers,\nR., … Mons, B. (2016). The FAIR Guiding Principles for scientific data management and\nstewardship. Scientific Data, 3(160018). https://doi.org/10.1038/sdata.2016.18",
+   "margin_text": ""
+  }
+ ]
+}

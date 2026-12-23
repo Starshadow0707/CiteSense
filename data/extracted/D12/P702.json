@@ -1,0 +1,81 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P702",
+ "doi": "10.21105/joss.01866",
+ "title": "Economiccomplexity: Computational Methods for Economic Complexity",
+ "pdf_file": "data/pdfs/D12/10.21105.joss.01866.pdf",
+ "pdf_sha256": "dcaa00da9ca3583e9371a678ba128a75a474036c05f4677a662973a4cb261850",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 128,
+   "doc_offset": 128,
+   "heading_end": 135,
+   "bbox": [
+    166.9,
+    258.8,
+    228.2,
+    273.1
+   ],
+   "section_end": 4643
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1575,
+   "doc_offset": 4643,
+   "heading_end": 4653,
+   "bbox": [
+    166.9,
+    367.5,
+    237.6,
+    381.8
+   ],
+   "section_end": 6966
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 160.0,
+   "char_start": 0,
+   "char_end": 3066,
+   "text": "Economiccomplexity: Computational Methods for\nEconomic Complexity\n\nMauricio Vargas1\n\n1 Pontifical Catholic University of Chile\n\nSummary\n\nEconomic complexity introduces network theory concepts to different social science considerations related to international trade and income inequality. With the bulk of literature\nestablished in the last decade, the field of economic complexity is relatively new. Its approach\nstarts from representing international trade data as a bipartite network that connects countries\nto the products that they export.\nSeminal papers in economic complexity are: Hidalgo, Klinger, Barabási, & Hausmann (2007),\nwhich introduces graphs to explore trade diversification and export opportunities; and Hidalgo\n& Hausmann (2009), which develops dedicated metrics of complexity. These two articles\nare expanded and interpreted by Hausmann et al. (2014), whose typesetted equations were\ntranslated to code in the R package economiccomplexity.\nThis R package provides different methods to compute complexity metrics that ease access\nto this line of research for social scientists. economiccomplexity:: depends on Matrix::\nand igraph::, and follows the same design philosophy, grammar, and data structures from\nit (Bates & Maechler, 2019; Csardi & Nepusz, 2006).\nRecent articles such as Hartmann, Guevara, Jara-Figueroa, Aristarán, & Hidalgo (2017) introduce the question whereas a country’s mix of products could predict its pattern of diversification and income inequality, but do not include linked and executable code and data.\nThis separation between the research, the complete process that produced the results, and its\npresentation, makes it difficult for others to verify the findings in the study.\neconomiccomplexity:: might help to evaluate research findings in this particular area,\nreducing the number of studies that are not reproducible, or only partially reproducible with\nsome discrepancies, conditional on the availability of data, metadata, and computing power\nthat may be unavailable to all researchers.\nThe central contribution of economiccomplexity:: is to provide functions that use recursive linear algebra methods from Hidalgo & Hausmann (2009) in R, with tests and full\ndocumentation for release on CRAN, the dominant repository of R software.\nTacchella, Cristelli, Caldarelli, Gabrielli, & Pietronero (2012) presents non-linear iterative\nmethods that extend the linear approach from Hidalgo & Hausmann (2009) in order to capture\nthe link between the export basket of different countries and their industrial competitiveness.\nThis approach is also implemented in economiccomplexity::, but following the formulation\nfrom Mariani, Vidmer, Medo, & Zhang (2015) that introduces extremality parameters that\ngeneralize the original formulation.\nPeng (2011) states that reproducibility has the potential to serve as a minimum standard when\nfull independent replication of a study is not possible, and that becomes even more important\nto evaluate scientific claims in studies with public policy implications. A tenet of the scientific",
+   "margin_text": "DOI: 10.21105/joss.01866\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Olivia Guest\nReviewers:\n• @JohnCoene\n• @mpadge\n\nSubmitted: 13 September 2019\nPublished: 19 February 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3068,
+   "char_end": 6462,
+   "text": "method holds that every research finding should be reproducible before it becomes accepted\nas a genuine contribution to human knowledge (Stodden, 2009).\nComplexity methods are also used outside its original research area. In particular, the fitness\nmethod from Tacchella et al. (2012) has been used in ecology to study species interaction (Domínguez-García & Munoz, 2015) and, more directly related, to study the scientific\ncompetitiveness of nations (Cimini, Gabrielli, & Sylos Labini, 2014).\nThe application widespread of economic complexity should be considered with caution. Any\ntheoretical or computational implementation shall be far from becoming a keystone if reproducibility is ignored. The extent to which code in computational research would build with\nreasonable effort is lower than 20% (Collberg et al., 2014). A desirable growth pattern should\nfocus on reproducibility, and I hope this package means a contribution to transparent research\npractices.\nHausmann et al. (2014) proposes the equivalency between the reflections and the eigenvalues\nmethods that they present. My code on GitHub checks for the sign of the correlation for the\nvector output of the two methods and corrects the eigenvalues output when necessary. What\nmotivated those additional steps is that, what I initially tought it was an error, turned out to\nbe a particular case that emerges with some datasets. Shortly after implementing that, both\nPython and Stata users started sending me emails when they, independently, found the same\nproblem and then search engines led them to my package.\n\nReferences\n\nBates, D., & Maechler, M. (2019). Matrix: Sparse and dense matrix classes and methods.\nRetrieved from https://CRAN.R-project.org/package=Matrix\nCimini, G., Gabrielli, A., & Sylos Labini, F. (2014). The scientific competitiveness of nations.\nPLOS ONE, 9(12), 1-11. doi:10.1371/journal.pone.0113470\nCollberg, C., Proebsting, T., Moraila, G., Shankaran, A., Shi, Z., & Warren, A. M. (2014).\nMeasuring reproducibility in computer systems research. Department of Computer Science,\nUniversity of Arizona, Tech. Rep, 37.\nCsardi, G., & Nepusz, T. (2006). The igraph software package for complex network research.\nInterJournal, Complex Systems, 1695. Retrieved from http://igraph.org\nDomínguez-García, V., & Munoz, M. A. (2015). Ranking species in mutualistic networks.\nScientific reports, 5, 8182. doi:10.1038/srep08182\nHartmann, D., Guevara, M. R., Jara-Figueroa, C., Aristarán, M., & Hidalgo, C. A. (2017).\nLinking economic complexity, institutions, and income inequality. World Development, 93,\n75-93. doi:10.1016/j.worlddev.2016.12.020\nHausmann, R., Hidalgo, C., Bustos, S., Coscia, M., Simoes, A., & Yildirim, M. (2014). The\natlas of economic complexity: Mapping paths to prosperity. MIT Press. doi:10.7551/\nmitpress/9647.001.0001\nHidalgo, C. A., & Hausmann, R. (2009). The building blocks of economic complexity. Proceedings of the National Academy of Sciences, 106(26), 10570-10575. doi:10.1073/pnas.\n0900943106\nHidalgo, C. A., Klinger, B., Barabási, A.-L., & Hausmann, R. (2007). The product space conditions the development of nations. Science, 317(5837), 482-487. doi:10.1126/science.\n1144581\nMariani, M., Vidmer, A., Medo, M., & Zhang, Y.-C. (2015). Measuring economic complexity\nof countries and products: Which metric to use? The European Physical Journal B,\n88(11), 293. doi:10.1140/epjb/e2015-60298-7",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6464,
+   "char_end": 6966,
+   "text": "Peng, R. D. (2011). Reproducible research in computational science. Science, 334(6060),\n1226-1227. doi:10.1126/science.1213847\nStodden, V. (2009). The legal framework for reproducible scientific research: Licensing and\ncopyright. Computing in Science Engineering, 11(1), 35-40. doi:10.1109/MCSE.2009.19\nTacchella, A., Cristelli, M., Caldarelli, G., Gabrielli, A., & Pietronero, L. (2012). A new\nmetrics for countries’ fitness and products’ complexity. Scientific reports, 2, 723. doi:10.\n1038/srep00723",
+   "margin_text": ""
+  }
+ ]
+}

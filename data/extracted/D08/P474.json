@@ -1,0 +1,146 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P474",
+ "doi": "10.21105/joss.06035",
+ "title": "UltraDark.jl: A Julia package for simulation of cosmological scalar fields",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.06035.pdf",
+ "pdf_sha256": "1f87a2bfd454d1815f9e86c71afd5f5cf58ecc62dd0a348b4ac8b72b0015c419",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 165,
+   "doc_offset": 165,
+   "heading_end": 172,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 1219
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 1219,
+   "heading_end": 1236,
+   "bbox": [
+    166.9,
+    102.0,
+    279.9,
+    115.9
+   ],
+   "section_end": 5523
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1986,
+   "doc_offset": 5523,
+   "heading_end": 5539,
+   "bbox": [
+    166.9,
+    693.8,
+    281.3,
+    707.7
+   ],
+   "section_end": 6665
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 862,
+   "doc_offset": 6665,
+   "heading_end": 6675,
+   "bbox": [
+    166.9,
+    257.9,
+    231.8,
+    271.8
+   ],
+   "section_end": 12759
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 1217,
+   "text": "UltraDark.jl: A Julia package for simulation of\ncosmological scalar fields\nNathan Musoke 1\n\n1 Department of Physics and Astronomy, University of New Hampshire, USA\n\nSummary\nUltraDark.jl is a Julia package for the simulation of cosmological scalar fields. Scalar fields\nare proposed solutions to two of the fundamental questions in cosmology: the nature of dark\nmatter and the universe’s initial conditions. Modeling their dynamics requires solving the\nGross-Pitaevskii-Poisson equations, which is analytically challenging. This makes simulations\nessential to understanding the dynamics of cosmological scalar fields. UltraDark.jl is an\nopen, performant and user friendly option for solving these equations numerically.\n\na = 1.0\na = 100.0\n\n5\n5\n\n0\n0\n\n−5\n−5\n\n−5\n0\n5\n−5\n0\n5\nx/𝓛\nx/𝓛\n\n−0.00010\n−0.00005\n0.00000\n0.00005\n0.00010\n𝜌/𝜌 crit − 1\n\nFigure 1: Growth of density perturbations in a scalar field in an expanding background, as the universe’s\n\nscale factor growths from 𝑎 = 1.0 to 𝑎 = 100.0. The density is measured in units of the universe’s\ncritical density 𝜌 crit . This scenario is similar to that in (Musoke et al., 2020), in which the scalar field is\nan inflaton fragmenting after the end of primordial inflation.",
+   "margin_text": "DOI: 10.21105/joss.06035\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Juanjo Bazán\nReviewers:\n• @szabo137\n• @kiranshila\n\nSubmitted: 16 September 2023\nPublished: 17 April 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 1219,
+   "char_end": 3535,
+   "text": "Statement of need\nScalar fields are ubiquitous in physics, as solutions to partial differential equations describing\nthe spatial variation of physical quantities. As dark matter candidates, scalar fields including\naxion-like particles (ALPs) would explain the nature of the missing 85% of the universe’s\nmatter (Adams et al., 2022; Ade & others, 2016; Hu et al., 2000; Matos et al., 2000). As\ninflaton candidates, scalar fields are proposed to cause a phase of accelerated expansion that\nsets the stage for big bang nucleosynthesis (Albrecht & Steinhardt, 1982; Amin et al., 2012;\nGuth, 1981; Linde, 1982). In each case, a scalar field 𝜓(𝑡, x) represents the density of particles\nas a function of space and time.\nSubject to reasonable conditions, a cosmological scalar field 𝜓 whose particles have mass 𝑚\nobeys the Gross-Pitaevskii equation for the scalar field,\n\n𝜕𝜓\nℏ2\n𝑖ℏ\n= −\n∇2𝜓 + 𝑚Φ𝜓 ,\n(1)\n𝜕𝑡\n2𝑚𝑎(𝑡)2\n\ncoupled to the Poisson equation for the gravitational potential Φ\n4𝜋𝐺 𝑚|𝜓|2\n∇2Φ =\n,\n(2)\n𝑎(𝑡)\n\nwhere 𝑎(𝑡) is the scale factor characterising the expansion of the universe.\nThese equations are difficult to solve analytically - even static equilibrium solutions do not\nhave a closed form - and necessitate the use of computer simulations. There are codes which\nsolving Equation 1 and Equation 2 with different methods and in different domains, including\nPyUltraLight (Edwards et al., 2018), a code written in Chapel (Padmanabhan et al., 2020),\nAxioNyx (Schwabe et al., 2020), SCALAR (Mina et al., 2020), i-SPin 2 (Jain et al., 2023; Jain\n& Amin, 2023); see Zhang et al. (2018) for an overview.\nUltraDark.jl solves Equation 1 and Equation 2 with a pseudo-spectral symmetrized split-step\nmethod, in which each time step consists of four sub-steps:\nℎ\n𝜓 → exp (−𝑖 Φ) 𝜓\n(3)\n2\n𝑘2\n𝜓 → ℱ−1 {exp (−𝑖ℎ\n) ℱ {𝜓}}\n(4)\n2\n4𝜋\nΦ = ℱ−1 {−\nℱ {|𝜓|2}}\n(5)\n𝑎𝑘2\nℎ\n𝜓 → exp (−𝑖 Φ) 𝜓,\n(6)\n2\nwhere ℱ is a Fourier transform, 𝑘 are the corresponding frequencies, and ℎ is the time step.\nUltraDark.jl has adaptive time steps which allow it to accelerate simulations while preserving\nnumerical convergence. This is particularly useful in an expanding universe, where the time step\nis roughly ℎ ∝ 𝑎2. Such time steps result in orders of magnitude speedups when simulating\ncollapse of an inflaton field in the early universe (Musoke et al., 2020).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3537,
+   "char_end": 5801,
+   "text": "100.5\n\n100.0\n\nGrids\nPencilGrids\n\n10-0.5\n\n10-1.0\n\n20\n21\n22\n23\n24\nnumber of CPUs\n\nFigure 2: Wall time for a single time step, as a function of number of CPUs. The points represent\nmeasured times and the lines represent theoretical 1/#CPU scalings. The circles and solid line are for\ngrids constructed from Arrays and the triangles and dashed lines are for MPI-distributed PencilArrays.\n\nJulia (Bezanson et al., 2017) has seen increasing use in scientific computing; see for example\nEschle et al. (2023) and Roesch et al. (2021) for overviews of its use in high energy physics\nand biology. The use of Julia is one of the choices that separates UltraDark.jl from similar\ncodes. UltraDark.jl uses Julia’s rich parallelism capabilities. The Threads.@threads macro\nprovides simple parallelisation of for loops. Folds.jl enables simple parallelisation of reduction\noperations (Arakaki, 2020). In a cluster environment, PencilArrays.jl and PencilFFTs.jl\nenable straightforward cross-node parallelism, a capability that is challenging to reproduce\nin Python (Polanco, 2021a, 2021b). The scaling of this two approaches to parallelism is\ndemonstrated in Figure 2.\nThe features described above have allowed collaborators and I to produce results presented in\n4 publications, each exploring an aspect of the small scale structure of ultralight dark matter.\nWe have used UltraDark.jl to explore tidal disruption in dark matter halos comprised of\nself-interacting ALPs (Glennon et al., 2022), the effects of self-interactions on dynamical\nfriction (Glennon et al., 2024), perform the first simulations of multi-species ALPs with intraand inter-species interactions (Glennon, Musoke, & Prescod-Weinstein, 2023b) and discover a\nnovel mechanism for vortex stabilisation in scalar dark matter (Glennon, Mirasola, Musoke, et\nal., 2023a). More sample output can be found in Glennon, Mirasola, Musoke, et al. (2023b),\nGlennon, Musoke, & Prescod-Weinstein (2023a), and Glennon, Musoke, Nadler, et al. (2023).\n\nAcknowledgements\nI thank Arka Banerjee, Ben Chandran, Richard Easther, Mateja Gosenca, Shaun Hotchkiss,\nEmily Kendall, Anthony Mirasola, Ethan Nadler, Mark Neyrinck, Chanda Prescod-Weinstein,\nYourong Frank Wang, Risa Wechsler, Luna Zagorac for discussion and comments on various",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5803,
+   "char_end": 9260,
+   "text": "stages of the development of UltraDark.jl. Particular thanks to Noah Glennon as the first\nuser of UltraDark.jl.\n\nComputations were performed on Marvin, a Cray CS500 supercomputer at UNH supported\nby the NSF MRI program under grant AGS-1919310. The author wishes to acknowledge the\nuse of New Zealand eScience Infrastructure (NeSI) high performance computing facilities,\nconsulting support and/or training services as part of this research. New Zealand’s national\nfacilities are provided by NeSI and funded jointly by NeSI’s collaborator institutions and through\nthe Ministry of Business, Innovation & Employment’s Research Infrastructure programme.\nThis work was performed in part at Aspen Center for Physics, which is supported by National\nScience Foundation under Grant No. PHY-1607611. This work was partially supported by a\ngrant from the Sloan Foundation.\n\nReferences\nAdams, C. B., Aggarwal, N., Agrawal, A., Balafendiev, R., Bartram, C., Baryakhtar, M.,\nBekker, H., Belov, P., Berggren, K. K., Berlin, A., Boutan, C., Bowring, D., Budker, D.,\nCaldwell, A., Carenza, P., Carosi, G., Cervantes, R., Chakrabarty, S. S., Chaudhuri, S., …\nZhou, T. (2022, March). Axion dark matter. Snowmass 2021. https://doi.org/10.48550/\nARXIV.2203.14923\nAde, P. A. R., & others. (2016). Planck 2015 results. XIII. Cosmological parameters. Astron.\nAstrophys., 594, A13. https://doi.org/10.1051/0004-6361/201525830\nAlbrecht, A., & Steinhardt, P. J. (1982). Cosmology for Grand Unified Theories with Radiatively\nInduced Symmetry Breaking. Phys. Rev. Lett., 48, 1220-1223. https://doi.org/10.1103/\nPhysRevLett.48.1220\nAmin, M. A., Easther, R., Finkel, H., Flauger, R., & Hertzberg, M. P. (2012). Oscillons\nAfter Inflation. Phys. Rev. Lett., 108, 241302. https://doi.org/10.1103/PhysRevLett.108.\n241302\nArakaki, T. (2020). Folds: Sequential, threaded, and distributed fold interface for julia. In\nGitHub repository. GitHub. https://github.com/JuliaFolds/Folds.jl\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A fresh approach to\nnumerical computing. SIAM Review, 59(1), 65-98. https://doi.org/10.1137/141000671\nEdwards, F., Kendall, E., Hotchkiss, S., & Easther, R. (2018). PyUltraLight: A pseudo-spectral\nsolver for ultralight dark matter dynamics. JCAP, 10, 027. https://doi.org/10.1088/\n1475-7516/2018/10/027\nEschle, J., Gal, T., Giordano, M., Gras, P., Hegner, B., Heinrich, L., Acosta, U. H., Kluth,\nS., Ling, J., Mato, P., Mikhasenko, M., Briceño, A. M., Pivarski, J., Samaras-Tsakiris,\nK., Schulz, O., Stewart, G. A., Strube, J., & Vassilev, V. (2023). Potential of the julia\nprogramming language for high energy physics computing. Computing. Comput Softw Big\nSci 7, 10 (2023), 7(1). https://doi.org/10.1007/s41781-023-00104-x\nGlennon, N., Mirasola, A. E., Musoke, N., Neyrinck, M. C., & Prescod-Weinstein, C. (2023a).\nScalar dark matter vortex stabilization with black holes. Journal of Cosmology and\nAstroparticle Physics, 2023(07), 004. https://doi.org/10.1088/1475-7516/2023/07/004\nGlennon, N., Mirasola, A. E., Musoke, N., Neyrinck, M. C., & Prescod-Weinstein, C. (2023b).\nSupplementary animations for ”Scalar dark matter vortex stabilization with black holes”.\nZenodo. https://doi.org/10.5281/zenodo.7675830\nGlennon, N., Musoke, N., Nadler, E. O., Prescod-Weinstein, C., & Wechsler, R. H. (2023).\nSupplementary animations for ”Dynamical friction in self-interacting ultralight dark matter”.\nZenodo. https://doi.org/10.5281/zenodo.7927474",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9262,
+   "char_end": 12577,
+   "text": "Glennon, N., Musoke, N., Nadler, E. O., Prescod-Weinstein, C., & Wechsler, R. H. (2024).\nDynamical friction in self-interacting ultralight dark matter. Phys. Rev. D, 109(6), 063501.\nhttps://doi.org/10.1103/PhysRevD.109.063501\nGlennon, N., Musoke, N., & Prescod-Weinstein, C. (2023a). Supplementary animations for\n”Simulations of multi-field ultralight axion-like dark matter”. Zenodo. https://doi.org/10.\n5281/zenodo.7675775\nGlennon, N., Musoke, N., & Prescod-Weinstein, C. (2023b). Simulations of multi-field ultralight\naxion-like dark matter. Physical Review D, 107(6), 063520. https://doi.org/10.1103/\nphysrevd.107.063520\nGlennon, N., Nadler, E. O., Musoke, N., Banerjee, A., Prescod-Weinstein, C., & Wechsler,\nR. H. (2022). Tidal disruption of solitons in self-interacting ultralight axion dark matter.\nPhysical Review D, 105(12), 123540. https://doi.org/10.1103/physrevd.105.123540\nGuth, A. H. (1981). The Inflationary Universe: A Possible Solution to the Horizon and Flatness\nProblems. Phys. Rev. D, 23, 347-356. https://doi.org/10.1103/PhysRevD.23.347\nHu, W., Barkana, R., & Gruzinov, A. (2000). Cold and fuzzy dark matter. Phys. Rev. Lett.,\n85, 1158-1161. https://doi.org/10.1103/PhysRevLett.85.1158\nJain, M., & Amin, M. A. (2023). i-SPin: An integrator for multicomponent schrödinger-poisson\nsystems with self-interactions. JCAP, 04, 053. https://doi.org/10.1088/1475-7516/2023/\n04/053\nJain, M., Amin, M. A., & Pu, H. (2023). i-SPin 2: An integrator for general spin-s grosspitaevskii systems. Phys. Rev. E 108, 055305, 15 November 2023, 108(5), 055305.\nhttps://doi.org/10.1103/physreve.108.055305\nLinde, A. D. (1982). A New Inflationary Universe Scenario: A Possible Solution of the Horizon,\nFlatness, Homogeneity, Isotropy and Primordial Monopole Problems. Phys. Lett. B, 108,\n389-393. https://doi.org/10.1016/0370-2693(82)91219-9\nMatos, T., Guzman, F. S., & Urena-Lopez, L. A. (2000). Scalar field as dark matter in the\nuniverse. Class. Quant. Grav., 17, 1707-1712. https://doi.org/10.1088/0264-9381/17/7/\n309\nMina, M., Mota, D. F., & Winther, H. A. (2020). SCALAR: An AMR code to simulate\naxion-like dark matter models. Astron. Astrophys., 641, A107. https://doi.org/10.1051/\n0004-6361/201936272\nMusoke, N., Hotchkiss, S., & Easther, R. (2020). Lighting the dark: Evolution of the\npostinflationary universe. Phys. Rev. Lett., 124(6), 061301. https://doi.org/10.1103/\nPhysRevLett.124.061301\nPadmanabhan, N., Ronaghan, E., Zagorac, J. L., & Easther, R. (2020). Simulating ultralight\ndark matter in chapel. 2020 IEEE International Parallel and Distributed Processing\nSymposium Workshops (IPDPSW), 678-678. https://doi.org/10.1109/ipdpsw50202.2020.\n00120\nPolanco, J. I. (2021a). PencilArrays.jl: Distributed Julia arrays using the MPI protocol (Version\n0.9.9). https://doi.org/10.5281/zenodo.5148035\nPolanco, J. I. (2021b). PencilFFTs.jl: FFTs of MPI-distributed Julia arrays (Version 0.12.4).\nhttps://doi.org/10.5281/zenodo.3618781\nRoesch, E., Greener, J. G., MacLean, A. L., Nassar, H., Rackauckas, C., Holy, T. E., & Stumpf,\nM. P. H. (2021). Julia for biologists. https://doi.org/10.48550/ARXIV.2109.09973\nSchwabe, B., Gosenca, M., Behrens, C., Niemeyer, J. C., & Easther, R. (2020). Simulating\nmixed fuzzy and cold dark matter. Phys. Rev. D, 102(8), 083518. https://doi.org/10.\n1103/PhysRevD.102.083518",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12579,
+   "char_end": 12759,
+   "text": "Zhang, J., Liu, H., & Chu, M.-C. (2018). Cosmological simulation for fuzzy dark matter model.\nFrontiers in Astronomy and Space Sciences, 5. https://doi.org/10.3389/fspas.2018.00048",
+   "margin_text": ""
+  }
+ ]
+}

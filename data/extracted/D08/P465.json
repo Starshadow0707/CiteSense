@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P465",
+ "doi": "10.21105/joss.04942",
+ "title": "SIMIO-continuum: Connecting simulations to ALMA observations",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.04942.pdf",
+ "pdf_sha256": "9764df8feb0a65aa6267f412865f86ccb4179b7070bd89b537203a8dd2c76319",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 166,
+   "doc_offset": 166,
+   "heading_end": 173,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 1145
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1145,
+   "doc_offset": 1145,
+   "heading_end": 1162,
+   "bbox": [
+    166.9,
+    439.3,
+    279.9,
+    453.2
+   ],
+   "section_end": 2156
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2156,
+   "doc_offset": 2156,
+   "heading_end": 2174,
+   "bbox": [
+    166.9,
+    633.1,
+    271.1,
+    647.0
+   ],
+   "section_end": 4647
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1744,
+   "doc_offset": 4647,
+   "heading_end": 4663,
+   "bbox": [
+    166.9,
+    383.4,
+    281.3,
+    397.3
+   ],
+   "section_end": 4954
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2051,
+   "doc_offset": 4954,
+   "heading_end": 4964,
+   "bbox": [
+    166.9,
+    475.6,
+    231.8,
+    489.5
+   ],
+   "section_end": 6805
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2901,
+   "text": "SIMIO-continuum: Connecting simulations to ALMA\nobservations\nNicolas T. Kurtovic 1\n\n1 Max-Planck-Institut für Astronomie, Königstuhl 17, 69117, Heidelberg, Germany.\n\nSummary\nInterferometric observations sample the visibility space of the targeted source. Thus, procedures\nfor image reconstruction are needed to obtain images from those observations. Several factors\nare involved in the detectability of physical features in a reconstructed image, such as the\nangular resolution of the observation, point spread function, noise level, and the assumptions\nof the reconstruction algorithm. The most robust way to test the observability of simulated\nemission features is by taking a simulated image and reconstructing it with the same algorithms.\nSIMIO-continuum takes simulated images of continuum emission in millimeter wavelengths\nand returns the synthetic observation and reconstructed images as if the input image had been\nobserved in the sky with an existing interferometric observation.\nThe documentation and tutorials give a detailed description of the code functionalities and\nsyntax, with publicly available datasets for reproducibility.\n\nStatement of need\nInterferometric facilities, such as ALMA, allow us to reach angular resolutions inaccessible by\nsingle-dish telescopes. A crucial step in understanding interferometric datasets is generating\nsynthetic observations to compare or predict how physical processes or intensity distributions\nwould be observed.\nPredicting tools from the Common Astronomy Software Applications package (Emonts et al.,\n2020; McMullin et al., 2007), abbreviated as CASA, are very well suited for generating synthetic\nobservations with specific observational setups (Antenna Array configuration, atmospheric conditions, sky coordinates, exposure time, among others), but generating synthetic observations\nto mimic existing datasets can be challenging due to the high number of parameters that need\nto be matched. The Python-based modules of SIMIO-continuum contain all the necessary\ntools to generate synthetic observations to mimic existing observations without the need to fit\nevery observational parameter manually.\n\nState of the field\nSIMIO-continuum is a set of Python-based modules designed to be executed within the\nCASA Python environment. The purpose of SIMIO-continuum is to take simulated images\nof millimeter continuum emission to return a synthetic interferometric observation and its\nreconstructed images. This functionality is particularly useful when comparing simulated models\nto archival observations. A common way to do this is by convolving the model image with a\nGaussian representative of the angular resolution of the observation. Although this method is\nquick and easy to apply, it only considers a small step of the imaging reconstruction algorithms.\nConvolving with a Gaussian does not take into account other factors that could impact the",
+   "margin_text": "DOI: 10.21105/joss.04942\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Ivelina Momcheva\nReviewers:\n• @adeleplunkett\n• @jeffjennings\n\nSubmitted: 17 August 2022\nPublished: 08 May 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2903,
+   "char_end": 6577,
+   "text": "brightness distribution of a reconstructed image (see introduction section of Czekala et al.,\n2021 and references therein). On the other hand, the CASA task simobserve allows to create a\nnew observational setup to include the simulated image (e.g., Barraza-Alfaro et al., 2021), but\nthis requires a level of knowledge of interferometric observations. Additionally, it can become\ntedious if the goal is to reproduce an existing observational setup composed of several projects\n(e.g., Huang et al., 2018).\nInstead of creating a new observational setup as simobserve, SIMIO-continuum uses an existing\nobservation as a template for the synthetic observation. SIMIO-continuum takes an input\nimage (containing a millimeter continuum brightness distribution), calculates its visibilities,\nand then replaces this data in the template observation. This way, the synthetic observation\nmimics all the technical details of the template (such as the number of antennas, exposure\ntime, frequency coverage, sky orientation, time of observation, and angular resolution). Once\nthe synthetic observation is created, the synthetic reconstructed images are obtained the same\nway as real observations.\nSIMIO-continuum was designed to be easy to use by non-observers while offering the full\nrange of data products for people with different observational expertise. Based on a template\nobservation, astronomers with little or no interferometric experience can obtain synthetic\nobservations and images of their models. Additionally, SIMIO-continuum allows changing the\nmodel’s geometry, including white noise in the reconstructed images, and changing the model\ndistance to the observer, thus enabling multiple feature-recovery tests with a visibility-based\napproach.\n\nAcknowledgements\nThe author thanks the support of Paola Pinilla during the development of SIMIO-continuum.\nThe author also acknowledges the support provided by the Alexander von Humboldt Foundation\nin the framework of the Sofja Kovalevskaja Award endowed by the Federal Ministry of Education\nand Research.\n\nReferences\n\nBarraza-Alfaro, M., Flock, M., Marino, S., & Pérez, S. (2021). Observability of the vertical\nshear instability in protoplanetary disk CO kinematics. Astronomy and Astrophysics, 653,\nA113. https://doi.org/10.1051/0004-6361/202140535\nCzekala, I., Loomis, R. A., Teague, R., Booth, A. S., Huang, J., Cataldi, G., Ilee, J. D.,\nLaw, C. J., Walsh, C., Bosman, A. D., Guzmán, V. V., Gal, R. L., Öberg, K. I., Yamato,\nY., Aikawa, Y., Andrews, S. M., Bae, J., Bergin, E. A., Bergner, J. B., … Zhang, K.\n(2021). Molecules with ALMA at Planet-forming Scales (MAPS). II. CLEAN Strategies for\nSynthesizing Images of Molecular Line Emission in Protoplanetary Disks. Astrophysical\nJournal, Supplement, 257(1), 2. https://doi.org/10.3847/1538-4365/ac1430\nEmonts, B., Raba, R., Moellenbrock, G., Castro, S., Garcıá -Dabó, C. E., Donovan Meyer, J.,\nFord, P., Golap, K., Garwood, R., Gonzalez, J., Kawasaki, W., McNichols, A., Mehringer,\nD., Miel, R., Montesino Pouzols, F., Nakazato, T., Nishie, S., Ott, J., Petry, D., … Wang,\nK.-S. (2020). The CASA Software for Radio Astronomy: Status Update from ADASS 2019.\nIn R. Pizzo, E. R. Deul, J. D. Mol, J. de Plaa, & H. Verkouter (Eds.), Astronomical data\nanalysis software and systems XXIX (Vol. 527, p. 267). https://arxiv.org/abs/1912.09437\nHuang, J., Andrews, S. M., Cleeves, L. I., Öberg, K. I., Wilner, D. J., Bai, X., Birnstiel,\nT., Carpenter, J., Hughes, A. M., Isella, A., Pérez, L. M., Ricci, L., & Zhu, Z. (2018).\nCO and Dust Properties in the TW Hya Disk from High-resolution ALMA Observations.\nAstrophysical Journal, 852(2), 122. https://doi.org/10.3847/1538-4357/aaa1e7",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6579,
+   "char_end": 6805,
+   "text": "McMullin, J. P., Waters, B., Schiebel, D., Young, W., & Golap, K. (2007). CASA Architecture\nand Applications. In R. A. Shaw, F. Hill, & D. J. Bell (Eds.), Astronomical data analysis\nsoftware and systems XVI (Vol. 376, p. 127).",
+   "margin_text": ""
+  }
+ ]
+}

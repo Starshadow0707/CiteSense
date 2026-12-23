@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P191",
+ "doi": "10.21105/joss.01130",
+ "title": "arcesetc: ARC Echelle Spectrograph Exposure Time Calculator",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.01130.pdf",
+ "pdf_sha256": "3b041a556252d18d3030fd2d97b2f392e2ccb93edaee8015a38acb27d8407841",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 550,
+   "doc_offset": 550,
+   "heading_end": 557,
+   "bbox": [
+    166.9,
+    331.0,
+    228.2,
+    345.3
+   ],
+   "section_end": 2239
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2239,
+   "doc_offset": 2239,
+   "heading_end": 2255,
+   "bbox": [
+    166.9,
+    656.6,
+    291.7,
+    671.0
+   ],
+   "section_end": 2385
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2385,
+   "heading_end": 2395,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 2658
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2383,
+   "text": "arcesetc: ARC Echelle Spectrograph Exposure Time\nCalculator\n\nBrett M. Morris1, Trevor Dorn-Wallenstein1, Emily M. Levesque1,\nCharli Sakari1, Doug Gies2, Katherine Lester2, Yuta Notsu3, Allison\nYoungblood4, and Russet McMillan5\n\n1 Astronomy Department, University of Washington, Seattle, WA, USA 2 Physics-Astronomy\nDepartment, Georgia State University, Atlanta, GA, USA 3 Department of Astronomy, Kyoto\nUniversity, Sakyo Ward, Kyoto, Kyoto Prefecture 606-8501, Japan 4 NASA Goddard Space Flight\nCenter, Greenbelt, MD, USA 5 Apache Point Observatory\n\nSummary\n\nThe ARC Echelle Spectroscopic (ARCES) Exposure Time Calculator, or arcesetc, is a\nsimple exposure time calculator for the ARCES instrument on the Astrophysical Research\nConsortium (ARC) 3.5 m Telescope at Apache Point Observatory for stellar spectroscopy.\nAstronomers can use it to plan observations with the ARCES instrument. Users can supply arcesetc functions with the spectral type of their target star, the V band magnitude,\nand either: the desired exposure time in order to determine the counts and signal-to-noise\nratio as a function of wavelength; or the desired signal-to-noise ratio at a given wavelength\nto determine the required exposure time.\nWe estimate the count rates for stars as a function of wavelength by fitting 15th-order\npolynomials to each spectral order of real observations of a star of each spectral type.\nThese polynomial coefficients and some wavelength metadata are stored in an HDF5\narchive for compactness and ease of reconstruction. Then upon calling arcesetc, the\narchive is opened and the spectral order closest to the wavelength of interest is reconstructed from the polynomial coefficients, for a star of the closest available spectral type\nto the one requested.\nAt present, the 79 stellar spectral types included in the arcesetc library span from mid\nF to mid M stars on the main sequence, a variety of M giants, a handful of O and B, and\na white dwarf and a Wolf-Rayet star. Contributions from the community are welcome to\nexpand the library to include other spectral types.\narcesetc was built from the Astropy package-template, and thus includes self-building\ndocumentation and continuous integration (Astropy Collaboration et al., 2018).\n\nAcknowledgements\n\nWe acknowledge guidance from Suzanne L. Hawley, and the invaluable framework and\ndev team behind the astropy package-template.",
+   "margin_text": "DOI: 10.21105/joss.01130\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 12 December 2018\nPublished: 14 February 2019\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2385,
+   "char_end": 2658,
+   "text": "References\n\nAstropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M., Günther, H. M., Lim, P. L.,\nCrawford, S. M., Conseil, S., et al. (2018). The Astropy Project: Building an Openscience Project and Status of the v2.0 Core Package, 156, 123. doi:10.3847/1538-3881/\naabc4f",
+   "margin_text": ""
+  }
+ ]
+}

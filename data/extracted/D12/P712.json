@@ -1,0 +1,231 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P712",
+ "doi": "10.21105/joss.07020",
+ "title": "pref_voting: The Preferential Voting Tools package for Python",
+ "pdf_file": "data/pdfs/D12/10.21105.joss.07020.pdf",
+ "pdf_sha256": "147499d8678f8fd3af62d91e86376be3ae8923ed4ded1398e7346e2eb215fa67",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 205,
+   "doc_offset": 205,
+   "heading_end": 212,
+   "bbox": [
+    166.9,
+    263.6,
+    223.2,
+    277.5
+   ],
+   "section_end": 2210
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2210,
+   "doc_offset": 2210,
+   "heading_end": 2227,
+   "bbox": [
+    166.9,
+    571.3,
+    279.9,
+    585.2
+   ],
+   "section_end": 3691
+  },
+  {
+   "heading": "Functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 293,
+   "doc_offset": 3691,
+   "heading_end": 3704,
+   "bbox": [
+    166.9,
+    168.2,
+    244.1,
+    182.1
+   ],
+   "section_end": 3706
+  },
+  {
+   "heading": "Elections",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 308,
+   "doc_offset": 3706,
+   "heading_end": 3715,
+   "bbox": [
+    166.9,
+    195.9,
+    211.8,
+    207.5
+   ],
+   "section_end": 5309
+  },
+  {
+   "heading": "Generating elections",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1911,
+   "doc_offset": 5309,
+   "heading_end": 5329,
+   "bbox": [
+    166.9,
+    493.2,
+    269.1,
+    504.8
+   ],
+   "section_end": 5628
+  },
+  {
+   "heading": "Collective decision procedures",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2230,
+   "doc_offset": 5628,
+   "heading_end": 5658,
+   "bbox": [
+    166.9,
+    575.4,
+    316.8,
+    587.0
+   ],
+   "section_end": 6262
+  },
+  {
+   "heading": "Axioms",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2864,
+   "doc_offset": 6262,
+   "heading_end": 6268,
+   "bbox": [
+    166.9,
+    717.3,
+    203.6,
+    728.9
+   ],
+   "section_end": 6863
+  },
+  {
+   "heading": "Analysis",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 412,
+   "doc_offset": 6863,
+   "heading_end": 6871,
+   "bbox": [
+    166.9,
+    176.2,
+    207.4,
+    187.8
+   ],
+   "section_end": 7109
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 658,
+   "doc_offset": 7109,
+   "heading_end": 7125,
+   "bbox": [
+    166.9,
+    249.2,
+    281.3,
+    263.2
+   ],
+   "section_end": 7292
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 841,
+   "doc_offset": 7292,
+   "heading_end": 7302,
+   "bbox": [
+    166.9,
+    316.9,
+    231.8,
+    330.8
+   ],
+   "section_end": 13291
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3396,
+   "text": "pref_voting: The Preferential Voting Tools package\nfor Python\n\nWesley H. Holliday 1* and Eric Pacuit 2*\n\n1 University of California, Berkeley 2 University of Maryland * These authors contributed equally.\n\nSummary\n\nPreferential Voting Tools (pref_voting) is a Python package designed for research in voting\ntheory (Brams & Fishburn, 2002; Dummett, 1984; Pacuit, 2019; Tideman, 2006; Zwicker,\n2016), a subfield of social choice theory (Arrow, 1963; Fishburn, 1973; Kelly, 1988; Sen, 2017),\nand for practical applications of the theory. The basic problem of voting theory concerns\nhow to combine “inputs” from multiple individual voters into a single social “output”. For\nexample, a common type of input from each voter is a ranking of some set of candidates, while\na common type of social output is the selection of a winning candidate (or perhaps a set of\ncandidates tied for winning). A voting method is then a function that takes in a ranking from\neach voter and outputs a winning candidate (or set of tied candidates). Other functions may\ninstead output a social ranking of the candidates (Arrow, 1963) or a probability distribution\nover the candidates (Brandt, 2017), and other input types are also possible, such as sets\nof approved candidates (Brams & Fishburn, 2007), or assignments of grades to candidates\n(Balinski & Laraki, 2010), or real-valued functions on the set of candidates (d’Aspremont &\nGevers, 2002; Sen, 2017). Faced with a function of any of these types, voting theorists study\nthe function from several perspectives, including the general principles or “axioms” it satisfies\n(Felsenthal, 2012; Nurmi, 1987, 1999), its susceptibility to manipulation by strategic voters\n(Taylor, 2005), its statistical behavior according to probability models for generating voter\ninputs (Green-Armytage et al., 2016; Merrill, 1988), the complexity of the function and related\ncomputational problems (e.g., the problem of determining if the function can be manipulated\nin a given election) (Faliszewski et al., 2009), and more. These studies are greatly facilitated\nby the implementation of algorithms for computing the relevant functions and checking their\nproperties, which are provided in pref_voting.\n\nStatement of need\n\nResearch in the burgeoning field of computational social choice (COMSOC) (Aziz et al., 2019;\nBrandt et al., 2016; Geist & Peters, 2017) often applies computer-assisted techniques to the\nstudy of voting methods and other collective decision procedures. The aim of pref_voting\nis to contribute to a comprehensive set of tools for such research. Other packages in this\narea include abcvoting (Lackner et al., 2023), which focuses on approval-based committee\nvoting, preflibtools (Mattei & Walsh, 2013), which contains tools for working with preference data from PrefLib.org, and prefsampling (Boehmer et al., 2024), which implements\nprobability models for generating voter rankings. The pref_voting package provides functionality not available in these previous packages, while also interfacing with preflibtools and\nprefsampling. Like pref_voting, the VoteKit (MGGG Redistricting Lab, 2024) and VoteLib\n(Šimbera, 2021) packages provide implementations of a number of voting methods; and like\nprefsampling, VoteKit provides tools for generating elections. However, neither package\nincludes all the voting methods and functionality in pref_voting, as described below. The",
+   "margin_text": "DOI: 10.21105/joss.07020\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Britta Westner\nReviewers:\n• @dmnapolitano\n• @pkrafft\n\nSubmitted: 24 April 2024\nPublished: 28 January 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3398,
+   "char_end": 6449,
+   "text": "pref_voting package has already been used in COMSOC research (Holliday et al., 2025;\nHornischer & Terzopoulou, 2024) and in online COMSOC tools (Peters, 2024). The package\ncan also be used by election administrators to determine election outcomes, as it is used in the\nStable Voting website.\n\nFunctionality\n\nElections\nThe pref_voting package includes classes for the most important representations of elections,\nor types of edata, used in voting theory:\n• Profile: each voter linearly orders the candidates;\n• ProfileWithTies: each voter ranks the candidates, allowing ties and omissions of\ncandidates;\n• GradeProfile: each voter assigns grades from some finite list of grades to selected\ncandidates (with approval ballots as a special case);\n• UtilityProfile: each voter assigns a real number to each candidate;\n• SpatialProfile: each voter and each candidate is placed in a multi-dimensional space;\n• MajorityGraph: an edge from candidate A to candidate B represents that more voters\nrank A above B than vice versa;\n• MarginGraph: a weighted version of a MajorityGraph, where the weight on an edge\nrepresents the margin of victory (or other measure of strength of majority preference).\nThe package also includes methods for transforming one type of representation into another,\ne.g., turning a SpatialProfile into a UtilityProfile given a choice of how spatial positions\nof voters and candidates determine voter utility functions (Merrill & Grofman, 1999), or turning\na MarginGraph into a minimal Profile that induces that MarginGraph by solving an associated\nlinear program, and so on. Other methods are included for standard voting-theoretic tests and\noperations, e.g., testing for the existence of Condorcet winners/losers, removing candidates,\nand so on. Methods are also included to import from and export to the PrefLib preference\ndata format, the ABIF format (Lanphier, 2024), and other data formats.\n\nGenerating elections\nFor sampling profiles according to standard probability models, pref_voting interfaces with\nthe prefsampling package. In addition, pref_voting contains functions for sampling other\ntypes of edata listed above, as well as functions for enumerating such objects up to certain\nequivalence relations.\n\nCollective decision procedures\nSeveral classes of collective decision procedures are built into pref_voting:\n• VotingMethod: given edata, outputs a list of candidates, representing tied winners;\n• ProbVotingMethod: given edata, outputs a dictionary whose keys are candidates and\nwhose values are probabilities;\n• SocialWelfareFunction: given edata, outputs a ranking of the candidates.\nDozens of such functions are implemented in pref_voting and organized into standard groups\nidentified in voting theory, e.g., positional scoring rules, iterative methods, margin-based\nmethods (weighted tournament solutions), and cardinal methods.\n\nAxioms\nThe pref_voting package also contains an Axiom class for functions that check whether a\ncollective decision procedure satisfies a given axiom with respect to some edata. Each axiom",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6451,
+   "char_end": 9605,
+   "text": "comes with a has_violation method that checks whether there is at least one violation of the\naxiom by the procedure for the given edata, as well as a find_all_violations method that\nenumerates all such violations together with relevant data. Axioms are divided into several\nwell-known groups from voting theory, e.g., dominance axioms, monotonicity axioms, variable\nvoter axioms, and variable candidate axioms.\n\nAnalysis\nFinally, pref_voting comes with functions that facilitate the analysis of collective decision\nprocedures, such as producing data on the frequency of axiom violations in elections generated\nusing one of the available probability models.\n\nAcknowledgements\nWe thank Jobst Heitzig and Dominik Peters for helpful contributions, Zoi Terzopoulou for\nhelpful feature requests, and all three for helpful feedback on this paper.\n\nReferences\n\nArrow, K. J. (1963). Social choice and individual values (2nd ed.). John Wiley & Sons, Inc.\nhttps://doi.org/10.12987/9780300186987\nAziz, H., Brandt, F., Elkind, E., & Skowron, P. (2019). Computational social choice: The\nfirst ten years and beyond. In B. Steffen & G. Woeginger (Eds.), Computing and software\nscience (Vol. 10000). Springer. https://doi.org/10.1007/978-3-319-91908-9_4\nBalinski, M., & Laraki, R. (2010). Majority judgement: Measuring, ranking and electing. MIT\nPress. https://doi.org/10.7551/mitpress/9780262015134.003.0001\nBoehmer, N., Faliszewski, P., Janeczko, Ł., Kaczmarczyk, A., Lisowski, G., Pierczyński, G.,\nRey, S., Stolicki, D., Szufa, S., & Wąs, T. (2024). Guide to numerical experiments on\nelections in computational social choice. In K. Larson (Ed.), Proceedings of the thirtythird international joint conference on artificial intelligence, IJCAI-24 (pp. 7962-7970).\nInternational Joint Conferences on Artificial Intelligence Organization. https://doi.org/10.\n24963/ijcai.2024/881\nBrams, S. J., & Fishburn, P. C. (2002). Voting procedures. In K. J. Arrow, A. K. Sen,\n& K. Suzumura (Eds.), Handbook of social choice and welfare (Vol. 1, pp. 173-236).\nNorth-Holland. https://doi.org/10.1016/S1574-0110(02)80008-X\nBrams, S. J., & Fishburn, P. C. (2007). Approval voting (2nd ed.). Springer. https:\n//doi.org/10.1007/978-0-387-49896-6\nBrandt, F. (2017). Rolling the dice: Recent results in probabilistic social choice. In U.\nEndriss (Ed.), Trends in computational social choice (pp. 3-26). AI Access. https:\n//archive.illc.uva.nl/COST-IC1205/BookDocs/Chapters/TrendsCOMSOC-01.pdf\nBrandt, F., Conitzer, V., Endriss, U., Lang, J., & Procaccia, A. D. (Eds.). (2016). Handbook\nof computational social choice. Cambridge University Press. https://doi.org/10.1017/\nCBO9781107446984\nd’Aspremont, C., & Gevers, L. (2002). Social welfare functionals and interpersonal comparability.\nIn K. J. Arrow, A. K. Sen, & K. Suzumura (Eds.), Handbook of social choice and welfare\n(Vol. 1, pp. 459-541). North-Holland. https://doi.org/10.1016/S1574-0110(02)80014-5\nDummett, M. (1984). Voting procedures. Clarendon Press.\nFaliszewski, P., Hemaspaandra, E., Hemaspaandra, L., & Rothe, J. (2009). A richer understanding of the complexity of election systems. In S. Ravi & S. Shukla (Eds.), Fundamental",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9607,
+   "char_end": 12752,
+   "text": "problems in computing: Essays in honor of Professor Daniel J. Rosenkrantz. Springer-Verlag.\nhttps://doi.org/10.1007/978-1-4020-9688-4_14\nFelsenthal, D. S. (2012). Review of paradoxes afflicting procedures for electing a single\ncandidate. Electoral Systems: Paradoxes, Assumptions and Procedures, 19-92. https:\n//doi.org/10.1007/978-3-642-20441-8_3\nFishburn, P. C. (1973). The theory of social choice. Princeton University Press. https:\n//doi.org/10.1515/9781400868339\nGeist, C., & Peters, D. (2017). Computer-aided methods for social choice theory. In U.\nEndriss (Ed.), Trends in computational social choice (pp. 249-267). AI Access. https:\n//archive.illc.uva.nl/COST-IC1205/BookDocs/Chapters/TrendsCOMSOC-13.pdf\nGreen-Armytage, J., Tideman, T. N., & Cosman, R. (2016). Statistical evaluation of\nvoting rules.\nSocial Choice and Welfare, 46, 183-212.\nhttps://doi.org/10.1007/\ns00355-015-0909-0\nHolliday, W. H., Kristoffersen, A., & Pacuit, E. (2025). Learning to manipulate under limited\ninformation. Proceedings of the 39th Annual AAAI Conference on Artificial Intelligence\n(AAAI-25). https://arxiv.org/abs/2401.16412\nHornischer, L., & Terzopoulou, Z. (2024). Learning how to vote with principles: Axiomatic\ninsights into the collective decisions of neural networks. https://arxiv.org/abs/2410.16170\nKelly, J. S. (1988). Social choice theory: An introduction. Springer. https://doi.org/10.1007/\n978-3-662-09925-4\nLackner, M., Regner, P., & Krenn, B. (2023). abcvoting: A python package for approvalbased multi-winner voting rules. Journal of Open Source Software, 8(81), 4880. https:\n//doi.org/10.21105/joss.04880\nLanphier, R. (2024). Abif. In GitHub repository. GitHub. https://github.com/electorama/abif\nMattei, N., & Walsh, T. (2013). PrefLib: A library of preference data. Proceedings of\nThird International Conference on Algorithmic Decision Theory (ADT 2013), 259-270.\nhttps://doi.org/10.1007/978-3-642-41575-3_20\nMerrill, S. (1988). Making multicandidate elections more democratic. Princeton University\nPress. https://doi.org/10.1515/9781400859504\nMerrill, S., & Grofman, B. (1999). A unified theory of voting: Directional and proximity spatial\nmodels. Cambridge University Press. https://doi.org/10.1017/CBO9780511605864\nMGGG Redistricting Lab. (2024). VoteKit. In GitHub repository. GitHub. https://github.\ncom/mggg/VoteKit\nNurmi, H. (1987). Comparing voting systems. D. Reidel. https://doi.org/10.1007/\n978-94-009-3985-1\nNurmi, H. (1999). Voting paradoxes and how to deal with them. Springer. https://doi.org/10.\n1007/978-3-662-03782-9\nPacuit, E. (2019). Voting methods. In E. N. Zalta (Ed.), The Stanford Encyclopedia of Philosophy (Fall 2019). https://plato.stanford.edu/archives/fall2019/entries/voting-methods/;\nMetaphysics Research Lab, Stanford University.\nPeters, D. (2024). Pref.tools: Tools that are useful for analyzing preferences. https://pref.tools\nSen, A. (2017). Collective choice and social welfare: An expanded edition. Harvard University\nPress. https://doi.org/10.4159/9780674974616\nŠimbera, J. (2021). Votelib: Evaluation of voting systems in python. In GitHub repository.\nGitHub. https://github.com/simberaj/votelib",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12754,
+   "char_end": 13291,
+   "text": "Taylor, A. D. (2005). Social choice and the mathematics of manipulation. Cambridge University\nPress. https://doi.org/10.1017/cbo9780511614316\nTideman, N. (2006). Collective decisions and voting: The potential for public choice. Routledge.\nhttps://doi.org/10.4324/9781315259963\nZwicker, W. S. (2016). Introduction to the theory of voting. In F. Brandt, V. Conitzer, U.\nEndriss, J. Lang, & A. D. Procaccia (Eds.), Handbook of computational social choice (pp.\n23-56). Cambridge University Press. https://doi.org/10.1017/cbo9781107446984.003",
+   "margin_text": ""
+  }
+ ]
+}

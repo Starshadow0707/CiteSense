@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P250",
+ "doi": "10.21105/joss.00830",
+ "title": "MaDaTS: Managing Data on Tiered Storage for Scientific Workflows",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.00830.pdf",
+ "pdf_sha256": "86092338ad26492289e7fd5ed46628c018f456f36793527a87f6de4e28f874eb",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 144,
+   "doc_offset": 144,
+   "heading_end": 151,
+   "bbox": [
+    166.9,
+    248.3,
+    228.2,
+    262.6
+   ],
+   "section_end": 1911
+  },
+  {
+   "heading": "Data Management Abstractions",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 136,
+   "doc_offset": 1911,
+   "heading_end": 1939,
+   "bbox": [
+    166.9,
+    144.4,
+    342.3,
+    156.3
+   ],
+   "section_end": 3058
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1283,
+   "doc_offset": 3058,
+   "heading_end": 3068,
+   "bbox": [
+    166.9,
+    364.1,
+    237.5,
+    378.5
+   ],
+   "section_end": 3355
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 1773,
+   "text": "MaDaTS: Managing Data on Tiered Storage for\nScientific Workflows\nDevarshi Ghoshal1 and Lavanya Ramakrishnan1\n\n1 Lawrence Berkeley National Lab\n\nSummary\n\nScientific workflows are processing large amounts of data through complex simulation and\nanalysis tasks. Meanwhile, the need to minimize I/O costs on next generation systems\nand the evolution of new technologies (NVRAMs, SSDs etc.) is resulting in deeper storage hierarchies on High Performance Computing (HPC) systems. A multi-tiered storage\nhierarchy introduces complexities in workflow and data management. There is need for\nsimple and flexible data abstractions that can allow users to seamlessly manage workflow data and tasks on HPC systems with multiple storage tiers. MaDaTS (Managing\nData on Tiered Storage for Scientific Workflows) provides an API and a command-line\ntool that allows users to manage their workflows and data on tiered storage (Ghoshal &\nRamakrishnan (2017)).\n\nTraditional Workflow Execution\nMaDaTS Workflow Execution\n\nThe traditional programming model defines a workflow as a collection of tasks using data\nas inputs and outputs. This makes data management complex on multi-tiered storage\nsystems because the data needs to be managed explicitly as the workflow tasks execute,\nensuring that the data dependencies and consistencies are handled correctly. MaDaTS\nis built on top of an abstraction called Virtual Data Space (VDS) that hides the\ncomplexities of managing data on tiered storage systems. VDS is a collection of virtual\ndata objects. A virtual data object is an abstraction of workflow data in VDS, associated\nwith certain properties and tasks. MaDaTS uses these task associations and properties\nto define the actual location of data at runtime. In MaDaTS, users simply need to create",
+   "margin_text": "DOI: 10.21105/joss.00830\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 03 July 2018\nPublished: 01 October 2018\nLicense\nAuthors of papers retain copyright\nand release the work under a Creative Commons Attribution 4.0 International License (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 1775,
+   "char_end": 3355,
+   "text": "the appropriate virtual data objects and add them to a VDS. MaDaTS takes care of all\nthe data management and workflow execution tasks.\n\nData Management Abstractions\n\nMaDaTS provides a simple data management abstraction through the manage() interface. Users create a VDS and tell MaDaTS to manage workflow data and tasks. The\n‘manage’ interface also allows users to group the tasks in different ways. Additionally,\nusers can select the data management strategy in MaDaTS. By default, MaDaTS provides three data management strategies - i) workflow-aware: data management decisions\nare made based on the structure of the workflow, ii) storage-aware: data management\ndecisions are made based on the storage properties, and iii) passive: allows users to define\ncustom data placement and movement policies.\nUsers can also define new data management strategies in MaDaTS by defining data tasks\nthrough the create_data_task() interface. The interface adds the necessary data operations needed for efficient execution of the workflow. Both workflow-aware and storageaware data management strategies use ‘create_data_task’ to add supplementary tasks\nthat operate on managing data across the storage tiers. These data tasks are executed as\npart of the workflow and are managed through MaDaTS.\n\nReferences\n\nGhoshal, D., & Ramakrishnan, L. (2017). MaDaTS: Managing data on tiered storage\nfor scientific workflows. In Proceedings of the 26th international symposium on highperformance parallel and distributed computing, HPDC ’17 (pp. 41-52). New York, NY,\nUSA: ACM. doi:10.1145/3078597.3078611",
+   "margin_text": ""
+  }
+ ]
+}

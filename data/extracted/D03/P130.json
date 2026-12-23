@@ -1,0 +1,70 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P130",
+ "doi": "10.21105/joss.00332",
+ "title": "The country converter coco - a Python package for converting country names between different classification schemes",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.00332.pdf",
+ "pdf_sha256": "2a2a7779e804b812cddefeaa340a7cc6e8731c14ad3c14f286867ed01a5787d3",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 194,
+   "doc_offset": 194,
+   "heading_end": 201,
+   "bbox": [
+    166.9,
+    270.2,
+    228.2,
+    284.5
+   ],
+   "section_end": 3000
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 56,
+   "doc_offset": 3000,
+   "heading_end": 3010,
+   "bbox": [
+    166.9,
+    135.5,
+    237.5,
+    149.9
+   ],
+   "section_end": 3906
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2942,
+   "text": "The country converter coco - a Python package for\nconverting country names between different classification\nschemes\nKonstantin Stadler1\n\n1 Industrial Ecology Programme, NTNU Trondheim, Norway.\n\nSummary\n\nGathering the data basis for regional to global models and scenarios in many scientific\nfields regularly requires the parsing of multiple data sources. In particular for data related to economic (national accounts, trade statistics, etc.) and environmental (climate,\necosystem descriptions, etc.) variables, these data are mostly categorised per country.\nThere is, however, no single standard of how to name or specify individual countries. As\na consequence, parsing routines need to be adopted for each used data source.\nOf the existing standards, ISO 3166-1 (see (“ISO 3166-1” 2017)) defines a two and a\nthree letter code in addition to a numerical classification. The UN uses its own numerical classification scheme, mostly based on the ISO 3166-1 numerical code. To further\ncomplicate the matter, instead of using one of the existing standards, many databases\nuse unstandardised country names to classify countries. For example, South Korea might\nbe referred to as “Korea”, “Korea, Republic of”, “Republic of Korea” or “Korea, Rep.”\nand must be distinguished from the various names of North Korea: “Democratic People’s\nRepublic of Korea”, “Dem. People’s Rep. of Korea”, “Korea, Dem. Rep.”.\nIn a research project relying on multiple data sources, one usually decides on one standard\nname or abbreviation to be used throughout the project and then provide conversion\nroutines for matching all encountered country names and abbreviations into the master\nclassification.\nThe country converter (coco - a Python3 programme) aims to automate this step by providing a fully tested conversion set between the different country abbreviations standards\nand unstandardised country names.\nThe basis of coco is a table of regular expression which match all English versions of\ncountry names encountered by the author. The included tests match the regular expression against all so far encountered names, checking for unique matching between regular\nexpression and country names and vice versa.\nThe table of regular expression and linked country names and classification can be extended by passing additional tables to account for databases using erroneous country\ncodes or names.\nIn addition to the one to one matching, coco includes regional country classifications based\non continent, UN region, OECD membership (per year), UN membership (per year),\nEU membership (per year) as well as classification of the Rest of the World countries\n(Stadler, Steen-Olsen, and Wood (2014)) in the Multi Regional Input Output Databases\nEXIOBASE (Wood et al. (2014)) and WIOD (Timmer et al. (2012)).\nCoco can be used in Python and also provides a command line interface. Examples of\nhow to use coco in Matlab(c) are provided in the Readme. An accompanying IPython",
+   "margin_text": "DOI: 10.21105/joss.00332\nSoftware\n• Review\n• Repository\n• Archive\n\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2944,
+   "char_end": 3906,
+   "text": "notebook provides some instruction for advanced usage.\n\nReferences\n\n“ISO 3166-1.”\n2017.\nWikipedia.\nhttps://en.wikipedia.org/w/index.php?title=ISO_\n3166-1&oldid=785413591.\nStadler, Konstantin, Kjartan Steen-Olsen, and Richard Wood.\n2014.\n“The ‘Rest\nof the World’ - Estimating the Economic Structure of Missing Regions in Global\nMulti-Regional Input-Output Tables.”\nEconomic Systems Research 26 (3): 303-26.\ndoi:10.1080/09535314.2014.936831.\nTimmer, Marcel, Abdul A. Erumban, Reitze Gouma, Bart Los, Umed Temurshoev,\nGaaitzen J. de Vries, Iñaki Arto, et al. 2012. “The World Input-Output Database\n(WIOD).” Working Paper Number: 10.\nhttp://www.wiod.org/publications/papers/\nwiod10.pdf.\nWood, Richard, Konstantin Stadler, Tatyana Bulavskaya, Stephan Lutter, Stefan Giljum,\nArjan de Koning, Jeroen Kuenen, et al. 2014. “Global Sustainability Accounting-\nDeveloping EXIOBASE for Multi-Regional Footprint Analysis.” Sustainability 7 (1): 138-\n63. doi:10.3390/su7010138.",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P444",
+ "doi": "10.21105/joss.01757",
+ "title": "MAESTROeX: A Massively Parallel Low Mach Number Astrophysical Solver",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.01757.pdf",
+ "pdf_sha256": "49ccf41aba30d7280b60adc040baba736dd49f59bf728ee44e4a754e2dc54e77",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 322,
+   "doc_offset": 322,
+   "heading_end": 329,
+   "bbox": [
+    166.9,
+    262.8,
+    228.2,
+    277.1
+   ],
+   "section_end": 3560
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 151,
+   "doc_offset": 3560,
+   "heading_end": 3576,
+   "bbox": [
+    166.9,
+    148.5,
+    291.7,
+    162.8
+   ],
+   "section_end": 4051
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 642,
+   "doc_offset": 4051,
+   "heading_end": 4061,
+   "bbox": [
+    166.9,
+    276.6,
+    237.6,
+    290.9
+   ],
+   "section_end": 4976
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 159.0,
+   "char_start": 0,
+   "char_end": 3407,
+   "text": "MAESTROeX: A Massively Parallel Low Mach Number\nAstrophysical Solver\nDuoming Fan1, Andrew Nonaka1, Ann Almgren1, Donald Willcox1,\nAlice Harpole2, and Michael Zingale2\n\n1 Center for Computational Sciences and Engineering, Lawrence Berkeley National Laboratory 2\nDepartment of Physics and Astronomy, Stony Brook University\n\nSummary\n\nMAESTROeX is a massively parallel, finite-volume C++/F90 solver for low Mach number astrophysical flows. Our code utilizes a low Mach number equation set allowing for more efficient,\nlong-time integration of highly subsonic flows compared to compressible approaches. The\nrecommended range of applicability is for flows where the Mach number does not exceed\n~0.1.\nIn highly subsonic astrophysical phenomena, sound waves carry sufficiently little energy that\nthey do not significantly affect the convective dynamics of the system. In many of these\nflows, modeling long-time convective dynamics are of interest, and numerical approaches\nbased on compressible hydrodynamics are intractable, even on modern supercomputers. One\napproach to this problem is to use low Mach number models. In our approach, asymptotic\nmodel equations are employed that do not contain sound waves. Our customized low Mach\nnumber model retains compressibilitiy effects due to, e.g., nuclear energy release, large-scale\natmospheric stratification, compositional changes, and thermal diffusion. When the Mach\nnumber (the ratio of the characteristic fluid velocity over the characteristic sound speed;\nMa = U/c) is small, the resulting system can be numerically integrated with much larger\ntime steps than a compressible model, i.e., at least a factor of ￿ 1/Ma larger. Furthermore,\nMAESTROeX provides a significant advantage over anelastic approaches in that our model\ncan robustly handle large perturbations in density and temperature. For a more detailed\ncomparison to other astrophysical approaches to low Mach number flow, see (Fan, Nonaka,\nAlmgren, Harpole, & Zingale, 2019).\nMAESTROeX is suitable for modeling full spherical stars as well as planar simulations of dynamics\nwithin localized regions of a star, and can robustly handle several orders of magnitude of density\nand pressure stratification. The code leverages the new AMReX software framework (Zhang\net al., 2019) for block-structured adaptive mesh refinement (AMR) applications, allowing for\nscalability to large fractions of leadership-class machines. Our approach to parallization uses\na hybrid MPI/OpenMP approach, with increasing GPU support. Microphysics are provided by\nthe Starkiller-Astro libraries (StarKiller Microphysics Development Team et al., 2019). The\ncode contains documentation through sphinx, a large suite of test problems, and nightly\nregression tests on a number of architectures.\nSince the series of papers on its predecessor MAESTRO have been published (see (Nonaka et\nal., 2010) and references therein), numerous developments have been made to MAESTROeX\nto reduce algorithm complexity and improve parallel performance. The current numerical\nalgorithm (Fan et al., 2019) couples modules for advection (corner transport upwind), reactions\n(VODE), thermal diffusion (linear solvers / multigrid), pressure-projection approaches (linear\nsolvers / multigrid), and spatial mapping routines used to define and evolve a one-dimensional\nhydrostatic base state. MAESTROeX has been used to study a number of problems including",
+   "margin_text": "DOI: 10.21105/joss.01757\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @tukss\n• @pgrete\n\nSubmitted: 03 September 2019\nPublished: 21 November 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY).\n\nIn partnership with\n\nThis article and software are\nlinked with research article DOI\n10.3847/1538-4357/ab4f75,\npublished in the Astrophysical\nJournal."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3409,
+   "char_end": 4976,
+   "text": "convection in Chandrasekhar mass models for type Ia supernovae, convection in massive stars,\nsub-Chandrasekhar white dwarfs, and type I X-ray bursts.\n\nAcknowledgements\n\nThe work at LBNL was supported by the U.S. Department of Energy’s Scientific Discovery\nThrough Advanced Computing (SciDAC) program under contract No. DE-AC02-05CH11231.\nThe work at Stony Brook was supported by DOE/Office of Nuclear Physics grant DE-FG02-\n87ER40317 and through the SciDAC program DOE grant DE-SC0017955. We also acknowledge contributors to the previous, pure F90 implementation of MAESTRO, John Bell (LBL),\nChris Malone (LANL), and Michael Lijewski (LBL).\n\nReferences\n\nFan, D., Nonaka, A., Almgren, A. S., Harpole, A., & Zingale, M. (2019). MAESTROeX: A\nmassively parallel low mach number astrophysical solver. The Astrophysical Journal, 887(2).\ndoi:10.3847/1538-4357/ab4f75\nNonaka, A., Almgren, A. S., Bell, J. B., Lijewski, M. J., Malone, C. M., & Zingale, M. (2010).\nMAESTRO: An adaptive low mach number hydrodynamics algorithm for stellar flows. The\nAstrophysical Journal Supplement Series, 188(2), 358. doi:10.1088/0067-0049/188/2/358\nStarKiller Microphysics Development Team, Bishop, A., Fields, C. E., Jacobs, A. M., Katz,\nM., Li, X., Malone, C., et al. (2019, May). Starkiller-astro/microphysics: Microphysics 19.05.\ndoi:10.5281/zenodo.2656476\nZhang, W., Almgren, A., Beckner, V., Bell, J., Blaschke, J., Chan, C., Day, M., et al. (2019).\nAMReX: A framework for block-structured adaptive mesh refinement. Journal of Open Source\nSoftware, 4(37), 1370. doi:10.21105/joss.01370",
+   "margin_text": ""
+  }
+ ]
+}

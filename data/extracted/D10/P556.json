@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P556",
+ "doi": "10.21105/joss.00862",
+ "title": "Pymer4: Connecting R and Python for Linear Mixed Modeling",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.00862.pdf",
+ "pdf_sha256": "83f751df896415beddaf5b05b75ba3592dacb4c5c10f52c4c1ebab4088e2d65a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 93,
+   "doc_offset": 93,
+   "heading_end": 100,
+   "bbox": [
+    166.9,
+    262.6,
+    228.2,
+    276.9
+   ],
+   "section_end": 3793
+  },
+  {
+   "heading": "Examples",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 488,
+   "doc_offset": 3793,
+   "heading_end": 3801,
+   "bbox": [
+    166.9,
+    195.9,
+    228.3,
+    210.2
+   ],
+   "section_end": 4719
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1414,
+   "doc_offset": 4719,
+   "heading_end": 4735,
+   "bbox": [
+    166.9,
+    612.5,
+    291.7,
+    626.9
+   ],
+   "section_end": 4934
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1629,
+   "doc_offset": 4934,
+   "heading_end": 4944,
+   "bbox": [
+    166.9,
+    703.9,
+    237.6,
+    718.2
+   ],
+   "section_end": 6817
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 3303,
+   "text": "Pymer4: Connecting R and Python for Linear Mixed\nModeling\nEshin Jolly1\n\n1 Dartmouth College\n\nSummary\n\nIn the social sciences the prevalence of clustered, correlated, and/or repeatedly measured\ndata is very common. Modeling such data have classically involved the use of techniques\nsuch as the repeated measured analysis of variance (ANOVA) with correction factors\napplied to account for violations of model assumptions. More recently multi-level or hierarchical linear models have been brought to bear on modeling these kind of data given\ntheir flexibility. One of the most popular packages used for this purpose is the powerful lme4 package in the R statistical programming language (Bates, Mächler, Bolker, &\nWalker, 2015). While this package is highly favored by individuals that utilize R, to date\nthere exist few comparable packages in the scientific Python community. While some\nsolutions do exist they are often more complicated to use and sometimes less flexible (e.g.\nstatsmodels (Seabold & Perktold, 2010) or require users to adopt a different statistical framework (e.g. Bayesian modeling, bambi (Yarkoni & Westfall, 2016)). This leaves\nPython users in want for a tool that: a) is highly compatible with existing scientific python\ntools (e.g. pandas, numpy, matplotlib, seaborn (McKinney, 2012)), b) has an API that\nis easy to use but not unfamiliar to those who use to lme4 , c) offers additional functionality that anticipates users’ needs when analyzing real data (e.g. significance testing,\nsimulating data, post-hoc analyses, etc).\nFor these reasons pymer4 was developed to offer users a way to work with multilevel\nmodels within the scientific Python ecosystem. To accomplish this pymer4 leverages the\nexisting prowess of lme4, through the use of the rpy2 (Gautier, 2008) cross-langauge\ncompatibility library. This offers analysts a tool at the level of abstraction they expect,\nwithout needing to worry about writing code specific to interfacing between languages\n(i.e. custom rpy2 scripts, functions, etc). Beyond making lme4 functionality available in\npython, pymer4 makes working with multilevel models feel native to working in scientific\nPython and offers several key features users are most likely to utilize. This includes tight\nintegration with pandas and numpy for data representation and manipulation, as well as\nmatplotlib (Hunter, 2007) and seaborn (Waskom et al., 2014) for data visualization.\nA key contribution of pymer4 is its role in providing a unified interface to tasks that\nare spread over several different R-packages. For example, p-value computation lacking\nin lme4 is instead provided using the lmerTest (Kuznetsova, Brockhoff, & Christensen,\n2017) library, while post-hoc subgroup comparisons are provided using the lsmeans (Lenth\n& others, 2016) package. This obviates the need for users to move between libraries,\nremember idiosyncratic commands, and allows them to instead focus on the analysis at\nhand.\nAdditionally, pymer4 offers several extra features implemented at a high-level of abstraction that would otherwise require users to write custom functions and scripts. These\ninclude: simulating various types of data, visualizing model estimates, changing statistical inference procedures (e.g. parametric to non-parametric), automatically storing model",
+   "margin_text": "DOI: 10.21105/joss.00862\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 28 July 2018\nPublished: 26 November 2018\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3305,
+   "char_end": 5122,
+   "text": "fits and residuals, and estimating ordinary-least-squares regression models with various\ntypes of robust standard error estimators (Huber & others, 1967). Overall, the key contribution of pymer4 is the development of a consistent and intuitive API by which users can\naccomplish analytic tasks in a simple and style familiar to users of the scientific Python.\nWe hope this reduces the development “switch-cost” many users experience when moving\nbetween tools to accomplish a single goal.\n\nExamples\n\nDocumentation for pymer4 includes numerous example analyses that demonstrate various\nfunctionality. Below we demonstrate how easily pymer4 integrates into a scientific Python\nanalysis workflow:\n\n# imports\nimport os\nimport pandas as pd\nimport seaborn as sns\nfrom pymer4.models import Lmer\nfrom pymer4.utils import get_resource_path\n\n# Load included example data with pandas\ndf = pd.read_csv(os.path.join(get_resource_path(),'sample_data.csv'))\n\n# Fit a multi-level model with 1 categorical predictor using dummy-codes with '1.0'\nmodel = Lmer('DV ~ IV3 + (IV3|Group)',data=df)\nmodel.fit(factors={'IV3':['1.0','0.5','1.5']})\n\n# Perform post-hoc comparisons on the fitted model\nmodel.post_hoc(marginal_vars='IV3')\n\n# Plot model coefficients\nmodel.plot_summary()\n\n# Visualize residuals with seaborn; residuals are conveniently stored in the model\nsns.regplot(x= 'IV2',\ny= 'residuals',\ndata= model.data,\nfit_reg= False\n)\n\nAcknowledgements\n\nThe author thanks Luke J. Chang, Jin Hyun Cheong, and Pin-hao Chen for testing and\nfeedback. The author also thanks Jeroen Van Baar for assistance in testing installations\non different platforms.\n\nReferences\n\nBates, D., Mächler, M., Bolker, B., & Walker, S. (2015). Fitting linear mixed-effects\nmodels using lme4. Journal of Statistical Software, 67(1), 1-48. doi:10.18637/jss.v067.i01",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5124,
+   "char_end": 6817,
+   "text": "Gautier, L. (2008). Rpy2: A simple and efficient access to r from python. URL http://rpy.\nsourceforge. net/rpy2. html.\nHuber, P. J., & others. (1967). The behavior of maximum likelihood estimates under\nnonstandard conditions. In Proceedings of the fifth berkeley symposium on mathematical statistics and probability (Vol. 1, pp. 221-233). University of California Press.\ndoi:https://projecteuclid.org/euclid.bsmsp/1200512988\nHunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing in science &\nengineering, 9(3), 90-95. doi:10.1109/MCSE.2007.55\nKuznetsova, A., Brockhoff, P. B., & Christensen, R. H. B. (2017). LmerTest package: Tests in linear mixed effects models. Journal of Statistical Software, 82(13).\ndoi:http://dx.doi.org/10.18637/jss.v082.i13\nLenth, R. V., & others. (2016). Least-squares means: The r package lsmeans. Journal of\nstatistical software, 69(1), 1-33. doi:http://dx.doi.org/10.18637/jss.v069.i01\nMcKinney, W. (2012). Python for data analysis: Data wrangling with pandas, numpy,\nand ipython. ” O’Reilly Media, Inc.”.\nSeabold, S., & Perktold, J. (2010). Statsmodels: Econometric and statistical modeling\nwith python. In Proceedings of the 9th python in science conference (Vol. 57, p. 61).\nSciPy society Austin. doi:https://doi.org/10.5281/zenodo.275519\nWaskom, M., Botvinnik, O., Hobson, P., Warmenhoven, J., Cole, J., Halchenko, Y., Vanderplas, J., et al. (2014). Seaborn: Statistical data visualization. URL: https://seaborn.\npydata. org/(visited on 2017-05-15). doi:https://doi.org/10.5281/zenodo.1313201\nYarkoni, T., & Westfall, J. (2016). Bambi: A simple interface for fitting bayesian mixed\neffects models. doi:https://dx.doi.org/10.31219/osf.io/rv7sn",
+   "margin_text": ""
+  }
+ ]
+}

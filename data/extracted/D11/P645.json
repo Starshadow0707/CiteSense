@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P645",
+ "doi": "10.21105/joss.05444",
+ "title": "shmem4py: OpenSHMEM for Python",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.05444.pdf",
+ "pdf_sha256": "37ce65ec365e4338c06879249ebfbfa700babd2b4ee0380203631f64d7111d07",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 271,
+   "doc_offset": 271,
+   "heading_end": 278,
+   "bbox": [
+    166.9,
+    266.6,
+    223.2,
+    280.5
+   ],
+   "section_end": 1106
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1106,
+   "doc_offset": 1106,
+   "heading_end": 1123,
+   "bbox": [
+    166.9,
+    430.8,
+    283.6,
+    444.7
+   ],
+   "section_end": 4387
+  },
+  {
+   "heading": "Supported OpenSHMEM Implementations",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1195,
+   "doc_offset": 4387,
+   "heading_end": 4422,
+   "bbox": [
+    166.9,
+    293.8,
+    426.8,
+    307.7
+   ],
+   "section_end": 4652
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1460,
+   "doc_offset": 4652,
+   "heading_end": 4668,
+   "bbox": [
+    166.9,
+    427.8,
+    281.3,
+    441.7
+   ],
+   "section_end": 4755
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1563,
+   "doc_offset": 4755,
+   "heading_end": 4765,
+   "bbox": [
+    166.9,
+    484.2,
+    231.8,
+    498.1
+   ],
+   "section_end": 7679
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3190,
+   "text": "shmem4py: OpenSHMEM for Python\n\nMarcin Rogowski 1*¶, Lisandro Dalcin 1*, Jeff R. Hammond 2, and\nDavid E. Keyes 1\n1 King Abdullah University of Science and Technology, Saudi Arabia 2 NVIDIA Helsinki Oy, Finland ¶\nCorresponding author * These authors contributed equally.\n\nSummary\n\nshmem4py brings the Partitioned Global Address Space (PGAS) programming model to Python\nby exposing the functionality of the OpenSHMEM Application Programming Interface (API)\nspecification. The feature set includes one-sided communication, shared memory access,\natomic memory operations, and collective operations. The Python implementation of shmem4py\nemphasizes using NumPy arrays, providing convenient access to the symmetric memory\nallocations central to OpenSHMEM’s programming model. Thanks to Python’s versatility and\nOpenSHMEM implementations’ focus on performance, shmem4py offers a seamless experience\non a variety of hardware, from laptops to supercomputers, and for a wide range of applications\nand users. shmem4py API grounds in OpenSHMEM 1.5 specification; however, it also supports\nlegacy 1.4 implementations.\n\nStatement of Need\nPython applications can be scaled to multiple processes and compute nodes in various ways.\nWhen working on a single node, the multiprocessing or concurrent.futures packages from\nthe Python standard library offer solutions for task-based parallelism. As we expand beyond a\nsingle node, more advanced frameworks like Dask (Rocklin, 2015), Ray (Moritz et al., 2018)\nor mpi4py.futures (Rogowski et al., 2023) are commonly used. Typically, these high-level\nframeworks handle interprocess communication transparently to the user.\nMore challenging applications often require specialized communication patterns. In those\ncases, Python applications can leverage communication frameworks originally designed for\nhigh-performance computing. One such example is mpi4py (Dalcin & Fang, 2021), which offers\nMPI bindings for Python. shmem4py adopts a similar approach, providing Python bindings to\nOpenSHMEM (Chapman et al., 2010) implementations with a Python-centric and high-level\nAPI built on top of a low-level CFFI (Rigo & Fijalkowski, 2022) module. This way, shmem4py\nis accessible to a diverse audience while offering a proven programming model with reliable\nperformance.\nshmem4py complements mpi4py in the same way that OpenSHMEM complements MPI. MPI is\nextremely popular in high-performance computing because of its combination of a rich feature\nset and generality. OpenSHMEM is based on a different philosophy, which provides a smaller\nset of features that better match high-performance computing system hardware capabilities.\nFor example, OpenSHMEM one-sided communication and atomic operations are aligned with\nnetworking capabilities such as remote direct memory access (RDMA) such that no intervention\nis required on the remote side (Jose et al., 2014). In contrast, MPI’s one-sided communication\nfunctionality includes many more features, some of which are known to make implementations\nbased strictly on RDMA more difficult (Hammond et al., 2014; Si et al., 2015). Another\naspect of the tradeoff between generality and close-to-hardware features is observed in the",
+   "margin_text": "DOI: 10.21105/joss.05444\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Daniel S. Katz\nReviewers:\n• @greghbauer\n• @gonsie\n\nSubmitted: 02 May 2023\nPublished: 19 July 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3192,
+   "char_end": 6087,
+   "text": "context of specialized processors, such as GPUs. It has been shown that OpenSHMEM-like\nAPIs can be implemented natively on GPUs, e.g., NVSHMEM (Hsu et al., 2020; Potluri et al.,\n2017). On the other hand, implementing MPI send and receive operations in the same context\nposes significant challenges. In fact, shmem4py will provide the backbone for future extensions\nsupporting inter-GPU communication.\nWe envision two distinct groups of users that may be interested in shmem4py. The first, and\nlikely most numerous, group includes Python programmers who lack the expertise or the time\nto write low-level code in C and have applications well-suited for the PGAS paradigm. The\nsecond group comprises high-performance computing professionals familiar with OpenSHMEM\nwho want to prototype or port parts of their applications to Python. Both groups of users\ncan benefit greatly from the ease of development in Python, shmem4py’s convenience functions\nfor manipulating NumPy arrays in symmetric memory, and all of OpenSHMEM features. We\nalso expect that current users of mpi4py may want to try shmem4py as a complementary\ncommunication model for the same reasons that OpenSHMEM is used alongside MPI.\n\nSupported OpenSHMEM Implementations\nThe shmem4py package supports, and is tested with, all major implementations of the Open-\nSHMEM specification:\n• Cray OpenSHMEMX\n• Open MPI OpenSHMEM\n• Open Source Software Solutions (OSSS) OpenSHMEM\n• OSHMPI\n• Sandia OpenSHMEM\n\nAcknowledgements\nThe authors thank the KAUST Supercomputing Laboratory for their computing resources.\n\nReferences\n\nChapman, B., Curtis, T., Pophale, S., Poole, S., Kuehn, J., Koelbel, C., & Smith, L. (2010).\nIntroducing OpenSHMEM: SHMEM for the PGAS community. Proceedings of the Fourth\nConference on Partitioned Global Address Space Programming Model, 1-3. https://doi.\norg/10.1145/2020373.2020375\nDalcin, L., & Fang, Y.-L. L. (2021). mpi4py: Status update after 12 years of development.\nComputing in Science & Engineering, 23(4), 47-54. https://doi.org/10.1109/MCSE.2021.\n3083216\nHammond, J. R., Ghosh, S., & Chapman, B. M. (2014). Implementing OpenSHMEM using\nMPI-3 one-sided communication. OpenSHMEM and Related Technologies. Experiences,\nImplementations, and Tools: First Workshop, OpenSHMEM 2014, Annapolis, MD, USA,\nMarch 4-6, 2014. Proceedings 1, 44-58. https://doi.org/10.1007/978-3-319-05215-1\nHsu, C.-H., Imam, N., Langer, A., Potluri, S., & Newburn, C. J. (2020). An initial assessment\nof NVSHMEM for high performance computing. 2020 IEEE International Parallel and\nDistributed Processing Symposium Workshops (IPDPSW), 1-10. https://doi.org/10.1109/\nIPDPSW50202.2020.00104\nJose, J., Zhang, J., Venkatesh, A., Potluri, S., & Panda, D. K. (2014). A comprehensive\nperformance evaluation of OpenSHMEM libraries on InfiniBand clusters. OpenSHMEM\nand Related Technologies. Experiences, Implementations, and Tools: First Workshop,",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6089,
+   "char_end": 7679,
+   "text": "OpenSHMEM 2014, Annapolis, MD, USA, March 4-6, 2014. Proceedings 1, 14-28.\nhttps://doi.org/10.1007/978-3-319-05215-1_2\nMoritz, P., Nishihara, R., Wang, S., Tumanov, A., Liaw, R., Liang, E., Elibol, M., Yang, Z.,\nPaul, W., Jordan, M. I., & Stoica, I. (2018). Ray: A distributed framework for emerging AI\napplications. 13th USENIX Symposium on Operating Systems Design and Implementation\n(OSDI 18), 561-577. ISBN: 978-1-939133-08-3\nPotluri, S., Goswami, A., Rossetti, D., Newburn, C. J., Venkata, M. G., & Imam, N. (2017).\nGPU-centric communication on NVIDIA GPU clusters with InfiniBand: A case study with\nOpenSHMEM. 2017 IEEE 24th International Conference on High Performance Computing\n(HiPC), 253-262. https://doi.org/10.1109/HiPC.2017.00037\nRigo, A., & Fijalkowski, M. (2022). CFFI: C Foreign Function Interface for Python. In Read\nthe Docs. https://cffi.readthedocs.io/\nRocklin, M. (2015). Dask: Parallel computation with blocked algorithms and task scheduling.\nProceedings of the 14th Python in Science Conference, 130, 136. https://doi.org/10.\n25080/Majora-7b98e3ed-013\nRogowski, M., Aseeri, S., Keyes, D., & Dalcin, L. (2023). mpi4py.futures: MPI-based\nasynchronous task execution for Python. IEEE Transactions on Parallel and Distributed\nSystems, 34(2), 611-622. https://doi.org/10.1109/TPDS.2022.3225481\nSi, M., Peña, A. J., Hammond, J., Balaji, P., Takagi, M., & Ishikawa, Y. (2015). Casper:\nAn asynchronous progress model for MPI RMA on many-core architectures. 2015 IEEE\nInternational Parallel and Distributed Processing Symposium, 665-676. https://doi.org/10.\n1109/IPDPS.2015.35",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P214",
+ "doi": "10.21105/joss.04878",
+ "title": "guitarsounds: A Python package to visualize harmonic sounds for musical instrument design",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.04878.pdf",
+ "pdf_sha256": "e5803fc63e971cd14c433fcf6c602709bba59aaa0276a889eab07c8fa8b8b676",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 177,
+   "doc_offset": 177,
+   "heading_end": 184,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 6110
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 85,
+   "doc_offset": 6110,
+   "heading_end": 6127,
+   "bbox": [
+    166.9,
+    435.6,
+    279.9,
+    449.6
+   ],
+   "section_end": 8384
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 97,
+   "doc_offset": 8384,
+   "heading_end": 8394,
+   "bbox": [
+    166.9,
+    262.1,
+    231.8,
+    276.0
+   ],
+   "section_end": 9817
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2737,
+   "text": "guitarsounds: A Python package to visualize harmonic\nsounds for musical instrument design\nOlivier Chabot 1 and Louis Brillon1\n\n1 École de lutherie Bruand, Montréal, QC, Canada\n\nSummary\nThe guitarsounds Python package can be used to efficiently visualize relevant features of\nharmonic sounds and is mainly developed to compare musical instrument design iterations.\nguitarsounds is wrapped around the implementation of common signal processing features,\nwhich are mainly taken from numpy (Harris et al., 2020) and scipy (Virtanen et al., 2020).\nThe signal processing features are augmented to perform the comparative analysis of transient\nharmonic sounds. Such sounds are defined as having a clear onset, and a frequency-amplitude\ndistribution clearly concentrated around partials. Consequently, while the package is named\nguitarsounds, its analysis framework can be used with any harmonic sound, such as those\nproduced by a piano, or a percussion instrument.\nThe guitarsounds package is divided in two main components. First, the package is developed\naround a convenient object-oriented Application Programming Interface (API) that can be\nused to extract features from sounds and visualize them according to the user’s needs. Then,\na graphical user interface (GUI) makes most of the features of guitarsounds available to\nusers less knowledgeable in programming. guitarsounds is meant to be used with the Jupyter\nNotebook interface to allow interactively exploring the sound data, either with the API or the\nGUI.\nThe main features of guitarsounds are to:\n• Automate the loading, conditioning and normalization of multiple sound files to meaningfully compare their features.\n• Visualize sounds features relevant to musical instrument design, such as:\n- Linear and logarithmic time envelope\n- Octave bands Fourier transform\n- Time-dependent damping\n• Divide sounds in frequency bands to analyze variations in temporal behaviour for different\nfrequency ranges.\n• Extract the Fourier transform peaks of a harmonic signal using a custom peak finding\nalgorithm.\n• Extract numerical values for certain features such as the Helmholtz cavity frequency of a\nguitar.\n• Provide an easy-to-use signal processing API to compute new features meeting specific\nneeds by providing access to lower level features and handling the differences between\nsound files, such as the file sample rate.\nSpecifically, the API provides four classes nested together:\n• Plot: Provides low level plotting of specific features, such as plotting the Fast Fourier\nTransform (FFT) of a sound file.\n• Signal: Stores the data of an array corresponding to a single signal. For example, if\na sound file is read and filtered, the array resulting from the filtering operation will be",
+   "margin_text": "DOI: 10.21105/joss.04878\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Brian McFee\nReviewers:\n• @cwitkowitz\n• @ebezzam\n\nSubmitted: 16 September 2022\nPublished: 09 February 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2739,
+   "char_end": 6023,
+   "text": "stored in a new instance of the Signal class. An instance of the Plot class is constructed\nfor each Signal class instance and stored as an attribute of the Signal class. The\nSignal class contains all the features relying only on the data of a single sound signal,\nsuch as the computation of the envelope.\n• Sound: Stores all the information corresponding to a single sound file. When a .wav\nfile is read using guitarsounds, all the processing is handled by the Sound class, such\nas truncating, filtering, or normalizing the sound signal. The Sound class provides the\nfeatures relying on more than one Signal instance, but still using the information from\na single sound file, such as the power distribution of a sound across different frequency\nbands.\n• SoundPack: Contains multiple Sound class instances and provides the features used to\ncompare the data between different sound files. The SoundPack methods are divided\nbetween methods developed to compare two sounds and methods developed to compare\nan arbitrary amount of sounds. As an example, the method plotting the FFT of two\nsounds in a mirror configuration can only be called if the SoundPack was constructed\nusing exactly two sounds, whereas the method showing a table of the different sound\nfundamental frequencies can be called for a SoundPack instance created using an arbitrary\nnumber of Sounds.\nTo illustrate the use of guitarsounds, the log-time envelope, a feature representing the\namplitude of a sound with a higher definition in time at the start of the sound, can be\ncomputed using guitarsounds. By plotting this feature for the same note played on two\ninstruments, the dynamic response of the instruments can be compared for a specific excitation\nfrequency. A code snippet comparing the log-time envelope of two sounds is presented below\nwith the associated output in Figure 1. In the following code, the SoundPack object is first\ninstantiated from the specified sound files. For each file, a Sound class instance is created and\nconditioned. In the conditioning procedure, the signal is first resampled to have a sample rate\nequal to 22050 Hz. This is important to ensure all the features compared between sounds are\ncomputed using the same sample rate. The sound is then trimmed so that the beginning of\nthe onset is at 100 ms, as can be seen on Figure 1. To ensure compared sounds have the\nsame length, the ends of the sounds are trimmed so that each sound has the same number\nof samples as the shortest sound. The guitarsounds package relies on matplotlib (Hunter,\n2007) for all its vizualisation features. Thus, users familiar with matplotlib objects can tune\nthe figures created by guitarsounds to their needs.\n\nimport guitarsounds\nimport matplotlib.pyplot as plt\n\n# Use guitarsound to compare the log-time envelope of two sounds\nsoundfile1 = \"example_sounds/Wood_Guitar/Wood_A5.wav\"\nsoundfile2 = \"example_sounds/Carbon_Guitar/Carbon_A5.wav\"\n# Specify names to be used in the legend of the plot\nmysounds = guitarsounds.SoundPack(soundfile1, soundfile2, names=[\"wood\", \"carbon\"])\nmysounds.plot(\"log envelop\")\n\n# Access the matplotlib Figure and Axes objects created by guitarsounds\nplt.gca().set_title(\"My sound comparison\") # To change the title\nplt.gcd().savefig(\"log_envelope_compare\") # To save the figure",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6025,
+   "char_end": 8285,
+   "text": "Figure 1: Output of the code snippet comparing the log-time envelope of two sounds.\n\nStatement of need\nguitarsounds was developed to meet the needs of the Bruand lutherie school, more precisely\nas a tool to visualize and compare the sounds of different guitar designs using custom sound features. The guitarsounds package was used in previous academic work (in press) to investigate\nthe difference between two guitars both designed using an innovative numerical prototyping\nmethod based on topological optimization. In the scope of this research, guitarsounds allowed\nthe measurement of specific sound features such as the slope of the peaks in the signal Fourier\ntransform, computed using a linear regression. This feature is related to the instrument’s tone\n(Sumi & Ono, 2008), and was used to study the differences between the two guitar designs.\nguitarsounds is also used in ongoing research at the Bruand lutherie school to manage sound\ndata in a project where guitar sounds are generated with random values for specific features,\nto provide data for a psycho-acoustic study. The guitarsounds API is also used to give an\nintroduction to programming for data analysis to the school’s students and in the teaching\nactivities, as a tool to visualize the physical phenomena involved in the sounds produced by\nguitars, such as the Helmholtz cavity frequency of an instrument. The GUI was included in\nthe package as knowledge or interest in programming isn’t expected in the luthier’s training.\nA screen capture of the GUI is shown in Figure 2.\nThe features of guitarsounds differ from those of existing packages in their ability to be\nboth used alone to produce decent figures with a minimal number of lines of code and as\na tool in a Python data visualization stack where the sound specific needs can be handled\nby guitarsounds. There exists an overlap between guitarsounds and the librosa (McFee\net al., 2015) Python package for music analysis; however, librosa is not a dependency of\nguitarsounds, and the latter is more focused on feature extraction for machine learning\napplications and lacks features tailored to harmonic sound analysis and integrated comparison\nof sounds. The librosa package is also aimed at an audience with a more developed knowledge",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8287,
+   "char_end": 9817,
+   "text": "of Python programming.\n\nFigure 2: Graphical user interface in the Jupyter Notebook environment.\n\nReferences\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau, D.,\nWieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Río, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nHunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing in Science &\nEngineering, 9(3), 90-95. https://doi.org/10.1109/MCSE.2007.55\nMcFee, B., Raffel, C., Liang, D., Ellis, D., McVicar, M., Battenberg, E., & Nieto, O. (2015).\nLibrosa: Audio and music signal analysis in Python. 18-24. https://doi.org/10.25080/\nMajora-7b98e3ed-003\nSumi, T., & Ono, T. (2008). Classical guitar top board design by finite element method modal\nanalysis based on acoustic measurements of guitars of different quality. Acoustical Science\nand Technology, 29(6), 381-383. https://doi.org/10.1250/ast.29.381\nVirtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D.,\nBurovski, E., Peterson, P., Weckesser, W., Bright, J., Walt, S. J. van der, Brett, M.,\nWilson, J., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E.,\n… Mulbregt, P. van. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in\nPython. Nature Methods, 17(3), 261-272. https://doi.org/10.1038/s41592-019-0686-2",
+   "margin_text": ""
+  }
+ ]
+}

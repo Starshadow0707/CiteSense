@@ -1,0 +1,167 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P024",
+ "doi": "10.21105/joss.02989",
+ "title": "pygamma-agreement: Gamma $\\gamma$ measure for inter/intra-annotator agreement in Python",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.02989.pdf",
+ "pdf_sha256": "25206d5ddda8d3fab87a92e584cfe2260af0b17458a7171d697a68f1f51acb88",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 250,
+   "doc_offset": 250,
+   "heading_end": 262,
+   "bbox": [
+    166.9,
+    275.8,
+    247.7,
+    290.1
+   ],
+   "section_end": 1871
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1871,
+   "doc_offset": 1871,
+   "heading_end": 1888,
+   "bbox": [
+    166.9,
+    553.3,
+    293.0,
+    567.7
+   ],
+   "section_end": 5244
+  },
+  {
+   "heading": "The pygamma-agreement Package",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2147,
+   "doc_offset": 5244,
+   "heading_end": 5273,
+   "bbox": [
+    166.9,
+    457.4,
+    394.8,
+    471.7
+   ],
+   "section_end": 8712
+  },
+  {
+   "heading": "Future Work",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2648,
+   "doc_offset": 8712,
+   "heading_end": 8723,
+   "bbox": [
+    166.9,
+    690.5,
+    249.9,
+    704.9
+   ],
+   "section_end": 9666
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 759,
+   "doc_offset": 9666,
+   "heading_end": 9682,
+   "bbox": [
+    166.9,
+    262.1,
+    291.7,
+    276.4
+   ],
+   "section_end": 10293
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1386,
+   "doc_offset": 10293,
+   "heading_end": 10303,
+   "bbox": [
+    166.9,
+    402.0,
+    237.6,
+    416.4
+   ],
+   "section_end": 13014
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 159.0,
+   "char_start": 0,
+   "char_end": 3095,
+   "text": "pygamma-agreement: Gamma γ measure for\ninter/intra-annotator agreement in Python\n\nHadrien Titeux1 and Rachid Riad1, 2\n\n1 LSCP/ENS/CNRS/EHESS/INRIA/PSL Research University, Paris, France 2\nNPI/ENS/INSERM/UPEC/PSL Research University, Créteil, France\n\nIntroduction\n\nOver the last few decades, it has become easier to collect large audio recordings in naturalistic\nconditions and large corpora of text from the Internet. This broadens the scope of questions\nthat can be addressed in speech and language research.\nScientists need to challenge their hypotheses and quantify the observed phenomenons of\nspeech and language; this is why researchers add different layers of annotations on top of\nspeech and text data. Some types of human intervention are used to reliably describe events\ncontained in the corpus’s content (e.g., Wikipedia articles, conversations, child babbling,\nanimal vocalizations, or even just environmental sounds). These events can either be tagged\nat a particular point in time, or over a period of time. It is also commonplace to provide\na categorical annotation or - in the case of speech - even precise transcriptions (Serratrice,\n2000) for these events. Depending on the difficulty of the annotation task and the eventual\nexpertise of the annotators, the annotations they produce can include a certain degree of\ninterpretation. A common strategy when building annotated corpora is to have small parts of\na corpus annotated by several annotators to be able quantify their consensus on that reduced\nsubset of the corpus. If that consensus is deemed robust (i.e., agreement is high), we infer\nthat the annotation task is well defined, less prone to interpretation, and that annotations that\ncover the rest of the corpus are reliable (Gwet, 2012). An objective measure of the agreement\n(and subsequent disagreement) between annotators is thus desirable.\n\nStatement of Need\n\nThe Gamma (γ) Inter-Annotator Agreement Measure was proposed by Mathet et al. (2015)\nas a way to quantify inter-rater agreement for sequences of annotations. The γ-agreement\nmeasure solves a number of the shortcomings of other pre-existing measures. This quantification will have to satisfy some constraints: segmentation, unitizing, categorization, weighted\ncategorization and the support for any number of annotators. They should also provide a\nchance-corrected value. Other measures, such as the κ (Carletta, 1996) or Krippendorff’s α’s\n(Krippendorff, 2011), have existed for some time to deal with these constraints, but cannot\naddress all of them at once. A detailed comparison between metrics is available in Mathet et\nal. (2015).\nTo solve all of these constraints at once, the γ-agreement works in three steps: 1) a disorder\n(i.e., a cost) is computed for each potential alignments between the different annotators’ units,\nusing an annotation-dependent dissimilarity (akin to a distance between units). This disorder\nmodels the disagreement between annotators. 2) Using a convex optimization algorithm, a\nglobal alignment with the lowest total disorder is found. 3) By sampling random and synthetic",
+   "margin_text": "DOI: 10.21105/joss.02989\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @faroit\n• @apiad\n\nSubmitted: 25 November 2020\nPublished: 12 June 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3097,
+   "char_end": 6062,
+   "text": "annotations from the original annotation and computing their own disorders, the original\nannotation’s disorder value is chance-corrected to provide the final γ-agreement measure.\nThe authors of Mathet et al. (2015) provided a Java freeware GUI implementation along\nwith their paper and this implementation has already been used by some researchers (Da San\nMartino et al., 2019) to compute an inter-rater agreement measure on their annotations.\nHowever, linguist and automated speech researchers today use analysis pipelines that are either\nPython or shell scripts. To this day, no open-source implementation allows for the γ-agreement\nto be computed in a programmatical way, and researchers that are already proficient in Python\nand willing to automate their work might be hindered by the graphical nature of the original\nJava implementation. Moreover, the original γ-agreement algorithm has several parameters\nthat are determinant in its computation and cannot be configured as of now. For this reason,\nit would greatly benefit the speech and linguistic scientific community if a fully open-source\nPython implementation of the original algorithm was available - this is what we are making\navailble here. We have made sure that our implementation has several key features:\n\n• It is comparatively as fast as the original implementation, taking about 10s to compute\na high-confidence γ-agreement measure on a middle-range processor.\n• The pygamma-agreement package is modular and users can easily extend one of the\nmodules without the burden of rebuilding an optimized code base from scratch (e.g.,\nUsers can easily add a new dissimilarity measure).\n• Our code allows for fine-grained constructions of an annotation Continuum and an\nadvanced configurability of the γ-agreement’s different parameters.\n• We also made sure the interpretability of the input (i.e., the annotation continuum) and\nthe output (i.e., the alignments) data structures are straightforward, as both can be\nvisualized in a Jupyter Notebook (see Figure 1).\n• Finally, we support most of the commonly used data formats and analysis pipelines in\nthe speech and linguistic fields.\n\nThe pygamma-agreement Package\n\nThe pygamma-agreement package provides users with two ways to compute the γ-agreement\nfor a corpus of annotations. The first is to use the package’s Python API.\n\nimport pygamma_agreement as pa\ncontinuum = pa.Continuum.from_csv(\"data/PaulAlexSuzann.csv\")\ndissimilarity = pa.CombinedCategoricalDissimilarity(categories=list(continuum.categories))\ngamma_results = continuum.compute_gamma(dissimilarity, precision_level=0.02)\nprint(f\"Gamma is {gamma_results.gamma}\")\n\nThe most important primitives from our API (the Continuum Figure 1 and Alignment Figure 2\nclasses) can be displayed using the matplotlib.pyplot backend if the user is working in a\nJupyter notebook.\n\nFigure 1: Displaying a Continuum in a jupyter notebook. This is a temporally accurate representation\n\nof the annotated data.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6064,
+   "char_end": 8905,
+   "text": "Figure 2: Displaying an Alignment in a jupyter notebook. This is a visual and schematic representation of the alignment computed between annotations of the original continuum (the order of units\nis respected but the annotations are scaled for visual clarity).\n\nThe second is a command-line application that can be invoked directly from the shell, for\nthose who prefer to use shell scripts for corpus processing:\n\npygamma-agreement corpus/*.csv --confidence_level 0.02 --output_csv results.csv\n\nWe support a variety of commonly used annotation formats among speech researchers and\nlinguists: RTTM, ELAN, TextGrid, CSV and pyannote.core.Annotation objects.\nComputing the γ-agreement requires both array manipulation and the solving of multiple\noptimization problem formulated as Mixed-Integer Programming (MIP) problems. We thus\nused the de facto standard for all of our basic array operations, NumPy (Harris et al., 2020).\nSince some parts of the algorithm are fairly demanding, we made sure that these parts were\nheavily optimized using numba (Lam et al., 2015). We used cvxpy’s (Diamond & Boyd,\n2016) MIP-solving framework to solve the optimization problem. For time-based annotations,\nwe rely on primitives from pyannote.core (Bredin et al., 2020). We made sure that it is\nrobustly tested using the widely-adopted pytest testing framework. We also made sure that\npygamma-agreement’s outputs matched both the theoretical values from the original paper\nand those of the Java freeware. Travis CI is used to run tests to ensure package quality is\nmaintained and most of the code is type-hinted and has descriptive docstrings, both of which\ncan be leveraged by IDEs to ease the use of the API.\nWe provide a user documentation as well as an example Jupyter notebook in the package’s\nrepository. Additionally, we have used and tested pygamma-agreement in conjunction with\nthe development of our own custom-built annotation platform, Seshat (Titeux et al., 2020).\nIn Table 1, we present two use cases for our implementation of the γ-agreement measure on\ntwo corpora. These two corpora, ranging from medical interviews to child recording, allowed\nus to evaluate the performance of the γ-agreement on a wide panel of annotation types.\n\nTable 1: γ Inter-rater agreement for clinical interviews (16 samples) and child-centered day-long\nrecordings (20 samples).\n\nCorpus\nAnnotation\n# Classes\nMean of γ\nClinical Interviews\nTurn-Takings\n3\n0.64\nClinical Interviews\nUtterances\n1\n0.61\nChild Recordings\nSpeech Activity\n1\n0.46\nChild Recordings\nChild/Adult-directed speech\n2\n0.27\n\nThe package is published in PyPi, thus, pygamma-agreement can be installed using pip.\n\nFuture Work\n\nThis implementation of the γ-agreement opens the path for a number of potential extensions:\n\n• An obvious improvement is to add support for the “γ-cat” metric, a complement measure",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8907,
+   "char_end": 11898,
+   "text": "(Mathet, 2017) for the γ-agreement.\n• The γ-agreement’s theoretical framework allows for some useful improvements such as:\n- The implementation of new dissimilarities, such as a sequence-based dissimilarity\n(based on the Levenshtein distance), an ordinal dissimilarity (for ordered sets of\ncategories) and a scalar dissimilarity.\n- For categorical annotations, the support for an undefined set of categories, with\nannotators using different sets of categories. This would be solved using an adapted\nimplementation of the Hungarian Algorithm. This could be useful in unconstrained\ndiarization annotation tasks.\n- More hypothetically, the possibility to have so-called “soft alignments,” where a\nunit has weighted alignments with other units in its continuum.\n\nAcknowledgements\n\nWe are thankful to Yann Mathet for his help on understanding his work on the γ-agreement.\nWe also thank Xuan-Nga Cao, Anne-Catherine Bachoux-Lévy and Emmanuel Dupoux for their\nadvice, as well as Julien Karadayi for helpful discussions and feedback. This work is funded\nin part by the Agence Nationale pour la Recherche (ANR-17-EURE-0017Frontcog, ANR-10-\nIDEX-0001-02 PSL*, ANR-19-P3IA-0001PRAIRIE 3IA Institute) and Grants from Neuratris,\nfrom Facebook AI Research (Research Gift), Google (Faculty Research Award), Microsoft\nResearch (Azure Credits and Grant), and Amazon Web Service (AWS Research Credits).\n\nReferences\n\nBredin, H., Yin, R., Coria, J. M., Gelly, G., Korshunov, P., Lavechin, M., Fustes, D., Titeux,\nH., Bouaziz, W., & Gill, M. (2020). Pyannote.audio: Neural building blocks for speaker\ndiarization. ICASSP 2020 - 2020 IEEE International Conference on Acoustics, Speech and\nSignal Processing (ICASSP), 7124-7128. https://doi.org/10.1109/ICASSP40776.2020.\n9052974\nCarletta, J. (1996). Assessing agreement on classification tasks: The kappa statistic. Computational Linguistics, 22(2), 249-254. https://www.aclweb.org/anthology/J96-2004\nDa San Martino, G., Yu, S., Barrón-Cedeño, A., Petrov, R., & Nakov, P. (2019). Fine-grained\nanalysis of propaganda in news article. Proceedings of the 2019 Conference on Empirical\nMethods in Natural Language Processing and the 9th International Joint Conference on\nNatural Language Processing (EMNLP-IJCNLP), 5636-5646. https://doi.org/10.18653/\nv1/D19-1565\nDiamond, S., & Boyd, S. (2016). CVXPY: A python-embedded modeling language for convex\noptimization. J. Mach. Learn. Res., 17(1), 2909-2913.\nGwet, K. Li. (2012). Handbook of inter-rater reliability. 6-7.\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau,\nD., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., R’ıo, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nKrippendorff, K. (2011). Computing krippendorff’s alpha-reliability. https://repository.upenn.\nedu/asc_papers/43/",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11900,
+   "char_end": 13014,
+   "text": "Lam, S. K., Pitrou, A., & Seibert, S. (2015). Numba: A LLVM-based python JIT compiler.\nProceedings of the Second Workshop on the LLVM Compiler Infrastructure in HPC. https:\n//doi.org/10.1145/2833157.2833162\nMathet, Y. (2017). The Agreement Measure Gamma-Cat : a Complement to Gamma Focused\non Categorization of a Continuum. Computational Linguistics, 43(3), 661-681. https:\n//doi.org/10.1162/COLI_a_00296\nMathet, Y., Widlöcher, A., & Métivier, J.-P. (2015). The unified and holistic method gamma\n(γ) for inter-annotator agreement measure and alignment. Computational Linguistics,\n41(3), 437-479. https://doi.org/10.1162/COLI_a_00227\nSerratrice, L. (2000). Book reviews : The CHILDES project: Tools for analyzing talk, 3rd edition. First Language, 20(60), 331-337. https://doi.org/10.1177/014272370002006006\nTiteux, H., Riad, R., Cao, X.-N., Hamilakis, N., Madden, K., Cristia, A., Bachoud-Lévi, A.-C.,\n& Dupoux, E. (2020, May). Seshat: A tool for managing and verifying annotation campaigns of audio data. LREC 2020 - 12th Language Resources and Evaluation Conference.\nhttps://hal.archives-ouvertes.fr/hal-02496041",
+   "margin_text": ""
+  }
+ ]
+}

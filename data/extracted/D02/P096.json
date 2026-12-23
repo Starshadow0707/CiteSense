@@ -1,0 +1,172 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P096",
+ "doi": "10.21105/joss.04691",
+ "title": "Volume Segmantics: A Python Package for Semantic Segmentation of Volumetric Data Using Pre-trained PyTorch Deep Learning Models",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.04691.pdf",
+ "pdf_sha256": "d4648d7cafdfc77bb528fdd830800bb8f4683ea76a08144a633832ac70d75581",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 401,
+   "doc_offset": 401,
+   "heading_end": 408,
+   "bbox": [
+    166.9,
+    301.4,
+    223.2,
+    315.3
+   ],
+   "section_end": 2056
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2056,
+   "doc_offset": 2056,
+   "heading_end": 2073,
+   "bbox": [
+    166.9,
+    561.3,
+    279.9,
+    575.2
+   ],
+   "section_end": 4038
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 697,
+   "doc_offset": 4038,
+   "heading_end": 4056,
+   "bbox": [
+    166.9,
+    528.9,
+    253.8,
+    540.5
+   ],
+   "section_end": 5608
+  },
+  {
+   "heading": "Real-world usage",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 19,
+   "doc_offset": 5608,
+   "heading_end": 5624,
+   "bbox": [
+    166.9,
+    128.9,
+    252.0,
+    140.5
+   ],
+   "section_end": 6655
+  },
+  {
+   "heading": "The API",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1066,
+   "doc_offset": 6655,
+   "heading_end": 6662,
+   "bbox": [
+    166.9,
+    306.7,
+    211.8,
+    318.3
+   ],
+   "section_end": 7599
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2010,
+   "doc_offset": 7599,
+   "heading_end": 7615,
+   "bbox": [
+    166.9,
+    476.0,
+    281.3,
+    489.9
+   ],
+   "section_end": 7873
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2284,
+   "doc_offset": 7873,
+   "heading_end": 7883,
+   "bbox": [
+    166.9,
+    556.3,
+    231.8,
+    570.2
+   ],
+   "section_end": 12008
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3339,
+   "text": "Volume Segmantics: A Python Package for Semantic\nSegmentation of Volumetric Data Using Pre-trained\nPyTorch Deep Learning Models\nOliver N. F. King 1¶, Dimitrios Bellos 2, and Mark Basham 1,2\n\n1 Diamond Light Source Ltd., Harwell Science and Innovation Campus, Didcot, Oxfordshire, UK 2\nRosalind Franklin Institute, Harwell Science and Innovation Campus, Didcot, Oxfordshire, UK ¶\nCorresponding author\n\nSummary\n\nSegmentation of 3-dimensional (3D, volumetric) images is a widely used technique that allows\ninterpretation and quantification of experimental data collected using a number of techniques\n(for example, Computed Tomography (CT), Magnetic Resonance Imaging (MRI), Electron\nTomography (ET)). Although the idea of semantic segmentation is a relatively simple one,\ngiving each pixel a label that defines what it represents (e.g cranial bone versus brain tissue);\ndue to the subjective and laborious nature of the manual labelling task coupled with the huge\nsize of the data (multi-GB files containing billions of pixels) this process is often a bottleneck\nin imaging workflows. In recent years, deep learning has brought models capable of fast and\naccurate interpretation of image data into the toolbox available to scientists. These models\nare often trained on large image datasets that have been annotated at great expense. In many\ncases however, scientists working on novel samples and using new imaging techniques do not\nyet have access to large stores of annotated data. To overcome this issue, simple software\ntools that allow the scientific community to create segmentation models using relatively small\namounts of training data are required. Volume Segmantics is a Python package that provides\na command line interface (CLI) as well as an Application Programming Interface (API) for\ntraining 2-dimensional (2D) PyTorch (Paszke et al., 2019) deep learning models on small\namounts of annotated 3D image data. The package also enables applying these models to\nnew (often much larger) 3D datasets to speed up the process of semantic segmentation.\n\nStatement of need\nVolume Segmantics harnesses the availability of 2-dimensional encoders which have been\npre-trained on huge databases such as ImageNet (Russakovsky et al., 2015). This provides two\nmain advantages, namely (i) it reduces the time and resource taken to train models - only finetuning is required and (ii) it prevents over-fitting the models when training on small datasets.\nThese models of various architectures are included from the segmentation-models-pytorch\nrepository (Yakubovskiy, 2020). In order to increase the accuracy of the models, augmentations\nof the data are made during training, both via ‘slicing’ the 3D data in planes perpendicular\nto the three orthogonal axes ((𝑥, 𝑦), (𝑥, 𝑧), (𝑦, 𝑧)) and by using the library Albumentations\n(Buslaev et al., 2020). Additionally, user configuration for training is kept to a minimum by\nstarting with a reliable default set of parameters and by automatically choosing the model\nlearning rate. If adjustments to model architecture, encoder type, loss function or training\nepochs are required; these can be made by editing a YAML file.\nEven though these 2D models are quicker to train and require fewer computational resources\nthan their 3D counterparts (Alvarez-Borges et al., 2022), when predicting a segmentation for",
+   "margin_text": "DOI: 10.21105/joss.04691\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Øystein Sørensen\nReviewers:\n• @jingpengw\n• @estenhl\n\nSubmitted: 03 August 2022\nPublished: 09 October 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3341,
+   "char_end": 5587,
+   "text": "a volume, the lack of 3D context available to these models can lead to striping artifacts in\nthe 3D output, especially when viewed in planes other than the one used for prediction. To\novercome this, a multi-axis prediction method is used, and the multiple predictions are merged\nby using maximum probability voting. It is hoped that in the future other merging techniques\nwill be included such as fusion models (Perslev et al., 2019). A schematic of the training and\nprediction processes performed by the Volume Segmantics package can be seen in Figure 1.\n\nFigure 1: A schematic diagram showing the model training and segmentation prediction processes\nperformed by the Volume Segmantics package.\n\nState of the field\nCurrently there are a number of other software implementations available for segmentation\nof 3D data. Some of these also use 2D networks and combine prediction outputs to 3D, for\nexample the Multi-Planar U-Net package (Perslev & Igel, 2019) and the CTSegNet package\n(Tekawade & Igel, 2020). However, neither of these packages allows the use of pre-trained\nencoders or multiple model architectures. In addition, the general purpose pytorch-3dunet\npackage (Wolny, 2019) exists to allow training a 3D U-Net on image data, again without the\ntime and resource advantages of pre-trained 2D networks.\nIn the field of connectomics, several packages (Lee & Turner, 2018; Lin et al., 2021; Urakubo et\nal., 2019; Wu, 2021) enable the segmentation of structures within the brain, often from electron\nmicroscopy data, these could in principle be used in a subject and method-agnostic manner\nsimilarly to Volume Segmantics. One member of this set, the package pytorch-connectomics,\n(Lin et al., 2019) allows training of 2D and 3D networks for segmentation of 3D image data\nas well as customisable strategies for data augmentation and multi-task and semi-supervised\nlearning. Despite the versatility of this software, its deliberate focus on connectomics which is\nessential for effectiveness in this complex field, means that there are added levels of complexity\nfor the generalist user. This specialisation also means that there is only one pre-trained 2D\nmodel architecture available, and some of the configuration and command-line options are",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5589,
+   "char_end": 8716,
+   "text": "context specific.\n\nReal-world usage\nDuring development of Volume Segmantics, the software was used to fine-tune pre-trained\nU-Net models on small amounts of annotated data in order to investigate the structures that\ninterface maternal and fetal blood volumes in human placental tissue (Tun et al., 2021). In this\nstudy, expert annotation of volumes of size 2563 and 3843 were sufficient to create two models\nthat gave accurate segmentation of two much larger synchrotron X-ray CT (SXCT) datasets\n(2520 × 2520 × 2120 pixels). In a completely different context, SXCT datasets were collected\non a soil system in which methane bubbles were forming in brine amongst sand particles. The\nutility of a pre-trained 2D U-Net was investigated to segment these variable-contrast image\nvolumes in comparison to a 3D U-Net with no prior training (Alvarez-Borges et al., 2022).\nIn this case, the training data ranged in size from 3843 pixels to 5723. As well as requiring\nless time to train than a 3D U-Net, the pre-trained 2D network provided more accurate\nsegmentation results.\n\nThe API\nThe API provided with the package allows segmentation models to be trained and used in\nother contexts. For example, Volume Segmantics has recently been integrated into SuRVoS2\n(Pennington et al., 2018, 2022), a client-server application with a GUI for annotating volumetric\ndata. SuRVoS2 can be used to create the initial small region of interest (ROI) labels needed by\nVolume Segmantics, this is achieved by using machine learning models (e.g. random forests)\nwhich are trained through ‘scribbles’ drawn on the data. It is hoped that scientists using our\nsynchrotron facility and beyond will be able to train and use their own deep learning models\nusing this interface to the library. These models can then be used to segment data during\ntheir time using the synchrotron and also when back at their home institution. In addition, it\nis hoped that the scientific community will use and extend Volume Segmantics for their own\npurposes.\n\nAcknowledgements\nWe would like to acknowledge helpful discussions with Avery Pennington, Sharif Ahmed,\nFernando Alvarez-Borges and Michele Darrow during the development of this project. Additional\nthanks to Luis Perdigao for inspiration and icons for the schematic figure.\n\nReferences\nAlvarez-Borges, F. J., King, O. N. F., Madhusudhan, B. N., Connolley, T., Basham, M., &\nAhmed, S. I. (2022). U-Net Segmentation Methods for Variable-Contrast XCT Images of\nMethane-Bearing Sand Using Small Training Datasets. Earth; Space Science Open Archive.\nhttps://doi.org/10.1002/essoar.10506807.2\nBuslaev, A., Iglovikov, V. I., Khvedchenya, E., Parinov, A., Druzhinin, M., & Kalinin, A. A.\n(2020). Albumentations: Fast and Flexible Image Augmentations. Information, 11(2).\nhttps://doi.org/10.3390/info11020125\nLee, K., & Turner, N. L. (2018). DeepEM. In GitHub repository. GitHub. https://github.\ncom/seung-lab/DeepEM\nLin, Z., Lu, Y., Belhamissi, M., Banerjee, A., Lauenburg, L., Swaroop, K. K., Wei, D.,\n& Pfister, H. (2019). PyTorch connectomics. In GitHub repository. GitHub. https:\n//github.com/zudi-lin/pytorch_connectomics",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8718,
+   "char_end": 12008,
+   "text": "Lin, Z., Wei, D., Lichtman, J., & Pfister, H. (2021). PyTorch connectomics: A scalable and\nflexible segmentation framework for EM connectomics. arXiv Preprint arXiv:2112.05754.\nhttps://doi.org/10.48550/arXiv.2112.05754\nPaszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin, Z.,\nGimelshein, N., Antiga, L., Desmaison, A., Kopf, A., Yang, E., DeVito, Z., Raison, M.,\nTejani, A., Chilamkurthy, S., Steiner, B., Fang, L., … Chintala, S. (2019). PyTorch: An\nimperative style, high-performance deep learning library. In H. Wallach, H. Larochelle, A.\nBeygelzimer, F. dAlché-Buc, E. Fox, & R. Garnett (Eds.), Advances in neural information\nprocessing systems 32 (pp. 8024-8035). Curran Associates, Inc. http://papers.neurips.cc/\npaper/9015-pytorch-an-imperative-style-high-performance-deep-learning-library.pdf\nPennington, A., King, O. N. F., Luengo, I., & Basham, M. (2018). SuRVoS2. In GitHub\nrepository. GitHub. https://github.com/DiamondLightSource/SuRVoS2\nPennington, A., King, O. N. F., Tun, W. M., Ho, E. M. L., Luengo, I., Darrow, M. C., &\nBasham, M. (2022). SuRVoS 2: Accelerating Annotation and Segmentation for Large\nVolumetric Bioimage Workflows Across Modalities and Scales. Frontiers in Cell and\nDevelopmental Biology, 10. https://doi.org/10.3389/fcell.2022.842342\nPerslev, M., Dam, E. B., Pai, A., & Igel, C. (2019). One Network to Segment Them All: A\nGeneral, Lightweight System for Accurate 3D Medical Image Segmentation. In D. Shen, T.\nLiu, T. M. Peters, L. H. Staib, C. Essert, S. Zhou, P.-T. Yap, & A. Khan (Eds.), Medical\nImage Computing and Computer Assisted Intervention - MICCAI 2019 (pp. 30-38).\nSpringer International Publishing. https://doi.org/10.1007/978-3-030-32245-8_4\nPerslev, M., & Igel, C. (2019). Multi-planar U-net. In GitHub repository. GitHub. https:\n//github.com/perslev/MultiPlanarUNet\nRussakovsky, O., Deng, J., Su, H., Krause, J., Satheesh, S., Ma, S., Huang, Z., Karpathy,\nA., Khosla, A., Bernstein, M., Berg, A. C., & Fei-Fei, L. (2015). ImageNet Large Scale\nVisual Recognition Challenge. International Journal of Computer Vision, 115(3), 211-252.\nhttps://doi.org/10.1007/s11263-015-0816-y\nTekawade, A., & Igel, C. (2020). CTSegNet. In GitHub repository. GitHub. https://github.\ncom/aniketkt/CTSegNet\nTun, W. M., Poologasundarampillai, G., Bischof, H., Nye, G., King, O. N. F., Basham, M.,\nTokudome, Y., Lewis, R. M., Johnstone, E. D., Brownbill, P., Darrow, M., & Chernyavsky,\nI. L. (2021). A massively multi-scale approach to characterizing tissue architecture by\nsynchrotron micro-CT applied to the human placenta. Journal of The Royal Society\nInterface, 18(179), 20210140. https://doi.org/10.1098/rsif.2021.0140\nUrakubo, H., Bullmann, T., Kubota, Y., Oba, S., & Ishii, S. (2019). UNI-EM: An Environment\nfor Deep Neural Network-Based Automated Segmentation of Neuronal Electron Microscopic\nImages. Scientific Reports, 9(1), 19413. https://doi.org/10.1038/s41598-019-55431-0\nWolny, A. (2019). Pytorch-3dunet. In GitHub repository. GitHub. https://github.com/wolny/\npytorch-3dunet\nWu, J. (2021). Neutorch. In GitHub repository. GitHub. https://github.com/flatironinstitute/\nneutorch\nYakubovskiy, P. (2020). Segmentation models pytorch. In GitHub repository. GitHub.\nhttps://github.com/qubvel/segmentation_models.pytorch",
+   "margin_text": ""
+  }
+ ]
+}

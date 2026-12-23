@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P717",
+ "doi": "10.21105/joss.08311",
+ "title": "The PHITS Tools Python package for parsing, organizing, and analyzing results from the PHITS radiation transport and DCHAIN activation codes",
+ "pdf_file": "data/pdfs/D12/10.21105.joss.08311.pdf",
+ "pdf_sha256": "67e50dd81926d7e12ab807ff07daebc20ef07e59c8e51bb1949fd0e5c2ba3d41",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 331,
+   "doc_offset": 331,
+   "heading_end": 338,
+   "bbox": [
+    166.9,
+    290.4,
+    223.2,
+    304.4
+   ],
+   "section_end": 3331
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3331,
+   "heading_end": 3348,
+   "bbox": [
+    166.9,
+    102.0,
+    279.9,
+    115.9
+   ],
+   "section_end": 9069
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2089,
+   "doc_offset": 9069,
+   "heading_end": 9085,
+   "bbox": [
+    166.9,
+    419.3,
+    281.3,
+    433.2
+   ],
+   "section_end": 9337
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2357,
+   "doc_offset": 9337,
+   "heading_end": 9347,
+   "bbox": [
+    166.9,
+    499.4,
+    231.8,
+    513.3
+   ],
+   "section_end": 12245
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3329,
+   "text": "The PHITS Tools Python package for parsing,\norganizing, and analyzing results from the PHITS\nradiation transport and DCHAIN activation codes\nHunter N. Ratliff 1\n\n1 Department of Computer science, Electrical engineering and Mathematical sciences, Western Norway\nUniversity of Applied Sciences, Inndalsveien 28, 5063 Bergen, Norway\n\nSummary\nVarious areas within the nuclear sciences-such as nuclear facility design, medical physics,\nexperimental nuclear physics, and radiation protection-rely on complex codes employing\nnuclear data and physics models to simulate the transport (and interactions) of radiation\nthrough matter to answer important questions, in both research and applied contexts. PHITS\n(Sato et al., 2023) (Particle and Heavy Ion Transport code System) is one such general purpose\nworldwide1.\nMonte Carlo particle transport simulation code, presently with over 7400 users\nThough PHITS can simulate a large variety of complex physics, it can only do so on the\nextremely short time scales of nuclear reactions. To calculate the creation and destruction\nof nuclides with time (activation, buildup, burnup, and decay) on any timescale (seconds to\ncenturies), distributed with and coupled to PHITS is the DCHAIN (Ratliff et al., 2020) code2.\nRadiation transport simulations minimally require specifying the involved geometry (defined\nshapes, regions, and materials), radiation source terms, and “tallies” that filter and score the\nphysical quantities of interest to be outputted. PHITS’s tallies can score the number of particles\npassing through a region or surface, the frequency/products/timing of nuclear interactions,\ndeposition of energy/dose, radiation damage, and more. Users provide the desired criteria and\nbinning for the tally histograms (e.g., specifying a range of energies and the number of bins\nspanning it), and the code simulates the histories, or “lives”, of many particles, outputting\naggregate distributions for the tallied quantities, which should be converged to the “true/real”\ndistributions provided a statistically sufficient number of histories were simulated (often on the\norder of millions or more). For a few tallies, PHITS provides the option to output “dump” files\nwhere, additionally, for each scored particle/interaction detailed raw event data are recorded to\na text/binary file, allowing users to, in post-processing, create even more complex tallies and\nanalyses than possible with the stock PHITS tallies.\nThe DCHAIN code coupled to PHITS specializes in calculating nuclide inventories and derived\nquantities (activity, decay heat, decay gamma-ray emission spectra, and more) as a function of\ntime for any arbitrary irradiation schedule from any radiation source.\nThe package presented here automates the time-consuming task of extracting the numerical\nresults and metadata from PHITS/DCHAIN simulations and organizes them into a standard\nformat, easing and expediting further practical real-world analyses. It also provides functions\nfor some of the most common analyses one may wish to perform on simulation outputs.\n\n1For current PHITS userbase statistics, see: https://phits.jaea.go.jp/usermap/PHITS_map_userbase.html\n2PHITS and DCHAIN are distributed by the Japan Atomic Energy Agency and the OECD/NEA Data Bank.\nFor more information, see: https://phits.jaea.go.jp/howtoget.html.",
+   "margin_text": "DOI: 10.21105/joss.08311\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Christoph Junghans\nReviewers:\n• @ftessier\n• @MicahGale\n\nSubmitted: 02 January 2025\nPublished: 25 September 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3331,
+   "char_end": 6978,
+   "text": "Statement of need\n\nPHITS Tools and its DCHAIN Tools submodule serve as interfaces between the plaintext (and\nbinary) outputs of the PHITS and DCHAIN codes and Python-greatly expediting further\nprogrammatic analyses, comparisons, and visualization-and provide some extra analysis tools.\nThe outputs of the PHITS code are, aside from the special binary “dump” files, plaintext files\nformatted for processing by a built-in custom visualization code, and those of the DCHAIN\ncode are formatted in a variety of tabular, human-readable structures.\nHistorically, programmatic extraction of results/metadata often necessitated bespoke processing\nscripts. PHITS Tools provides universal output parsers for the PHITS and DCHAIN codes,\ncapable of processing all relevant output files, returning results and metadata in a consistent,\nstandard format, and also automatically making plots of tally results. No similar comprehensive\nPHITS/DCHAIN output parsing utilities presently exist. The MCPL: Monte Carlo Particle\nLists (Kittelmann et al., 2017) package can parse PHITS binary dump files if using one of two\nspecific combinations of tally dump parameter settings, and recent developments to FLUKA’s\n(The FLUKA Collaboration et al., 2024) FLAIR utility (Donadon, André et al., 2024) involve\nongoing integration efforts with PHITS.\nThe vast number of combinations within PHITS of geometry specification, scoring axes (spatial,\nenergy, time, angle, LET, etc.), tally types (scoring volumetric/surface crossing particle fluxes,\nenergy deposition, nuclide production, interactions, radiation damage, and more), particle\nspecies, and various exceptions/edge cases for specific tallies/their settings highlight the utility\nof such a universal processing code for PHITS. When parsing standard PHITS tally output,\nPHITS Tools returns a metadata dictionary, a 10-dimensional NumPy (Harris et al., 2020)\narray universally accommodating of all possible PHITS tally output containing all numerical\nresults (structure illustrated in Table 1), and a Pandas (The pandas development team, 2020)\nDataFrame of the same numerical information, for users preferring Pandas.\n\nTable 1: Structure of returned parsed tally output (NumPy array axes/Pandas DataFrame columns)\n\naxis\ndescription (using PHITS nomenclature, input syntax in monospace font)\n0 / ir\nGeometry mesh: reg / x / r / tet *\n1 / iy\nGeometry mesh: 1 / y / 1\n2 / iz\nGeometry mesh: 1 / z / z *\n3 / ie\nEnergy mesh: eng ([T-Deposit2] eng1)\n4 / it\nTime mesh\n5 / ia\nAngle mesh\n6 / il\nLET mesh\n7 / ip\nParticle type / group (part =)\n8 / ic\nSpecial: [T-Deposit2] eng2, [T-Yield] mass/charge/chart, [T-Interact] act\n9 / ierr\n= 0/1/2, Value / relative uncertainty / absolute uncertainty *\nexceptional behavior with [T-Cross] tally when enclos = 0 is set; see full documentation\n\nPHITS Tools is also capable of parsing the “dump” outputs (both binary and plaintext formats)\navailable for some tallies, and it can automatically detect, parse, and process all PHITS output\nfiles listed in a provided directory or PHITS input file too-very convenient for simulations\nwith multiple tallies, each with its own output file, whose outputs are to be further studied,\ne.g., compared to experimental data or other simulations. PHITS Tools can be used by:\n1. importing it as a Python package in a script and calling its functions,\n2. running it in the command line via its CLI with a provided PHITS output file (or\ndirectory/input file) path and settings flags/options, or\n3. running it without any arguments or via the PHITS-Tools-GUI executable to launch a\nGUI and be stepped through the available output processing options and settings.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6980,
+   "char_end": 10749,
+   "text": "When used as an imported package, PHITS Tools provides a number of supplemental functions\naiding with further analyses, including tools for constructing one’s own tally over the history-by-history output of the “dump” files, rebinning histogrammed results to a different desired binning\nstructure, applying effective dose conversion coefficients from ICRP 116 (Petoussi-Henss et al.,\n2010) to tallied particle fluences, or retrieving a PHITS-input-formatted [Material] section entry\n(including its corresponding density) from a large database of over 350 materials (primarily\nconsisting of those within the PNNL Compendium of Material Composition Data for Radiation\nTransport Modeling (McConn et al., 2011)), among other useful functions.\nThe DCHAIN Tools submodule handles the outputs of the DCHAIN code. Its primary\nfunction parses all of the various DCHAIN output files and compiles the metadata and\nnumeric results-the confluence of the specified regions, output time steps, all nuclides and\ntheir inventories (and derived quantities), and complex decay chain schemes illustrating the\nproduction/destruction mechanisms for all nuclides-into a single unified dictionary object.\nThe DCHAIN Tools submodule includes some additional useful functions such as retrieving\nneutron activation cross sections from DCHAIN’s built-in nuclear data libraries, calculating\nflux-weighted single-group activation cross sections, and visualizing and summarizing the most\nsignificant nuclides (in terms of activity, decay heat, or gamma-ray dose) as a function of\ntime. If PHITS Tools is provided DCHAIN-related files, DCHAIN Tools will be automatically\nimported and its primary function executed on the DCHAIN output.\nIn all, the PHITS Tools package makes the results produced by the PHITS and DCHAIN\ncodes far more accessible for further use, analyses, comparisons, and visualizations in Python,\nremoving the initial hurdle of parsing and organizing the raw output from these codes, and\nprovides some additional tools for easing further analyses and drawing conclusions from PHITS\nand DCHAIN results.\n\nAcknowledgements\nA portion of this work has been completed by the author while under the support of European\nInnovation Council (EIC) grant agreement number 101130979. The EIC receives support from\nthe European Union’s Horizon Europe research and innovation program.\n\nReferences\n\nDonadon, André, Hugo, Gabrielle, Theis, Christian, & Vlachoudis, Vasilis. (2024). FLAIR3 -\nrecasting simulation experiences with the Advanced Interface for FLUKA and other Monte\nCarlo codes. EPJ Web Conf., 302, 11005. https://doi.org/10.1051/epjconf/202430211005\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau, D.,\nWieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Río, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nKittelmann, T., Klinkby, E., Knudsen, E. B., Willendrup, P., Cai, X. X., & Kanaki, K.\n(2017). Monte Carlo Particle Lists: MCPL. Computer Physics Communications, 218,\n17-42. https://doi.org/10.1016/j.cpc.2017.04.012\nMcConn, R. J., Gesh, C. J., Pagh, R. T., Rucker, R. A., & Williams, R., III. (2011). Compendium of Material Composition Data for Radiation Transport Modeling. Pacific Northwest\nNational Lab. (PNNL), Richland, WA (United States). https://doi.org/10.2172/1023125\nPetoussi-Henss, N., Bolch, W. E., Eckerman, K. F., Endo, A., Hertel, N., Hunt, J., Pelliccioni,\nM., Schlattl, H., & Zankl, M. (2010). Conversion coefficients for radiological protection\nquantities for external radiation exposures. Annals of the ICRP, 40(2-5), 1-257. https:",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10751,
+   "char_end": 12245,
+   "text": "//doi.org/10.1016/j.icrp.2011.10.001\nRatliff, H. N., Matsuda, N., Abe, S., Miura, T., Furuta, T., Iwamoto, Y., & Sato, T. (2020).\nModernization of the DCHAIN-PHITS activation code with new features and updated\ndata libraries. Nuclear Instruments and Methods in Physics Research Section B: Beam\nInteractions with Materials and Atoms, 484, 29-41. https://doi.org/10.1016/j.nimb.2020.\n10.005\nSato, T., Iwamoto, Y., Hashimoto, S., Ogawa, T., Furuta, T., Abe, S.-I., Kai, T., Matsuya, Y.,\nMatsuda, N., Hirata, Y., Sekikawa, T., Yao, L., Tsai, P.-E., Ratliff, H. N., Iwase, H., Sakaki,\nY., Sugihara, K., Shigyo, N., Sihver, L., & Niita, K. (2023). Recent improvements of the\nparticle and heavy ion transport code system - PHITS version 3.33. Journal of Nuclear\nScience and Technology, 61(1), 127-135. https://doi.org/10.1080/00223131.2023.2275736\nThe FLUKA Collaboration, Ballarini, Francesca, Batkov, Konstantin, Battistoni, Giuseppe,\nBisogni, Maria Giuseppina, Böhlen, Till T., Campanella, Mauro, Carante, Mario P., Chen,\nDaiyuan, De Gregorio, Angelica, Degtiarenko, Pavel V., De la Torre Luque, Pedro, dos\nSantos Augusto, Ricardo, Engel, Ralph, Fassò, Alberto, Fedynitch, Anatoli, Ferrari, Alfredo,\nFerrari, Anna, Franciosini, Gaia, … Zana, Lorenzo. (2024). The FLUKA code: Overview\nand new developments. EPJ Nuclear Sci. Technol., 10, 16. https://doi.org/10.1051/epjn/\n2024015\nThe pandas development team. (2020). pandas-dev/pandas: Pandas (latest). Zenodo.\nhttps://doi.org/10.5281/zenodo.3509134",
+   "margin_text": ""
+  }
+ ]
+}

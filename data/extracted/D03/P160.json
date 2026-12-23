@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P160",
+ "doi": "10.21105/joss.05026",
+ "title": "mlpack 4: a fast, header-only C++ machine learning library",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.05026.pdf",
+ "pdf_sha256": "44da27a373d509fdd2434dc01e1224c90469e357a08bf0870d541fa1e0863e0d",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 915,
+   "doc_offset": 915,
+   "heading_end": 922,
+   "bbox": [
+    166.9,
+    381.4,
+    223.2,
+    395.3
+   ],
+   "section_end": 1613
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1613,
+   "doc_offset": 1613,
+   "heading_end": 1630,
+   "bbox": [
+    166.9,
+    520.6,
+    283.6,
+    534.5
+   ],
+   "section_end": 3820
+  },
+  {
+   "heading": "Functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 654,
+   "doc_offset": 3820,
+   "heading_end": 3833,
+   "bbox": [
+    166.9,
+    204.1,
+    244.1,
+    218.0
+   ],
+   "section_end": 6153
+  },
+  {
+   "heading": "Major Changes",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2987,
+   "doc_offset": 6153,
+   "heading_end": 6166,
+   "bbox": [
+    166.9,
+    571.2,
+    258.6,
+    585.1
+   ],
+   "section_end": 8594
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1433,
+   "doc_offset": 8594,
+   "heading_end": 8610,
+   "bbox": [
+    166.9,
+    335.6,
+    281.3,
+    349.5
+   ],
+   "section_end": 8978
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1817,
+   "doc_offset": 8978,
+   "heading_end": 8988,
+   "bbox": [
+    166.9,
+    427.7,
+    231.8,
+    441.6
+   ],
+   "section_end": 13906
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3164,
+   "text": "mlpack 4: a fast, header-only C++ machine learning\nlibrary\nRyan R. Curtin 1, Marcus Edel 2, Omar Shrit 1, Shubham Agrawal 1,\nSuryoday Basak 3, James J. Balamuta 4, Ryan Birmingham 5, Kartik\nDutt 6, Dirk Eddelbuettel 7, Rishabh Garg 8, Shikhar Jaiswal 9, Aakash\nKaushik 1, Sangyeon Kim 10, Anjishnu Mukherjee 11, Nanubala Gnana\nSai 1, Nippun Sharma 8, Yashwant Singh Parihar 12, Roshan Swain 1,\nand Conrad Sanderson 13\n\n1 Independent Researcher 2 Collabora Ltd 3 Pennsylvania State University 4 Departments of Statistics\nand Informatics, University of Illinois, Urbana-Champaign 5 Emory University 6 Delhi Technological\nUniversity 7 Department of Statistics, University of Illinois, Urbana-Champaign 8 Indian Institute of\nTechnology Mandi 9 Microsoft Research India 10 NAVER WEBTOON AI 11 George Mason University\n12 Department of Computer Science and Engineering, IIT Bombay 13 Data61/CSIRO and Griffith\nUniversity\n\nSummary\nFor over 15 years, the mlpack machine learning library has served as a “swiss army knife’’ for\nC++-based machine learning (Curtin et al., 2013). Its efficient implementations of common\nand cutting-edge machine learning algorithms have been used in a wide variety of scientific\nand industrial applications. This paper overviews mlpack 4, a significant upgrade over its\npredecessor (Curtin et al., 2018). The library has been significantly refactored and redesigned\nto facilitate an easier prototyping-to-deployment pipeline, including bindings to other languages\n(Python, Julia, R, Go, and the command line) that allow prototyping to be seamlessly performed\nin environments other than C++.\n\nStatement of Need\nThe use of machine learning has become ubiquitous in almost every scientific discipline and\ncountless commercial applications (Carleo et al., 2019; Jordan & Mitchell, 2015). There is\none important commonality to virtually all of these applications: machine learning is often\ncomputationally intensive, due to the large number of parameters and large amounts of training\ndata. This was the main motivator for the original development of mlpack in the C++ language,\nwhich allows for efficient close-to-the-metal implementations (Curtin et al., 2013).\nBut speed is not everything: development and deployment of applications that use machine\nlearning can also be significantly hampered if the overall process is too difficult or unwieldy\n(Lavin et al., 2022; Paleyes et al., 2020). Furthermore, deployment environments often have\ncomputational or engineering constraints that make a full-stack Python solution infeasible\n(Fischer et al., 2020). As such, it is important that lightweight and easy-to-deploy machine\nlearning solutions are available. This has motivated our refactoring and redesign of mlpack\n4: we pair efficient implementations with easy and lightweight deployment, making mlpack\nsuitable for a wide range of deployment environments. A more complete set of motivations\ncan be found in the mlpack vision document (mlpack community, 2021).\nmlpack is a general-purpose machine learning library, targeting both academic and commercial\nuse; for instance, data scientists who need efficiency and ease of deployment, or, e.g., by",
+   "margin_text": "DOI: 10.21105/joss.05026\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Øystein Sørensen\nReviewers:\n• @sandeep-ps\n• @zhangjy-ge\n\nSubmitted: 25 November 2022\nPublished: 01 February 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3166,
+   "char_end": 7159,
+   "text": "researchers who need flexibility and extensibility. While there are other machine learning libraries\nintended to be used from C++, many, such as FAISS (Johnson et al., 2019) and FLANN (Muja\n& Lowe, 2009), are limited to a few specific algorithms, instead of a full range of machine\nlearning algorithms, like mlpack provides. dlib-ml (King, 2009), on the other hand, does\nprovide a broad toolkit of machine learning algorithms, but its extensibility is somewhat limited\nas it does not use policy-based design (Alexandrescu, 2001) to provide arbitrary user-defined\nbehavior, and the range of machine learning algorithms provided is smaller than mlpack’s.\n\nFunctionality\nThe library contains a wide variety of machine learning algorithms, some of which are new to\nmlpack 4. The list of algorithms includes linear regression, logistic regression, random forests,\nfurthest-neighbor search (Curtin & Gardner, 2016), accelerated k-means variants (Curtin,\n2017), kernel density estimation (Lee & Gray, 2008), and fast max-kernel search (Curtin &\nRam, 2014). There is also a module for deep neural networks, which has implementations of\nnumerous layer types, activation functions, and reinforcement learning applications. Details of\nthe available functionality are provided in the online mlpack documentation. The efficiency of\nthese implementations has been shown in various works (Curtin et al., 2013; Fang & Chau,\n2016) using mlpack’s benchmarking system (Edel et al., 2014).\nThe algorithms are available via automatically-generated bindings to Python, R, Go, Julia, and\nthe command line. Each of these bindings has a unified interface across the languages; for\nexample, a model trained in Python can be used from Julia or C++ (or any other language\nwith mlpack bindings). The bindings are available in each language’s package manager, as well\nas system-level package managers such as apt and dnf. Furthermore, ready-to-use Docker\ncontainers with the environment fully configured are available on DockerHub, and an interactive\nC++ notebook interface via the xeus-cling project is available on BinderHub.\nOnce a user has developed a machine learning workflow in the language of their choice,\ndeployment is straightforward. The mlpack library is now header-only, and directly depends\nonly on three libraries: Armadillo (Sanderson & Curtin, 2016), ensmallen (Curtin et al., 2021),\nand cereal. When using C++, the only linking requirement is to an efficient implementation\nof BLAS and LAPACK (required via Armadillo). This significantly eases deployment; a\nstandalone C++ application with only a BLAS/LAPACK dependency is easily deployable to\nmany environments, including standard Linux-based Docker containers, Windows environments,\nand resource-constrained embedded environments. To this end, mlpack’s build system now\nalso contains a number of tools for cross-compilation support, including the ability to easily\nstatically link compiled programs (important for some deployment environments).\n\nMajor Changes\nBelow we detail a few of the major changes present in mlpack 4. For a complete and exhaustive\nlist (including numerous bug fixes and new techniques), the HISTORY.md file (distributed with\nmlpack) can be consulted.\nRemoved dependencies. In accordance with the vision document (mlpack community, 2021),\nthe majority of the refactoring and redesign work focused on reducing dependencies and\ncompilation overhead. This has motivated the replacement of the Boost C++ libraries, upon\nwhich mlpack previously depended, with lightweight alternatives including cereal for serialization.\nThe entire neural network module was refactored to avoid the use of Boost (amounting to\nan almost complete rewrite). This effort was rewarded handsomely: with mlpack 3, a simple\nprogram would often require several gigabytes of memory just for compilation. After refactoring\nand removing dependencies, compilation generally requires just a few hundred megabytes of\nmemory, and is often an order of magnitude faster.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7161,
+   "char_end": 10581,
+   "text": "Interactive notebook environments. mlpack can be used in a Jupyter notebook environment\n(Kluyver et al., 2016) via the xeus-cling project. This is demonstrated interactively on the\nmlpack homepage. Examples of C++ notebooks can be found in the mlpack examples\nrepository, and these can easily be run on BinderHub.\nNew bindings and enhanced availability. Support for the Julia (Bezanson et al., 2017), Go (Pike,\n2012), and R languages (R Core Team, 2022; Singh Parihar et al., 2022) has been added via\nmlpack’s automatic binding system. These bindings can be used by installing mlpack from the\nlanguage’s package manager (Pkg.jl, go get, install.packages('mlpack')). Furthermore,\nsince mlpack’s reduced dependency footprint has significantly simplified the deployment process,\nmlpack’s Python dependencies are now available for numerous architectures both on PyPI and\nin conda-forge.\n\nCross-compilation support and build system improvements. mlpack’s build configuration now\nsupports easy cross-compilation, for instance via toolchains such as buildroot. By specifying a\nfew flags, a user may produce a working mlpack setup for a variety of embedded systems. This\nrequired the implementation of a dependency auto-downloader, which is capable of downloading\nOpenBLAS and compiling (if necessary) for the target architecture. The auto-downloader can\nalso be enabled and used for any situation, thus easing installation and deployment.\n\nAcknowledgements\nDevelopment of mlpack is community-led. It is the product of hard work by over 220 individuals\n(at the time of writing). We are also indebted to people that have provided bug reports over\nthe years. The development has been supported by Google, via a decade-long participation the\nGoogle Summer of Code program, and also by NumFOCUS, which fiscally sponsors mlpack.\n\nReferences\n\nAlexandrescu, A. (2001). Modern C++ Design: Generic programming and design patterns\napplied. Addison-Wesley.\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A fresh approach to\nnumerical computing. SIAM Review, 59(1), 65-98. https://doi.org/10.1137/141000671\nCarleo, G., Cirac, I., Cranmer, K., Daudet, L., Schuld, M., Tishby, N., Vogt-Maranto, L., &\nZdeborová, L. (2019). Machine learning and the physical sciences. Reviews of Modern\nPhysics, 91(4), 045002. https://doi.org/10.1103/RevModPhys.91.045002\nCurtin, R. R. (2017). A dual-tree algorithm for fast k-means clustering with large k. SIAM\nInternational Conference on Data Mining (SDM ’17), 300-308. https://doi.org/10.1137/1.\n9781611974973.34\nCurtin, R. R., Cline, J. R., Slagle, N. P., March, W. B., Ram, P., Mehta, N. A., & Gray, A.\nG. (2013). MLPACK: A scalable C++ machine learning library. The Journal of Machine\nLearning Research, 14(1), 801-805.\nCurtin, R. R., Edel, M., Lozhnikov, M., Mentekidis, Y., Ghaisas, S., & Zhang, S. (2018).\nMlpack 3: A fast, flexible machine learning library. Journal of Open Source Software, 3(26),\n726. https://doi.org/10.21105/joss.00726\nCurtin, R. R., Edel, M., Prabhu, R. G., Basak, S., Lou, Z., & Sanderson, C. (2021). The\nensmallen library for flexible numerical optimization. Journal of Machine Learning Research,\n22, 1-6.\nCurtin, R. R., & Gardner, A. B. (2016). Fast approximate furthest neighbors with datadependent candidate selection. International Conference on Similarity Search and Applications (SISAP 2016), 221-235. https://doi.org/10.1007/978-3-319-46759-7_17",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10583,
+   "char_end": 13906,
+   "text": "Curtin, R. R., & Ram, P. (2014). Dual-tree fast exact max-kernel search. Statistical Analysis\nand Data Mining: The ASA Data Science Journal, 7(4), 229-253. https://doi.org/10.\n1002/sam.11218\nEdel, M., Soni, A., & Curtin, R. R. (2014). An automatic benchmarking system. NIPS\nWorkshop on Software Engineering for Machine Learning.\nFang, D., & Chau, D. H. (2016). M3: Scaling up machine learning via memory mapping.\nInternational Conference on Management of Data, 2249-2250.\nFischer, L., Ehrlinger, L., Geist, V., Ramler, R., Sobiezky, F., Zellinger, W., Brunner, D.,\nKumar, M., & Moser, B. (2020). AI System Engineering-Key Challenges and Lessons\nLearned. Machine Learning and Knowledge Extraction, 3(1), 56-83. https://doi.org/10.\n3390/make3010004\nJohnson, J., Douze, M., & Jégou, H. (2019). Billion-scale similarity search with GPUs. IEEE\nTransactions on Big Data, 7(3), 535-547. https://doi.org/10.1109/tbdata.2019.2921572\nJordan, M. I., & Mitchell, T. M. (2015). Machine learning: Trends, perspectives, and prospects.\nScience, 349(6245), 255-260. https://doi.org/10.1126/science.aaa8415\nKing, D. E. (2009). Dlib-ml: A machine learning toolkit. Journal of Machine Learning\nResearch, 10, 1755-1758.\nKluyver, T., Ragan-Kelley, B., Pérez, F., Granger, B. E., Bussonnier, M., Frederic, J., Kelley, K.,\nHamrick, J. B., Grout, J., Corlay, S., & others. (2016). Jupyter Notebooks-a publishing\nformat for reproducible computational workflows. Proceedings of the 20th International Conference on Electronic Publishing, 87-90. https://doi.org/10.3233/978-1-61499-649-1-87\nLavin, A., Gilligan-Lee, C. M., Visnjic, A., Ganju, S., Newman, D., Ganguly, S., Lange, D.,\nBaydin, A. G., Sharma, A., Gibson, A., & others. (2022). Technology readiness levels\nfor machine learning systems. Nature Communications, 13(1), 1-19. https://doi.org/10.\n21203/rs.3.rs-133138/v1\nLee, D., & Gray, A. G. (2008). Fast high-dimensional kernel summations using the Monte Carlo\nMultipole Method. Advances in Neural Information Processing Systems, 21, 929-936.\nmlpack community. (2021). mlpack: A vision for an efficient prototype-to-deployment machine\nlearning library. https://www.mlpack.org/papers/vision.pdf.\nMuja, M., & Lowe, D. G. (2009). Fast approximate nearest neighbors with automatic algorithm\nconfiguration. Proceedings of the 2009 International Conference on Computer Vision Theory\nand Applications (VISAPP ’09), 331-340. https://doi.org/10.5220/0001787803310340\nPaleyes, A., Urma, R.-G., & Lawrence, N. D. (2020). Challenges in deploying machine learning:\nA survey of case studies. ACM Computing Surveys (CSUR). https://doi.org/10.1145/\n3533378\nPike, R. (2012). Go at Google: Language design in the service of software engineering.\nProceedings of the 3rd Annual Conference on Systems, Programming, and Applications:\nSoftware for Humanity, 5-6.\nR Core Team. (2022). R: A language and environment for statistical computing. R Foundation\nfor Statistical Computing. https://www.R-project.org/\nSanderson, C., & Curtin, R. R. (2016). Armadillo: A template-based C++ library for linear\nalgebra. Journal of Open Source Software, 1(2), 26. https://doi.org/10.21105/joss.00026\nSingh Parihar, Y., Curtin, R. R., Eddelbuettel, D., Balamuta, J., & others. (2022). mlpack:\n“Rcpp” integration for the “mlpack” library. https://CRAN.R-project.org/package=mlpack",
+   "margin_text": ""
+  }
+ ]
+}

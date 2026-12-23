@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P230",
+ "doi": "10.21105/joss.07942",
+ "title": "EWDM: A wavelet-based method for estimating directional spectra of ocean waves",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.07942.pdf",
+ "pdf_sha256": "dd418fecde2a413b1d7f55089f5e881d908a2dc8e625c80540ef94624d10a75a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 265,
+   "doc_offset": 265,
+   "heading_end": 272,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 2895
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2895,
+   "doc_offset": 2895,
+   "heading_end": 2912,
+   "bbox": [
+    166.9,
+    659.5,
+    279.9,
+    673.4
+   ],
+   "section_end": 5919
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2454,
+   "doc_offset": 5919,
+   "heading_end": 5937,
+   "bbox": [
+    166.9,
+    467.1,
+    271.1,
+    481.0
+   ],
+   "section_end": 8510
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 727,
+   "doc_offset": 8510,
+   "heading_end": 8526,
+   "bbox": [
+    166.9,
+    216.1,
+    281.3,
+    229.9
+   ],
+   "section_end": 9052
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1269,
+   "doc_offset": 9052,
+   "heading_end": 9062,
+   "bbox": [
+    166.9,
+    332.5,
+    231.8,
+    346.4
+   ],
+   "section_end": 12355
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3463,
+   "text": "EWDM: A wavelet-based method for estimating\ndirectional spectra of ocean waves\nDaniel Peláez-Zapata 1 and Frédéric Dias 1,2\n\n1 Centre Borelli, École Normale Supérieure Paris-Saclay, France\n2 School of Mathematics and\nStatistics, University College Dublin, Ireland\n\nSummary\nThe accurate estimation of directional wave spectra is crucial for understanding ocean wave\ndynamics, air-sea interactions, and coastal processes (Barstow et al., 2005). The directional\nwave spectrum is often computed by resolving the distribution of wave energy as a function of\nfrequency and direction using mathematical methods applied to time series from measuring\ninstruments (e.g., buoys). These time series typically consist of either triplets of variables\nat a single point (e.g., velocity or acceleration components) or arrays of measurements\ndistributed across multiple spatial locations (e.g., wave staffs). Traditional methods, based\non the conventional Fourier cross-spectral analysis, such as the Truncated Fourier Series\n(TFS), Maximum Likelihood (MLM), or Maximum Entropy (MEM) methods, often suffer from\nlimitations in spectral resolution, inaccurate estimations, and spurious spectral peaks. This\ndisadvantage is generally attributed to certain simplifications on the shape of the directional\ndistribution and assumptions such as stationarity, which may not always capture the complexity\nof ocean waves (Benoit et al., 1997). Wavelet-based methods provide a more flexible approach,\nthanks to their time-frequency decomposition capabilities (Donelan et al., 1996, 2015; Krogstad\net al., 2006; Peláez-Zapata et al., 2024). This paper presents the EWDM (Extended Wavelet\nDirectional Method), a Python toolkit developed to estimate the directional spectrum of ocean\nwaves using a wavelet-based technique. EWDM aims to address the limitations of conventional\nmethods by providing a robust estimation of the directional wave spectrum from both singlepoint triplets (Krogstad et al., 2006; Peláez-Zapata et al., 2024) and spatially-distributed\narrays (Donelan et al., 1996, 2015). Consequently, EWDM can be used on diverse sources of\ndata, including GPS buoys, pitch-roll buoys, arrays of wave staffs, acoustic Doppler current\nprofilers (ADCP) and sampled points from stereo-videos of the sea surface. Key features of\nthe EWDM include the implementation of wavelet-based algorithms for extracting directional\ninformation from wave time series, improved estimation of wave directional distribution using\nKernel Density Estimation (KDE), tools for processing and visualizing directional wave data,\nand compatibility with popular data sources, including Spotter buoys and CDIP (Coastal Data\nInformation Program) database. The package is powered by xarray’s (Hoyer & Hamman, 2017)\nlabelled multi-dimensional arrays, which enhances its efficiency, scalability and compatibility\nwith scientific tools and workflows.\n\nStatement of need\nAccurate knowledge of how wave energy is distributed across frequencies and directions is\nessential for understanding key processes in physical oceanography. These include air-sea\ninteractions, long-term wave climate, and upper ocean dynamics. This information is also\ncrucial for practical applications in coastal and ocean engineering, such as wave forecasting, safe\nnavigation, coastal erosion assessment, and the design and operation of maritime structures,\nwave energy converters, and offshore wind turbines. The directional wave spectrum offers",
+   "margin_text": "DOI: 10.21105/joss.07942\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Rachel Wegener\nReviewers:\n• @rcaneill\n• @miniufo\n\nSubmitted: 07 January 2025\nPublished: 02 May 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3465,
+   "char_end": 7781,
+   "text": "essential insight into this energy distribution (Barstow et al., 2005). Despite its critical\nimportance, the dynamic and complex nature of ocean waves, combined with limitations in\ncurrent measurement technologies and analysis techniques, continues to challenge the accurate\nestimation of directional wave information.\nAvailable wave sensors typically measure at single-point locations (e.g. buoys) or at a few\nspatially distributed points (e.g., wave staffs). This constrains the information available for\ninferring wave directionality. The estimation of the directional wave spectrum from single-point\ndata generally requires three perpendicular wave quantities (e.g., velocity or acceleration\ncomponents), often called triplets. Similarly, when spatial arrays of surface elevation data\nare available, the directional wave spectrum can be inferred. However, the accuracy of this\nestimation might be significantly influenced by the sensor distribution, occasionally resulting\nin unreliable estimations (Young, 1994). The difficulties in obtaining the directional wave\nspectrum have led to the development of various approaches. Nevertheless, these methods\noften rely on truncated Fourier series, which struggle to represent complex or multi-modal\nsea states, or on statistical techniques that impose assumptions that may not hold under real\nocean conditions (Benoit, 1993a, 1993b; Benoit et al., 1997; Benoit & Teisson, 1995; Ochoa\n& Delgado-González, 1990; Peláez-Zapata et al., 2024).\nDonelan et al. (1996) introduced the WDM (Wavelet Directional Method) as an alternative\ntechnique, based on the Continuous Wavelet Transform (CWT), to overcome some of the\nlimitations of conventional methods. However, this method was only applicable to spatial\narrays of wave gauges. Building on this, Krogstad et al. (2006) and Peláez-Zapata et\nal. (2024) extended this wavelet-based approach to single-point measurements, offering a\npromising advancement in directional wave spectrum estimation. This package is therefore an\nimplementation of these algorithms. EWDM has been successfully employed in recent research\nby Peláez-Zapata et al. (2024), delivering robust and accurate results. This application further\ndemonstrates its effectiveness in addressing the challenges posed by real-world complex seastate conditions. It is expected to be a valuable tool for oceanographers, engineers, students,\nand practitioners working in the field of ocean surface waves.\n\nState of the field\nNumerous software tools are available for analysing ocean wave data, each designed for\nspecific applications and needs. Well-established tools, such as WAFO (Wave Analysis for\nFatigue and Oceanography, Brodtkorb et al., 2000), focus on the statistical analysis of random\nwaves, fatigue analysis, wave-induced loads, and reliability assessments in ocean engineering.\nAlternative, recent software packages, such as FOWD (Free Ocean Wave Dataset for Data Mining\nand Machine Learning, Häfner et al., 2021), provide methods for processing wave elevation\ntime series, including the estimation of zero-crossing parameters, such as crest-to-trough height,\nskewness and kurtosis; and spectral parameters, such as significant wave height, peak and mean\nperiods, directional spreading and spectral bandwidths. FOWD focuses on providing an extensive\ndataset of wave parameters optimised for machine learning and data mining applications. While\nthese packages facilitate the estimation of certain directional parameters, they do not have the\nfunctionality to calculate the directional spectrum from wave observations.\nDIWASP (DIrectional WAve SPectrum analysis, Johnson, 2002) is a widely adopted MATLABbased toolbox specifically designed for this task. DIWASP implements a variety of routines for\nestimating the directional wave spectrum, including the Iterative Maximum Likelihood Method\n(IMLM), the Extended Maximum Likelihood Method (EMLM), the Extended Maximum Entropy\nPrinciple (EMEP), and the Bayesian Directional Method (BDM). However, all these methods\nrely on conventional Fourier cross-spectral analysis, and therefore, are subject to the limitations\npreviously discussed.\nModern Python-based tools, such as wavespectra and oceanwaves-python, provide an abstraction layer for typical directional wave spectra manipulation. These packages provide",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7783,
+   "char_end": 11349,
+   "text": "functionalities for common operations, such as reading and writing spectral data from numerical models (e.g., SWAN, WAVEWATCH III) and wave instruments (e.g., Spotter buoys,\nTRIAXYS, Datawell), spectral partitioning, estimation of spectral parameters, standard conversions and advanced plotting. They do not incorporate, however, algorithms for estimating the\ndirectional wave spectrum from raw wave measurements. EWDM complements the ecosystem,\nproviding routines for estimating the directional wave spectrum directly from measurements of\nwave time series. The outputs obtained from EWDM can potentially be integrated with these\ntools to broaden its functionalities, opening up new possibilities to the scientific community.\n\nAcknowledgements\n\nThis work was funded by the European Research Council (ERC) under the EU Horizon 2020\nresearch and innovation program (Grant Agreement 833125- HIGHWAVE) and by the Centre\nNational d’Études Spatiales (CNES) under the project ARANSAT. DPZ would like to thank\nthe maintainers and developers of the open-source scientific Python ecosystem for making data\nprocessing and visualization more efficient. DPZ is grateful to the Navier (ENS Paris-Saclay)\nand Stokes (University College Dublin) teams for the interesting discussions.\n\nReferences\nBarstow, S. F., Bidlot, J.-R., Caires, S., Donelan, M. A., Drennan, W. M., Dupuis, H., Graber,\nH. C., Green, J. J., Gronlie, O., Guérin, C., Gurgel, K.-W., Günther, H., Hauser, D.,\nHayes, K., Hessner, K., Hoja, D., Icard, D., Kahma, K. K., Keller, W. C., … Wyatt, L.\nR. (2005). Measuring and Analysing the Directional Spectrum of Ocean Waves [COST\nOffice]. European cooperation in the field of scientific and technical research.\nBenoit, M. (1993a). Extensive Comparison of Directional Wave Analysis Methods from Gauge\nArray Data. Proc. Intern. Symp. On Ocean Wave Measurement and Analysis, 740-754.\nBenoit, M. (1993b). Practical Comparative Performance Survey of Methods Used for Estimating\nDirectional Wave Spectra from Heave-Pitch-Roll Data. Coastal Engineering 1992, 62-75.\nhttps://doi.org/10.1061/9780872629332.005\nBenoit, M., Frigaard, P., & Shäffer, H. A. (1997). Analyzing Multidirectional Wave Spectra:\nA Tentative Classification of Available Methods. Proceedings of the 27th IAHR Congress.\nBenoit, M., & Teisson, C. (1995). Laboratory Comparison of Directional Wave Measurement\nSystems and Analysis Techniques. Coastal Engineering 1994, 42-56. https://doi.org/10.\n1061/9780784400890.004\nBrodtkorb, P. A., Johannesson, P., Lindgren, G., Rychlik, I., Rydén, J., & Sjö, E. (2000).\nWAFO - a MATLAB toolbox for analysis of random waves and loads. ISOPE International\nOcean and Polar Engineering Conference, ISOPE-I.\nDonelan, M., Babanin, A., Sanina, E., & Chalikov, D. (2015). A Comparison of Methods\nfor Estimating Directional Spectra of Surface Waves. Journal of Geophysical Research:\nOceans, 120(7), 5040-5053. https://doi.org/10.1002/2015JC010808\nDonelan, M., Drennan, W. M., & Magnusson, A. K. (1996). Nonstationary Analysis of the\nDirectional Properties of Propagating Waves. Journal of Physical Oceanography, 26(9),\n1901-1914. https://doi.org/10.1175/1520-0485(1996)026%3C1901:naotdp%3E2.0.co;2\nHäfner, D., Gemmrich, J., & Jochum, M. (2021). FOWD: A free ocean wave dataset for data\nmining and machine learning. Journal of Atmospheric and Oceanic Technology, 38(7),\n1305-1322. https://doi.org/10.1175/jtech-d-20-0185.1\nHoyer, S., & Hamman, J. (2017). Xarray: N-D labeled arrays and datasets in Python. Journal\nof Open Research Software, 5(1). https://doi.org/10.5334/jors.148",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11351,
+   "char_end": 12355,
+   "text": "Johnson, D. (2002). DIWASP, a directional wave spectra toolbox for MATLAB®: User Manual.\nCenter for Water Research, University of Western Australia, 1-23.\nKrogstad, H. E., Magnusson, A. K., & Donelan, M. (2006). Wavelet and Local Directional\nAnalysis of Ocean Waves. The Sixteenth International Offshore and Polar Engineering\nConference, 16.\nOchoa, J., & Delgado-González, O. E. (1990). Pitfalls in the Estimation of Wind Wave\nDirectional Spectra by Variational Principles. Applied Ocean Research, 12(4), 180-187.\nhttps://doi.org/10.1016/S0141-1187(05)80025-2\nPeláez-Zapata, D., Pakrashi, V., & Dias, F. (2024). Ocean Wave Directional Distribution\nfrom GPS Buoy Observations off the West Coast of Ireland: Assessment of a Wavelet-\nBased Method. Journal of Atmospheric and Oceanic Technology, 41(8), 749-765. https:\n//doi.org/10.1175/jtech-d-23-0058.1\nYoung, I. R. (1994). On the Measurement of Directional Wave Spectra. Applied Ocean\nResearch, 16(5), 283-294. https://doi.org/10.1016/0141-1187(94)90017-5",
+   "margin_text": ""
+  }
+ ]
+}

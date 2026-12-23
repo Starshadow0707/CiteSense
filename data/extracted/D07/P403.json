@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P403",
+ "doi": "10.21105/joss.04910",
+ "title": "Corekaburra: pan-genome post-processing using core gene synteny",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.04910.pdf",
+ "pdf_sha256": "c8de2ead04591b35626a0f1ff3d5f8eb220f01b09605002a859a055b0cf6eaaf",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 280,
+   "doc_offset": 280,
+   "heading_end": 287,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 1275
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1275,
+   "doc_offset": 1275,
+   "heading_end": 1292,
+   "bbox": [
+    166.9,
+    444.3,
+    279.9,
+    458.2
+   ],
+   "section_end": 3439
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 123,
+   "doc_offset": 3439,
+   "heading_end": 3455,
+   "bbox": [
+    166.9,
+    144.3,
+    281.3,
+    158.2
+   ],
+   "section_end": 3613
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 297,
+   "doc_offset": 3613,
+   "heading_end": 3623,
+   "bbox": [
+    166.9,
+    212.6,
+    231.8,
+    226.5
+   ],
+   "section_end": 7599
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3314,
+   "text": "Corekaburra: pan-genome post-processing using core\ngene synteny\nMagnus G. Jespersen 1, Andrew Hayes 1, and Mark R. Davies 1\n\n1 Department of Microbiology and Immunology, University of Melbourne at the Peter Doherty Institute\nfor Infection and Immunity, Melbourne, VIC, Australia\n\nSummary\nPan-genome analysis enables an assessment of the total gene content from a set of genome\nsequences. Since the ‘first’ defined pan-genome (Tettelin et al., 2005), many tools have been\ndeveloped which improve the methodological process used to construct pan-genomes (Gautreau\net al., 2020; Inman et al., 2019; Page et al., 2015; Thorpe et al., 2018; Tonkin-Hill et al., 2020).\nHowever, current limitations lay in extracting meaningful interpretations from downstream\nanalyses of pan-genomes. Few tools have been made to address this problem, and often focus\non a specific analysis, such as pan-genome association studies (Brynildsrud et al., 2016; Lees\net al., 2018; Whelan et al., 2020). Here we present Corekaburra, a tool to define gene regions\nbased on core gene synteny within a pan-genome. Defining regions by flanking core genes\nprovide context to genes and allow for easier systematic comparisons of genomic features, such\nas genomic inversions and gene insertions and deletions.\n\nStatement of need\n\nBacterial genomes from the same species can vary considerably in their genetic content (Welch\net al., 2002). In population genomics and other studies of bacterial genomes an important\npiece of information is shared genetic information. Due to this, pan-genomes have become a\nstandard method for investigating variation in genetic content of bacteria (Medini et al., 2020).\nThe analysis of pan-genomes is critical to basic research, industrial strain development, and\npublic health surveillance systems. Despite this, methods to systematically dissect pan-genomes\nare sparse.\nWe propose Corekaburra, a program designed to reduce the complexity of outputs from\npan-genome pipelines, easing the discovery of regions of variation within a pan-genome. The\ninput for Corekaburra is annotated genomes (Gff3 format with appended genome), similar\nto those used by existing pan-genome pipelines, and the output folder from a pan-genome\ntool (currently Roary or Panaroo)(Page et al., 2015; Tonkin-Hill et al., 2020). Corekaburra\nintroduces core gene synteny by scanning and summarizing input Gff files based on the genetic\ndistance of nucleotides and any coding sequences between core genes of the pan-genome. Using\ngene synteny is not a novel concept and is used by many pan-genome tools and comparable\nmethods to facilitate pan-genome accuracy and analysis (Bayliss et al., 2019; Bazin et al.,\n2020; Beier & Thomson, 2022; Page et al., 2015; Tonkin-Hill et al., 2020). The novelty\nof Corekaburra is its focus on core genes and defining regions using these. Core genes are\n‘stable’ in occurrence across genomes of a pan-genome, making them good reference points\nfor comparisons across genomes. Additionally, Corekaburra is not associated with a single\npan-genome pipeline, but takes a general input defined by presence and absence of genes plus\nthe genome annotations in a standard format used by popular pan-genome pipelines. As long\nas the two above input formats can be supplied, Corekaburra is agnostic to the specifics of the",
+   "margin_text": "DOI: 10.21105/joss.04910\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Charlotte Soneson\nReviewers:\n• @iferres\n• @asafpr\n\nSubmitted: 18 October 2022\nPublished: 30 November 2022\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3316,
+   "char_end": 6755,
+   "text": "pan-genome tools used. This allows for easy adaptation of Corekaburra to current, future, or\ncustom pan-genome pipelines.\n\nAcknowledgements\nMGJ is supported by The Melbourne Research Scholarship from The University of Melbourne.\nMRD is supported by a University of Melbourne CR Roper Fellowship.\n\nReferences\n\nBayliss, S. C., Thorpe, H. A., Coyle, N. M., Sheppard, S. K., & Feil, E. J. (2019). PIRATE:\nA fast and scalable pangenomics toolbox for clustering diverged orthologues in bacteria.\nGigascience, 8(10), giz119. https://doi.org/10.1093/gigascience/giz119\nBazin, A., Gautreau, G., Médigue, C., Vallenet, D., & Calteau, A. (2020). panRGP: A\npangenome-based method to predict genomic islands and explore their diversity. Bioinformatics, 36(Supplement_2), i651-i658. https://doi.org/10.1093/bioinformatics/btaa792\nBeier, S., & Thomson, N. R. (2022). Panakeia-a universal tool for bacterial pangenome\nanalysis. BMC Genomics, 23(1), 1-8. https://doi.org/10.1186/s12864-022-08303-3\nBrynildsrud, O., Bohlin, J., Scheffer, L., & Eldholm, V. (2016). Rapid scoring of genes in\nmicrobial pan-genome-wide association studies with scoary. Genome Biology, 17(1), 1-9.\nhttps://doi.org/10.1186/s13059-016-1108-8\nGautreau, G., Bazin, A., Gachet, M., Planel, R., Burlot, L., Dubois, M., Perrin, A., Médigue, C.,\nCalteau, A., Cruveiller, S., Matias, C., Ambroise, C., Rocha, E. P. C., & Vallenet, D. (2020).\nPPanGGOLiN: Depicting microbial diversity via a partitioned pangenome graph. PLoS\nComputational Biology, 16(3), e1007732. https://doi.org/10.1371/journal.pcbi.1007732\nInman, J. M., Sutton, G. G., Beck, E., Brinkac, L. M., Clarke, T. H., & Fouts, D. E. (2019).\nLarge-scale comparative analysis of microbial pan-genomes using PanOCT. Bioinformatics,\n35(6), 1049-1050. https://doi.org/10.1093/bioinformatics/bty744\nLees, J. A., Galardini, M., Bentley, S. D., Weiser, J. N., & Corander, J. (2018). Pyseer:\nA comprehensive tool for microbial pangenome-wide association studies. Bioinformatics,\n34(24), 4310-4312. https://doi.org/10.1093/bioinformatics/bty539\nMedini, D., Donati, C., Rappuoli, R., & Tettelin, H. (2020). The Pangenome: A Data-Driven\nDiscovery in Biology. https://doi.org/10.1007/978-3-030-38281-0_1\nPage, A. J., Cummins, C. A., Hunt, M., Wong, V. K., Reuter, S., Holden, M. T. G., Fookes,\nM., Falush, D., Keane, J. A., & Parkhill, J. (2015). Roary: rapid large-scale prokaryote\npan genome analysis. Bioinformatics, 31(22), 3691-3693. https://doi.org/10.1093/\nbioinformatics/btv421\nTettelin, H., Masignani, V., Cieslewicz, M. J., Donati, C., Medini, D., Ward, N. L., Angiuoli,\nS. V., Crabtree, J., Jones, A. L., Durkin, A. S., DeBoy, R. T., Davidsen, T. M., Mora, M.,\nScarselli, M., Margarit y Ros, I., Peterson, J. D., Hauser, C. R., Sundaram, J. P., Nelson, W.\nC., … Fraser, C. M. (2005). Genome analysis of multiple pathogenic isolates of Streptococcus\nagalactiae: Implications for the microbial pan-genome. Proceedings of the National\nAcademy of Sciences, 102(39), 13950-13955. https://doi.org/10.1073/pnas.0506758102\nThorpe, H. A., Bayliss, S. C., Sheppard, S. K., & Feil, E. J. (2018). Piggy: A rapid, large-scale\npan-genome analysis tool for intergenic regions in bacteria. Gigascience, 7(4), giy015.\nhttps://doi.org/10.1093/gigascience/giy015\nTonkin-Hill, G., MacAlasdair, N., Ruis, C., Weimann, A., Horesh, G., Lees, J. A., Gladstone, R.\nA., Lo, S., Beaudoin, C., Floto, R. A., Frost, S. D. W., Corander, J., Bentley, S. D., &",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6757,
+   "char_end": 7599,
+   "text": "Parkhill, J. (2020). Producing polished prokaryotic pangenomes with the Panaroo pipeline.\nGenome Biology, 21. https://doi.org/10.1186/s13059-020-02090-4\nWelch, R. A., Burland, V., Plunkett, G., Redford, P., Roesch, P., Rasko, D., Buckles, E.\nL., Liou, S.-R., Boutin, A., Hackett, J., Stroud, D., Mayhew, G. F., Rose, D. J., Zhou,\nS., Schwartz, D. C., Perna, N. T., Mobley, H. L. T., Donnenberg, M. S., & Blattner,\nF. R. (2002). Extensive mosaic structure revealed by the complete genome sequence of\nuropathogenic Escherichia coli. Proceedings of the National Academy of Sciences, 99(26),\n17020-17024. https://doi.org/10.1073/pnas.252529799\nWhelan, F. J., Rusilowicz, M., & McInerney, J. O. (2020). Coinfinder: Detecting significant\nassociations and dissociations in pangenomes. Microbial Genomics, 6(3). https://doi.org/\n10.1099/mgen.0.000338",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P028",
+ "doi": "10.21105/joss.03497",
+ "title": "Lerche: Generating data file processors in Julia from EBNF grammars",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.03497.pdf",
+ "pdf_sha256": "bb5f71c2a8445d5a091bc614244851eb172b3041407117b37f01d7b674edeb55",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 207,
+   "doc_offset": 207,
+   "heading_end": 214,
+   "bbox": [
+    166.9,
+    269.8,
+    228.2,
+    284.1
+   ],
+   "section_end": 1219
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1219,
+   "doc_offset": 1219,
+   "heading_end": 1236,
+   "bbox": [
+    166.9,
+    469.4,
+    293.0,
+    483.8
+   ],
+   "section_end": 3723
+  },
+  {
+   "heading": "Performance",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 782,
+   "doc_offset": 3723,
+   "heading_end": 3734,
+   "bbox": [
+    166.9,
+    248.7,
+    249.2,
+    263.0
+   ],
+   "section_end": 4680
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1739,
+   "doc_offset": 4680,
+   "heading_end": 4688,
+   "bbox": [
+    166.9,
+    435.1,
+    222.6,
+    449.5
+   ],
+   "section_end": 5829
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2888,
+   "doc_offset": 5829,
+   "heading_end": 5839,
+   "bbox": [
+    166.9,
+    650.8,
+    237.6,
+    665.2
+   ],
+   "section_end": 7548
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2939,
+   "text": "Lerche: Generating data file processors in Julia from\nEBNF grammars\n\nJames R. Hester∗1 and Erez Shinan2\n\n1 Australian Nuclear Science and Technology Organisation, Sydney, Australia 2 Independent\nresearcher\n\nSummary\n\nIn a scientific context, structured text is commonly encountered in data files and domainspecific languages (DSLs) for handling data. Extended Backhaus-Naur Format (EBNF) (ISO\nCentral Secretary, 1996) is a well-established standard for describing the syntax of such structured text. A useful subset of such grammars is known as LALR(1), meaning that the\ngrammars describe text that can be unambiguously parsed based only on the tokens already\nseen and the next token of input (DeRemer, 1969). LALR(1) stands out for being able to\nparse most programming languages, while guaranteeing O(n) run-time complexity and very\nlight memory use. The Lerche Julia package automatically generates a parser that processes\nany data file or domain-specific language that can be described using a LALR(1) EBNF. The\nparse tree can be immediately transformed into application-specific data structures using usersupplied rules. This parser generator fills a gap in standards-based scientific work for the Julia\necosystem.\n\nStatement of Need\n\nStandards for scientific data formats are essential for correct interpretation of data produced\nand consumed by parties that are not in direct contact. Standardisation is also becoming\nincreasingly important as requirements for accessible and reusable data increase among funding bodies and publishers. The use of formal description languages, such as EBNF, removes\nambiguity that may arise when using natural language descriptions for these standards. Furthermore, a parser that is machine-generated from an EBNF description is guaranteed to\ngenerate a correct parse tree from conformant data, unlike hand-written parsers. In addition,\ndevelopment of a formal scientific standard written using EBNF is aided by the availability of\nEBNF parsers that identify ambiguities and errors.\nScientific data readers typically form a small component of larger projects, which will dictate\nthe programming environment and policies. This environment restricts the choice of EBNF\nparser generators; an EBNF parser generator that executes in the usual project environment is\npreferable to one that introduces new build-time dependencies and environments. Lerche was\ntranslated into Julia from the Python Lark project (Shinan, 2021) in order to remove the need\nfor any extra language dependencies or build steps when developing standards-conformant\ndata format readers for Julia projects. The generated parsers run within the Julia language\nenvironment, and are straightforward to integrate into larger Julia projects.\nOther native parser tools available for Julia projects include ParserCombinator (Cooke,\n2021), Pegparser (Schneider, 2020), and the built-in Julia macro system. None of these\n\n∗Corresponding author",
+   "margin_text": "DOI: 10.21105/joss.03497\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Sebastian Benthall\nReviewers:\n• @ziotom78\n• @eschnett\n\nSubmitted: 03 May 2021\nPublished: 24 August 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2941,
+   "char_end": 6291,
+   "text": "take EBNF as input. Reliance on EBNF parser generators external to the Julia environment,\nfor example, by calling Lark or pre-generating parsers, complicates distribution and creates a\nbarrier to user contribution to packages.\ndREL (Spadaccini et al., 2012) is a relational data processing language for specifying crystallographic algorithms. The dREL LALR(1) EBNF (Hester, 2021a) was developed using Lerche\nto verify its correctness and conformance to LALR(1) requirements. The DrelTools (Hester,\n2021c) package is built around the parser automatically generated by Lerche from this EBNF.\nLerche is also used by CrystalInfoFramework (Hester, 2021b) to generate the parser for\ndata files written in the Crystallographic Information Framework (CIF) format (Bernstein et\nal., 2016).\n\nPerformance\n\nOne of Julia’s attractions is the potential for performance close to that of a compiled language,\nwhile retaining features normally found in high-level interpreted languages. Fully realising this\npotential usually requires some investment in code design and profiling, which has so far been\nminimal for Lerche.jl. Nevertheless, parsing a 500K mmCIF text file from the worldwide\nProtein Data Bank (Berman et al., 2003) with Lerche.jl is around 3 times faster than\nusing Lark with CPython, if initial compilation time is ignored. This improvement essentially\ndisappears if the PyPy just-in-time Python interpreter is used instead of CPython. Therefore,\nalthough further improvements to Lerche.jl runtime performance are likely possible and\nmay be realised in future versions, at this point switching to Julia and Lerche.jl to improve\nperformance should be weighed carefully against the option of simply switching to a faster\nPython interpreter.\n\nFeatures\n\nLerche optionally augments the range of applicable EBNF grammars by using contextual\nlexing. In this mode, only those tokens that are possible in the current parsing state are\nmatched by the lexer, which can be useful for grammars in which certain character sequences\nmatch more than one type of token; for example, a keyword may also be a possible value for\na plain sequence of characters in certain contexts, in which case a non-contextual lexer might\nwrongly fail to recognise the keyword.\nThe Lark grammars recognised by Lerche extend the EBNF standard in several ways. To\naid in composability, they support templating, and importing rules and terminals from other\ngrammars. To aid in refactoring, they support expressing rule semantics, which are translatable\nto common tree operations. For example, rules starting with _ are considered to be auxiliary,\nand don’t produce their own node. Terminals starting with _ aren’t included in the tree, which\nis often desired for punctation such as commas and parentheses. In order to resolve possible\nambiguities or conflicts, there is support for specifying priority in terminals and rules.\n\nReferences\n\nBerman, H. M., Henrick, K., & Nakamura, H. (2003). Announcing the worldwide protein\ndata bank. Nature Structural Biology, 10(12).\nBernstein, H. J., Bollinger, J. C., Brown, I. D., Gražulis, S., Hester, J. R., McMahon, B.,\nSpadaccini, N., Westbrook, J. D., & Westrip, S. P. (2016). Specification of the Crystallographic Information File format, version 2.0. Journal of Applied Crystallography, 49(1),\n277-284. https://doi.org/10.1107/S1600576715021871",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6293,
+   "char_end": 7548,
+   "text": "Cooke, A. (2021). ParserCombinator.jl. In Github repository. Github. https://github.com/\nandrewcooke/ParserCombinator.jl\nDeRemer, F. L. (1969). Practical translators for LR(k) languages [PhD thesis]. MIT.\nHester, J. R. (2021a). A draft annotated grammar for dREL. In Github repository. Github.\nhttps://github.com/COMCIFS/dREL/blob/master/annotated-grammar.rst\nHester, J. R. (2021b). CrystalInfoFramework.jl. In Github repository. Github. https://github.\ncom/jamesrhester/CrystalInfoFramework.jl\nHester, J. R. (2021c). DrelTools.jl. In Github repository. Github. https://github.com/\njamesrhester/DrelTools.jl\nISO Central Secretary. (1996). Information technology - Syntactic metalanguage - Extended BNF (Standard ISO/IEC 14977:1996). International Organization for Standardization. https://www.iso.org/standard/26153.html\nSchneider, A. (2020). PEGParser.jl. In Github repository. Github. https://github.com/\nabeschneider/PEGParser.jl\nShinan, E. (2021). Lark. In Github repository. Github. https://github.com/lark-parser/Lark\nSpadaccini, N., Castleden, I. R., Boulay, D. du, & Hall, S. R. (2012). dREL: A relational expression language for dictionary methods. Journal of Chemical Information and Modeling,\n52(8), 1917-1925. https://doi.org/10.1021/ci300076w",
+   "margin_text": ""
+  }
+ ]
+}

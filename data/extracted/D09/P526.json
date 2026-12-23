@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P526",
+ "doi": "10.21105/joss.05476",
+ "title": "GMP-Featurizer: A parallelized Python package for efficiently computing the Gaussian Multipole features of atomic systems",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.05476.pdf",
+ "pdf_sha256": "6d5df474a8d4da5e3fc093648fdbe715cd73486a51a1ea0a0e06970e5b9c5843",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 229,
+   "doc_offset": 229,
+   "heading_end": 236,
+   "bbox": [
+    166.9,
+    279.5,
+    223.2,
+    293.4
+   ],
+   "section_end": 1528
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1528,
+   "doc_offset": 1528,
+   "heading_end": 1545,
+   "bbox": [
+    166.9,
+    491.1,
+    279.9,
+    505.1
+   ],
+   "section_end": 3784
+  },
+  {
+   "heading": "Overview",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 399,
+   "doc_offset": 3784,
+   "heading_end": 3792,
+   "bbox": [
+    166.9,
+    180.2,
+    222.2,
+    194.1
+   ],
+   "section_end": 7586
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 7586,
+   "heading_end": 7602,
+   "bbox": [
+    166.9,
+    102.0,
+    281.3,
+    115.9
+   ],
+   "section_end": 7798
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 212,
+   "doc_offset": 7798,
+   "heading_end": 7808,
+   "bbox": [
+    166.9,
+    182.1,
+    231.8,
+    196.0
+   ],
+   "section_end": 10917
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3383,
+   "text": "GMP-Featurizer: A parallelized Python package for\nefficiently computing the Gaussian Multipole features\nof atomic systems\nXiangyun Lei 1 and Joseph Montoya 1\n\n1 Toyota Research Institute, Los Altos, CA, United States of America\n\nSummary\nGMP-Featurizer is a lightweight, accurate, efficient, and scalable software package for calculating the Gaussian Multipole (GMP) features (Lei & Medford, 2022) for a variety of atomic\nsystems with elements across the periodic table. Starting from the GMP feature computation\nmodule from AmpTorch (AMPTorch, 2020), the capability of GMP-Featurizer has since been\ngreatly improved, including its accuracy and efficiency (please refer to the Overview section for\ndetails), as well as the ability to parallelize on different cores, even machines. Moreover, this\nPython package only has very few dependencies that are all standard Python libraries, plus\nCFFI for C++ code interfacing and Ray (Moritz et al., 2018) for parallelization, making it\nlightweight and robust. A set of unit tests are designed to ensure the reliability of its outputs.\nA set of extensive examples and tutorials, as well as two sets of pseudopotential files (needed\nfor specifying the GMP feature set), are also included in this package for its users. Overall, this\npackage is designed to serve as a standard implementation for chemical and material scientists\nwho are interested in developing models based on GMP features. The source code for this\npackage is freely available to the public under the Apache 2.0 license.\n\nStatement of need\nRepresenting the local and global environments in atomic systems in a descriptive and efficient\nway has been an important research topic in the chemistry, chemical engineering, and material\nscience communities. Having good representations, or features, of chemical environments\nhas proven to be vital for building reliable machine learning (ML) models. These models can\naccurately predict properties of atomic systems, and in limited cases have even been used for\ndiscovering or designing new chemicals and materials (Collins et al., 2017; Zuo et al., 2021).\nSo far, scientists and researchers have designed featurization schemes like the atom-centered\nsymmetry function (ACSF) (Behler & Parrinello, 2007), the smooth overlap of atomic positions\n(SOAP) (Bartók et al., 2017), and the Gaussian Momentum (Zaverkin & Kästner, 2020)\nschemes. More recently, graph representation and ML models based on them (e.g. MEGNet\n(Chen et al., 2019), CGCNN (Xie & Grossman, 2018)) have been successful. Gaussian\nMultipole, or GMP (Lei & Medford, 2022), is a recently developed scheme of featurizing local\nchemical environments, i.e. the chemical characteristics of spaces near individual atoms in\nmolecules and crystal structures. GMP approximates underlying local electronic environments\n(e.g. approximated distribution of local electron cloud) using multipole expansion, the theory of\nwhich is introduced in a prior publication (Lei & Medford, 2022). The featurization scheme is\nflexible, depending only on prior assumptions of atomic identity and position, and is therefore\napplicable to various atomic systems (molecules, nanoparticles, periodic crystals, etc.) in which\natomic arrangements are known. Feature computation is fast, and the representation accuracy\nis systematically improvable. Moreover, thanks to the deep connection between the GMP",
+   "margin_text": "DOI: 10.21105/joss.05476\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Rachel Kurchin\nReviewers:\n• @isdanni\n• @bdice\n• @yw-fang\n\nSubmitted: 04 April 2023\nPublished: 10 August 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3385,
+   "char_end": 7584,
+   "text": "features and physics, we have previously shown that ML models based on these features are\ntransferable (Lei & Medford, 2022). With these characteristics, GMP featurization could be\nuseful to a broad audience for future research in chemistry and materials science. Therefore,\nhaving lightweight, reliable, and open software that can calculate these features in a fast and\naccurate way is desirable.\n\nOverview\nThe GMP-Featurizer package is mainly written in C++ and Python. C++ is used for the\nunderlying computation module for speed, and Python is used for an intuitive and readable API\nfor scientists and researchers in the community to use. Two of the most widely used Python\nlibraries in chemistry and materials science are ASE (Larsen et al., 2017) and pymatgen (Ong\net al., 2013). The GMP-featurizer library provides APIs that can read atomic systems as input\nfrom these libraries, though they are not required as dependencies. This allows the users to\nleverage the I/O functionalities of these two packages to get data into the format required by\nGMP-Featurizer. On top of that, Ray is used to parallelize the feature computation, and the\nparallelization efficiency is close to 100%. Overall, this package is designed to be lightweight,\neasy to use, fast, and accurate.\nThe main inputs of the workflow are a Python dictionary that contains the necessary hyperparameters for defining the desired GMP feature set, and a list of atomic systems that needs to\nbe featurized. The native way of defining atomic systems is simply a Python dictionary that\ncontains information like lattice vectors, atom positions, atom types, etc. As mentioned,\nthe package also supports both ASE Atoms and pymatgen Structure objects with pre-defined\nconverters. This capability is extensible to other formats with custom-made converters. It\nalso supports the featurization of disordered atomic structures, which is unsupported by many\npopular featurization methods. Please refer to the examples for more details. The output is\nsimply a list of dictionaries containing the resulting features, and their derivatives if requested,\nfor the atomic structures.\nBy default, the package computes GMP features at each atom position, but it can also be used\nto compute the features at any set of reference points inside the atomic system by providing a\nlist of the positions of interest for each atomic structure. Users can also specify the number of\ncores for parallel computing. Noticeably, the GMP-featurizer package, unlike common local\nchemical environment featurization schemes (including the original implementation of GMP\nin AmpTorch), eliminates the need to define a hard distance cutoff for determining the local\nenvironment to be featurized. Instead, users simply need to state the desired accuracy of\nthe features. GMP-featurizer then automatically identifies neighboring atoms that will make\nmeaningful contributions to each GMP feature relative to the set accuracy level, and computes\nthe features. This change is significant, because GMP featurizes the underlying electron density\nof chemical systems, which can vary greatly between elements and hence influence the GMP\nfeatures differently. For instance, a distant mercury atom may have a larger impact on GMP\nfeatures than a closer hydrogen atom. Additionally, different GMP features respond differently\nto changes in atomic positions, making a universal cutoff inefficient and potentially leading\nto a lot of unnecessary computations (when the cutoff is set too high) or inaccurate features\n(when set too low). GMP-featurizer’s new adaptive scheme circumvents these issues. It not\nonly enhances efficiency and precision but also simplifies the user experience.\nMoreover, computed results can be cached locally for convenient reprocessing of datasets,\ne.g. after augmentation or modification. Two sets of standard pseudopotential files are also\nprovided, which are necessary to specify GMP feature sets, but may be difficult to collect from\neither commercial or open-source density functional theory systems. Lastly, a series of tutorials\nare provided in the repository to help users with getting starting and understanding the various\nfeatures of the codebase.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7586,
+   "char_end": 10917,
+   "text": "Acknowledgements\nThis work was supported by the Energy and Materials Division of the Toyota Research Institute.\nThe authors acknowledge Jens Hummelshøj for helpful discussions regarding unit-testing\nframeworks.\n\nReferences\n\nAMPTorch. (2020). https://github.com/ulissigroup/amptorch.\nBartók, A. P., De, S., Poelking, C., Bernstein, N., Kermode, J. R., Csányi, G., & Ceriotti,\nM. (2017). Machine learning unifies the modeling of materials and molecules. Science\nAdvances, 3(12), e1701816-e1701816. https://doi.org/10.1126/sciadv.1701816\nBehler, J., & Parrinello, M. (2007). Generalized neural-network representation of highdimensional potential-energy surfaces. Phys. Rev. Lett., 98, 146401. https://doi.org/10.\n1103/PhysRevLett.98.146401\nChen, C., Ye, W., Zuo, Y., Zheng, C., & Ong, S. P. (2019). Graph networks as a universal\nmachine learning framework for molecules and crystals. Chemistry of Materials, 31(9),\n3564-3572. https://doi.org/10.1021/acs.chemmater.9b01294\nCollins, C., Dyer, M. S., Pitcher, M. J., Whitehead, G. F. S., Zanella, M., Mandal, P.,\nClaridge, J. B., Darling, G. R., & Rosseinsky, M. J. (2017). Accelerated discovery of two\ncrystal structure types in a complex inorganic phase field. Nature, 546(7657), 280-284.\nhttps://doi.org/10.1038/nature22374\nLarsen, A. H., Mortensen, J. J., Blomqvist, J., Castelli, I. E., Christensen, R., Dułak, M.,\nFriis, J., Groves, M. N., Hammer, B., Hargus, C., Hermes, E. D., Jennings, P. C.,\nJensen, P. B., Kermode, J., Kitchin, J. R., Kolsbjerg, E. L., Kubal, J., Kaasbjerg, K.,\nLysgaard, S., … Jacobsen, K. W. (2017). The atomic simulation environment-a python\nlibrary for working with atoms. Journal of Physics: Condensed Matter, 29(27), 273002.\nhttps://doi.org/10.1088/1361-648X/aa680e\nLei, X., & Medford, A. J. (2022). A universal framework for featurization of atomistic systems.\nThe Journal of Physical Chemistry Letters, 13(34), 7911-7919. https://doi.org/10.1021/\nacs.jpclett.2c02100\nMoritz, P., Nishihara, R., Wang, S., Tumanov, A., Liaw, R., Liang, E., Elibol, M., Yang, Z.,\nPaul, W., Jordan, M. I., & Stoica, I. (2018). Ray: A distributed framework for emerging AI\napplications. Proceedings of the 13th USENIX Conference on Operating Systems Design\nand Implementation, 561-577. ISBN: 9781931971478\nOng, S. P., Richards, W. D., Jain, A., Hautier, G., Kocher, M., Cholia, S., Gunter, D., Chevrier,\nV. L., Persson, K. A., & Ceder, G. (2013). Python materials genomics (pymatgen): A\nrobust, open-source python library for materials analysis. Computational Materials Science,\n68, 314-319. https://doi.org/10.1016/j.commatsci.2012.10.028\nXie, T., & Grossman, J. C. (2018). Crystal graph convolutional neural networks for an accurate\nand interpretable prediction of material properties. Physical Review Letters, 120(14),\n145301-145301. https://doi.org/10.1103/PhysRevLett.120.145301\nZaverkin, V., & Kästner, J. (2020). Gaussian moments as physically inspired molecular\ndescriptors for accurate and scalable machine learning potentials. Journal of Chemical\nTheory and Computation, 16(8), 5410-5421. https://doi.org/10.1021/acs.jctc.0c00347\nZuo, Y., Qin, M., Chen, C., Ye, W., Li, X., Luo, J., & Ong, S. P. (2021). Accelerating\nmaterials discovery with Bayesian optimization and graph deep learning. Materials Today,\n51, 126-135. https://doi.org/10.1016/j.mattod.2021.08.012",
+   "margin_text": ""
+  }
+ ]
+}

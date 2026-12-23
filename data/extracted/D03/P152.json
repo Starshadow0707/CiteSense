@@ -1,0 +1,188 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P152",
+ "doi": "10.21105/joss.03297",
+ "title": "tfaip - a Generic and Powerful Research Framework for Deep Learning based on Tensorflow",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.03297.pdf",
+ "pdf_sha256": "ed9fce3cd7c7a4886e37e3b4bc0e869c4bdbe988de6fc47663d12d00dca63e8a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 344,
+   "doc_offset": 344,
+   "heading_end": 351,
+   "bbox": [
+    166.9,
+    278.8,
+    228.2,
+    293.2
+   ],
+   "section_end": 932
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 932,
+   "doc_offset": 932,
+   "heading_end": 949,
+   "bbox": [
+    166.9,
+    418.0,
+    293.0,
+    432.3
+   ],
+   "section_end": 5170
+  },
+  {
+   "heading": "State of the Field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2019,
+   "doc_offset": 5170,
+   "heading_end": 5188,
+   "bbox": [
+    166.9,
+    417.5,
+    283.2,
+    431.8
+   ],
+   "section_end": 7142
+  },
+  {
+   "heading": "tfaip Functionality",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 7142,
+   "heading_end": 7161,
+   "bbox": [
+    166.9,
+    100.2,
+    287.1,
+    114.5
+   ],
+   "section_end": 9799
+  },
+  {
+   "heading": "tfaip Documentation and Tutorials",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2657,
+   "doc_offset": 9799,
+   "heading_end": 9832,
+   "bbox": [
+    166.9,
+    602.8,
+    395.1,
+    617.1
+   ],
+   "section_end": 10914
+  },
+  {
+   "heading": "Usage of tfaip in Research",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 260,
+   "doc_offset": 10914,
+   "heading_end": 10940,
+   "bbox": [
+    166.9,
+    159.6,
+    341.2,
+    174.0
+   ],
+   "section_end": 11301
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 647,
+   "doc_offset": 11301,
+   "heading_end": 11316,
+   "bbox": [
+    166.9,
+    262.9,
+    284.4,
+    277.2
+   ],
+   "section_end": 11712
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1058,
+   "doc_offset": 11712,
+   "heading_end": 11722,
+   "bbox": [
+    166.9,
+    383.1,
+    237.6,
+    397.4
+   ],
+   "section_end": 13611
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3149,
+   "text": "tfaip - a Generic and Powerful Research Framework for\nDeep Learning based on Tensorflow\nChristoph Wick1, Benjamin Kühn1, Gundram Leifert1, Konrad\nSperfeld2, Tobias Strauß1, Jochen Zöllner1,2, and Tobias Grüning1\n\n1 Planet AI GmbH, Warnowufer 60, 18059 Rostock, Germany 2 Institute of Mathematics,\nUniversity of Rostock, 18051 Rostock, Germany\n\nSummary\n\ntfaip is a Python-based research framework for developing, structuring, and deploying Deep\nLearning projects powered by Tensorflow (Abadi et al., 2015) and is intended for scientists\nof universities or organizations who research, develop, and optionally deploy Deep Learning models. tfaip enables both simple and complex implementation scenarios, such as image\nclassification, object detection, text recognition, natural language processing, or speech recognition. Each scenario is highly configurable by parameters that can directly be modified by\nthe command line or the API.\n\nStatement of Need\n\nThe implementation of a scenario during research and development typically comprises several\ntasks, for example setting up the graph (e.g., the network architecture), the training (e.g.,\nthe optimizer or learning rate schedule), and the data pipeline (e.g., the data sources). In\nmost current frameworks such as Tensorflow or Keras (see next Section), the implementation is\nrealized by one or several (unstructured) files in Python which can become difficult to maintain\nand read for bigger scenarios. Furthermore, comparable frameworks also only provide basic\nfunctionality which is why recurrent obstacles during research and development are typically\nredundant for each scenario. tfaip resolves the following different aspects in an elegant and\nrobust way.\nDuring research, a scenario is usually configured via a command line interface (CLI) which\nusually must be implemented by the user itself. tfaip already provides a powerful CLI which\nis dynamically created upon runtime by parsing a nested dataclass hierarchy. To add a new\nparameter or even a new set of sub parameters, a user simply has to add a new field to\nthe respective dataclass. Compared to other approached where all possible parameters are\nsimultaneously available in the CLI, the dynamic approach of tfaip only shows the available\narguments. This prevents users from making mistakes by setting parameters without effect for\nthe current configuration (e.g., setting the factor for an Adam optimizer even though RMSprop\nwas selected). The default CLI of tfaip provides commands to adapt various hyper-parameters\nsuch as the learning rate and its schedule, the optimizer, logging, debugging, profiling, or early\nstopping. Furthermore, each component of the scenario can itself be fully customized which\nallows, for example, to dynamically configure the network architecture, e.g., by inserting layers\nor changing their parameters. This feature helps researchers to set up various experiments for\nexample to optimize hyper-parameters or test novel ideas.\nIn comparison to other frameworks such as Tensorflow, tfaip requires users to implement\ntheir scenarios in an object-oriented way and encourages them to annotate their code with",
+   "margin_text": "DOI: 10.21105/joss.03297\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Arfon Smith\nReviewers:\n• @levimcclenny\n• @Het-Shah\n\nSubmitted: 31 March 2021\nPublished: 22 June 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3151,
+   "char_end": 7140,
+   "text": "types. This is particularly advantageous for larger, more complex scenarios where the codebase\ngrows accordingly. Using tfaip leads to a clean, structured, modularized, and readable code\nlimiting poor coding styles and facilitating maintenance. In practice, each scenario is created\nby implementing predefined interfaces (e.g., loss-function or the graph construction).\nDuring research and development, a tedious step is data preparation which often comprises the\nconversion of data into the format required by the framework. The Tensorflow-backed tfaip\nallows integrating Python code in the data pipeline which is however not run (truly) in parallel\nby multiple processes and results quite often in a bottleneck. To speed-up Tensorflow, a user\nhas to transform Python into Tensorflow operations which is laborious, and sometimes even\nimpossible, and complicates debugging. tfaip tackles this issue by providing a sophisticated\npipeline setup based on “data processors” which apply simple transformation operations in\npure Python code and are automatically executed in parallel.\nAnother important step which is simplified by tfaip is the deployment of a scenario. Other\nframeworks such as plain Tensorflow or Keras allow to easily load a trained model for prediction\nwhich does however not include data processing. The prediction API of tfaip instead automatically applies pre-processing, infer the trained model, and optionally transform the output\nby a post-processing pipeline in one step. The information about the pipeline-construction\nis embedded within the model which enables to store and load models with a different data\npipeline even for the same scenario. This is handy if, for example, certain pre-processing steps\nare not required for one specific model or other inputs are expected.\nFinally, tfaip will automatically log the training process using the Tensorboard and provides\nutility scripts to resume a crashed or stopped training, or to set up an array of training\nconfigurations via an Excel sheet.\n\nState of the Field\n\nEfficient research in the area of Deep Learning requires the integration of highly sophisticated\nOpen-Source frameworks such as Tensorflow (Abadi et al., 2015), PyTorch (Paszke et al.,\n2019), Caffe (Jia et al., 2014), CNTK (Seide & Agarwal, 2016), or Trax (Google Inc., 2021).\nThese frameworks provide efficient tools to freely design Deep Learning scenario of any size and\ncomplexity. However, as the number of lines of code grows, a project has to be structured into\nmeaningful components to be maintainable. These components are almost identical for each\nDeep Learning scenario: there are modules for the graph, the model, the data, the training, the\nvalidation, and the prediction (i.e., the application of a trained model). Furthermore, support\nfor dynamic parameter adaption for instance via the command line is desirable for efficient\nresearch. Therefore, to obtain a clean code base, it is highly desirable to only implement\nabstract templates that already set up the interaction among the modules by providing basic\nfunctionality that is required in any use-case. tfaip which is an extension to Tensorflow solves\nthis and thus helps developers to efficiently handle and maintain small but also large-scale\nprojects in research environments.\nRecently, several AutoML approaches have emerged, e.g., by Google Cloud or Microsoft Azure.\nAutoML targets developers with limited machine learning expertise and enables them to train\ntheir own models by automating processes like network construction, feature engineering, or\nhyperparameter tuning. In contrast, tfaip targets researchers with expertise in deep learning\nwho actually design new network architectures, data processing pipelines, and setup training,\nbut with only limited experience in or capacity for software engineering. tfaip helps to structure\nand maintain the code bases, and hereby also solves some recurrent problems that will likely\noccur during development (see next Section).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7142,
+   "char_end": 10652,
+   "text": "tfaip Functionality\n\nIn the following, we highlight the main functionality of tfaip.\nA basic concept of tfaip is to split parameters and their actual object whereby the parameters\nare used to instantiate the corresponding object. This allows to build a hierarchical parameter\ntree where each node can be replaced with other parameters. Each parameter and also the\nreplacements can be defined via the command line which enables to dynamically adapt, for\nexample, even complete graphs of a model. In a research environment this simplifies hyperparameter search and the setup of experiments.\nClass-templates define the logical structure of a real-world scenario. Each scenario requires the\ndefinition of a model and a data class whereby basic functionality such as training, exporting,\nor loading of a model using the data is already provided.\nTo set up the data pipeline, a data generator and a list of data processors have to be implemented that define how raw data flows. The prepared data is then automatically fed into the\nneural network. Since each data processor is written in pure Python, it is simple to set up\nand debug the data processing pipeline. To speed up the data sample generation the pipeline\ncan automatically be run in parallel.\nThe model comprises information about the loss, metrics, and the graph of the scenario. Its\ntemplate hereby requires the user to implement methods, the superordinate modules are then\nconnected automatically.\ntfaip tracks the training and validation process by utilizing the Tensorboard provided by Tensorflow. The Tensorboard can be extended by custom data, for example by plotting Precision-\nRecall (PR) curves or rendering images.\nThe prediction module loads a trained scenario so that it can easily be applied on new data\nduring deployment. Since a model stores its pre- and post-processing pipeline no additional\ndata handling has to be performed.\nBecause each scenario follows a predefined setup, shared research code is clearer and consequently can be easier reviewed, extended, or applied. For example, this modularity simplifies\nthe process if several users are working together on the same scenario.\nAn important feature of tfaip is the consistent use of Python’s typing module including type\nchecks. This leads to clean understandable code and fewer errors during development. Furthermore, this enables IDEs such as PyCharm (JetBrains, 2021) to perform autocompletion.\nIn some rare cases, the highly generic API of tfaip might not be sufficient. To tackle this,\neach scenario can optionally customize any functionality by implementing the base classes, for\nexample the trainer or the data pipeline.\n\ntfaip Documentation and Tutorials\n\nTo help new users to become familiar with tfaip, a comprehensive documentation, several\ntutorials, and example scenarios with real-world use-cases are available. First, tfaip provides\ntwo tutorials that solve the classification of MNIST: the minimal scenario shows the minimal\nimplementation that is required to implement the common MNIST-tutorial in tfaip, the full\nscenario implements the same use-case and highlights different advanced features of tfaip.\nSome more examples are provided by transferring official Tensorflow tutorials in the tfaip\nframework. These scenarios show the power of the framework as complex scenarios are logically split into meaningful parts and components. The examples comprise Automatic Text\nRecognition (ATR) of single text line images, Image Classification, and Fine Tuning of a\nBERT.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10654,
+   "char_end": 13611,
+   "text": "Finally, templates for two basic scenarios allow setting up a new scenario by copying basic\ncode and modifying it afterwards. All required files and classes are already set up, solely the\nabstract methods have to be implemented and classes should be renamed.\n\nUsage of tfaip in Research\n\nDiverse active research projects are already based on tfaip. Zöllner et al. (2021) integrated\ntfaip to solve Natural Language Processing (NLP) problems. Since its 2.0 release, the opensource ATR engine Calamari by Wick et al. (2020) is based on tfaip. Our research, for example\na recent publication on ATR using Transformers, uses tfaip (Wick et al., 2021).\n\nAcknowledgments\n\nThe authors would like to thank the open-source community, especially the developers and\nmaintainers of Python, Tensorflow, and Numpy, since these packages empower tfaip.\nThis work was partially funded by the European Social Fund (ESF) and the Ministry of\nEducation, Science and Culture of Mecklenburg-Western Pomerania (Germany) within the\nproject NEISS under grant no ESF/14-BM-A55-0006/19.\n\nReferences\n\nAbadi, M., Agarwal, A., Barham, P., Brevdo, E., Chen, Z., Citro, C., Corrado, G. S., Davis,\nA., Dean, J., Devin, M., Ghemawat, S., Goodfellow, I., Harp, A., Irving, G., Isard, M., Jia,\nY., Jozefowicz, R., Kaiser, L., Kudlur, M., … Zheng, X. (2015). TensorFlow: Large-scale\nmachine learning on heterogeneous systems. https://www.tensorflow.org/\nGoogle Inc. (2021). Trax. In GitHub repository. https://github.com/google/trax; GitHub.\nJetBrains. (2021). PyCharm. https://jetbrains.com/pycharm.\nJia, Y., Shelhamer, E., Donahue, J., Karayev, S., Long, J., Girshick, R., Guadarrama, S., &\nDarrell, T. (2014). Caffe: Convolutional architecture for fast feature embedding. arXiv\nPreprint arXiv:1408.5093.\nPaszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin, Z.,\nGimelshein, N., Antiga, L., Desmaison, A., Kopf, A., Yang, E., DeVito, Z., Raison, M.,\nTejani, A., Chilamkurthy, S., Steiner, B., Fang, L., … Chintala, S. (2019). PyTorch: An\nimperative style, high-performance deep learning library. In Advances in neural information\nprocessing systems 32 (pp. 8024-8035). Curran Associates, Inc. http://papers.neurips.\ncc/paper/9015-pytorch-an-imperative-style-high-performance-deep-learning-library.pdf\nSeide, F., & Agarwal, A. (2016). CNTK: Microsoft’s open-source deep-learning toolkit. 2135-\n2135. https://doi.org/10.1145/2939672.2945397\nWick, C., Reul, C., & Puppe, F. (2020). Calamari - A High-Performance Tensorflow-based\nDeep Learning Package for Optical Character Recognition. Digital Humanities Quarterly,\n14(1).\nWick, C., Zöllner, J., & Grüning, T. (2021). Bidirectional Transformer for Handwritten\nText Recognition. 16th International Conference on Document Analysis and Recognition\n(ICDAR), accepted for.\nZöllner, J., Sperfeld, K., Wick, C., & Labahn, R. (2021). Optimizing small BERTs trained for\ngerman NER. Computational Linguistics, submitted to.",
+   "margin_text": ""
+  }
+ ]
+}

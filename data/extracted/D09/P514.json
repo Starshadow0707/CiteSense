@@ -1,0 +1,167 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P514",
+ "doi": "10.21105/joss.03020",
+ "title": "NLMech: Implementation of finite difference/meshfree discretization of nonlocal fracture models",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.03020.pdf",
+ "pdf_sha256": "dd1cb6020d4e82f198d8ff348af2a6f981409f4db3046886bc6af6d611659248",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 465,
+   "doc_offset": 465,
+   "heading_end": 472,
+   "bbox": [
+    166.9,
+    402.0,
+    228.2,
+    416.3
+   ],
+   "section_end": 4596
+  },
+  {
+   "heading": "Software Implementation and Applications",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 4596,
+   "heading_end": 4636,
+   "bbox": [
+    166.9,
+    99.5,
+    399.4,
+    111.5
+   ],
+   "section_end": 5705
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1109,
+   "doc_offset": 5705,
+   "heading_end": 5722,
+   "bbox": [
+    166.9,
+    390.1,
+    289.7,
+    404.4
+   ],
+   "section_end": 6821
+  },
+  {
+   "heading": "Future directions",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2225,
+   "doc_offset": 6821,
+   "heading_end": 6838,
+   "bbox": [
+    166.9,
+    601.8,
+    277.9,
+    616.2
+   ],
+   "section_end": 7180
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 7180,
+   "heading_end": 7195,
+   "bbox": [
+    166.9,
+    100.2,
+    284.4,
+    114.5
+   ],
+   "section_end": 7902
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 722,
+   "doc_offset": 7902,
+   "heading_end": 7912,
+   "bbox": [
+    166.9,
+    331.8,
+    237.6,
+    346.1
+   ],
+   "section_end": 13050
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 2382,
+   "text": "NLMech: Implementation of finite difference/meshfree\ndiscretization of nonlocal fracture models\n\nPrashant K. Jha∗1 and Patrick Diehl†2\n\n1 Oden Institute for Computational Engineering and Sciences, The University of Texas at Austin,\nAustin, TX, United States of America 2 Center for Computation & Technology, Louisiana State\nUniversity, Baton Rouge, LA, United States of America\n\nFigure 1: NLMech’s logo which shows the obtained damage of a peridynamic simulation.\n\nSummary\n\nThe open source code NLMech is an implementation of finite difference approximation of\nnonlocal models, e.g. peridynamic. Peridynamic (PD) (Silling et al., 2007; Silling & Askari,\n2005) is a nonlocal formulation of classical continuum mechanics that is particularly robust\nin mechanical deformations involving crack (discontinuous displacement) and damage. The\nmodel seamlessly handles the two regimes of deformation: elastic/smooth deformation and\nfracture. The constitutive laws describing the material behavior are simple to conceptualize\nand implement. Particularly, in numerical implementation, no special care for the modeling\nof cracks is required. Successful comparison of PD against a variety of experiments has been\ndone (Diehl et al., 2019, p. diehl2021comparative).\nUnlike classical continuum mechanics, where the internal force is written in terms of the stress,\nin PD, the internal force at a given material point is due to the sum of the pairwise forces of\nthe neighboring points. i.e. the force in PD is expressed as the integral of the pairwise force\ndensity between the given point and another point in the neighborhood. The neighborhood\nof point x is typically defined as all points in the sphere of radius δ, centered at x, where\nδ is the nonlocal length scale and is referred to as the horizon. PD is often divided in two\nclasses: bond-based and state-based models. In bond-based models, the two material points\ninteract via a pairwise force law, and the forces between the material points do not depend\non the deformation state of surrounding points. In contrast, in the state-based models the\nvolumetric deformation in the neighborhood of two points plays a role in the pairwise force.\nThe governing equation of motion for the bond-based PD (Silling & Askari, 2005) reads as\n∫\nϱ(X)uu(t; X) =\nf(u(t; X ′ ) − u(t; X); X ′ − X)dX ′ + b(t; X) in D\n\nBδ(X)\n\n∗co-first author\n†co-first author",
+   "margin_text": "DOI: 10.21105/joss.03020\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kevin M. Moerman\nReviewers:\n• @vijaysm\n• @chennachaos\n\nSubmitted: 08 December 2020\nPublished: 29 September 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2384,
+   "char_end": 4594,
+   "text": "and the governing equation for the state-based PD (Silling et al., 2007) reads as\n∫\nϱ(X)uu(t; X) =\n(T[X; t]⟨X ′ − X⟩ − T[X ′ ; t]⟨X − X ′⟩)dX ′ + b(t; X) in D.\nBδ(X)\nHere ϱ denotes density of the material, u displacement field in the material, uu acceleration,\nand b external force density. The constitutive law, relating bond strain with bond force, is\nprescribed using either the pairwise force function f or the PD state T (Silling et al., 2007).\nIn the NLMech library, the following material models are implemented:\n\n• Elastic state-based PD model (Silling et al., 2007),\n• Prototype micro-elastic brittle bond-based PD model (Silling & Askari, 2005),\n• Nonlinear bond-based PD model (R. Lipton, 2014, 2016), and\n• Nonlocal double-well state-based peridynamic model (Jha & Lipton, 2019; R. Lipton et\nal., 2018b).\n\nExamples for these types of model implementations are provided in the documentation.\nCurrently, the library supports finite difference (or more generally meshfree) discretization.\nUsing the triangulation of an arbitrary domain, the library can create a meshfree discretization. The library is equipped with necessary modules, such as FE elements and quadrature\nintegration rules, for finite element discretization of PD. Next, we briefly discuss the finite\ndifference/meshfree discretization of PD. Figure 2 shows the domain D discretized with the\nnodes X = fX i 2 R3ji = 1; : : : ; ng. Each node X i represents a small area/volume denoted\nby V i . In PD, as previously mentioned, each point X i interacts with neighboring points in the\nsphere (discrete) B δ (X i ) = fX j : jX i − X j j < δg.\n\nD\n\nB δ (X i )\n\nδ\n\nX i\n\nFigure 2: Adapted from (Diehl, 2020).\n\nThe discrete equation of motion is written as, for the bond-based PD,\n∑\nϱ(X i )uu(t; X i ) =\nf(u(t; X j ) − u(t; X i ); X j − X i )V j + b(t; X i ) in D;\nj2Bδ(Xi)\n\nand, the state-based PD,\n\n∑\nϱ(X i )uu(t; X i ) =\n(T[X i ; t]⟨X j − X i ⟩ − T[X j ; t]⟨X i − X j ⟩)V j + b(t; X i ) in D.\nj2Bδ(Xi)\n\nHere u(t; X i ) denotes the displacement of node X i at time 0 ≤ t ≤ T. For the time\ndiscretization, we can consider: 1) implicit time integration and 2) explicit time integration\nusing either a central difference or velocity verlet scheme.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4596,
+   "char_end": 7178,
+   "text": "Software Implementation and Applications\n\nNLMech relies on the following open source softwares: HPX (Kaiser et al., 2020), Blaze\n(Iglberger et al., 2012), Blaze_Iterative, Gmsh (Geuzaine & Remacle, 2009), VTK (Schroeder\net al., 2004), and yaml-cpp. For details about the specific version, we refer to NLMech’s\ndocumentation.\nNLMech was used for the following applications/publications:\n\n• Numerical convergence of finite difference approximations for state based perdidynamic\nfracture models (Jha & Lipton, 2019)\n• Complex fracture nucleation and evolution with nonlocal elastodynamics (R. P. Lipton\net al., 2019)\n• Free damage propagation with memory (R. Lipton et al., 2018a)\n• Kinetic relations and local energy balance for linear elastic fracture mechanics from a\nnonlocal peridynamic model (Jha & Lipton, 2020)\n• A Fracture Multiscale Model for Peridynamic enrichment within the Partition of Unity\nMethod (Birner et al., 2021)\n• Peridynamics for Quasistatic Fracture Modeling (Bhattacharya et al., 2021)\n\nFor an updated list of applications/publications, we refer to corresponding NLMech documentation.\n\nStatement of need\n\nNonlocal models, like peridynamic, are computationally expensive. Several publications on\nGPU-based implementations (Diehl, 2012; Diehl & Schweitzer, 2015; Mossaiby et al., 2017)\nand one commercial implementation in LS-DYNA (Ren et al., 2017) can be found in literature.\nHowever, from an open source perspective, only two other peridynamic implementations are\navailable: Peridigm (Littlewood, 2015) and PDLammps (Parks et al., 2008). Both of these\ncodes rely on the Message Passing Interface (MPI). On modern supercomputers, many core\narchitectures where the threads per computational node increase, it is more and more important to focus on the fine-grain parallelism with increasing cores per computational nodes.\nNLMech is based on the C++ standard library for parallelism and concurrency (HPX) (Kaiser\net al., 2020). For more details on utilization of asynchronous many-task systems, we refer\nto Diehl et al. (2020). The library implements the experimental nonlinear bond-based and\nstate-based models, and the process of adding new material models is simple following the\nexisting templates.\n\nFuture directions\n\nWe are interested in extending/improving the library with\n\n• implementation of new material models,\n• higher order time discretization schemes,\n• local-nonlocal coupling methods, and\n• further optimization of nonlocal computation.\n\nIf you are interested in contributing, please read our guidelines and our code of conduct before\ndoing so.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7180,
+   "char_end": 9955,
+   "text": "Acknowledgments\n\nNLMech has been funded by:\n\n• Army Research Office Grant # W911NF-16-1-0456 to PI Dr. Robert Lipton (Professor\nat Louisiana State University). This grant supported Prashant K. Jha on a postdoctoral\nposition from October 2016 - July 2019.\n• Canada Research Chairs Program under the Canada Research Chair in Multiscale Modelling of Advanced Aerospace Materials held by M. Lévesque; Natural Sciences and\nEngineering Research Council of Canada (NSERC) Discovery Grants Program under\nDiscovery Grant RGPIN-2016-06412.\n• We are grateful for the support of the Google Summer of Code program funding internships.\n\nFor a updated list of previous and current funding, we refer to the corresponding NLMech\nwebsite.\n\nReferences\n\nBhattacharya, D., Diehl, P., & Lipton, R. P. (2021). Peridynamics for quasistatic fracture\nmodeling. http://arxiv.org/abs/2107.14665\nBirner, M., Diehl, P., Lipton, R., & Schweitzer, M. A. (2021). A fracture multiscale\nmodel for peridynamic enrichment within the partition of unity method: Part I. CoRR,\nabs/2108.02336. https://arxiv.org/abs/2108.02336\nDiehl, P. (2020). EMU-nodal discretization. https://doi.org/10.6084/m9.figshare.12320726.\nv1\nDiehl, P. (2012). Implementierung eines peridynamik-verfahrens auf GPU [Master’s thesis].\nhttps://doi.org/10.18419/opus-2879\nDiehl, P., Jha, P. K., Kaiser, H., Lipton, R., & Lévesque, M. (2020). An asynchronous and\ntask-based implementation of peridynamics utilizing HPX-the c++ standard library for\nparallelism and concurrency. SN Applied Sciences, 2(12), 1-21. https://doi.org/10.1007/\ns42452-020-03784-x\nDiehl, P., Prudhomme, S., & Lévesque, M. (2019). A review of benchmark experiments for\nthe validation of peridynamics models. Journal of Peridynamics and Nonlocal Modeling,\n1(1), 14-35. https://doi.org/10.1007/s42102-018-0004-x\nDiehl, P., & Schweitzer, M. A. (2015). Efficient neighbor search for particle methods on\nGPUs. In Meshfree methods for partial differential equations VII (pp. 81-95). Springer.\nhttps://doi.org/10.1007/978-3-319-06898-5_5\nGeuzaine, C., & Remacle, J.-F. (2009). Gmsh: A 3-d finite element mesh generator with\nbuilt-in pre-and post-processing facilities. International Journal for Numerical Methods in\nEngineering, 79(11), 1309-1331. https://doi.org/10.1002/nme.2579\nIglberger, K., Hager, G., Treibig, J., & Rüde, U. (2012). High performance smart expression\ntemplate math libraries. 2012 International Conference on High Performance Computing\n& Simulation (HPCS), 367-373. https://doi.org/10.1109/hpcsim.2012.6266939\nJha, P. K., & Lipton, R. (2019). Numerical convergence of finite difference approximations\nfor state based peridynamic fracture models. Computer Methods in Applied Mechanics\nand Engineering, 351, 184-225. https://doi.org/10.1016/j.cma.2019.03.024",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9957,
+   "char_end": 13050,
+   "text": "Jha, P. K., & Lipton, R. P. (2020). Kinetic relations and local energy balance for LEFM\nfrom a nonlocal peridynamic model. International Journal of Fracture, 1-15. https:\n//doi.org/10.1007/s10704-020-00480-0\nKaiser, H., Diehl, P., Lemoine, A. S., Lelbach, B. A., Amini, P., Berge, A., Biddiscombe, J.,\nBrandt, S. R., Gupta, N., Heller, T., Huck, K., Khatami, Z., Kheirkhahan, A., Reverdell,\nA., Shirzad, S., Simberg, M., Wagle, B., Wei, W., & Zhang, T. (2020). HPX - the c++\nstandard library for parallelism and concurrency. Journal of Open Source Software, 5(53),\n2352. https://doi.org/10.21105/joss.02352\nLipton, R. (2014). Dynamic brittle fracture as a small horizon limit of peridynamics. Journal\nof Elasticity, 117(1), 21-50. https://doi.org/10.1007/s10659-013-9463-0\nLipton, R. (2016). Cohesive dynamics and brittle fracture. Journal of Elasticity, 124(2),\n143-191. https://doi.org/10.1007/s10659-015-9564-z\nLipton, R. P., Lehoucq, R. B., & Jha, P. K. (2019). Complex fracture nucleation and evolution\nwith nonlocal elastodynamics. Journal of Peridynamics and Nonlocal Modeling, 1(2), 122-\n130. https://doi.org/10.1007/s42102-019-00010-0\nLipton, R., Said, E., & Jha, P. (2018a). Free damage propagation with memory. Journal of\nElasticity, 133(2), 129-153. https://doi.org/10.1007/s10659-018-9672-7\nLipton, R., Said, E., & Jha, P. K. (2018b). Dynamic brittle fracture from nonlocal doublewell potentials: A state-based model. In G. Z. Voyiadjis (Ed.), Handbook of nonlocal\ncontinuum mechanics for materials and structures (pp. 1-27). Springer International\nPublishing. https://doi.org/10.1007/978-3-319-22977-5_33-1\nLittlewood, D. J. (2015). Roadmap for peridynamic software implementation. SAND Report,\nSandia National Laboratories, Albuquerque, NM and Livermore, CA. https://doi.org/10.\n2172/1226115\nMossaiby, F., Shojaei, A., Zaccariotto, M., & Galvanetto, U. (2017). OpenCL implementation of a high performance 3D peridynamic model on graphics accelerators. Computers\n& Mathematics with Applications, 74(8), 1856-1870. https://doi.org/10.1016/j.camwa.\n2017.06.045\nParks, M. L., Lehoucq, R. B., Plimpton, S. J., & Silling, S. A. (2008). Implementing peridynamics within a molecular dynamics code. Computer Physics Communications, 179(11),\n777-783. https://doi.org/10.1016/j.cpc.2008.06.011\nRen, B., Wu, C., & Askari, E. (2017). A 3D discontinuous galerkin finite element method\nwith the bond-based peridynamics model for dynamic brittle failure analysis. International\nJournal of Impact Engineering, 99, 14-25. https://doi.org/10.1016/j.ijimpeng.2016.09.\n003\nSchroeder, W. J., Lorensen, B., & Martin, K. (2004). The visualization toolkit: An objectoriented approach to 3D graphics. Kitware.\nSilling, S. A., & Askari, E. (2005). A meshfree method based on the peridynamic model of\nsolid mechanics. Computers & Structures, 83(17-18), 1526-1535. https://doi.org/10.\n1016/j.compstruc.2004.11.026\nSilling, S. A., Epton, M., Weckner, O., Xu, J., & Askari. (2007). Peridynamic states and\nconstitutive modeling. Journal of Elasticity, 88(2), 151-184. https://doi.org/10.1007/\ns10659-007-9125-1",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P509",
+ "doi": "10.21105/joss.02381",
+ "title": "xrdfit: A Python package for fitting synchrotron X-ray diffraction spectra",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.02381.pdf",
+ "pdf_sha256": "55c19543b728309d466a98e0c9e6b97f17e436d9b026a6609cb7edc8567ecc32",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 156,
+   "doc_offset": 156,
+   "heading_end": 163,
+   "bbox": [
+    166.9,
+    258.8,
+    228.2,
+    273.1
+   ],
+   "section_end": 5032
+  },
+  {
+   "heading": "Time (s)",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 171,
+   "doc_offset": 5032,
+   "heading_end": 5040,
+   "bbox": [
+    316.4,
+    289.7,
+    361.6,
+    300.7
+   ],
+   "section_end": 5406
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 545,
+   "doc_offset": 5406,
+   "heading_end": 5422,
+   "bbox": [
+    166.9,
+    388.1,
+    291.7,
+    402.5
+   ],
+   "section_end": 5627
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 766,
+   "doc_offset": 5627,
+   "heading_end": 5637,
+   "bbox": [
+    166.9,
+    480.3,
+    237.6,
+    494.7
+   ],
+   "section_end": 9467
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3507,
+   "text": "xrdfit: A Python package for fitting synchrotron X-ray\ndiffraction spectra\n\nPeter Crowther1 and Christopher S. Daniel1\n\n1 The University of Manchester, UK\n\nSummary\n\nThe evolution of peak profiles in synchrotron X-ray diffraction (SXRD) data can tell us how the\ninternal crystallographic structures of metals change during applied heating, high temperature\nstraining and cooling cycles (Canelo-Yubero et al., 2016; Daniel, Nguyen, Atkinson, & Quinta\nda Fonseca, 2019; Hu, Sun, Hector, & Ren, 2017; Stark et al., 2015), which is invaluable\ninformation used to improve industrial processing routes (Salem, Glavicic, & Semiatin, 2008).\nThe experiment requires a beamline, at a synchrotron radiation facility such as Diamond Light\nSource (Diamond Light Source Ltd, 2020), to produce a high energy X-ray beam and illuminate\na polycrystalline sample (Daniel et al., 2019). The results are recorded in the form of timeresolved diffraction pattern rings, which are converted into a spectra of intensity peaks versus\ntwo-theta angle for a given direction (Ashiotis et al., 2015; Filik et al., 2017; Hammersley,\nSvensson, Hanfland, Fitch, & Hausermann, 1996). However, since many intensity profiles\nare collected during each experiment, with detectors recording at speeds greater than 250 Hz\n(DECTRIS - detecting the future, 2020; Loeliger et al., 2012), fitting each of the individual\nlattice plane peaks can take a long time using current available software (Basham et al., 2015;\nHammersley, 2016; Merkel & Hilairet, 2015).\nThere are existing packages which can be used to fit peaks in SXRD spectra, examples\ninclude DAWN (Basham et al., 2015), Multifit/Polydefix (Merkel & Hilairet, 2015) and Fit2d\n(Hammersley, 2016). In these cases, the software are compiled packages with a graphical user\ninterface. Setting up the peak fits usually involves a point and click method to select the peak\nbounds, meaning it is unlikely to create a repeatable analysis. These packages also struggle\nto distinguish any peaks that overlap, which is important for capturing changes in multiphase materials (Daniel et al., 2019). MAUD (Lutterotti, Vasin, & Wenk, 2014) is a software\npackage that approaches fitting in a different way. MAUD uses the Rietveld refinement method\n(Rietveld, 1969) to match a model of the beamline setup and material properties to the data.\nThis method allows determination of additional material properties, such as crystallographic\ntexture, but applies an averaging over the peak positions and intensities to fit the model,\nmeaning individual peak shifts cannot be accurately determined.\nxrdfit is a Python package we have developed for a faster fitting of diffraction peaks in SXRD\n(and XRD) spectra, which can be used for datasets containing many thousands of patterns.\nIt is intended as an easy to use tool which enables automated, repeatable identification of\npeak positions and profiles in spectra with multiple individual or overlapping lattice plane\npeaks. The features of xrdfit are shown schematically in Figure 1. xrdfit uses the Python\npackage lmfit (Newville, Stensitzki, Allen, & Ingargiola, 2014) for the underlying fitting.\nFeatures are included for selecting different ‘cakes’ of data and automating fitting over many\nspectra, to enable tracking of peaks as they shift throughout the experiment. By analysing how\ndifferent lattice plane peaks change during simulated processing, as can be seen in Figure 2,\nthe transformation and micromechanical behaviour of the material can be understood.",
+   "margin_text": "DOI: 10.21105/joss.02381\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Jeff Gostick\nReviewers:\n• @KedoKudo\n• @mikapfl\n\nSubmitted: 22 May 2020\nPublished: 31 August 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3509,
+   "char_end": 4859,
+   "text": "a)\nb)\n27 28 29\n26\n30\n25\n31\n24\n32\n\n23\n33\n\n22\n34\n\n21\n35\n\n20\n36\n\n19\n1\n\n18\n2\n\n17\n3\n\n16\n4\n\n15\n5\n\n14\n6\n13\n7\n12\n8\n11 10 9\n\nc)\nd)\nFit at t = 0\n(0002∘\n(110∘(10-11∘\n\n600\nCake 1\nFit\n\n500\n\n400\n\n300\n\n200\n\n100\n\n0\n3.3\n3.4\n3.5\n3.6\n3.7\nTwo Theta (∘ ∘\n\nFigure 1: A schematic representing the features of xrdfit and the analysis of a synchrotron X-ray\ndiffraction (SXRD) pattern, showing: (a) a polar plot of the caked intensity data; (b) an option\nfor selecting different cakes and merging caked datasets; (c) adjustable peak bounds (grey) and\nadjustable maxima and minima bounds (red and green) for constraining the peak fit; (d) an example\nfit of multiple and overlapping peaks.\n\nxrdfit is designed to be accessible for all researchers who need to process SXRD (and XRD)\nspectra and so does not require a detailed knowledge of programming or fitting. The package\nhas been used for the analysis of data taken during the hot deformation of a two-phase\ntitanium alloy, which is presented in an article currently in press (Daniel et al., 2019), and\nwill be used for future studies investigating the high temperature processing of metals in our\nresearch group. We hope that its public release will allow other researchers to benefit from\nfast data fitting (up to 40 times faster than the current software), reducing the effort required\nto analyse their experimental data.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4861,
+   "char_end": 6908,
+   "text": "3.400\n1000\n\n2.5\n3.395\n900\n\n2.0\n3.390\n(0002) Peak Centre\nTemperature\n800\nDeformation\n1.5\n3.385\n\n700\n1.0\n3.380\n\n600\n0.5\n3.375\n\n0.0\n3.370\n500\n260\n280\n300\n320\n340\n360\n380\n400\nTime (s)\n\nFigure 2: An example analysis of a two-phase titanium (Ti-6Al-4V) alloy during high temperature\nand high strain rate deformation, showing characteristic shifts of the α (0002) peak centre. The\nshifts of the peak can be used to calculate elastic lattice straining in the hexagonal close-packed\n(hcp) lattice, as well as measure the thermal contraction on cooling.\n\nAcknowledgements\n\nWe acknowledge funding from the UK’s Engineering and Physical Sciences Research Council\n(EPSRC) via LightForm (EP/R001715/1). We thank Oliver Buxton for his comments on a\npre-release version of xrdfit.\n\nReferences\n\nAshiotis, G., Deschildre, A., Nawaz, Z., Wright, J. P., Karkoulis, D., Picca, F. E., & Kieffer, J. (2015). The fast azimuthal integration python library:pyFAI. Journal of Applied\nCrystallography, 48(2), 510-519. doi:10.1107/s1600576715004306\nBasham, M., Filik, J., Wharmby, M. T., Chang, P. C. Y., Kassaby, B. E., Gerring, M., Aishima,\nJ., et al. (2015). Data analysis WorkbeNch (DAWN). Journal of Synchrotron Radiation,\n22(3), 853-858. doi:10.1107/s1600577515002283\nCanelo-Yubero, D., Requena, G., Sket, F., Poletti, C., Warchomicka, F., Daniels, J., Schell, N.,\net al. (2016). Load partition and microstructural evolution during in situ hot deformation\nof ti6Al6V2Sn alloys. Materials Science and Engineering: A, 657, 244-258. doi:10.1016/\nj.msea.2016.01.059\nDaniel, C. S., Nguyen, C.-T., Atkinson, M. D., & Quinta da Fonseca, J. (2019). Direct\nevidence for a dynamic phase transformation during high temperature deformation in ti-64\n[preprint]. Retrieved from https://doi.org/10.5281/zenodo.3381183\nDECTRIS - detecting the future. (2020). PILATUS3 X CdTe 2M. Retrieved from https://\nwww.dectris.com/products/pilatus3/pilatus3-x-cdte-for-synchrotron/pilatus3-x-cdte-2m/\nDiamond Light Source Ltd. (2020). Diamond Light Source. Retrieved from https://www.\ndiamond.ac.uk",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6910,
+   "char_end": 9467,
+   "text": "Filik, J., Ashton, A. W., Chang, P. C. Y., Chater, P. A., Day, S. J., Drakopoulos, M.,\nGerring, M. W., et al. (2017). Processing two-dimensional x-ray diffraction and smallangle scattering data inDAWN 2. Journal of Applied Crystallography, 50(3), 959-966.\ndoi:10.1107/s1600576717004708\nHammersley, A. P. (2016). FIT2D: A multi-purpose data reduction, analysis and visualization program. Journal of Applied Crystallography, 49(2), 646-652. doi:10.1107/\nS1600576716000455\nHammersley, A. P., Svensson, S. O., Hanfland, M., Fitch, A. N., & Hausermann, D. (1996).\nTwo-dimensional detector software: From real detector to idealised image or two-theta\nscan. High Pressure Research, 14(4-6), 235-248. doi:10.1080/08957959608201408\nHu, X. H., Sun, X., Hector, L. G., & Ren, Y. (2017). Individual phase constitutive properties\nof a TRIP-assisted QP980 steel from a combined synchrotron x-ray diffraction and crystal\nplasticity approach. Acta Materialia, 132, 230-244. doi:10.1016/j.actamat.2017.04.028\nLoeliger, T., Brönnimann, C., Donath, T., Schneebeli, M., Schnyder, R., & Trüb, P. (2012).\nThe new pilatus3 asic with instant retrigger capability. In 2012 ieee nuclear science symposium and medical imaging conference record (nss/mic) (pp. 610-615). doi:10.1109/\nNSSMIC.2012.6551180\nLutterotti, L., Vasin, R., & Wenk, H.-R. (2014). Rietveld texture analysis from synchrotron\ndiffraction images. I. Calibration and basic analysis. Powder Diffraction, 29(01), 76-84.\ndoi:10.1017/S0885715613001346\nMerkel, S., & Hilairet, N. (2015). Multifit/polydefix: A framework for the analysis of polycrystal deformation using x-rays. Journal of Applied Crystallography, 48(4), 1307-1313.\ndoi:10.1107/s1600576715010390\nNewville, M., Stensitzki, T., Allen, D. B., & Ingargiola, A. (2014). LMFIT: Non-linear leastsquare minimization and curve-fitting for python. Zenodo. doi:10.5281/ZENODO.11813\nRietveld, H. M. (1969). A profile refinement method for nuclear and magnetic structures.\nJournal of Applied Crystallography, 2(2), 65-71. doi:10.1107/S0021889869006558\nSalem, A. A., Glavicic, M. G., & Semiatin, S. L. (2008). The effect of preheat temperature and\ninter-pass reheating on microstructure and texture evolution during hot rolling of ti6Al4V.\nMaterials Science and Engineering: A, 496(1-2), 169-176. doi:10.1016/j.msea.2008.05.\n017\nStark, A., Rackel, M., Tankoua, A. T., Oehring, M., Schell, N., Lottermoser, L., Schreyer,\nA., et al. (2015). In situ high-energy x-ray diffraction during hot-forming of a multiphase\nTiAl alloy. Metals, 5(4), 2252-2265. doi:10.3390/met5042252",
+   "margin_text": ""
+  }
+ ]
+}

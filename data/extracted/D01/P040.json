@@ -1,0 +1,178 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P040",
+ "doi": "10.21105/joss.05124",
+ "title": "SDGdetector: an R-based text mining tool for quantifying efforts toward Sustainable Development Goals",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.05124.pdf",
+ "pdf_sha256": "85e92b7632e2e5f60c341096a8ad1cccc30f126f8f903b43c6a6370da99db0dc",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1153,
+   "doc_offset": 1153,
+   "heading_end": 1160,
+   "bbox": [
+    166.9,
+    392.1,
+    223.2,
+    406.0
+   ],
+   "section_end": 2366
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2366,
+   "doc_offset": 2366,
+   "heading_end": 2383,
+   "bbox": [
+    166.9,
+    603.7,
+    279.9,
+    617.6
+   ],
+   "section_end": 7123
+  },
+  {
+   "heading": "Functionality",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 448,
+   "doc_offset": 7123,
+   "heading_end": 7136,
+   "bbox": [
+    166.9,
+    180.2,
+    244.1,
+    194.1
+   ],
+   "section_end": 7958
+  },
+  {
+   "heading": "Usage",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1283,
+   "doc_offset": 7958,
+   "heading_end": 7963,
+   "bbox": [
+    166.9,
+    392.3,
+    203.9,
+    406.2
+   ],
+   "section_end": 10375
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 10375,
+   "heading_end": 10391,
+   "bbox": [
+    166.9,
+    314.7,
+    281.3,
+    328.6
+   ],
+   "section_end": 10921
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 546,
+   "doc_offset": 10921,
+   "heading_end": 10931,
+   "bbox": [
+    166.9,
+    430.4,
+    231.8,
+    444.4
+   ],
+   "section_end": 13179
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3402,
+   "text": "SDGdetector: an R-based text mining tool for\nquantifying efforts toward Sustainable Development\nGoals\nYingjie Li 1,2,3¶, Veronica F. Frans 1,4,5, Yongze Song 6, Meng Cai 7,8,\nYuqian Zhang 1,2, and Jianguo Liu 1,2\n\n1 Center for Systems Integration and Sustainability, Department of Fisheries and Wildlife, Michigan\nState University, East Lansing, MI 48823, United States 2 Environmental Science and Policy Program,\nMichigan State University, East Lansing, MI 48823, United States 3 Natural Capital Project, Woods\nInstitute for the Environment, Stanford University, Stanford, CA, 94305, United States 4 Ecology,\nEvolution, and Behavior Program, Michigan State University, East Lansing, MI 48824, United States 5\nW.K. Kellogg Biological Station, Michigan State University, Hickory Corners, MI 49060, United States 6\nSchool of Design and the Built Environment, Curtin University, Perth, WA, 6102, Australia 7 School of\nPlanning, Design and Construction, Michigan State University, East Lansing, MI, 48824, United States 8\nDepartment of Civil and Environmental Engineering, Technical University of Darmstadt, Darmstadt\n64287, Germany ¶ Corresponding author\n\nSummary\nThe global interest in moving towards a sustainable future has grown exponentially at all levels.\nThe United Nations’ Sustainable Development Goals (SDGs), adopted by world leaders in\n2015, provide an integrated framework to track progress toward sustainability (UN, 2019).\nTextual data, such as public statements posted on websites, organization reports, and scientific\npublications, is a rich source for evaluating the planned and ongoing efforts, as well as\nachievements towards sustainability. However, no computational tool exists to date that can\naccurately and efficiently identify SDG-related statements from these large amounts of text\ndata. To fill this gap, we developed the SDGdetector package in R (R Core Team, 2021) to\nmap textual data to specific goals and targets under the UN SDG framework for quantitative\nanalysis. This is the first open-source, high-resolution, and high-accuracy analytical package\nthat can identify which and how many SDG goals and targets are declared in any type of\ntext-based data frame or corpus. This package thus enables a unique way to monitor individuals’\nand organizations’ commitments and efforts towards advancing the 17 SDGs and 169 associated\ntargets.\n\nStatement of need\n\nThe Sustainable Development Goals (SDGs) agenda, adopted by all United Nations Member\nStates in 2015, provides a shared blueprint for nations, cities, corporations, research institutions,\nand individuals to track and plan their contributions to social, economic, and environmental\ntransformations (UN, 2019). Although considerable efforts and contributions have been made\nto use existing statistical data for SDG assessments, half of the 231 indicators listed in the global\nindicator framework for SDGs lack either established methodologies or available data for measuring and implementing the goals (https://unstats.un.org/sdgs/iaeg-sdgs/tier-classification).\nAs a complement to the commonly used statistical data, textual data (e.g., websites, organization or government reports, and scientific publications) are rarely considered but show\ngreat potential for becoming a rich and important data source to narrow this existing SDG\ndata gap (Cai, 2021; Chang et al., 2021). For example, by identifying SDG commitments",
+   "margin_text": "DOI: 10.21105/joss.05124\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Frederick Boehm\nReviewers:\n• @caleblucas\n• @csaybar\n\nSubmitted: 23 January 2023\nPublished: 12 April 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3404,
+   "char_end": 6673,
+   "text": "and contributions in text from legally-binding corporate annual reports, one can evaluate\nwhich SDGs are being mentioned (directly or indirectly) and to what extent corporations are\nmoving towards them. Or, published research papers could also be evaluated to link research\ninstitutions’ commitments to SDG progress. Manually reviewing and matching text corpora\nto specific SDGs or targets can be extremely time-consuming and costly. In addition, though\nconventional manual coding may achieve high accuracy, it faces precision issues because of\nintercoder reliability challenges. This is especially an issue when attempting to objectively\nclassify and map massive data into tens and hundreds of topic categories (e.g., the 169\nSDG targets). To address these challenges, we developed the SDGdetector package, which\nautomates the text analysis process via a text mining approach (Figure 1).\n\nFigure 1. Flowchart for identifying SDG-related statements from textual data.\nThe SDGdetector package was developed by (1) compiling six existing databases on SDG\nsearch queries (Bautista-Puig & Mauleón, 2019; Duran-Silva et al., 2019; Jayabalasingham et\nal., 2019; Schubert, 2020; UN, 2019; Vanderfeesten et al., 2020; Wulff & Meier, 2021); (2)\nreviewing all SDG targets and indicators (UN, 2019) to manually refine and update the search\nterms to create query dictionaries at the levels of the 17 SDGs and the 169 SDG targets (which\ncorrespond to the 231 SDG indicators); (3) manually assessing and improving the accuracy\nof these queries using thousands of randomly-selected statements from real-world corporate\nannual reports across multiple iterations; and (4) turning these queries into a lexical database\nfor text mining across large bodies of text and tabulating the matched SDGs and SDG targets.\nSDGdetector is a unique tool because it is by far the only one available that is equipped\nwith a database for detecting SDG-relevant statements at the target level. We are aware of\nanother useful R package (text2sdg)(Wulff & Meier, 2021), which mostly uses single words as\nsearch terms and was designed to only map text to SDGs at the goal level (coarser resolution).\nOur search queries in the comprehensive database further considered sentence structure to\nreduce noise hits, and can capture hits at both goal and target levels. In combination with\nthis database, the text mining approach, an artificial intelligence (AI) technology, enables us\nto use natural language processing to transform the unstructured text within documents into\nnormalized and structured data suitable for analysis and visualization. After repeated validation\nand calibration, this package has achieved high accuracy in detecting SDG-related statements\nwithin textual data (> 75.5%, measured by the alignment between the R package results and\nfour experts’ manually-coded results; see the “Accuracy Evaluation” section on GitHub for more\ninformation). Complete data and code necessary for reproducing this accuracy evaluation can\nbe found on our GitHub repository under the ./docs/accuracy_evaluation/ folder. Other\nsimilar tools, such as the text2sdg, however, did not report any accuracy evaluations.\nThis lightweight package has great potential to be useful in many disciplines with objectives to",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6675,
+   "char_end": 9313,
+   "text": "identify which SDGs and to what extent an entity is putting effort into them. This package\ncan be used in large-scale research projects in the field of corporate sustainability and urban\nscience. It can also be used in systematic reviews and syntheses of published literature and\npatents. The associated lexical database embedded within this R package can be also used for\ndeveloping similar applications in Python or other programming languages.\n\nFunctionality\n\nSDGdetector is an R (R Core Team, 2021) package that provides functions for three main\ntasks:\n(1) detecting whether a reported action aligns with any specific Goals (among the 17 SDGs)\nand Targets (among the 169 targets) under the Global indicator framework for Sustainable\nDevelopment Goals (UN, 2019).\n(2) estimating the priorities of sustainability contributions by counting how frequently a\nparticular Goal or Target is mentioned in the text report.\n(3) detecting which countries or regions are mentioned along with the SDG statements. For\nglobal studies, this function provides a means to show where the SDG efforts could be\npossibly implemented or have been planned.\nThe package is based on the tidyverse (Wickham et al., 2019) framework and is available on\nGitHub https://github.com/Yingjie4Science/SDGdetector.\n\nUsage\n\n(1) Data preparation. Textual data can come from a variety of sources, such as PDF files,\nHTML webpages, TXT, or Microsoft Word documents. The unit of text can be a clause,\na sentence, or a paragraph. For the best accuracy, we suggest users split a large chunk\nof text into sentence or clause levels for analysis. Users can use our function pdf2text()\nor self-defined functions to extract textual data from PDF files, clean the text, split the\ntext into sentences, and format the data in a dataframe.\n(2) Detect SDG goals and targets. The input can be a single sentence, or a dataframe that\ncontains many rows of sentences. If the input is a dataframe, users should designate\nwhich column to be used for SDG detection.\n# load package\nlibrary(SDGdetector)\n\n# a string as the input\ntext <- 'our goal is to mitigate climate change, end poverty, and reduce\ninequality globally'\nSDGdetector(x = text)\n\n# a dataframe as the input\ndf <- data.frame(col = c(\n'our goal is to end poverty globally',\n'this product contributes to slowing down climate change'))\nSDGdetector(x = df, col = col)\n\nIn addition to the lexical database included in the SDGdetector package, users can also add\ncustomized search queries to the lexical database.\n\n# A list of terms used to determine whether a sentence relates to SDG efforts\nterms_new <- c(\"improve\", \"farmer\", \"income\")",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9315,
+   "char_end": 10373,
+   "text": "# Use *AND* operator to combine the terms and generate a customized search query\n# (or called a matching pattern);\n# then add the query to the existing lexical database\nadd_sdg_pattern(sdg_id = 'SDG1_2', x = terms_new, operator = 'AND')\n\n(3) Detect countries or regions. To understand where the SDG efforts are implemented or\nplanned, users can use the function detect_region(). The result will return a list of\ncountry names in the ISO 3166-1 alpha-3 - three-letter country codes format.\ntext = 'China and USA devoted the largest efforts on solar energy'\ndetect_region(x = text)\n\n(4) Results and visualization. Users can summarize the detected SDG goals and targets by\nreport (or organization), by Goal, and by region. The package provides methods for\nvisualizing the SDG frequency, via its family of *plot_sdg_** functions. For instance,\ndata(\"sdgstat\")\ndf <- sdgstat\n\n# plot SDG on a bar plot\nplot_sdg_bar(data = df, sdg = SDG, value = Value)\n\n# plot SDG by country on a map\nplot_sdg_map(data = df, sdg = SDG, value = Value, country = Country, by_sdg = F)",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10375,
+   "char_end": 12463,
+   "text": "Acknowledgements\n\nThe authors acknowledge contributions from UN Global Sustainability Index Institute (UNGSII)\nFoundation during the genesis of this project. We thank Racheline Maltese for her input in\ndeveloping the SDG search terms during the early stages of this project. This work was funded\nby the National Science Foundation (grant numbers: DEB-1924111, OAC-2118329). VFF was\nsupported by the National Science Foundation Graduate Research Fellowship Program (Fellow\nID: 2018253044) and the Michigan State University Enrichment Fellowship.\n\nReferences\n\nBautista-Puig, N., & Mauleón, E. (2019). Unveiling the path towards sustainability: Is there a\nresearch interest on sustainable goals? ISSI, II, 2770-2771. ISBN: 978-88-338-1118-5\nCai, M. (2021). Natural language processing for urban research: A systematic review. Heliyon,\n7(3), e06322. https://doi.org/10.1016/j.heliyon.2021.e06322\nChang, T., DeJonckheere, M., Vydiswaran, V. G. V., Li, J., Buis, L. R., & Guetterman, T.\nC. (2021). Accelerating Mixed Methods Research With Natural Language Processing of\nBig Text Data. Journal of Mixed Methods Research, 15(3), 398-412. https://doi.org/10.\n1177/15586898211021196\nDuran-Silva, N., Fuster, E., Massucci, F. A., & Quinquillà, A. (2019). A controlled vocabulary\ndefining the semantic perimeter of Sustainable Development Goals. Zenodo. https:\n//doi.org/10.5281/zenodo.3567769\nJayabalasingham, B., Boverhof, R., Agnew, K., & Klein, L. (2019). Identifying research\nsupporting the United Nations Sustainable Development Goals. 1. https://doi.org/10.\n17632/87txkw7khs.1\nR Core Team. (2021). R: A language and environment for statistical computing. https:\n//www.R-project.org/\nSchubert, G. (2020). Scientific publications on sustainable development. Stockholm University Library. https://www.su.se/polopoly_fs/1.530251.1607009534!/menu/standard/file/\nsdg-publikationer-2010-2019_gabor_rev3.pdf\nUN. (2019). Global indicator framework for the Sustainable Development Goals and targets of\nthe 2030 Agenda for Sustainable Development. https://unstats.un.org/sdgs/indicators/\nindicators-list/",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12465,
+   "char_end": 13179,
+   "text": "Vanderfeesten, M., Otten, R., & Spielberg, E. (2020). Search Queries for ”Mapping Research\nOutput to the Sustainable Development Goals (SDGs)” v5.0. Zenodo. https://doi.org/10.\n5281/zenodo.3817445\nWickham, H., Averick, M., Bryan, J., Chang, W., McGowan, L. D., François, R., Grolemund,\nG., Hayes, A., Henry, L., Hester, J., Kuhn, M., Pedersen, T. L., Miller, E., Bache, S.\nM., Müller, K., Ooms, J., Robinson, D., Seidel, D. P., Spinu, V., … Yutani, H. (2019).\nWelcome to the Tidyverse. Journal of Open Source Software, 4(43), 1686. https://doi.\norg/10.21105/joss.01686\nWulff, D. U., & Meier, D. S. (2021). text2sdg: Detecting UN Sustainable Development Goals\nin Text. Zenodo. https://doi.org/10.5281/zenodo.5553980",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P670",
+ "doi": "10.21105/jose.00065",
+ "title": "BeamBending: a teaching aid for 1-D shear force and bending moment diagrams",
+ "pdf_file": "data/pdfs/D12/10.21105.jose.00065.pdf",
+ "pdf_sha256": "e1cfba3f66386522f69299ce1f2307a96cd495e311822f5111082b6350871203",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 140,
+   "doc_offset": 140,
+   "heading_end": 147,
+   "bbox": [
+    166.9,
+    270.2,
+    228.2,
+    284.5
+   ],
+   "section_end": 1537
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1537,
+   "doc_offset": 1537,
+   "heading_end": 1554,
+   "bbox": [
+    166.9,
+    635.2,
+    293.0,
+    649.5
+   ],
+   "section_end": 3609
+  },
+  {
+   "heading": "Functionality and Usage",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1476,
+   "doc_offset": 3609,
+   "heading_end": 3632,
+   "bbox": [
+    166.9,
+    684.5,
+    325.0,
+    698.9
+   ],
+   "section_end": 5586
+  },
+  {
+   "heading": "Example",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1738,
+   "doc_offset": 5586,
+   "heading_end": 5593,
+   "bbox": [
+    166.9,
+    659.8,
+    213.0,
+    671.7
+   ],
+   "section_end": 6067
+  },
+  {
+   "heading": "Recent Uses",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 224,
+   "doc_offset": 6067,
+   "heading_end": 6078,
+   "bbox": [
+    166.9,
+    585.6,
+    248.1,
+    599.9
+   ],
+   "section_end": 6404
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 561,
+   "doc_offset": 6404,
+   "heading_end": 6414,
+   "bbox": [
+    166.9,
+    689.6,
+    237.6,
+    704.0
+   ],
+   "section_end": 7853
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2131,
+   "text": "BeamBending: a teaching aid for 1-D shear force and\nbending moment diagrams\n\nAlfredo R. Carella1\n\n1 OsloMet - Oslo Metropolitan University\n\nSummary\n\nBeamBending is both an educational module and a Python package, based mainly on\nHunter (2007), Oliphant (2006) and Meurer et al. (2017) It is intended to serve as a\nteaching aid during a first course in Statics. This module aims to enhance clarity and\nprovide visual hands-on examples while introducing the concepts of:\n\n• stresses on slender one-dimensional solids (i.e. beams)\n• normal force, shear force, and bending moment diagrams\n\nThe package documentation includes a simple (but still rigorous enough) explanation of\nthe background theory, inspired in Beer, Russell Johnston, Dewolf, & Mazurek (2017) and\nBell (2015). It is assumed that the students understand static equilibrium of flat rigid\nbodies, but a short recap is provided. Code snippets that reproduce the theory examples\nare presented next to each result.\nThe package can be used by\n\n• teachers who want to automatically create problem sets with their solutions (easily\nscriptable, random-problem-generator friendly);\n• students who want to verify their solutions to introductory problem sets;\n• students who like to play with example problems and receive immediate visual\nfeedback (i.e. about how simple modifications to imposed loads affect the resulting\nreaction forces and internal stresses).\n\nThe beambending package is ready for installation using pip or can be tested online using\nthe provided Jupyter notebook.\n\nStatement of Need\n\nStatics courses in undergraduate engineering programs are sometimes taught before the\nknowledge of the relevant mathematical tools (i.e. simple calculus and linear vector algebra) is fully mature. Introducing a topic that resembles the mindset of calculus and\nemploys an unintuitive standard sign convention, on top of a wobbly mathematical foundation, makes it fairly common for students to get lost in the calculations.\nThis package/module aims to bridge this gap and simplify students’ first contact with\nthis challenging new topic by working on two fronts simultaneously:",
+   "margin_text": "DOI: 10.21105/jose.00065\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 10 July 2019\nPublished: 02 September 2019\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2133,
+   "char_end": 3846,
+   "text": "• Explain the background theory from a simple example with focus on connecting\nthe mathematical description with the physical beam model (beambending code\nsnippets are interleaved to illustrate how the package works).\n• Provide a temporary scaffolding that helps to establish an immediate visual association between beam load states and internal stresses.\n\nSeveral online tools with similar functionality are currently available, such as Beam Guru\n(2019), Structural Beam Deflection and Stress Calculators (2019), SkyCiv Beam (2017),\nMechaniCalc (2019), Engineers Edge (2019), WebStructural (2019), Beam Calculator\nOnline (2019), and Steel Beam Calculator (2019). Most of them expose only a graphical\nuser interface to the user, eliminating the need to write any code; roughly half of the\nsurveyed tools are free while others charge monthly subscriptions, and only a few include\na theoretical module or present to the user a detailed solution procedure for the problems.\nThis feature comparison is presented in Table 1.\n\nThere are three main differences between the beambending package and the rest of the\nreviewed tools:\n\n• Arbitrary distributed load functions are accepted (as long as sympy can parse them),\ni.e. they are not restricted to constants or linear functions.\n• The package (and parts of it) can be called from regular Python code, which makes\nit easy to automatically generate problem sets with solutions.\n• It is not only free but also completely open-source.\n\nFunctionality and Usage\n\nA typical use case of the beambending package always involves creating an instance of\nthe Beam class. The class constructor takes an optional length argument, which defaults\nto 10 in case no argument is provided.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3848,
+   "char_end": 5841,
+   "text": "from beambending import Beam\nbeam = Beam(9) # Initialize a Beam object of length 9m\n\nAfter a Beam object is created, the properties corresponding to the x-coordinates of the\npinned and rolling supports must be defined.\n\nbeam.pinned_support = 2\n# x-coordinate of the pinned support\nbeam.rolling_support = 7 # x-coordinate of the rolling support\n\nNote that the Beam class currently supports only statically determined beams with (exactly) one pinned and one roller support.\nEach load applied to the beam requires an instance of one of the load classes Distribut\nedLoadH, DistributedLoadV, PointLoadH, or PointLoadV. The load classes are simply\nnamedtuples, and make the resulting scripts easier to read by making the user’s intention\nexplicit. The symbolic variable x, also defined by the module, is used for defining variable\ndistributed loads.\n\nfrom beambending import DistributedLoadV, PointLoadH, PointLoadV, x\n\nThe loads can be applied to the Beam by passing an iterable (list or tuple) to the method\nadd_loads.\n\nbeam.add_loads((\n# 10kN pointing right, at x=3m\nPointLoadH(10, 3),\n# 20kN downwards, at x=3m\nPointLoadV(-20, 3),\n# 10 kN/m, downward, for 3m <= x <= 9m\nDistributedLoadV(-10, (3, 9)),\n# Variable load, for 0m <= x <= 2m\nDistributedLoadV(-20 + x**2, (0, 2)),\n))\n\nAfter the problem is fully defined (beam length + placement of supports + loads), the plot\nmethod can be invoked to plot a sketch of the loaded beam together with its corresponding\nload diagrams (normal force, shear force and bending moment).\n\nfig = beam.plot()\n\nThe plot method is actually a wrapper that combines these four methods: plot_beam\n_diagram, plot_normal_force, plot_shear_force and plot_bending_moment into a\nsingle A4-sized printer-friendly plot.\n\nExample\n\nThe following example, provided within the package documentation, summarizes the explanation above. The output is shown in Figure 1.\n\nfrom beambending import Beam, DistributedLoadV, PointLoadH, PointLoadV, x\nbeam = Beam(9)\nbeam.pinned_support = 2",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5843,
+   "char_end": 6564,
+   "text": "beam.rolling_support = 7\nbeam.add_loads((\nPointLoadH(10, 3),\nPointLoadV(-20, 3),\nDistributedLoadV(-10, (3, 9)),\nDistributedLoadV(-20 + x**2, (0, 2)),\n))\nfig = beam.plot()\n\nFigure 1: Output corresponding to the example code\n\nRecent Uses\n\nThe beambending package was developed as a teaching aid for the Statics course in the\nAutumn 2019 semester at OsloMet - Oslo Metropolitan University. Beta versions were\ntried and commented by students during the Autumn 2018 semester, but the effectiveness\nof the tool has not been tested with large groups of students yet.\n\nReferences\n\nBeam Calculator Online. (2019). http://rascheta.net/beamuk/; Accessed on 2019-08-22.\nBeam Guru. (2019). http://beamguru.com; Accessed on 2019-08-22.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6566,
+   "char_end": 7853,
+   "text": "Beer, F., Russell Johnston, E., Dewolf, J. T., & Mazurek, D. (2017). Statics and Mechanics of Materials (Second Edition.). McGraw-Hill Education.\nBell, K. (2015). Konstruksjonsmekanikk - Del I: Likevektslære. Fagbokforlaget.\nEngineers Edge. (2019). https://www.engineersedge.com/; Accessed on 2019-08-22.\nHunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing in Science &\nEngineering, 9(3), 90-95. doi:10.1109/MCSE.2007.55\nMechaniCalc. (2019). https://mechanicalc.com/calculators/beam-analysis/; Accessed on\n2019-08-22.\nMeurer, A., Smith, C. P., Paprocki, M., Čertík, O., Kirpichev, S. B., Rocklin, M., Kumar,\nA., et al. (2017). SymPy: symbolic computing in Python. PeerJ Computer Science, 3,\ne103. doi:10.7717/peerj-cs.103\nOliphant, T. E. (2006). A guide to NumPy (Vol. 1). Trelgol Publishing USA.\nSkyCiv Beam. (2017). https://skyciv.com/structural-software/beam-analysis-software/;\nAccessed on 2019-08-22.\nSteel Beam Calculator. (2019). https://www.steelbeamcalculator.com/; Accessed on\n2019-08-22.\nStructural Beam Deflection and Stress Calculators. (2019). https://www.amesweb.info/\nStructuralBeamDeflection/BeamDeflectionCalculators.aspx; Accessed on 2019-08-22.\nWebStructural. (2019). https://webstructural.com/shear-and-moment-diagram.html;\nAccessed on 2019-08-22.",
+   "margin_text": ""
+  }
+ ]
+}

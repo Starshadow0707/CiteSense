@@ -1,0 +1,151 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P402",
+ "doi": "10.21105/joss.04898",
+ "title": "localcovid19now: processing and mapping COVID-19 case data at subnational scales",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.04898.pdf",
+ "pdf_sha256": "8595e8fdb4fec8d474969aa7eda778d7d995a3152a56d6b00fc12ece5c5d4e3e",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1087,
+   "doc_offset": 1087,
+   "heading_end": 1094,
+   "bbox": [
+    166.9,
+    373.1,
+    223.2,
+    387.0
+   ],
+   "section_end": 1753
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1753,
+   "doc_offset": 1753,
+   "heading_end": 1770,
+   "bbox": [
+    166.9,
+    513.1,
+    279.9,
+    527.0
+   ],
+   "section_end": 7106
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 431,
+   "doc_offset": 7106,
+   "heading_end": 7122,
+   "bbox": [
+    166.9,
+    180.2,
+    281.3,
+    194.1
+   ],
+   "section_end": 7596
+  },
+  {
+   "heading": "Author contributions",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 921,
+   "doc_offset": 7596,
+   "heading_end": 7616,
+   "bbox": [
+    166.9,
+    296.3,
+    291.0,
+    310.2
+   ],
+   "section_end": 7956
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1281,
+   "doc_offset": 7956,
+   "heading_end": 7966,
+   "bbox": [
+    166.9,
+    388.5,
+    231.8,
+    402.4
+   ],
+   "section_end": 13548
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3380,
+   "text": "localcovid19now: processing and mapping COVID-19\ncase data at subnational scales\nStephen J. Beckett 1¶, Freyja A. Brandel-Tanis 2,3, Quan Nguyen1,4,\nAroon T. Chande 5, Lavanya Rishishwar 1,5, Clio Andris 2,6, and Joshua\nS. Weitz 1,7,8\n\n1 School of Biological Sciences, Georgia Institute of Technology, Atlanta, GA, United States of America\n2 School of City and Regional Planning, Georgia Institute of Technology, Atlanta, GA, United States of\nAmerica 3 School of Civil and Environmental Engineering, Georgia Institute of Technology, Atlanta, GA,\nUnited States of America 4 School of Chemical and Biomolecular Engineering, Georgia Institute of\nTechnology, Atlanta, GA, United States of America 5 Applied Bioinformatics Laboratory, Georgia\nInstitute of Technology, Atlanta, GA, United States of America 6 School of Interactive Computing,\nGeorgia Institute of Technology, Atlanta, GA, United States of America 7 School of Physics, Georgia\nInstitute of Technology, Atlanta, GA, United States of America 8 Institut de Biologie, École Normale\nSupérieure, Paris, France ¶ Corresponding author\n\nSummary\nThe localcovid19now R package provides functionality to load, unify and visualize recent\nCOVID-19 case data at subnational scales in order to provide localized situational reports and\nimprove understanding of the scale of local COVID-19 transmission. The package loads data\nfrom a variety of data sources and returns the most recent estimate of recorded per capita\nactive COVID-19 infections, the date of the most recent report, and the geometry of each\nregion. These data can then be visualized via mapping documented per capita active infections.\nWe also provide functionality to visualize the risk of exposure to COVID-19, given a particular\nevent size.\n\nStatement of need\nThe COVID-19 global pandemic has led to hundreds of millions of recorded cases, over\nsix million recorded deaths, and critical pressures on health and economic systems (World\nHealth Organization, 2022). A key challenge in mitigating ongoing spread is that disease\ntransmission and human behavior are coupled (Bavel et al., 2020; Funk et al., 2010; Weitz\net al., 2020). Coupled viral and human dynamics have limited the predictive window of\ninfectious disease models (including those of COVID-19), while also catalyzing efforts to\ndevelop awareness campaigns that leverage localized real-time information to inform the\npublic and mitigate transmission. Beginning in May 2020, our team launched the COVID-19\nEvent Risk Tool (https://covid19risk.biosci.gatech.edu/), a situational dashboard with maps\nestimating exposure risk to COVID-19 across counties in the US (Chande et al., 2020). We\nuse the number of active cases per capita and an assumed case ascertainment bias to estimate\ncurrent local COVID-19 prevalence 𝑝. We then quantify and visualize COVID-19 exposure\nrisk 𝜅 (%) within a group of size 𝑛 as 𝜅 = 100 × (1 − (1 − 𝑝)𝑛). Since launch, more\nthan 16M individuals have accessed the site and several similar international efforts have\nbeen initiated, e.g., for Italy (Eventi e Covid-19, 2020), Spain (Eventos y Covid-19, 2020),\nMexico (COVID-19 México, 2020), Argentina (Cassese, 2020). Here, in the localcovid19now\nR package, we extend our initial release (Chande et al., 2020) to develop a pipeline to combine\npopulation estimates, COVID-19 case data, and spatial geometry such that risk estimates can",
+   "margin_text": "DOI: 10.21105/joss.04898\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Gabriela Alessio Robles\n\nReviewers:\n• @richelbilderbeek\n• @mbkumar\n• @welch16\n• @Epic19mz\n\nSubmitted: 22 September 2022\nPublished: 21 January 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3382,
+   "char_end": 6673,
+   "text": "be performed at localized scales across multiple countries. Our package aims to facilitate the\nprocess of downloading and visualizing recent COVID-19 data, in support of public health\nresearch and campaigns to inform and alert the public of the ongoing risk of transmission - and\nis of particular interest to public health scientists and researchers, epidemiologists, community\nleaders, and policymakers.\nOur work is complementary to existing efforts to provide localized COVID-19 data across\nmultiple countries, e.g., (Dong et al., 2020; Guidotti & Ardia, 2020; Palmer et al., 2021;\nWahltinez & others, 2020). Via localcovid19now, we focus on aggregating recent case data\nrather than assembling a timeseries of all different COVID-19 data metrics. We use recent\ncase data as the basis for providing localized real-time estimates of active cases. Additionally,\nspatial coverage differs among existing aggregate efforts to harmonize COVID-19 data. In\norder to maximize geographic coverage, the localcovid19now package pulls in data collated by\nJohn Hopkins U CSSE (Dong et al., 2020), from Google COVID-19 Open Data (Wahltinez &\nothers, 2020), the Humanitarian Data Exchange, the COVID-19 Data Hub Guidotti (2022),\nand the WHO European Region COVID19 Subnational Explorer (WHO-EURO COVID19\nSubnational Explorer, 2020). We also include additional governmental/volunteer curated\nsubnational datasets, e.g., (Berry et al., 2021; Cota, 2020; Jefferies et al., 2020), (a full list of\nsources is provided with the package). Individual sources store data in different file formats,\nlanguages and file structures requiring tailored data retrieval strategies. Given that as time\nprogresses and needs or efforts of those maintaining COVID-19 datasets change, the sourced\ndatasets may change formats (e.g., Czechia added an extra identifier column to their dataset in\nNovember 2021 (Komenda et al., 2020)), change reporting areas (e.g., administrative border\nchanges in the Netherlands), become deprecated (e.g., Cuba which last updated in September\n2021), or otherwise be forced offline (e.g., Ireland (McNamee, 2021)). For this reason we\nhave modularized our data reading process such that errors in one part of the pipeline do not\nprevent the loading of other datasets. An example of the number of active cases per 100,000\nindividuals as read and visualized via the localcovid19now pipeline is shown in Figure 1.\n\nFigure 1: Active cases per 100,000 people (as of 9 December 2022). Greyscale polygons denote areas where data estimates are over 30 days old, which we show here to show the current package\nscope. This map was created using the localcovid19now package by running the code: GlobalMap\n= LoadData(dropNAcountries=FALSE); PerCapitaMap_tmap(GlobalMap,100000). More examples are\nshown on the packages homepage.\n\nOur motivation in developing this project is to provide data-driven localized epidemic information\nthat connects case data to potential exposure risk. While individual perception of COVID-19\nexposure risk is linked to the utilization of risk-reducing actions, individual assessment of risk\nhas been found to be generally uncorrelated to estimated exposure risk (Sinclair, Hakimi, et al.,\n2021). In contrast, communicating infection exposure risk estimates, as we do at the COVID-19",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6675,
+   "char_end": 9853,
+   "text": "Event Risk Tool, has been shown as an effective intervention in realigning perceptions of\nlocalized event risks (Sinclair, Hakimi, et al., 2021; Sinclair, Stanley, et al., 2021; Sinclair et\nal., 2022). The package additionally includes functionality to help users visualize data (via\nleaflet (Cheng et al., 2021) or tmap (Tennekes, 2018)), including that of per capita active\ndocumented infections and estimated event-based risk.\n\nAcknowledgements\nWe thank Seolha Lee for her contributions to developing the COVID-19 Event Risk Tool. We\nthank Kaitlyn Johnson, Robel Kassa, and Leo Wolansky for constructive feedback. Development\nof the localcovid19now package was supported by funds from the Centers for Disease Control\nand Prevention (75D30121P10600), The Rockefeller Foundation (11356), the Charities in Aid\nFoundation, the Marier Cunningham Foundation, and the Chaire Blaise Pascal funds of the\nÎle-de-France region.\n\nAuthor contributions\nSJB led the project. SJB, FAB, QN and ATC contributed to dataset collection and coding\nmethods for data curation. SJB, FAB and ATC contributed to package development. LR,\nCA, and JSW provided substantial contributions via decision and design guidance, and project\nmanagement. SJB wrote the manuscript with contributions from all authors.\n\nReferences\nBavel, J. J. V., Baicker, K., Boggio, P. S., Capraro, V., Cichocka, A., Cikara, M., Crockett, M.\nJ., Crum, A. J., Douglas, K. M., Druckman, J. N., & others. (2020). Using social and\nbehavioural science to support COVID-19 pandemic response. Nature Human Behaviour,\n4(5), 460-471. https://doi.org/10.1038/s41562-020-0884-z\nBerry, I., O’Neill, M., Sturrock, S. L., Wright, J. E., Acharya, K., Brankston, G., Harish,\nV., Kornas, K., Maani, N., Naganathan, T., & others. (2021). A sub-national real-time\nepidemiological and vaccination database for the COVID-19 pandemic in canada. Scientific\nData, 8(1), 1-10. https://doi.org/10.1038/s41597-021-00955-2\nCassese, N. (2020). Fiestas de fin de año. Calculá el riesgo de cruzarte un infectado según tu\nlugar de festejo y la cantidad de invitados. (accessed September 8, 2022) https://www.\nlanacion.com.ar/sociedad/fiestas-fin-ano-calcula-riesgo-coronavirus-infectado-nid2548498/\n#/.\nChande, A., Lee, S., Harris, M., Nguyen, Q., Beckett, S. J., Hilley, T., Andris, C., & Weitz,\nJ. S. (2020). Real-time, interactive website for US-county-level COVID-19 event risk\nassessment. Nature Human Behaviour, 4(12), 1313-1319. https://doi.org/10.1038/\ns41562-020-01000-9\nCheng, J., Karambelkar, B., & Xie, Y. (2021). Leaflet: Create interactive web maps with the\nJavaScript ’leaflet’ library. https://CRAN.R-project.org/package=leaflet\nCota, W. (2020). Monitoring the number of COVID-19 cases and deaths in Brazil at municipal\nand federative units level. SciELO Preprints. https://doi.org/10.1590/SciELOPreprints.362\nCOVID-19 méxico. (2020). (accessed September 8, 2022) https://adrian-acuna.shinyapps.io/\nDashboard-MX-v3/_w_33ffcba1/#shiny-tab-Riesgo.\nDong, E., Du, H., & Gardner, L. (2020). An interactive web-based dashboard to track\nCOVID-19 in real time. The Lancet Infectious Diseases, 20(5), 533-534. https://doi.org/\n10.1016/S1473-3099(20)30120-1",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9855,
+   "char_end": 13382,
+   "text": "Eventi e covid-19. (2020). (accessed September 8, 2022) https://covid19eventi.datainterfaces.\norg/.\nEventos y covid-19. (2020). (accessed September 8, 2022) https://eventosycovid19.es/.\nFunk, S., Salathé, M., & Jansen, V. A. (2010). Modelling the influence of human behaviour on\nthe spread of infectious diseases: A review. Journal of the Royal Society Interface, 7(50),\n1247-1256. https://doi.org/10.1098/rsif.2010.0142\nGuidotti, E. (2022). A worldwide epidemiological database for COVID-19 at fine-grained spatial\nresolution. Scientific Data, 9(1), 112. https://doi.org/10.1038/s41597-022-01245-1\nGuidotti, E., & Ardia, D. (2020). COVID-19 Data Hub. Journal of Open Source Software,\n5(51), 2376. https://doi.org/10.21105/joss.02376\nJefferies, S., French, N., Gilkison, C., Graham, G., Hope, V., Marshall, J., McElnay, C., McNeill,\nA., Muellner, P., Paine, S., & others. (2020). COVID-19 in New Zealand and the impact\nof the national response: a descriptive epidemiological study. The Lancet Public Health,\n5(11), e612-e623. https://doi.org/10.1016/S2468-2667(20)30225-5\nKomenda, M., Panoška, P., Bulhart, V., Žofka, J., Brauner, T., Hak, J., Jarkovský, J.,\nMužík, J., Blaha, M., Kubát, J., Klimeš, D., Langhammer, P., Daňková, Š., Májek,\nO., Bartůňková, M., & Dušek, L. (2020). COVID‑19: Přehled aktuální situace v ČR.\nOnemocnění aktuálně [online]. Praha: Ministerstvo zdravotnictví ČR, 2020 [cit. 09.05.2022].\nhttps://onemocneni-aktualne.mzcr.cz/covid-19\nMcNamee, M. S. (2021). CHSE cyber-attack: Irish health service still recovering months after\nhack. (accessed September 8, 2022) https://www.bbc.com/news/world-europe-58413448.\nPalmer, J., Sherratt, K., Martin-Nielsen, R., Bevan, J., Gibbs, H., Funk, S., Abbott, S.,\nGroup, C. C. W., & others. (2021). Covidregionaldata: Subnational data for COVID-19\nepidemiology. Journal of Open Source Software, 6(63), 3290. https://doi.org/10.21105/\njoss.03290\nSinclair, A. H., Hakimi, S., Stanley, M. L., Adcock, R. A., & Samanez-Larkin, G. R. (2021).\nPairing facts with imagined consequences improves pandemic-related risk perception.\nProceedings of the National Academy of Sciences, 118(32). https://doi.org/10.1073/pnas.\n2100970118\nSinclair, A. H., Stanley, M. L., Hakimi, S., Cabeza, R., Adcock, R. A., & Samanez-Larkin, G.\nR. (2021). Imagining a personalized scenario selectively increases perceived risk of viral\ntransmission for older adults. Nature Aging, 1(8), 677-683. https://doi.org/10.1038/\ns43587-021-00095-7\nSinclair, A. H., Taylor, M., Brandel-Tanis, F., Davidson, A., Chande, A. T., Rishishwar, L.,\nAndris, C. M., Adcock, R. A., Weitz, J. S., Samanez-Larkin, G., & Beckett, S. J. (2022).\nReal-time interventions counteract COVID-19 risk misestimation in the United States.\nPsyArXiv. https://doi.org/10.31234/osf.io/v8tdf\nTennekes, M. (2018). tmap: Thematic maps in R. Journal of Statistical Software, 84(6), 1-39.\nhttps://doi.org/10.18637/jss.v084.i06\nWahltinez, O., & others. (2020). COVID-19 Open-Data: curating a fine-grained, global-scale\ndata repository for SARS-CoV-2. https://goo.gle/covid-19-open-data\nWeitz, J. S., Park, S. W., Eksin, C., & Dushoff, J. (2020). Awareness-driven behavior changes\ncan shift the shape of epidemics away from peaks and toward plateaus, shoulders, and\noscillations. Proceedings of the National Academy of Sciences, 117(51), 32764-32771.\nhttps://doi.org/10.1073/pnas.2009911117\nWHO-EURO COVID19 subnational explorer. (2020). (accessed September 8, 2022) https:\n//experience.arcgis.com/experience/3a056fc8839d47969ef59949e9984a71.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13384,
+   "char_end": 13548,
+   "text": "World Health Organization. (2022). COVID-19 weekly epidemiological update, edition 107, 31\nAugust 2022 (pp. 11 p.) [Technical documents]. World Health Organization.",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P162",
+ "doi": "10.21105/joss.05702",
+ "title": "BayesFlow: Amortized Bayesian Workflows With Neural Networks",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.05702.pdf",
+ "pdf_sha256": "97366b7977a22b0dffae4accc4518551e1a947deb4651dd8a4d27b24984a806f",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 662,
+   "doc_offset": 662,
+   "heading_end": 669,
+   "bbox": [
+    166.9,
+    329.3,
+    223.2,
+    343.2
+   ],
+   "section_end": 3866
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 918,
+   "doc_offset": 3866,
+   "heading_end": 3883,
+   "bbox": [
+    166.9,
+    303.7,
+    283.6,
+    317.6
+   ],
+   "section_end": 8097
+  },
+  {
+   "heading": "Related Software",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1326,
+   "doc_offset": 8097,
+   "heading_end": 8113,
+   "bbox": [
+    166.9,
+    323.6,
+    270.2,
+    337.6
+   ],
+   "section_end": 10204
+  },
+  {
+   "heading": "Availability, Development, and Documentation",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 3433,
+   "doc_offset": 10204,
+   "heading_end": 10248,
+   "bbox": [
+    166.9,
+    648.9,
+    448.8,
+    662.8
+   ],
+   "section_end": 10755
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 10755,
+   "heading_end": 10770,
+   "bbox": [
+    166.9,
+    102.0,
+    274.6,
+    115.9
+   ],
+   "section_end": 11756
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1001,
+   "doc_offset": 11756,
+   "heading_end": 11766,
+   "bbox": [
+    166.9,
+    289.7,
+    231.8,
+    303.6
+   ],
+   "section_end": 19946
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2946,
+   "text": "BayesFlow: Amortized Bayesian Workflows With\nNeural Networks\nStefan T. Radev 1*¶, Marvin Schmitt 2*, Lukas Schumacher 3, Lasse\nElsemüller 3, Valentin Pratz 4, Yannik Schälte 5, Ullrich Köthe 4*, and\nPaul-Christian Bürkner 2,6*\n\n1 Cluster of Excellence STRUCTURES, Heidelberg University, Germany 2 Cluster of Excellence SimTech,\nUniversity of Stuttgart, Germany 3 Institute for Psychology, Heidelberg University, Germany 4 Visual\nLearning Lab, Heidelberg University, Germany 5 Life and Medical Sciences Institute, University of Bonn,\nGermany 6 Department of Statistics, TU Dortmund University, Germany ¶ Corresponding author *\nThese authors contributed equally.\n\nSummary\nModern Bayesian inference involves a mixture of computational techniques for estimating,\nvalidating, and drawing conclusions from probabilistic models as part of principled workflows for\ndata analysis (Bürkner et al., 2022; Gelman et al., 2020; Schad et al., 2021). Typical problems\nin Bayesian workflows are the approximation of intractable posterior distributions for diverse\nmodel types and the comparison of competing models of the same process in terms of their\ncomplexity and predictive performance. However, despite their theoretical appeal and utility,\nthe practical execution of Bayesian workflows is often limited by computational bottlenecks:\nObtaining even a single posterior may already take a long time, such that repeated estimation\nfor the purpose of model validation or calibration becomes completely infeasible.\nBayesFlow provides a framework for simulation-based training of established neural network\narchitectures, such as transformers (Vaswani et al., 2017) and normalizing flows (Papamakarios\net al., 2021), for amortized data compression and inference. Amortized Bayesian inference\n(ABI), as implemented in BayesFlow, enables users to train custom neural networks on model\nsimulations and re-use these networks for any subsequent application of the models. Since\nthe trained networks can perform inference almost instantaneously (typically well below one\nsecond), the upfront neural network training is quickly amortized. For instance, amortized\ninference allows us to test a model’s ability to recover its parameters (Schad et al., 2021) or\nassess its simulation-based calibration (Säilynoja et al., 2022; Talts et al., 2018) for different\ndata set sizes in a matter of seconds, even though this may require the estimation of thousands\nof posterior distributions. BayesFlow offers a user-friendly API, which encapsulates the details\nof neural network architectures and training procedures that are less relevant for the practitioner\nand provides robust default implementations that work well across many applications. At the\nsame time, BayesFlow implements a modular software architecture, allowing machine learning\nscientists to modify every component of the pipeline for custom applications as well as research\nat the frontier of Bayesian inference.",
+   "margin_text": "DOI: 10.21105/joss.05702\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Øystein Sørensen\nReviewers:\n• @sandeshkatakam\n• @LoryPack\n\nSubmitted: 27 June 2023\nPublished: 22 September 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2948,
+   "char_end": 6769,
+   "text": "S im u la to r\nP r i o r\nSimulator\nData\nParameters\nPrior\nC on t ex t\nC o n t e xt\n\nConfigurator\n\nConditions: Data\nConditions: Parameters\nS u m m a r y\nD ir e c t\nD ir e c t\nS u m m a r y\nParameters\nData\nC o n d iti o n s Co nd i t io ns\nCo nd i t io ns C o n d iti o n s\n\nSummary\nSummary\nNetwork\nNetwork\n\nApproximate Posterior\nApproximate Joint\nApproximate Likelihood\nP o s t er i o r\n→ M a r g in a l L ik el i h o o d E s t im a t io n\nL ik e l ih o o d\n→ P o s t e ri o r E s ti m a ti o n\nN e t w o r k\nN e t w o r k\n→ L ik e li h o o d E st im a t io n\n→ O u t - O f -S i m u l at io n Detection\n→ Po s t er io r P r ed i c ti v e E st i m a ti o n\n→ Su r ro g a t e S im u la ti o n s\n→ Posterior Contraction Diagnostic\n→ Model Comparison\n→ PPL Integration\n→ Simulation-Based Calibration\n→ Joint SBC\n\nFigure 1: BayesFlow defines a formal workflow for data generation, neural approximation, and model\ncriticism.\n\nStatement of Need\nBayesFlow embodies functionality that is specifically designed for building and validating\namortized Bayesian workflows with the help of neural networks. Figure 1 outlines a typical\nworkflow in the context of amortized posterior and likelihood estimation. A simulator coupled\nwith a prior defines a generative Bayesian model. The generative model may depend on various\n(optional) context variates like varying numbers of observations, design matrices, or positional\nencodings. The generative scope of the model and the range of context variables determine the\nscope of amortization, that is, over which types of data the neural approximator can be applied\nwithout re-training. The neural approximators interact with model outputs (parameters, data)\nand context variates through a configurator. The configurator is responsible for carrying out\ntransformations (e.g., input normalization, double-to-float conversion, etc.) that are not part\nof the model but may facilitate neural network training and convergence.\nFigure 1 also illustrates an example configuration of four neural networks: 1) a summary\nnetwork to compress simulation outcomes (individual data points, sets, or time series) into\ninformative embeddings; 2) a posterior network to learn an amortized approximate posterior;\nand 3) another summary network to compress simulation inputs (parameters) into informative\nembeddings; and 4) a likelihood network to learn an amortized approximate likelihood. Figure 1\ndepicts the standalone and joint capabilities of the networks when applied in isolation or in\ntandem. The input conditions for the posterior and likelihood networks are partitioned by\nthe configurator: Complex (“summary”) conditions are processed by the respective summary\nnetwork into embeddings, while very simple (“direct”) conditions can bypass the summary\nnetwork and flow straight into the neural approximator.\nCurrently, the software features four key capabilities for enhancing Bayesian workflows, which\nhave been described in the referenced works:\n1. Amortized posterior estimation: Train a generative network to efficiently infer full\nposteriors (i.e., solve the inverse problem) for all existing and future data compatible\nwith a simulation model (Radev, Mertens, et al., 2020).\n2. Amortized likelihood estimation: Train a generative network to efficiently emulate a\nsimulation model (i.e., solve the forward problem) for all possible parameter configurations\nor interact with external probabilistic programs (Boelts et al., 2022; Radev et al., 2023).\n3. Amortized model comparison: Train a neural classifier to recognize the “best” model\nin a set of competing candidates (Elsemüller et al., 2023; Radev, D’Alessandro, et al.,\n2020; Schmitt et al., 2022) or combine amortized posterior and likelihood estimation\nto compute Bayesian evidence and out-of-sample predictive performance (Radev et al.,\n2023).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6771,
+   "char_end": 10753,
+   "text": "4. Model misspecification detection: Ensure that the resulting posteriors are faithful\napproximations of the otherwise intractable target posterior, even when simulations do\nnot perfectly represent reality (Radev et al., 2023; Schmitt et al., 2023).\nBayesFlow has been used for amortized Bayesian inference in various areas of applied research,\nsuch as epidemiology (Radev et al., 2021), cognitive modeling (Krause et al., 2022; Schumacher et al., 2023; Sokratous et al., 2023; Wieschen et al., 2020), computational psychiatry\n(D’Alessandro et al., 2020), neuroscience (Ghaderi-Kangavari et al., 2022), particle physics\n(Bieringer et al., 2021), agent-based econometrics models (Shiono, 2021), seismic imaging\n(Siahkoohi et al., 2023), user behavior (Moon et al., 2023), structural health monitoring (Zeng\net al., 2023), aerospace (Tsilifis et al., 2022) and wind turbine design (Noever-Castelos et\nal., 2022), micro-electro-mechanical systems testing (Heringhaus et al., 2022), and fractional\nBrownian motion (Verdier et al., 2022).\nThe software is built on top of TensorFlow (Abadi et al., 2016) and thereby enables off-the-shelf support for GPU and TPU acceleration. Furthermore, it can seamlessly interact with\nTensorFlow Probability (Dillon et al., 2017) for flexible latent distributions and a variety of\njoint priors.\n\nRelated Software\nWhen a non-amortized inference procedure does not create a computational bottleneck,\napproximate Bayesian computation (ABC) might be an appropriate tool. This is the case if\na single data set needs to be analyzed, if an infrastructure for parallel computing is readily\navailable, or if repeated re-fits of a model (e.g., cross-validation) are not desired. A variety of\nmature Python packages for ABC exist, such as PyMC (Salvatier et al., 2016), pyABC (Schälte\net al., 2022), ABCpy (Dutta et al., 2021), or ELFI (Lintusaari et al., 2018). In contrast to\nthese packages, BayesFlow focuses on amortized inference, but can also interact with ABC\nsamplers (e.g., use BayesFlow to learn informative summary statistics for an ABC analysis).\nWhen it comes to simulation-based inference with neural networks, the sbi toolkit enables\nboth likelihood and posterior estimation using different inference algorithms, such as Neural\nPosterior Estimation (Papamakarios et al., 2021), Sequential Neural Posterior Estimation\n(Greenberg et al., 2019) and Sequential Neural Likelihood Estimation (Papamakarios et al.,\n2019). BayesFlow and sbi can be viewed as complementary toolkits, where sbi implements a\nvariety of different approximators for standard modeling scenarios, while BayesFlow focuses\non amortized workflows with user-friendly default settings and optional customization. The\nSwyft library focuses on Bayesian parameter inference in physics and astronomy. Swyft uses\na specific type of simulation-based neural inference technique, namely, Truncated Marginal\nNeural Ratio Estimation (Miller et al., 2021). This method improves on standard Markov\nchain Monte Carlo (MCMC) methods for ABC by learning the likelihood-to-evidence ratio with\nneural density estimators. Finally, the Lampe library provides implementations for a subset of\nthe methods for posterior estimation in the sbi library, aiming to expose all components (e.g.,\nnetwork architectures, optimizers) in order to provide a customizable interface for creating\nneural approximators. All of these libraries are built on top of PyTorch.\n\nAvailability, Development, and Documentation\nBayesFlow is available through PyPI via pip install bayesflow, the development version is\navailable via GitHub. GitHub Actions manage continuous integration through automated code\ntesting and documentation. The documentation is hosted at www.bayesflow.org. Currently,\nBayesFlow features seven tutorial notebooks. These notebooks showcase different aspects of\nthe software, ranging from toy examples to applied modeling scenarios, and illustrating both\nposterior estimation and model comparison workflows.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10755,
+   "char_end": 14156,
+   "text": "Acknowledgments\nWe thank Ulf Mertens, Marco D’Alessandro, René Bucchia, The-Gia Leo Nguyen, Jonas Arruda,\nLea Zimmermann, and Leonhard Volz for contributing to the GitHub repository. STR was\nfunded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) under\nGermany’s Excellence Strategy - EXC-2181 - 390900948 (the Heidelberg Cluster of Excellence\nSTRUCTURES), MS and PCB were supported by the Cyber Valley Research Fund (grant\nnumber: CyVy-RF-2021-16) and the DFG EXC-2075 - 390740016 (the Stuttgart Cluster of\nExcellence SimTech). LS and LE were supported by a grant from the DFG (GRK 2277) to the\nresearch training group Statistical Modeling in Psychology (SMiP). YS acknowledges support\nfrom the Joachim Herz Foundation. UK was supported by the Informatics for Life initiative\nfunded by the Klaus Tschira Foundation. YS and UK were supported by the EMUNE project\n(“Invertierbare Neuronale Netze für ein verbessertes Verständnis von Infektionskrankheiten”,\nBMBF, 031L0293A-D).\n\nReferences\nAbadi, M., Barham, P., Chen, J., Chen, Z., Davis, A., Dean, J., Devin, M., Ghemawat, S.,\nIrving, G., Isard, M., & others. (2016). TensorFlow: A system for large-scale machine\nlearning. Osdi, 16(2016), 265-283.\nBieringer, S., Butter, A., Heimel, T., Höche, S., Köthe, U., Plehn, T., & Radev, S. T.\n(2021). Measuring QCD splittings with invertible networks. SciPost Physics, 10(6), 126.\nhttps://doi.org/10.21468/SciPostPhys.10.6.126\nBoelts, J., Lueckmann, J.-M., Gao, R., & Macke, J. H. (2022). Flexible and efficient\nsimulation-based inference for models of decision-making. Elife, 11, e77220.\nBürkner, P.-C., Scholz, M., & Radev, S. T. (2022). Some models are useful, but how do we\nknow which ones? Towards a unified Bayesian model taxonomy. arXiv Preprint.\nD’Alessandro, M., Radev, S. T., Voss, A., & Lombardi, L. (2020). A Bayesian brain model of\nadaptive behavior: An application to the wisconsin card sorting task. PeerJ, 8, e10316.\nDillon, J. V., Langmore, I., Tran, D., Brevdo, E., Vasudevan, S., Moore, D., Patton, B.,\nAlemi, A., Hoffman, M., & Saurous, R. A. (2017). TensorFlow distributions. https:\n//arxiv.org/abs/1711.10604\nDutta, R., Schoengens, M., Pacchiardi, L., Ummadisingu, A., Widmer, N., Künzli, P., Onnela, J.-P., & Mira, A. (2021). ABCpy: A high-performance computing perspective\nto approximate Bayesian computation. Journal of Statistical Software, 100(7), 1-38.\nhttps://doi.org/10.18637/jss.v100.i07\nElsemüller, L., Schnuerch, M., Bürkner, P.-C., & Radev, S. T. (2023). A deep learning method\nfor comparing Bayesian hierarchical models. arXiv Preprint arXiv:2301.11873.\nGelman, A., Vehtari, A., Simpson, D., Margossian, C. C., Carpenter, B., Yao, Y., Kennedy, L.,\nGabry, J., Bürkner, P.-C., & Modrák, M. (2020). Bayesian workflow. arXiv Preprint.\nGhaderi-Kangavari, A., Rad, J. A., & Nunez, M. D. (2022). A general integrative neurocognitive\nmodeling framework to jointly describe EEG and decision-making on single trials. https:\n//doi.org/10.1007/s42113-023-00167-4\nGreenberg, D., Nonnenmacher, M., & Macke, J. (2019). Automatic posterior transformation\nfor likelihood-free inference. International Conference on Machine Learning, 97, 2404-2414.\nHeringhaus, M. E., Zhang, Y., Zimmermann, A., & Mikelsons, L. (2022). Towards reliable\nparameter extraction in MEMS final module testing using Bayesian inference. Sensors,\n22(14), 5408. https://doi.org/10.3390/s22145408",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14158,
+   "char_end": 17777,
+   "text": "Krause, M. von, Radev, S. T., & Voss, A. (2022). Mental speed is high until age 60 as\nrevealed by analysis of over a million participants. Nature Human Behaviour, 6(5), 700-708.\nhttps://doi.org/10.1038/s41562-021-01282-7\nLintusaari, J., Vuollekoski, H., Kangasrääsiö, A., Skytén, K., Järvenpää, M., Marttinen,\nP., Gutmann, M. U., Vehtari, A., Corander, J., & Kaski, S. (2018). ELFI: Engine for\nlikelihood-free inference. Journal of Machine Learning Research, 19(16), 1-7. http:\n//jmlr.org/papers/v19/17-374.html\nMiller, B. K., Cole, A., Forré, P., Louppe, G., & Weniger, C. (2021). Truncated marginal\nneural ratio estimation. Advances in Neural Information Processing Systems, 34, 129-143.\nMoon, H.-S., Oulasvirta, A., & Lee, B. (2023). Amortized inference with user simulations.\nProceedings of the 2023 CHI Conference on Human Factors in Computing Systems, 1-20.\nNoever-Castelos, P., Ardizzone, L., & Balzani, C. (2022). Model updating of wind turbine\nblade cross sections with invertible neural networks. Wind Energy, 25(3), 573-599.\nPapamakarios, G., Nalisnick, E., Rezende, D. J., Mohamed, S., & Lakshminarayanan, B.\n(2021). Normalizing flows for probabilistic modeling and inference. Journal of Machine\nLearning Research, 22(1).\nPapamakarios, G., Sterratt, D., & Murray, I. (2019). Sequential neural likelihood: Fast\nlikelihood-free inference with autoregressive flows. The 22nd International Conference on\nArtificial Intelligence and Statistics, 837-848.\nRadev, S. T., D’Alessandro, M., Mertens, U. K., Voss, A., Köthe, U., & Bürkner, P.-C. (2020).\nAmortized Bayesian model comparison with evidential deep learning. arXiv Preprint.\nhttps://doi.org/10.1109/TNNLS.2021.3124052\nRadev, S. T., Graw, F., Chen, S., Mutters, N. T., Eichel, V. M., Bärnighausen, T., & Köthe, U.\n(2021). OutbreakFlow: Model-based Bayesian inference of disease outbreak dynamics with\ninvertible neural networks and its application to the COVID-19 pandemics in Germany. PLoS\nComputational Biology, 17(10), e1009472. https://doi.org/10.1371/journal.pcbi.1009472\nRadev, S. T., Mertens, U. K., Voss, A., Ardizzone, L., & Köthe, U. (2020). BayesFlow:\nLearning complex stochastic models with invertible neural networks. IEEE Transactions on\nNeural Networks and Learning Systems. https://doi.org/10.1109/TNNLS.2020.3042395\nRadev, S. T., Schmitt, M., Pratz, V., Picchini, U., Köthe, U., & Bürkner, P.-C. (2023).\nJANA: Jointly amortized neural approximation of complex Bayesian models. arXiv Preprint\narXiv:2302.09125.\nSäilynoja, T., Bürkner, P.-C., & Vehtari, A. (2022). Graphical test for discrete uniformity and\nits applications in goodness-of-fit evaluation and multiple sample comparison. Statistics\nand Computing, 32(2), 32. https://doi.org/10.1007/s11222-022-10090-6\nSalvatier, J., Wiecki, T. V., & Fonnesbeck, C. (2016). Probabilistic programming in python\nusing PyMC3. PeerJ Computer Science, 2, e55. https://doi.org/10.7717/peerj-cs.55\nSchad, D. J., Betancourt, M., & Vasishth, S. (2021). Toward a principled Bayesian workflow\nin cognitive science. Psychological Methods, 26(1), 103.\nSchälte, Y., Klinger, E., Alamoudi, E., & Hasenauer, J. (2022). pyABC: Efficient and robust\neasy-to-use approximate Bayesian computation. Journal of Open Source Software, 7(74),\n4304. https://doi.org/10.21105/joss.04304\nSchmitt, M., Bürkner, P.-C., Köthe, U., & Radev, S. T. (2023). Detecting model misspecification in amortized Bayesian inference with neural networks. 45th German Conference on\nPattern Recognition (GCPR).\nSchmitt, M., Radev, S. T., & Bürkner, P.-C. (2022). Meta-uncertainty in Bayesian model\ncomparison. arXiv Preprint arXiv:2210.07278.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 17779,
+   "char_end": 19946,
+   "text": "Schumacher, L., Bürkner, P.-C., Voss, A., Köthe, U., & Radev, S. T. (2023). Neural\nsuperstatistics for Bayesian estimation of dynamic cognitive models. Scientific Reports,\n13(1), 13778. https://doi.org/10.1038/s41598-023-40278-3\nShiono, T. (2021). Estimation of agent-based models using Bayesian deep learning approach\nof BayesFlow. Journal of Economic Dynamics and Control, 125, 104082. https://doi.org/\n10.1016/j.jedc.2021.104082\nSiahkoohi, A., Rizzuti, G., Orozco, R., & Herrmann, F. J. (2023). Reliable amortized variational\ninference with physics-based latent distribution correction. Geophysics, 88(3), R297-R322.\nhttps://doi.org/10.1190/geo2022-0472.1\nSokratous, K., Fitch, A. K., & Kvam, P. D. (2023). How to ask twenty questions and win:\nMachine learning tools for assessing preferences from small samples of willingness-to-pay\nprices. Journal of Choice Modelling, 48, 100418. https://doi.org/10.1016/j.jocm.2023.\n100418\nTalts, S., Betancourt, M., Simpson, D., Vehtari, A., & Gelman, A. (2018). Validating Bayesian\ninference algorithms with simulation-based calibration. arXiv Preprint.\nTsilifis, P., Ghosh, S., & Andreoli, V. (2022). Inverse design under uncertainty using conditional\nnormalizing flows. AIAA Scitech 2022 Forum, 0631. https://doi.org/10.2514/6.2022-0631\nVaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., &\nPolosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing\nSystems, 30.\nVerdier, H., Laurent, F., Cassé, A., Vestergaard, C. L., & Masson, J.-B. (2022). Variational\ninference of fractional Brownian motion with linear computational complexity. Physical\nReview E, 106(5), 055311. https://doi.org/10.1103/PhysRevE.106.055311\nWieschen, E. M., Voss, A., & Radev, S. (2020). Jumping to conclusion? A Lévy flight\nmodel of decision making. The Quantitative Methods for Psychology, 16(2), 120-132.\nhttps://doi.org/10.20982/tqmp.16.2.p120\nZeng, J., Todd, M. D., & Hu, Z. (2023). Probabilistic damage detection using a new likelihoodfree Bayesian inference method. Journal of Civil Structural Health Monitoring, 13(2-3),\n319-341. https://doi.org/10.1007/s13349-022-00638-5",
+   "margin_text": ""
+  }
+ ]
+}

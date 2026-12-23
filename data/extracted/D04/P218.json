@@ -1,0 +1,302 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P218",
+ "doi": "10.21105/joss.05395",
+ "title": "onsetsync: An R Package for Onset Synchrony Analysis",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.05395.pdf",
+ "pdf_sha256": "ace7abe0c8b19c9a7dc9dd785400a79d29c2a24a6062e4307934b1a0aae912fe",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 10,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 133,
+   "doc_offset": 133,
+   "heading_end": 140,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 1205
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 1205,
+   "doc_offset": 1205,
+   "heading_end": 1222,
+   "bbox": [
+    166.9,
+    441.9,
+    261.1,
+    453.5
+   ],
+   "section_end": 3341
+  },
+  {
+   "heading": "Terminology and measures of synchrony",
+   "number": "",
+   "level": 3,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3341,
+   "heading_end": 3378,
+   "bbox": [
+    166.9,
+    102.4,
+    334.4,
+    112.0
+   ],
+   "section_end": 5515
+  },
+  {
+   "heading": "Availability and functionality",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 347,
+   "doc_offset": 5515,
+   "heading_end": 5545,
+   "bbox": [
+    166.9,
+    211.9,
+    309.1,
+    223.5
+   ],
+   "section_end": 7287
+  },
+  {
+   "heading": "Onset representation",
+   "number": "",
+   "level": 3,
+   "page": 3,
+   "page_offset": 2119,
+   "doc_offset": 7287,
+   "heading_end": 7307,
+   "bbox": [
+    166.9,
+    630.7,
+    254.2,
+    640.3
+   ],
+   "section_end": 10902
+  },
+  {
+   "heading": "Onset summaries",
+   "number": "",
+   "level": 3,
+   "page": 4,
+   "page_offset": 2935,
+   "doc_offset": 10902,
+   "heading_end": 10917,
+   "bbox": [
+    166.9,
+    662.9,
+    238.6,
+    672.6
+   ],
+   "section_end": 12333
+  },
+  {
+   "heading": "Analysis of synchrony",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1041,
+   "doc_offset": 12333,
+   "heading_end": 12354,
+   "bbox": [
+    166.9,
+    614.7,
+    296.3,
+    628.6
+   ],
+   "section_end": 13589
+  },
+  {
+   "heading": "Synchrony between the instruments",
+   "number": "",
+   "level": 2,
+   "page": 6,
+   "page_offset": 879,
+   "doc_offset": 13589,
+   "heading_end": 13622,
+   "bbox": [
+    166.9,
+    494.1,
+    346.6,
+    505.7
+   ],
+   "section_end": 17538
+  },
+  {
+   "heading": "Conclusions",
+   "number": "",
+   "level": 1,
+   "page": 8,
+   "page_offset": 934,
+   "doc_offset": 17538,
+   "heading_end": 17549,
+   "bbox": [
+    166.9,
+    341.6,
+    237.1,
+    355.5
+   ],
+   "section_end": 18589
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 8,
+   "page_offset": 1985,
+   "doc_offset": 18589,
+   "heading_end": 18605,
+   "bbox": [
+    166.9,
+    535.3,
+    281.3,
+    549.2
+   ],
+   "section_end": 19493
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 8,
+   "page_offset": 2889,
+   "doc_offset": 19493,
+   "heading_end": 19503,
+   "bbox": [
+    166.9,
+    705.1,
+    231.8,
+    719.0
+   ],
+   "section_end": 24549
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3339,
+   "text": "onsetsync: An R Package for Onset Synchrony\nAnalysis\nTuomas Eerola 1 and Martin Clayton 1\n\n1 Department of Music, Durham University\n\nSummary\nMusic performance relies on tight yet flexible timing coordination between performers. An\nimportant aspect of this interpersonal entrainment is the synchronization of musical events\nbetween performers, and this can be analysed from the note onsets obtained from recorded\nperformances. Analysis of the asynchronies between onsets gives an insight into synchronization\nbetween performers, and the extent to which it is accurate (how close together the events are\nin time) and precise (how stable the relationship is). The synchrony between performers is\ninfluenced by various factors such as the genre of music, performer skill level, intention, and\nphrase and beat structures of the music. The analysis of synchrony in music benefits from\nshared tools as there are a number of common operations that need to be carried out in every\ndataset (e.g., calculating pairwise synchrony, or assessing the synchrony across other variables\nsuch as tempo, metrical hierarchy, or phrasing) and the number of datasets containing onset\ntiming information has recently increased.\n\nStatement of need\nonsetsync is a R package for assessment of musical synchrony through note onsets. Data is\ningested in the form of CSV files with individual instrument onset times aligned with labelled\nbeat positions; separate metre annotations comprising lists of time estimates for the downbeats\nare also used for some functions. The package includes functions for common operations\nsuch as adding isochronous beats based on metrical structure, adding annotations, calculating\nclassic measures of synchrony between two performers, assessing the periodicity of the onsets,\nand visualising synchrony across metrical cycles, time, or another property. These functions\nmake the analysis of onset corpora transparent and will allow more scholars to carry out\ninvestigations of entrainment in music.\nonsetsync package comes with example performances from two traditions, Cuban Son and\nSalsa performances (Poole et al., 2022) and North Hindustani performances (Clayton, Leante,\net al., 2021). The examples are taken from the Interpersonal Entrainment in Music Performance\n(IEMP) project collection that has compiled small ensemble performance data from six traditions\n(North Indian ragas, Malian jembe, Tunisian stambeli, Uruguayan candombe, European string\nquartet, and Cuban son and salsa). These collections contain tens of hours annotated\nand verified onsets and are available from Open Science Framework (OSF). There are also\nnoteworthy datasets containing audio and annotated contents of music relevant to assessing\nsynchrony such as Carnatic Music Rhythm Dataset (Srinivasamurthy et al., 2015), Hindustani\nMusic Rhythm Dataset (Srinivasamurthy et al., 2016), Arab-Andalusian (Maghreb) dataset\n(Sordo et al., 2014), Scandinavian Fiddle Tunes with Accompanying Foot-Tapping (Lordelo et\nal., 2020) and MAESTRO (MIDI and Audio Edited for Synchronous Tracks and Organisation)\ndataset which is an extensive collection (200+ hours) of professional piano performances\n(Hawthorne et al., 2018). Some datasets such as Chopin performances compiled by Goebl et\nal. (2010) facilitate study of the synchrony between the two hands of the pianist.",
+   "margin_text": "DOI: 10.21105/joss.05395\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Fabian-Robert Stöter\nReviewers:\n• @pmcharrison\n• @mrocamora\n\nSubmitted: 17 January 2023\nPublished: 06 January 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3341,
+   "char_end": 5166,
+   "text": "Terminology and measures of synchrony\nMuch of the research on synchrony in music has focused on sensorimotor synchronization\n(SMS) or just synchronization, a process occurring within 100-2000 ms timescales, which has\ncommonly been studied with tapping experiments (Repp & Keller, 2008; Repp & Su, 2013)\nbut also through analyses of music corpora, from string quartets (Wing et al., 2014) to drum\nensembles (Polak et al., 2016), and to Indian instrumental music performances (Clayton et al.,\n2019).\nA number of different measures of synchrony have been proposed. We follow the definitions\nfrom Clayton et al. (2020) who adopt and develop the measures defined by Rasch (1979,\n1988):\nHere we first define the onset time differences (or asynchronies), 𝑑, where 𝐼 1,𝑖 and 𝐼 2,𝑖 refer\nto an onset at time point 𝑖 for instrument 1 and 2:\n\n𝑑 𝑖 = 𝐼 1,𝑖 − 𝐼 2,𝑖\n(1)\n\nPrecision measures estimate how consistent the two parts are:\nPairwise asynchronization: standard deviation of the asynchronies of any pair of instruments,\nwhich is\n\n√ ∑\n(𝑑 𝑖 − 𝑑)̄ 2\n𝑆𝐷 =\n𝑖=1\n(2)\n𝑛 − 1\n\nGroupwise asynchronization: Root mean square (RMS) of the pairwise asynchronizations\ncalculated as\n\n√Σ𝑛\n𝑑 𝑖 2\n𝑅𝑀𝑆 =\n𝑖=1 ( )\n(3)\n𝑛\n\nwhere 𝑛 is the number of onset time differences.\nMean absolute asynchrony: Mean of all unsigned asynchrony values which is\n\n1 𝑛\n|𝑠| ̄ =\n∑ |𝑑 |\n(4)\n𝑛\n𝑖\n𝑖=1\n\nAccuracy measures estimate how far one part is ahead of or behind the other(s):\nMean pairwise asynchrony: mean difference in the onset values of two instruments, 𝑑, ̄ i.e., the\nsigned asynchrony values.\nMean relative asynchrony: mean position of an instrument’s onsets relative to average position\n(𝐼) ̄ of the group, where the average position is\n\n̄\n𝐼 1 + 𝐼 2 + … + 𝐼 𝑛\n𝐼 =\n(5)\n𝑛\n\nand the relative onset time 𝑅 is\n\n𝑅 = 𝐼 − 𝐼 ̄\n(6)\n𝑖\n𝑖\n\nand therefore mean relative asynchrony is",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5168,
+   "char_end": 7965,
+   "text": "1 𝑛\n𝑠̄ =\n∑ 𝑅 𝑖\n(7)\n𝑛 𝑖=1\n\nThese methods are based on asynchronies between onsets occurring at the same beat positions;\nother methods exist for assessing synchrony such as utilising circular statistics (Berens, 2009),\nrecurrence quantification analysis (Wallot & Leonardi, 2018), or calculating the synchrony of\nspike trains (Kreuz et al., 2007).\n\nAvailability and functionality\nonsetsync is available on GitHub and can be loaded and installed using the code below. The\ncurrent version is 0.5.0.\nlibrary(devtools)\ndevtools::install_github(\"tuomaseerola/onsetsync\")\nlibrary(onsetsync)\n\nTo carry out such comparisons, onsetsync has several auxiliary functions. There are functions\nthat help assess relative timings, to associate onsets with beat subdivisions and cycles in music\nstructure, and to select and compare the instruments. The library has seven categories of\nfunctions summarised in Table 1.\n\nTable 1: Function categories and example functions or datasets.\n\nCategory\nExamples\nInput/Output\nget_OSF_csv, synthesise_onsets\nAnnotation\nadd_annotation, add_isobeats\nVisualise\nplot_by_beat, plot_by_pair, plot_by_variable\nSynchrony\nsync_sample_paired, sync_execute_pairs\nPeriodicity\nperiodicity, period_to_BPM, period_nPVI\nSummarise\nsummarise_onsets, summarise_sync\nDatasets\nAsere_OU_2, DebBh_Drut, CSS_IEMP\n\nIn the next sections, we will demonstrate the analysis processes related to asynchrony between\nseveral performers. It is also worth pointing out that the library is not dedicated to extraction\nof onsets from audio as that can be done in other packages (e.g. Librosa, Essentia, MIR\ntoolbox for Matlab, or Sonic Visualiser using well-known onset detection algorithms). Here we\ntake it for granted that the onsets have been extracted already, someone has carried out a\nquality check, assigned relevant onsets to beat positions and saved them in csv files. For solid\noverviews on computational onset extraction from audio, see Schlüter & Böck (2014) or Böck\net al. (2016), and for a full workflow of how to combine onset detection and annotation of the\nmusical information, see Clayton, Tarsitani, et al. (2021).\n\nOnset representation\nHere we will take one Cuban Son performance that has been included in the library. This\nsong, Palo Santo, has been performed by seven performers using the following combination of\ninstruments: bass, guitar, tres, and trumpet, and five percussion instruments, clave, bongo,\nbell, cajon, and conga (the instrumentation varies slightly between songs and sections within\nsongs). The full data including other Cuban salsa and son performances is available from\nan open access repository at Open Science Framework (OSF) and has been annotated and\nprocessed as part of the Interpersonal Entrainment in Music Performance project, available at\nhttps://osf.io/sfxa2/.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7967,
+   "char_end": 11290,
+   "text": "The code example loads the onset data and annotations of metre of the son performance. The\nlibrary comes with a set of five Cuban salsa and son (CSS) performances and this is the second\nexample from the IEMP CSS_IEMP mini-corpus. The second line of the code selects the nine\ncolumns of interest for the analysis; the first two columns are meta-data, followed by four\ninstruments, and three timing-related columns are included at the end.\nCSS_Song2 <- dplyr::select(onsetsync::CSS_IEMP[[2]],\nPiece, Section, Clave, Bass, Guitar, Tres,\nSD, Cycle, Isochronous.SD.Time)\nprint(knitr::kable(head(CSS_Song2),digits = 2,\ncaption = 'Onset data structure example.'))\n\nTable 2: Onset data structure example.\n\nIsochro-\nPiece\nSection\nClave\nBass\nGuitar\nTres\nSD\nCycle\nnous.SD.Time\nSong_2 Son\nNA\nNA\nNA\nNA\n1\n1\n5.04\nSong_2 Son\nNA\nNA\n5.28 NA\n2\n1\n5.26\nSong_2 Son\nNA\nNA\n5.48 NA\n3\n1\n5.48\nSong_2 Son\nNA\n5.71 5.71\n5.73 4\n1\n5.71\nSong_2 Son\nNA\n5.93 5.94\n5.92 5\n1\n5.93\nSong_2 Son\nNA\nNA\n6.15 6.14\n6\n1\n6.15\n\nTable 2 shows a portion of the onset data structure, just 6 rows out of 1568 rows in the\ndata containing 3286 onsets. The first two columns are meta-data, referring to the piece and\nsection. The next four columns represent the onset times in seconds (rounded to two decimals\nfor convenience) of four selected instruments, Clave, Bass, Guitar and Tres. The onset times\nfor the instruments are available in seconds (with the precision of 6 digits, although we prefer\nto use milliseconds (ms) in the analyses of synchrony to avoid reporting unnecessarily many\ndigits). The last three columns refer to information about the relative time: SD represents the\nbeat subdivision within the cycle. In this music, there are 16 subdivisions per cycle (which\ncan be felt as 4 beats (×) 4 subdivisions). Cycle refers to a running number of the beat\ncycles (each will have 16 beats in this music). Isochronous.SD.Time is an evenly temporally\nspaced time point for each beat subdivision (calculated by dividing each cycle duration by\n16) that can act as a temporal reference grid. The beat subdivisions and cycles are manually\nannotated and can be integrated to the data frame with a specific function (add_annotation)\nif given separately. Also, a reference timing (Isochronous.SD.Time) has been provided for\nthe cycles but it can also be estimated from the cycles and beat subdivisions using a function\n(add_isobeats) in the library. Information about cycles and beat subdivisions is generally\nbased on manual annotation, and originates separately from the automatically extracted onsets;\nthe two are combined to produce tables with onsets assigned to beat positions. This explains\nwhy the first row of the table has no onsets but it contains annotation information (Cycle\n1 and beat sub-division 1). It is also possible to read the csv files directly from OSF using\nget_OSF_csv function to allow transparent and reproducible analysis workflows with published\ndatasets.\n\nOnset summaries\nLet’s explore the overall structure of the onsets in the example piece using the function\nplot_by_beat to visualise the asynchrony relative to an equal division subdivision of the\nbeats for each instrument across the time. This visualisation gives a summary of when the\ninstruments are playing relative to the beat division and the sections of the song, shown in\nFigure 1.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11292,
+   "char_end": 12708,
+   "text": "library(dplyr)\nfig1 <- plot_by_beat(df = CSS_Song2,\ninstr = c('Bass','Clave','Guitar','Tres'),\nbeat = 'SD',\nvirtual='Isochronous.SD.Time',\npcols=2)\nprint(fig1)\n\nBass\nClave\n00:06:00\n\n00:04:30\n\n00:03:00\n\n00:01:30\n\n00:00:00\n\nGuitar\nTres\n00:06:00\n\n00:04:30\n\n00:03:00\n\n00:01:30\n\n00:00:00\n1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16\n1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16\nBeat (SD)\n\nFigure 1: Onsets arranged for beat sub-divisions for four instruments across the whole piece.\n\nAt first glance at Figure 1, it is easy to spot the distinctive clave pattern going through the\nsong (the beginning of the song is at the bottom of the graphs, and every cycle is cascaded\non top of the previous cycle). Notice how the bass plays mainly on subdivisions 5, 7, 13, 15,\nexcept in the last minute when the pattern changes into playing subdivisions 3, 4, 7, 8, 15, 16.\nThe guitar plays almost on every beat subdivision, and towards the end of the piece, the tres\n- a cuban guitar with 6-strings tuned to 3 pitches - plays a pattern of 3 subdivisions and a\nbreak.\n\nAnalysis of synchrony\nMoving on to the analysis of synchrony, we can first explore how much the onsets deviate from\nthe isochronous beats or from the mean onset times. Figure 2 shows an example of the former\nfor two guitars, guitar and tres.\n\nprint(plot_by_beat(df = CSS_Song2,\ninstr = c(\"Guitar\",\"Tres\"),\nbeat = \"SD\",\nvirtual = \"Isochronous.SD.Time\",\ngriddeviations = TRUE))",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12710,
+   "char_end": 14740,
+   "text": "Guitar\n00:06:00\n\n00:04:30\n\n00:03:00\n\n00:01:30\n\n00:00:00\n−1%\n−5%\n−3%\n+2%\n+2%\n−5%\n−7%\n−2%\n−1%\n−6%\n−2%\n+0%\n+0%\n−2%\n−5%\n+3%\n\nTres\n00:06:00\n\n00:04:30\n\n00:03:00\n\n00:01:30\n\n00:00:00\n−5%\n−5% −10% −8%\n−5%\n−7% −12% −9%\n−9%\n−7%\n−9%\n−8%\n−4%\n−5% −10% −9%\n\n1 2\n3 4\n5 6\n7 8\n9 10\n11 12\n13 14\n15 16\nBeat (SD)\n\nFigure 2: Relative timing deviations from beat sub-divisions across the performance for guitar and tres.\n\nOverall this suggests that these two instruments tend to play earlier when compared to the\nisochronous beat division of the cycle, although the guitar is tightly aligned (<2%) with the\nreference beat on every fourth beat subdivisions (subdivisions of 1, 5, 9, and 13), which are\nalso the salient metrical positions. Similar fluctuations across the beat subdivisions are not\nevident in the tres, but the graph reveals that the tres tends to play a little earlier than the\nguitar.\n\nSynchrony between the instruments\nLet’s determine the overall synchrony between specific instruments. Here we continue the\nanalysis of the guitar and the tres and calculate the asynchrony between them.\nd1 <- sync_sample_paired(CSS_Song2, instr1 = \"Guitar\", instr2 = \"Tres\",\nbeat = \"SD\")\ndplyr::summarise(data.frame(d1),\nN = n(), Mean.ms = mean(asynch*1000), Sd.ms = sd(asynch*1000))\n\n##\nN\nMean.ms\nSd.ms\n## 1 853 12.53126 26.74134\n\nThis analysis indicates that on average, the tres plays 13 ms ahead of the guitar, with a\nstandard deviation of 27 ms. When one is comparing instruments that have radically different\nnumbers of joint onsets (such as the clave and the bass in this example), it is possible to make\nthe comparisons between the pairs of instruments easier by specifying a sample of onsets that\nwill be taken from each instrument for the analysis. It also possible to establish the confidence\nintervals by bootstrapping the asynchrony calculations.\nTo carry out the comparison for all possible pairings of the instruments is possible with\nsync_execute_pairs function and the results can be visualised with a related function\n\n(plot_by_pair).",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14742,
+   "char_end": 16602,
+   "text": "inst <- c(\"Clave\",\"Bass\",\"Guitar\",\"Tres\")\ndn <- sync_execute_pairs(CSS_Song2, inst, beat = \"SD\")\nprint(plot_by_pair(dn))\n\nGuitar − Tres\n\nClave − Tres\n\nClave − Guitar\n\nClave − Bass\n\nBass − Tres\n\nBass − Guitar\n\n−100\n−50\n0\n50\nSynchrony (ms)\n\nFigure 3: Asynchronies across multiple instrument pairs.\n\nIn Figure 3 we see how different pairs of instruments have different asynchrony relationships;\nthe bass is consistently ahead of the guitar, and the clave and the guitar play behind the tres,\nto pick some of the extreme examples from the visualisation. The vertical lines stand for\nmedian asynchrony and the violin plot shows the distribution of onset time differences.\nWe can calculate the classic measures of synchronization once the pairing has been done. Here\nare these measures calculated for the synchrony between the bass and the clave.\nd <- sync_sample_paired(CSS_Song2,\"Clave\",\"Bass\", beat = \"SD\")\nprint(t(summarise_sync(d)))\n\n##\n[,1]\n## Pairwise asynchronization 19.58636\n## Mean absolute asynchrony\n20.66440\n## Mean pairwise asynchrony\n16.23288\n\nThe output suggests that at least in this piece, these two instruments tend to have the\nsynchronization precision around 20 ms, depending on the method of calculation. Pairwise\nasynchronization is the standard deviation of the signed asynchrony; this tends to be highly\ncorrelated with the mean absolute asynchrony. The Mean pairwise asynchrony measure shows\nthat on average, the clave plays 16 ms after the bass.\nWe can also calculate the relative asynchrony by comparing the onset times to the mean of the\nother instruments that we define. Here we compare the asynchrony of the bass and the clave\nto the mean of the rhythm section as defined by the mean onset times of the four instruments.\n\ndl <- sync_sample_paired_relative(df = CSS_Song2,\ninstr = \"Bass\", instr_ref = c(\"Guitar\",\"Bass\",\"Tres\",\"Clave\"),",
+   "margin_text": ""
+  },
+  {
+   "page": 8,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 16604,
+   "char_end": 19618,
+   "text": "beat = \"SD\")\nprint(dl$`Mean pairwise asynchrony`)\n\n## [1] -18.72675\n\ndl <- sync_sample_paired_relative(df = CSS_Song2,\ninstr = \"Clave\", instr_ref = c(\"Guitar\",\"Bass\",\"Tres\",\"Clave\"),\nbeat = \"SD\")\nprint(dl$`Mean pairwise asynchrony`)\n\n## [1] 0.8796104\n\nThe relative measure (mean relative asynchrony) shows that the bass is ahead (i.e. -19 ms) of\nthe mean of other the instruments whereas the clave is almost exactly in synchrony with the\nother instruments (<1 ms late). In different types of performances, musical pieces, instruments,\nand genres, the magnitude of these differences is highly variable (Clayton et al., 2020).\nIt is also possible to calculate synchrony between instruments across beat sub-divisions, assess\nsynchrony across multiple performances, and estimate and visualise synchrony with other\nvariables. The library also comes with functionality to analyse the periodicity of the onsets and\nsynthesising the onsets.\n\nConclusions\nonsetsync provides representations, visualisations and calculations of key measures relating to\nonset structures in music. The library does not take a stance on how the onset times have\nbeen estimated but assumes that onset times are mapped onto beat positions and that metre\nannotations are available. Future development needs lie in creating a specific corpus format that\nwould be open to many uses, testing the framework with other datasets, and incorporating other\nanalytical options such as circular statistics, Granger causality or cross-recurrence analyses.\nWe hope scholars and students of music, music information retrieval and psychology can\npursue topics related to synchrony in music with a transparent workflow assisted by the\nlibrary and capitalise on existing datasets that are compatible with the library. Eventually, we\nhope that tools such as these will allow a larger number of people to create and utilise open\ndatasets related to musical behaviours, helping the topic become data-driven, empirical and\ncollaborative.\n\nAcknowledgements\nWe acknowledge contributions from IEMP Fellows, specifically Adrian Poole, who created\nCuban Son and Salsa dataset with Simone Tarsitani and Martin Clayton, but also Rainer Polak,\nRichard Jankowsky, Nori Jacoby, Mark Doffman, Luis Jure, Andy McGuiness, Nikki Moran,\nand Martín Rocamora). We are thankful for technical support by Simone Tarsitani and useful\nfeedback by Juliano Abramovay. For funding and time, we acknowledge EU Horizon 2020 FET\nproject EnTimeMent - ENtrainment & synchronization at multiple TIME scales in the MENTal\nfoundations of expressive gesture that was instrumental in turning the idea about the shared\nresource for temporal analyses such as musical onsets into an open access library.\nThe package is available from https://tuomaseerola.github.io/onsetsync/. The analyses shown\nin the article are contained in the vignette and article titled “Analysis Example”.\n\nReferences\n\nBerens, P. (2009). CircStat: A MATLAB toolbox for circular statistics. Journal of Statistical\nSoftware, 31, 1-21.",
+   "margin_text": ""
+  },
+  {
+   "page": 9,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 19620,
+   "char_end": 22983,
+   "text": "Böck, S., Korzeniowski, F., Schlüter, J., Krebs, F., & Widmer, G. (2016). Madmom: A\nnew python audio and music signal processing library. Proceedings of the 24th ACM\nInternational Conference on Multimedia, 1174-1178.\nClayton, M., Jakubowski, K., & Eerola, T. (2019). Interpersonal entrainment in Indian\ninstrumental music performance: Synchronization and movement coordination relate to\ntempo, dynamics, metrical and cadential structure. Musicae Scientiae, 23, 304-331.\nhttps://doi.org/10.1177/1029864919844809\nClayton, M., Jakubowski, K., Eerola, T., Keller, P., Camurri, A., Volpe, G., & Alborno, P.\n(2020). Interpersonal entrainment in music performance: Theory, method and model.\nMusic Perception, 38(2), 136-194.\nClayton, M., Leante, L., & Tarsitani, S. (2021). IEMP North Indian Raga. OSF. https:\n//doi.org/10.17605/OSF.IO/KS325\nClayton, M., Tarsitani, S., Jankowsky, R., Jure, L., Leante, L., Polak, R., Poole, A., Rocamora,\nM., Alborno, P., Camurri, A., Eerola, T., Jacoby, N., & Jakubowski, K. (2021). The\ninterpersonal entrainment in music performance data collection. Empirical Musicology\nReview, 16(1), 65-84. https://doi.org/10.18061/emr.v16i1.7555\nGoebl, W., Flossmann, S., & Widmer, G. (2010). Investigations of between-hand synchronization in Magaloff’s Chopin. Computer Music Journal, 34(3), 35-44. https:\n//doi.org/10.1162/COMJ_a_00002\nHawthorne, C., Stasyuk, A., Roberts, A., Simon, I., Huang, C.-Z. A., Dieleman, S., Elsen, E.,\nEngel, J., & Eck, D. (2018). Enabling factorized piano music modeling and generation\nwith the MAESTRO dataset. arXiv Preprint arXiv:1810.12247.\nKreuz, T., Haas, J. S., Morelli, A., Abarbanel, H. D., & Politi, A. (2007). Measuring spike\ntrain synchrony. Journal of Neuroscience Methods, 165(1), 151-161.\nLordelo, C., Benetos, E., Dixon, S., Ahlbäck, S., & Ohlsson, P. (2020). Adversarial unsupervised\ndomain adaptation for harmonic-percussive source separation. IEEE Signal Processing\nLetters, 28, 81-85. https://doi.org/10.1109/LSP.2020.3045915\nPolak, R., London, J., & Jacoby, N. (2016). Both isochronous and non-isochronous metrical\nsubdivision afford precise and stable ensemble entrainment: A corpus study of malian jembe\ndrumming. Frontiers in Neuroscience, 10, 285. https://doi.org/10.3389/fnins.2016.00285\nPoole, A., Tarsitani, S., & Clayton, M. (2022). IEMP Cuban Son and Salsa. OSF. https:\n//doi.org/10.17605/OSF.IO/SFXA2\nRasch, R. A. (1979). Synchronization in performed ensemble music. Acta Acustica United\nwith Acustica, 43(2), 121-131.\nRasch, R. A. (1988). Timing and synchronization in ensemble performance. In J. A. Sloboda\n(Ed.), Generative processes in music: The psychology of performance, improvisation, and\ncomposition (pp. 70-90). Clarendon Press/Oxford University Press.\nRepp, B. H., & Keller, P. E. (2008). Sensorimotor synchronization with adaptively timed\nsequences. Human Movement Science, 27(3), 423-456. https://doi.org/10.1016/j.humov.\n2008.02.016\nRepp, B. H., & Su, Y.-H. (2013). Sensorimotor synchronization: A review of recent research\n(2006-2012). Psychonomic Bulletin & Review, 20(3), 403-452. https://doi.org/10.3758/\ns13423-012-0371-2\nSchlüter, J., & Böck, S. (2014). Improved musical onset detection with convolutional neural\nnetworks. 2014 IEEE International Conference on Acoustics, Speech and Signal Processing\n(Icassp), 6979-6983. https://doi.org/10.1109/ICASSP.2014.6854953",
+   "margin_text": ""
+  },
+  {
+   "page": 10,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 22985,
+   "char_end": 24549,
+   "text": "Sordo, M., Chaachoo, A., & Serra, X. (2014). Creating corpora for computational research in\nArab-Andalusian music. Proceedings of the 1st International Workshop on Digital Libraries\nfor Musicology, 1-3. https://doi.org/10.1145/2660168.2660182\nSrinivasamurthy, A., Holzapfel, A., Cemgil, A. T., & Serra, X. (2015). Particle filters for\nefficient meter tracking with dynamic Bayesian networks. In M. M. & W. F. (Eds.),\nProceedings of the 16th international society for music information retrieval conference;\n2015 oct 26-30. International Society for Music Information Retrieval (ISMIR).\nSrinivasamurthy, A., Holzapfel, A., Cemgil, A. T., & Serra, X. (2016). A generalized Bayesian\nmodel for tracking long metrical cycles in acoustic music signals. 2016 IEEE International\nConference on Acoustics, Speech and Signal Processing (ICASSP), 76-80. https://doi.\norg/10.1109/ICASSP.2016.7471640\nWallot, S., & Leonardi, G. (2018). Analyzing multivariate dynamics using cross-recurrence\nquantification analysis (CRQA), diagonal-cross-recurrence profiles (dcrp), and multidimensional recurrence quantification analysis (MDRQA)- A tutorial in R. Frontiers in Psychology,\n9, 2232. https://doi.org/10.3389/fpsyg.2018.02232\nWing, A. M., Endo, S., Bradbury, A., & Vorberg, D. (2014). Optimal feedback correction in\nstring quartet synchronization. Journal of The Royal Society Interface, 11(93), 20131125.\nhttps://doi.org/10.1098/rsif.2013.1125\n\nEerola, & Clayton. (2024). onsetsync: An R Package for Onset Synchrony Analysis. Journal of Open Source Software, 9(93), 5395. https:10",
+   "margin_text": ""
+  }
+ ]
+}

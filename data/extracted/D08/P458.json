@@ -1,0 +1,254 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P458",
+ "doi": "10.21105/joss.03676",
+ "title": "WODEN: A CUDA-enabled package to simulate low-frequency radio interferometric data",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.03676.pdf",
+ "pdf_sha256": "e4d6f2ca8d06f5510f9f2fb68bb3e4c6bf042689ac6cfea1d64815ec99f2de28",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 10,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 301,
+   "doc_offset": 301,
+   "heading_end": 308,
+   "bbox": [
+    166.9,
+    280.7,
+    228.2,
+    295.1
+   ],
+   "section_end": 2679
+  },
+  {
+   "heading": "Underlying methodolgy",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2679,
+   "doc_offset": 2679,
+   "heading_end": 2700,
+   "bbox": [
+    166.9,
+    671.7,
+    318.9,
+    686.0
+   ],
+   "section_end": 5721
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2824,
+   "doc_offset": 5721,
+   "heading_end": 5738,
+   "bbox": [
+    166.9,
+    649.4,
+    289.7,
+    663.7
+   ],
+   "section_end": 7813
+  },
+  {
+   "heading": "Estimation of accuracy and computational speed",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1536,
+   "doc_offset": 7813,
+   "heading_end": 7859,
+   "bbox": [
+    166.9,
+    327.4,
+    486.9,
+    341.7
+   ],
+   "section_end": 17552
+  },
+  {
+   "heading": "Example application",
+   "number": "",
+   "level": 1,
+   "page": 7,
+   "page_offset": 2037,
+   "doc_offset": 17552,
+   "heading_end": 17571,
+   "bbox": [
+    166.9,
+    543.8,
+    298.5,
+    558.2
+   ],
+   "section_end": 18387
+  },
+  {
+   "heading": "Documentation",
+   "number": "",
+   "level": 1,
+   "page": 8,
+   "page_offset": 229,
+   "doc_offset": 18387,
+   "heading_end": 18400,
+   "bbox": [
+    166.9,
+    342.6,
+    268.2,
+    357.0
+   ],
+   "section_end": 18683
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 8,
+   "page_offset": 525,
+   "doc_offset": 18683,
+   "heading_end": 18699,
+   "bbox": [
+    166.9,
+    446.7,
+    291.7,
+    461.0
+   ],
+   "section_end": 19702
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 8,
+   "page_offset": 1544,
+   "doc_offset": 19702,
+   "heading_end": 19712,
+   "bbox": [
+    166.9,
+    664.8,
+    237.6,
+    679.1
+   ],
+   "section_end": 25331
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2895,
+   "text": "WODEN: A CUDA-enabled package to simulate\nlow-frequency radio interferometric data\n\nJack L. B. Line1, 2\n\n1 International Centre for Radio Astronomy Research, Curtin Institute of Radio Astronomy, Perth,\nWA 6102, Australia 2 ARC Centre of Excellence for All Sky Astrophysics in 3 Dimensions (ASTRO\n3D)\n\nSummary\n\nWODEN is designed to simulate the response of a class of telescope known as an interferometer,\nproducing output “visibilities” for a given astrophysical sky model. Simulated observations\nallow us to test other software packages that are designed to calibrate and analyse real interferometric data, including verifying expected behaviour with known inputs, and testing new\nsky modelling techniques. The\nsky model can be specified in Dirac-delta like functions\nWODEN\non the sky (known in the field as “point sources”), elliptical Gaussian models, or built out of\n“shapelet” basis functions, allowing complicated morphologies to be created. Users are able\nto input a bespoke layout for the interferometer, vary a number of observational parameters\nincluding time of day, length of observation and frequency coverage, and select from a number of predefined primary beams which encode the response of the receiving elements of an\ninterferometer. This allows simulations of a number of telescopes to be undertaken. WODEN\nworks with input Stokes I; Q; U; V polarisations as a sky model, simulating telescopes with\ndual linear polarisations, and outputting linear Stokes polarisations.\nThe core functionality of WODEN is written in CUDA as interferometric simulations are computationally intensive but embarrassingly parallel. The performance of CUDA allows for large-scale\nsimulations to be run including emission from all directions in the sky. This is paramount for\ninterferometers with a wide field of view such as the Murchison Widefield Array (MWA, Tingay et al., 2013). A Python wrapper is used to take advantage of community packages such\nas astropy (Astropy Collaboration et al., 2018, 2013) and pyerfa (van Kerkwijk et al., 2020)\nand to present a user-friendly interface to WODEN. Those simulating MWA observations can\nuse the MWA metafits file to quickly feed in observational parameters to WODEN to match\nreal data.\nWODEN can be run to two levels of precision: a woden_float precision (which uses a mix\nof 32 and 64 bit floating precision), and a woden_double (which uses nearly entirely 64 bit\nprecision). In the section titled “Estimation of accuracy and computational speed” below,\nWODEN is shown to produce visibilities to within 0.2% of the expected values when running in\nwoden_float mode, and 0.000002% in woden_double mode, for baselines of length ≤ 10km.\n\nUnderlying methodolgy\n\nAn interferometer creates visibilities V by cross-correlating signals detected between pairs of\nantennas or dishes (baselines), described by coordinates u; v; w. Each visibility is sensitive to",
+   "margin_text": "DOI: 10.21105/joss.03676\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Dan Foreman-Mackey\nReviewers:\n• @plaplant\n• @mkolopanis\n\nSubmitted: 21 July 2021\nPublished: 06 January 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2897,
+   "char_end": 6275,
+   "text": "the entire sky, directions of which we describe by the direction cosines l; m; n. Ignoring the\nantenna response, the full integral over the sky can be discretised as\n∑\nV s (u i ; v i ; w i ) =\nS s (l j ; m j ) exp[−2πi(u i l j + v i m j + w i (n j − 1))];\n(1)\nj\n\nwhere u i ; v i ; w i are the visibility coordinates of the ith baseline, l j , m j , n j is the sky position\nof the jth component in the sky model, and S(l j ; m j ) is the flux density of that component\nin a given Stokes polarisation s. WODEN simulates dual-linear polarisation antennas, with each\nantenna/station having its own primary beam shape. I can define the response of a dual\npolarisation antenna to direction l; m as\n[\n]\ng ns (l; m)\nD ns (l; m)\nJ(l; m) =\n;\nD ew (l; m) g ew (l; m)\n\nwhere g are gain terms, D are leakage terms, and ns refers to north-south and ew eastwest aligned antennas. When calculating the cross-correlation responses from antennas 1 and\n2 towards direction l; m to produce linear polarisation visibilities, these gains and leakages\ninteract with the four Stokes polarisations I; Q; U; V as\n2\n3\n2\n3 2\n3\nV 12 XX (l; m)\n1 1\n0 0\nV 12 I (l; m)\n6 V\n( l ; m ) 7\n6 0\n0 1\ni 7 6 V\n( l ; m )7 7\n6 12 XY\n7 = J (l; m) ⊗ J ∗ (l; m) 6\n7 6 12 Q\n(2)\n4 V\n( l ; m ) 5\n1\n2\n4 0\n0 1 − i 5 4 V\n( l ; m ) 5\n12 Y X\n12 U\nV 12 Y Y (l; m)\n1 −1 0\n0 V 12 V (l; m)\n\nwhere ∗ denotes a complex conjugate, and ⊗ an outer product (the result of this outer product\nis written explicitly in the WODEN documentation here). For each baseline, frequency, and time\nstep, WODEN calculates all four linear Stokes polarisations (V XX ; V XY ; V Y X ; V Y Y ) as defined\nabove for all l j ; m j in the sky model, and then sums over j, to produce four full-sky linear\nStokes polarisation visibilities per baseline/frequency/time.\nFor a telescope like the MWA, the primary beam J(l; m) is a complicated pattern on the sky,\nwhich is sensitive to emission from directly overhead to all the way down to the horizon. To\ntruly capture the effects of astrophysical foregrounds we therefore have to simulate the entire\nsky. The MWA Fully Embedded Element (FEE, Sokolowski et al., 2017) model is currently\nthe most accurate representation of the MWA primary beam, and is incorporated into WODEN.\nAs the sky model of WODEN is a list of Right Ascension and Declinations with associated flux\ndensities, the user has full control over the projection of the sky into visibilities. To simulate\ndiscrete foregrounds, one can simply input any sky catalogue specified in RA/Dec. For diffuse\nsky models, one could for example input a list of point source/elliptical Gaussians following\nthe HEALPix projection (Górski et al., 2005), or employ a TAN or SIN FITS (Calabretta\n& Greisen, 2002) projection. WODEN will simply calculate the measurement equation for all\ndirections in the sky model.\n\nStatement of need\n\nUnder this discrete sky formalism, upwards of j ≥ 25 × 106 components can be required to\nachieve the angular resolution required. Furthermore, u; v; w are time and frequency dependent, so to sample in frequency of order 500 times and 100 samples in time, there are of order\n1012 visibility calculations to make. This makes CUDA acceleration paramount.\nAlternative approaches to interferometric simulations exist, such as pyuvsim (Lanman et al.,\n2019), which sacrifices speed for excellent precision, and RIMEz, which decomposes the sky",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6277,
+   "char_end": 9450,
+   "text": "into spherical harmonics rather than discrete points. WODEN was designed with the Australian\nMWA Epoch of Reionisation (EoR) processing pipeline in mind, which uses a calibration and\nforeground removal software called the RTS (Mitchell et al., 2008) in search of signals from\nthe very first stars (see Yoshiura et al., 2021 for a recent use of this pipeline). The RTS\ncreates a sky model using the same formalism above, however the code is not optimised\nenough to handle the volume of sources to simulate the entire sky. To test the RTS method of\nsky generation, we therefore needed a fast and discretised method. Another excellent CUDA\naccelerated simulation package, OSKAR (Mort et al., 2010), addresses these two points.\nHowever, the RTS also generates parts of the sky model via shapelets (see Line et al., 2020 for\nan overview), which OSKAR cannot. Furthermore, in real data, the precession/nutation of the\nEarth’s rotational axis causes sources to move from the sky coordinates as specified in the RA,\nDEC J2000 coordinate system. The RTS is designed to undo this precession/nutation, and so\na simulation fed into the RTS should contain precession. WODEN adds in this precession using\nthe same method as the RTS to be consistent. This unique combination of CUDA, shapelet\nforegrounds, the MWA FEE primary beam, along with source precession, created the need\nfor WODEN. These effects should not preclude other calibration packages from using WODEN\noutputs however, meaning WODEN is not limited to feeding data into the RTS alone.\n\nEstimation of accuracy and computational speed\n\nThe goal of this section is to test the accuracy of the functionality of WODEN, including reading\nof inputs, the array coordinate calculations, the precession/nutation correction, l; m; n and\nu; v; w calculations, flux density frequency extrapolation via spectral index, calculation of\nEquation 2, and writing out of the data to uvfits files.\nTo test the absolute accuracy of WODEN, we first need a set of input parameters that have an\nanalytically predictable outcome. If we ignore the beam response and polarisation, set the flux\ndensity of a source to one, and consider a single baseline and sky direction, the measurement\nequation (Equation 1) becomes1\n\nV (u; v; w) = exp[2πi(ul + vm + w(n − 1))]:\n(3)\n\nWe can use Euler’s formula to split V into real and imaginary components. If I label the phase\nfor a particular source and baseline as\n\nϕ = 2π (ul + vm + w(n − 1))\n\nthen the real and imaginary parts of the visibility V re , V im are\n\nV re = cos(ϕ);\nV im = sin(ϕ):\n\nIf we can therefore set ϕ to a number of values which produce known sine and cosine outputs,\nby selecting specific combinations of u; v; w and l; m; n, we can simulate visibilities with\npredictable outputs. First of all, consider the simplified case ϕ simple when u; v; w = 1; 1; 1. In\nthat case,\n\nϕ simple\n−\n= l + m + (n\n1):\n2π\nIf we further set l = m, we end up with\n\n1Note there is no negative at the front inside the exponential for V (u; v; w). After numerous comparisons\nto other simulation packages, and imaging to check the input source positions match, I find dropping the\nnegative gives the correct outputs.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9452,
+   "char_end": 11090,
+   "text": "ϕ simple\n−\n= 2l + (n\n1);\n2π\n√\n(\n)\n1 − n2\nl =\n2\n\nIt can be shown (via Wolfram Alpha) that a solution for n is\np √\n2 −ϕ2 simple − 4πϕ simple + 8π2 + ϕ simple + 2π\nn =\n6π\n\nwhich we can then use to calculate values for l; m through\n√\n1 − n2\nl = m =\n:\n2\n\nPractically then, if we input the following combinations of l; m; n into Equation 3 our output\nvisibilities should exactly match the cos(ϕ), sin(ϕ) values.\n\nϕ simple\nl; m\nn\ncos(ϕ)\nsin(ϕ)\n0\n0.0\n1.0\np1:0\n0\nπ=6\n0.0425737516338956\n0.9981858300655398\np3=2\np0:5\nπ=4\n0.0645903244635131\n0.9958193510729726\n2=2\np2=2\nπ=3\n0.0871449863555500\n0.9923766939555675\n0:5\n3=2\nπ=2\n0.1340695840364469\n0.9818608319271057\n0:0\np1:0\n2π=3\n0.1838657911209207\n0.9656017510914922\n− p0:5\np3=2\n3π=4\n0.2100755148372292\n0.9548489703255412\n− p2=2\n2=2\n5π=6\n0.2373397982598921\n0.9419870701468823\n− 3=2\n0:5\nπ\n0.2958758547680685\n0.9082482904638630\n− p1:0\n0:0\n7π=6\n0.3622725654470420\n0.8587882024392495\n− p3=2\n− p0:5\n5π=4\n0.4003681253515569\n0.8242637492968862\n− 2=2\n− 2=2\n\nTable 1: l; m; n combinations used in accuracy test\n\nTo test for a range of baseline lengths, we can make a simplification where we set all baseline\ncoordinates to be equal, i.e. u = v = w = b where b is some length in units of wavelength. In\nthis form, the phase including the baseline length ϕ b is\n\nϕ b = 2πb (l + m + n − 1) = bϕ simple :\n\nAs sine/cosine are periodic functions, the following is true:\n\nϕ simple = ϕ simple + 2πn\n\nwhere n is some integer. This means for a given ϕ simple , we can find an appropriate b that\nshould still result in the expected sine and cosine outputs by setting\n\nbϕ simple = ϕ simple + 2πn;\nϕ simple + 2πn\nb =\n\nϕ simple",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11092,
+   "char_end": 13485,
+   "text": "for a range of n values. The values of n and the resultant size of b that I use in testing are\nshown in Table 2.\n\nϕ simple\nb(n = 1)\nb(n = 10)\nb(n = 100)\nb(n = 1000)\nb(n = 10000)\n0\n6.3\n62.8\n628.3\n6283.2\n62831.9\nπ=6\n13.0\n121.0\n1201.0\n12001.0\n120001.0\nπ=4\n9.0\n81.0\n801.0\n8001.0\n80001.0\nπ=3\n7.0\n61.0\n601.0\n6001.0\n60001.0\nπ=2\n5.0\n41.0\n401.0\n4001.0\n40001.0\n2π=3\n4.0\n31.0\n301.0\n3001.0\n30001.0\n3π=4\n3.7\n27.7\n267.7\n2667.7\n26667.7\n5π=6\n3.4\n25.0\n241.0\n2401.0\n24001.0\nπ\n3.0\n21.0\n201.0\n2001.0\n20001.0\n7π=6\n2.7\n18.1\n172.4\n1715.3\n17143.9\n5π=4\n2.6\n17.0\n161.0\n1601.0\n16001.0\n\nTable 2: Range of baseline lengths used in conjunction with the l; m; n coordinates in Table 1.\n\nWODEN reads in an input array layout specified in local east, north, height E; N; H coordinates.\nIt then converts those into local X; Y; Z coordinates via the equations\n\nX = − sin(ϕ lat )N + cos(ϕ lat )H\n(4)\nY = E\n(5)\nZ = cos(ϕ lat )N + sin(ϕ lat )H\n(6)\n\nwhere ϕ lat is the latitude of the array. X; Y; Z are used to calculate the u; v; w coodinates\n(c.f. Chapter 4 in Thompson et al. (2017)). If we place our interferometer at a ϕ lat = 0:0◦\nand set the local sidereal time (LST) to zero, the calculation of u; v; w becomes\n\nu = E; v = N; w = H;\n(7)\n\nallowing us to set E; N; H = b for our values on b in Table 2. Furthermore, we can convert\nour l; m values from Table 1 into RA,Dec (α; δ) via:\n\nδ = arcsin(l)\n(8)\n(\n)\nl\nα = arcsin\n(9)\ncos(arcsin(l))\n\nFollowing the RTS, WODEN first of all calculates X,Y,Z using the array latitude at the time of\nthe observation. It then uses the PAL (Jenness & Berry, 2013) palPrenut function to generate\na rotation matrix to rotate the local X,Y,Z coordinates back to the J2000 epoch, as well as\nthe LST and latitude of the array. This accounts for the precession/nutation of the Earth\nwith respect to the J2000 RA/Dec coordinates that the sky model is specified in. To manifest\nthe outcomes of Equations 7, 8, and 9, we have to apply the opposite rotation about ϕ lat as\ndefined by Equations 4, 5, and 6, as well as the rotations applied via palPrenut to account for\nprecession/nutation, to our input E; N; H coordinates.\nFigure 1 shows the result of running multiple simulations, each with: an array layout with a\nsingle baseline; a single time step and frequency channel; a single point source sky model; a\nprimary beam model with gains of one and zero leakage. All possible combinations of l; m; n",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13487,
+   "char_end": 15513,
+   "text": "Parameter\nValue\nManifestation in simulation\n\nDate (UTC)\n2020-01-01\nWODEN must correct for precession and nutation\n12:00:00.0\nLatitude (deg)\n0.1095074\nAfter precess/nut correction, latitude is 0.0◦\nLongitude (deg)\n79.6423588\nAfter precess/nut correction, LST is 0.0◦\nFrequency (MHz)\n299.792458\nMeans λ = 1, so wavelength scaled u; v; w =\nE; N; H\nReference frequency for\n150\nWODEN has to extrapolate the flux density\nsky model (MHz)\nSpectral Index\n-0.8\nNeeded to extrapolate flux density\nReference Stokes I flux\n1.7401375\nShould be extrapolated to a flux of 1.0 at the\ndensity (Jy)\nsimulation frequency\n\nTable 3: Common settings for the simulations run to produce the results in Figure 1\n\nand b as listed in Tables 1 and 2 are run. Each simulation is run with the parameters specified\nin Table 3.\n\nFigure 1: The absolute fractional difference (in percent) of visibilities calculated by WODEN, compared\nto their expected values, with the real component shown on the left, and the imaginary shown on\nthe right. The green triangles show an older version of WODEN which used only 32 bit precision; the\norange square show the v1.1 woden_float version which uses a mixture of 32 and 64 bit precision;\nthe blue crosses show the woden_double mode which uses nearly entirely 64 bit precision.\n\nAll array layouts, sky models, and simulations are run by WODEN/test_installation/abs\nolute_accuracy/run_the_absolute_accuracy_test.sh, which can be run as part of a\ntest suite bundled with WODEN. This script reads the values out of the output uvfits files,\nand produces the plot in Figure 1.\nVersion 1.0 of WODEN was fully 32 bit, which produced the green triangles in Figure 1, with\nlonger baselines consistently a few percent off expectations. A two time processing slow down\nby moving to a combined 32 and 64 bit woden_float mode (orange squares) improves the\naccuracy to ≤ 0:2% on the longer baselines. The entirely 64 bit woden_double precision\nmode is consistent in precision across baseline length, sitting at < 2e-6% accuracy. The wod",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 15515,
+   "char_end": 18156,
+   "text": "en_float and woden_double executables are available in Version 1.1, and can be switched\nbetween via a command line option in run_woden.py. It should be noted that these offset\nerrors are deterministic, meaning comparison between different simulations out of Version 1.0\nWODEN are consistent; these errors matter most when comparing to real data.\nAs 32 and 64 bit precision calculations are performed in physically different parts of an NVIDIA\nGPU, with cards typically having less double precision hardware that single, the woden_double\nversion is slower that the woden_float. Each card will show a different slow-down between\nthe two modes. As a test, I ran a simulation using a catalogue of over 300,000 sources. The\nnumber of sources above the horizon and the simulation settings used are listed in Table 4,\nalong with the speed difference between the woden_float and woden_double executables\nfor two different NVIDIA GPU cards.\n\nParameters\nValue\nTime steps\n14\nFrequency channels\n80\nPoint sources components\n207673\nGaussian components\n1182\nShapelet components (basis functions)\n62 (10400)\nPrimary beam model\nMWA FEE\nGTX 1080 Ti woden_float simulation time\n10min 39sec\nGTX 1080 Ti woden_double simulation time\n55min 46sec\nV100 woden_float simulation time\n4min 35sec\nV100 woden_double simulation time\n5min 55sec\n\nTable 4: Benchmark simulation to compare woden_float and woden_double speeds. Each shapelet\ncomponent can have several basis function calculations, each more expensive that a point source\ncomponent calculation. The MWA FEE is the most computationally expensive beam model included\nwith WODEN.\n\nGiven this > 5 times slow down on a desktop card, having the option to toggle between\nwoden_float and woden_double allows quick experimentation using woden_float and\nlonger science-quality runs with woden_double. Luckily, for cards like the V100, the slowdown\nis around 1.3. Note that these simulations can easily be broken up and run across multiple\nGPUs if available, reducing the real time taken to complete the simulations.\n\nExample application\n\nIn Line et al. (2020), we compared two methods to model Fornax A: a combination of point\nand elliptical Gaussians, compared to shapelets (see Figure 2). We were able to quickly\ncompare the computational efficiency of the methods using a desktop, and comment on\ntheir respective strengths and weaknesses in regard to foreground removal for EoR purposes.\nFurthermore, as we could control the simulations, we could compare the methods in the\nabsence of other processing systematics that are present in the real data from the MWA,\nwhich dominated the comparison when using the RTS alone.",
+   "margin_text": ""
+  },
+  {
+   "page": 8,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 18158,
+   "char_end": 20060,
+   "text": "Figure 2: Two methods to simulate Fornax A visibilities are compared here (both imaged using\nWSClean Offringa et al., 2014; Offringa & Smirnov, 2017), with point and elliptical Gaussians on the\nleft, and shapelets on the right.\n\nDocumentation\n\nThe documentation for WODEN can be found on Read the Docs at woden.readthedocs.io, including a detailed installation guide, ways to test a local installation, details of the calculations\nWODEN makes under the hood, and worked examples, which are also included in the GitHub\nrepo.\n\nAcknowledgements\n\nI acknowledge direct contributions from Tony Farlie (who taught me how pointer arithmetic\nworks in C) and contributions from Bart Pindor and Daniel Mitchell (through their work in\nthe RTS and through advising me on CUDA). I would like to thank Chris Jordan who acted\nas a sounding board as I learned C and CUDA. Finally, I would like to thank both Matthew\nKolopanis and Paul La Plante for reviewing the code and giving useful suggestions on how to\nimprove the code.\nThis research was supported by the Australian Research Council Centre of Excellence for All\nSky Astrophysics in 3 Dimensions (ASTRO 3D), through project number CE170100013. The\nInternational Centre for Radio Astronomy Research (ICRAR) is a Joint Venture of Curtin\nUniversity and The University of Western Australia, funded by the Western Australian State\ngovernment. This work was supported by resources provided by the Pawsey Supercomputing Centre with funding from the Australian Government and the Government of Western\nAustralia.\n\nReferences\n\nAstropy Collaboration, Price-Whelan, A. M., Sipőcz, B. M., Günther, H. M., Lim, P. L.,\nCrawford, S. M., Conseil, S., Shupe, D. L., Craig, M. W., Dencheva, N., Ginsburg, A.,\nVand erPlas, J. T., Bradley, L. D., Pérez-Suárez, D., de Val-Borro, M., Aldcroft, T. L.,\nCruz, K. L., Robitaille, T. P., Tollerud, E. J., … Astropy Contributors. (2018). The",
+   "margin_text": ""
+  },
+  {
+   "page": 9,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 20062,
+   "char_end": 23903,
+   "text": "Astropy Project: Building an Open-science Project and Status of the v2.0 Core Package.\nThe Astronomical Journal, 156(3), 123. https://doi.org/10.3847/1538-3881/aabc4f\nAstropy Collaboration, Robitaille, T. P., Tollerud, E. J., Greenfield, P., Droettboom, M., Bray,\nE., Aldcroft, T., Davis, M., Ginsburg, A., Price-Whelan, A. M., Kerzendorf, W. E., Conley,\nA., Crighton, N., Barbary, K., Muna, D., Ferguson, H., Grollier, F., Parikh, M. M., Nair,\nP. H., … Streicher, O. (2013). Astropy: A community Python package for astronomy.\nAstronomy & Astrophysics, 558, A33. https://doi.org/10.1051/0004-6361/201322068\nCalabretta, M. R., & Greisen, E. W. (2002). Representations of celestial coordinates in\nFITS. Astronomy & Astrophysics, 395, 1077-1122. https://doi.org/10.1051/0004-6361:\n20021327\nGórski, K. M., Hivon, E., Banday, A. J., Wandelt, B. D., Hansen, F. K., Reinecke, M., &\nBartelmann, M. (2005). HEALPix: A Framework for High-Resolution Discretization and\nFast Analysis of Data Distributed on the Sphere. The Astrophysical Journal, 622(2),\n759-771. https://doi.org/10.1086/427976\nJenness, T., & Berry, D. S. (2013). PAL: A Positional Astronomy Library. In D. N. Friedel\n(Ed.), Astronomical data analysis software and systems XXII (Vol. 475, p. 307).\nLanman, A. E., Hazelton, B. J., Jacobs, D. C., Kolopanis, M. J., Pober, J. C., Aguirre,\nJ. E., & Thyagarajan, N. (2019). pyuvsim: A comprehensive simulation package for\nradio interferometers in Python. Journal of Open Source Software, 4(37), 1234. https:\n//doi.org/10.21105/joss.01234\nLine, J. L. B., Mitchell, D. A., Pindor, B., Riding, J. L., McKinley, B., Webster, R. L., Trott,\nC. M., Hurley-Walker, N., & Offringa, A. R. (2020). Modelling and peeling extended\nsources with shapelets: A Fornax A case study. Publications of the Astronomical Society\nAustralia, 37, 15. https://doi.org/10.1017/PASA.2020.18\nMitchell, D. A., Greenhill, L. J., Wayth, R. B., Sault, R. J., Lonsdale, C. J., Cappallo,\nR. J., Morales, M. F., & Ord, S. M. (2008). Real-Time Calibration of the Murchison\nWidefield Array. IEEE Journal of Selected Topics in Signal Processing, 2(5), 707-717.\nhttps://doi.org/10.1109/JSTSP.2008.2005327\nMort, B. J., Dulwich, F., Salvini, S., Adami, K. Z., & Jones, M. E. (2010). OSKAR: Simulating\ndigital beamforming for the SKA aperture array. 2010 IEEE International Symposium on\nPhased Array Systems and Technology, 690-694. https://doi.org/10.1109/ARRAY.2010.\n5613289\nOffringa, A. R., McKinley, B., Hurley-Walker, N., Briggs, F. H., Wayth, R. B., Kaplan, D. L.,\nBell, M. E., Feng, L., Neben, A. R., Hughes, J. D., Rhee, J., Murphy, T., Bhat, N. D. R.,\nBernardi, G., Bowman, J. D., Cappallo, R. J., Corey, B. E., Deshpande, A. A., Emrich,\nD., … Williams, C. L. (2014). Wsclean: An implementation of a fast, generic wide-field\nimager for radio astronomy. Monthly Notices of the Royal Astronomical Society, 444(1),\n606-619. https://doi.org/10.1093/mnras/stu1368\nOffringa, A. R., & Smirnov, O. (2017). An optimized algorithm for multiscale wideband\ndeconvolution of radio astronomical images. Monthly Notices of the Royal Astronomical\nSociety, 471(1), 301-316. https://doi.org/10.1093/mnras/stx1547\nSokolowski, M., Colegate, T., Sutinjo, A. T., Ung, D., Wayth, R., Hurley-Walker, N., Lenc, E.,\nPindor, B., Morgan, J., Kaplan, D. L., Bell, M. E., Callingham, J. R., Dwarakanath, K. S.,\nFor, B.-Q., Gaensler, B. M., Hancock, P. J., Hindson, L., Johnston-Hollitt, M., Kapińska,\nA. D., … Zheng, Q. (2017). Calibration and Stokes Imaging with Full Embedded Element\nPrimary Beam Model for the Murchison Widefield Array. Publications of the Astronomical\nSociety Australia, 34, e062. https://doi.org/10.1017/pasa.2017.54\nThompson, A. R., Moran, J. M., & Swenson, Jr., George W. (2017). Interferometry and\nSynthesis in Radio Astronomy, 3rd Edition. https://doi.org/10.1007/978-3-319-44431-4",
+   "margin_text": ""
+  },
+  {
+   "page": 10,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 23905,
+   "char_end": 25331,
+   "text": "Tingay, S. J., Goeke, R., Bowman, J. D., Emrich, D., Ord, S. M., Mitchell, D. A., Morales,\nM. F., Booler, T., Crosse, B., Wayth, R. B., Lonsdale, C. J., Tremblay, S., Pallot, D.,\nColegate, T., Wicenec, A., Kudryavtseva, N., Arcus, W., Barnes, D., Bernardi, G., …\nWyithe, J. S. B. (2013). The Murchison Widefield Array: The Square Kilometre Array\nPrecursor at Low Radio Frequencies. Publications of the Astronomical Society Australia,\n30, e007. https://doi.org/10.1017/pasa.2012.007\nvan Kerkwijk, M., Tollerud, E., Woillez, J., Robitaille, T., Bray, E. M., Valentino, A., Sipocz,\nB., Droettboom, M., Deil, C., Seifert, M., Conseil, S., Aldcroft, T., Price-Whelan, A.,\nStuartLittlefair, Lim, P. L., Sulzbach, B., Beaumont, C., Cara, D., Crichton, D., … Sumak,\nJ. (2020). Pyerfa (Version 2.0.0). Zenodo. https://doi.org/10.5281/zenodo.3940699\nYoshiura, S., Pindor, B., Line, J. L. B., Barry, N., Trott, C. M., Beardsley, A., Bowman, J.,\nByrne, R., Chokshi, A., Hazelton, B. J., Hasegawa, K., Howard, E., Greig, B., Jacobs, D.,\nJordan, C. H., Joseph, R., Kolopanis, M., Lynch, C., McKinley, B., … Zheng, Q. (2021).\nA new MWA limit on the 21 cm power spectrum at redshifts ￿13-17. Monthly Notices\nto the Royal Astronomical Society, 505(4), 4775-4790. https://doi.org/10.1093/mnras/\nstab1560\n\nLine, J. L., (2022). WODEN: A CUDA-enabled package to simulate low-frequency radio interferometric data. Journal of Open Source Software,10",
+   "margin_text": ""
+  }
+ ]
+}

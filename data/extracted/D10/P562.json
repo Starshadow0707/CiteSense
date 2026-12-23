@@ -1,0 +1,97 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P562",
+ "doi": "10.21105/joss.01229",
+ "title": "Model dispersion with PRISM; an alternative to MCMC for rapid analysis of models",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.01229.pdf",
+ "pdf_sha256": "b9d63f85cedc2b1c28553b3cad217e7393d69ae136c971aa2034a14421e84d11",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 312,
+   "doc_offset": 312,
+   "heading_end": 319,
+   "bbox": [
+    166.9,
+    259.8,
+    228.2,
+    274.1
+   ],
+   "section_end": 4133
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 561,
+   "doc_offset": 4133,
+   "heading_end": 4149,
+   "bbox": [
+    166.9,
+    208.3,
+    291.7,
+    222.6
+   ],
+   "section_end": 4820
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1248,
+   "doc_offset": 4820,
+   "heading_end": 4830,
+   "bbox": [
+    166.9,
+    360.3,
+    237.6,
+    374.6
+   ],
+   "section_end": 7599
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 3570,
+   "text": "Model dispersion with PRISM; an alternative to MCMC\nfor rapid analysis of models\nEllert van der Velden1, 2\n\n1 Centre for Astrophysics and Supercomputing, Swinburne University of Technology, PO Box 218,\nHawthorn, VIC 3122, Australia 2 ARC Centre of Excellence for All Sky Astrophysics in 3\nDimensions (ASTRO 3D)\n\nSummary\n\nRapid technological advancements allow for both computational resources and observational/experimental instruments to become better, faster and more precise with every passing\nyear. This leads to an ever-increasing amount of scientific data being available and more\nresearch questions being raised. As a result, scientific models that attempt to address these\nquestions are becoming more abundant, and are pushing the available resources to the limit\nas these models incorporate more complex science and more closely resemble reality.\nHowever, as the number of available models increases, they also tend to become more distinct,\nmaking it difficult to keep track of their individual qualities. A full analysis of every model\nwould be required in order to recognize these qualities. We commonly employ Markov chain\nMonte Carlo (MCMC) methods and Bayesian statistics for performing this task. However, as\nthese methods are meant to be used for making approximations of the posterior probability\ndistribution function, we think there is a more efficient way of analyzing them.\nBased on the algorithms described by Vernon, Goldstein, & Bower (2010), we have built\nPRISM, a publicly available Probabilistic Regression Instrument for Simulating Models for\nPython 3. PRISM uses the Bayes linear approach (Goldstein & Wooff, 2007), emulation\ntechnique (Craig, Goldstein, Seheult, & Smith, 1996, 1997) and history matching (Craig et\nal., 1996, 1997; Raftery, Givens, & Zeh, 1995) to construct an approximation (‘emulator’) of\nany given model, by combining limited model evaluations with advanced regression techniques,\ncovariances and probability calculations. It is designed to easily facilitate and enhance existing\nMCMC methods by restricting plausible regions and exploring parameter space more efficiently.\nHowever, PRISM can additionally be used as a standalone alternative to MCMC for model\nanalysis, providing insight into the behavior of complex scientific models. These techniques\nhave been used successfully in the past (Bower et al., 2010; Vernon et al., 2010; Vernon et\nal., 2018) to speed up model analyses, but their algorithms are typically written for a specific\napplication and are not publicly available. With PRISM, the time spent on evaluating a model\nis minimized, providing developers with an advanced model analysis for a fraction of the time\nrequired by more traditional methods.\nThe API for PRISM was designed to work well for both simple and advanced projects, with\nevery class being written as a base class, but also almost every user-method solely taking\noptional arguments. This allows for the user to quickly get started with PRISM, while still\nbeing able to make adjustments to various routines with minimal effort. Its Pipeline class\nfeatures a user-friendly environment that connects all of PRISM’s methods together, whereas\nthe ModelLink abstract base class helps users wrapping (‘linking’) their model to PRISM.\nPRISM relies heavily on popular existing Python packages for its expensive computations, like\nNumPy (Oliphant, 2006), Scikit-learn (Pedregosa et al., 2011) and Mlxtend (Raschka,\n2018), making it more robust and future-proof.\nTest applications of PRISM (see van der Velden, Duffy, Croton, Mutch, & Sinha (2019))",
+   "margin_text": "DOI: 10.21105/joss.01229\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 25 January 2019\nPublished: 10 June 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY).\n\nIn partnership with\n\nThis article and software are\nlinked with research article DOI\n10.3847/1538-4365/ab1f7d,\npublished in the Astrophysical\nJournal Supplement Series."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3572,
+   "char_end": 6724,
+   "text": "show that PRISM can provide a qualitative parameter estimation over 15 times faster than\nstand-alone MCMC methods, while also being able to give insight into the model’s behavior\n(which MCMC cannot provide). In future work, PRISM will be used together with the MCMC\npackage mhysa (Mutch et al. in prep.) to analyze and explore the parameter space of the\nsemi-analytic model Meraxes (Mutch et al., 2016). Also, several smaller application projects\nwith PRISM are currently being planned. The source code for PRISM can be found at\nhttps://github.com/1313e/PRISM\n\nAcknowledgements\n\nEV would like to thank Alan Duffy, Darren Croton, Simon Mutch and Manodeep Sinha for\nbeing a great help with writing the code. EV would also like to thank Chris Blake, Colin\nJacobs and Theo Steininger for fruitful discussions and valuable suggestions. Parts of this\nresearch were supported by the Australian Research Council Centre of Excellence for All Sky\nAstrophysics in 3 Dimensions (ASTRO 3D), through project number CE170100013. Parts\nof this work were performed on the OzSTAR national facility at Swinburne University of\nTechnology. OzSTAR is funded by Swinburne University of Technology and the National\nCollaborative Research Infrastructure Strategy (NCRIS).\n\nReferences\n\nBower, R. G., Vernon, I., Goldstein, M., Benson, A. J., Lacey, C. G., Baugh, C. M., Cole,\nS., et al. (2010). The parameter space of galaxy formation. Monthly Notices of the Royal\nAstronomical Society, 407, 2017-2045. doi:10.1111/j.1365-2966.2010.16991.x\nCraig, P. S., Goldstein, M., Seheult, A. H., & Smith, J. A. (1996). Bayes linear strategies for\nhistory matching of hydrocarbon reservoirs. In J. M. Bernardo, A. P. Berger, A. P. Dawid, &\nA. F. M. Smith (Eds.), Bayesian statistics 5 (pp. 69-95). Oxford, UK: Clarendon Press.\nCraig, P. S., Goldstein, M., Seheult, A. H., & Smith, J. A. (1997). Pressure matching for\nhydrocarbon reservoirs: A case study in the use of bayes linear strategies for large computer\nexperiments. In C. Gatsonis, J. S. Hodges, R. E. Kass, R. McCulloch, P. Rossi, & N. D.\nSingpurwalla (Eds.), Case studies in bayesian statistics (pp. 37-93). New York, NY: Springer\nNew York.\nGoldstein, M., & Wooff, D. (2007). Bayes Linear Statistics: Theory and Methods (1st ed.).\nWest Sussex: John Wiley & Sons Ltd.\nMutch, S. J., Geil, P. M., Poole, G. B., Angel, P. W., Duffy, A. R., Mesinger, A., & Wyithe, J.\nS. B. (2016). Dark-ages reionization and galaxy formation simulation - III. Modelling galaxy\nformation and the epoch of reionization. Monthly Notices of the Royal Astronomical Society,\n462, 250-276. doi:10.1093/mnras/stw1506\nOliphant, T. (2006). NumPy: A guide to NumPy. USA: Trelgol Publishing. Retrieved from\nhttp://www.numpy.org/\nPedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel,\nM., et al. (2011). Scikit-learn: Machine Learning in Python. Journal of Machine Learning\nResearch, 12, 2825-2830.\nRaftery, A. E., Givens, G. H., & Zeh, J. E. (1995). Inference from a Deterministic Population Dynamics Model for Bowhead Whales. Journal of the American Statistical Association,\n90(430), 402-416. doi:10.1080/01621459.1995.10476529",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6726,
+   "char_end": 7599,
+   "text": "Raschka, S. (2018). MLxtend: Providing machine learning and data science utilities and\nextensions to python’s scientific computing stack. The Journal of Open Source Software,\n3(24). doi:10.21105/joss.00638\nvan der Velden, E., Duffy, A. R., Croton, D., Mutch, S. J., & Sinha, M. (2019). Model dispersion with PRISM; an alternative to MCMC for rapid analysis of models. The Astrophysical\nJournal Supplement Series. doi:10.3847/1538-4365/ab1f7d\nVernon, I., Goldstein, M., & Bower, R. G. (2010). Galaxy formation: A bayesian uncertainty\nanalysis. Bayesian Anal., 5(4), 619-669. doi:10.1214/10-BA524\nVernon, I., Liu, J., Goldstein, M., Rowe, J., Topping, J., & Lindsey, K. (2018).\nBayesian uncertainty analysis for complex systems biology models: Emulation, global\nparameter searches and evaluation of gene functions. BMC Systems Biology, 12(1), 1.\ndoi:10.1186/s12918-017-0484-3",
+   "margin_text": ""
+  }
+ ]
+}

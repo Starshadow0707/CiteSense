@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P708",
+ "doi": "10.21105/joss.05147",
+ "title": "SATLLA0: A Flight Software Platform for Aerospace and STEM Education",
+ "pdf_file": "data/pdfs/D12/10.21105.joss.05147.pdf",
+ "pdf_sha256": "1b48ee86393d6c156a458503323e22cb2a590c2179ed02f36e7d03b92098581e",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 245,
+   "doc_offset": 245,
+   "heading_end": 252,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 1800
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1800,
+   "doc_offset": 1800,
+   "heading_end": 1817,
+   "bbox": [
+    166.9,
+    551.9,
+    279.9,
+    565.8
+   ],
+   "section_end": 3095
+  },
+  {
+   "heading": "Description",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 203,
+   "doc_offset": 3095,
+   "heading_end": 3106,
+   "bbox": [
+    166.9,
+    156.3,
+    235.1,
+    170.2
+   ],
+   "section_end": 6423
+  },
+  {
+   "heading": "Acknowledgement",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1428,
+   "doc_offset": 6423,
+   "heading_end": 6438,
+   "bbox": [
+    166.9,
+    634.7,
+    275.8,
+    648.6
+   ],
+   "section_end": 6887
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 6887,
+   "heading_end": 6897,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 7575
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2890,
+   "text": "SATLLA0: A Flight Software Platform for Aerospace\nand STEM Education\nRony Ronen 1, Michael Britvin 2, and Boaz Ben Moshe 1\n\n1 School of Computer Science, Ariel University, 47100, Israel 2 Faculty of Engineering, Ariel University,\n47100, Israel\n\nSummary\nNanosatellites are becoming a preferred platform for testing innovative technologies and\nconducting academic research in space. Flight Software (FSW) is a software program that\noperates on a processor embedded within the satellite structure (Miranda et al., 2019). It\nassumes the crucial responsibility of managing various aspects of satellite operations, including\nactivity control, data processing, and ensuring satellite health and safety. By fulfilling these\ntasks, the FSW empowers the satellite to execute all actions essential for achieving its scientific\nobjectives.\nSATLLA-0 is an open-source platform designed for academic institutions and school students\nto build and explore laboratory nanosatellites. It is based on the flight software utilized by the\nSATLLA-2B nanosatellite, which was developed and constructed by the Nanosatellite Research\nLaboratory of Ariel University. The successful launch of the SATLLA-2B nanosatellite took\nplace on January 13, 2022, aboard a Falcon 9 launch vehicle. Since its launch, SATLLA-2B\nhas been operating seamlessly, with its transmissions being received daily by a wide range of\nusers on tinyGS.com.\nSATLLA-0 is divided into three main libraries, with the main library, SAT0_Master, responsible\nfor the ongoing operation of the satellite, the SAT0_OBC library responsible for the operation\nof the satellite’s research objective, and the SAT0_Ground library responsible for transmitting\ntelecommand to the satellite and receiving satellite transmissions and routing the data for\nfurther analysis.\n\nStatement of need\nBuilding a nanosatellite and developing flight software is challenging for newcomers to the\nspace (i.e., new-space) field due to the lack of literature and high cost. There are opensource frameworks for space projects developed by space agencies, universities, or commercial\ncompanies to serve as reference designs and encourage code reuse in their future projects\n(Jamie et al., 2017). These frameworks have not yet gained significant adoption outside of\ntheir host organizations (Miranda et al., 2019) for the following reasons:\n• Flight software is tailored to a satellite of a specific design and is not transferable to\nanother design.\n• Flight software is not based on open source software or the entire flight software has not\nbeen released as open source software.\n• Flight software is too complicated and may not be suitable for organizations just starting\nout or for STEM education.\nAt the same time, using an existing software framework leads to a shorter development\nprogram at lower costs and better quality. These effects are beneficial for organizations such",
+   "margin_text": "DOI: 10.21105/joss.05147\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Prashant K Jha\nReviewers:\n• @nachootal\n• @federeghe\n\nSubmitted: 26 December 2022\nPublished: 24 June 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2892,
+   "char_end": 4993,
+   "text": "as universities or schools that want to enter the space field. These reasons have led us to\nrelease the SATLLA-2B flight software as open-source code with additional documents to build\na nanosatellite.\n\nDescription\nThe SATLLA-0 core flight system serves as open-source flight software utilized by the SATLLA-\n2B satellite. Its purpose is to provide a foundational framework for academic institutions or\nschools interested in constructing or experimenting with laboratory or functional nanosatellites.\nAs previously mentioned, this system comprises three distinct components. The primary library\nencompasses the satellite’s flight software, employing the Arduino programming language,\nwhich is based on C/C++, renowned for its open-source nature and ease of comprehension.\nThe primary focus during the development of the main library was to cater to the specific\nrequirements of the Teensy 3.x/4.x microcontroller family, which functions as the central\nmicroprocessor unit (MPU) for the SATLLA-2B nanosatellite. However, it is worth noting\nthat the library incorporates accessible definitions that enable the compilation of the library for\nalternative microcontrollers, expanding its compatibility beyond the Teensy series.\n\nFigure 1: SATLLA-0 FSW two main states: Initialization and Operation.\n\nThe FSW consists of two primary states, as deduced from the system requirements of a state\nmachine (Gonzalez et al., 2019) (Figure 1).\n• Initialization: During the initialization phase, the FSW undertakes the initial configuration\nprocess by accessing the initialization parameters stored in the flash memory of the\nMCU. Upon the initial startup or following a complete reset, the FSW utilizes predefined\ndefault values. Simultaneously, this state encompasses the initialization of different\nsatellite modules, such as the IMU, GPS, and communication systems. Subsequently, the\nsatellite’s state is evaluated to ascertain the operational mode, which can be categorized\nas Panic, Reduced Operation, or Normal Operation.\n• Operation: After concluding the initialization state and establishing the operational",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4995,
+   "char_end": 6885,
+   "text": "mode, the FSW proceeds to enter iterative loops. These loops enable the FSW to query\nthe diverse modules and sensors, subsequently responding appropriately to the received\ndata. Additionally, the FSW periodically transmits a heartbeat signal to the watchdog,\nensuring it does not reach a critical state. This proactive measure of sending regular\nheartbeats prevents the watchdog from reaching a zero point or malfunctioning.\n\nFigure 2: SATLLA-0 Power and Protocol interfaces.\n\nA technical overview of the power, data, and RF interfaces used in the SATLLA-0 system is\navailable in Figure 2. The specific interface used for each component is determined by the\ncommunication type integrated into that particular component. Some components possess\nmultiple communication interfaces, such as Integrated Communications (I2C), Serial Peripheral\nInterface (SPI), or Universal Asynchronous Receiver Transmitter (UART). In such cases,\nthe preferred communication type is selected based on the component’s requirements. For\nexample, both the On-Board Computer (OBC) and the GPS module communicate with the\nmicrocontroller unit (MCU) using a UART interface. This approach ensures the MCU remains\noperational while collecting necessary data. Additionally, the power supply interface regulates\nvoltage levels (3.3 V) for the satellite’s avionics and payloads.\nFor a full documentation of SATLLA-0, the reader is referred to our GitHub page.\n\nAcknowledgement\nThe authors acknowledge the great work and dedication of the entire SATLLA team and\nthe support of the Department of Computer Science at Ariel University. Special thanks are\nextended to the students who participated in the mission design for the nanosatellite: Zachi\nBen-Shitrit, Assaf Chia, Shaya Sonnenberg, Shai Aharon, Michael Twito, Revital Marble, and\nAharon Got. This work has been partially supported by the Ariel Cyber Innovation Center.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6887,
+   "char_end": 7575,
+   "text": "References\n\nGonzalez, C. E., Rojas, C. J., Bergel, A., & Diaz, M. A. (2019). An architecture-tracking\napproach to evaluate a modular and extensible flight software for cubesat nanosatellites.\nIEEE Access, 7, 126409-126429. https://doi.org/10.1109/ACCESS.2019.2927931\nJamie, C., Roland, C., Justin, F., & Alicia, J. (2017). Basic concepts and processes for\nfirst-time CubeSat developers. CubeSat101, CaliforDesign of a CubeSat Testbednia.\nMiranda, D. J. F., Ferreira, M., Kucinskis, F., & McComas, D. (2019). A comparative survey\non flight software frameworks for “new space” nanosatellite missions. Journal of Aerospace\nTechnology and Management, 11. https://doi.org/10.5028/jatm.v11.1081",
+   "margin_text": ""
+  }
+ ]
+}

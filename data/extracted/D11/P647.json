@@ -1,0 +1,183 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P647",
+ "doi": "10.21105/joss.05872",
+ "title": "Phasik: a Python package to identify system states in partially temporal networks",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.05872.pdf",
+ "pdf_sha256": "3a6cfcec707d0bbbe2e1e2cef428c27cb4ba2250eb502605acf7b7ae77f4832b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 910,
+   "doc_offset": 910,
+   "heading_end": 917,
+   "bbox": [
+    166.9,
+    348.2,
+    223.2,
+    362.1
+   ],
+   "section_end": 1648
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1648,
+   "doc_offset": 1648,
+   "heading_end": 1665,
+   "bbox": [
+    166.9,
+    488.1,
+    279.9,
+    502.1
+   ],
+   "section_end": 3456
+  },
+  {
+   "heading": "Related software",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3456,
+   "heading_end": 3472,
+   "bbox": [
+    166.9,
+    102.0,
+    267.2,
+    115.9
+   ],
+   "section_end": 6275
+  },
+  {
+   "heading": "Overview",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6275,
+   "heading_end": 6283,
+   "bbox": [
+    166.9,
+    102.0,
+    222.2,
+    115.9
+   ],
+   "section_end": 9816
+  },
+  {
+   "heading": "Projects using Phasik",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 9816,
+   "heading_end": 9837,
+   "bbox": [
+    166.9,
+    102.0,
+    297.1,
+    115.9
+   ],
+   "section_end": 10034
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 218,
+   "doc_offset": 10034,
+   "heading_end": 10050,
+   "bbox": [
+    166.9,
+    182.6,
+    281.3,
+    196.5
+   ],
+   "section_end": 10137
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 321,
+   "doc_offset": 10137,
+   "heading_end": 10147,
+   "bbox": [
+    166.9,
+    238.8,
+    231.8,
+    252.7
+   ],
+   "section_end": 15332
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3454,
+   "text": "Phasik: a Python package to identify system states in\npartially temporal networks\nMaxime Lucas 1¶, Alex Townsend-Teague2, Matteo Neri 1,3, Simone\nPoetto1,4, Arthur Morris5, Bianca Habermann 6, and Laurent Tichit 7\n\n1 CENTAI Institute, Turin, Italy 2 Dahlem Center for Complex Quantum Systems, Freie Universitat\nBerlin, 14195 Berlin, Germany 3 Institut de Neurosciences de la Timone UMR 7289, Aix Marseille\nUniversité, CNRS, Marseille 13005, France 4 Center for Modern Interdisciplinary Technologies, Nicolaus\nCopernicus University, Toruń, Poland 5 Theory of Condensed Matter Group, Cavendish Laboratory,\nUniversity of Cambridge, J. J. Thomson Avenue, Cambridge CB3 0HE, United Kingdom 6 Aix Marseille\nUniversity, CNRS, IBDM UMR 7288, Turing Center for Living Systems, Marseille, France 7 Aix Marseille\nUniversity, CNRS, I2M UMR 7373, Turing Center for Living Systems, Marseille, France ¶ Corresponding\nauthor\n\nSummary\nPhasik is a Python library for analyzing the temporal structure of temporal and partially\ntemporal networks. Temporal networks are used to model complex systems that consist of\nentities with time-varying interactions. This library provides methods for building temporal\nnetworks (including from data), visualizing them, and analyzing their structure. In particular,\nPhasik focuses on the identification of temporal phases, that is, periods of time during which\nthe system is in a given state. The library supports partially temporal networks for which\ninformation about only a subset of the edges’ temporal evolution is available. Phasik is\nimplemented in pure Python and integrates with the rest of the Python scientific stack.\n\nStatement of need\n\nTemporal networks allow to model a wide range of complex systems (Holme & Saramäki,\n2012), and study both their structure (Longa et al., 2022) and dynamics (Ghosh et al., 2022;\nLucas et al., 2018). As such, temporal networks are used by scientists from different fields and\nbackgrounds. To help non-specialists apply temporal network theory, common and ready-to-use\ncomputational tools are therefore crucial. For traditional static networks, several Python\nlibraries have had a big impact on the field. Examples include igraph (Csardi & Nepusz,\n2006), NetworkX (Hagberg et al., 2008), and graph-tool (Peixoto, 2014). Temporal networks,\nhowever, include time as an additional dimension and thus require different approaches. There\nexist several Python libraries for working with temporal networks, each focusing on different\naspects of temporal networks analysis. None of these libraries, however, focuses on identifying\nthe temporal structure of a complex system, which is often intricately linked to the system’s\nfunction. Systems for which the temporal structure is crucial span many scientific fields, with\nexample including the phases and subphases of the cell cycle (biology) (Koch & Nasmyth,\n1994), the five sleep stages the brain goes through (medicine) (Loomis et al., 1937), or the\nphases of social dynamics a school goes through in a day (Masuda & Holme, 2019). A popular\nrepository for temporal network data is SocioPatterns (Barrat et al., 2013; SocioPatterns,\n2008). Very often, understanding the temporal structure of such systems is a first step towards\nunderstanding the underlying mechanisms at play. A handful of studies have applied temporal\nnetwork theory to identify these system states from data (Gelardi et al., 2019; Masuda &\nHolme, 2019; Pedreschi et al., 2020).",
+   "margin_text": "DOI: 10.21105/joss.05872\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Charlotte Soneson\nReviewers:\n• @GiulioRossetti\n• @alexbovet\n\nSubmitted: 19 August 2023\nPublished: 21 November 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3456,
+   "char_end": 6273,
+   "text": "Related software\nThere exist a few Python libraries for analyzing temporal networks, each with a different\nfocus. Most of them provide a base TemporalNetwork class, methods for manually adding\nand removing temporal edges, and methods for calculating basic quantities such as degree,\nsnapshots of the temporal network at a given time, or neighbors. Teneto (Thompson et\nal., 2020) is versatile: it provides different static visualizations, temporal network measures,\nalgorithms for community detection, and has methods to help using neuroimaging data. Tacoma\n(Maier, 2018) is the most advanced in terms of visualizations, with interactive dynamic plotting\nfunctions. It also provides functions to simulate spreading processes. Some of its core routines\nare written in C++, improving its speed. Reticula (Badie-Modiri & Kivelä, 2023) has a C++\nbackbone and is a general-purpose package with several generative models and randomization\nalgorithms. Raphtory is also general-purpose and written in Rust for speed, yet accessible as a\nPython library (Steer et al., 2023). DyNetX (Rossetti et al., 2020) provides a class for directed\ntemporal networks as well as a method to compute time-respecting paths. RandTempNet\n(Génois, 2019) is more specifically focused on temporal network randomization algorithms. The\nflow_stability repository (Bovet et al., 2022) provides code for the detection of time-varying\ncommunities in temporal networks, similarly to tnetwork (Cazabet, 2019). Pathpy (Hackl et al.,\n2021)] has a slightly different focus: it provides tools to analyze higher-order path correlations\n(or memory) in time-stamped data,\nA few libraries also exist in other programming languages. In R, ndtv (Bender-deMoll, 2016)\nfocuses on the visualization of temporal networks, both static and animated. In C, P. Holme\nprovides a fast implementation of the susceptible-infected-recovered (SIR) epidemic model on\ntemporal networks (Holme, 2021). TimeNexus (Pierrelée et al., 2021) is a general-purpose\nCytoscape app for temporal networks with emphasis on modeling gene expression data.\nSimilarly to these libraries, Phasik provides general classes, measures, and visualizations\nfunctions. However, it distinguishes itself by having a specific focus on the identification\nof temporal phases, and system states, in complex systems for a range of time-scales from\n(partially) temporal networks. Concretely, Phasik provides a PartiallyTemporalNetwork class\nand classes dedicated to the clustering of snapshots for the identification of phases. Phasik\nalso naturally handles unevenly spaced time points, which can result from experimental data,\nespecially in biology. Phasik was initially designed with biological networks in mind but the\nanalysis pipeline it provides is general and can be used on any other type of temporal data.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6275,
+   "char_end": 9814,
+   "text": "Overview\n\nData:\nTemporalNetwork\nClusterSet\nInteraction (graph)\nDistanceMatrix\n+\ntemporal (time series)\nPartiallyTemporalNetwork\nClusterSets\n\na\na\nc\n4\nst w(t) c\nc\n3\nb\nw\nb\n(t)\n\n2\nd\nw(t) d\nTime\nTime\n\nFigure 1: The Phasik pipeline to identify phases. First, a partially temporal network is built from data,\nsuch as interaction data (a graph) and (node) time series. Second, the distances between snapshots of\nthe temporal network at different times are encoded in a distance matrix, similar to a recurrence matrix.\nFinally, clusters of snapshots are computed from the distance matrix. Each snapshot is associated to a\ntime point, so that the resulting clusters of snapshots correspond to periods of time--phases. In this\nexample, time series are available for only three out of four nodes. Consequently, a partially temporal\nnetwork is built, in which the edges without temporal information are set to a constant weight.\n\nThe library is composed of two core classes for temporal networks (TemporalNetwork and its\nchild class PartiallyTemporalNetwork) as well as three additional classes designed for the\nidentification of phases (DistanceMatrix, ClusterSet, and ClusterSets). Phasik’s workflow\nconsists of three main steps, as illustrated in Figure 1. First, we build a TemporalNetwork by\ncombining time series data to interaction data in the form of a network. Second, we compute\na DistanceMatrix which encodes the distance between the instantaneous snapshot of the\ntemporal network between any two time points, similarly to a recurrence matrix. Third, we\npartition the temporal network into phases, through its DistanceMatrix, by clustering its\nsnapshots. One can compute a single partition, or several partitions corresponding to different\nnumbers of clusters.\nThis workflow is conveniently implemented through constructor methods: at each step, the new\nclass instance is built from that of the previous step with “.from_*”-named methods. For example, the second step takes the form DM = pk.DistanceMatrix.from_temporal_network(TN),\nwhere TN is a TemporalNetwork (a distance metric also needs to be specified).\nThe library provides several ways to build a TemporalNetwork from data. Temporal information\nis always required and can be of three formats: (1) temporal edges, i.e. tuples (i, j, t, w)\nto represent an interaction between nodes i and j and at time t with weight w, (2) time\nseries relative to nodes (see Figure 1), and (3) time series relative to edges. Node time\nseries are automatically combined to form edge time series: by default, two node series are\nmultiplied and normalized to form an edge time series (other ways can be specified by the user).\nInteraction data in the form of a graph can optionally be used as input. In some experimental\nscenarios, temporal information is not available for all edges in a graph. This then results\nin a PartiallyTemporalNetwork, where edges without temporal information are assigned a\nconstant default weight of one. Phasik provides basic functions to visualize, animate, and\nanalyze the resulting temporal network.\nThe DistanceMatrix can be computed after specifying a distance metric (by default, Euclidean\ndistance is used). Finally, after specifying a clustering method with related parameters, and\na number of clusters to compute, one can compute a ClusterSet (by default, hierarchical\nclustering is used). If a range of numbers of clusters is given, the library computes a CluserSets\ninstead. At each step, Phasik provides visualization functions that can be fine-tuned by the\nuser.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9816,
+   "char_end": 12815,
+   "text": "Projects using Phasik\n\nPhasik was originally designed to conduct the research presented in (Lucas et al., 2023). Phasik\nhas also been compared to related software in (Badie-Modiri & Kivelä, 2023; Steer et al.,\n2023).\n\nAcknowledgements\nWe thanks Alain Barrat for useful discussions during the development of the library.\n\nReferences\n\nBadie-Modiri, A., & Kivelä, M. (2023). Reticula: A temporal network and hypergraph analysis\nsoftware package. SoftwareX, 21, 101301. https://doi.org/10.1016/j.softx.2022.101301\nBarrat, A., Cattuto, C., Colizza, V., Gesualdo, F., Isella, L., Pandolfi, E., Pinton, J.-F., Ravà,\nL., Rizzo, C., Romano, M., & others. (2013). Empirical temporal networks of face-to-face\nhuman interactions. The European Physical Journal Special Topics, 222, 1295-1309.\nhttps://doi.org/10.1140/epjst/e2013-01927-7\nBender-deMoll, S. (2016). ndtv: Network Dynamic Temporal Visualizations (Version 0.10).\nhttps://github.com/statnet/ndtv\nBovet, A., Delvenne, J.-C., & Lambiotte, R. (2022). Flow stability for dynamic community\ndetection. Science Advances, 8(19), eabj3063. https://doi.org/10.1126/sciadv.abj3063\nCazabet, R. (2019). tnetwork: A Python software package to manipulate temporal networks\n(Version 0.5.0). https://github.com/Yquetzal/tnetwork/\nCsardi, G., & Nepusz, T. (2006). The igraph software package for complex network research.\nInterJournal, Complex Systems, 1695. https://igraph.org\nGelardi, V., Fagot, J., Barrat, A., & Claidière, N. (2019). Detecting social (in) stability\nin primates from their temporal co-presence network. Animal Behaviour, 157, 239-254.\nhttps://doi.org/10.1016/j.anbehav.2019.09.011\nGénois, M. (2019). RandTempNet: A collection of Python script for temporal networks.\nhttps://github.com/mgenois/RandTempNet\nGhosh, D., Frasca, M., Rizzo, A., Majhi, S., Rakshit, S., Alfaro-Bittner, K., & Boccaletti, S.\n(2022). The synchronized dynamics of time-varying networks. Physics Reports, 949, 1-63.\nhttps://doi.org/10.1016/j.physrep.2021.10.006\nHackl, J., Scholtes, I., Petrović, L. V., Perri, V., Verginer, L., & Gote, C. (2021). Analysis and\nvisualisation of time series data on networks with pathpy. Companion Proceedings of the\nWeb Conference 2021, 530-532. https://doi.org/10.1145/3442442.3452052\nHagberg, A. A., Schult, D. A., & Swart, P. J. (2008). Exploring network structure, dynamics,\nand function using NetworkX. In G. Varoquaux, T. Vaught, & J. Millman (Eds.), Proceedings\nof the 7th Python in Science Conference (pp. 11-15). https://conference.scipy.org/\nproceedings/SciPy2008/paper_2/\nHolme, P. (2021). Fast and principled simulations of the SIR model on temporal networks.\nPLOS ONE, 16(2), e0246961. https://doi.org/10.1371/journal.pone.0246961\nHolme, P., & Saramäki, J. (2012). Temporal networks. Physics Reports, 519(3), 97-125.\nhttps://doi.org/10.1016/j.physrep.2012.03.001\nKoch, C., & Nasmyth, K. (1994). Cell cycle regulted transcription in yeast. Current Opinion\nin Cell Biology, 6(3), 451-459. https://doi.org/10.1016/0955-0674(94)90039-6",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12817,
+   "char_end": 15332,
+   "text": "Longa, A., Cencetti, G., Lehmann, S., Passerini, A., & Lepri, B. (2022). Neighbourhood\nmatching creates realistic surrogate temporal networks. arXiv:2205.08820. https://doi.\norg/10.48550/arXiv.2205.08820\nLoomis, A. L., Harvey, E. N., & Hobart, G. A. (1937). Cerebral states during sleep, as\nstudied by human brain potentials. Journal of Experimental Psychology, 21(2), 127.\nhttps://doi.org/10.1037/h0057431\nLucas, M., Fanelli, D., Carletti, T., & Petit, J. (2018). Desynchronization induced by timevarying network. Europhysics Letters, 121(5), 50008. https://doi.org/10.1209/0295-5075/\n121/50008\nLucas, M., Morris, A., Townsend-Teague, A., Tichit, L., Habermann, B. H., & Barrat, A.\n(2023). Inferring cell cycle phases from a partially temporal network of protein interactions.\nCell Reports Methods, 100397. https://doi.org/10.1016/j.crmeth.2023.100397\nMaier, B. F. (2018). tacoma: A Python library for TemporAl COntact Modeling and Analysis.\nhttps://github.com/benmaier/tacoma\nMasuda, N., & Holme, P. (2019). Detecting sequences of system states in temporal networks.\nScientific Reports, 9(1), 1-11. https://doi.org/10.1038/s41598-018-37534-2\nPedreschi, N., Bernard, C., Clawson, W., Quilichini, P., Barrat, A., & Battaglia, D. (2020).\nDynamic core-periphery structure of information sharing networks in entorhinal cortex and\nhippocampus. Network Neuroscience, 4(3), 946-975. https://doi.org/10.1162/netn_a_\n00142\nPeixoto, T. P. (2014). The graph-tool Python library. Figshare. https://doi.org/10.6084/m9.\nfigshare.1164194\nPierrelée, M., Reynders, A., Lopez, F., Moqrich, A., Tichit, L., & Habermann, B. H. (2021).\nIntroducing the novel cytoscape app TimeNexus to analyze time-series data using temporal\nMultiLayer networks (tMLNs). Scientific Reports, 11(1), 1-17. https://doi.org/10.1038/\ns41598-021-93128-5\nRossetti, G., bot, pyup.io, Utku Norman, dormanh, & Dorner, M. (2020). DyNetx: Dynamic\nnetwork analysis library (Version v0.2.1). Zenodo. https://doi.org/10.5281/zenodo.\n3953119\nSocioPatterns: A collection of contacts datasets. (2008). http://www.sociopatterns.org/\ndatasets/\nSteer, B., Arnold, N., Ba, C. T., Lambiotte, R., Yousaf, H., Jeub, L., Murariu, F., Kapoor, S.,\nRico, P., Chan, R., & others. (2023). Raphtory: The temporal graph engine for rust and\npython. arXiv:2306.16309. https://doi.org/10.48550/arXiv.2306.16309\nThompson, W. H., granitz, Harlalka, V., & lcandeago. (2020). Teneto: A Python library\nfor Temporal Network Tools (Version 0.5.0). Zenodo. https://doi.org/10.5281/zenodo.\n3626827",
+   "margin_text": ""
+  }
+ ]
+}

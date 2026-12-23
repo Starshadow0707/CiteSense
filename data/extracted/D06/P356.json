@@ -1,0 +1,172 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P356",
+ "doi": "10.21105/joss.09689",
+ "title": "PyCFRL: A Python library for counterfactually fair offline reinforcement learning via sequential data preprocessing",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.09689.pdf",
+ "pdf_sha256": "c110bf73787f44408701a4a6474cc5a40aa3dfb7a4b6b541228f3f0d0e167990",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 514,
+   "doc_offset": 514,
+   "heading_end": 521,
+   "bbox": [
+    166.9,
+    326.3,
+    223.2,
+    340.2
+   ],
+   "section_end": 3504
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 16,
+   "doc_offset": 3504,
+   "heading_end": 3521,
+   "bbox": [
+    166.9,
+    132.4,
+    283.6,
+    146.3
+   ],
+   "section_end": 5294
+  },
+  {
+   "heading": "High-level Design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1806,
+   "doc_offset": 5294,
+   "heading_end": 5311,
+   "bbox": [
+    166.9,
+    421.7,
+    273.9,
+    435.6
+   ],
+   "section_end": 7045
+  },
+  {
+   "heading": "Data Examples",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 795,
+   "doc_offset": 7045,
+   "heading_end": 7058,
+   "bbox": [
+    166.9,
+    398.4,
+    258.5,
+    412.4
+   ],
+   "section_end": 7405
+  },
+  {
+   "heading": "Conclusions",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1155,
+   "doc_offset": 7405,
+   "heading_end": 7416,
+   "bbox": [
+    166.9,
+    490.6,
+    237.1,
+    504.5
+   ],
+   "section_end": 8408
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2158,
+   "doc_offset": 8408,
+   "heading_end": 8424,
+   "bbox": [
+    166.9,
+    666.3,
+    281.3,
+    680.2
+   ],
+   "section_end": 8535
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 8535,
+   "heading_end": 8545,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 11087
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3486,
+   "text": "PyCFRL: A Python library for counterfactually fair\noffline reinforcement learning via sequential data\npreprocessing\nJianhan Zhang 1, Jitao Wang2, Chengchun Shi3, John D. Piette4, Donglin\nZeng2, and Zhenke Wu 2¶\n\n1 Department of Statistics, University of Michigan, USA 2 Department of Biostatistics, University of\nMichigan, USA 3 Department of Statistics, London School of Economics, UK 4 Department of Health\nBehavior and Health Equity, School of Public Health, University of Michigan, USA ¶ Corresponding\nauthor\n\nSummary\n\nReinforcement learning (RL) aims to learn and evaluate a sequential decision rule, often referred\nto as a “policy”, that maximizes expected discounted cumulative rewards to optimize the\npopulation-level benefit in an environment across possibly infinitely many time steps. RL\nhas gained popularity in fields such as healthcare, banking, autonomous driving, and, more\nrecently, large language model fine-tuning. However, the sequential decisions made by an RL\nalgorithm, while optimized to maximize overall population benefits, may disadvantage certain\nindividuals who are in minority or socioeconomically disadvantaged groups. A fairness-unaware\nRL algorithm learns an optimal policy that makes decisions based on the observed state\nvariables. However, if certain values of the sensitive attribute influence the state variables\nand lead the policy to systematically withhold certain actions from an individual, unfairness\nwill result. For example, Hispanics may under-report their pain levels due to cultural factors,\nmisleading a fairness-unaware RL agent to assign less therapist time to these individuals (Piette\net al., 2023). Deployment of RL algorithms without careful fairness considerations can raise\nconcerns and erode public trust in high-stakes settings.\nTo formally define and address the fairness problem in the novel sequential decision-making\nsettings, Wang et al. (2025) extended the concept of single-stage counterfactual fairness (CF)\nin a structural causal framework (Kusner et al., 2017) to the multi-stage setting and proposed\na data preprocessing algorithm that ensures CF. A policy is counterfactually fair if, at every\ntime step, the probability of assigning any action does not change had the individual’s sensitive\nattribute taken a different value, while holding constant other historical exogenous variables\nand actions. In this light, the data preprocessing algorithm ensures CF by constructing new\nstate variables that are not impacted by the sensitive attribute(s). Reward preprocessing is\nalso conducted, but with a different purpose to improve the value of the learned optimal policy\nrather than to ensure CF. We refer interested readers to Wang et al. (2025) for more technical\ndetails.\nThe PyCFRL library implements the data preprocessing algorithm proposed by Wang et al.\n(2025) and provides functionalities to evaluate the value (expected discounted cumulative\nreward) and counterfactual unfairness level achieved by any given policy. Here, “CFRL” stands\nfor “Counterfactual Fairness in Reinforcement Learning”. The library produces preprocessed\ntrajectories that can be used by an off-the-shelf offline RL algorithm, such as fitted Q-iteration\n(FQI) (Riedmiller, 2005), to learn an optimal CF policy. The library can also simply read in\nany policy following a required format and return its value and counterfactual unfairness level\nin the environment of interest, where the environment can be either pre-specified or learned",
+   "margin_text": "DOI: 10.21105/joss.09689\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Richard Liu\nReviewers:\n• @lwu9\n• @christinamaher\n\nSubmitted: 29 September 2025\nPublished: 31 August 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3488,
+   "char_end": 6248,
+   "text": "from the data.\n\nStatement of Need\nMany existing Python libraries implement algorithms designed to ensure fairness in machine\nlearning. For example, Fairlearn (Weerts et al., 2023) and aif360 (Bellamy et al., 2018)\nprovide tools for mitigating bias in single-stage machine learning predictions under statistical\nassociation-based fairness criteria such as demographic parity and equal opportunity. However,\nexisting libraries do not focus on counterfactual fairness, which defines an individual-level\nfairness concept from a causal perspective, and they cannot be easily extended to the general\nRL setting. Scripts available from ml-fairness-gym (D’Amour et al., 2020) allow users to\nsimulate unfairness in sequential decision-making, but they neither implement algorithms that\nreduce unfairness nor address CF. To our knowledge, Wang et al. (2025) is the first work to\nstudy CF in RL. Correspondingly, PyCFRL is also the first code library to address CF in the RL\nsetting.\nThe contribution of PyCFRL is two-fold. First, PyCFRL implements a data preprocessing algorithm\nthat ensures CF in offline RL. For each individual in the data, the preprocessing algorithm\nsequentially estimates and concatenates the counterfactual states under different sensitive\nattribute values with the observed state at each time point into a new state vector. The\npreprocessed data can then be directly used by existing RL algorithms for policy learning, and\nthe learned policy will be counterfactually fair up to finite-sample estimation accuracy. Second,\nPyCFRL provides a platform for assessing RL policies based on CF. After passing in any policy\nand a data trajectory from the environment of interest, users can estimate the value and\ncounterfactual unfairness level achieved by the policy in the environment of interest.\n\nHigh-level Design\nThe PyCFRL library is composed of 5 major modules as summarized below.\n\nModule\nFunctionalities\nreader\nImplements functions that read tabular trajectory data into an array format\nrequired by PyCFRL. Also implements functions that export trajectory data to\nthe tabular format.\npreprocessor Implements the data preprocessing algorithm introduced in Wang et al.\n(2025).\nagents\nImplements an FQI algorithm (Riedmiller, 2005), which learns RL policies and\nmakes decisions based on the learned policy.\nenvironment\nImplements a synthetic environment that produces synthetic data as well as a\nsimulated environment that estimates and simulates the transition dynamics of\nthe unknown environment underlying some real-world RL trajectory data. Also\nimplements functions for sampling trajectories from the synthetic and\nsimulated environments.\nevaluation\nImplements functions that evaluate the value and counterfactual unfairness\nlevel of a policy.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6250,
+   "char_end": 8533,
+   "text": "Figure 1: PyCFRL Workflow Chart\n\nA general PyCFRL workflow is summarized in the diagram above: First, simulate trajectories\nusing environment or read in trajectories using reader. Then, train a preprocessor using\npreprocessor and preprocess the training trajectory data. After that, pass the preprocessed\ntrajectories into the FQI algorithm in agents to learn a counterfactually fair policy. Finally,\nuse functions in evaluation to evaluate the value and counterfactual unfairness level of the\ntrained policy.\nIn addition, PyCFRL also provides tools to check for potential non-convergence that may arise\nduring the training of neural networks, FQI, or fitted-Q evaluation (FQE). More discussions\nabout non-convergence in PyCFRL can be found in the “Common Issues” section of the\ndocumentation.\n\nData Examples\nIn the “Example Workflows” section of the documentation, we provide data examples with\ncode to demonstrate some major workflows of PyCFRL. We also record the computing times\nof different workflows under different combinations of the number of individuals (𝑁) and the\nlength of horizons (𝑇) in the “Computing Times” section of the documentation.\n\nConclusions\nPyCFRL is a Python library that enables counterfactually fair reinforcement learning through\ndata preprocessing. It also provides tools to calculate the value and unfairness level of a given\npolicy. To our knowledge, it is the first library to address CF problems in the context of RL. The\npractical utility of PyCFRL can be further improved via extensions. First, the current PyCFRL\nimplementation requires every individual in the offline dataset to have the same number of\ntime steps. Extending the library to accommodate variable-length episodes can improve its\nflexibility and usefulness. Second, PyCFRL can further combine the preprocessor with popular\noffline RL algorithm libraries such as d3rlpy (Seno & Imai, 2022), or connect the evaluation\nfunctions with established RL environment libraries such as gym (Towers et al., 2024). Third,\ngeneralization to non-additive counterfactual states reconstruction can make PyCFRL more\nversatile. We leave these extensions to future updates.\n\nAcknowledgements\nJianhan Zhang and Jitao Wang contributed equally to this work. The authors declare no\nconflicts of interest.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8535,
+   "char_end": 11087,
+   "text": "References\nBellamy, R. K. E., Dey, K., Hind, M., Hoffman, S. C., Houde, S., Kannan, K., Lohia, P.,\nMartino, J., Mehta, S., Mojsilovic, A., Nagar, S., Ramamurthy, K. N., Richards, J., Saha,\nD., Sattigeri, P., Singh, M., Varshney, K. R., & Zhang, Y. (2018). AI Fairness 360: An\nextensible toolkit for detecting, understanding, and mitigating unwanted algorithmic bias.\nhttps://doi.org/10.48550/arXiv.1810.01943\nD’Amour, A., Srinivasan, H., Atwood, J., Baljekar, P., Sculley, D., & Halpern, Y. (2020).\nFairness is not static: Deeper understanding of long term fairness via simulation studies.\nProceedings of the 2020 Conference on Fairness, Accountability, and Transparency, 525-534.\nhttps://doi.org/10.1145/3351095.3372878\nKusner, M., Loftus, J., Russell, C., & Silva, R. (2017). Counterfactual fairness. Proceedings of\nthe 31st International Conference on Neural Information Processing Systems, 4069-4079.\nISBN: 9781510860964\nPiette, J. D., Thomas, L., Newman, S., Marinec, N., Krauss, J., Chen, J., Wu, Z., & Bohnert,\nA. S. B. (2023). An automatically adaptive digital health intervention to decrease opioidrelated risk while conserving counselor time: Quantitative analysis of treatment decisions\nbased on artificial intelligence and patient-reported risk measures. J Med Internet Res, 25,\ne44165. https://doi.org/10.2196/44165\nRiedmiller, M. (2005). Neural fitted Q iteration - first experiences with a data efficient neural\nreinforcement learning method. In J. Gama, R. Camacho, P. B. Brazdil, A. M. Jorge, & L.\nTorgo (Eds.), Machine learning: ECML 2005 (pp. 317-328). Springer Berlin Heidelberg.\nhttps://doi.org/10.1007/11564096_32\nSeno, T., & Imai, M. (2022). d3rlpy: An offline deep reinforcement learning library. Journal of\nMachine Learning Research, 23(315), 1-20. http://jmlr.org/papers/v23/22-0017.html\nTowers, M., Kwiatkowski, A., Terry, J., Balis, J. U., De Cola, G., Deleu, T., Goulão, M.,\nKallinteris, A., Krimmel, M., KG, A., & others. (2024). Gymnasium: A standard\ninterface for reinforcement learning environments. arXiv Preprint arXiv:2407.17032. https:\n//doi.org/10.48550/arXiv.2407.17032\nWang, J., Shi, C., Piette, J. D., Loftus, J. R., Zeng, D., & Wu, Z. (2025). Counterfactually\nfair reinforcement learning via sequential data preprocessing. https://doi.org/10.48550/\narXiv.2501.06366\nWeerts, H., Dudík, M., Edgar, R., Jalali, A., Lutz, R., & Madaio, M. (2023). Fairlearn:\nAssessing and improving fairness of AI systems. In Journal of Machine Learning Research\n(No. 257; Vol. 24, pp. 1-8). http://jmlr.org/papers/v24/23-0389.html",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P583",
+ "doi": "10.21105/joss.06605",
+ "title": "DynamicOED.jl: A Julia package for solving optimum experimental design problems",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.06605.pdf",
+ "pdf_sha256": "822f7e9ceda5a70008f4e34fbc8214ace92048fb961b7140e6039324da69c055",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 261,
+   "doc_offset": 261,
+   "heading_end": 268,
+   "bbox": [
+    166.9,
+    274.5,
+    223.2,
+    288.4
+   ],
+   "section_end": 1425
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1425,
+   "doc_offset": 1425,
+   "heading_end": 1442,
+   "bbox": [
+    166.9,
+    492.6,
+    279.9,
+    506.5
+   ],
+   "section_end": 2744
+  },
+  {
+   "heading": "Problem statement and usage example",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2744,
+   "heading_end": 2779,
+   "bbox": [
+    166.9,
+    102.0,
+    402.0,
+    115.9
+   ],
+   "section_end": 7144
+  },
+  {
+   "heading": "Extensions",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1349,
+   "doc_offset": 7144,
+   "heading_end": 7154,
+   "bbox": [
+    166.9,
+    646.4,
+    230.5,
+    660.3
+   ],
+   "section_end": 7700
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 150,
+   "doc_offset": 7700,
+   "heading_end": 7716,
+   "bbox": [
+    166.9,
+    446.1,
+    281.3,
+    460.0
+   ],
+   "section_end": 7902
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 352,
+   "doc_offset": 7902,
+   "heading_end": 7912,
+   "bbox": [
+    166.9,
+    526.1,
+    231.8,
+    540.0
+   ],
+   "section_end": 9876
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2742,
+   "text": "DynamicOED.jl: A Julia package for solving optimum\nexperimental design problems\n\nCarl Julius Martensen 1*¶, Christoph Plate 1*, and Sebastian Sager 1\n1 Otto von Guericke University Magdeburg, Germany ¶ Corresponding author * These authors\ncontributed equally.\n\nSummary\n\nOptimum experimental design (OED) problems are typically encountered when unknown or\nuncertain parameters of mathematical models are to be estimated from an observable, maybe\neven controllable, process. In this scenario, OED can be used to decide on an experimental\nsetup before collecting the data, i.e., deciding on when to measure and / or how to stimulate\na dynamic process in order to maximize the amount of information gathered such that the\nparameters can be accurately estimated.\nOur software package, DynamicOED.jl, facilitates the solution of optimum experimental design\nproblems for dynamical systems. Following ideas presented in Sager (2013), we cast the\nOED problem into an optimal control problem. This is done by augmenting the user-provided\nsystem of ordinary differential equations (ODE) or differential algebraic equations (DAE) with\ntheir variational differential (algebraic) equations and the differential equation governing the\nevolution of the Fisher information matrix (FIM). A suitable criterion based on the FIM is then\noptimized in the resulting optimal control problem using a direct first discretize, then optimize\napproach.\n\nStatement of need\n\nDynamicOED.jl is a Julia (Bezanson et al., 2017) package for solving optimum experimental\ndesign problems. Solving OED problems is of interest for several reasons. First, all model-based\noptimization strategies rely on the knowledge of the accurate values of the model’s parameters.\nSecond, computing optimal experimental designs before performing the actual experiments\nto collect data allows to reduce the number of needed experiments or measurements. This is\nimportant in practical applications when measuring quantities of interest is only possible to a\nlimited extent, e.g., due to high costs of performing the measurements.\nOur package is designed for high flexibility and ease of use. For formulating the underlying\ndynamical system, our package is based on the ODESystem from ModelingToolkit.jl (Ma\net al., 2022). This enables researchers and modelers to easily investigate and analyze their\nmodels and allows them to collect insightful data for their parameter estimation problems.\nTo our knowledge, this is the first dedicated package for solving general optimal experimental\ndesign problems with dynamical systems written in the Julia programming language. It may\ntherefore be a valuable resource to different communities dealing with experimental data and\nparameter estimation problems.",
+   "margin_text": "DOI: 10.21105/joss.06605\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Patrick Diehl\nReviewers:\n• @KBodolai\n• @joshuaeh\n\nSubmitted: 29 February 2024\nPublished: 19 June 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2744,
+   "char_end": 5793,
+   "text": "Problem statement and usage example\nThe problem we are interested in solving reads\n\nmin\n𝜙(𝐹(𝑡 𝑓 ))\n𝑥,𝐺,𝐹,𝑧,𝑤\ns.t.\n0\n= 𝑓(𝑥(̇ 𝑡), 𝑥(𝑡), 𝑢(𝑡), 𝑝)\n0\n= 𝑓 𝑥̇ (𝑥(̇ 𝑡), 𝑥(𝑡), 𝑢(𝑡), 𝑝)𝐺̇(𝑡) + 𝑓 𝑥 (𝑥(̇ 𝑡), 𝑥(𝑡), 𝑢(𝑡), 𝑝)𝐺(𝑡)\n+𝑓 𝑝 (𝑥(̇ 𝑡), 𝑥(𝑡), 𝑢(𝑡), 𝑝),\n𝐹̇(𝑡)\n= ∑𝑛 ℎ 𝑤 𝑖 (𝑡)(ℎ𝑖 𝑥 (𝑥(𝑡))𝐺(𝑡))⊤(ℎ𝑖 𝑥 (𝑥(𝑡))𝐺(𝑡)),\n𝑖=1\n𝑧(̇ 𝑡)\n= 𝑤,\n𝑥(0)\n= 𝑥 0 , 𝐺(0) = 0, 𝐹(0) = 0, 𝑧(0) = 0,\n𝑢(𝑡)\n∈ 𝒰,\n𝑤(𝑡)\n∈ 𝒲,\n𝑧(𝑡 𝑓 ) − 𝑀 ≤ 0,\nwhere 𝒯 = [𝑡 0 , 𝑡 𝑓 ] is the fixed time horizon and 𝑥 ∶ 𝒯 ↦ ℝ𝑛 𝑥 are the differential states.\nThe first and second constraint denote the dynamical system and the sensitivities of the\nsolution of the dynamical system with respect to the uncertain parameters, respectively, and\nare given in an implicit form. Here, 𝑓 𝑥̇ , (𝑓 𝑥 ) denote the partial derivative of 𝑓 with respect\nto 𝑥̇ and (𝑥). The objective 𝜙(𝐹(𝑡 𝑓 )) of Bolza type is a suited objective function, e.g., the\nD-criterion 𝜙(𝐹(𝑡 𝑓 )) = det(𝐹−1(𝑡 𝑓 )). The evolution of the symmetric FIM 𝐹 ∶ 𝒯 ↦ ℝ𝑛 𝑝 ×𝑛 𝑝\nis governed by the measurement function ℎ ∶ ℝ𝑛 𝑥 ↦ ℝ𝑛 ℎ , the sensitivities 𝐺 ∶ 𝒯 ↦ ℝ𝑛 𝑥 ×𝑛 𝑝\nand the sampling decisions 𝑤(𝑡) ∈ {0, 1}𝑛 ℎ . The latter are the main optimization variables\nand represent the decision whether to measure at a given time point or not. In our direct\napproach, these variables are discretized, hence we write 𝑤(𝑡) ∈ {0, 1}𝑁 𝑤 ×𝑛 ℎ , where 𝑁 𝑤 is\nthe (user-supplied) number of discretization intervals on 𝒯. The sampling decisions are then\naccumulated in the variables 𝑧 and constrained by 𝑀 ∈ ℝ𝑛 + ℎ . The controls 𝑢 ∈ 𝒰 can either\nbe fixed or also be viewed as optimization variables after discretization.\nFor more information on optimal experimental design for DAEs and their sensitivity analysis,\nwe refer to Körkel (2002) and Li et al. (2000).\nThe functionality in this package integrates into Julia’s SciML ecosystem. The model is provided\nin symbolic form as an ODESystem using ModelingToolkit.jl (Ma et al., 2022) with additional\nfrequency information for the observed and control variables. Both ODE or DAE systems can be\nprovided. DynamicOED.jl augments the given system symbolically with its sensitivity equations\nand the dynamics of the FIM. The resulting system together with a sufficient information\ncriterion defines an OEDProblem, solveable using DifferentialEquations.jl (Rackauckas\n& Nie, 2017). Here, all sampling and control decisions are discretized in time and can be\nused to model additional constraints. At last, the OEDProblem can be transformed into an\nOptimizationProblem as a sufficient input to Optimization.jl (Dixit & Rackauckas, 2023).\nHere, a variety of optimization solvers for nonlinear programming and mixed-integer nonlinear\nprogramming available as additional backends, e.g., Juniper (Kröger et al., 2018) or Ipopt\n(Wächter & Biegler, 2006). A simple example demonstrates the usage of DynamicOED.jl for\nthe Lotka-Volterra system (Sager, 2013).\nFigure 1 shows the solution of the example above including the differential states, sensitivities\n𝐺 and the sampling decisions 𝑤. More examples can be found in the documentation.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5795,
+   "char_end": 7548,
+   "text": "using DynamicOED\nusing ModelingToolkit\nusing Optimization, OptimizationMOI, Ipopt\n\n@variables t\n@variables x(t)=0.5 [description=\"Biomass Prey\"]\n@variables y(t)=0.7 [description=\"Biomass Predator\"]\n@variables u(t) [description=\"Control\"]\n@parameters p[1:2]=[1.0;1.0] [description=\"Fixed Parameters\", tunable=false]\n@parameters p_est[1:2]=[1.0;1.0] [description=\"Tunable Parameters\", tunable=true]\nD = Differential(t)\n@variables obs(t)[1:2] [description = \"Observed\", measurement_rate=96]\nobs = collect(obs)\n\n@named lotka_volterra = ODESystem(\n[\nD(x) ~\np[1]*x - p_est[1]*x*y;\nD(y) ~\n-p[2]*y + p_est[2]*x*y\n], tspan = (0.0, 12.0),\nobserved = obs .~ [x; y]\n)\n@named oed_system = OEDSystem(lotka_volterra)\noed_problem = OEDProblem(structural_simplify(oed_system), DCriterion())\n\noptimization_variables = states(oed_problem)\n\nw1, w2 = keys(optimization_variables.measurements)\n\nconstraint_equations = [\nsum(optimization_variables.measurements[w1]) ≲ 32,\nsum(optimization_variables.measurements[w2]) ≲ 32,\n]\n\n@named constraint_system = ConstraintsSystem(\nconstraint_equations, optimization_variables, Num[]\n)\n\noptimization_problem = OptimizationProblem(\noed_problem, AutoForwardDiff(), constraints = constraint_system,\ninteger_constraints = false\n)\n\noptimal_design = solve(optimization_problem, Ipopt.Optimizer();\nhessian_approximation=\"limited-memory\")\n\nExtensions\nSeveral extensions are planned for the future. First, a multiple shooting approach is planned.\nAlso, other steps to increase the efficiency of our implementation may be considered. For\nexample, in the case of fixed initial values and controls, the integration of 𝑥 and 𝐺 need to be\ndone only once and can be decoupled from the numerical integration of 𝐹 and the subsequent\noptimization over 𝑤.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7550,
+   "char_end": 9067,
+   "text": "Figure 1: Differential states, sensitivities of the states with respect to the parameters and the optimal\nsampling design for Lotka-Volterra system.\n\nAcknowledgements\nThe work was funded by the German Research Foundation DFG within the priority program\n2331 ‘Machine Learning in Chemical Engineering’ under grants KI 417/9-1, SA 2016/3-1, SE\n586/25-1\n\nReferences\n\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A fresh approach to\nnumerical computing. SIAM Rev., 59(1), 65-98. https://doi.org/10.1137/141000671\nDixit, V. K., & Rackauckas, C. (2023). Optimization.jl: A unified optimization package.\nZenodo. https://doi.org/10.5281/zenodo.7738525\nKörkel, S. (2002). Numerische methoden für optimale versuchsplanungsprobleme bei nichtlinearen DAE-Modellen [PhD thesis, Universität Heidelberg]. https://doi.org/10.11588/\nheidok.00002980\nKröger, O., Coffrin, C., Hijazi, H., & Nagarajan, H. (2018). Juniper: An open-source nonlinear\nbranch-and-bound solver in Julia. In W.-J. van Hoeve (Ed.), Integration of Constraint\nProgramming, Artificial Intelligence, and Operations Research (pp. 377-386). Springer\nInternational Publishing. https://doi.org/10.1007/978-3-319-93031-2_27\nLi, S., Petzold, L., & Zhu, W. (2000). Sensitivity analysis of differential-algebraic equations:\nA comparison of methods on a special problem. Applied Numerical Mathematics, 32(2),\n161-174. https://doi.org/10.1016/S0168-9274(99)00020-3\nMa, Y., Gowda, S., Anantharaman, R., Laughman, C., Shah, V., & Rackauckas, C. (2022).",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9069,
+   "char_end": 9876,
+   "text": "ModelingToolkit: A composable graph transformation system for equation-based modeling\n(No. arXiv:2103.05244). arXiv. https://doi.org/10.48550/arXiv.2103.05244\nRackauckas, C., & Nie, Q. (2017). DifferentialEquations.jl - a performant and feature-rich\necosystem for solving differential equations in Julia. The Journal of Open Research Software,\n5(1). https://doi.org/10.5334/jors.151\nSager, S. (2013). Sampling decisions in optimum experimental design in the light of Pontryagin’s\nmaximum principle. SIAM J. Control Optim., 51(4), 3181-3207. https://doi.org/10.1137/\n110835098\nWächter, A., & Biegler, L. T. (2006). On the implementation of an interior-point filter\nline-search algorithm for large-scale nonlinear programming. Mathematical Programming,\n106(1), 25-57. https://doi.org/10.1007/s10107-004-0559-y",
+   "margin_text": ""
+  }
+ ]
+}

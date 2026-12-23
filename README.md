@@ -4,7 +4,7 @@
 <a href="https://github.com/Starshadow0707/CiteSense#gh-light-mode-only"><img src="assets/logos/citesense-logo-light.png#gh-light-mode-only" alt="CiteSense - Intelligent Research Paper Platform" width="480" /></a>
 
 <a href="https://github.com/Starshadow0707/CiteSense">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=2800&pause=1100&color=0EA5C6&center=true&vCenter=true&width=860&height=44&lines=720+CC+BY+4.0+scholarly+PDFs+across+12+research+domains;5%2C696+deduplicated+records%3A+JOSS%2C+JOSE%2C+SciREX+%26+arXiv;100.0%25+DOI+%26+99.95%25+author+recall+header+extraction;Zero+corpus+duplicates+%7C+SciREX+benchmark+%7C+12+pytest+checks" alt="720 CC BY 4.0 scholarly PDFs across 12 research domains. 5,696 deduplicated records: JOSS, JOSE, SciREX and arXiv. 100.0% DOI and 99.95% author recall header extraction." />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=2800&pause=1100&color=0EA5C6&center=true&vCenter=true&width=860&height=44&lines=720+CC+BY+4.0+scholarly+PDFs+across+12+research+domains;5%2C696+deduplicated+records%3A+JOSS%2C+JOSE%2C+SciREX+%26+arXiv;100.0%25+DOI+%26+99.95%25+author+recall+header+extraction;Zero+corpus+duplicates+%7C+SciREX+benchmark+%7C+24+pytest+checks" alt="720 CC BY 4.0 scholarly PDFs across 12 research domains. 5,696 deduplicated records: JOSS, JOSE, SciREX and arXiv. 100.0% DOI and 99.95% author recall header extraction." />
 </a>
 
 </div>
@@ -19,7 +19,7 @@ An end-to-end research intelligence data foundation that collects legally permit
 - **[Permitted Full-Text PDF Corpus Report (720 Papers)](report/Corpus_Report_720_Patel_Hetkumar.pdf)** - Complete analytics, figures, database links, benchmarks, and the full 720-paper catalog with clickable DOI and PDF source links.
 - **[Unified Master Inventory Report (5,696 Records)](report/Master_Inventory_Report_5696_Patel_Hetkumar.pdf)** - Complete 5,696-record multi-source inventory catalog across JOSS, JOSE, SciREX, and arXiv with all 720 collected CC BY 4.0 PDFs highlighted.
 
-> **Note on Git LFS large files:** The 720 corpus PDFs (`~301 MB`), both PDF reports, and the SciREX archive are stored via Git LFS (`.gitattributes`). GitHub's "Download ZIP" button and plain `git clone` without Git LFS download `131`-byte pointer files instead of actual binaries (causing checksum checks to fail). Run `git lfs install` before cloning and `git lfs pull` after cloning (see Section 9), or click **Download** on individual files on GitHub. Every PDF's SHA-256 checksum is recorded in [`data/corpus_inventory.csv`](data/corpus_inventory.csv).
+> **Note on Git LFS large files:** The 720 corpus PDFs (`~301 MB`), the PDF reports, and the SciREX archive are stored via Git LFS (`.gitattributes`). GitHub's "Download ZIP" button and plain `git clone` without Git LFS download `131`-byte pointer files instead of actual binaries (causing checksum checks to fail). Run `git lfs install` before cloning and `git lfs pull` after cloning (see Section 9), or click **Download** on individual files on GitHub. Every PDF's SHA-256 checksum is recorded in [`data/corpus_inventory.csv`](data/corpus_inventory.csv).
 
 ---
 
@@ -36,7 +36,8 @@ An end-to-end research intelligence data foundation that collects legally permit
 | **Manually Annotated Extraction Benchmark (SciREX)** | `438` full papers (`156,931` mentions); `1` train/test leak excluded; `2` `<1500`-word docs flagged; floor `Macro F1 = 0.4704` | [`results/benchmark_report.json`](results/benchmark_report.json) |
 | **PDF Header & Section Baseline** | `100.0%` DOI, `99.58%` embedded title, `97.78%` layout title, `99.95%` author surname recall, `98.61%` References | [`results/header_extraction_summary.json`](results/header_extraction_summary.json) |
 | **JOSS Metadata Reference Subset** | `115/115` publisher-metadata reference papers (`100.0%` DOI, `93.91%` year, `98.26%` layout title, `100.0%` author recall) | [`results/joss_gold_baseline_summary.json`](results/joss_gold_baseline_summary.json) |
-| **Automated Test Pipeline** | `12` unit & data-integrity checks across deduplication, taxonomy, SciREX F1 scorer, and 720-PDF disk compliance | [`tests/test_pipeline.py`](tests/test_pipeline.py) |
+| **Text & Section Extraction** | `3,009` pages, `4,604` headings with page offsets; heading F1 `0.978` and `97.6%` publisher text intact on test papers | [`docs/EXTRACTION.md`](docs/EXTRACTION.md), [`results/extraction_evaluation.json`](results/extraction_evaluation.json) |
+| **Automated Test Pipeline** | `24` unit & data-integrity checks across deduplication, taxonomy, SciREX F1 scorer, 720-PDF disk compliance, layout analysis and page offsets | [`tests/`](tests/) |
 
 ---
 
@@ -140,6 +141,27 @@ Evaluated on all `720` collected PDFs (`pypdfium2` + `pdfplumber` page-1 layout 
 
 *Note on year and title misses:* `53` of the `54` year misses are 2016-2017 JOSS PDFs that omit the `"Published: DD Month YYYY"` header line (using Crossref XML resolves `100%` of years); layout title misses occur primarily when titles embed inline LaTeX math symbols (`\gamma`, `\Phi`, `^3^`).
 
+### 6.3 Full-Text and Section Extraction ([`src/extract_text.py`](src/extract_text.py))
+
+All `720` PDFs (`3,009` pages) are extracted to page text plus `4,604` section headings. Each heading keeps its page number, character offset in the page and in the document, and bounding box. Method, schema and failure codes: [`docs/EXTRACTION.md`](docs/EXTRACTION.md). Full report: [`report/Extraction_Report_720_Patel_Hetkumar.pdf`](report/Extraction_Report_720_Patel_Hetkumar.pdf) (Git LFS).
+
+Rules were tuned on a fixed dev split (20% of papers). The numbers below are from the test split.
+
+| Reading order method | Corpus: publisher text intact (524 papers) | Two-column: headings intact | Two-column: prose lines wrongly joined |
+| :--- | ---: | ---: | ---: |
+| File order (PDFium) | 97.3% | 98.4% | 0.44% |
+| Top-to-bottom (pdfplumber default) | 77.8% | 54.1% | 26.51% |
+| **Column-aware (this repo)** | **97.6%** | **98.4%** | **0.36%** |
+
+| Section headings against PDF bookmarks | Precision | Recall | F1 |
+| :--- | ---: | ---: | ---: |
+| Corpus test split (568 papers) | 0.967 | 0.989 | 0.978 |
+| Two-column test split (31 ICML and AISTATS papers) | 0.759 | 0.931 | 0.837 |
+
+- On two-column LaTeX papers this method and plain file order are close to equal. Both are far ahead of the top-to-bottom default.
+- `96.4%` of matched headings have the same page as the bookmark. In `157` cases the bookmark points to a page that does not contain the heading.
+- `587` entries are logged for manual review in [`results/extraction_failures.csv`](results/extraction_failures.csv). A sample of `56` was checked against the PDFs: `24` confirmed, `26` false alarms, `6` repaired. The check was AI-assisted and author sign-off is pending.
+
 ---
 
 ## 7. Dataset Files & Attribute Dictionary
@@ -205,8 +227,13 @@ python src/collect.py          # Verify/download 720 CC BY 4.0 PDFs into data/pd
 python src/dedupe.py           # Run multi-scope duplicate detection across pool, inventory, PDFs
 python src/benchmark.py        # Validate SciREX benchmark, floor score & 300-paper domain audit
 python src/extract_baseline.py # Run 720-PDF header/section check & 115-paper reference check
-python src/make_report.py      # Regenerate figures and both PDF reports (720 & 5,696)
-pytest -v tests                # Run 12 unit & end-to-end verification tests (needs LFS files)
+python src/make_report.py      # Regenerate figures and the PDF reports (720 & 5,696)
+python src/fetch_jats.py        # Publisher XML used as the reading-order reference (pinned, checksummed)
+python src/extract_text.py      # Page text + section headings with page offsets
+python src/evaluate_extraction.py  # Heading, page and reading-order scores + failure log
+python src/multicolumn.py       # 40 two-column PMLR papers (downloaded from pinned commits)
+python src/make_report_extraction.py  # Extraction report (needs Edge or Chrome)
+pytest -v tests                # Run 24 unit & end-to-end verification tests (needs LFS files)
 ```
 
 Pass `--fetch` to [`src/pool.py`](src/pool.py) to re-clone and parse upstream XML metadata from the pinned `joss-papers` and `jose-papers` commits.

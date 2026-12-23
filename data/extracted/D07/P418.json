@@ -1,0 +1,194 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P418",
+ "doi": "10.21105/joss.09706",
+ "title": "FastPCA: An R package for fast singular value decomposition",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.09706.pdf",
+ "pdf_sha256": "e008f21da60e157f493776e89bc7a8da51e753718fe3e6c4e49ff5ecd029cf95",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 569,
+   "doc_offset": 569,
+   "heading_end": 576,
+   "bbox": [
+    166.9,
+    304.4,
+    223.2,
+    318.3
+   ],
+   "section_end": 1242
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1242,
+   "doc_offset": 1242,
+   "heading_end": 1259,
+   "bbox": [
+    166.9,
+    444.3,
+    283.6,
+    458.2
+   ],
+   "section_end": 3139
+  },
+  {
+   "heading": "Functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3139,
+   "heading_end": 3152,
+   "bbox": [
+    166.9,
+    102.0,
+    244.1,
+    115.9
+   ],
+   "section_end": 4681
+  },
+  {
+   "heading": "Research Impact",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1542,
+   "doc_offset": 4681,
+   "heading_end": 4696,
+   "bbox": [
+    166.9,
+    439.2,
+    267.4,
+    453.1
+   ],
+   "section_end": 11421
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 237,
+   "doc_offset": 11421,
+   "heading_end": 11431,
+   "bbox": [
+    166.9,
+    156.3,
+    231.6,
+    170.2
+   ],
+   "section_end": 12427
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1243,
+   "doc_offset": 12427,
+   "heading_end": 12443,
+   "bbox": [
+    166.9,
+    331.9,
+    281.3,
+    345.9
+   ],
+   "section_end": 12683
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1499,
+   "doc_offset": 12683,
+   "heading_end": 12693,
+   "bbox": [
+    166.9,
+    412.1,
+    231.8,
+    426.0
+   ],
+   "section_end": 15264
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3137,
+   "text": "FastPCA: An R package for fast singular value\ndecomposition\nKimberly R. Ward1, Mitchell Hayes 2, Lauren C Peres 3, Brooke L\nFridley 4,5, Steven Eschrich 6, and Alex C Soupir 2,6\n\n1 Department of Cutaneous Oncology, Moffitt Cancer Center 2 Department of Genitourinary Oncology,\nMoffitt Cancer Center 3 Department of Cancer Epidemiology, Moffitt Cancer Center 4 Health Services &\nOutcomes Research, Children’s Mercy 5 Department of Pediatrics, University of Missouri-Kansas City\nSchool of Medicine 6 Department of Bioinformatics and Biostatistics, Moffitt Cancer Center\n\nSummary\nThe FastPCA package provides an interface to optimized matrix multiplication libraries\n(libtorch) for the purpose of singular value decomposition. Using FastPCA to perform\nrandomized singular value decomposition (SVD, (Halko, Martinsson, & Tropp, 2011)) with\nthe torch or pytorch backend drastically reduces the computational time compared to\nbase R prcomp and other truncated singular value decomposition. Developed for biological\ndata such as single-cell RNA-sequencing, spatial transcriptomics, or matrix-assisted laser\ndesorption/ionization (MALDI imaging), FastPCA can efficiently and accurately identify the\nleading singular values in high-dimensional data.\n\nStatement of Need\nOver the last decade, advances in single-cell and spatial profiling technologies have dramatically\nincreased the scale and resolution of biological data (Lim, Wang, Buzdin, & Li, 2025). Multiple\ncustom and commercially available technologies produce tens of thousands of samples (e.g.,\nspots, cells, pixels) and thousands of measured features (i.e., genes, peaks, etc) per sample\nwhich can require tens to hundreds of gigabytes (Zaima, Hayasaka, Goto-Inoue, & Setou,\n2010). Creating linear or non-linear combinations of the input space in lower-dimensional space\nenables more efficient downstream analysis. However, this is typically done with packages like\nirlba (Baglama, Reichel, & Lewis, 2011) where the process of identifying singular values is\niterative and single-thread limited. Other packages can improve efficiency by using an API\nfor R (such as reticulate for Python) but is not multithreaded without modification to the\nsource code (Li, Meisner, & Albrechtsen, 2023). The qrpca R package (S. de Souza, Quanfeng,\nShen, Peng, & Mu, 2022) uses torch (Falbel & Luraschi, 2020; Paszke et al., 2019) to perform\nQR-based principal component analysis (PCA), but doesn’t produce truncated singular values\nresulting in incredibly large memory requirements for large matrices. For biological studies,\nparameter tuning and rapid iteration (e.g., normalization methods, subclustering for identifying\nspecific cell types) are essential to identify biologically meaningful signals, which typically reside\nin early dimensions, enabling the avoidance of the full decomposition.\nThe FastPCA R package was developed to address this critical need. FastPCA has access\nto the torch backend through R, as well as pytorch with reticulate (Ushey, Allaire, &\nTang, 2017). We’ve also included vignettes to demonstrate FastPCA’s utility and functionality\n(https://acsoupir.github.io/FastPCA/).",
+   "margin_text": "DOI: 10.21105/joss.09706\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Richard Liu\nReviewers:\n• @dhjx1996\n• @chrisarg\n\nSubmitted: 03 November 2025\nPublished: 07 March 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3139,
+   "char_end": 6493,
+   "text": "Functionality\nFastPCA uses irlba as the default backend for calculating singular values for compatability,\nbut offers access to libtorch via Python pytorch or R torch packages. Using the pytorch or\ntorch backends support setting the number of threads where the backend provides it. There\nare two functions within FastPCA that aid in the setup of the environments:\n• setup_py_env(): creates a Python environment (either with ‘conda’ or ‘virtualenv’) for\nusing in the event that pytorch is wanted for the backend\n• start_FastPCA_env(): starts the environment created with setup_py_env() to use for\npytorch backend\n\nThen, there are processing functions that work on input matrices or intermediate lists produced\nby FastPCA:\n\n• prep_matrix(): converts expected data types (rows/columns) into FastPCA format\n(rows as samples, columns as features). Also supports transformations such as log2 and\nscaling.\n• FastPCA():\nperforms either exact SVD (though not recommended other than\nbenchmarking) or truncated singular value decomposition with irlba or randomized\nSVD. Returns a list containing matrices of singular vectors 𝑈 and 𝑉 𝑇, and vector of\nsingular values 𝑆\n• get_pc_scores(): calculates the principal component scores from the output of\nFastPCA() (𝑈 matrix which contains left singular vectors, 𝑆 vector containing the\nsingular values, and 𝑉 𝑇 matrix of the right singular vectors) which are typically expected\nfor downstream analyses\n• umap(): uses either uwot (R) or umap-learn (python) for visualization of the principal\ncomponent scores\n\nResearch Impact\nTo demonstrate the improvements of FastPCA, we use our previous data set of single-cell\nspatial transcriptomics of kidney cancer. The dataset is publicly available on Zenodo and can\nbe downloaded locally to be used (Soupir et al., 2024). Since the main benefits of FastPCA\nare in its application of singular value decomposition, that is what will be focused on. The\ncounts for each cell were extracted from the Seurat object in the Nanostring assay, which\ncontains the expression of 978 probes (959 genes, 19 negative control probes) in 199,112 cells.\nNormalization was performed using prep_matrix(), applying a log transformation, scaling\n(mean centering and unit variance), and transposing for samples to be rows and columns to\nbe the gene features. The full script can be found https://github.com/ACSoupir/FastPCA/\nblob/main/docs_acs/paper/archive/benchmarking_script.R.\nExperiments were performed using FastPCA, both randomized SVD and exact, irlba, pcaone\n(Li et al., 2023), and bigstatsr (Privé, Aschard, Ziyatdinov, & Blum, 2018), both partial and\nrandomized partial SVD. Performance measures were collected from a M3 Pro MacBook Pro\nwith 36GB unified RAM. FastPCA (4 cores), bigstatsr partial (1 core) and random (4 cores),\nirlba (1 core), and pcaone (1 core) were assessed. Time was profiled with bench::mark()\nfunction over 10 repetitions for each implementation. The elapsed time of FastPCA calculating\nthe singular value decomposition on the full data took 10.74 seconds on average (range 10.61\nto 11.27 seconds) and the randomized SVD with FastPCA taking 8.46 (8.35 to 8.79) seconds\non average Table 1, Figure 1). The next fastest were the implementations with PCAone which\ntook 27.29 (27.1 to 27.54) and 29.58 (28.59 to 32.59) seconds on average for “Alg1” and\n“Alg2”, respectively.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6495,
+   "char_end": 8146,
+   "text": "Table 1: Time to calculate singular value decomposition using different R packages and implementations\nover 10 replicates.\n\nImplementation\nMin\nMedian\nMean\nMax\nFastPCA (rSVD)\n8.35s\n8.43s\n8.46s\n8.79s\nFastPCA (Exact)\n10.61s\n10.65s\n10.74s\n11.27s\nirlba\n413.15s\n423.73s\n429.99s\n466.80s\npcaone (Alg1)\n27.1s\n27.27s\n27.29s\n27.54s\npcaone (Alg2)\n28.59s\n29.01s\n29.58s\n32.59s\nbigstatsr (rSVD)\n50.0s\n50.8s\n51.15s\n54.34s\nbigstatsr (Partial)\n104.08s\n106.94s\n106.43s\n107.73s\nBiocSingular (rSVD)\n606.71s\n615.53s\n623.30s\n646.58s\nFastPCA GPU (rSVD)\n2.44s\n2.44s\n2.44s\n2.44s\n\nFigure 1: Time of singular value decomposition implementations over 10 replicates.\n\nThe pytorch backend also has the ability to use a CUDA-enabled GPU (using device =\n\"GPU\"), leveraging the highly parallel processing commonly used in deep learning applications\n(Paszke et al., 2019). Enabling GPU acceleration with FastPCA further improves compute time\nto 2.44 seconds. While current GPU implementation significantly improves speed for same\noperation (CPU time between 8.35 and 8.27 seconds; GPU time of 2.44 seconds), it is limited\nto CUDA due to lack of access to other hardware. Future development of FastPCA aims to\nbe hardware agnostic through added support or adding other hardware agnostic backends like\ntinygrad (https://tinygrad.org/).\nReconstruction error was calculated for all implementations. Because the three matrices\n(left eigenvectors, eigenvalues, and right eigenvectors) should contain all of the information\ndecomposed from the original matrix when calculated in full, exact FastPCA was used as\nreference. To determine how much information was captured in the truncated methods",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8148,
+   "char_end": 11182,
+   "text": "compared to the full decomposition, the output from exact FastPCA was directly truncated to\nthe first 100 dimensions and sum of squares error ratio was calculated (reduced SSE / exact\ntruncated SSE; Table 2; (Eckart & Young, 1936)). Values of 1 are interpreted as containing\nthe same variance in the reconstructed data as the first 100 dimensions of the truncated exact\nSVD, and values greater than 1 indicate how much error over optimal reconstruction the\nmethod or implementation had. These demonstrate that irlba with it’s iterative approach\ncaptures the first 100 dimensions extremely well (1.000) compared to the exact SVD; similar\nwith the bigstatsr implementations. FastPCA randomized SVD and PCAone approaches\ncontain slightly greater error (~0.14% to ~0.33% greater than the optimal reconstruction with\nexact FastPCA) just like BiocSingular randomized SVD (~0.33%). These errors indicate that\nwith FastPCA being more than 50x faster using the randomized SVD approach than IRLBA, it\nis within the error of other common implementations, and while being greater than 40x faster\nusing the exact approach perfectly reconstructs the original data.\n\nTable 2: Reconstruction error of the truncated singular value decomposition. FastPCA using the exact\napproach was used as reference as it produces the full singular value decomposition.\n\nImplementation\nSSE Ratio\nFastPCA (rSVD)\n1.003191\nFastPCA (Exact)\n-\nirlba\n1.000000\npcaone (Alg1)\n1.003316\npcaone (Alg2)\n1.001383\nbigstatsr (rSVD)\n1.000000\nbigstatsr (Partial)\n1.000000\nBiocSingular (rSVD)\n1.003275\n\nFurther, for the first 100 singular values, and first and second left singular vectors (samples), we\nused the concordance correlation coefficient (CCC) to demonstrate agreement of each with the\nexact FastPCA. Singular values produced by irlba and both implementations from bigstatsr\nwere identical to those from the full SVD (Table 3). Again, FastPCA using randomized SVD,\nboth algorithms from pcaone, and BiocSingular deviated slightly from the exact yet were\nconsidered “almost perfect” having CCC values greater than 0.99 (actually > 0.9999; (Akoglu,\n2018)). For both principal component (PC) 1 and 2, the CCC was 1.0000 indicating perfect\nagreement (PCs calculated by multiplying the left singular vectors by the singular values).\n\nTable 3: Concordance correlation coefficient estimates for how well each implementation agrees with the\ntrue full FastPCA singular value decomposition on the singular values and principal component 1 and 2\nvalues.\n\nPrincipal\nPrincipal\nImplementation\nSingular Values\nComponent 1\nComponent 2\nFastPCA (rSVD)\n0.9999\n1.0000\n1.0000\nFastPCA (Exact)\n-\n-\n-\nirlba\n1.0000\n1.0000\n1.0000\npcaone (Alg1)\n0.9999\n1.0000\n1.0000\npcaone (Alg2)\n1.0000\n1.0000\n1.0000\nbigstatsr (rSVD)\n1.0000\n1.0000\n1.0000\nbigstatsr (Partial)\n1.0000\n1.0000\n1.0000\nBiocSingular (rSVD)\n0.9999\n1.0000\n1.0000\n\nTo demonstrate that the FastPCA exact is mathematically sound for the comparison above,\nwe assessed it’s error compared to the original expression matrix. The absolute error (using",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11184,
+   "char_end": 14399,
+   "text": "the r norm function with type = \"F\") of the reconstructed data from the exact method is\n2.11e-09. Relative error, calculated by dividing absolute error by square root of variance within\nthe original data, was calculated to be 1.51e-13.\n\nConclusion\nFastPCA provides an accelerated route to principal component analysis on large matrices by\ncoupling randomized SVD with torch/pytorch backends and a familiar R API. In our kidney\ncancer spatial-transcriptomics benchmark (199,112 cells × 978 features), FastPCA’s randomized\nSVD achieved 8.5 s mean runtime on commodity hardware while matching the early singular\nvalues from exact decompositions and widely used methods (IRLBA in irlba). Memory use\nremained modest for FastPCA’s randomized SVD implementation (321.4 MB), with predictable\nincrease for exact decompositions when full matrices are returned. These results, together\nwith setup helpers (optional Python via reticulate, otherwise R-only), make FastPCA a\npractical default for exploratory analyses and iterative pipelines (e.g., normalization alternatives,\nsub-clustering, visualization) where the top components contain the most biological information.\nFuture work will extend functionality to sparse-matrix coverage and GPU pathways.\n\nAcknowledgements\nThis work was supported in part by effort on NIH R01CA279065. We would like to thank\nDr. Oscar Ospina for his testing of the FastPCA in a single-cell workflow to validate its similarity\nto values derived from Seurat (irlba) in real data.\n\nReferences\n\nAkoglu, H. (2018). User’s guide to correlation coefficients. Turk. J. Emerg. Med., 18(3),\n91-93. doi:10.1016/j.tjem.2018.08.001\nBaglama, J., Reichel, L., & Lewis, B. W. (2011, May). Irlba: Fast truncated singular value\ndecomposition and principal components analysis for large dense and sparse matrices. The\nR Foundation. doi:10.32614/CRAN.package.irlba\nEckart, C., & Young, G. (1936). The approximation of one matrix by another of lower rank.\nPsychometrika, 1(3), 211-218. doi:10.1007/BF02288367\nFalbel, D., & Luraschi, J. (2020, August). Torch: Tensors and neural networks with ’GPU’\nacceleration. The R Foundation. doi:10.32614/CRAN.package.torch\nHalko, N., Martinsson, P. G., & Tropp, J. A. (2011). Finding structure with randomness:\nProbabilistic algorithms for constructing approximate matrix decompositions. SIAM Review,\n53(2), 217-288. doi:10.1137/090771806\nLi, Z., Meisner, J., & Albrechtsen, A. (2023). Fast and accurate out-of-core PCA framework\nfor large scale biobank data. Genome Res., 33(9), 1599-1608. doi:10.1101/gr.277525.122\nLim, H. J., Wang, Y., Buzdin, A., & Li, X. (2025). A practical guide for choosing an optimal\nspatial transcriptomics technology from seven major commercially available options. BMC\nGenomics, 26(1), 47. doi:10.1186/s12864-025-11235-3\nPaszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., et\nal. (2019). PyTorch: An imperative style, high-performance deep learning library.\ndoi:10.48550/arXiv.1912.01703\nPrivé, F., Aschard, H., Ziyatdinov, A., & Blum, M. G. B. (2018). Efficient analysis of large-scale\ngenome-wide data with two R packages: Bigstatsr and bigsnpr. Bioinformatics, 34(16),\n2781-2787. doi:10.1093/bioinformatics/bty185",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 14401,
+   "char_end": 15264,
+   "text": "S. de Souza, R., Quanfeng, X., Shen, S., Peng, C., & Mu, Z. (2022). Qrpca: A package for\nfast principal component analysis with GPU acceleration. Astronomy and Computing, 41,\n100633. doi:10.1016/j.ascom.2022.100633\nSoupir, A. C., Hayes, M. T., Peak, T. C., Ospina, O., Chakiryan, N. H., Berglund, A. E.,\nStewart, P. A., et al. (2024). Increased spatial coupling of integrin and collagen IV in the\nimmunoresistant clear-cell renal-cell carcinoma tumor microenvironment. Genome Biol.,\n25(1), 308. doi:10.1186/s13059-024-03435-z\nUshey, K., Allaire, J. J., & Tang, Y. (2017, March). Reticulate: Interface to ’Python’. The R\nFoundation. doi:10.32614/CRAN.package.reticulate\nZaima, N., Hayasaka, T., Goto-Inoue, N., & Setou, M. (2010). Matrix-assisted laser\ndesorption/ionization imaging mass spectrometry. Int. J. Mol. Sci., 11(12), 5040-5055.\ndoi:10.3390/ijms11125040",
+   "margin_text": ""
+  }
+ ]
+}

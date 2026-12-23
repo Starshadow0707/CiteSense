@@ -1,0 +1,199 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P348",
+ "doi": "10.21105/joss.07208",
+ "title": "AMaze: a benchmark generator for sighted maze-navigating agents",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.07208.pdf",
+ "pdf_sha256": "9fe1ba0dd06e8683ea03f99705a93748df9b8c7096f8ab81df04fcaa74e6c010",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 235,
+   "doc_offset": 235,
+   "heading_end": 242,
+   "bbox": [
+    166.9,
+    268.3,
+    223.2,
+    282.2
+   ],
+   "section_end": 740
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 740,
+   "doc_offset": 740,
+   "heading_end": 757,
+   "bbox": [
+    166.9,
+    384.1,
+    279.9,
+    398.0
+   ],
+   "section_end": 1762
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 1762,
+   "heading_end": 1770,
+   "bbox": [
+    166.9,
+    102.0,
+    218.1,
+    115.9
+   ],
+   "section_end": 1935
+  },
+  {
+   "heading": "Mazes",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 173,
+   "doc_offset": 1935,
+   "heading_end": 1940,
+   "bbox": [
+    166.9,
+    166.0,
+    199.2,
+    177.6
+   ],
+   "section_end": 4544
+  },
+  {
+   "heading": "Agents",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 211,
+   "doc_offset": 4544,
+   "heading_end": 4550,
+   "bbox": [
+    166.9,
+    257.5,
+    202.1,
+    269.1
+   ],
+   "section_end": 5885
+  },
+  {
+   "heading": "Comparison to existing literature",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1552,
+   "doc_offset": 5885,
+   "heading_end": 5918,
+   "bbox": [
+    166.9,
+    480.5,
+    364.8,
+    494.4
+   ],
+   "section_end": 9997
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 2456,
+   "doc_offset": 9997,
+   "heading_end": 10013,
+   "bbox": [
+    166.9,
+    586.9,
+    281.3,
+    600.8
+   ],
+   "section_end": 10285
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 2744,
+   "doc_offset": 10285,
+   "heading_end": 10295,
+   "bbox": [
+    166.9,
+    667.1,
+    231.8,
+    681.0
+   ],
+   "section_end": 12713
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 1760,
+   "text": "AMaze: a benchmark generator for sighted\nmaze-navigating agents\nKevin Godin-Dubois 1¶, Karine Miras 1, and Anna V. Kononova 2\n1 Vrije Universiteit Amsterdam, The Netherlands 2 Leiden University, The Netherlands ¶ Corresponding\nauthor\n\nSummary\nThe need to provide fair comparisons between agents, especially in the field of Reinforcement\nLearning, has led to a plethora of benchmarks. While these are devoted to tailor-made\nproblems, they offer with very little degrees of freedom for the experimenter. AMaze is instead\na benchmark generator capable of producing human-intelligible environments of arbitrarily high\ncomplexity. By using visual cues in a maze-navigation task, the library empowers researchers\nacross a large range of fields.\n\nStatement of need\nAMaze is a pure-Python package with an emphasis on the easy and intuitive generation,\nevaluation and analysis of mazes. Its primary goal is to provide a way to quickly generate\nmazes of targeted difficulty, e.g., to test a Reinforcement Learning algorithm. By modeling\nloosely embodied robots with three distinct input/output spaces, AMaze makes it possible to\nprototype agent-centric scenarios of decision making, pattern recognition and general behavior\nthrough exposition to a wide array of contexts.\n\nFigure 1: A sample maze from the AMaze library. In the API, every maze can be converted to and from\n\na human-readable string where each underscore-separated component describes one of its facets. The\nseed seeds the random number generator used for the paths and stochastic placement of lures and traps.\nThese have a specific probability, shape and/or value and may be specified multiple times to increase the\ncomplexity, as described in the documentation1\n\n1https://amaze.readthedocs.io/en/latest/",
+   "margin_text": "DOI: 10.21105/joss.07208\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Chris Vernon\nReviewers:\n• @stheid\n• @crvernon\n\nSubmitted: 01 July 2024\nPublished: 10 November 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 1762,
+   "char_end": 4331,
+   "text": "Features\nUsers of AMaze have two main components to take into consideration: mazes and agents.\nThese are introduced below with more details available in the documentation.\n\nMazes\nMazes can be described by human-readable string as illustrated in Figure 1, where every\ncomponent is optional. The seed is used in the random number generator responsible for: a)\nthe depth-first search that creates the paths and b) the stochastic placement of the lures and\ntraps. As will be detailed below, agents only see a single cell at a time making intersections\nimpossible to handle without additional information. Clues provide such an information by\nhelpfully pointing towards the correct direction. However, users may additionally specify the\npresence of traps, at a given frequency, to replace a clue at an intersection. Traps always\npoint towards the wrong direction thereby forcing agents to discriminate between the two.\nFurthermore, there is a lighter class of negative sign, namely lures, which occur outside of\nintersection and unhelpfully point towards an obviously bad direction (e.g. a wall).\nMazes can broadly be grouped into classes according to the features they exhibit. The most\ntrivial cases correspond to mazes with a single path (enforced by removing intersections). When\nintersections are labeled with appropriate clues, mazes are considered as simple. Additionally,\nexhibiting either lures or traps form the corresponding classes while the more general case with\nall types of signs is labeled as complex. To accurately compare between different types of\nmazes across multiple categories, the library provides, for any given maze 𝑀, two dedicated\nmetrics, the surprisingness 𝑆 𝑀 and deceptiveness 𝐷 𝑀 defined as follows:\n\n𝑆 𝑀 = − ∑ 𝑝(𝑖) ∗ 𝑙𝑜𝑔 2 (𝑝(𝑖))\n𝑖∈𝐼 𝑀\n𝐷 𝑀 =\n∑\n∑\n−𝑝(𝑠|𝑐)𝑙𝑜𝑔 2 (𝑝(𝑠|𝑐))\n𝑐∈cells(𝑀) 𝑠∈traps(𝑀)\n𝑠[0∶3]=𝑐\n\nwhich, informally, account for the likelihood of encountering different states (walls, signs)\nand different variations of a given cell (same walls, different signs). Through these metrics,\nexperimenters can make an informed decision about the level of complexity of the mazes they\nuse. As illustrated by the distributions of 𝑆 𝑀 and 𝐷 𝑀 , sampled from 500’000 mazes across all\nfive classes (Figure 2), the space of all possible mazes is both diverse and arbitrarily complex.\n\nFigure 2: Distribution of Surprisingness 𝑆 𝑀 versus Deceptiveness 𝐷 𝑀 across 500’000 unique mazes\n\nfrom all five different classes. Outlier mazes are depicted in the borders to illustrate the underlying\nSurprisingness (right column) or lack thereof (left column).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4333,
+   "char_end": 7539,
+   "text": "Figure 3: Discrete (left) and continuous (right) inputs for the examples shown in Figure 1. The former is\nsolely used for the fully discrete case while the latter covers both hybrid and fully continuous cases.\n\nAgents\nAgents in AMaze are loosely embodied robots that wander around mazes perceiving only local\ninformation (the cell they are in) and a one-item memory (the direction they come from, if any).\nTo accommodate various use cases, these agents come in three different forms: fully discrete,\nfully continuous and hybrid. In the former case, an agent has access to something akin to a\npre-processed input, as in Figure 3, where the first four fields describes the wall configuration\nand the remainder provide information about signs, if any. These can be distinguished through\ntheir luminosity as agents only perceive grayscale values. These observations are used to\ndeduce the correct action out of the four cardinal directions.\nIn the hybrid case, actions are identical while observations are coarse-grained images, of\nconfigurable size (e.g., 11x11 in Figure 3), where walls are indicated by pixels on the perimeter.\nThe temporal information of the previous direction is still provided, as a single white pixel\ncentered on the appropriate side. More importantly, the center of the image is used to display an\narbitrary shape as a sign (clue, lure or trap). Finally, the fully continuous case is characterized\nby having the robot control its acceleration. Thus, the agent must also infer and take into\nconsideration its position and inertia.\n\nComparison to existing literature\nAMaze differs from existing benchmarks on two important aspects:\n• Computational efficiency when compared to alternative vision-based tasks\n• Extensive control over the environment and intuitive understanding of an agent’s behavior\nThe former relates to the underlying LUT-based generation of visual information which alleviates\nthe need for expensive rendering techniques. Through having only array pointers moving\naround, AMaze was designed to have fast-running simulations while still being directly usable\nwith traditional architectures such as CNNs. On the latter point, the API allows precise tuning\nof many of a maze’s characteristics, in addition to random exploration. Additionally, as an\nagent behavior is a 2D trajectory in a maze, it is very straightforward for a human observer to\ninterpret its behavior and determine what went right or wrong, and when (Godin-Dubois et al.,\n2025).\nTo illustrate the initial statements, we compare AMaze to a sample of benchmark suites\n(Figure 4). This includes gymnasium (Towers et al., 2023), an ubiquitous benchmark suite\nin the Python ecosystem; Lab2D (Beattie et al., 2020), a grid-world environment with both\ntext and script parametrization; and Maze Explorer (Harries et al., 2019), a customizable 3D\nmaze platform based on the DOOM video-game. Indeed, while mazes are commonly used as\nevaluation environments in Machine Learning (Lehman & Stanley, 2008; Miconi et al., 2018)\nthey are often ad-hock solutions, deeply tied to a specific framework as in Beattie et al. (2016).\nThe test uses 81 variations of AMaze with different input image sizes (11x11, 15x15, 21x21),",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7541,
+   "char_end": 10665,
+   "text": "maze sizes (5, 10, 20), lure frequencies (0, 0.5, 1), and observation and action spaces (discrete,\nhybrid and continuous). This diversity of environment types was generated to give sufficient\ndata for a fair comparison while also showcasing the ease with which AMaze can create\nfeature-specific sets of mazes e.g. for benchmarking purposes. In the figure, 𝑁 is the number\nof unique environments used/provided by the library and Time is measured on 1000 time\nsteps averaged over 10 replicates on an i7-1185G7 (3GHz). Discrete inputs are enumerable\nand finite while Continuous uses decimal values. Images can fall in either categories, but are\ncharacterized by a high number of inputs.\n\nTime (s)\nN\nInputs\nOutputs\nControl\nFamily\nMedian 10 2\n10 1\n100\n\nToy Text\n5 Discrete\nDiscrete\nNone\n0.009\nClassic Control\n5 Continuous\nBoth\nNone\n0.023\nFaster &\nNo control\nAMaze\n192\nBoth\nBoth\nExtensive\n0.025\nLab2D\n11 Both\nDiscrete\nScript\n0.056\nLow Slower control &\nMujoco\n22 Continuous\nContinuous\nNone\n0.090\nBox2D\n8 Continuous\nBoth\nNone\n0.112\nALE\n104\nImage\nDiscrete\nModes\n0.400\nMazeExplorer\n81 Image\nDiscrete\nExtensive\n0.553\n\nFigure 4: Comparison of AMaze with gymnasium’s environments suite. Inputs, Outputs and amount of\nhuman Control are taken from the documentation while Time is measured on 1000 timesteps averaged\nover 10 replicates. AMaze is more computationally efficient than all but the simplest environments while\nalso being the highly parametrizable.\n\nControl describes how a human experimenter can specify, or at least influence, environmental\nfeatures to suit their needs. Thus None implies fixed environments (most common) while\nvarious libraries use different methods to allow for customization such as the Lua scripting\nlanguage (Lab2D), built-in Modes (ALE) or hand-made maps (Toy Text, Frozen Lake only).\nExtensive control requires a streamlined way to generate feature-specific custom environments\nwith dense visual information.\nIn terms of computational speed, while taking more time than Classical Control tasks (Barto\net al., 1983) or Toy Text environments (Sutton & Barto, 2018), AMaze is demonstrably faster\nthan those based on 2D (Box2d) or 3D (MuJoCo, Todorov et al. (2012)) simulators or the\nArcade Learning Environment (Bellemare et al., 2013).\nGiven the broad range of generated environments, this comparison demonstrates how competitive the library is compared to existing alternatives with respect to its execution speed and\ncustomizability.\n\nAcknowledgements\nThis research was funded by the Hybrid Intelligence Center, a 10-year programme funded by\nthe Dutch Ministry of Education, Culture and Science through the Netherlands Organisation\nfor Scientific Research, https://hybrid-intelligence-centre.nl, grant number 024.004.022.\n\nReferences\n\nBarto, A. G., Sutton, R. S., & Anderson, C. W. (1983). Neuronlike adaptive elements that\ncan solve difficult learning control problems. IEEE Transactions on Systems, Man, and\nCybernetics, SMC-13(5), 834-846. https://doi.org/10.1109/TSMC.1983.6313077\nBeattie, C., Köppe, T., Duéñez-Guzmán, E. A., & Leibo, J. Z. (2020). DeepMind Lab2D.\nhttps://github.com/deepmind/lab2d",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10667,
+   "char_end": 12713,
+   "text": "Beattie, C., Leibo, J. Z., Teplyashin, D., Ward, T., Wainwright, M., Küttler, H., Lefrancq, A.,\nGreen, S., Valdés, V., Sadik, A., Schrittwieser, J., Anderson, K., York, S., Cant, M., Cain,\nA., Bolton, A., Gaffney, S., King, H., Hassabis, D., … Petersen, S. (2016). DeepMind Lab.\nhttps://arxiv.org/abs/1612.03801v2\nBellemare, M. G., Naddaf, Y., Veness, J., & Bowling, M. (2013). The Arcade Learning\nEnvironment: An Evaluation Platform for General Agents. Journal of Artificial Intelligence\nResearch, 47, 253-279. https://doi.org/10.1613/jair.3912\nGodin-Dubois, K., Miras, K., & Anna V Kononova. (2025). AMaze: An intuitive benchmark\ngenerator for fast prototyping of generalizable agents [Journal]. Frontiers in Artificial\nIntelligence, Volume 8 - 2025. https://doi.org/10.3389/frai.2025.1511712\nHarries, L., Lee, S., Rzepecki, J., Hofmann, K., & Devlin, S. (2019). MazeExplorer: A\nCustomisable 3D Benchmark for Assessing Generalisation in Reinforcement Learning. 2019\nIEEE Conference on Games (CoG), 2019-Augus, 1-4. https://doi.org/10.1109/CIG.2019.\n8848048\nLehman, J., & Stanley, K. O. (2008). Exploiting Open-Endedness to Solve Problems Through\nthe Search for Novelty. Artificial Life XI, Alife Xi, 329-336.\nMiconi, T., Clune, J., & Stanley, K. O. (2018). Differentiable plasticity: Training plastic neural\nnetworks with backpropagation. 35th International Conference on Machine Learning, ICML\n2018, 8, 5728-5739. ISBN: 9781510867963\nSutton, R. S., & Barto, A. G. (2018). Reinforcement learning: An introduction. MIT press.\nISBN: 9780262039246\nTodorov, E., Erez, T., & Tassa, Y. (2012). MuJoCo: A physics engine for model-based control.\n2012 IEEE/RSJ International Conference on Intelligent Robots and Systems, 5026-5033.\nhttps://doi.org/10.1109/IROS.2012.6386109\nTowers, M., Terry, J. K., Kwiatkowski, A., Balis, J. U., Cola, G. de, Deleu, T., Goulão, M.,\nKallinteris, A., KG, A., Krimmel, M., Perez-Vicente, R., Pierré, A., Schulhoff, S., Tai, J. J.,\nShen, A. T. J., & Younis, O. G. (2023). Gymnasium. https://doi.org/10.5281/zenodo.\n8269265",
+   "margin_text": ""
+  }
+ ]
+}

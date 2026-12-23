@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P268",
+ "doi": "10.21105/joss.02765",
+ "title": "ELDAM: A Python software for Life Cycle Inventory data management",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.02765.pdf",
+ "pdf_sha256": "5b2f3d56e4ed7d545bf7aaa4e41b30e9761df7bc5717f8a12aa04866d866723e",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 528,
+   "doc_offset": 528,
+   "heading_end": 535,
+   "bbox": [
+    166.9,
+    305.6,
+    228.2,
+    320.0
+   ],
+   "section_end": 1344
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1344,
+   "doc_offset": 1344,
+   "heading_end": 1361,
+   "bbox": [
+    166.9,
+    469.9,
+    289.7,
+    484.2
+   ],
+   "section_end": 2761
+  },
+  {
+   "heading": "Use case scenario",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2761,
+   "heading_end": 2778,
+   "bbox": [
+    166.9,
+    100.2,
+    282.1,
+    114.5
+   ],
+   "section_end": 4392
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 24,
+   "doc_offset": 4392,
+   "heading_end": 4408,
+   "bbox": [
+    166.9,
+    454.1,
+    291.7,
+    468.5
+   ],
+   "section_end": 4552
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 184,
+   "doc_offset": 4552,
+   "heading_end": 4562,
+   "bbox": [
+    166.9,
+    534.7,
+    237.6,
+    549.1
+   ],
+   "section_end": 6075
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2759,
+   "text": "ELDAM: A Python software for Life Cycle Inventory data\nmanagement\n\nGustave Coste1, 2, Yannick Biard2, 3, 4, Philippe Roux2, 5, and Arnaud\nHélias2, 5\n\n1 LBE, Montpellier SupAgro, INRAE, UNIV Montpellier, Narbonne, France 2 ELSA, Research\ngroup for environmental life cycle sustainability assessment, 2 place Pierre Viala, 34060 Montpellier,\nFrance 3 CIRAD, UPR HortSys, F-34398 Montpellier, France 4 HortSys, Univ Montpellier, CIRAD,\nMontpellier, France 5 ITAP, Montpellier SupAgro, Univ Montpellier, INRAE, Montpellier, France\n\nSummary\n\nLife Cycle Inventory (LCI) data are the backbone of Life Cycle Analysis (LCA). They reflect\nmodelling choices made by the LCA practitioner that can strongly influence the results of\nenvironmental impact calculations. The high sensitivity of these data are the reason why they\nmust be accurately documented and tend to the highest possible quality. High quality, well\ndocumented LCI data can also be shared between LCA practitioners, allowing productivity\ngains and better research reproducibility, in particular between practitioners who do not work\non the same life cycle inventory database. Unfortunately, SimaPro (PRé Sustainability B.V.,\n2020), one of the most used LCA software solutions, has only limited features to document,\nreview and exchange LCI data. ELDAM has been developed to fill this gap.\n\nStatement of need\n\nELDAM is constituted by an LCI documentation and review procedure, a visualization and\nediting spreadsheet format and a feature-rich utility software written in Python.\nMetadata used to document LCIs are extended with a focus on data quality characterization\n(Biard et al., 2015). A review procedure inspired from scientific peer review helps to improve\nthe quality of LCIs (Figure 1). The use of a spreadsheet based format for LCI editing, documentation and visualization has several advantages. It is a well known interface for most\nusers and can be easily shared with non LCA experts (Coste et al., 2018). It also allows easy\nversioning of the LCIs with a separate sheet for each version. This versioning system is at the\nbasis of the review procedure but can also be used to track changes made by a single user.\nThe main feature of the utility software is the conversion between ELDAM’s spreadsheet format\nand SimaPro import and export formats. It can be used as a Python package or through its\nQt (The Qt Company, 2020) based graphical user interface (Figure 2). Its object-oriented\ndesign makes it very modular and easy to extend.\nELDAM has been used in various research projects ((Gentil et al., 2020), (Risch et al., 2020)),\nhelping to improve and characterize LCI data quality. Its review procedure has proven very\nhelpful for auditing the LCIs produced by LCA beginners such as interns.",
+   "margin_text": "DOI: 10.21105/joss.02765\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Stefan Pfenninger\nReviewers:\n• @konstantinstadler\n• @romainsacchi\n\nSubmitted: 08 October 2020\nPublished: 19 January 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2761,
+   "char_end": 4366,
+   "text": "Use case scenario\n\nThe following use case scenario illustrates the workflow proposed by ELDAM.\nAn LCA practitioner creates an LCI in SimaPro and exports it in the .xlsx format. Then, he\nconverts it to an Elda file (the .xlsm based spreadsheet format used by ELDAM) either using\nthe GUI or the Python API. Opening the Elda file with a spreadsheet software like Excel or\nLibreOffice, the practitioner documents the LCI dataset using the metadata fields provided by\nELDAM. Once the documentation step is finished, he sends the Elda file to a reviewer that\nwill ensure of the consistency of the dataset. The reviewer then creates a new version of the\ndataset that will be materialized as a new sheet in the file. She highlights all of her suggested\nmodifications and returns the file to the original author. The original author addresses the\nreviewer’s remarks in a new version and returns the file to her. This review loop continues\nuntil the dataset is considered valid by the reviewer. Once the review process is over, the\nauthor can convert the Elda file to a .csv file using the GUI or the Python API and import\nit back to SimaPro.\n\nfrom eldam.core.simapro import SimaProXlsxReader, SimaProCsvWriter\nfrom eldam.core.elda import Elda\n\n# SimaPro export file -> Elda spreadsheet\nprocess = SimaProXlsxReader('path/to/xlsx/file').to_processes()[0]\nelda = Elda()\nelda.add_version(process)\nelda.save('path/to/elda')\n\n# Elda spreadsheet -> SimaPro import file\nelda = Elda('path/to/elda')\nprocess = elda.read_last_version().to_process()\nSimaProCsvWriter(process).to_csv('path/to/csv')\n\nFigure 1: Review procedure.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4368,
+   "char_end": 5714,
+   "text": "Figure 2: ELDAM’s GUI.\n\nAcknowledgements\n\nThis project has been funded by the European Union and the Occitanie (FR) region (operational program FEDER-FSE 2014-2020 - GEPETOs - 2015).\n\nReferences\n\nBiard, Y., Basset-Mens, C., Bessou, C., Tran, T., & Benoist, A. (2015). Developing a quality\nmanagement system for LCA datasets : The case of the LCA - CIRAD platform for tropical\nproducts. Life Cycle Management Conference 2015: List of Abstracts, 121-122.\nCoste, G., Biard, Y., Roux, P., & Helias, A. (2018). ELDAM , a new quality management\nsystem for LCI datasets exchange and review. In S. H. G. (ed. ). Rattanawan Mungkung\n(ed.) (Ed.), Book of abstracts of the 11th international conference on life cycle assessment\nof food 2018 (LCA food) ”global food challenges towards sustainable consumption and\nproduction” (pp. 58-58). Life Cycle Assessment. https://agritrop.cirad.fr/589978/\nGentil, C., Basset-Mens, C., Manteaux, S., Mottes, C., Maillard, E., Biard, Y., & Fantke,\nP. (2020). Coupling pesticide emission and toxicity characterization models for LCA:\nApplication to open-field tomato production in martinique. Journal of Cleaner Production,\n277, 124099. https://doi.org/10.1016/j.jclepro.2020.124099\nPRé Sustainability B.V. (2020). SimaPro: The world’s leading LCA software. In Company\nwebsite. PRé Sustainability B.V. https://simapro.com/",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5716,
+   "char_end": 6075,
+   "text": "Risch, E., Boutin, C., & Roux, P. (2020). Up to what extent decentralised wastewater\nsystems are more sustainable than centralised ones? Insights from a life-cycle assessment\nperspective. Water Research. Submitted.\nThe Qt Company. (2020). Qt: Cross-platform software development for embedded and\ndesktop. In Company website. The Qt Company. https://www.qt.io/",
+   "margin_text": ""
+  }
+ ]
+}

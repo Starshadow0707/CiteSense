@@ -1,0 +1,167 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P290",
+ "doi": "10.21105/joss.07330",
+ "title": "FACILE-RS: archiving and long-term preservation of research software repositories made easy",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.07330.pdf",
+ "pdf_sha256": "2f7ec1bfdee984b5de6d3f6e20b6a613f8a14a1771d1fb52a2c49c238dfb0038",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 341,
+   "doc_offset": 341,
+   "heading_end": 348,
+   "bbox": [
+    166.9,
+    282.5,
+    223.2,
+    296.4
+   ],
+   "section_end": 2086
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2086,
+   "doc_offset": 2086,
+   "heading_end": 2103,
+   "bbox": [
+    166.9,
+    608.1,
+    279.9,
+    622.1
+   ],
+   "section_end": 5306
+  },
+  {
+   "heading": "Functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2397,
+   "doc_offset": 5306,
+   "heading_end": 5319,
+   "bbox": [
+    166.9,
+    520.9,
+    244.1,
+    534.8
+   ],
+   "section_end": 7884
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 7884,
+   "heading_end": 7894,
+   "bbox": [
+    166.9,
+    102.0,
+    231.6,
+    115.9
+   ],
+   "section_end": 8163
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 279,
+   "doc_offset": 8163,
+   "heading_end": 8179,
+   "bbox": [
+    166.9,
+    182.2,
+    281.3,
+    196.2
+   ],
+   "section_end": 8485
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 601,
+   "doc_offset": 8485,
+   "heading_end": 8495,
+   "bbox": [
+    166.9,
+    274.5,
+    231.8,
+    288.4
+   ],
+   "section_end": 12376
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2907,
+   "text": "FACILE-RS: archiving and long-term preservation of\nresearch software repositories made easy\nMarie Houillon 1, Jochen Klar 2, Ziad Boutanios1, Tomas Stary 1, Terry\nCojean 1,3, Hartwig Anzt 1,3, and Axel Loewe 1\n\n1 Karlsruhe Institute of Technology, Germany 2 Independent Software Developer, Germany 3 Technical\nUniversity of Munich, Germany\n\nSummary\n\nThe Python package FACILE-RS (Findability and Accessibility through Continuous Integration\nwith Less Effort for Research Software) facilitates the archiving and long-term preservation of\nresearch software repositories. It consists of a set of scripts that simplify the maintenance of\nsoftware metadata by automating its generation and synchronization in various formats from\na single manually maintained metadata file. FACILE-RS also makes it easier to publish and\narchive software releases according to the Open Science paradigm and the FAIR (Findable,\nAccessible, Interoperable, Reusable) principles for Research Software by offering tools to\nautomate the creation of releases and the upload to persistent research data repositories.\nIn particular, FACILE-RS automates:\n• Creating a DataCite record (DataCite Metadata Working Group, 2021) based on\nCodeMeta files (Boettiger, 2017) present in repositories\n• Creating a CFF (Citation File Format) file (Druskat et al., 2021) from CodeMeta files\n• Creating archive packages in the BagIt (Kunze et al., 2018) or the BagPack (RDA\nResearch Data Repository Interoperability WG, 2019) formats\n• Creating a release on the GitLab development platform using the GitLab API\n• Archiving software releases persistently on Zenodo\n• Archiving software releases persistently using the RADAR service (Kraft et al., 2016)\n• Using content from Markdown files, BibTeX files, or Python docstrings to create web\npages within the Grav CMS\nThe scripts can be run manually, but they have been designed to be used within workflow\nautomation systems such as GitLab CI/CD or GitHub Actions, in order to reduce the need for\nmanual intervention when maintaining metadata and creating persistent software releases.\n\nStatement of need\n\nResearch software development is a fundamental aspect of academic research (Anzt et al.,\n2021), and it is now widely acknowledged that the FAIR principles (Wilkinson et al., 2016),\nestablished to improve the reusability of research data, should also be applied to research\nsoftware. However, specific aspects of research software like executability or evolution over time\nrequire these guidelines to be adapted. Therefore, the FAIR principles for Research Software\n(FAIR4RS) have been introduced (Chue Hong et al., 2021).\nIn particular, reproducible research requires software and associated metadata to be easily\nfindable by both machines and humans, and retrievable via standardised communication\nprotocols. In this context, several metadata standards are widely used across the scientific\ncommunity:",
+   "margin_text": "DOI: 10.21105/joss.07330\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Ana Trisovic\nReviewers:\n• @exaexa\n• @NicolettaNinkovic1\n\nSubmitted: 20 June 2024\nPublished: 01 October 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2909,
+   "char_end": 6176,
+   "text": "• The Citation File Format (CFF) is a human- and machine-readable format that indicates\nhow to cite software.\n• The DataCite Metadata Schema consists of core metadata properties selected for accurate\nand consistent identification of research outputs for citation and retrieval purposes, with\ninstructions for recommended use.\n• CodeMeta (Jones et al., 2017), an extension of Schema.org, is a JSON and XML\nmetadata schema for scientific software that aims to standardize the exchange of\nsoftware metadata across repositories and organizations. In particular, it provides\nmappings between metadata fields used by a large range of software registries and\npackage managers.\nAll of these standards serve specific purposes, and several are required to cover the whole\nsoftware lifecycle. However, maintaining multiple metadata files in different formats can be a\nsignificant burden for research software developers, and an obstacle to the adoption of good\nsoftware publication practices. In addition, as the content of the different metadata files is\nlargely overlapping, maintaining these files manually can pose a risk to data consistency.\nAnother requirement for FAIR scholarly software is that all software releases are published\naccording to the FAIR4RS principles, and assigned a persistent identifier. This can be tedious\nand prone to errors without an automated process.\nSome initiatives were taken in order to overcome these difficulties. For instance, the HERMES\nproject (Druskat et al., 2022) allows the creation of automated workflows to gather metadata\nfrom various sources and publish software on repositories based on InvenioRDM (e.g., Zenodo).\nThe metadata conversion utility Bolognese (Fenner, 2017) supports many metadata formats\nincluding CodeMeta and DataCite.\nWith FACILE-RS, we aim to provide a tool that makes it easy to automate both the creation\nand maintenance of different metadata formats associated to research software, as well as the\npublication of software releases according to the FAIR4RS principles on reputable research\ndata repositories.\nFACILE-RS has already been integrated in several research software projects such as the\nopenCARP electrophysiology simulator (Augustin et al., 2024; Plank et al., 2021), the 3D\nvisualizer meshalyzer (Vigmond et al., 2023), and DIVAID (Goetz et al., 2023), a tool to divide\nclinically important regions in bi-atrial geometries.\n\nFunctionality\nThe main prerequisite for using FACILE-RS in a software repository is a CodeMeta metadata\nfile, which can for example be generated using the CodeMeta generator. This tool can also\nbe used to validate a CodeMeta file, as FACILE-RS does not offer functionality for metadata\nvalidation.\nFACILE-RS scripts can be run using the facile-rs command line tool. The available commands\nare detailed in Table 1. While each of these commands can be executed individually and\nmanually, FACILE-RS was designed to be used within an automated workflow like GitLab\nCI/CD pipelines, used for automating software development workflow via a continuous and\niterative process.\nA typical GitLab CI/CD workflow for FACILE-RS is illustrated in Figure 1. In this example,\neach time a commit is published, the different metadata files are automatically updated from\nthe CodeMeta file.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6178,
+   "char_end": 7882,
+   "text": "Table 1: Components of FACILE-RS.\n\nScript\nFunctionality\nfacile-rs cff create\ngenerates Citation File Format (CFF) metadata file\nfacile-rs datacite create\ngenerates DataCite metadata file\nfacile-rs bag create\ncreates BagIt package\nfacile-rs bagpack create\nadds DataCite XML to BagIt package\nfacile-rs release prepare\nupdates version and dateModified fields in metadata\nfacile-rs gitlab publish\ncreates release in GitLab\nfacile-rs radar prepare\nreserves DOI on RADAR\nfacile-rs radar upload\ncreates archive and uploads it to RADAR\nfacile-rs zenodo prepare\nreserves DOI on Zenodo\nfacile-rs zenodo upload\ncreates archive and uploads it to Zenodo\nfacile-rs grav markdown\nupdates Grav CMS website\nfacile-rs grav bibtex\nconverts BibTeX files and publishes references on\nGrav CMS website\nfacile-rs grav docstring\nextracts docstrings from Python scripts and publishes\nthem on Grav CMS website\n\nFigure 1: Typical structure of an automated FACILE-RS workflow.\n\nThis workflow also includes an automated process for creating software releases, both on GitLab\nand on the research repository RADAR, which is triggered by creating a pre-release tag (e.g.,\ntag pre-v0.1.0 for triggering the pipelines to create release v0.1.0). During the pre-release\nphase, a DOI is reserved on RADAR and the software metadata associated with the release is\nupdated. Then, the proper release tag as well as the GitLab and RADAR releases are created\nautomatically.\nSuch workflows can be integrated easily in existing projects by using the templates we provide for\nGitLab CI/CD or GitHub Actions. For more information on the implementation of FACILE-RS\nautomated workflows, we refer to the tutorials provided in the FACILE-RS documentation.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7884,
+   "char_end": 11092,
+   "text": "Conclusion\nIn this paper, we present FACILE-RS, a tool to facilitate research software metadata management and archiving. FACILE-RS helps researchers follow the FAIR principles for research\nsoftware through a set of scripts, which can be easily deployed within CI/CD workflows.\n\nAcknowledgements\nThis work was supported by KIT Strategy Fund Project “FAIR-RS” and the European High-\nPerformance Computing Joint Undertaking EuroHPC under grant agreement No 955495\n(MICROCARD) co-funded by the Horizon 2020 programme of the European Union (EU) and\nthe German Federal Ministry of Education and Research.\n\nReferences\nAnzt, H., Bach, F., Druskat, S., Löffler, F., Loewe, A., Renard, B., Seemann, G., Struck, A.,\nAchhammer, E., Aggarwal, P., Appel, F., Bader, M., Brusch, L., Busse, C., Chourdakis, G.,\nDabrowski, P., Ebert, P., Flemisch, B., Friedl, S., … Weeber, R. (2021). An environment for\nsustainable research software in Germany and beyond: Current state, open challenges, and\ncall for action. F1000Research, 9(295). https://doi.org/10.12688/f1000research.23224.2\nAugustin, C., Azzolin, L., Bayer, J., Bishop, M., Boyle, P. M., Caforio, F., Campos, F., Colin, R.,\nCosta, C. M., Crozier, A., Fastl, T., Gillette, K., Gsell, M., Houillon, M., Huang, Y.-L. (Cary),\nHuppé, A., Hustad, K. G., Karabelas, E., Krauß, J., … Wülfers, E. M. (2024). openCARP\n(v15.0). Karlsruhe Institute of Technology (KIT). https://doi.org/10.35097/1979\nBoettiger, C. (2017). Codemeta: A Rosetta stone for software metadata. https://doi.org/10.\n6084/m9.figshare.4490588.v1\nChue Hong, N. P., Katz, D. S., Barker, M., Lamprecht, A.-L., Martinez, C., Psomopoulos, F. E.,\nHarrow, J., Castro, L. J., Gruenpeter, M., Martinez, P. A., & Honeyman, T. (2021). FAIR\nprinciples for research software (FAIR4RS principles). https://doi.org/10.15497/RDA00068\nDataCite Metadata Working Group. (2021). DataCite metadata schema documentation\nfor the publication and citation of research data and other research outputs. https:\n//doi.org/10.14454/3w3z-sa82\nDruskat, S., Bertuch, O., Juckeland, G., Knodel, O., & Schlauch, T. (2022). Software\npublications with rich metadata: State of the art, automated workflows and HERMES\nconcept. https://doi.org/10.48550/arXiv.2201.09015\nDruskat, S., Spaaks, J. H., Chue Hong, N., Haines, R., Baker, J., Bliven, S., Willighagen,\nE., Pérez-Suárez, D., & Konovalov, O. (2021). Citation File Format (Version 1.2.0).\nhttps://doi.org/10.5281/zenodo.5171937\nFenner, M. (2017). Bolognese: A Ruby library for conversion of DOI metadata. DataCite.\nhttps://doi.org/10.5438/n138-z3mk\nGoetz, C., Loewe, A., & Martínez Díaz, P. (2023). DIVAID (v1.0). Karlsruhe Institute of\nTechnology (KIT). https://doi.org/10.35097/1846\nJones, M. B., Boettjiger, C., Mayes, A. C., Smith, A., Slaughter, P., Niemeyer, K., Gil, Y. G.,\nFenner, M., Nowak, K., Hahnel, M., Coy, L., Allen, A., Crosas, M., Sands, A., Hong, N.\nC., Cruse, P., Katz, D., & Goble, C. (2017). CodeMeta: An exchange schema for software\nmetadata. Version 2.0. https://doi.org/10.5063/schema/codemeta-2.0\nKraft, A., Razum, M., Potthoff, J., Porzel, A., Engel, T., Lange, F., Van den Broek, K.,\n& Furtado, F. (2016). The RADAR project-a service for research data archival and",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11094,
+   "char_end": 12376,
+   "text": "publication. ISPRS International Journal of Geo-Information, 5(3). https://doi.org/10.\n3390/ijgi5030028\nKunze, J. A., Littman, J., Madden, L., Scancella, J., & Adams, C. (2018). The BagIt file\npackaging format (V1.0) (No. 8493). RFC 8493; RFC Editor. https://doi.org/10.17487/\nRFC8493\nPlank, G., Loewe, A., Neic, A., Augustin, C., Huang, Y.-L., Gsell, M. A. F., Karabelas, E.,\nNothstein, M., Prassl, A. J., Sánchez, J., Seemann, G., & Vigmond, E. J. (2021). The\nopenCARP simulation environment for cardiac electrophysiology. Computer Methods and\nPrograms in Biomedicine, 208, 106223. https://doi.org/10.1016/j.cmpb.2021.106223\nRDA Research Data Repository Interoperability WG. (2019). Research Data Repository Interoperability WG Final Recommendations. Zenodo. https://doi.org/10.15497/RDA00025\nVigmond, E., Francesco, G. de, Neic, A., Huang, Y.-L. (Cary), & Loewe, A. (2023). Meshalyzer\n(5.2). Karlsruhe Institute of Technology (KIT). https://doi.org/10.35097/1799\nWilkinson, M. D., Dumontier, M., Aalbersberg, Ij. J., Appleton, G., Axton, M., Baak, A.,\nBlomberg, N., Boiten, J.-W., Silva Santos, L. B. da, Bourne, P. E., & others. (2016). The\nFAIR guiding principles for scientific data management and stewardship. Scientific Data,\n3(1), 1-9. https://doi.org/10.1038/sdata.2016.18",
+   "margin_text": ""
+  }
+ ]
+}

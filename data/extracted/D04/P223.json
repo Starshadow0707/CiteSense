@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P223",
+ "doi": "10.21105/joss.06002",
+ "title": "mei-friend: An Interactive Web-based Editor for Digital Music Encodings",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.06002.pdf",
+ "pdf_sha256": "584b7ab86394d36ce60d12b3f35af2002c0666473fbfe24739982c5f4fd46aaf",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 294,
+   "doc_offset": 294,
+   "heading_end": 301,
+   "bbox": [
+    166.9,
+    274.5,
+    223.2,
+    288.4
+   ],
+   "section_end": 2476
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2476,
+   "doc_offset": 2476,
+   "heading_end": 2493,
+   "bbox": [
+    166.9,
+    617.7,
+    283.6,
+    631.6
+   ],
+   "section_end": 9339
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2776,
+   "doc_offset": 9339,
+   "heading_end": 9355,
+   "bbox": [
+    166.9,
+    508.9,
+    281.3,
+    522.9
+   ],
+   "section_end": 9966
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 3403,
+   "doc_offset": 9966,
+   "heading_end": 9976,
+   "bbox": [
+    166.9,
+    637.4,
+    231.8,
+    651.3
+   ],
+   "section_end": 14240
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3306,
+   "text": "mei-friend: An Interactive Web-based Editor for\nDigital Music Encodings\n\nWerner Goebl 1*¶ and David M. Weigl 1*\n\n1 Department of Music Acoustics - Wiener Klangstil (IWK), mdw - University of Music and Performing\nArts Vienna, Austria ¶ Corresponding author * These authors contributed equally.\n\nSummary\nDigital music encodings are machine-readable representations of music score documents.\nBeyond the visual information captured by score images or PDFs, music encodings explicitly\ncapture the musical semantics of the score. This makes it possible to use them as research\ndata objects for musicological analyses (Rizo & Marsden, 2019) and to build digital score\ninterfaces for applications in music scholarship, rehearsal, and performance (Pugin, 2018).\nmei-friend is a friendly, interactive, browser-based editor for music encodings. It opens\nmusic encodings in a variety of formats and converts these to MEI, the XML-based format\ndeveloped by the Music Encoding Initiative, a community of music scholars, librarians, and\ntechnologists. Alongside a rich set of interactive editing operations, mei-friend offers specialized\nfunctionalities targeted at music scholars, including panels to display facsimile score images\nand to author score annotations. Collaborative encoding practices are supported through\nintegration with GitHub and Solid, and by remote configuration capabilities via hyperlink\n(URL parameters). Important MEI community resources are also integrated, supporting direct\nreference to documentation (Music Encoding Initiative, 2023) for currently-selected elements,\nand auto-completion and validation using the MEI-XML schema definitions. Also provided are\ncurated links to openly-licensed reference music encodings.\nThe editor targets an audience of music scholars, students, librarians, performers, and enthusiasts. It is not conceived as a replacement for commercial music notation software, but rather\nas a complement opening up the affordances of machine-readable semantic music encodings to\na broader audience. Our tool is the only currently available editor with comprehensive, native\nMEI-editing support in Common Western Music Notation (CMN). Editing directly in MEI\navoids conversion errors (due to bugs or inherent differences in supported features) from other\nformats while supporting interactive use of those capabilities of the MEI schema that other\nformats simply do not support, such as editorial markup, annotation, and facsimile integration.\n\nStatement of Need\nMusic encodings are well-suited for use in digital music research, cultural heritage preservation,\nand music rehearsal and performance (Geertinger, 2021). MEI, the family of XML schemas\npromoted and developed by the community of the Music Encoding Initiative, provides a\ncomprehensive representation of music semantics, including facilities for digital scholarly\nedition, analytical markup, and capturing catalogue-level metadata and source descriptions\nalongside the music content; and supports a variety of notations including tablatures, neumes,\nand mensural notation alongside common western music notation (Crawford & Lewis, 2016).\nThese capabilities set MEI apart for scholarly use from less elaborated but more widespread\ncompetitors such as MusicXML, which, unlike MEI, can be exported by most commercial",
+   "margin_text": "DOI: 10.21105/joss.06002\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Fabian-Robert Stöter\nReviewers:\n• @stefan-balke\n• @rlskoeser\n\nSubmitted: 11 August 2023\nPublished: 11 June 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3308,
+   "char_end": 6561,
+   "text": "notation software (Pugin, 2018). Conversely, its retention of an XML basis, with advantages in\nterms of interoperability and addressability, speaks for MEI in favour of other research-focused\nformats such as Humdrum Kern in the context of FAIR data management (Weigl et al., 2021).\n\nFigure 1: mei-friend interface: MEI encoding of Beethoven’s WoO 57 (right panel), digital score\nrendering (top-left panel), and associated facsimile image of the source edition (bottom-left panel), with\nthe currently selected measure highlighted in each modality.\n\nThese properties have led to the use of MEI as a de facto encoding standard in music\nscholarship and cultural heritage preservation in recent years, as evidenced by its adoption as a\nrecommended preservation format for digital scores by the United States Library of Congress\n(2019). However, the relatively scarce availability of high-quality, publicly-licensed music\nencodings remains a limiting factor, and the creation of such encodings, particularly at scale,\nis a high-effort activity with a relatively steep learning curve.\nmei-friend is a feature-rich music encoding editor that aims to alleviate the difficulty of learning\nand working with MEI. Initially implemented as a plugin for the Atom text editor (Goebl\n& Weigl, 2022), it has been reworked as a cross-browser-compatible Web application using\nvanilla JavaScript, with optimised performance and an extended set of features. The interface\nexposes two main panels: an MEI-XML editor (Figure 1, right panel) using CodeMirror 5\n(Haverbeke, 2015) and a panel for digital notation rendered from the MEI XML using the\nVerovio engraving tool (Pugin et al., 2014) (top-left panel). These panels are interconnected\nsuch that navigating or selecting elements in one panel causes equivalent actions in the other.\nThe application can open several different digital notation formats, including MusicXML and\nKern, converting them to MEI on load. It exports MEI alongside SVG and MIDI renderings.\nAdditional conveniences include a PDF-printing interface and a built-in MIDI player capable of\ninteractive note-highlighting and page-turning during playback.\nThe application provides editing functionalities to manipulate and insert notation elements,\nsimultaneously updating the MEI-XML and digital notation panels with each action. All major\nfunctionalities are available through both a graphical interface and via keyboard shortcuts.\nIntegrations for other Web services are provided, including GitHub for versioned encoding storage\nand access, and the Solid platform for Social Linked Data (Mansour et al., 2016). Specialized\nfunctionalities supporting music scholarship include the display of facsimile score images\nreferenced from the music encoding (Figure 1, bottom-left panel), enabling the interactive\nassociation of reference image regions with encoded score elements; and, an annotation panel\nfor authoring different types of score annotation, both within the MEI (using the <annot>\nelement) and as stand-off Linked Data using the W3C Web Annotation Data Model and\nassociated domain ontologies (Lewis et al., 2022). By exposing several internal variables as\nURL parameters, such as the encoding file URL, various layout and display settings, and the",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6563,
+   "char_end": 10483,
+   "text": "XML identifiers of elements to be preselected on load, mei-friend can be remotely configured\nvia hyperlinks which can be distributed among collaborating users; an important feature for\npedagogical and crowd-sourcing applications.\nThe official application instance, available at https://mei-friend.mdw.ac.at/, is sustainably\nhosted within the institutional repository of the mdw - University of Music and Performing Arts\nVienna. The code base is licensed under the AGPL 3.0 open-source license and is published at\nhttps://github.com/mei-friend/mei-friend/. Development of the editor and its comprehensive\ndocumentation, available https://mei-friend.github.io/, is ongoing, with feature proposals, bug\nreports, and code contributions provided by community members. The editor’s user interface\nis available in a growing number of languages, thus applicable for use in international contexts.\nThe mei-friend development process operates over four distinct environments: production,\nserved from the main branch of the mei-friend code repository; staging, served from the staging\nbranch and accessible for public verification at https://staging.mei-friend.mdw.ac.at before\nrelease; testing, served from the testing branch and used to coordinate the development of\ncontributions by community members at https://testing.mei-friend.mdw.ac.at; and develop,\nserved from the develop branch. The application adjusts to its environment context, running\ntests when in develop and altering the logo to alert users when in staging or testing.\nThe editor has seen significant and growing adoption by the MEI community, currently\nreceiving more than six hundred distinct visitor sessions each month on its hosted instance.\nThe predecessor Atom plugin was reviewed as part of editorial work for the Digital Interactive\nMozart Edition (Sapov, 2022) and used to edit a large collection of Beethoven solo-piano pieces\n(Weigl et al., 2019). The Web application is central to ongoing Digital Musicology research\nprojects analysing and comparing orchestral performances aligned with digital score encodings\n(Weigl et al., 2023) and establishing a digital edition of German lute tablatures of the 15th and\n16th centuries (de Valk et al., 2023). A further community-based project is underway to extend\nmei-friend’s support for scholarly edition and markup activities (Plaksin, 2023). mei-friend\nhas been used to teach music encoding at universities in Boston, Vienna, and Würzburg;\nacademic events, including the Digital Humanities @ Oxford Summer School and the Semana\nHD organized by South American Digital Humanities associations; and conferences, including\nthe Music Encoding Conference (MEC), the Medieval and Renaissance Music Conference\n(MedRen), and the Extended Semantic Web Conference (ESWC).\n\nAcknowledgements\n\nWe acknowledge support from the Austrian Science Fund (FWF) through the projects “Signature\nSound Vienna” P34664 and “E-LAUTE” I6019, and from the European Commission via the\nresearch and innovation action EU H2020 TROMPA - Towards Richer Online Music Publicdomain Archives, grant no. 770376. Extensions for scholarly markup by Anna Plaksin are\nfunded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) under\nthe National Research Data Infrastructure - 441958017. We are grateful for contributions by\nmembers of the MEI community including Laurent Pugin, Thomas Weber, and many others.\n\nReferences\n\nCrawford, T., & Lewis, R. (2016). Music Encoding Initiative (Digital and Multimedia\nScholarship). Journal of the American Musicological Society, 69(1), 273-285. https:\n//doi.org/10.1525/JAMS.2016.69.1.273\nde Valk, R., Schöning, K., Weigl, D. M., Lewis, D., Crawford, T., Lewon, M., & Overell,\nP. (2023). “Ain schone kunstliche Underweisung”: Modelling German lute tablature\nin MEI. Encoding Cultures: Joint MEC and TEI Conference 2023 Abstracts. https:\n//teimec2023.uni-paderborn.de/contributions/188.html",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10485,
+   "char_end": 14240,
+   "text": "Geertinger, A. T. (2021). Digital encoding of music notation with MEI. In M. Støkken Bue &\nA. Rockenberger (Eds.), Notated music in the digital sphere. Possibilities and limitations\n(Vol. 15, pp. 35-56). National Library of Norway. https://issuu.com/nasjonalbiblioteket/\ndocs/nota_bene_15_layout_issuu/35\nGoebl, W., & Weigl, D. M. (2022). Alleviating the last mile of encoding: The mei-friend\npackage for the Atom text editor. In S. Münnich & D. Rizo (Eds.), Music Encoding\nConference Proceedings 2021 (pp. 31-39). University of Alicante. https://doi.org/10.\n17613/fc1c-mx52\nHaverbeke, M. (2015). CodeMirror, version 5. https://github.com/codemirror/codemirror5.\nLewis, D., Shibata, E., Saccomano, M., Rosendahl, L., Kepper, J., Hankinson, A., Siegert,\nC., & Page, K. (2022). A model for annotating musical versions and arrangements across\nmultiple documents and media. Proceedings of the 9th International Conference on Digital\nLibraries for Musicology (DLfM’22), 10-18. https://doi.org/10.1145/3543882.3543891\nMansour, E., Sambra, A. V., Hawke, S., Zereba, M., Capadisli, S., Ghanem, A., Aboulnaga,\nA., & Berners-Lee, T. (2016). A demonstration of the Solid platform for social Web\napplications. Proceedings of the 25th International Conference Companion on World Wide\nWeb, 223-226. https://doi.org/10.1145/2872518.2890529\nMusic Encoding Initiative. (2023). MEI Guidelines (5.0.0). https://music-encoding.org/\nguidelines/v5/.\nPlaksin, A. (2023). Understanding the needs of music editors in a digital world. Adding support\nfor editorial markup to the mei-friend editor. Proc. of the 10th Int. Conference on Digital\nLibraries for Musicology (DLfM’23), 40-48. https://doi.org/10.1145/3625135.3625149\nPugin, L. (2018). Interaction perspectives for music notation applications. In SAAM’18:\nProc. of the 1st Int. Workshop on Semantic Applications for Audio and Music (pp. 54-58).\nAssociation for Computing Machinery Press. https://doi.org/10.1145/3243907.3243911\nPugin, L., Zitellini, R., & Roland, P. (2014). Verovio: A library for engraving MEI music\nnotation into SVG. Proc. of the 15th Int. Society for Music Information Retrieval Conference\n(ISMIR 2014), 107-112. https://archives.ismir.net/ismir2014/paper/000221.pdf\nRizo, D., & Marsden, A. (2019). An MEI-based standard encoding for hierarchical music\nanalyses. International Journal on Digital Libraries, 20(1), 93-105. https://doi.org/10.\n1007/s00799-018-0262-x\nSapov, O. (2022). mei-friend. A viewer and last-mile editor for MEI score encodings. RIDE - A\nReview Journal for Digital Editions and Resources, 15. https://doi.org/10.18716/ride.a.15.2\nUnited States Library of Congress. (2019). Music Encoding Initiative (MEI) format family.\nhttps://www.loc.gov/preservation/digital/formats/fdd/fdd000502.shtml.\nWeigl, D. M., Crawford, T., Gkiokas, A., Goebl, W., Gómez, E., Gutierrez, N. F., Liem, C. C.\nS., & Santos, P. (2021). FAIR interconnection and enrichment of public-domain music\nresources on the Web. Empirical Musicology Review, 16(1), 16-33. https://doi.org/10.\n18061/emr.v16i1.7643\nWeigl, D. M., Goebl, W., Crawford, T., Gkiokas, A., F. Gutierrez, N., Porter, A., Santos, P.,\nKarreman, C., Vroomen, I., CS Liem, C., & others. (2019). Interweaving and enriching\ndigital music collections for scholarship, performance, and enjoyment. Proceedings of\nthe 6th International Conference on Digital Libraries for Musicology (DLfM’19), 84-88.\nhttps://doi.org/10.1145/3358664.3358666\nWeigl, D. M., VanderHart, C., Rammler, D., Pescoller, M., & Goebl, W. (2023). Listen\nHere! A Web-native digital musicology environment for machine-assisted close listening.\nProceedings of the 10th International Conference on Digital Libraries for Musicology\n(DLfM’23), 109-118. https://doi.org/10.1145/3625135.3625144",
+   "margin_text": ""
+  }
+ ]
+}

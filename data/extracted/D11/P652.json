@@ -1,0 +1,183 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P652",
+ "doi": "10.21105/joss.06684",
+ "title": "cuallee: A Python package for data quality checks across multiple DataFrame APIs",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.06684.pdf",
+ "pdf_sha256": "661e7e083987486175a83cb679182d694e7aebb33e0982c9df521a6925548957",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 247,
+   "doc_offset": 247,
+   "heading_end": 254,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 996
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 996,
+   "doc_offset": 996,
+   "heading_end": 1013,
+   "bbox": [
+    166.9,
+    420.4,
+    279.9,
+    434.3
+   ],
+   "section_end": 3146
+  },
+  {
+   "heading": "Data Quality Frameworks",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3146,
+   "heading_end": 3169,
+   "bbox": [
+    166.9,
+    102.0,
+    321.6,
+    115.9
+   ],
+   "section_end": 4984
+  },
+  {
+   "heading": "Performance Benchmark",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1838,
+   "doc_offset": 4984,
+   "heading_end": 5005,
+   "bbox": [
+    166.9,
+    429.8,
+    290.3,
+    441.4
+   ],
+   "section_end": 5674
+  },
+  {
+   "heading": "Methods",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2528,
+   "doc_offset": 5674,
+   "heading_end": 5681,
+   "bbox": [
+    166.9,
+    642.7,
+    220.2,
+    656.6
+   ],
+   "section_end": 6073
+  },
+  {
+   "heading": "Checks",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6073,
+   "heading_end": 6079,
+   "bbox": [
+    166.9,
+    102.0,
+    209.5,
+    115.9
+   ],
+   "section_end": 9878
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1562,
+   "doc_offset": 9878,
+   "heading_end": 9888,
+   "bbox": [
+    166.9,
+    567.1,
+    231.8,
+    581.0
+   ],
+   "section_end": 12390
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3144,
+   "text": "cuallee: A Python package for data quality checks\nacross multiple DataFrame APIs\nHerminio Vazquez 1* and Virginie Grosboillot 2*\n\n1 Independent Researcher, Mexico 2 Swiss Federal Institute of Technology (ETH) * These authors\ncontributed equally.\n\nSummary\nIn today’s world, where vast amounts of data are generated and collected daily, and where\ndata heavily influence business, political, and societal decisions, it is crucial to evaluate\nthe quality of the data used for analysis, decision-making, and reporting. This involves\nunderstanding how reliable and trustworthy the data are. To address this need, we have\ncreated cuallee, a Python package for assessing data quality. cuallee is designed to be\ndataframe-agnostic, offering an intuitive and user-friendly API for describing checks across\nthe most popular dataframe implementations such as PySpark, Pandas, Snowpark, Polars,\nDuckDB, and BigQuery. Currently, cuallee offers over 50 checks to help users evaluate the\nquality of their data.\n\nStatement of need\nFor data engineers and data scientists, maintaining a consistent workflow involves operating\nin hybrid environments, where they develop locally before transitioning data pipelines and\nanalyses to cloud-based environments. Whilst working in local environments typically allows\nthem to fit data sets in memory, moving workloads to cloud environments involve operating\nwith full scale data that requires a different computing framework (Schelter et al., 2018),\ni.e. distributed computing, parallelization, and horizontal scaling. cuallee accomodates the\ntesting activities required by this shift in computing frameworks, in both local and remote\nenvironments, without the need to rewrite test scenarios or employ different testing approaches\nfor assessing various quality dimensions of the data (Fadlallah et al., 2023b).\nAn additional argument is related to the rapid evolution of the data ecosystem (Fadlallah et\nal., 2023a). Organizations and data teams are constantly seeking ways to improve, whether\nthrough cost-effective solutions or by integrating new capabilities into their data operations.\nHowever, this pursuit presents new challenges when migrating workloads from one technology\nto another. As information technology and data strategies become more resilient against\nvendor lock-ins, they turn to technologies that enable seamless operation across platforms,\navoiding the chaos of fully re-implementing data products. In essence, with cuallee no data\ntesting strategy needs to be rewritten or reformulated due to platform changes.\nOne last argument in favor of using a quality tool such as cuallee is the need to integrate\nquality procedures into the early stages of data product development. Whether in industry or\nacademia, there is often a tendency to prioritize functional aspects over quality, leading to less\ntime being dedicated to quality activities. By providing a clear, easy-to-use, and adaptable\nprogramming interface for data quality, teams can incorporate quality into their development\nprocess, promoting a proactive approach of building quality in rather than relying solely on\ntesting to ensure quality.",
+   "margin_text": "DOI: 10.21105/joss.06684\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mehmet Hakan Satman\n\nReviewers:\n• @devarops\n• @FlorianK13\n\nSubmitted: 10 March 2024\nPublished: 23 June 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3146,
+   "char_end": 6071,
+   "text": "Data Quality Frameworks\nData platforms have diversified from file systems and relational databases, to full ecosystems\nincluding the concept of data lakes (Dumke et al., 2020). Modern platforms host a variety of\ndata formats, beyond traditional tabular data, including semi-structured like JSON (Pezoa et\nal., 2016) or unstructured like audio or images.\nOperating with modern data platforms, requires a versatile data processing framework capable\nto handle structured and unstructured data, supports data operations in various programming\nlanguages, fulfills the imperative and declarative form to data operations from practitioners\nand does it reliably for any size of data. Apache Spark (Armbrust et al., 2015) represents an\nexemplar framework due to the wide range of data processing capabilities -batch processing,\nreal-time streaming, machine learning, and graph processing-within a unified framework\ncommended and adopted (O’Reilly Media, 2023) by the data industry.\ncuallee is powered by native data engines, including Apache Spark, and offers a robust structure\nthat can be extended to new engines with fully open-source implementation guidelines and\nrigorous testing. pydeequ (Schelter et al., 2018) is a pioneer in large-scale data quality\nframeworks and is fully open-source. However, its adoption is limited due to the smaller\ncommunity of developers proficient in the scala programming language.\nOn the other hand, great-expectations (Gong et al., n.d.) and soda (Soda Core, n.d.)\nadditionaly to an open-source platform also offer commercial options that require registration\nand issuing of keys for cloud reporting capabilities.\ncuallee provides a fully open-source data quality framework designed for both academia\nand industry practitioners, offering unparalleled performance compared to the aforementioned\nalternatives.\n\nPerformance Benchmark\nA reproducible performance benchmark is available in the code repository (Vazquez, 2024).\nIt consists of 38 checks over an open sourced data set (New York City Taxi and Limousine\nCommission, 2024) made of 19.8 million rows. The validation performs 19 checks for\ncompleteness and 19 checks for uniqueness for each column of the dataset.\nThe following table (Table 1) provides a summary of the performance comparison:\n\nTable 1: Performance comparison on popular data quality frameworks\n\nFramework\nDefinitions\nTime\ngreat_expectations==0.18.13\npython\n▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇ 66s\nsoda==1.4.10\nyaml\n▇▇▇▇▇▇▇▇▇▇▇▇▇ 43s\npydeequ==1.3.0\npython\n▇▇▇ 11s\ncuallee==0.10.3\npython\n▇▇ 7s\n\nMethods\ncuallee employs a heuristic-based approach to define quality rules for each dataset. This\nprevents the inadvertent duplication of quality predicates, thus reducing the likelihood of\nhuman error in defining rules with identical predicates. Several studies have been conducted\non the efficiency of these rules, including auto-validation and auto-definition using profilers\n(Tu et al., 2023).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6073,
+   "char_end": 8314,
+   "text": "Checks\n\nIn cuallee, checks serve as the fundamental concept. These checks (Table 2) are implemented\nby rules, which specify quality predicates. These predicates, when aggregated, form the criteria\nused to evaluate the quality of a dataset. Efforts to establish a universal quality metric\n(Pleimling et al., 2022) typically involve using statistics and combining dimensions to derive a\nsingle reference value that encapsulates overall quality attributes.\n\nTable 2: List and description of the currently available checks\n\nCheck\nDescription\nDataType\nis_complete\nZero nulls\nagnostic\nis_unique\nZero duplicates\nagnostic\nis_primary_key\nZero duplicates\nagnostic\nare_complete\nZero nulls on group of columns\nagnostic\nare_unique\nComposite primary key check\nagnostic\nis_composite_key\nZero duplicates on multiple columns\nagnostic\nis_greater_than\ncol > x\nnumeric\nis_positive\ncol > 0\nnumeric\nis_negative\ncol < 0\nnumeric\nis_greater_or_equal_than\ncol >= x\nnumeric\nis_less_than\ncol < x\nnumeric\nis_less_or_equal_than\ncol <= x\nnumeric\nis_equal_than\ncol == x\nnumeric\nis_contained_in\ncol in [a, b, c, ...]\nagnostic\nis_in\nAlias of is_contained_in\nagnostic\nnot_contained_in\ncol not in [a, b, c, ...]\nagnostic\nnot_in\nAlias of not_contained_in\nagnostic\nis_between\na <= col <= b\nnumeric, date\nhas_pattern\nMatching a pattern defined as a regex\nstring\nis_legit\nString not null & not empty ^\\S$\nstring\nhas_min\nmin(col) == x\nnumeric\nhas_max\nmax(col) == x\nnumeric\nhas_std\nσ(col) == x\nnumeric\nhas_mean\nμ(col) == x\nnumeric\nhas_sum\nΣ(col) == x\nnumeric\nhas_percentile\n%(col) == x\nnumeric\nhas_cardinality\ncount(distinct(col)) == x\nagnostic\nhas_max_by\nA utilitary predicate for max(col_a) == x\nagnostic\nfor max(col_b)\nhas_min_by\nA utilitary predicate for min(col_a) == x\nagnostic\nfor min(col_b)\nhas_correlation\nFinds correlation between 0..1 on\nnumeric\ncorr(col_a, col_b)\nhas_entropy\nCalculates the entropy of a column\nnumeric\nentropy(col) == x for classification\nproblems\nis_inside_iqr\nVerifies column values reside inside limits of\nnumeric\ninterquartile range Q1 <= col <= Q3 used\non anomalies.\nis_in_millions\ncol >= 1e6\nnumeric\nis_in_billions\ncol >= 1e9\nnumeric\nis_t_minus_1\nFor date fields confirms 1 day ago t-1\ndate\nis_t_minus_2\nFor date fields confirms 2 days ago t-2\ndate",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8316,
+   "char_end": 10830,
+   "text": "Check\nDescription\nDataType\nis_t_minus_3\nFor date fields confirms 3 days ago t-3\ndate\nis_t_minus_n\nFor date fields confirms n days ago t-n\ndate\nis_today\nFor date fields confirms day is current date\ndate\nt-0\nis_yesterday\nFor date fields confirms 1 day ago t-1\ndate\nis_on_weekday\nFor date fields confirms day is between\ndate\nMon-Fri\nis_on_weekend\nFor date fields confirms day is between\ndate\nSat-Sun\nis_on_monday\nFor date fields confirms day is Mon\ndate\nis_on_tuesday\nFor date fields confirms day is Tue\ndate\nis_on_wednesday\nFor date fields confirms day is Wed\ndate\nis_on_thursday\nFor date fields confirms day is Thu\ndate\nis_on_friday\nFor date fields confirms day is Fri\ndate\nis_on_saturday\nFor date fields confirms day is Sat\ndate\nis_on_sunday\nFor date fields confirms day is Sun\ndate\nis_on_schedule\nFor date fields confirms time windows\ntimestamp\ni.e. 9:00 - 17:00\nis_daily\nCan verify daily continuity on date fields by\ndate\ndefault. [2,3,4,5,6] which represents\nMon-Fri in PySpark. However new\nschedules can be used for custom date\ncontinuity\nhas_workflow\nAdjacency matrix validation on 3-column\nagnostic\ngraph, based on group, event, order\ncolumns.\nsatisfies\nAn open SQL expression builder to\nagnostic\nconstruct custom checks\nvalidate\nThe ultimate transformation of a check with\nagnostic\na dataframe input for validation\niso.iso_4217\ncurrency compliant ccy\nstring\niso.iso_3166\ncountry compliant country\nstring\nControl.completeness\nZero nulls all columns\nagnostic\nControl.percentage_fill\n% rows not empty\nagnostic\nControl.percentage_empty\n% rows empty\nagnostic\n\nReferences\nArmbrust, M., Xin, R. S., Lian, C., Huai, Y., Liu, D., Bradley, J. K., Meng, X., Kaftan, T.,\nFranklin, M. J., Ghodsi, A., & Zaharia, M. (2015). Spark SQL: Relational data processing\nin Spark. Proceedings of the 2015 ACM SIGMOD International Conference on Management\nof Data, 1383-1394. https://doi.org/10.1145/2723372.2742797\nDumke, A. R., Parchmann, A., Schmid, S., & Hauswirth, M. (2020). Toward data lakes as\ncentral building blocks for data management and analysis. Frontiers in Big Data, 3, 564115.\nhttps://doi.org/10.3389/fdata.2022.945720\nFadlallah, H., Kilany, R., Dhayne, H., El Haddad, R., Haque, R., Taher, Y., & Jaber, A.\n(2023a). BIGQA: Declarative big data quality assessment. Journal of Data and Information\nQuality, 15. https://doi.org/10.1145/3603706\nFadlallah, H., Kilany, R., Dhayne, H., El Haddad, R., Haque, R., Taher, Y., & Jaber, A.\n(2023b). Context-aware big data quality assessment: A scoping review. Journal of Data",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10832,
+   "char_end": 12390,
+   "text": "and Information Quality, 15. https://doi.org/10.1145/3603707\nGong, A., Campbell, J., & Great Expectations. (n.d.). Great Expectations. https://github.\ncom/great-expectations/great_expectations\nNew York City Taxi and Limousine Commission. (2024). TLC trip record data. https:\n//www.nyc.gov/site/tlc/about/tlc-trip-record-data.page\nO’Reilly Media. (2023). Technology trends for 2023. https://www.oreilly.com/radar/\ntechnology-trends-for-2023/\nPezoa, F., Reutter, J., Suarez, F., Ugarte, M., & Vrgoč, D. (2016). Foundations of JSON\nschema. 263-273. https://doi.org/10.1145/2872427.2883029\nPleimling, X., Shah, V., & Lourentzou, I. (2022). [Data] quality lies in the eyes of the beholder.\nProceedings of the 15th International Conference on PErvasive Technologies Related to\nAssistive Environments, 118-124. https://doi.org/10.1145/3529190.3529222\nSchelter, S., Lange, D., Schmidt, P., Celikel, M., Biessmann, F., & Grafberger, A. (2018).\nAutomating large-scale data quality verification. Proc. VLDB Endow., 11(12), 1781-1794.\nhttps://doi.org/10.14778/3229863.3229867\nSoda core. (n.d.). https://github.com/sodadata/soda-core\nTu, D., He, Y., Cui, W., Ge, S., Zhang, H., Han, S., Zhang, D., & Chaudhuri, S. (2023).\nAuto-validate by-history: Auto-program data quality constraints to validate recurring data\npipelines. Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and\nData Mining, 4991-5003. https://doi.org/10.1145/3580305.3599776\nVazquez, H. (2024). Cuallee: Performance tests. https://github.com/canimus/cuallee/tree/\nmain/test/performance",
+   "margin_text": ""
+  }
+ ]
+}

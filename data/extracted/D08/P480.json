@@ -1,0 +1,188 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P480",
+ "doi": "10.21105/joss.11002",
+ "title": "Haarpy: a Python library for Weingarten calculus and integration over classical compact groups, their associated circular ensembles, the permutation and centered permutation groups, and quantum groups",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.11002.pdf",
+ "pdf_sha256": "ac9528cc5952897bb0c4916dc712f588f4ef6f07d9064d609818e243308673a9",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 433,
+   "doc_offset": 433,
+   "heading_end": 440,
+   "bbox": [
+    166.9,
+    312.4,
+    223.2,
+    326.3
+   ],
+   "section_end": 2033
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2033,
+   "doc_offset": 2033,
+   "heading_end": 2050,
+   "bbox": [
+    166.9,
+    595.8,
+    279.9,
+    609.7
+   ],
+   "section_end": 3105
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 264,
+   "doc_offset": 3105,
+   "heading_end": 3123,
+   "bbox": [
+    166.9,
+    156.3,
+    271.1,
+    170.2
+   ],
+   "section_end": 5159
+  },
+  {
+   "heading": "Software design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2318,
+   "doc_offset": 5159,
+   "heading_end": 5174,
+   "bbox": [
+    166.9,
+    499.5,
+    261.7,
+    513.5
+   ],
+   "section_end": 6803
+  },
+  {
+   "heading": "Research impact statement",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 288,
+   "doc_offset": 6803,
+   "heading_end": 6828,
+   "bbox": [
+    166.9,
+    174.2,
+    331.5,
+    188.1
+   ],
+   "section_end": 7528
+  },
+  {
+   "heading": "AI usage disclosure",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1013,
+   "doc_offset": 7528,
+   "heading_end": 7547,
+   "bbox": [
+    166.9,
+    314.0,
+    283.0,
+    327.9
+   ],
+   "section_end": 7601
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1086,
+   "doc_offset": 7601,
+   "heading_end": 7617,
+   "bbox": [
+    166.9,
+    370.2,
+    281.3,
+    384.2
+   ],
+   "section_end": 8153
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1638,
+   "doc_offset": 8153,
+   "heading_end": 8163,
+   "bbox": [
+    166.9,
+    486.4,
+    231.8,
+    500.3
+   ],
+   "section_end": 12439
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2839,
+   "text": "Haarpy: a Python library for Weingarten calculus and\nintegration over classical compact groups, their\nassociated circular ensembles, the permutation and\ncentered permutation groups, and quantum groups\nYanic Cardin 1, Hubert de Guise 2, and Nicolás Quesada 1\n\n1 Département de génie physique, École polytechnique de Montréal, Montréal, QC H3T 1J4, Canada 2\nDepartment of Physics, Lakehead University, Thunder Bay, ON P7B 5E1, Canada\n\nSummary\nHaarpy is a Python library for the symbolic calculation of Weingarten functions and related\nintegrals (also called moments or averages) of matrix ensembles under their Haar measure. There\nis a multiplicity of applications, both in physics and in mathematics, requiring the computation of\naverages of various polynomial functions over the classical compact groups (unitary, orthogonal\nand symplectic), their associated circular ensembles, the groups of permutation matrices and\ncentered permutation matrices, and the quantum groups (free symmetric and free orthogonal)\n(Potters & Bouchaud, 2020). Rather than relying on Monte Carlo simulation, which provides\napproximate results (Mezzadri, 2006), Haarpy enables exact analytical computation of such\nmoments.\nUnder the hood, Haarpy reduces the computation of integrals over the relevant ensembles\nto Weingarten calculus. This field has grown rapidly over the past few decades, following\nthe foundational work of Collins, who introduced the terminology (Collins, 2003; Collins &\nŚniady, 2006). This machinery is exposed through functions such as weingarten_unitary,\nweingarten_orthogonal, and weingarten_symplectic, while the associated integrals are\naccessed through functions such as haar_integral_unitary, haar_integral_orthogonal,\nand haar_integral_symplectic. A full description of Haarpy’s functionalities can be found\nin the library documentation.\nBuilt on top of the SymPy symbolic engine, Haarpy allows users to retain symbolic parameters\nand derive general formulas applicable across entire classes of problems (Meurer et al., 2017).\n\nStatement of need\nThe computation of averages over Haar-distributed random matrices is of growing importance\nin quantum information theory (Cardin & Quesada, 2024; Di Matteo, 2021; Martıń ez-Cifuentes\net al., 2024; Mele, 2024; Turkeshi et al., 2025), random matrix theory (Bordenave & Collins,\n2024; Daigle et al., 2025), and statistical physics (Cotler et al., 2017; Potters & Bouchaud,\n2020). These averages describe the typical behavior of complex systems, including their\nquantum and classical correlations.\nStandard approaches typically rely either on Monte Carlo simulation, which approximates\nintegrals through sampling, or on manual analytical derivations, which often involve intricate\ncombinatorics.\nHaarpy is intended for researchers throughout physics, mathematicians working in representation",
+   "margin_text": "DOI: 10.21105/joss.11002\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Daniel S. Katz\nReviewers:\n• @trintlermint\n• @zplus11\n\nSubmitted: 18 June 2026\nPublished: 12 August 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2841,
+   "char_end": 6513,
+   "text": "theory, and researchers studying random matrix models. By making Weingarten calculus readily\naccessible as a software package, Haarpy enhances reproducibility, reduces computational\noverhead, and lowers the barrier to performing rigorous analytical calculations.\n\nState of the field\nSeveral software packages support symbolic Haar integration and related calculations. Early\nimplementations were developed in the proprietary computer algebra systems Mathematica (de\nGuise, 2024; Puchała & Miszczak, 2017) and Maple (Ginory & Kim, 2021), while more recent\nprojects such as RTNI2 (Fukuda, 2023) and IntegrateUnitary.jl (Pawela & Puchała, 2026)\nprovide advanced functionality for tensor-network-based computations and symbolic integration\nwithin their respective ecosystems. In particular, RTNI2 offers a powerful framework for\ndiagrammatic calculations based on tensor network methods, while IntegrateUnitary.jl provides\nsymbolic tools for Haar integration in Julia.\nHaarpy complements these efforts by providing an open-source, Python-native implementation\ntightly integrated with the scientific Python ecosystem and with SymPy. In addition to\nsupporting integrations over the unitary and orthogonal groups, the package implements\nmoment calculations for symplectic groups, circular ensembles, permutation and centered\npermutation matrices, and the free symmetric and free orthogonal groups within a unified\ninterface. To the best of our knowledge, Haarpy is the first Python package to provide direct\ncomputation of Haar integrals within a unified symbolic framework, rather than requiring users\nto reconstruct integrals from intermediate outputs.\nThe package places a strong emphasis on verification, with an extensive test suite covering\nboth symbolic and numerical computations. Rather than extending an existing codebase, the\nunderlying Weingarten calculus machinery has been re-implemented in Python to provide a tool\nthat integrates naturally with widely used Python scientific workflows. For classical compact\ngroups, Haarpy additionally provides an alternative moment computation method based on\nthe recursive algorithm of Gorin (Gorin & López, 2008), which does not rely on Weingarten\ncalculus. In many settings, this latter approach can offer improved performance compared to\nWeingarten-based computations.\n\nSoftware design\nHaarpy is designed with a focus on mathematical fidelity, symbolic flexibility, and usability. A\nkey consideration is the trade-off between symbolic and numerical computation: while purely\nnumerical methods can offer speed, they often obscure structure and reduce reproducibility,\nwhereas symbolic computation preserves the exact algebraic form needed for derivations and\nverification. For this reason, the implementation is deliberately built around a lightweight\nsymbolic stack centered on SymPy, avoiding heavier external dependencies in order to keep\nthe system transparent, portable, and easier to validate. At the same time, efficiency is\naddressed through selective caching of intermediate combinatorial quantities, which reduces\nredundant work without relying on a precomputed database of results. In particular, moments\nare computed on demand rather than retrieved from tabulated Weingarten values.\nCore Weingarten functionality is complemented by auxiliary tools, including:\n• Implementation of the Murnaghan-Nakayama rule for characters of irreducible\nrepresentations of the symmetric group (James, 1978),\n• Functions for computing dimensions of irreducible representations of the symmetric and\nunitary groups (James, 1978),\n• Generators yielding the permutations of the hyperoctahedral group and Young group\n(Macdonald, 1998),",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6515,
+   "char_end": 9438,
+   "text": "• Generators yielding the sets of non-crossing partitions and non-crossing pairings (Nica &\nSpeicher, 2006).\nThis modular design enables reuse in broader algebraic and combinatorial computations.\nExposing group-theoretic primitives increases usability for diverse research applications.\n\nResearch impact statement\nHaarpy has been cited in an arXiv preprint, indicating external use beyond the original\ndevelopment context (Duschenes et al., 2025). The library is also used in ongoing collaborative\nresearch on Weingarten calculus and related random matrix theory problems. The project is\npublicly available on GitHub and is accompanied by comprehensive documentation hosted\non Read the Docs. The repository includes continuous integration with automated testing,\nwith all tests passing and full test coverage reported via standard coverage tooling. These\ncomponents provide a reproducible and verifiable implementation of algorithms for integration\nover a wide range of ensembles equipped with the Haar measure.\n\nAI usage disclosure\nNo AI tools were used in the development of Haarpy.\n\nAcknowledgements\nYC would like to thank B. Collins, S. Matsumoto and M. Fukuda for fruitful discussions,\nconstructive feedback, and suggestions for new functionalities that contributed to the\ndevelopment and improvement of this library. YC acknowledges support from Mitacs through\nthe Globalink Research Award. HdG would like to thank ACFAS for supporting some of this\nwork. The authors acknowledge support from the Natural Sciences and Engineering Research\nCouncil of Canada and thank the reviewers for their help in improving the quality of Haarpy.\n\nReferences\n\nBordenave, C., & Collins, B. (2024). Strong asymptotic freeness for independent uniform\nvariables on compact groups associated to nontrivial representations.\nInventiones\nMathematicae, 237(1), 221-273. https://doi.org/10.1007/s00222-024-01259-z\nCardin, Y., & Quesada, N. (2024). Photon-number moments and cumulants of Gaussian\nstates. Quantum, 8, 1521. https://doi.org/10.22331/q-2024-11-13-1521\nCollins, B. (2003). Moments and cumulants of polynomial random variables on unitary groups,\nthe Itzykson-Zuber integral, and free probability. International Mathematics Research\nNotices, 2003(17), 953-982. https://doi.org/10.1155/S107379280320917X\nCollins, B., & Śniady, P. (2006). Integration with respect to the Haar measure on unitary,\northogonal and symplectic group. Communications in Mathematical Physics, 264(3),\n773-795. https://doi.org/10.1007/s00220-006-1554-3\nCotler, J., Hunter-Jones, N., Liu, J., & Yoshida, B. (2017). Chaos, complexity, and random\nmatrices. Journal of High Energy Physics, 2017(11), 1-60. https://doi.org/10.1007/\nJHEP11(2017)048\nDaigle, J., de Guise, H., & Welsh, T. (2025). Mixed symmetries of sn: Immanants in the\nsampling of u(d) submatrices. Journal of Physics: Conference Series, 3152, 012020.\nhttps://doi.org/10.1088/1742-6596/3152/1/012020",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9440,
+   "char_end": 12439,
+   "text": "de Guise, H. (2024). weingarten_package: A Mathematica package for unitary Weingarten\nfunctions. In GitHub repository. https://github.com/hdeguise/Weingarten_calculus;\nGitHub.\nDi Matteo, O. (2021). Understanding the Haar measure. In PennyLane Demos. https:\n//pennylane.ai/demos/tutorial_haar_measure; Xanadu.\nDuschenes, M., Garcıá -Martıń , D., Holmes, Z., & Cerezo, M. (2025). Moments of quantum\nchannel ensembles. arXiv Preprint arXiv:2511.12700. https://doi.org/10.48550/arXiv.2511.\n12700\nFukuda, M. (2023). Symbolically integrating tensor networks over various random tensors by\nthe second version of Python RTNI. arXiv Preprint arXiv:2309.01167. https://doi.org/10.\n48550/arXiv.2309.01167\nGinory, A., & Kim, J. (2021). Weingarten calculus and the IntHaar package for integrals\nover compact matrix groups. Journal of Symbolic Computation, 103, 178-200. https:\n//doi.org/10.1016/j.jsc.2019.12.003\nGorin, T., & López, G. (2008). Monomial integrals on the classical groups. Journal of\nMathematical Physics, 49(1). https://doi.org/10.1063/1.2830520\nJames, G. D. (1978). The representation theory of the symmetric groups. Springer-Verlag.\nhttps://doi.org/10.1007/BFb0067708\nMacdonald, I. G. (1998). Symmetric functions and Hall polynomials. Oxford university press.\nMartıń ez-Cifuentes, J., de Guise, H., & Quesada, N. (2024). Linear cross-entropy certification\nof quantum computational advantage in Gaussian boson sampling. PRX Quantum, 5(4),\n040312. https://doi.org/10.1103/PRXQuantum.5.040312\nMele, A. A. (2024). Introduction to Haar measure tools in quantum information: A beginner’s\ntutorial. Quantum, 8, 1340.\nMeurer, A., Smith, C. P., Paprocki, M., Čertík, O., Kirpichev, S. B., Rocklin, M., Kumar,\nA., Ivanov, S., Moore, J. K., Singh, S., Rathnayake, T., Vig, S., Granger, B. E., Muller,\nR. P., Bonazzi, F., Gupta, H., Vats, S., Johansson, F., Pedregosa, F., … Scopatz, A.\n(2017). SymPy: Symbolic computing in Python. PeerJ Computer Science, 3, e103.\nhttps://doi.org/10.7717/peerj-cs.103\nMezzadri, F. (2006). How to generate random matrices from the classical compact groups.\narXiv Preprint Math-Ph/0609050. https://doi.org/10.48550/arXiv.math-ph/0609050\nNica, A., & Speicher, R. (2006). Lectures on the combinatorics of free probability (Vol. 13).\nCambridge University Press.\nPawela, Ł., & Puchała, Z. (2026). IntegrateUnitary.jl: A Julia package for symbolic integration\nover Haar measures. arXiv Preprint arXiv:2605.23830. https://doi.org/10.48550/arXiv.\n2605.23830\nPotters, M., & Bouchaud, J.-P. (2020). A first course in random matrix theory: For physicists,\nengineers and data scientists. Cambridge University Press.\nPuchała, Z., & Miszczak, J. A. (2017). Symbolic integration with respect to the Haar measure\non the unitary group. Bull. Pol. Acad. Sci.-Tech. Sci., 65. https://doi.org/10.1515/bpasts-\n2017-0003\nTurkeshi, X., Tirrito, E., & Sierant, P. (2025). Magic spreading in random quantum circuits.\nNature Communications, 16(1), 2575. https://doi.org/10.1038/s41467-025-57704-x",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P573",
+ "doi": "10.21105/joss.03991",
+ "title": "DCISolver.jl: A Julia Solver for Nonlinear Optimization using Dynamic Control of Infeasibility",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.03991.pdf",
+ "pdf_sha256": "cf026ce6766a5e139fa3fcec873628c85e589a04c16fd1466bc395219f862e15",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 303,
+   "doc_offset": 303,
+   "heading_end": 310,
+   "bbox": [
+    166.9,
+    265.1,
+    228.2,
+    279.5
+   ],
+   "section_end": 3807
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 579,
+   "doc_offset": 3807,
+   "heading_end": 3824,
+   "bbox": [
+    166.9,
+    208.3,
+    289.7,
+    222.6
+   ],
+   "section_end": 6674
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6674,
+   "heading_end": 6690,
+   "bbox": [
+    166.9,
+    319.5,
+    291.7,
+    333.9
+   ],
+   "section_end": 6855
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 181,
+   "doc_offset": 6855,
+   "heading_end": 6865,
+   "bbox": [
+    166.9,
+    400.1,
+    237.6,
+    414.5
+   ],
+   "section_end": 10823
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 159.0,
+   "char_start": 0,
+   "char_end": 3226,
+   "text": "DCISolver.jl: A Julia Solver for Nonlinear Optimization\nusing Dynamic Control of Infeasibility\nTangi Migot∗1, Dominique Orban1, and Abel Soares Siqueira2\n\n1 GERAD and Department of Mathematics and Industrial Engineering, Polytechnique Montréal,\nQC, Canada. 2 Netherlands eScience Center, Amsterdam, NL\n\nSummary\n\nDCISolver.jl is a new Julia (Bezanson et al., 2017) implementation of the Dynamic Control\nof Infeasibility method (DCI), introduced by Bielschowsky & Gomes (2008), for solving the\nequality-constrained nonlinear optimization problem\n\nminimize f(x) subject to h(x) = 0;\n(1)\nx2Rn\n\nwhere f : Rn ! R and h : Rn ! Rm are twice continuously differentiable. DCI is an iterative\nmethod that aims to compute a local minimum of (1) using first and second-order derivatives.\nOur initial motivation for developing DCISolver.jl is to solve PDE-constrained optimization\nproblems, many of which have equality constraints only.\nEach DCI iteration is a two-step process. A tangential step first approximately minimizes a\nquadratic model subject to linearized constraints within a trust region. A normal step then\n∥h(x)∥ ≤\nrecenters feasibility by way of a trust cylinder, which is the set of points such that\nρ,\nwhere ρ > 0. The idea of trust cylinders is to control infeasibility, contrary to penalty methods,\nwhich encourage feasibility by penalizing infeasibility. Each time the trust cylinder is violated\nduring the tangential step, the normal step brings infeasibility back within prescribed limits.\nThe radius ρ of the trust cylinder decreases with the iterations, so a feasible and optimal point\nresults in the limit. For details and theoretical convergence, we refer the reader to the original\npaper (Bielschowsky & Gomes, 2008).\nDCISolver.jl is built upon the JuliaSmoothOptimizers (JSO) tools (Migot et al., 2021b).\nJSO is an academic organization containing a collection of Julia packages for nonlinear optimization software development, testing, and benchmarking. It provides tools for building\nmodels, accessing problems repositories, and solving subproblems. DCISolver.jl takes as\ninput an AbstractNLPModel, JSO’s general model API defined in NLPModels.jl (Orban et\nal., 2020a), a flexible data type to evaluate objective and constraints, their derivatives, and to\nprovide any information that a solver might request from a model. The user can hand-code\nderivatives, use automatic differentiation, or use JSO-interfaces to classical mathematical optimization modeling languages such as AMPL (Fourer et al., 2003), CUTEst (Gould et al.,\n2015), or JuMP (Dunning et al., 2017).\nInternally, DCISolver.jl combines cutting-edge numerical linear algebra solvers. The normal\nstep relies heavily on iterative methods for linear algebra from Krylov.jl (Montoison et al.,\n2020), which provides more than 25 implementations of standard and novel Krylov methods,\nand they all can be used with Nvidia GPU via CUDA.jl (Besard et al., 2018). The tangential\nstep is computed using the sparse factorization of a symmetric and quasi-definite matrix via\nLDLFactorizations.jl (Orban & contributors, 2020), or the well-known Fortran code MA57\n(Duff, 2004) from the HSL (2007), via HSL.jl (Orban & contributors, 2021).\n\n∗corresponding author",
+   "margin_text": "DOI: 10.21105/joss.03991\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mehmet Hakan Satman\n\nReviewers:\n• @odow\n• @jbcaillau\n\nSubmitted: 07 December 2021\nPublished: 11 February 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3228,
+   "char_end": 6672,
+   "text": "One of the significant advantages of our implementation is that the normal step is\nfactorization-free, i.e., it uses second-order information via Hessian-vector products but does\nnot need access to the Hessian as an explicit matrix. This makes DCISolver.jl a valuable\nasset for large-scale problems, for instance to solve PDE-constrained optimization problems\n(Migot et al., 2021a). In the current implementation, the tangential step requires the explicit\nhessian, but removing that restriction is the subject of ongoing research, as is the treatment\nof inequality constraints.\n\nStatement of need\n\nJulia’s JIT compiler is attractive for the design of efficient scientific computing software, and,\nin particular, mathematical optimization (Lubin & Dunning, 2015), and has become a natural\nchoice for developing new solvers.\nThere already exist ways to solve (1) in Julia. If (1) is amenable to being modeled in JuMP\n(Dunning et al., 2017), the model may be passed to state-of-the-art solvers, implemented\nin low-level compiled languages, via wrappers thanks to Julia’s native interoperability with\nsuch languages. However, interfaces to low-level languages have limitations that pure Julia\nimplementations do not have, including the ability to apply solvers with various arithmetic\ntypes. Optim.jl (Mogensen & Riseth, 2018) implements a factorization-based pure Julia\nprimal-dual interior-point method for problems with both equality and inequality constraints\nmodeled after Artlelys Knitro (Byrd et al., 2006) and Ipopt (Wächter & Biegler, 2006).\nPercival.jl (Santos & Siqueira, 2020) is a factorization-free pure Julia implementation of\nan augmented Lagrangian method for problems with both equality and inequality constraints\nbased on bound-constrained subproblems.\nTo the best of our knowledge, there is no available maintained open-source implementation\nof DCI in existence. The original authors did not make their implementation public, and the\nother known implementation is dcicpp (Siqueira, 2016), extending the original method to\ninequalities in the Ph.D. thesis by Siqueira (2013), and it has had no updates in the last 5\nyears. Hence, we offer an interesting alternative to augmented Lagrangian and interior-point\nmethods in the form of an evolving, research level yet stable solver.\nDCISolver.jl can solve large-scale problems and can be benchmarked easily against other\nJSO-compliant solvers using SolverBenchmark.jl (Orban et al., 2020b). We include below\nperformance profiles (Dolan & Moré, 2002) of DCISolver.jl against Ipopt on 82 problems\nfrom CUTEst (Gould et al., 2015) with up to 10,000 variables and 10,000 constraints. Ipopt\nsolved 72 problems (88%) successfully, which is one more than DCI. Without explaining\nperformance profiles in full detail, the plot on the left shows that Ipopt is the fastest on 20 of the\nproblems (28%), while DCI is the fastest on 51 of the problems (72%) among the 71 problems\nsolved by both solvers. The plot on the right shows that Ipopt used fewer evaluations of\nobjective and constraint functions on 50 of the problems (70%), DCI used fewer evaluations on\n17 of the problems (24%), and there was a tie in the number of evaluations on 4 problems (6%).\nOverall, this performance profile is very encouraging for such a young implementation. The\npackage’s documentation includes more extensive benchmarks on classical test sets showing\nthat DCISolver.jl is also competitive with Artelys Knitro.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6674,
+   "char_end": 8388,
+   "text": "Acknowledgements\n\nTangi Migot is supported by IVADO and the Canada First Research Excellence Fund / Apogée,\nand Dominique Orban is partially supported by an NSERC Discovery Grant.\n\nReferences\n\nBesard, T., Foket, C., & De Sutter, B. (2018). Effective extensible programming: Unleashing\nJulia on GPUs. IEEE Transactions on Parallel and Distributed Systems. https://doi.org/\n10.1109/TPDS.2018.2872064\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A fresh approach to\nnumerical computing. SIAM Review, 59(1), 65-98. https://doi.org/10.1137/141000671\nBielschowsky, R. H., & Gomes, F. A. M. (2008). Dynamic control of infeasibility in equality\nconstrained optimization. SIAM Journal on Optimization, 19(3), 1299-1325. https://doi.\norg/10.1137/070679557\nByrd, R. H., Nocedal, J., & Waltz, R. A. (2006). Knitro: An integrated package for nonlinear\noptimization. In Large-scale nonlinear optimization (pp. 35-59). Springer. https://doi.\norg/10.1007/0-387-30065-1_4\nDolan, E. D., & Moré, J. J. (2002). Benchmarking optimization software with performance profiles. Mathematical Programming, 91(2), 201-213. https://doi.org/10.1007/\ns101070100263\nDuff, I. S. (2004). MA57-a code for the solution of sparse symmetric definite and indefinite\nsystems. ACM Transactions on Mathematical Software, 30(2), 118-144. https://doi.org/\n10.1145/992200.992202\nDunning, I., Huchette, J., & Lubin, M. (2017). JuMP: A modeling language for mathematical\noptimization. SIAM Review, 59(2), 295-320. https://doi.org/10.1137/15M1020575\nFourer, R., Gay, D. M., & Kernighan, B. W. (2003). AMPL. A modeling language for\nmathematical programming. 2nd ed., Brooks/Cole, Pacific Grove, CA. https://doi.org/\n10.1287/mnsc.36.5.519",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8390,
+   "char_end": 10823,
+   "text": "Gould, N. I., Orban, D., & Toint, P. L. (2015). CUTEst: A constrained and unconstrained\ntesting environment with safe threads for mathematical optimization. Computational Optimization and Applications, 60(3), 545-557. https://doi.org/10.1007/s10589-014-9687-3\nHSL. (2007). The HSL mathematical software library. STFC Rutherford Appleton Laboratory.\nhttp://www.hsl.rl.ac.uk\nLubin, M., & Dunning, I. (2015). Computing in operations research using Julia. INFORMS\nJournal on Computing, 27(2), 238-248. https://doi.org/10.1287/ijoc.2014.0623\nMigot, T., Orban, D., & Siqueira, A. S. (2021a). PDENLPModels.jl: A NLPModel API for\noptimization problems with PDE-constraints. https://doi.org/10.5281/zenodo.5056629\nMigot, T., Orban, D., & Siqueira, A. S. (2021b). The JuliaSmoothOptimizers ecosystem for\nlinear and nonlinear optimization. https://doi.org/10.5281/zenodo.2655082\nMogensen, P. K., & Riseth, A. N. (2018). Optim: A mathematical optimization package for\nJulia. Journal of Open Source Software, 3(24), 615. https://doi.org/10.21105/joss.00615\nMontoison, A., Orban, D., & contributors. (2020). Krylov.jl: A Julia basket of hand-picked\nKrylov methods. https://doi.org/10.5281/zenodo.822073\nOrban, D., & contributors. (2020). LDLFactorizations.jl: Factorization of symmetric matrices.\nhttps://doi.org/10.5281/zenodo.3900668\nOrban, D., & contributors. (2021). HSL.jl: A Julia interface to the HSL mathematical\nsoftware library. https://doi.org/10.5281/zenodo.2658672\nOrban, D., Siqueira, A. S., & contributors. (2020a). NLPModels.jl: Data structures for\noptimization models. https://doi.org/10.5281/zenodo.2558627\nOrban, D., Siqueira, A. S., & contributors. (2020b). SolverBenchmark.jl: Benchmark tools\nfor solvers. https://doi.org/10.5281/zenodo.3948381\nSantos, E. A. dos, & Siqueira, A. S. (2020). Percival.jl: An augmented lagrangian method.\nhttps://doi.org/10.5281/zenodo.3969045\nSiqueira, A. S. (2013). Controle dinâmico de infactibilidade para programação não linear [PhD\nthesis, Universidade Estadual de Campinas]. https://doi.org/10.47749/T/UNICAMP.\n2013.918998\nSiqueira, A. S. (2016). Dcicpp: Dynamic control of infeasibility. In GitHub repository. GitHub.\nhttps://github.com/abelsiqueira/dcicpp\nWächter, A., & Biegler, L. T. (2006). On the implementation of an interior-point filter\nline-search algorithm for large-scale nonlinear programming. Mathematical Programming,\n106(1), 25-57. https://doi.org/10.1007/s10107-004-0559-y",
+   "margin_text": ""
+  }
+ ]
+}

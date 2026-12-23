@@ -1,0 +1,135 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P393",
+ "doi": "10.21105/joss.02906",
+ "title": "Augur: a bioinformatics toolkit for phylogenetic analyses of human pathogens",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.02906.pdf",
+ "pdf_sha256": "fdc5f6dde484bd187c349f9e22dca24126f9257f578b884111ee2a4bb1bd2433",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Implementation",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2459,
+   "doc_offset": 2459,
+   "heading_end": 2473,
+   "bbox": [
+    166.9,
+    620.4,
+    269.6,
+    634.8
+   ],
+   "section_end": 6275
+  },
+  {
+   "heading": "Figures",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6275,
+   "heading_end": 6282,
+   "bbox": [
+    166.9,
+    100.2,
+    214.0,
+    114.5
+   ],
+   "section_end": 8134
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1859,
+   "doc_offset": 8134,
+   "heading_end": 8149,
+   "bbox": [
+    166.9,
+    668.9,
+    284.4,
+    683.2
+   ],
+   "section_end": 9074
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 481,
+   "doc_offset": 9074,
+   "heading_end": 9084,
+   "bbox": [
+    166.9,
+    196.3,
+    237.6,
+    210.7
+   ],
+   "section_end": 12981
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 3295,
+   "text": "Augur: a bioinformatics toolkit for phylogenetic analyses\nof human pathogens\n\nJohn Huddleston1, 2, James Hadfield2, Thomas R. Sibley2, Jover Lee2,\nKairsten Fay2, Misja Ilcisin2, Elias Harkins2, Trevor Bedford1, 2,\nRichard A. Neher3, 4, and Emma B. Hodcroft3, 4, 5\n\n1 Molecular and Cellular Biology Program, University of Washington, Seattle, WA, USA 2 Vaccine\nand Infectious Disease Division, Fred Hutchinson Cancer Research Center, Seattle, WA, USA 3\nBiozentrum, University of Basel, Basel, Switzerland 4 Swiss Institute of Bioinformatics, Basel,\nSwitzerland 5 Institute of Social and Preventive Medicine, University of Bern, Bern, Switzerland\n\nSummary and statement of need\n\nThe analysis of human pathogens requires a diverse collection of bioinformatics tools. These\ntools include standard genomic and phylogenetic software and custom software developed\nto handle the relatively numerous and short genomes of viruses and bacteria. Researchers\nincreasingly depend on the outputs of these tools to infer transmission dynamics of human\ndiseases and make actionable recommendations to public health officials (Black et al., 2020;\nGardy et al., 2015). In order to enable real-time analyses of pathogen evolution, bioinformatics\ntools must scale rapidly with the number of samples and be flexible enough to adapt to a\nvariety of questions and organisms. To meet these needs, we developed Augur, a bioinformatics\ntoolkit designed for phylogenetic analyses of human pathogens.\nAugur originally existed as an internal component of the nextflu (Neher & Bedford, 2015) and\nNextstrain (Hadfield et al., 2018) applications. As a component of nextflu, Augur consisted\nof a single monolithic Python script that performed most operations in memory. This script\nprepared a subset of seasonal influenza sequences and metadata and then processed those data\nto produce an annotated phylogeny for visualization in the nextflu web application. When\nNextstrain replaced nextflu and expanded to support multiple viral and bacterial pathogens,\neach pathogen received its own copy of the original script. The resulting redundancy of\nthese large scripts complicated efforts to debug analyses, add new features for all pathogens,\nand add support for new pathogens. Critically, this software architecture led to long-lived,\ndivergent branches of untested code in version control that Nextstrain team members could\nnot confidently merge without potentially breaking existing analyses.\n\nImplementation\n\nTo address these issues, we refactored the original Augur scripts into a toolkit of individual\nsubcommands wrapped by a single command line executable, augur. With this approach,\nwe followed the pattern established by samtools (Li et al., 2009) and bcftools (Li, 2011)\nwhere subcommands perform single, tightly-scoped tasks (e.g., “view,” “sort,” “merge,” etc.)\nthat can be chained together in bioinformatics pipelines. We migrated or rewrote the existing\nfunctionality of the original Augur scripts into appropriate corresponding Augur subcommands.\nTo enable interoperability with existing bioinformatics tools, we designed subcommands to\naccept inputs and produce outputs in standard bioinformatics file formats wherever possible.\nFor example, we represented all raw sequence data in FASTA format, alignments in either",
+   "margin_text": "DOI: 10.21105/joss.02906\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mark A. Jensen\nReviewers:\n• @dcnickle\n• @Maghnuso\n\nSubmitted: 09 December 2020\nPublished: 07 January 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3297,
+   "char_end": 6273,
+   "text": "FASTA or VCF format, and phylogenies in Newick format. To handle the common case\nwhere a standard file format could not represent some or all of the outputs produced by\nan Augur command, we implemented a lightweight JSON schema to store the remaining\ndata. The “node data” JSON format represents one such Augur-specific file format that\nsupports arbitrary annotations of phylogenies indexed by the name assigned to internal nodes\nor tips. To provide a standard interface for our own analyses, we also designed several Augur\nsubcommands to wrap existing bioinformatics tools including augur align (mafft (Katoh\net al., 2002)) and augur tree (FastTree (Price, 2010), RAxML (Stamatakis, 2014), and\nIQ-TREE (Nguyen et al., 2014)). Many commands including augur refine, traits and\nancestral make extensive use of TreeTime (Sagulenko et al., 2018) to provide time-scaled\nphylogenetic trees or further annotate the phylogeny.\nBy implementing the core components of Augur as a command line tool, we were able to\nrewrite our existing pathogen analyses as straightforward bioinformatics workflows using existing workflow management software like Snakemake (Köster & Rahmann, 2012). Most\npathogen workflows begin with user-curated sequences in a FASTA file (e.g., sequences.fas\nta) and metadata describing each sequence in a tab-delimited text file (e.g., metadata.tsv).\nUsers can apply a series of Augur commands and other standard bioinformatics tools to these\nfiles to create annotated phylogenies that can be viewed in Auspice, the web application that\nserves Nextstrain (Figure 1). This approach allows users to leverage the distributed computing\nabilities of workflow managers to run multiple steps of the workflow in parallel and also run\nindividual commands that support multiprocessing in parallel. Further, the Augur modules can\nbe easily recombined both with each other and with user-generated scripts to flexibly address\nthe differing questions and restrictions posed by a variety of human pathogens.\nThe modular Augur interface has enabled phylogenetic and genomic epidemiological analyses\nby academic researchers, public health laboratories, and private companies. Most recently,\nthese tools have supported the real-time tracking of SARS-CoV-2 evolution at global and\nlocal scales (Alm et al., 2020; Bedford et al., 2020; The Nextstrain Team, 2020). This\nsuccess has attracted contributions from the open source community that have allowed us\nto improve Augur’s functionality, documentation, and test coverage. To facilitate Augur’s\ncontinued use as part of wider bioinformatics pipelines in public health, we have committed to\nwork with and contribute to open data standards such as PHA4GE (Griffiths et al., 2020) and\nfollow recommendations for open pathogen genomic analyses (Black et al., 2020). Augur can\nbe installed from PyPI (nextstrain-augur) and Bioconda (augur). See the full documentation\nfor more details about how to use or contribute to development of Augur.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6275,
+   "char_end": 8591,
+   "text": "Figures\n\nA\nfi l te r\n\nalign\nD\ndownload\n\ntree\nfilter\nrecency: global\n\nrefine\npartition_sequences\n\nancestral\naggregate_alignments\n\ntraits\ntranslate\ndiagnostic\n\nC\nBEAST\nexport\nrefilter\n\nimport beast\nB\nmask\n\nfilter\ntraits\nsubsample\n\nmask\nexport\ncombine_samples\n\ntree\ntree\n\nrefine\n\nrefine\nancestral\ntraits\ntip_frequencies\n\ntranslate\nclade_files: global\nancestral\n\nlegacy_clades\nsubclades\nclades\n\ntraits\ntranslate\nrename_legacy_clades\nrename_subclades\ncolors\n\nexport\nclades\nseqtraits\n\nincorporate_travel_history\n\nexport\nfinalize\n\nFigure 1: Example workflows composed with Snakemake from Augur commands for A) Zika virus,\nB) tuberculosis, C) a BEAST analysis, and D) the Nextstrain SARS-CoV-2 pipeline as of 2020-11-\n27. Each node in the workflow graph represents a command that performs a specific part of the\nanalysis (e.g., aligning sequences, building a tree, etc.) with Augur commands in black, external\nsoftware in red, and custom scripts in blue. A typical workflow starts by filtering sequences and\nmetadata to a desired subset for analysis followed by inference of a phylogeny, annotation of that\nphylogeny, and export of the annotated phylogeny to a JSON that can be viewed on Nextstrain.\nWorkflows for viral (A) and bacterial (B) pathogens follow a similar structure but also support custom\npathogen-specific steps. Augur’s modularity enables workflows that build on outputs from other tools\nin the field like BEAST (C) as well as more complicated analyses such as that behind Nextstrain’s\ndaily SARS-CoV-2 builds (D) which often require custom scripts to perform analysis-specific steps.\nMultiple outgoing edges from a single node represent opportunities to run the workflow in parallel.\nSee the full workflows behind A, B, and D at https://github.com/nextstrain/zika-tutorial, https:\n//github.com/nextstrain/tb, and https://github.com/nextstrain/ncov.\n\nAcknowledgments\n\nThank you to all of the open source community members who have contributed to Augur.\nSpecifically, we thank Eric Danielson, Eddie Lebow, Barney Potter, Ryan Grout, Sai Kiran\nKollapudi, Mingye Wang, Carol Willing, Louise Moncla, Thomas Caswell, Sidney Bell, Terry\nJones, Christian Clauss, Julien Bordellier, Gytis Dudas, Cameron Devine, Samuel Zhang,\nAkshay Subramanian, Christopher Tomkins-Tinch, Danielle Kain, Pierre Barrat-Charlaix, Rhys",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8593,
+   "char_end": 12100,
+   "text": "Kidd, Chris Woszczak, Tony Tung, Mathias Walter, and Zachary Sailer. Thank you to Dan\nFornika from BCCDC Public Health Laboratory for creating the first conda recipe for Augur\nin Bioconda. JHu is a Graduate Research Fellow and is supported by the NIH grant NIAID\nF31AI140714. TB is a Pew Biomedical Scholar. RAN and EBH are supported by University\nof Basel core funding. This work is supported by NIH awards NIGMS R35 GM119774-01,\nNIAID U19 AI117891-01 and NIAID R01 AI127893-01.\n\nReferences\n\nAlm, E., Broberg, E. K., Connor, T., Hodcroft, E. B., Komissarov, A. B., Maurer-Stroh, S.,\nMelidou, A., Neher, R. A., O’Toole, Á., Pereyaslov, D., & The WHO European Region\nSequencing Laboratories and GISAID EpiCoV Group. (2020). Geographical and temporal\ndistribution of SARS-CoV-2 clades in the WHO European Region, January to June 2020.\nEurosurveillance, 25(32), 2001410. https://doi.org/10.2807/1560-7917.ES.2020.25.32.\n2001410\nBedford, T., Greninger, A. L., Roychoudhury, P., Starita, L. M., Famulare, M., Huang, M.,\nNalla, A., Pepper, G., Reinhardt, A., Xie, H., Shrestha, L., Nguyen, T. N., Adler, A.,\nBrandstetter, E., Cho, S., Giroux, D., Han, P. D., Fay, K., Frazar, C. D., … Jerome, K.\nR. (2020). Cryptic transmission of SARS-CoV-2 in Washington state. Science. https:\n//doi.org/10.1126/science.abc0523\nBlack, A., MacCannell, D. R., Sibley, T. R., & Bedford, T. (2020). Ten recommendations\nfor supporting open pathogen genomic analysis in public health. Nature Medicine, 26(6),\n832-841. https://doi.org/10.1038/s41591-020-0935-z\nGardy, J., Loman, N. J., & Rambaut, A. (2015). Real-time digital pathogen surveillance -\nthe time is now. Genome Biology, 16, 155. https://doi.org/10.1186/s13059-015-0726-x\nGriffiths, E. J., Timme, R. E., Page, A. J., Alikhan, N.-F., Fornika, D., Maguire, F., Mendes,\nC. I., Tausch, S. H., Black, A., Connor, T. R., Tyson, G. H., Aanensen, D. M., Alcock, B.,\nCampos, J., Christoffels, A., Silva, A. G. da, Hodcroft, E., Hsiao, W. W. L., Katz, L. S.,\n… MacCannell, D. R. (2020). The PHA4GE SARS-CoV-2 Contextual Data Specification\nfor Open Genomic Epidemiology. https://doi.org/10.20944/preprints202008.0220.v1\nHadfield, J., Megill, C., Bell, S. M., Huddleston, J., Potter, B., Callender, C., Sagulenko, P.,\nBedford, T., & Neher, R. A. (2018). Nextstrain: Real-time tracking of pathogen evolution.\nBioinformatics, bty407. https://doi.org/10.1093/bioinformatics/bty407\nKatoh, K., Misawa, K., Kuma, K., & Miyata, T. (2002). MAFFT: a novel method for rapid\nmultiple sequence alignment based on fast Fourier transform. Nucleic Acids Research,\n30(14), 3059-3066. https://doi.org/10.1093/nar/gkf436\nKöster, J., & Rahmann, S. (2012). Snakemake-a scalable bioinformatics workflow engine.\nBioinformatics, 28(19), 2520-2522. https://doi.org/10.1093/bioinformatics/bts480\nLi, H. (2011). A statistical framework for SNP calling, mutation discovery, association mapping and population genetical parameter estimation from sequencing data. Bioinformatics,\n27(21), 2987-2993. https://doi.org/10.1093/bioinformatics/btr509\nLi, H., Handsaker, B., Wysoker, A., Fennell, T., Ruan, J., Homer, N., Marth, G., Abecasis,\nG., Durbin, R., & Subgroup, 1000. G. P. D. P. (2009). The Sequence Alignment/Map\nformat and SAMtools. Bioinformatics, 25(16), 2078-2079. https://doi.org/10.1093/\nbioinformatics/btp352\nNeher, R. A., & Bedford, T. (2015). nextflu: real-time tracking of seasonal influenza\nvirus evolution in humans. Bioinformatics, 31(21), 3546-3548. https://doi.org/10.1093/\nbioinformatics/btv381",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12102,
+   "char_end": 12981,
+   "text": "Nguyen, L.-T., Schmidt, H. A., Haeseler, A. von, & Minh, B. Q. (2014). IQ-TREE: A Fast and\nEffective Stochastic Algorithm for Estimating Maximum-Likelihood Phylogenies. Molecular Biology and Evolution, 32(1), 268-274. https://doi.org/10.1093/molbev/msu300\nPrice, P. S. A. A., Morgan N. AND Dehal. (2010). FastTree 2 - approximately maximumlikelihood trees for large alignments. PLOS ONE, 5(3), 1-10. https://doi.org/10.1371/\njournal.pone.0009490\nSagulenko, P., Puller, V., & Neher, R. A. (2018). TreeTime: Maximum-likelihood phylodynamic analysis. Virus Evolution, 4(1). https://doi.org/10.1093/ve/vex042\nStamatakis, A. (2014).\nRAxML version 8:\na tool for phylogenetic analysis and\npost-analysis of large phylogenies.\nBioinformatics, 30(9), 1312-1313.\nhttps:\n//doi.org/10.1093/bioinformatics/btu033\nThe Nextstrain Team. (2020). Nextstrain/ncov. https://github.com/nextstrain/ncov",
+   "margin_text": ""
+  }
+ ]
+}

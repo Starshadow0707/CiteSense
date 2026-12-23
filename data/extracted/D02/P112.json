@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P112",
+ "doi": "10.21105/joss.08334",
+ "title": "E2P Simulator: An Interactive Tool for Estimating Real-World Predictive Utility of Research Findings",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.08334.pdf",
+ "pdf_sha256": "4d19fd6358779ff4c5f287df1a7e68b818d5a24adce791917a52d5aa45872f59",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 473,
+   "doc_offset": 473,
+   "heading_end": 480,
+   "bbox": [
+    166.9,
+    290.4,
+    223.2,
+    304.4
+   ],
+   "section_end": 2593
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 853,
+   "doc_offset": 2593,
+   "heading_end": 2610,
+   "bbox": [
+    166.9,
+    251.9,
+    283.6,
+    265.8
+   ],
+   "section_end": 4795
+  },
+  {
+   "heading": "Implementation",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3055,
+   "doc_offset": 4795,
+   "heading_end": 4809,
+   "bbox": [
+    166.9,
+    577.1,
+    260.8,
+    591.0
+   ],
+   "section_end": 5526
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5526,
+   "heading_end": 5542,
+   "bbox": [
+    166.9,
+    102.0,
+    281.3,
+    115.9
+   ],
+   "section_end": 5635
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 109,
+   "doc_offset": 5635,
+   "heading_end": 5645,
+   "bbox": [
+    166.9,
+    158.3,
+    231.8,
+    172.2
+   ],
+   "section_end": 9070
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 1738,
+   "text": "E2P Simulator: An Interactive Tool for Estimating\nReal-World Predictive Utility of Research Findings\nPovilas Karvelis 1 and Andreea O. Diaconescu 1,2,3,4\n\n1 Krembil Centre for Neuroinformatics, Centre for Addiction and Mental Health, Toronto, ON, Canada 2\nDepartment of Psychiatry, University of Toronto, Toronto, ON, Canada 3 Institute of Medical Sciences,\nUniversity of Toronto, Toronto, ON, Canada 4 Department of Psychology, University of Toronto,\nToronto, ON, Canada\n\nSummary\n\nE2P Simulator (Effect-to-Prediction Simulator) allows researchers to interactively and quantitatively explore the relationship between effect sizes (e.g., Cohen’s d, Odds Ratio, Pearson’s r),\ntheir discriminative ability (e.g., ROC-AUC, Sensitivity, Specificity, etc.), and real-world predictive value and clinical utility (e.g., PPV, NPV, PR-AUC, Net Benefit, etc.), while accounting\nfor measurement reliability and outcome base rates (Figure 1).\n\nFigure 1: E2P Simulator interface with a high-level summary of its use. The left panel allows users\nto adjust parameters such as effect size, reliability, and base rate. The middle panel displays the\nresulting distributions with the adjustable threshold. The panel on the right displays Receiver Operating\nCharactersitic (ROC) and Precision-Recall (PR) curves with corresponding Area Under the Curve (AUC)\nmetrics, as well as Decision Curve Analysis (DCA) plot. The panel at the bottom displays the most\ncommon predictive metrics.\n\nE2P Simulator has several potential applications:\n1. Interpretation of findings: It helps researchers move beyond arbitrary “small/medium/large”\neffect size labels and misleading predictive metrics by grounding their interpretation in\nestimated real-world predictive utility.",
+   "margin_text": "DOI: 10.21105/joss.08334\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Julia Romanowska\nReviewers:\n• @Annchovy\n• @blackdotbug\n\nSubmitted: 05 April 2025\nPublished: 24 October 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 1740,
+   "char_end": 5524,
+   "text": "2. Research planning: Being able to easily derive what effect sizes and predictive performance\nare needed to achieve a desired real-world predictive performance allows researchers to\nplan their studies more effectively and allocate resources more efficiently.\n3. Education: The simulator’s interactive design makes it a valuable teaching tool, helping\nresearchers develop a more intuitive understanding of how different abstract statistical\nmetrics relate to one another and to real-world utility.\nThis tool has been designed with biomedical and behavioral sciences in mind, particularly areas\nsuch as biomarker research, precision medicine, epidemiology, and biostatistics. However, it\nmay be just as useful for any area of research that is focused on predictive modelling and\npersonalization, such as within forensic, education, and sports sciences.\n\nStatement of Need\nIn biomedical and behavioral sciences, the predominant focus on statistical significance, which\nreflects the likelihood that an observed effect is not due to chance, often comes at the expense\nof sufficient attention to effect sizes, which quantify the practical significance of the effect\n(Wasserstein & Lazar, 2016). This emphasis, combined with a methodological disconnect\nbetween classical statistics and predictive modeling, frequently leads researchers to misinterpret\nany statistically significant finding as clinically meaningful, regardless of its effect size (Funder\n& Ozer, 2019; Wasserstein et al., 2019). This misinterpretation is particularly problematic in\nareas such as biomarker research, precision medicine, and precision psychiatry, where the goal\nis to find robust predictors of disease state or treatment response for individual patients (Abi-\nDargham et al., 2023; Monsarrat & Vergnes, 2018). Furthermore, factors such as measurement\nreliability, which attenuates effect sizes (Karvelis et al., 2023; Karvelis & Diaconescu, 2025),\nand outcome base rates, which limit predictive power in real-world contexts (Abi-Dargham &\nHorga, 2016; Baldessarini et al., 1983; Brabec et al., 2020; Large, 2018; Ozenne et al., 2015),\nare often overlooked in evaluating both individual predictors and predictive models, leading to\nunrealistic expectations, ineffective research planning, and resource misalocation.\nE2P Simulator addressess these challenges by providing an interactive platform where researchers\ncan explore the relationships among all of these factors. Similar to how GPower (Faul et al.,\n2007) is used to explore the relationships between effect size, sample size and significance levels\nto perform power analysis, E2P Simulator can be used to explore the relationships between\neffect size, predictive performance, and real-world predictive utility to perform predictive utility\nanalysis. By making the relationships between effect sizes, reliability, base rates, and predictive\nmetrics explicit, E2P Simulator enables researchers to interpret findings more accurately, design\nmore impactful studies, and communicate results more clearly to broader audiences.\n\nImplementation\nE2P Simulator is implemented using HTML, CSS, and JavaScript. The tool leverages several\nopen-source libraries:\n• D3.js for data visualization (Bostock et al., 2011)\n• Plotly.js for interactive plots (Inc., 2015)\n• Chart.js for additional charting capabilities (Contributors, 2013)\n• MathJax.js for rendering mathematical expressions (Consortium, 2009)\nThe application is designed to be accessible without installation, running entirely on the web\n(www.e2p-simulator.com). This implementation ensures broad accessibility across different\noperating systems and devices. Alternatively, the tool can also be run on a local node. The\ninstructions and examples of usage are included in the tool on the Get Started page.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5526,
+   "char_end": 8714,
+   "text": "Acknowledgements\nAOD is supported by the Canadian Institutes of Health Research and the Krembil Foundation.\n\nReferences\n\nAbi-Dargham, A., & Horga, G. (2016). The search for imaging biomarkers in psychiatric\ndisorders. Nature Medicine, 22(11), 1248-1255. https://doi.org/10.1038/nm.4190\nAbi-Dargham, A., Moeller, S. J., Ali, F., DeLorenzo, C., Domschke, K., Horga, G., Jutla,\nA., Kotov, R., Paulus, M. P., Rubio, J. M., & others. (2023). Candidate biomarkers\nin psychiatric disorders: State of the field. World Psychiatry, 22(2), 236-262. https:\n//doi.org/10.1002/wps.21078\nBaldessarini, R. J., Finklestein, S., & Arana, G. W. (1983). The predictive power of diagnostic\ntests and the effect of prevalence of illness. Archives of General Psychiatry, 40(5), 569-573.\nhttps://doi.org/10.1001/archpsyc.1983.01790050095011\nBostock, M., Ogievetsky, V., & Heer, J. (2011). D3: Data-driven documents. IEEE Transactions on Visualization and Computer Graphics, 17(12), 2301-2309.\nBrabec, J., Komárek, T., Franc, V., & Machlica, L. (2020). On model evaluation under\nnon-constant class imbalance. International Conference on Computational Science, 74-87.\nhttps://doi.org/10.1007/978-3-030-50423-6_6\nConsortium, M. (2009). MathJax: Beautiful math in all browsers. https://www.mathjax.org/\nContributors, Chart. js. (2013). Chart.js: Simple yet flexible JavaScript charting for designers\n& developers. https://www.chartjs.org/\nFaul, F., Erdfelder, E., Lang, A.-G., & Buchner, A. (2007). G* power 3: A flexible statistical\npower analysis program for the social, behavioral, and biomedical sciences. Behavior\nResearch Methods, 39(2), 175-191. https://doi.org/10.3758/bf03193146\nFunder, D. C., & Ozer, D. J. (2019). Evaluating effect size in psychological research: Sense\nand nonsense. Advances in Methods and Practices in Psychological Science, 2(2), 156-168.\nhttps://doi.org/10.1177/2515245919847202\nInc., P. T. (2015). Plotly JavaScript open source graphing library. https://plotly.com/\njavascript/\nKarvelis, P., & Diaconescu, A. O. (2025). Clarifying the reliability paradox: Poor measurement\nreliability attenuates group differences. Frontiers in Psychology, 16(1592658). https:\n//doi.org/10.3389/fpsyg.2025.1592658\nKarvelis, P., Paulus, M. P., & Diaconescu, A. O. (2023). Individual differences in computational\npsychiatry: A review of current challenges. Neuroscience & Biobehavioral Reviews, 148,\n105137. https://doi.org/10.31234/osf.io/bvjzn\nLarge, M. M. (2018). The role of prediction in suicide prevention. Dialogues in Clinical\nNeuroscience, 20(3), 197-205. https://doi.org/10.31887/DCNS.2018.20.3/mlarge\nMonsarrat, P., & Vergnes, J.-N. (2018). The intriguing evolution of effect sizes in biomedical\nresearch over time: Smaller but more often statistically significant. GigaScience, 7(1),\ngix121. https://doi.org/10.1093/gigascience/gix121\nOzenne, B., Subtil, F., & Maucort-Boulch, D. (2015). The precision-recall curve overcame the\noptimism of the receiver operating characteristic curve in rare diseases. Journal of Clinical\nEpidemiology, 68(8), 855-859. https://doi.org/10.1016/j.jclinepi.2015.02.010\nWasserstein, R. L., & Lazar, N. A. (2016). The ASA statement on p-values: Context, process,",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8716,
+   "char_end": 9070,
+   "text": "and purpose. In The American Statistician (No. 2; Vol. 70, pp. 129-133). Taylor &\nFrancis. https://doi.org/10.1080/00031305.2016.1154108\nWasserstein, R. L., Schirm, A. L., & Lazar, N. A. (2019). Moving to a world beyond ”p<\n0.05”. In The American Statistician (No. sup1; Vol. 73, pp. 1-19). Taylor & Francis.\nhttps://doi.org/10.1080/00031305.2019.1583913",
+   "margin_text": ""
+  }
+ ]
+}

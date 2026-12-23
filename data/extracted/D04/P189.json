@@ -1,0 +1,102 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P189",
+ "doi": "10.21105/joss.00947",
+ "title": "diwanalr: An R data analysis package for diffusing-wave spectroscopy",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.00947.pdf",
+ "pdf_sha256": "4f38414ca3c20352ff4feb844ad45cc60807ad0ddedc3bf36102e1c0c7571c52",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 151,
+   "doc_offset": 151,
+   "heading_end": 158,
+   "bbox": [
+    166.9,
+    237.9,
+    228.2,
+    252.2
+   ],
+   "section_end": 1709
+  },
+  {
+   "heading": "Background",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1709,
+   "doc_offset": 1709,
+   "heading_end": 1719,
+   "bbox": [
+    166.9,
+    557.6,
+    244.8,
+    571.9
+   ],
+   "section_end": 2450
+  },
+  {
+   "heading": "Acknowledgement",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2450,
+   "heading_end": 2465,
+   "bbox": [
+    166.9,
+    100.2,
+    285.6,
+    114.5
+   ],
+   "section_end": 2587
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 137,
+   "doc_offset": 2587,
+   "heading_end": 2597,
+   "bbox": [
+    166.9,
+    180.8,
+    237.6,
+    195.1
+   ],
+   "section_end": 3916
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2448,
+   "text": "diwanalr: An R data analysis package for diffusing-wave\nspectroscopy\nPeter J Watkins1\n\n1 Commonwealth Scientific and Industrial Research Organisation\n\nSummary\n\nThe diwanalr (diffusing-wave spectroscopy (DWS) analysis using R) package contains a number of functions suitable for analysing DWS data. DWS is an optical technique derived from\ndynamic light scattering which studies the dynamics of scattered light (Wietz & Pine, 1993).\nIf carefully calibrated, DWS allows the quantitative measurement of microscopic motion in a\nsoft material, which can be used with micro-rheology to determine the rheological properties\nof such a complex medium.\nDWS has been applied to the analysis of food systems. Some examples include understanding\nthe dynamics of emulsion systems (e.g. fat in water) such as mayonnaise (Kim, Şenbil, Zhang,\nScheffold, & Mason, 2019) along with the gellation of food products (Alexander, Corredig, &\nDalgleish, 2006).\nDWS also has practical applications in the pharmaceutical and cosmetic industries as well\n(Reufer et al., 2014).\nIn some instances, the analysis of data resulting from DWS measurements can be tedious\ndepending on, for example, the use of spreadsheets for numerical analysis, or multiple software\npackages (Niederquell, Machado, & Kuentz, 2017). The diwanalr package has been developed\nas an alternative approach, allowing data analysis to be readily performed using a single\nsoftware package, within R. The package has a set of functions which can be readily and\nseamlessly deployed after the measurement of data. Further functionality can be added to the\npackage as required.\nThe package utilises four R packages (dplyr, ggplot2, tibble and tidyr) in its implementation.\n\nBackground\n\nAt present, the package can be deployed to determine the viscoelastic, storage and loss moduli\nof a system using data, consisting of time and related values from the temporal autocorrelation\nfunction, g 2 (t). The latter is related to the intensity autocorrelation function, g 1 (t), by the\nSeigert equation, where g 2 (t) = 1 + jg 1 (t)j2 (Seigert, 1943). The g 1 (t) values are used\nto determine the mean square displacement (MSD) for transmission geometry by solving the\nrelationship (Wietz & Pine, 1993):\np\n(p L + 4 ) p6 t\np\ng 1 (t)≈\n8t\n\nL l ∗ 6t 3 4 τ 6t\nL\n6t\n(1+ 3τ )sinh[ l∗\nτ ]+ 3\nτ cosh[ l∗\nτ ]\n\nwhich are then used to calculate the viscoelastic modulus, and related storage and loss moduli\nfor the system under study.",
+   "margin_text": "DOI: 10.21105/joss.00947\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 17 July 2018\nPublished: 24 June 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2450,
+   "char_end": 3916,
+   "text": "Acknowledgement\n\nThe author wishes to acknowledge, and credit, W. N. (Bill) Venables for optimising the code\nfor the MSD determination.\n\nReferences\n\nAlexander, M., Corredig, M., & Dalgleish, D. G. (2006). Diffusing wave spectroscopy of\ngelling food systems: The importance of the photon transport mean free path (l*) parameter.\nFood Hydrocolloids, 20(2), 325-331. doi:https://doi.org/10.1016/j.foodhyd.2005.02.021\nKim, H. S., Şenbil, N., Zhang, C., Scheffold, F., & Mason, T. G. (2019). Diffusing wave\nmicrorheology of highly scattering concentrated monodisperse emulsions. Proceedings of the\nNational Academy of Sciences, 116(16), 7766-7771. doi:10.1073/pnas.1817029116\nNiederquell, A., Machado, A. H. E., & Kuentz, M. (2017). A diffusing wave spectroscopy\nstudy of pharmaceutical emulsions for physical stability assessment. International Journal of\nPharmaceutics, 530(1), 213-223. doi:https://doi.org/10.1016/j.ijpharm.2017.07.038\nReufer, M., Machado, A. H. E., Niederquell, A., Bohnenblust, K., Müller, B., Völker, A. C.,\n& Kuentz, M. (2014). Introducing diffusing wave spectroscopy as a process analytical tool\nfor pharmaceutical emulsion manufacturing. Journal of Pharmaceutical Sciences, 103(12),\n3902-3913. doi:https://doi.org/10.1002/jps.24197\nSeigert, A. J. (1943). MIT Radiation Laboratory Report, No. 465.\nWietz, D. A., & Pine, D. J. (1993). Diffusing-wave Spectroscopy. In W. Brown (Ed.),\nDynamic light scattering (pp. 652-720). Oxford University Press.",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P624",
+ "doi": "10.21105/joss.01505",
+ "title": "fitODBOD: An R Package to Model Binomial Outcome Data using Binomial Mixture and Alternate Binomial Distributions.",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.01505.pdf",
+ "pdf_sha256": "ffd9a59dfc00d4392e36727e49c9fea61c2620f5c870105b36759197cc30d8fa",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 258,
+   "doc_offset": 258,
+   "heading_end": 265,
+   "bbox": [
+    166.9,
+    273.1,
+    228.2,
+    287.4
+   ],
+   "section_end": 1359
+  },
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1359,
+   "doc_offset": 1359,
+   "heading_end": 1371,
+   "bbox": [
+    166.9,
+    483.6,
+    247.7,
+    498.0
+   ],
+   "section_end": 4812
+  },
+  {
+   "heading": "Modelling",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1663,
+   "doc_offset": 4812,
+   "heading_end": 4821,
+   "bbox": [
+    166.9,
+    357.0,
+    231.6,
+    371.3
+   ],
+   "section_end": 5977
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2828,
+   "doc_offset": 5977,
+   "heading_end": 5987,
+   "bbox": [
+    166.9,
+    656.4,
+    237.3,
+    670.8
+   ],
+   "section_end": 6884
+  },
+  {
+   "heading": "Main Dependencies",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 360,
+   "doc_offset": 6884,
+   "heading_end": 6901,
+   "bbox": [
+    166.9,
+    172.4,
+    295.5,
+    186.8
+   ],
+   "section_end": 7300
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 776,
+   "doc_offset": 7300,
+   "heading_end": 7310,
+   "bbox": [
+    166.9,
+    288.4,
+    237.6,
+    302.8
+   ],
+   "section_end": 10199
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3147,
+   "text": "fitODBOD: An R Package to Model Binomial Outcome\nData using Binomial Mixture and Alternate Binomial\nDistributions.\nAmalan Mahendran1 and Pushpakanthie Wijekoon1\n\n1 Department of Statistics and Computer Science, Faculty of Science, University of Peradeniya.\n\nSummary\n\nThe R package fitODBOD can be used to identify the best-fitting model for Over-dispersed\nBinomial Outcome Data (BOD). The Triangular Binomial (TriBin), Beta-Binomial (BetaBin),\nKumaraswamy Binomial (KumBin), Gaussian Hypergeometric Generalized Beta-Binomial\n(GHGBB), Gamma Binomial (GammaBin), Grassia II Binomial (GrassiaIIBin) and McDonald\nGeneralized Beta-Binomial (McGBB) distributions in the Family of Binomial Mixture\nDistributions (FBMD) are considered for model fitting in this package. Alternate Binomial\nDistributions such as Additive Binomial (AddBin), Beta-Correlated Binomial (BetaCorrBin),\nCOM Poisson Binomial (COMPBin), Correlated Binomial (CorrBin), Lovinson Multiplicative\nBinomial (LMBin) and Multiplicative Binomial (MultiBin) distributions are used as well,\nreplacing the traditional binomial distribution. Further, Probability Mass Function (PMF),\nCumulative Probability Mass Function (CPMF), Negative Log Likelihood, Over-dispersion\nand parameter estimation (shape and distribution distinct parameters) can be explored for\neach fitted model with the fitODBOD package.\n\nIntroduction\n\nStatistical methods are widely used for research in most disciplines. There is a focus towards\nfitting distributions to given data since the distributions of data depends on the method of\ndata collection. For example, consider a binomial experiment where a fair coin is being tossed\nn times. Let the event of landing heads-up be defined as the success of probability p. Then,\nthe number of heads out of n tosses is considered to be a single binomial variable, Y. Also\nif similar binomial experiments occur in N different clusters, a collection of Y1, Y2, Y3, …,\nYN would form the BOD. Such data are frequently mentioned in fields of toxicology, biology,\nclinical medicine, epidemiology and many more. One may attempt to fit the BOD using the\ntraditional binomial distribution, as it is characterized using the number of identical trials n\nand the probability of success parameter p. The parameter p (p 2 [0, 1]) is usually assumed to\nbe a constant from trial to trial and the trials are independent. In many empirical situations, it\nhas been frequently observed that the actual observed variance of the BOD is greater than the\nassumed theoretical binomial variance. This outcome is typically known as “over-dispersion”\n(Anderson, 1988; Cox, 1983). Over-dispersion in BOD can occur either with a probability of\nsuccess parameter p varying from trial to trial or if there is a correlation among binary trials.\nHowever, Collett (1991) argued that the above two cases of over-dispersion are frequently the\nsame.\nNew distributions emerged to fit the BOD replacing the traditional binomial distribution. Li,\nHuang, & Zhao (2011) have developed the Kumaraswamy Binomial distribution, Rodriguez-\nAvi, Conde-Sanchez, Saez-Castillo, & Olmo-Jiminez (2007) have constructed the Gaussian",
+   "margin_text": "DOI: 10.21105/joss.01505\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 13 June 2019\nPublished: 02 July 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3149,
+   "char_end": 6522,
+   "text": "Hypergeometric Generalized Beta-Binomial distribution, Karlis & Xekalaki (2008) wrote the\narticle on the Triangular Binomial distribution. Also, Grassia (1977) mentioned the Gamma\nBinomial and Grassia II Binomial distributions. The Beta-Binomial distribution is clearly explained in Johnson, Kotz, & Balakrishnan (1995). Initially the concept of mixing the binomial\ndistribution with a unit bounded continuous distribution was done by Horsnell (1957), which\nled to the Uniform Binomial distribution. Recently, Manoj, Wijekoon, & Yapa (2013) had\ndeveloped the McDonald Generalized Beta-Binomial distribution. Based on this research only\nthe fitODBOD (version 1.1.0) package was released to CRAN in February, 2018. Recently this\npackage became available on GitHub and has its own website, which has made the package\nmore convenient for researchers who intend to use it.\nFurther, new types of binomial distributions were developed replacing the traditional binomial\ndistribution, which are called Alternate Binomial Distributions. Paul (1985) has developed the\nMultiplicative Binomial distribution, while recently Elamir (2013) has done more research to\nform the Lovinson Multiplicative Binomial distribution. COM Poisson Binomial distribution\nwas introduced first by Borges, Rodrigues, Balakrishnan, & Bazán (2014). The comparison\nof Beta-Correlated Binomial distribution with Correlated Binomial distribution was done by\nKupper & Haseman (1978). Version 1.4.1 of fitODBOD (Mahendran & Wijekoon (2019))\nholds all the distributions mentioned above and in the future more distributions developed to\nfit the BOD will be added to the package as major version updates.\n\nModelling\n\nTo fit a Binomial Mixture distribution for a raw BOD set, the following steps have to be used\nwhen using this package.\n\n1. Extract the data in a meaningful way (BODextract function).\n2. Check whether the binomial distribution can be fitted and if not test the over-dispersion\n(fitBin function) by using Pearson Chi-square goodness of fit test.\n3. If over-dispersion exists, estimate the parameters for each distribution for the given data\nseparately (EstMLETriBin, EstMLEBetaBin, EstMGFBetaBin, EstMLEKumBin,\nEstMLEGammaBin, EstMLEGrassiaIIBin, EstMLEGHGBB, EstMLEMcGBB,\nEstMLEAddBin, EstMLEBetaCorrBin, EstMLECOMPBin, EstMLECorrBin,\nEstMLELMBin, EstMLEMultiBin functions).\n4. Based on the above estimated parameters corresponding models can be fitted (fitTriBin,\nfitBetaBin, fitKumBin, fitGammaBin, fitGrassiaIIBin,fitGHGBB, fitMcGBB, fitAddBin, fitBetaCorrBin, fitCOMPBin, fitCorrBin, fitLMBin, fitMultiBin functions).\n5. Finally, compare the results and choose the best-fitting distribution for the data by using\na plot or table.\n\nSeries of code to complete the steps from 1 to 5 are thoroughly discussed in the README\nfile in the GitHub repository.\n\nConclusion\n\nThe fitODBOD package is constructed for the main purpose of fitting the given BOD and being able to choose the best-fitted Binomial Mixture and/or Alternate Binomial Distributions.\nThe package has functions to calculate PMF, CPMF and Negative Log Likelihood of Triangular Binomial, Beta-Binomial, Kumaraswamy Binomial, Gamma Binomial, Grassia II Binomial,\nGHGBB, McGBB, Additive Binomial, Beta-Correlated Binomial, COM Poisson Binomial, Correlated Binomial, Lovinson Multiplicative and Multiplicative Binomial distributions. Further,",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6524,
+   "char_end": 9437,
+   "text": "there are functions for probability density, cumulative density and moment about zero values\nfor Triangular, Beta, Kumaraswamy, Gamma, Gaussian Hypergeometric Generalized Beta and\nGeneralized Beta of First kind distributions. Using the steps outlined above, the best-fitting\nBinomial Mixture Distribution and/or Alternate Binomial Distribution is determined.\n\nMain Dependencies\n\nfitODBOD package has three main dependencies from CRAN. Functions from hypergeo are\nused for applications of GHGBB and Gaussian Hypergeometric Generalized Beta distribution.\nstats functions are used for integration situations for the Triangular Binomial distribution.\nFinally, bbmle package is used for the parameter estimation of ABD and FBMD under the\nconcept of Maximum Likelihood Estimation.\n\nReferences\n\nAnderson, D. A. (1988). Some models for Overdispersed Binomial Data. Australian & New\nZealand Journal of Statistics, 30(2), 125-148. doi:10.1111/j.1467-842X.1988.tb00844.x\nBorges, P., Rodrigues, J., Balakrishnan, N., & Bazán, J. (2014). A COM-Poisson type\ngeneralization of the binomial distribution and its properties and applications. Statistics &\nProbability Letters, 87, 158-166. doi:10.1016/j.spl.2014.01.019\nCollett, D. (1991). Modelling Binary Data. Chapman & Hall/CRC Texts in Statistical Science.\nChapman & Hall. doi:10.1002/pst.100\nCox, D. R. (1983). Some Remarks on Overdispersion. Biometrika, 70(1), 269-274. doi:10.\n1093/biomet/70.1.269\nElamir, E. A. (2013). Multiplicative-Binomial Distribution: Some Results on Characterization,\nInference and Random Data Generation. Journal of Statistical Theory and Applications, 12(1),\n92-105. doi:10.2991/jsta.2013.12.1.8\nGrassia, A. (1977). On a Family of Distributions with argument between 0 and 1 obtained\nby transformation of the Gamma and Derived Compund Distributions. Australian Journal of\nStatistics, 19(2), 108-114. doi:10.1111/j.1467-842X.1977.tb01277.x\nHorsnell, G. (1957). Economical Acceptance Sampling Schemes. Journal of the Royal Statistical Society. Series A (General), 120(2), 148-201. doi:10.2307/2342822\nJohnson, N., Kotz, S., & Balakrishnan, N. (1995). Continuous Univariate Distributions. Wiley\nseries in probability and mathematical statistics: Applied probability and statistics. Wiley &\nSons.\nKarlis, D., & Xekalaki, E. (2008). The Polygonal Distribution. Advances in mathematical\nand statistical modeling, 21-33. doi:10.1007/978-0-8176-4626-4_2\nKupper, L. L., & Haseman, J. K. (1978). The Use of a Correlated Binomial Model for\nthe Analysis of Certain Toxicological Experiments. Biometrics, 34(1), 69-76. doi:10.2307/\n2529589\nLi, X., Huang, Y., & Zhao, X. (2011). The Kumaraswamy Binomial Distribution. Chinese\nJournal of Applied Probability and Statistics, 27(5), 511-521.\nMahendran, A., & Wijekoon, P. (2019). fitODBOD: Modeling Over Dispersed Binomial\nOutcome Data Using BMD and ABD. Retrieved from https://CRAN.R-project.org/package=\nfitODBOD",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9439,
+   "char_end": 10199,
+   "text": "Manoj, C., Wijekoon, P., & Yapa, R. D. (2013). The McDonald Generalized Beta-Binomial\nDistribution: A New Binomial Mixture Distribution and Simulation Based Comparison with\nIts Nested Distributions in Handling Overdispersion. International Journal of Statistics and\nProbability, 2(2), 24-41. doi:10.5539/ijsp.v2n2p24\nPaul, S. (1985). A three-parameter generalization of the Binomial Distribution. Communications in Statistics - Theory and Methods, 14(6), 1497-1506. doi:10.1080/03610928508828990\nRodriguez-Avi, J., Conde-Sanchez, A., Saez-Castillo, A. J., & Olmo-Jiminez, M. J. (2007).\nA Generalization of the Beta-binomial Distribution. Journal of the Royal Statistical Society.\nSeries C: Applied Statistics, 56(1), 51-61. doi:10.1111/j.1467-9876.2007.00564.x",
+   "margin_text": ""
+  }
+ ]
+}

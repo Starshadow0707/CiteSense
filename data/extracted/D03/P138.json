@@ -1,0 +1,178 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P138",
+ "doi": "10.21105/joss.01573",
+ "title": "TimeSeriesClustering: An extensible framework in Julia",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.01573.pdf",
+ "pdf_sha256": "f0c2feeb0f19d94e81cf09dd096a49ea2c3d6cdfc42e9000a0a6378ef31c1bad",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 187,
+   "doc_offset": 187,
+   "heading_end": 194,
+   "bbox": [
+    166.9,
+    224.1,
+    228.2,
+    238.4
+   ],
+   "section_end": 1245
+  },
+  {
+   "heading": "General package features",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 1245,
+   "doc_offset": 1245,
+   "heading_end": 1269,
+   "bbox": [
+    166.9,
+    418.6,
+    304.8,
+    430.6
+   ],
+   "section_end": 3383
+  },
+  {
+   "heading": "Package features useful for energy systems optimization",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 186,
+   "doc_offset": 3383,
+   "heading_end": 3438,
+   "bbox": [
+    166.9,
+    157.3,
+    474.6,
+    169.3
+   ],
+   "section_end": 5314
+  },
+  {
+   "heading": "TimeSeriesClustering within the broader ecosystem",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2117,
+   "doc_offset": 5314,
+   "heading_end": 5363,
+   "bbox": [
+    166.9,
+    496.5,
+    457.6,
+    508.8
+   ],
+   "section_end": 9010
+  },
+  {
+   "heading": "Application areas",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2151,
+   "doc_offset": 9010,
+   "heading_end": 9027,
+   "bbox": [
+    166.9,
+    449.9,
+    279.4,
+    464.2
+   ],
+   "section_end": 15021
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 15021,
+   "heading_end": 15031,
+   "bbox": [
+    166.9,
+    100.2,
+    237.6,
+    114.5
+   ],
+   "section_end": 21577
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 3195,
+   "text": "TimeSeriesClustering: An extensible framework in Julia\nHolger Teichgraeber1, Lucas Elias Kuepper1, and Adam R. Brandt1\n\n1 Department of Energy Resources Engineering, Stanford University\n\nSummary\n\nTimeSeriesClustering is a Julia implementation of unsupervised learning methods for time\nseries datasets. It provides functionality for clustering and aggregating, detecting motifs,\nand quantifying similarity between time series datasets. The software provides a type system\nfor temporal data, and provides an implementation of the most commonly used clustering\nmethods and extreme value selection methods for temporal data. TimeSeriesClustering\nprovides simple integration of multi-dimensional time-series data (e.g., multiple attributes such\nas wind availability, solar availability, and electricity demand) in a single aggregation process.\nThe software is applicable to general time series datasets and lends itself well to a multitude\nof application areas within the field of time series data mining. TimeSeriesClustering\nwas originally developed to perform time series aggregation for energy systems optimization\nproblems. Because of the software’s origin, many of the examples in this work stem from the\nfield of energy systems optimization.\n\nGeneral package features\n\nThe unique design of TimeSeriesClustering allows for scientific comparison of the performance of different time-series aggregation methods, both in terms of the statistical error\nmeasure and in terms of its impact on the application outcome. The clustering methods that\nare implemented in TimeSeriesClustering follow the framework presented by Teichgraeber\n& Brandt (2019), and the extreme value selection methods follow the framework presented\nby Lindenmeyer et al. (2020). Using these frameworks allows TimeSeriesClustering to be\ngenerally extensible to new aggregation methods in the future.\nThe following are the key features that TimeSeriesClustering provides. Implementation\ndetails can be found in the software’s documentation.\n\n• The type system: The data type (called struct in Julia) ClustData stores all time-series\ndata in a common format. Besides the data itself, it automatically processes and stores\ninformation that is relevant for later use in the application for which the time-series data\nwill be used. The data type ClustResult additionally stores information relevant for\nevaluating clustering performance. These data types make TimeSeriesClustering\neasy to integrate with any analysis that relies on iterative evaluation of the clustering\nand aggregation methods.\n• The aggregation methods: The most commonly used clustering methods and extreme\nvalue selection methods are implemented with a common interface, allowing for simple\ncomparison of these methods on a given data set and optimization problem.\n• The generalized import of time series in csv format: Time series can be loaded through\ncsv files in a pre-defined format. From this, variable names, which we call attributes,\nand node names are automatically loaded and stored. The original time series can be\nsliced into periods of user-defined length. This information can later be used in the\ndefinition of the sets of the optimization problem.",
+   "margin_text": "DOI: 10.21105/joss.01573\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 10 July 2019\nPublished: 08 September 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3197,
+   "char_end": 6857,
+   "text": "• Multiple attributes and nodes: Multiple time series, one for each attribute (and node, if\nthe data has a spatial component), are automatically combined and aggregated simultaneously.\n\nPackage features useful for energy systems optimization\n\nTimeSeriesClustering was originally developed for time-series input data to energy systems\noptimization problems. In this section, we describe some of its features with respect to their\nuse in energy systems optimization.\nIn energy systems optimization, the choice of temporal modeling, especially of time-series\naggregation methods, can have significant impact on overall optimization outcome, which in\nthe end is used to make policy and business decisions. It is thus important to not view timeseries aggregation and optimization model formulation as two seperate, consecutive steps, but\nto integrate time-series aggregation into the overall process of building an optimization model\nin an iterative manner. Because the most commonly used clustering methods and extreme\nvalue selection methods are implemented with a common interface, TimeSeriesClustering\nallows for this iterative integration in a simple way.\nThe type system for temporal data provided by TimeSeriesClustering allows for easy\nintegration with the formulation of optimization problems. The information stored in the\ndatatype ClustData, such as the number of periods, the number of time steps per period,\nand the chronology of the periods, can be used to formulate the sets of an optimization\nproblem.\nTimeSeriesClustering provides two sample optimization problems to illustrate the integration of time-series aggregation and optimization problem formulation through our type system.\nHowever, it is generally thought to be independent of the application at hand, and others are\nencouraged to use the package as a base for their own optimization problem formulation. The\nJulia package CapacityExpansion provides a detailed generation and transmission capacity expansion model built upon TimeSeriesClustering, and illustrates its capabilities in\nconjunction with a complex optimization problem formulation.\n\nTimeSeriesClustering within the broader ecosystem\n\nTimeSeriesClustering is the first package to provide broadly applicable unsupervised learning methods specifically for time series in Julia (Bezanson, Edelman, Karpinski, & Shah, 2017).\nThere are several other related packages that provide useful tools for these tasks, both in Julia\nand in the general open-source community, and we describe them in order to provide guidance\non the broader tools available for these kinds of modeling problems.\nThe Clustering package in Julia provides a broad range of clustering methods and and\nallows computation of clustering validation measures. TimeSeriesClustering provides a\nsimplified workflow for clustering time series, and works on top of the Clustering package by\nmaking use of a subset of the clustering methods implemented in the Clustering package.\nTimeSeriesClustering has several features that add to the functionality, such as automatically clustering multiple attributes simultaneously and providing multiple initializations for\npartitional clustering algorithms.\nThe TSML package in Julia provides processing and machine learning methods for time-series\ndata. Its focus is on time-series data with date and time stamps, and it provides a broad range\nof processing tools. It integrates with other machine learning libraries within the broader Julia\necoysystem.\nThe TimeSeries package in Julia provides a way to store data with time stamps, and perform\ntable opertions and plotting based on time stamps. The TimeSeries package may be useful",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6859,
+   "char_end": 10846,
+   "text": "for pre-processing or post-processing data in conjunction with TimeSeriesClustering. The\nmain difference is in the way data is stored: In the TimeSeries package, data is stored based\non time stamps. In TimeSeriesClustering, we store data based on index and time step\nlength, which is relevant to clustering and its applications.\nIn python, clustering and time-series analysis tasks can be performed using packages such as\nscikit-learn (Pedregosa et al., 2011) and PyClustering (Novikov, 2019). The package ts\nlearn provides clustering methods specifically for time series, both the conventional k-means\nmethod and shape-based methods such as k-shape and dynamic time warping barycenter\naveraging. The STUMPY package (Law, 2019) calculates something called the matrix profile,\nwhich can be used for many data mining tasks.\nIn R, time series clustering can be performed using the tsclust package (Montero & Vilar,\n2014), and the dtw package (Giorgino, 2009) provides functionality for dynamic time warping,\ni.e. when the shape of the time series matters for clustering.\nWith specific focus on energy systems optimization, time-series aggregation has been included in two open-source packages to date, both in written in Python. TSAM (Kotzur &\nKaldemeyer, 2017) provides an implementation of several time-series aggregation methods in\nPython. Calliope (Pfenninger & Pickering, 2018) is a capacity expansion modeling software\nin Python that includes time-series aggregation for the use case of generation and transmission capacity expansion modeling. TimeSeriesClustering is the first package to provide\ntime-series aggregation in Julia (Bezanson et al., 2017). For energy systems optimization,\nthis is advantageous because it can be used in conjunction with the JuMP package (Dunning, Huchette, & Lubin, 2017) in Julia, which provides an excellent modeling language for\noptimization problems. Furthermore, TimeSeriesClustering includes both clustering and\nextreme value selection, and integrates them into the same output type. This is important in\norder to retain the characteristics of the time-series that are relevant to many optimization\nproblems.\n\nApplication areas\n\nTimeSeriesClustering is broadly applicable to many fields where time series analysis occurs. Time-series clustering and aggregation methods alone have applications in the fields\nof aviation, astronomy, biology, climate, energy, environment, finance, medicine, psychology, robotics, speech recognition, and user analysis (Warren Liao, 2005, Aghabozorgi, Seyed\nShirkhorshidi, & Ying Wah (2015)). These methods can be used for time-series representation and indexing, which helps reduce the dimension (i.e., the number of data points) of the\noriginal data (Fu, 2011).\nMany tasks in time series data mining also fall into the application area of our software\n(Fu, 2011, Hebert, Anderson, Olinsky, & Hardin (2014)). Here, our software can be used\nto measure similarity between time-series datasets (Serrà & Arcos, 2014). Closely related is\nthe task of finding time-series motifs (Lin, Keogh, Lonardi, & Patel, 2002, Yankov, Keogh,\nMedina, Chiu, & Zordan (2007), Mueen (2014)). Time-series motifs are pairs of individual\ntime series that are very similar to each other. This task occurs in many disciplines, for\nexample in finding repeated animal behavior (Mueen, Keogh, Zhu, Cash, & Westover, 2013),\nfinding regulatory elements in DNA (Das & Dai, 2007), and finding patterns in EEG signals\n(Castro & Azevedo, 2010). Another application area of our software is segmentation and\nclustering of audio datasets (Siegler, Jain, Raj, & Stern, 1997, Lefèvre & Vincent (2011),\nKamper, Livescu, & Goldwater (2017)).\nIn the remainder of this section, we provide an overview of how time-series aggregation applies\nto the input data of optimization problems.\nGenerally, optimization is concerned with the maximization or minimization of a certain objective subject to a number of constraints. The range of optimization problems TimeSer",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10848,
+   "char_end": 15019,
+   "text": "iesClustering is applicable to is broad. They generally fall into the class of design and\noperations problems, also called planning problems or two-stage optimization problems. In\nthese problems, decisions on two time horizons have to be made: long-term design decisions,\nas to what equipment to buy, and short-term operating decisions, as to when to operate that\nequipment. Because the two time horizons are intertwined, operating decisions impact the\nsystem design, and vice versa. Operating decisions are of a temporal nature, and the amount\nof temporal input data for these optimization problems often makes them computationally\nintractable. Usually, time series of length N (e.g., hourly electricity demand for one year,\nwhere N = 8760) are split into K^ periods of length T = K^ N (e.g., K^ = 365 daily periods,\nwith T = 24), and each of the K^ periods is treated independently in the operations stage\nof the optimization problem. Using time-series aggregation methods, we can represent the\ndata with K < K^ periods, which results in reduced computational complexity and improved\nmodeling performance.\nMany of the design and operations optimization problems to which time-series aggregation has\nbeen applied are in the general domain of energy systems optimization. These problems include\ngeneration and transmission capacity expansion problems (Nahmmacher, Schmid, Hirth, &\nKnopf, 2016; Pfenninger, 2017), local energy supply system design problems (Bahl, Kümpel,\nSeele, Lampe, & Bardow, 2017; Kotzur, Markewitz, Robinius, & Stolten, 2018), and individual\ntechnology design problems (Brodrick, Brandt, & Durlofsky, 2017; Teichgraeber, Brodrick, &\nBrandt, 2017). Time series of interest in these problems include energy demands (electricity,\nheating, cooling), electricity prices, wind and solar availability factors, and temperatures.\nMany other planning problems in operations research that involve time-varying operations have\nsimilar characteristics that make them suitable for time-series aggregation. Some examples\nare aggregate and detailed production scheduling, job shop design and scheduling, distribution\nsystem (warehouse) design and control (Dempster et al., 1981), and electric vehicle charging\nstation sizing (Jia, Hu, Song, & Luo, 2012). Time series of interest in these problems include\nproduct demands, electricity prices, and electricity demands. A related class of problems to\nwhich TimeSeriesClustering can be useful is scenario reduction for stochastic programming (Karuppiah, Martín, & Grossmann, 2010). Two-stage stochastic programs have similar\ncharacteristics to the previously described two-stage problems, and are often computationally\nintractable due to a large number of scenarios. TimeSeriesClustering can be used to\nreduce a large number of scenarios K^ into a computationally tractable number of scenarios\nK < K^. Furthermore, TimeSeriesClustering could be used in operational contexts such\nas developing operational strategies for typical days, or aggregating repetitive operating conditions for use in model predictive control. Because it keeps track of the chronology of the\nperiods, it can also be used to calculate transition probabilities between clustered periods for\nMarkov chain modeling.\nTimeSeriesClustering has been used in several research projects to date. It has been used\nto compare both conventionally-used clustering methods and shape-based clustering methods\nand their characteristics (Teichgraeber & Brandt, 2019), and also to compare extreme value\nselection methods (Lindenmeyer et al., 2020). It has also been used to analyze temporal\nmodeling detail in energy systems modeling with high renewable energy penetration (Kuepper,\n2019). TimeSeriesClustering also serves as input to CapacityExpansion, a scalable\ncapacity expansion model in Julia. Furthermore, TimeSeriesClustering has been used as\nan educational tool. It is frequently used for class projects in the Stanford University course\n“Optimization of Energy Systems”, and has also served as a basis for the capacity expansion\nstudies evaluated in homeworks for the Stanford University course “Advanced Methods in\nModeling for Climate and Energy Policy”.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 15021,
+   "char_end": 18350,
+   "text": "References\n\nAghabozorgi, S., Seyed Shirkhorshidi, A., & Ying Wah, T. (2015). Time-series clustering - A\ndecade review. Information Systems, 53, 16-38. doi:10.1016/j.is.2015.04.007\nBahl, B., Kümpel, A., Seele, H., Lampe, M., & Bardow, A. (2017). Time-series aggregation\nfor synthesis problems by bounding error in the objective function. Energy, 135, 900-912.\ndoi:10.1016/j.energy.2017.06.082\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A Fresh Approach to\nNumerical Computing. SIAM Review, 59(1), 65-98. doi:10.1137/141000671\nBrodrick, P. G., Brandt, A. R., & Durlofsky, L. J. (2017). Operational optimization of an\nintegrated solar combined cycle under practical time-dependent constraints. Energy, 141,\n1569-1584. doi:10.1016/j.energy.2017.11.059\nCastro, N., & Azevedo, P. (2010). Multiresolution motif discovery in time series. Proceedings\nof the 10th SIAM International Conference on Data Mining, SDM 2010, 665-676. doi:https:\n//doi.org/10.1137/1.9781611972801.73\nDas, M. K., & Dai, H. K. (2007). A survey of DNA motif finding algorithms. BMC Bioinformatics, 8, 1-13. doi:10.1186/1471-2105-8-S7-S21\nDempster, M. A. H., Fisher, M. L., L., J., B.J., L., J.K., L., & A.H.G., R. K. (1981). Analytical\nEvaluation of Hierarchical planning systems. Operations Research, 29(4), 707-716.\nDunning, I., Huchette, J., & Lubin, M. (2017). JuMP: A modeling language for mathematical\noptimization. SIAM Review, 59(2), 295-320. doi:10.1137/15M1020575\nFu, T. C. (2011). A review on time series data mining. Engineering Applications of Artificial\nIntelligence, 24(1), 164-181. doi:10.1016/j.engappai.2010.09.007\nGiorgino, T. (2009). Computing and visualizing dynamic time warping alignments in r: The\ndtw package. Journal of Statistical Software, 31(7), 1-24. doi:10.18637/jss.v031.i07\nHebert, D., Anderson, B., Olinsky, A., & Hardin, J. M. (2014). Time Series Data Mining.\nInternational Journal of Business Analytics, 1(4), 51-68. doi:10.4018/ijban.2014100104\nJia, L., Hu, Z., Song, Y., & Luo, Z. (2012). Optimal siting and sizing of electric vehicle\ncharging stations. 2012 IEEE International Electric Vehicle Conference, IEVC 2012, 1-6.\ndoi:10.1109/IEVC.2012.6183283\nKamper, H., Livescu, K., & Goldwater, S. (2017). An embedded segmental k-means model for\nunsupervised segmentation and clustering of speech. IEEE Workshop on Automatic Speech\nRecognition and Understanding, 719-726. doi:https://doi.org/10.1109/asru.2017.8269008\nKaruppiah, R., Martín, M., & Grossmann, I. E. (2010). A simple heuristic for reducing\nthe number of scenarios in two-stage stochastic programming. Computers and Chemical\nEngineering, 34(8), 1246-1255. doi:10.1016/j.compchemeng.2009.10.009\nKotzur, L., & Kaldemeyer, C. (2017). TSAM. doi:10.5281/zenodo.2547683\nKotzur, L., Markewitz, P., Robinius, M., & Stolten, D. (2018). Impact of different time series\naggregation methods on optimal energy system design. Renewable Energy, 117, 474-487.\ndoi:10.1016/j.renene.2017.10.017\nKuepper, L. E. (2019). Investigation of time-series aggregation methods for infrastructure\noptimization of low emissions energy systems (MS thesis). Stanford University, RWTH Aachen\nUniversity, Aachen.\nLaw, S. (2019). STUMPY: A Powerful and Scalable Python Library for Time Series Data\nMining. Journal of Open Source Software, 4(39), 1504. doi:10.21105/joss.01504",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 18352,
+   "char_end": 21577,
+   "text": "Lefèvre, S., & Vincent, N. (2011). A two level strategy for audio segmentation. Digital Signal\nProcessing: A Review Journal, 21(2), 270-277. doi:10.1016/j.dsp.2010.07.003\nLin, J., Keogh, E., Lonardi, S., & Patel, P. (2002). Finding motifs in time series. Proc. of\nthe 2nd Workshop on Temporal Data Mining, 53-68.\nLindenmeyer, C., Teichgraeber, H., Baumgaertner, N., Kotzur, L., Robinius, M., Bardow, A.,\n& Brandt, A. R. (2020). Extreme events as part of representative periods for the optimization\nof residential energy supply systems. Energy (Manuscript in preparation).\nMontero, P., & Vilar, J. A. (2014). TSclust: An R package for time series clustering. Journal\nof Statistical Software, 62(1), 1-43. doi:10.18637/jss.v062.i01\nMueen, A. (2014). Time series motif discovery: Dimensions and applications. Wiley Interdisciplinary Reviews: Data Mining and Knowledge Discovery, 4(2), 152-159. doi:10.1002/\nwidm.1119\nMueen, A., Keogh, E., Zhu, Q., Cash, S., & Westover, B. (2013). Exact Discovery of Time\nSeries Motifs, 473-484. doi:10.1137/1.9781611972795.41\nNahmmacher, P., Schmid, E., Hirth, L., & Knopf, B. (2016). Carpe diem: A novel approach\nto select representative days for long-term power system modeling. Energy, 112, 430-442.\ndoi:10.1016/j.energy.2016.06.081\nNovikov, A. (2019). PyClustering: Data Mining Library. Journal of Open Source Software,\n4(36), 1230. doi:10.21105/joss.01230\nPedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel,\nM., et al. (2011). Scikit-learn: Machine learning in Python. Journal of Machine Learning\nResearch, 12, 2825-2830.\nPfenninger, S. (2017). Dealing with multiple decades of hourly wind and PV time series\nin energy models: A comparison of methods to reduce time resolution and the planning\nimplications of inter-annual variability. Applied Energy, 197, 1-13. doi:10.1016/j.apenergy.\n2017.03.051\nPfenninger, S., & Pickering, B. (2018). Calliope: a multi-scale energy systems modelling\nframework. Journal of Open Source Software, 3(29), 825. doi:10.21105/joss.00825\nSerrà, J., & Arcos, J. L. (2014). An empirical evaluation of similarity measures for time series\nclassification. Knowledge-Based Systems, 67, 305-314. doi:10.1016/j.knosys.2014.04.035\nSiegler, M. A., Jain, U., Raj, B., & Stern, R. M. (1997). Automatic Segmentation, Classification and Clustering of Broadcast News Audio. Proc. DARPA Speech Recognition Workshop,\n97-99.\nTeichgraeber, H., & Brandt, A. R. (2019). Clustering methods to find representative periods\nfor the optimization of energy systems : an initial framework and comparison. Applied Energy,\n239, 1283-1293. doi:10.1016/j.apenergy.2019.02.012\nTeichgraeber, H., Brodrick, P. G., & Brandt, A. R. (2017). Optimal design and operations of\na flexible oxyfuel natural gas plant. Energy, 141, 506-518. doi:10.1016/j.energy.2017.09.087\nWarren Liao, T. (2005). Clustering of time series data-a survey. Pattern Recognition,\n38(11), 1857-1874. doi:10.1016/j.patcog.2005.01.025\nYankov, D., Keogh, E., Medina, J., Chiu, B., & Zordan, V. (2007). Detecting time series\nmotifs under uniform scaling. Proceedings of the 13th ACM SIGKDD international conference\non Knowledge discovery and data mining, 844-853. doi:10.1145/1281192.1281282",
+   "margin_text": ""
+  }
+ ]
+}

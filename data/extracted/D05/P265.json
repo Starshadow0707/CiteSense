@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P265",
+ "doi": "10.21105/joss.02405",
+ "title": "Talisman: a JavaScript archive of fuzzy matching, information retrieval and record linkage building blocks",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.02405.pdf",
+ "pdf_sha256": "9af6dceb05fba8a4b43d46953efebe80aef830ed7383eb2467631e9ba1bd69f5",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 156,
+   "doc_offset": 156,
+   "heading_end": 163,
+   "bbox": [
+    166.9,
+    248.7,
+    228.2,
+    263.0
+   ],
+   "section_end": 2733
+  },
+  {
+   "heading": "Related works",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2733,
+   "heading_end": 2746,
+   "bbox": [
+    166.9,
+    100.2,
+    258.6,
+    114.5
+   ],
+   "section_end": 3102
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 369,
+   "doc_offset": 3102,
+   "heading_end": 3112,
+   "bbox": [
+    166.9,
+    228.1,
+    237.6,
+    242.4
+   ],
+   "section_end": 4575
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 157.0,
+   "char_start": 0,
+   "char_end": 2731,
+   "text": "Talisman: a JavaScript archive of fuzzy matching,\ninformation retrieval and record linkage building blocks\nGuillaume Plique1\n\n1 médialab, SciencesPo Paris\n\nSummary\n\nInformation retrieval (Baeza-Yates et al., 1999; Manning et al., 2008) and record linkage\n(Christen, 2012; Fellegi & Sunter, 1969; Herzog et al., 2007) have always relied on crafty and\nheuristical routines aimed at implementing what is often called fuzzy matching. Indeed, even\nif fuzzy logic feels natural to humans, one needs to find various strategies to coerce computers\ninto acknowledging that strings, for instance, are not always strictly delimited. But if some\nof those techniques, such as the Soundex phonetic algorithm (Odell, 1956) invented at the\nbeginning of the 20th century, are still well known and used, a lot of them were unfortunately\nlost to time.\nAs such, the Talisman JavaScript library aims at being an archive of a wide variety of techniques that have been used throughout computer sciences’ history to perform fuzzy comparisons between words, names, sentences etc. Thus, even if Talisman obviously provides\nstate-of-the-art functions that are still being used in an industrial context, it also aims at\nbeing a safe harbor for less known or clunkier techniques, for historical and archival purposes.\nThe library therefore compiles a large array of implementations of the following techniques:\n\n• keyers: functions used to normalize strings in order to drop or simplify artifacts that\ncould impair comparisons.\n• similarity metrics: functions used to compute a similarity or distance between two\nstrings, such as the Levenshtein distance (Levenshtein, 1966) or the Jaccard similarity\n(Jaccard, 1912), etc.\n• phonetic algorithms: functions aiming at producing a fuzzy phonetical representation\nof the given strings to enable comparisons such as the Kölner phonetik (Postel, 1969)\nor the Metaphone (Philips, 1990), etc.\n• stemmers: functions reducing given strings to a stem to ease comparisons of a word’s\nvarious inflections such as the Porter stemmer (Van Rijsbergen et al., 1980), etc.\n• tokenizers: functions used to cut strings into relevant pieces such as words, sentences\netc.\n\nThose building blocks can then be used to perform and improve the following tasks:\n\n• Building more relevant search engines through fuzzy matching and indexing\n• Clustering string by similarity\n• Record linkage, entity resolution etc.\n• Natural language processing\n\nFinally, this library can also be used to perform some benchmarks of those building blocks,\nwrt. precision, recall etc. of the fuzzy matches, which is seldom done in the literature because\nof how hard it can be to find comprehensive archives aggregating many phonetic algorithms,\nstemmers etc.",
+   "margin_text": "DOI: 10.21105/joss.02405\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kakia Chatsiou\nReviewers:\n• @Fil\n• @atanikan\n\nSubmitted: 11 June 2020\nPublished: 10 November 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2733,
+   "char_end": 4575,
+   "text": "Related works\n\n• abydos: a python library implementing similar utilities.\n• java-string-similarity,\nstringdistance:\nJava libraries implementing string distance/similarity functions.\n• OpenRefine: a fully-fledged application designed to apply similar methods to typical\ndata cleaning tasks.\n• clj-fuzzy: a Clojure library which stands as an earlier version of Talisman\n\nReferences\n\nBaeza-Yates, R., Ribeiro-Neto, B., & others. (1999). Modern information retrieval (Vol.\n463). ACM press New York.\nChristen, P. (2012). Data Matching. Springer Berlin Heidelberg. https://doi.org/10.1007/\n978-3-642-31164-2\nFellegi, I. P., & Sunter, A. B. (1969). A theory for record linkage. Journal of the American\nStatistical Association, 64(328), 1183-1210. https://doi.org/10.1080/01621459.1969.\n10501049\nHerzog, T. N., Scheuren, F., & Winkler, W. E. (2007). Data quality and record linkage\ntechniques. Springer. https://doi.org/10.1007/0-387-69505-2\nJaccard, P. (1912). The distribution of the flora in the alpine zone. 1. New Phytologist,\n11(2), 37-50. https://doi.org/10.1111/j.1469-8137.1912.tb05611.x\nLevenshtein, V. I. (1966). Binary codes capable of correcting deletions, insertions, and reversals. Soviet Physics Doklady, 10, 707-710.\nManning, C. D., Schütze, H., & Raghavan, P. (2008). Introduction to information retrieval.\nCambridge university press.\nOdell, M. K. (1956). The profit in records management. Systems (New York), 20, 20.\nPhilips, L. (1990). Hanging on the metaphone. Computer Language, 7(12), 39-43.\nPostel, H. J. (1969). Die kölner phonetik. Ein verfahren zur identifizierung von personennamen\nauf der grundlage der gestaltanalyse. IBM-Nachrichten, 19, 925-931.\nVan Rijsbergen, C. J., Robertson, S. E., & Porter, M. F. (1980). New models in probabilistic\ninformation retrieval. British Library Research; Development Department London.",
+   "margin_text": ""
+  }
+ ]
+}

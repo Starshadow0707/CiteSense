@@ -1,0 +1,189 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P283",
+ "doi": "10.21105/joss.05499",
+ "title": "PreliZ: A tool-box for prior elicitation",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.05499.pdf",
+ "pdf_sha256": "21dd98f4f69deab6be319a331878499409440ab27682b87c99ce64ebe0ad3873",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 7,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 316,
+   "doc_offset": 316,
+   "heading_end": 323,
+   "bbox": [
+    166.9,
+    260.6,
+    223.2,
+    274.5
+   ],
+   "section_end": 759
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 759,
+   "doc_offset": 759,
+   "heading_end": 776,
+   "bbox": [
+    166.9,
+    364.6,
+    279.9,
+    378.5
+   ],
+   "section_end": 2005
+  },
+  {
+   "heading": "Software API and features",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2005,
+   "doc_offset": 2005,
+   "heading_end": 2030,
+   "bbox": [
+    166.9,
+    564.8,
+    328.1,
+    578.7
+   ],
+   "section_end": 5312
+  },
+  {
+   "heading": "Software citations",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 41,
+   "doc_offset": 5312,
+   "heading_end": 5330,
+   "bbox": [
+    166.9,
+    594.4,
+    274.8,
+    608.3
+   ],
+   "section_end": 5597
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 0,
+   "doc_offset": 5597,
+   "heading_end": 5613,
+   "bbox": [
+    166.9,
+    102.0,
+    281.3,
+    115.9
+   ],
+   "section_end": 6066
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 469,
+   "doc_offset": 6066,
+   "heading_end": 6076,
+   "bbox": [
+    166.9,
+    266.3,
+    231.8,
+    280.2
+   ],
+   "section_end": 8751
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3220,
+   "text": "PreliZ: A tool-box for prior elicitation\nAlejandro Icazatti 1, Oriol Abril-Pla 2,3, Arto Klami 3, and Osvaldo A\nMartin 1¶\n\n1 IMASL-CONICET. Universidad Nacional de San Luis. San Luis, Argentina 2 Independent Researcher,\nSpain 3 Department of Computer Science, University of Helsinki, Finland ¶ Corresponding author\n\nSummary\nIn a Bayesian modeling workflow, a prior distribution can be chosen in different ways as long as\nit captures the uncertainty about model parameters prior to observing any data. Particularly,\nprior elicitation refers to the process of transforming the knowledge of a particular domain into\nwell-defined probability distributions. Here we introduce PreliZ, a Python package aimed at\nhelping practitioners to choose prior distributions.\n\nStatement of need\n\nSpecifying useful priors is a central aspect of Bayesian statistics (Gelman et al., 2013; Martin\net al., 2021; Martin & Teste, 2022), yet prior elicitation techniques that would make this step\neasier and more systematic are not routinely used within practical Bayesian workflows (Mikkola\net al., 2023). Instead, practitioners typically rely on ad hoc procedures based on a mix of\ntheir own experience and recommendations available in the literature, which in general has not\nbeen systematized (Sarma & Kay, 2020). One reason is that current solutions are simply not\nsufficient for practical data analysis and do not integrate well with probabilistic programming\nlibraries (Mikkola et al., 2023). PreliZ is a library for prior elicitation that aims to facilitate\nthe task for practitioners by offering a set of tools for the various facets of prior elicitation. It\ncovers a range of methods, from unidimensional prior elicitation on the parameter space to\npredictive elicitation on the observed space. The goal is to be compatible with probabilistic\nprogramming languages in the Python ecosystem like PyMC and PyStan, which involves\nincluding the distributions and their parameterization that are supported by these languages.\n\nSoftware API and features\n\nPreliZ provides functionality for four core aspects: (1) Specification and manipulation of prior\ndistributions, (2) Visualization of priors and the induced predictive distributions, (3) User\ninteraction components, and (4) Algorithms learning priors from user-provided information.\nPreliZ distributions are built on top of SciPy distributions, providing easy access to all standard\nfunctionality, in particular random sampling and quantiles needed in the elicitation process.\nHowever, PreliZ extends many of the distributions for increased user-friendliness. For instance,\nPreliZ uses a canonical parametrization, instead of loc-scale style used by many of the SciPy\ndistributions, and adds common alternative parametrizations, e.g. Beta-distribution also in\nterms of mean and standard deviation. Finally, PreliZ also includes some distributions not\navailable in SciPy, like the HalfStudentT, or LogitNormal.\nPreliz provides a range of plotting commands, including probability densities and cumulative\ndensities (plot_pdf and plot_cdf) as well as extensive numerical summaries covering e.g. equal\ntailed intervals and highest density intervals. All plots support easy integration of input",
+   "margin_text": "DOI: 10.21105/joss.05499\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Olexandr Konovalov\nReviewers:\n• @jungtaekkim\n• @djmannion\n\nSubmitted: 01 March 2023\nPublished: 22 September 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3222,
+   "char_end": 4109,
+   "text": "functionality, with the method plot_interactive automatically creating ipywidgets sliders for\neffortless exploration of how the parameters affect the distribution (see Figure 1).\npz.Gamma(mu=2, sigma=1).plot_interactive()\n\nFigure 1: Example of plot_interactive() output for Gamma distribution with mu=2 and sigma=1.\n\nPreliZ includes a few algorithms for inferring the suitable prior from the user-provided information, and provides a general API that makes adding new algorithms easy. As a practical example,\npz.maxent(pz.Gamma(mu=4), 1, 10, 0.9) would find the maximum-entropy Gamma distribution that has 90% of its mass between 1 and 10, with the additional constraint of mean\nbeing 4. The library currently implements also the roulette method of Morris et al. (2014),\nallowing users to find a prior distribution by drawing a histogram (see Figure 2).\n\n%matplotlib widget\npz.roulette()",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4111,
+   "char_end": 4816,
+   "text": "Figure 2: Roulette method.\n\nOne of the main goals of PreliZ is to facilitate predictive elicitation, where information provided\nin the space of observable quantities is converted into a valid prior by a suitable learning\nalgorithm, avoiding the need to provide direct information on the model parameters. PreliZ\nalready implements functionality for this. For instance, pz.predictive_sliders (see Figure 3)\nmakes it easy to explore how the prior predictive distribution of an arbitrary probabilistic model\nchanges with the prior.\n\ndef a_preliz_model(a_mu, a_sigma):\na = pz.Normal(a_mu, a_sigma).rvs()\nb = pz.Normal(a, 1).rvs(100)\nreturn b\n\npz.predictive_sliders(a_preliz_model, samples=50, kind_plot='kde')",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4818,
+   "char_end": 5269,
+   "text": "Figure 3: Example of use of pz.predictive_sliders for a simple model.\n\nAnother function for predictive elicitation is pz.ppa (see Figure 4). This is an experimental prior\npredictive assistant that computes priors consistent with user-made choice of prior predictive\nsamples.\ndef another_preliz_model():\na = pz.Normal(0, 10).rvs()\nb = pz.HalfNormal(10).rvs()\n\ny = pz.Normal(a, b).rvs(100)\nreturn a, b, y\n\n%matplotlib widget\npz.ppa(another_preliz_model)",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5271,
+   "char_end": 5595,
+   "text": "Figure 4: Snapshot of a step of pz.ppa.\n\nSoftware citations\nPreliZ is written in Python 3.8+ and uses the following software packages:\n• ArviZ (Kumar et al., 2019)\n• ipympl (Ipympl, 2019)\n• ipywidgets (Jupyter widgets community, 2015)\n• Matplotlib (Hunter, 2007)\n• NumPy (Harris et al., 2020)\n• SciPy (Virtanen et al., 2020)",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5597,
+   "char_end": 8491,
+   "text": "Acknowledgements\n\nWe thank our fiscal sponsor NumFOCUS, a nonprofit 501(c)(3) public charity, for their\noperational and financial support.\nThis research was supported by:\n• the Research Council of Finland Flagship Programme “Finnish Center for Artificial\nIntelligence” (FCAI)\n• the National Agency of Scientific and Technological Promotion (ANPCyT), Grant\nPICT-02212 (O.A.M.)\n• the National Scientific and Technical Research Council (CONICET), Grant PIP-0087\n(O.A.M).\n\nReferences\n\nGelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., & Rubin, D. B. (2013).\nBayesian Data Analysis, Third Edition (3 edition). Chapman; Hall/CRC. https://doi.org/\n10.1201/b16018\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau, D.,\nWieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Fernández del Río, J., Wiebe, M., Peterson, P.,\n… Oliphant, T. E. (2020). Array programming with NumPy. Nature, 585, 357-362.\nhttps://doi.org/10.1038/s41586-020-2649-2\nHunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing in Science &\nEngineering, 9(3), 90-95. https://doi.org/10.1109/MCSE.2007.55\nIpympl. (2019). Matplotlib Developers. https://github.com/matplotlib/ipympl\nJupyter widgets community. (2015). Ipywidgets, a GitHub repository. https://github.com/\njupyter-widgets/ipywidgets\nKumar, R., Carroll, C., Hartikainen, A., & Martin, O. (2019). ArviZ a unified library for\nexploratory analysis of bayesian models in python. Journal of Open Source Software, 4(33),\n1143. https://doi.org/10.21105/joss.01143\nMartin, O. A., Kumar, R., & Lao, J. (2021). Bayesian Modeling and Computation in Python.\nhttps://doi.org/10.1201/9781003019169\nMartin, O. A., & Teste, F. P. (2022). A call for changing data analysis practices: From\nphilosophy and comprehensive reporting to modeling approaches and back. Plant and Soil.\nhttps://doi.org/10.1007/s11104-022-05329-0\nMikkola, P., Martin, O. A., Chandramouli, S., Hartmann, M., Pla, O. A., Thomas, O.,\nPesonen, H., Corander, J., Vehtari, A., Kaski, S., Bürkner, P.-C., & Klami, A. (2023).\nPrior Knowledge Elicitation: The Past, Present, and Future. Bayesian Analysis, 1-33.\nhttps://doi.org/10.1214/23-BA1381\nMorris, D. E., Oakley, J. E., & Crowe, J. A. (2014). A web-based tool for eliciting probability\ndistributions from experts. Environmental Modelling & Software, 52, 1-4. https://doi.org/\n10.1016/j.envsoft.2013.10.010\nSarma, A., & Kay, M. (2020). Prior Setting in Practice: Strategies and Rationales Used\nin Choosing Prior Distributions for Bayesian Analysis. Conference on Human Factors in\nComputing Systems, 1-12. https://doi.org/10.1145/3313831.3376377\nVirtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D.,\nBurovski, E., Peterson, P., Weckesser, W., Bright, J., van der Walt, S. J., Brett, M., Wilson,",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8493,
+   "char_end": 8751,
+   "text": "J., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E., … SciPy\n1.0 Contributors. (2020). SciPy 1.0: Fundamental Algorithms for Scientific Computing in\nPython. Nature Methods, 17, 261-272. https://doi.org/10.1038/s41592-019-0686-2",
+   "margin_text": ""
+  }
+ ]
+}

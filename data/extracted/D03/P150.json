@@ -1,0 +1,162 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P150",
+ "doi": "10.21105/joss.03172",
+ "title": "Semi-Automatic Classification Plugin: A Python tool for the download and processing of remote sensing images in QGIS",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.03172.pdf",
+ "pdf_sha256": "34ebfa91cb8f262a87b7d427e3a1dc664d9369bc11a020ee28cbc4bfb8404d1b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 159,
+   "doc_offset": 159,
+   "heading_end": 166,
+   "bbox": [
+    166.9,
+    280.7,
+    228.2,
+    295.1
+   ],
+   "section_end": 1392
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1392,
+   "doc_offset": 1392,
+   "heading_end": 1409,
+   "bbox": [
+    166.9,
+    504.4,
+    289.7,
+    518.8
+   ],
+   "section_end": 4402
+  },
+  {
+   "heading": "Overview of the Semi-Automatic Classification Plugin",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1348,
+   "doc_offset": 4402,
+   "heading_end": 4454,
+   "bbox": [
+    166.9,
+    345.8,
+    519.7,
+    360.1
+   ],
+   "section_end": 8419
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 255,
+   "doc_offset": 8419,
+   "heading_end": 8435,
+   "bbox": [
+    166.9,
+    462.2,
+    291.7,
+    476.5
+   ],
+   "section_end": 9321
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1157,
+   "doc_offset": 9321,
+   "heading_end": 9331,
+   "bbox": [
+    166.9,
+    644.1,
+    237.6,
+    658.4
+   ],
+   "section_end": 14913
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3052,
+   "text": "Semi-Automatic Classification Plugin: A Python tool for\nthe download and processing of remote sensing images in\nQGIS\n\nLuca Congedo1\n\n1 Independent Researcher\n\nSummary\n\nThe Semi-Automatic Classification Plugin is a Python plugin for the software QGIS\n(QGIS Development Team, 2021) developed with the overall objective to facilitate land cover\nmonitoring by people whose main field is not strictly remote sensing, but that could benefit\nfrom remote sensing analysis. The Semi-Automatic Classification Plugin provides a\nset of intertwined tools and a user interface for easing and automating the phases of land cover\nclassification, from the download of remote sensing images, to the preprocessing (i.e. tools\nfor preparing the data to the analysis or other calculations), the processing (i.e. tools for\nperforming the classification of land cover or perform analysis), and postprocessing (i.e. tools\nfor assessing the classification accuracy, refining the classification, or integrating additional\ndata). The processing of remote sensing data can be computationally intensive, therefore\nmost of the developed tools use Python multiprocessing to exploit the system CPU and RAM\nby splitting the work among multiple subprocesses. The aim of this paper is to describe the\nmain characteristics of the Semi-Automatic Classification Plugin for the land cover\nclassification of remote sensing images.\n\nStatement of need\n\nRemote sensing is the measurement, by a sensor installed on board of airplanes or satellites, of\nthe energy that is emanated from the Earth’s surface (Richards & Jia, 2006). Remote sensing\nimages are spatial data and require the use of a Geographic Information System (GIS) for\nvisualization and processing. The free availability of satellite data (such as Landsat (United\nStates Geological Survey, 2019), and Sentinel-2 (European Space Agency, 2018)) extended\nthe use of remote sensing in various fields such as urban planning, agriculture, environmental\nmonitoring, etc. (Nink et al., 2019; Pesaresi et al., 2016; Rogan & Chen, 2004; Weiss et al.,\n2020). Land cover is defined as the material at the Earth’s surface, such as soil, vegetation,\nwater, asphalt, etc. (Fisher & Unwin, 2005). A supervised classification (also known as semiautomatic classification) is an image processing technique that aims at classifying land cover\nby training an algorithm with samples of material spectral signatures.\nThe development of open source GIS and processing software can foster environmental monitoring, which can be performed with no cost for software and remote sensing images considering the free data availability. QGIS is an open source GIS software which provides several\ntools for data visualization and analysis; it is mainly written in C++ code, but it also allows to\nextend the functions thereof through API and plugins written in Python (QGIS Development\nTeam, 2021). QGIS has a large repository of plugins that improve data analysis and also\nprovide access to several image processing tools included in other open source programs such",
+   "margin_text": "DOI: 10.21105/joss.03172\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kristen Thyng\nReviewers:\n• @bstabler\n• @joferkington\n\nSubmitted: 08 March 2021\nPublished: 27 August 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3054,
+   "char_end": 5124,
+   "text": "as GRASS (GRASS Development Team, 2017), GDAL (GDAL/OGR contributors, 2021), and\nOrfeo Toolbox (OTB Development Team, 2020). These programs allow for the processing\nof satellite images, nevertheless their use can be difficult for people interested in land cover\nclassifications but specialized in fields other than remote sensing, because of the several steps\nrequired for image processing.\nThe Semi-Automatic Classification Plugin aims to provide a complete suite of tools for\nprocessing remote sensing data, easing the phases related to the download, the preprocessing of\nimages, and the postprocessing of classifications, with built-in algorithms developed in Python\nand third party algorithms for specific functions (e.g. Sentinel-1 preprocessing through ESA\nSNAP (European Space Agency, 2021)).\nSeveral tutorials about the Semi-Automatic Classification Plugin are freely available\non the official website, and the user manual is being translated into several languages by the\nuser community.\nThe Semi-Automatic Classification Plugin has been cited in several studies about\nland cover, urban growth, and image processing (Arekhi et al., 2019; Damtew et al., 2021;\nFurukawa et al., 2020; Garilli et al., 2021; Huq et al., 2019; Leroux et al., 2018; Palafox-Juárez\net al., 2021; Pelage et al., 2019; Teodoro & Amaral, 2019; Zhang et al., 2018).\n\nOverview of the Semi-Automatic Classification Plugin\n\nThe Semi-Automatic Classification Plugin interfaces is composed of several modules\n(as illustrated in Figure 1). A module allows for searching and downloading freely available\nimages (in particular ASTER, GOES, Landsat, MODIS, Sentinel-1, Sentinel-2, and Sentinel-\n3). It is possible to perform the preprocessing and raster calculations automatically after the\ndownload, by setting a few parameters in the user interface.\n\nFigure 1: User interface of the Semi-Automatic Classification Plugin for QGIS.\n\nThe interface allows to define an image input (named band set) which is the set of raster\nbands to be processed.\nThe following tools are available for preprocessing:",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5126,
+   "char_end": 8162,
+   "text": "• Conversion to reflectance for ASTER, GOES, Landsat, MODIS, Sentinel-1, Sentinel-2,\nand Sentinel-3 images;\n• Clip multiple rasters at once;\n• Cloud masking based on the values of a raster mask;\n• Mosaic band sets, merging the corresponding bands of two or more band sets;\n• Statistic calculation for neighbor pixels;\n• Reprojection of the coordinates of raster bands;\n• Splitting or stacking raster bands in a unique file;\n• Vector to raster conversion.\n\nThe following processing tools are available:\n\n• Band combination to get a raster where each value corresponds to a combination of\ninput values;\n• Clustering for unsupervised classification (i.e. without training input);\n• Principal Component Analysis of band set;\n• Calculation of the spectral distance between every corresponding pixel of two band sets;\n• Classification using one of the available algorithms, such as Minimum Distance (Richards\n& Jia, 2006), Maximum Likelihood (Richards & Jia, 2006), Spectral Angle Mapping\n(Kruse et al., 1993), and Random Forest (Breiman, 2001).\n\nConsidering that semi-automatic classification algorithms require training pixels (i.e. spectral\nsignatures), a specific dock interface for training input creation and spectral signature calculation is available, which allows to create polygons interactively (manually or through region\ngrowing) and import spectral libraries such as the USGS Spectral Library (Kokaly et al., 2017).\nThe interface allows to create classification previews on small portion of the image to assess\nthe results before launching the classification process for the whole image. In addition, the\nplot of spectral signatures can be visualized in order to assess the spectral separability of\nsignatures.\nA band calculator is available for performing mathematical and conditional calculation using\ninput rasters, for instance for the calculation of spectral indices.\nThe following postprocessing tools are available for refining the classification output and\nfurther analyses:\n\n• Accuracy assessment of the classification;\n• Classification dilation, erosion, and sieve for refining the patches of the classes;\n• Classification report for calculation of class statistics such as number of pixels, percentage and area;\n• Conversion of classification from raster to vector;\n• Manual editing of raster values;\n• Assessment of land cover change comparing two classifications;\n• Statistics related to an input raster for every unique value of a reference vector or raster;\n• Reclassification of raster values.\n\nFinally, the tool Batch allows for performing a series of functions consecutively and automatically through the definition of a script.\nThe Semi-Automatic Classification Plugin for QGIS is developed with Python 3 and\nrequires the installation of GDAL, NumPy, SciPy, and Matplotlib (as illustrated in Figure 2).\nThe user interface is developed using the Qt framework. The additional installation of SNAP\n(European Space Agency, 2021) is required for the Sentinel-1 preprocessing and random forest\nclassification tools.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8164,
+   "char_end": 9719,
+   "text": "Figure 2: Framework of the Semi-Automatic Classification Plugin main dependencies.\n\nA testing tool is available for verifying the correct installation of the required dependencies\nand check the main functions of the Semi-Automatic Classification Plugin.\n\nAcknowledgements\n\nThe first version of the Semi-Automatic Classification Plugin was developed by Luca Congedo\nin 2012 for the ACC Dar Project in order to create a tool for the classification of land cover\nin an affordable and automatic fashion; following versions 2, 3, 4, and 5 of Semi-Automatic\nClassification Plugin were developed by Luca Congedo as personal commitment to the remote\nsensing field and open source philosophy. Semi-Automatic Classification Plugin version 6 was\ndeveloped in the frame of Luca Congedo’s PhD in Landscape and Environment at Sapienza\nUniversity of Rome. Semi-Automatic Classification Plugin version 7 was developed by\nLuca Congedo as personal commitment to the remote sensing field and open source philosophy.\nSpecial thanks to all the users for contributing to the Semi-Automatic Classification Plugin\nand translating the interface and user manual to other languages.\n\nReferences\n\nArekhi, M., Goksel, C., Balik Sanli, F., & Senel, G. (2019). Comparative Evaluation of the\nSpectral and Spatial Consistency of Sentinel-2 and Landsat-8 OLI Data for Igneada Longos\nForest. ISPRS International Journal of Geo-Information, 8(2). https://doi.org/10.3390/\nijgi8020056\nBreiman, L. (2001). Random Forests. Machine Learning, 45(1), 5-32. https://doi.org/10.\n1023/A:1010933404324",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9721,
+   "char_end": 13166,
+   "text": "Damtew, Y. T., Verbeiren, B., Awoke, A., & Triest, L. (2021). Satellite Imageries and Field\nData of Macrophytes Reveal a Regime Shift of a Tropical Lake (Lake Ziway, Ethiopia).\nWater, 13. https://doi.org/10.3390/w13040396\nEuropean Space Agency. (2018). Sentinel-2 Products Specification Document. European\nSpace Agency. https://sentinels.copernicus.eu/web/sentinel/user-guides/sentinel-2-msi/\ndocument-library\nEuropean Space Agency. (2021). SNAP - ESA sentinel application platform (Version 8.0.0)\n[Computer software]. http://step.esa.int\nFisher, P. F., & Unwin, D. J. (2005). Re-Presenting GIS (J. W. &. Sons, Ed.). John Wiley\n& Sons. ISBN: 978-0-470-84847-0\nFurukawa, F., Morimoto, J., Yoshimura, N., & Kaneko, M. (2020). Comparison of Conventional Change Detection Methodologies Using High-Resolution Imagery to Find Forest Damage Caused by Typhoons. Remote Sensing, 12(19). https://doi.org/10.3390/\nrs12193242\nGarilli, E., Bruno, N., Autelitano, F., Roncella, R., & Giuliani, F. (2021). Automatic detection\nof stone pavement’s pattern based on UAV photogrammetry. Automation in Construction,\n122, 14. https://doi.org/10.1016/j.autcon.2020.103477\nGDAL/OGR contributors. (2021). GDAL/OGR geospatial data abstraction software library.\nOpen Source Geospatial Foundation. https://gdal.org\nGRASS Development Team. (2017). Geographic resources analysis support system (GRASS\nGIS) software, version 7.2. Open Source Geospatial Foundation. http://grass.osgeo.org\nHuq, N., Bruns, A., & Ribbe, L. (2019). Interactions between freshwater ecosystem services\nand land cover changes in southern Bangladesh: A perspective from short-term (seasonal)\nand long-term (1973-2014) scale. Science of The Total Environment, 650, 132-143.\nhttps://doi.org/10.1016/j.scitotenv.2018.08.430\nKokaly, R. F., Clark, R. N., Swayze, G. A., Livo, K. E., Hoefen, T. M., Pearson, N. C., Wise,\nR. A., Benzel, W. M., Lowers, H. A., Driscoll, R. L., & Klein, A. J. (2017). USGS spectral\nlibrary version 7. In U. S. G. Survey (Ed.), Data Series (p. 68). http://pubs.er.usgs.gov/\npublication/ds1035\nKruse, F. A., Lefkoff, A. B., Boardman, J. B., Heidebrecht, K. B., Shapiro, A. T., Barloon, P.\nJ., & Goetz, A. F. H. (1993). The Spectral Image Processing System (SIPS) - Interactive\nVisualization and Analysis of Imaging spectrometer Data. Remote Sensing of Environment,\n44(/), 145-163. https://doi.org/10.1016/0034-4257(93)90013-N\nLeroux, L., Congedo, L., Bellón, B., Gaetano, R., & Bégué, A. (2018). Land Cover Mapping\nUsing Sentinel-2 Images and the Semi-Automatic Classification Plugin: A Northern Burkina Faso Case Study. In QGIS and Applications in Agriculture and Forest (pp. 119-151).\nJohn Wiley & Sons, Ltd. https://doi.org/10.1002/9781119457107.ch4\nNink, S., Hill, J., Stoffels, J., Buddenbaum, H., Frantz, D., & Langshausen, J. (2019). Using\nLandsat and Sentinel-2 Data for the Generation of Continuously Updated Forest Type\nInformation Layers in a Cross-Border Region. Remote Sensing, 11(20). https://doi.org/\n10.3390/rs11202337\nOTB Development Team. (2020). Orfeo ToolBox 7.2 (Version 7.2.0) [Computer software].\nZenodo. https://doi.org/10.5281/zenodo.4066373\nPalafox-Juárez, E. B., López-Martínez, J. O., Hernández-Stefanoni, J. L., & Hernández-\nNuñez, H. (2021). Impact of Urban Land-Cover Changes on the Spatial-Temporal Land\nSurface Temperature in a Tropical City of Mexico. ISPRS International Journal of Geo-\nInformation, 10(2). https://doi.org/10.3390/ijgi10020076",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13168,
+   "char_end": 14913,
+   "text": "Pelage, L., Domalain, G., Lira, A. S., Travassos, P., & Frédou, T. (2019). Coastal Land\nUse in Northeast Brazil: Mangrove Coverage Evolution Over Three Decades. Tropical\nConservation Science, 12, 15. https://doi.org/10.1177/1940082918822411\nPesaresi, M., Corbane, C., Julea, A., Florczyk, A. J., Syrris, V., & Soille, P. (2016). Assessment of the Added-Value of Sentinel-2 for Detecting Built-up Areas. Remote Sensing,\n8(4), 299. https://doi.org/10.3390/rs8040299\nQGIS Development Team. (2021). QGIS geographic information system. QGIS Association.\nhttps://www.qgis.org\nRichards, J. A., & Jia, X. (2006). Remote Sensing Digital Image Analysis: An Introduction\n(Springer, Ed.). Springer.\nRogan, J., & Chen, D. (2004). Remote sensing technology for mapping and monitoring landcover and land-use change. Progress in Planning, 61(4), 301-325. https://doi.org/10.\n1016/S0305-9006(03)00066-7\nTeodoro, A., & Amaral, A. (2019). A Statistical and Spatial Analysis of Portuguese Forest\nFires in Summer 2016 Considering Landsat 8 and Sentinel 2A Data. Environments, 6(3).\nhttps://doi.org/10.3390/environments6030036\nUnited States Geological Survey.\n(2019).\nLandsat 8 (L8) Data Users Handbook.\nVersion 5.0.\nDepartment of the Interior U.S. Geological Survey.\nhttps://prdwret.s3.us-west-2.amazonaws.com/assets/palladium/production/atoms/files/LSDS-\n1574_L8_Data_Users_Handbook-v5.0.pdf\nWeiss, M., Jacob, F., & Duveiller, G. (2020). Remote sensing for agricultural applications: A\nmeta-review. 236, 111402. https://doi.org/10.1016/j.rse.2019.111402\nZhang, Y., Zhang, H., & Sun, Z. (2018). Effects of Urban Growth on Architectural Heritage:\nThe Case of Buddhist Monasteries in the Qinghai-Tibet Plateau. Sustainability, 10(5).\nhttps://doi.org/10.3390/su10051593",
+   "margin_text": ""
+  }
+ ]
+}

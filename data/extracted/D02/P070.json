@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P070",
+ "doi": "10.21105/joss.00368",
+ "title": "ComPlot: Comparison Plotter to visually evaluate ocean model simulations",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.00368.pdf",
+ "pdf_sha256": "338504d8e15b98b520e6b349ef1a18f1930408b93a2130c001dd0673562445e1",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 280,
+   "doc_offset": 280,
+   "heading_end": 287,
+   "bbox": [
+    166.9,
+    259.1,
+    228.2,
+    273.4
+   ],
+   "section_end": 887
+  },
+  {
+   "heading": "Background",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 887,
+   "doc_offset": 887,
+   "heading_end": 897,
+   "bbox": [
+    166.9,
+    401.9,
+    244.8,
+    416.2
+   ],
+   "section_end": 5236
+  },
+  {
+   "heading": "Acknowledgement",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 427,
+   "doc_offset": 5236,
+   "heading_end": 5251,
+   "bbox": [
+    166.9,
+    212.2,
+    285.6,
+    226.6
+   ],
+   "section_end": 6161
+  },
+  {
+   "heading": "Copying",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1352,
+   "doc_offset": 6161,
+   "heading_end": 6168,
+   "bbox": [
+    166.9,
+    414.8,
+    219.2,
+    429.1
+   ],
+   "section_end": 6473
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1664,
+   "doc_offset": 6473,
+   "heading_end": 6483,
+   "bbox": [
+    166.9,
+    539.2,
+    237.5,
+    553.5
+   ],
+   "section_end": 7587
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2273,
+   "text": "ComPlot: Comparison Plotter to visually evaluate ocean\nmodel simulations\nMarco van Hulten1, 2\n\n1 Geophysical Institute, University of Bergen, and Bjerknes Centre for Climate Research, Bergen,\nNorway 2 Laboratoire des Sciences du Climat et l’Environnement, Gif-sur-Yvette, France\n\nSummary\n\nComPlot is a library of Ferret scripts that aims to create intuitive plots comparing one\nor more model outputs with one or more observational datasets. The main purpose of\nComPlot is to compare model results with data by plotting the data onto the model output\nas dots. It is meant for oceanographers who want to compare ocean model output with\nobservations, and do so in freedom. ComPlot is free software. This means you are free to\nrun it, to study and change it, and to redistribute copies with or without changes.\nComPlot has been used in several papers, among which (van Hulten et al. 2017).\n\nBackground\n\nThere is a lot of visualisation software available, ranging from general plotting languages\nand programs with low-level visualisation libraries, to more specific programs and libraries\nspecialised for specific purposes. Popular visualisation libraries include matplotlib (Hunter\n2007) (Python) and ggplot2 (R) (W. 2016). There are also many web solutions available,\ntypically written in JavaScript. One example of such a solution is D3.js, and a more\nspecialised example is a clickable, sortable, stacked bar chart based on the Stacked Bar\nChart.\nOcean and atmosphere model output is typically saved on irregular grids in NetCDF files.\nMany languages and packages can load NetCDF files, and often it is also possible, albeit\nwith some effort, to convert this to a regular lon-lat grid and plot it on the screen. One\napproach is using Python with one of the NetCDF packages and matplotlib. If the grid\ndata is stored in the NetCDF file, it should be possible to plot the model data from an\nirregular grid onto a regular grid. With some effort observational data could be plotted\nonto that for comparison, but the author does not know of user-ready libraries that have\nthat capability.\nPlotting of ocean and atmosphere model data should be easy. For quick viewing there is\nncview(1), but that does not regrid the data, and it is very limited otherwise as well (it is\n\nFigure 1",
+   "margin_text": "DOI: 10.21105/joss.00368\nSoftware\n• Review\n• Repository\n• Archive\n\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2275,
+   "char_end": 4807,
+   "text": "meant for quickly viewing the data on the screen). Here comes in Ferret, a visualisation\nand analysis tool for oceanography and meteorology (Hankin et al. 1996). Ferret can easily\nconvert an irregular grid to a regular lon-lat (or polar) grid by including the argument\n,nav_lon,nav_lat if the map is stored in the variables nav_lon and nav_lat. The\ndefault plotting settings are quite sane but usually not beautiful enough for a paper or\na slide. With some effort one can make plot beautiful, and through the PPLUS (PLOT\nPLUS) library, included in the standard Ferret distribution, one can change many of the\nvisualisation properties of the plot. However, a quick search through the Ferret mailinglist\nshows that the interaction between PPLUS and Ferret is unpredictable, at least for those\nwho are no experts in PPLUS.\nPyFerret is a wrapper, written in Python, around Ferret. This brings Python functionality\nto Ferret, and the graphics backend is modernised. Both Ferret and Python users may\nwant to have a look at this software.\nArguably, another shortcoming of visualisation software, when used by ocean and atmosphere modellers, is that there is no generic way to load model output files and obervational datasets (if one wants to compare model with data). One may of course define the\nright data structures themselves, be it within the classical Ferret language or PyFerret,\nbut that does not provide the user with a ready, standard way to (meta)structure the\ndata.\nThat is where ComPlot comes in. ComPlot is a collection of Ferret scripts to easily plot\nmodel output and data as coloured dots on top of it. The following figure from (van\nHulten et al. 2017) is an example of a ComPlot plot. This is a rather specific capability,\nbut one that is very useful for visual inspection of the goodness-of-fit of the model. Plots\nmade with ComPlot should always be amended with statistical goodness-of-fits, like a\ncorrelation coefficient or a reliability index (Stow et al. 2009). One should realise that\nsuch statistical numbers try to reduce the full complexity of a model-data comparison\nto a single number; ComPlot presents much more, albeit at a single section of the ocean\nand with an uncertainty of the discretisation used of the key (or the human eye if the\nkey is finer than that) and the resolution defined by ComPlot (zonal, latitudinal or depth\nrange).\n\n.\nOther features/advantages of ComPlot include:\n• model files and observational data are loaded in a structured manner;\n• plotting of profile with render_profile.jnl;",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4809,
+   "char_end": 7366,
+   "text": "• plotting of horizontal section with render_layer.jnl;\n• plotting of arbitrary vertical transects with render_transect.jnl;\n• adjustable delta to include more or less observations near the section or profile\n(model data averages over same region);\n• higher-level user scripts c2d_*.jnl (compare to data);\n• adjustable visual properties through init_visuals.jnl.\nSee README.md from the ComPlot repository for further details.\n\nAcknowledgement\n\nMany people in the Ferret community have helped a lot mostly by giving advice on how to\ndo things in Ferret. Discussion with and advice from Ansley Manke (NOAA) and Patrick\nBrockmann (LSCE) were especially useful, but do search the mailing list archives to find\nout how helpful the whole community is.\nThis development of this code was supported by a Swedish Research Council grant (349-\n2012-6287) in the framework of the French-Swedish cooperation in the common research\ntraining programme in the climate, environment and energy agreement between VR and\nLSCE, for the project Particle transport derived from isotope tracers and its impact on\nocean biogeochemistry: a GEOTRACES project in the Arctic Ocean. Final development\nwas supported by the project Overturning circulation and its implications for the global\ncarbon cycle in coupled models (ORGANIC, The Research Council of Norway, grant no.\n239965).\n\nCopying\n\nConcerning this paper, including the logo (logo.*):\nCopyright (C) 2017 Marco van Hulten.\nYou may reuse this document according to the conditions given by the Creative Commons\nAttribution 4.0 (CC-BY-4.0.txt), or, at your option, the Creative Commons Attribution-\nShareAlike 3.0 (data/CC-BY-SA-3.0.txt).\n\nReferences\n\nHankin, S., D.E. Harrison, J. Osborne, J. Davidson, and K. Obrien. 1996. “A Strategy\nand a Tool, Ferret, for Closely Integrated Visualization and Analysis.” Journal of Visualization and Computer Animation 7 (3): 149-57. http://ferret.pmel.noaa.gov/static/\nDocumentation/rostock_paper/paper.html.\nHunter, J. D. 2007. “Matplotlib: A 2d Graphics Environment.” Computing in Science &\nEngineering 9 (3). IEEE COMPUTER SOC: 90-95. doi:10.1109/MCSE.2007.55.\nStow, C.A., J. Jolliff, D.J. McGillicuddy Jr., S.C. Doney, J.I. Allen, M.A.M.\nFriedrichs, K.A. Rose, and P. Wallhead.\n2009.\n“Skill Assessment for Coupled\nBiological/Physical Models of Marine Systems.”\nJ. Mar. Syst.\n76 (1-2): 4-15.\ndoi:10.1016/j.jmarsys.2008.03.011.\nvan Hulten, M.M.P., R. Middag, J.-C. Dutay, H.J.W. de Baar, M. Roy-Barman, M.\nGehlen, A. Tagliabue, and A. Sterl. 2017. “Manganese in the West Atlantic Ocean in the",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7368,
+   "char_end": 7587,
+   "text": "Context of the First Global Ocean Circulation Model of Manganese.” Biogeosci., no. 14:\n1123-52. doi:10.5194/bg-14-1123-2017.\nW., Hadley. 2016. ggplot2: Elegant Graphics for Data Analysis. Springer. http://ggplot2.\norg/.",
+   "margin_text": ""
+  }
+ ]
+}

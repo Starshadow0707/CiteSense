@@ -1,0 +1,188 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P198",
+ "doi": "10.21105/joss.02154",
+ "title": "Spleeter: a fast and efficient music source separation tool with pre-trained models",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.02154.pdf",
+ "pdf_sha256": "fcb33a38a284189d428c99f5e63d2654c840d31dbc921b55077d320bbb7b2731",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 184,
+   "doc_offset": 184,
+   "heading_end": 191,
+   "bbox": [
+    166.9,
+    269.6,
+    217.9,
+    281.6
+   ],
+   "section_end": 1387
+  },
+  {
+   "heading": "Purpose",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1387,
+   "doc_offset": 1387,
+   "heading_end": 1394,
+   "bbox": [
+    166.9,
+    527.1,
+    211.2,
+    539.1
+   ],
+   "section_end": 2902
+  },
+  {
+   "heading": "Implementation details",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2902,
+   "heading_end": 2924,
+   "bbox": [
+    166.9,
+    99.5,
+    292.0,
+    111.5
+   ],
+   "section_end": 4236
+  },
+  {
+   "heading": "Speed",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1334,
+   "doc_offset": 4236,
+   "heading_end": 4241,
+   "bbox": [
+    166.9,
+    398.9,
+    200.2,
+    410.8
+   ],
+   "section_end": 4947
+  },
+  {
+   "heading": "Separation performances",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2045,
+   "doc_offset": 4947,
+   "heading_end": 4970,
+   "bbox": [
+    166.9,
+    540.8,
+    301.8,
+    552.8
+   ],
+   "section_end": 6948
+  },
+  {
+   "heading": "Distribution",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 789,
+   "doc_offset": 6948,
+   "heading_end": 6960,
+   "bbox": [
+    166.9,
+    375.3,
+    231.4,
+    387.2
+   ],
+   "section_end": 7130
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 971,
+   "doc_offset": 7130,
+   "heading_end": 7146,
+   "bbox": [
+    166.9,
+    443.7,
+    270.9,
+    455.6
+   ],
+   "section_end": 7278
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1119,
+   "doc_offset": 7278,
+   "heading_end": 7288,
+   "bbox": [
+    166.9,
+    512.1,
+    225.8,
+    524.0
+   ],
+   "section_end": 9281
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2900,
+   "text": "Spleeter: a fast and efficient music source separation\ntool with pre-trained models\n\nRomain Hennequin1, Anis Khlif1, Felix Voituret1, and Manuel\nMoussallam1\n\n1 Deezer Research, Paris\n\nSummary\n\nWe present and release a new tool for music source separation with pre-trained models called\nSpleeter. Spleeter was designed with ease of use, separation performance, and speed in mind.\nSpleeter is based on Tensorflow (Abadi, 2015) and makes it possible to:\n\n• split music audio files into several stems with a single command line using pre-trained\nmodels. A music audio file can be separated into 2 stems (vocals and accompaniments),\n4 stems (vocals, drums, bass, and other) or 5 stems (vocals, drums, bass, piano and\nother).\n• train source separation models or fine-tune pre-trained ones with Tensorflow (provided\nyou have a dataset of isolated sources).\n\nThe performance of the pre-trained models are very close to the published state-of-the-art and\nis one of the best performing 4 stems separation model on the common musdb18 benchmark\n(Rafii, Liutkus, Stöter, Mimilakis, & Bittner, 2017) to be publicly released. Spleeter is also\nvery fast as it can separate a mix audio file into 4 stems 100 times faster than real-time (we\nnote, though, that the model cannot be applied in real-time as it needs buffering) on a single\nGraphics Processing Unit (GPU) using the pre-trained 4-stems model.\n\nPurpose\n\nWe release Spleeter with pre-trained state-of-the-art models in order to help the Music Information Retrieval (MIR) research community leverage the power of source separation in\nvarious MIR tasks, such as vocal lyrics analysis from audio (audio/lyrics alignment, lyrics\ntranscription…), music transcription (chord transcription, drums transcription, bass transcription, chord estimation, beat tracking), singer identification, any type of multilabel classification\n(mood/genre…), vocal melody extraction or cover detection. We believe that source separation\nhas reached a level of maturity that makes it worth considering for these tasks and that specific features computed from isolated vocals, drums or bass may help increase performances,\nespecially in low data availability scenarios (small datasets, limited annotation availability) for\nwhich supervised learning might be difficult. Spleeter also makes it possible to fine-tune the\nprovided state-of-the-art models in order to adapt the system to a specific use-case. Finally,\nhaving an available source separation tool such as Spleeter will allow researchers to compare\nperformances of their new models to a state-of-the-art one on their private datasets instead\nof musdb18, which is usually the only used dataset for reporting separation performances for\nunreleased models. Note that we cannot release the training data for copyright reasons, and\nthus, sharing pre-trained models were the only way to make these results available to the\ncommunity.",
+   "margin_text": "DOI: 10.21105/joss.02154\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Yuan Tang\nReviewers:\n• @bmcfee\n• @faroit\n\nSubmitted: 06 March 2020\nPublished: 24 June 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2902,
+   "char_end": 6157,
+   "text": "Implementation details\n\nSpleeter contains pre-trained models for:\n\n• vocals/accompaniment separation.\n• 4 stems separation as in SiSec (Stöter, Liutkus, & Ito, 2018) (vocals, bass, drums and\nother).\n• 5 stems separation with an extra piano stem (vocals, bass, drums, piano, and other). It\nis, to the authors’ knowledge, the first released model to perform such a separation.\n\nThe pre-trained models are U-nets (Jansson et al., 2017) and follow similar specifications as\nin (Prétet, Hennequin, Royo-Letelier, & Vaglio, 2019). The U-net is an encoder/decoder\nConvolutional Neural Network (CNN) architecture with skip connections. We used 12-layer\nU-nets (6 layers for the encoder and 6 for the decoder). A U-net is used for estimating a\nsoft mask for each source (stem). Training loss is a L 1 -norm between masked input mix\nspectrograms and source-target spectrograms. The models were trained on Deezer’s internal\ndatasets (noteworthily the Bean dataset that was used in (Prétet et al., 2019)) using Adam\n(Kingma & Ba, 2014). Training time took approximately a full week on a single GPU.\nSeparation is then done from estimated source spectrograms using soft masking or multichannel Wiener filtering.\nTraining and inference are implemented in Tensorflow which makes it possible to run the code\non Central Processing Unit (CPU) or GPU.\n\nSpeed\n\nAs the whole separation pipeline can be run on a GPU and the model is based on a CNN,\ncomputations are efficiently parallelized and model inference is very fast. For instance, Spleeter\nis able to separate the whole musdb18 test dataset (about 3 hours and 27 minutes of audio)\ninto 4 stems in less than 2 minutes, including model loading time (about 15 seconds), and\naudio wav files export, using a single GeForce RTX 2080 GPU, and a double Intel Xeon Gold\n6134 CPU @ 3.20GHz (CPU is used for mix files loading and stem files export only). In this\nsetup, Spleeter is able to process 100 seconds of stereo audio in less than 1 second, which\nmakes it very useful for efficiently processing large datasets.\n\nSeparation performances\n\nThe models compete with the state-of-the-art on the standard musdb18 dataset (Rafii et al.,\n2017) while it was not trained, validated or optimized in any way with musdb18 data. We\nreport results in terms of standard source separation metrics (Vincent, Gribonval, & Fevotte,\n2006), namely Signal to Distortion Ratio (SDR), Signal to Artifacts Ratio (SAR), Signal to\nInterference Ratio (SIR) and source Image to Spatial distortion Ratio (ISR), are presented\nin the following table compared to Open-Unmix (Stöter, Uhlich, Liutkus, & Mitsufuji, 2019)\nand Demucs (Défossez, Usunier, Bottou, & Bach, 2019) (only SDR are reported for Demucs\nsince other metrics are not available in the paper) which are, to the authors’ knowledge, the\nonly released system that performs near state-of-the-art performances. We present results\nfor soft masking and for multi-channel Wiener filtering (applied using Norbert (Liutkus &\nStöter, 2019)). As can be seen, for most metrics Spleeter is competitive with Open-Unmix\nand especially on SDR for all instruments, and is almost on par with Demucs.\n\nSpleeter Mask\nSpleeter MWF\nOpen-Unmix\nDemucs\nVocals SDR\n6.55\n6.86\n6.32\n7.05\nVocals SIR\n15.19\n15.86\n13.33\n13.94",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6159,
+   "char_end": 8513,
+   "text": "Spleeter Mask\nSpleeter MWF\nOpen-Unmix\nDemucs\nVocals SAR\n6.44\n6.99\n6.52\n7.00\nVocals ISR\n12.01\n11.95\n11.93\n12.04\nBass SDR\n5.10\n5.51\n5.23\n6.70\nBass SIR\n10.01\n10.30\n10.93\n13.03\nBass SAR\n5.15\n5.96\n6.34\n6.68\nBass ISR\n9.18\n9.61\n9.23\n9.99\nDrums SDR\n5.93\n6.71\n5.73\n7.08\nDrums SIR\n12.24\n13.67\n11.12\n13.74\nDrums SAR\n5.78\n6.54\n6.02\n7.04\nDrums ISR\n10.50\n10.69\n10.51\n11.96\nOther SDR\n4.24\n4.55\n4.02\n4.47\nOther SIR\n7.86\n8.16\n6.59\n7.11\nOther SAR\n4.63\n4.88\n4.74\n5.26\nOther ISR\n9.83\n9.87\n9.31\n10.86\n\nSpleeter (Hennequin, Khlif, Voituret, & Moussallam, 2019) source code and pre-trained models\nare available on github and distributed under a MIT license. This repository will eventually be\nused for releasing other models with improved performances or models separating into more\nthan 5 stems in the future.\n\nDistribution\n\nSpleeter is available as a standalone Python package, and also provided as a conda recipe and\nself-contained Dockers which makes it usable as-is on various platforms.\n\nAcknowledgements\n\nWe acknowledge contributions from Laure Pretet who trained first models and wrote the first\npiece of code that lead to Spleeter.\n\nReferences\n\nAbadi, M. et a. (2015). TensorFlow: Large-scale machine learning on heterogeneous systems.\nRetrieved from https://www.tensorflow.org/\nDéfossez, A., Usunier, N., Bottou, L., & Bach, F. (2019). Music source separation in the\nwaveform domain. Retrieved from http://arxiv.org/abs/1911.13254\nHennequin, R., Khlif, A., Voituret, F., & Moussallam, M. (2019). Spleeter. Retrieved from\nhttps://www.github.com/deezer/spleeter\nJansson, A., Humphrey, E. J., Montecchio, N., Bittner, R., Kumar, A., & Weyde, T. (2017).\nSinging voice separation with deep u-net convolutional networks. In Proceedings of the\ninternational society for music information retrieval conference (ismir) (pp. 323-332).\nKingma, D. P., & Ba, J. (2014). Adam: A Method for Stochastic Optimization. arXiv\ne-prints, arXiv:1412.6980. Retrieved from http://arxiv.org/abs/1412.6980\nLiutkus, A., & Stöter, F.-R. (2019, July). Sigsep/norbert: First official norbert release.\ndoi:10.5281/zenodo.3269749\nPrétet, L., Hennequin, R., Royo-Letelier, J., & Vaglio, A. (2019). Singing voice separation: A\nstudy on training data. In ICASSP 2019 - 2019 ieee international conference on acoustics,\nspeech and signal processing (icassp) (pp. 506-510). doi:10.1109/ICASSP.2019.8683555",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8515,
+   "char_end": 9281,
+   "text": "Rafii, Z., Liutkus, A., Stöter, F.-R., Mimilakis, S. I., & Bittner, R. (2017, December). The\nMUSDB18 corpus for music separation. doi:10.5281/zenodo.1117372\nStöter, F.-R., Liutkus, A., & Ito, N. (2018). The 2018 signal separation evaluation campaign.\nIn Latent variable analysis and signal separation. LVA/ICA. Springer, Cham. doi:10.1007/\n978-3-319-93764-9_28\nStöter, F.-R., Uhlich, S., Liutkus, A., & Mitsufuji, Y. (2019). Open-unmix - a reference\nimplementation for music source separation. Journal of Open Source Software. doi:10.\n21105/joss.01667\nVincent, E., Gribonval, R., & Fevotte, C. (2006). Performance measurement in blind audio\nsource separation. IEEE Transactions on Audio, Speech, and Language Processing, 14(4),\n1462-1469. doi:10.1109/TSA.2005.858005",
+   "margin_text": ""
+  }
+ ]
+}

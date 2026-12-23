@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P390",
+ "doi": "10.21105/joss.02668",
+ "title": "BrainGlobe Atlas API: a common interface for neuroanatomical atlases",
+ "pdf_file": "data/pdfs/D07/10.21105.joss.02668.pdf",
+ "pdf_sha256": "5163e426d9cb5fdd13086fdba1df2209dc90b235b921925415a9a70162631a10",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 501,
+   "doc_offset": 501,
+   "heading_end": 508,
+   "bbox": [
+    166.9,
+    302.6,
+    228.2,
+    316.9
+   ],
+   "section_end": 2024
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2024,
+   "doc_offset": 2024,
+   "heading_end": 2041,
+   "bbox": [
+    166.9,
+    561.6,
+    289.7,
+    575.9
+   ],
+   "section_end": 6728
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3582,
+   "doc_offset": 6728,
+   "heading_end": 6743,
+   "bbox": [
+    166.9,
+    662.6,
+    284.4,
+    676.9
+   ],
+   "section_end": 7279
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 110,
+   "doc_offset": 7279,
+   "heading_end": 7289,
+   "bbox": [
+    166.9,
+    148.5,
+    237.6,
+    162.8
+   ],
+   "section_end": 9281
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 160.0,
+   "char_start": 0,
+   "char_end": 3144,
+   "text": "BrainGlobe Atlas API: a common interface for\nneuroanatomical atlases\nFederico Claudi∗1, Luigi Petrucco*2, 3, Adam L. Tyson*1, Tiago\nBranco1, Troy W. Margrie1, and Ruben Portugues2, 3, 4\n\n1 Sainsbury Wellcome Centre, University College London, London, U.K. 2 Institute of Neuroscience,\nTechnical University of Munich, Munich, Germany 3 Max Planck Institute of Neurobiology, Research\nGroup of Sensorimotor Control, Martinsried, Germany 4 Munich Cluster for Systems Neurology\n(SyNergy), Munich, Germany\n\nSummary\n\nNeuroscientists routinely perform experiments aimed at recording or manipulating neural activity, uncovering physiological processes underlying brain function or elucidating aspects of brain\nanatomy. Understanding how the brain generates behaviour ultimately depends on merging\nthe results of these experiments into a unified picture of brain anatomy and function. Brain\natlases are crucial in this endeavour: by outlining the organization of brain regions they provide\na reference upon which our understanding of brain function can be anchored. More recently,\ndigital high-resolution 3d atlases have been produced for several model organisms providing\nan invaluable resource for the research community. Effective use of these atlases depends\non the availability of an application programming interface (API) that enables researchers to\ndevelop software to access and query atlas data. However, while some atlases come with an\nAPI, these are generally specific for individual atlases, and this hinders the development and\nadoption of open-source neuroanatomy software. The BrainGlobe atlas API (BG-Atlas API)\novercomes this problem by providing a common interface for programmers to download and\nprocess data across a variety of model organisms. By adopting the BG-Atlas API, software can\nthen be developed agnostic to the atlas, increasing adoption and interoperability of packages\nin neuroscience and enabling direct integration of different experimental modalities and even\ncomparisons across model organisms.\n\nStatement of need\n\nTo facilitate the study of neural function, a long-standing approach has been to identify\nneuroanatomically defined brain regions: structures with defined function, connectivity and\nanatomical location. The study of these brain regions led to the development of a number\nof brain atlases for various species. Typically these atlases are made up of a reference image\nof a brain, voxel-wise annotations (e.g. a mapping from each voxel to a brain structure) and\nadditional metadata such as region hierarchy (region A is a subdivision of region B). These\natlases are used throughout neuroscience, for teaching, visualisation of data, and registration\nof imaging data to a common coordinate space.\nMany excellent and open access atlases exist, such as the Allen Mouse Brain Common Coordinate Framework (Wang et al., 2020) and the Max Planck Larval Zebrafish Atlas (Kunst et al.,\n2019), from which the neuroscience community benefits enormously. These atlases provide\na valuable resource for individual scientists and enabled important open-science projects such\n\n∗Joint first author, ordered alphabetically",
+   "margin_text": "DOI: 10.21105/joss.02668\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Olivia Guest\nReviewers:\n• @typically\n• @vitay\n\nSubmitted: 04 September 2020\nPublished: 05 October 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3146,
+   "char_end": 7167,
+   "text": "as Janelia Campus’ Mouse Light project (Winnubst et al., 2019). Furthermore, for several atlases stand-alone software is available that can be used to explore the atlas’ data and requires\nno coding experience, thus making the atlases accessible to a broader audience. However,\nto be used in the context of new software (e.g. new visualization tools, or brain registration\npipelines) it is necessary that atlases expose their data through an API. Several commonly\nused atlases come with APIs, but learning how to use each of them is a time-consuming\nendavour and can require considerable coding experience. For this reason, often developers\nproduce software that works only with a specific atlas. A single and well documented API that\nworked across atlases would thus lower the cost of developing new software, which can also\nbe made available for a larger number of scientists. An effort in this direction has been made\nin the R ecosystem with the natverse package (Bates et al., 2020), but, to our knowledge,\nno such option exists in Python, which is emerging as the programming language of choice in\nneuroscience (Muller et al., 2015).\nbg-atlasapi was built to address these issues and with two main design goals in mind. The\nfirst was to simplify the use of atlases for neuroscientists by providing a simple, concise and\nwell-documented API. The second was to reduce the burden required to develop tools that can\nbe used across atlases. The majority of neuroanatomical software tools developed currently\nare for a single model organism, yet many of these tools could be of great use for many other\nneuroscientists.\nDevelopers can use bg-atlasapi to access data from multiple atlases in common formats.\nEach atlas can be instantiated by passing the atlas name to the BrainGlobeAtlas class. A\nnumber of files are provided as class attributes including a reference (structural) image, an\nannotation image (a map of brain regions coded by voxel intensity), meshes for each brain\nregion, and various metadata such as the authors of the atlas, and the hierarchy of the brain\nregions. There are methods for many common tasks such as orienting data and parsing the\nregion hierarchy.\nCurrently six atlases across three species (larval zebrafish, mouse and human) are available\n(Chon, Vanselow, Cheng, & Kim, 2019; Ding et al., 2016; Kunst et al., 2019; Wang et al.,\n2020), with work underway to add further atlases (e.g. rat, drosophila). The available atlases\nwere created by parsing their relative online sources and restructuring the data to a standard\nformat. The atlases were then made accessible by hosting the data in a GNode respository\n(https://gin.g-node.org/brainglobe/atlases). The python code used for generating\nthe atlases is also made available in a separate repository in the BrainGlobe organization:\nbg-atlasgen. The same code can be used for easily developing new atlases in BG-AtlasAPI’s\nformat and we encourage users to contribute new atlases to the project by submitting new\nscripts to bg-atlasgen.\nBG-atlasAPI’s flexible infrastructure already proved crucial in the development and extension\nof two software tools for use in neuroscience: brainreg (Tyson, Rousseau, & Margrie, 2020)\nfor 3D registration of image data between sample and atlas coordinate space and brainrender\n(Claudi, Tyson, & Branco, 2020) for 3D visualisation of both user-generated data and atlas\ndata. We hope that other developers will use the API, and develop tools that can be used\nacross neuroscience and other research fields, increasing their reach, and preventing duplication\nof effort.\n\nAcknowledgments\n\nWe would like to thank Nouwar Mokayes for the assistance in packaging the Max Planck Zebrafish Brain Atlas within BG-atlasAPI. This work was supported by grants from the Gatsby\nCharitable Foundation (GAT3361, T.W.M. and T.B.), Wellcome Trust (090843/F/09/Z,\nT.W.M. and T.B.; 214333/Z/18/Z, T.W.M.; 214352/Z/18/Z, T.B.) and by the Deutsche\nForschungsgemeinschaft (DFG, German Research Foundation) under Germany’s Excellence",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7169,
+   "char_end": 9281,
+   "text": "Strategy within the framework of the Munich Cluster for Systems Neurology (EXC 2145 SyNergy - ID 390857198).\n\nReferences\n\nBates, A. S., Manton, J. D., Jagannathan, S. R., Costa, M., Schlegel, P., Rohlfing, T., &\nJefferis, G. S. (2020). The natverse, a versatile toolbox for combining and analysing\nneuroanatomical data. eLife, 9, e53350. doi:10.7554/eLife.53350\nChon, U., Vanselow, D. J., Cheng, K. C., & Kim, Y. (2019). Enhanced and unified anatomical\nlabeling for a common mouse brain atlas. Nature communications, 10(1), 1-12. doi:10.\n1038/s41467-019-13057-w\nClaudi, F., Tyson, A. L., & Branco, T. (2020). Brainrender. A python based software for\nvisualisation of neuroanatomical and morphological data. bioRxiv. doi:10.1101/2020.02.\n23.961748\nDing, S.-L., Royall, J. J., Sunkin, S. M., Ng, L., Facer, B. A., Lesnar, P., Guillozet-Bongaarts,\nA., et al. (2016). Comprehensive cellular-resolution atlas of the adult human brain.\nJournal of Comparative Neurology, 524(16), 3127-3481. doi:10.1002/cne.24080\nKunst, M., Laurell, E., Mokayes, N., Kramer, A., Kubo, F., Fernandes, A. M., Förster, D.,\net al. (2019). A cellular-resolution atlas of the larval zebrafish brain. Neuron, 103(1),\n21-38.e5. doi:10.1016/j.neuron.2019.04.034\nMuller, E., Bednar, J. A., Diesmann, M., Gewaltig, M.-O., Hines, M., & Davison, A. P.\n(2015). Python in neuroscience. Frontiers in Neuroinformatics, 9, 11. doi:10.3389/fninf.\n2015.00011\nTyson, A. L., Rousseau, C. V., & Margrie, T. W. (2020). brainreg: automated 3D brain\nregistration with support for multiple species and atlases. Zenodo. doi:10.5281/zenodo.\n3991718\nWang, Q., Ding, S. L., Li, Y., Royall, J., Feng, D., Lesnar, P., Graddis, N., et al. (2020). The\nAllen Mouse Brain Common Coordinate Framework: A 3D Reference Atlas. Cell, 181(4),\n936-953.e20. doi:10.1016/j.cell.2020.04.007\nWinnubst, J., Bas, E., Ferreira, T. A., Wu, Z., Economo, M. N., Edson, P., Arthur, B. J.,\net al. (2019). Reconstruction of 1,000 projection neurons reveals new cell types and\norganization of Long-Range connectivity in the mouse brain. Cell, 179(1), 268-281.e13.\ndoi:10.1016/j.cell.2019.07.042",
+   "margin_text": ""
+  }
+ ]
+}

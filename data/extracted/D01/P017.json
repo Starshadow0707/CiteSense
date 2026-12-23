@@ -1,0 +1,97 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P017",
+ "doi": "10.21105/joss.01956",
+ "title": "WordTokenizers.jl: Basic tools for tokenizing natural language in Julia",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.01956.pdf",
+ "pdf_sha256": "b38d6b371bedffdc84fbd70a256b0871f87e377e7d593700555e62ced64178be",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 308,
+   "doc_offset": 308,
+   "heading_end": 315,
+   "bbox": [
+    166.9,
+    269.8,
+    228.2,
+    284.1
+   ],
+   "section_end": 3012
+  },
+  {
+   "heading": "Other similar software",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3012,
+   "heading_end": 3034,
+   "bbox": [
+    166.9,
+    99.5,
+    287.3,
+    111.5
+   ],
+   "section_end": 3881
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 869,
+   "doc_offset": 3881,
+   "heading_end": 3891,
+   "bbox": [
+    166.9,
+    568.6,
+    237.6,
+    582.9
+   ],
+   "section_end": 5099
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 3010,
+   "text": "WordTokenizers.jl: Basic tools for tokenizing natural\nlanguage in Julia\n\nAyush Kaushal1, Lyndon White2, Mike Innes3, and Rohit Kumar4\n\n1 Indian Institute of Technology, Kharagpur 2 The University of Western Australia 3 Julia\nComputing 4 ABV-Indian Institute of Information Technology and Management Gwalior\n\nSummary\n\nWordTokenizers.jl is a tool to help users of the Julia programming language (Bezanson, Edelman, Karpinski, & Shah, 2014) work with natural language. In natural language processing\n(NLP) tokenization refers to breaking a text up into parts - the tokens. Generally, tokenization\nrefers to breaking a sentence up into words and other tokens such as punctuation. Complementary to word tokenization is sentence segmentation or sentence splitting (occasionally\nalso called sentence tokenization), where a document is broken up into sentences, which can\nthen be tokenized into words. Tokenization and sentence segmentation are some of the most\nfundamental operations to be performed before applying most NLP or information retrieval\nalgorithms.\nWordTokenizers.jl provides a flexible API for defining fast tokenizers and sentence segmentors.\nUsing this API several standard tokenizers and sentence segmenters have been implemented,\nallowing researchers and practitioners to focus on the higher details of their NLP tasks.\nWordTokenizers.jl does not implement significant novel tokenizers or sentence segmenters.\nRather, it contains ports/implementations of the well-established and commonly used algorithms. At present, it contains rule-based methods primarily designed for English. Several of\nthe implementations are sourced from the Python NLTK project (Bird, Klein, & Loper, 2009;\nBird & Loper, 2004), although these were in turn sourced from older pre-existing methods.\nWordTokenizers.jl uses a TokenBuffer API and its various lexers for fast word tokenization.\nTokenBuffer turns the string into a readable stream. A desired set of TokenBuffer lexers are\nused to read characters from the stream and flush out into an array of tokens. The package\nprovides the following tokenizers made using this API.\n\n• A Tweet Tokenizer (Potts, 2019) for casual text.\n• A general purpose NLTK Tokenizer (Bird et al., 2009; Bird & Loper, 2004).\n• An improved version of the multilingual Tok-tok tokenizer (Dehdari, 2014, 2015).\n\nWith various lexers written for the TokenBuffer API, users can also create their high-speed\ncustom tokenizers with ease. The package also provides a simple reversible tokenizer (Mielke,\n2019; Mielke & Eisner, 2018) that works by leaving certain merge symbols, as a means to\nreconstruct tokens into the original string.\nWordTokenizers.jl exposes a configurable default interface, which allows the tokenizer and\nsentence segmenters to be configured globally (where this is used). This allowed for easy\nbenchmarking and comparisons of different methods.\nWordTokenizers.jl is currently being used by packages like TextAnalysis.jl, Transformers.jl and\nCorpusLoaders.jl for tokenizing text.",
+   "margin_text": "DOI: 10.21105/joss.01956\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: William Rowe\nReviewers:\n• @leios\n• @ninjin\n\nSubmitted: 07 December 2019\nPublished: 19 February 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3012,
+   "char_end": 4661,
+   "text": "Other similar software\n\nFigure 1: Speed comparison of Tokenizers on IMDB Movie Review Dataset\n\nThere are various NLP libraries and toolkits written in other programming languages, available\nto Julia users for tokenization. NLTK and SpaCy packages provide users with a variety of\ntokenizers, accessed to Julia users via PyCall. Shown above is a performance benchmark\nof using some of the WordTokenizers.jl tokenizers vs PyCalling the default tokenizers from\nNLTK and SpaCy. This was evaluated on the ~127,000 sentences of the IMDB Movie Review\nDataset. It can be seen that the performance of WordTokenizers.jl is very strong.\nThere are many more packages like Stanford CoreNLP, AllenNLP providing a couple of basic\ntokenizers. However, WordTokenizers.jl is faster and simpler to use, providing with a wider\nvariety of tokenizers and a means to build custom tokenizers.\n\nReferences\n\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2014). Julia: A fresh approach to\nnumerical computing. doi:10.1137/141000671\nBird, S., Klein, E., & Loper, E. (2009). Natural language processing with Python. O’Reilly\nMedia, Inc. Retrieved from http://www.nltk.org/\nBird, S., & Loper, E. (2004). NLTK: The natural language toolkit. In Proceedings of the\nACL 2004 on interactive poster and demonstration sessions (p. 31). Association for\nComputational Linguistics. Retrieved from http://www.aclweb.org/anthology/P04-3031\nDehdari, J. (2014). A neurophysiologically-inspired statistical language model (PhD thesis).\nThe Ohio State University.\nDehdari, J. (2015). Tok-tok: A fast, simple, multilingual tokenizer. Retrieved from https:\n//github.com/jonsafari/tok-tok",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4663,
+   "char_end": 5099,
+   "text": "Mielke, S. J. (2019). A simple, reversible, language-agnostic tokenizer. Retrieved from https:\n//sjmielke.com/papers/tokenize/\nMielke, S. J., & Eisner, J. (2018). Spell once, summon anywhere: A two-level open-vocabulary\nlanguage model. CoRR, abs/1804.08205. doi:10.1609/aaai.v33i01.33016843\nPotts, C. (2019). Sentiment symposium tutorial: Tokenizing. Retrieved 2011, from http:\n//sentiment.christopherpotts.net/tokenizing.html#sentiment",
+   "margin_text": ""
+  }
+ ]
+}

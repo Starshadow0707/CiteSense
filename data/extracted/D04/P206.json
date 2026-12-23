@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P206",
+ "doi": "10.21105/joss.03434",
+ "title": "Sync Toolbox: A Python Package for Efficient, Robust, and Accurate Music Synchronization",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.03434.pdf",
+ "pdf_sha256": "2da1d9ed1059c511b86c603e4f29f7c3de48517542be55857b1a319478ae9ea9",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 228,
+   "doc_offset": 228,
+   "heading_end": 235,
+   "bbox": [
+    166.9,
+    272.7,
+    228.2,
+    287.1
+   ],
+   "section_end": 2391
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2391,
+   "doc_offset": 2391,
+   "heading_end": 2408,
+   "bbox": [
+    166.9,
+    615.9,
+    293.0,
+    630.2
+   ],
+   "section_end": 7213
+  },
+  {
+   "heading": "Design Choices",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3972,
+   "doc_offset": 7213,
+   "heading_end": 7227,
+   "bbox": [
+    166.9,
+    674.5,
+    266.6,
+    688.9
+   ],
+   "section_end": 8351
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 852,
+   "doc_offset": 8351,
+   "heading_end": 8367,
+   "bbox": [
+    166.9,
+    244.2,
+    291.7,
+    258.5
+   ],
+   "section_end": 9157
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1658,
+   "doc_offset": 9157,
+   "heading_end": 9167,
+   "bbox": [
+    166.9,
+    407.9,
+    237.6,
+    422.2
+   ],
+   "section_end": 11858
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3239,
+   "text": "Sync Toolbox: A Python Package for Efficient, Robust,\nand Accurate Music Synchronization\n\nMeinard Müller1, Yigitcan Özer1, Michael Krause1, Thomas Prätzlich1,\nand Jonathan Driedger1\n\n1 International Audio Laboratories Erlangen\n\nSummary\n\nMusic can be described and represented in many different ways, including as sheet music, symbolic representations, and audio recordings (Müller, 2015). For each of these representations,\ndifferent versions (e.g., recordings performed by different orchestras and conductors) that\ncorrespond to the same musical work may exist. Music information retrieval (MIR) aims at\ndeveloping techniques and tools for organizing, understanding, and searching this information\nin a robust, efficient, and intelligent manner. In this context, various alignment and synchronization procedures have been developed with the common goal of automatically linking several\ntypes of music representations, thus coordinating the multiple information sources related to a\ngiven musical work. In the design and implementation of synchronization algorithms, one has\nto deal with a delicate tradeoff between efficiency, robustness, and accuracy-requirements\nleading to various approaches with many design choices. In this contribution, we introduce a\nPython package called Sync Toolbox that provides open-source reference implementations for\nfull-fledged music synchronization pipelines and yields state-of-the-art alignment results for a\nwide range of Western music. Using suitable feature representations and cost measures, the\ntoolbox’s core technology is based on dynamic time warping (DTW), which brings the feature\nsequences into temporal correspondence. To account for efficiency, robustness and, accuracy,\nour toolbox integrates and combines techniques such as multiscale DTW (MsDTW) (Müller\net al., 2006; Salvador & Chan, 2004), memory-restricted MsDTW (MrMsDTW) (Prätzlich et\nal., 2016), and high-resolution music synchronization (Ewert et al., 2009). While realizing a\ncomplete system with presets that allow users to reproduce research results from the literature,\nour toolbox also provides well-documented functions for all basic building blocks required for\nfeature extraction and alignment. Furthermore, the toolbox contains example code for visualizing, sonifying, and evaluating synchronization results, thus deepening the understanding of\nthe techniques and data.\n\nStatement of Need\n\nThe task of finding an alignment between two feature sequences has received a large amount\nof research interest in the past, in the context of MIR and beyond. In the music domain, alignment techniques are central for applications such as score following, content-based retrieval,\nautomatic accompaniment, and performance analysis (Arzt, 2016; Müller, 2015). Beyond\nthese classical applications, alignment techniques have gained in importance in view of recent\ndata-driven machine learning techniques. In particular, music synchronization has shown the\npotential for facilitating data annotation, data augmentation, and model evaluation. To be\nmore specific, for certain types of music one often has a score-like symbolic representation\nthat explicitly encodes information such as note events, measure positions, lyrics, and other",
+   "margin_text": "DOI: 10.21105/joss.03434\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Fabian-Robert Stöter\nReviewers:\n• @lutzhamel\n• @magdalenafuentes\n\nSubmitted: 10 June 2021\nPublished: 27 August 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3241,
+   "char_end": 7497,
+   "text": "types of metadata. Furthermore, music experts often provide their harmonic, structural, or\nrhythmic analyses using such symbolic reference representations. Music synchronization techniques then allow for (semi-)automatically transferring these manually generated annotations\nfrom the reference to other symbolic or audio representations. This is particularly beneficial\nfor music, where one has many recorded performances of a given piece. Thus, using music\nsynchronization techniques, one may simplify the annotation process and substantially increase\nthe number of annotated training and test versions. For example, in Zalkow et al. (2017), a\nmulti-version approach for transferring measure annotations between music recordings (Wagner operas) is described. The “Schubert Winterreise Dataset” provides another example where\nautomated techniques were applied to transfer measure, chord, local key, structure, and lyrics\nannotations (Weiß et al., 2021). Including nine performances (versions) of Schubert’s song\ncycle, this cross-version dataset was used in Weiß et al. (2020) for training and evaluating\ndata-driven approaches for local key estimation, where the different dataset splits across songs\nand performances provided new insights into the algorithms’ generalization capabilities.\nBeing a central task, there are a many software packages for sequence alignment of general\ntime series. In the audio domain, the librosa Python package by McFee et al. (2015) offers\na basic DTW-based pipeline for synchronizing music recordings. Since the complexity of\nalignment techniques such as DTW is proportional to the product of the feature sequences’\nlengths, runtime and memory requirements become issues when dealing with long feature\nsequences. Using a fast online time warping (OLTW) algorithm as described by Dixon &\nWidmer (2005), the software1 (Music Alignment Tool CHest) allows for an efficient alignment\nof audio files. While being efficient, such online approaches are prone to local deviations in\nthe sequences to be aligned. An efficient yet robust alternative is offered by offline procedures\nbased on multiscale strategies such as MsDTW (Müller et al., 2006; Salvador & Chan, 2004).\nThe recent Python package linmdtw2 contains an implementation of MsDTW as well as a\nlinear memory DTW variant described in Tralie & Dempsey (2020). Another important issue\nin music synchronization is the temporal accuracy of the alignments, which may be achieved\nby considering additional local cues such as onset features (Ewert et al., 2009). Improving\nthe accuracy, however, often goes along with an increase in computational complexity and a\ndecrease in overall robustness.\nWith our Sync Toolbox, we offer a Python package that provides all components needed to\nrealize a music synchronization pipeline that is robust, efficient, and accurate. First, to account\nfor robustness and efficiency, it implements the memory-restricted MsDTW approach from\nPrätzlich et al. (2016) as its algorithmic core component. Second, to account for accuracy,\nit integrates the high-resolution strategy from Ewert et al. (2009) in the finest MsDTW\nlayer. Third, the toolbox contains all feature extractions methods (including chroma and\nonset features) needed to reproduce the results from the research literature. Fourth, we also\nprovide functions required for quantitative and qualitative evaluations (including visualization\nand sonification methods). Even though it overlaps the previously mentioned software (e.g.,\nlibrosa and linmdtw), the Sync Toolbox provides, for the first time, an open-source Python\npackage for offline music synchronization that produces state-of-the-art alignment results\nregarding efficiency and accuracy. Thus, with the publicly available and well-documented\nSync Toolbox, we hope to fill a gap between theory and practice for an important MIR\ntask, while providing a useful pre-processing, annotation, and evaluation tool for data-driven\nmachine learning.\n\nDesign Choices\n\nWhen we designed the Sync Toolbox, we had a number of different objectives in mind. First,\nwe tried to keep a close connection to the research articles by Ewert et al. (2009) and Prätzlich\n\n1http://www.eecs.qmul.ac.uk/~simond/match/\n2https://github.com/ctralie/linmdtw",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7499,
+   "char_end": 10649,
+   "text": "et al. (2016). Second, we reimplemented and included all required components (e.g., feature\nextractors, DTW), even though such basic functionality is also covered by other packages such\nas librosa and linmdtw. This way, along with a specification of meaningful variable presets,\nthe Sync Toolbox provides reference implementations that can exactly reproduce previously\npublished research results and experiments. Third, we followed many of the design principles\nsuggested by librosa (McFee et al., 2015), which allows users to easily combine the different\nPython packages. The Sync Toolbox code along with API documentation is hosted in a\npublicly available GitHub repository.3 Finally, we included the synctoolbox package in the\nPython package index PyPI, which makes it possible to install synctoolbox with the standard\nPython package manager pip.4\n\nAcknowledgements\n\nThe synctoolbox package builds on results, material, and insights that have been obtained in\nclose collaboration with different people. We would like to express our gratitude to former and\ncurrent students, collaborators, and colleagues who have influenced and supported us in creating this package, including Vlora Arifi-Müller, Michael Clausen, Sebastian Ewert, Christian\nFremerey, and Frank Kurth. We also thank the German Research Foundation (DFG) for various research grants that allowed us for conducting fundamental research in music processing\n(in particular, MU 2686/7-2, DFG-MU 2686/14-1). The International Audio Laboratories Erlangen are a joint institution of the Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)\nand Fraunhofer Institute for Integrated Circuits IIS.\n\nReferences\n\nArzt, A. (2016). Flexible and robust music tracking [PhD thesis]. Universität Linz.\nDixon, S., & Widmer, G. (2005). MATCH: A music alignment tool chest. Proceedings of\nthe International Society for Music Information Retrieval Conference (ISMIR), 492-497.\nhttps://doi.org/10.5281/zenodo.1416951\nEwert, S., Müller, M., & Grosche, P. (2009). High resolution audio synchronization using chroma onset features. Proceedings of IEEE International Conference on Acoustics,\nSpeech, and Signal Processing (ICASSP), 1869-1872. https://doi.org/10.1109/icassp.\n2009.4959972\nMcFee, B., Raffel, C., Liang, D., Ellis, D. P. W., McVicar, M., Battenberg, E., & Nieto,\nO. (2015). Librosa: Audio and music signal analysis in Python. Proceedings the Python\nScience Conference, 18-25. https://doi.org/10.25080/Majora-7b98e3ed-003\nMüller, M. (2015). Fundamentals of music processing [Monograph]. Springer Verlag. https:\n//doi.org/10.1007/978-3-319-21945-5\nMüller, M., Mattes, H., & Kurth, F. (2006). An efficient multiscale approach to audio\nsynchronization. Proceedings of the International Society for Music Information Retrieval\nConference (ISMIR), 192-197.\nPrätzlich, T., Driedger, J., & Müller, M. (2016). Memory-restricted multiscale dynamic time\nwarping. Proceedings of the IEEE International Conference on Acoustics, Speech, and\nSignal Processing (ICASSP), 569-573. https://doi.org/10.1109/ICASSP.2016.7471739\n\n3https://github.com/meinardmueller/synctoolbox\n4https://pypi.org/project/synctoolbox",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10651,
+   "char_end": 11858,
+   "text": "Salvador, S., & Chan, P. (2004). FastDTW: Toward accurate dynamic time warping in linear\ntime and space. Proceedings of the KDD Workshop on Mining Temporal and Sequential\nData.\nTralie, C. J., & Dempsey, E. (2020). Exact, parallelizable dynamic time warping alignment with\nlinear memory. Proceedings of the International Society for Music Information Retrieval\nConference (ISMIR), 462-469. https://doi.org/10.5281/zenodo.4245470\nWeiß, C., Schreiber, H., & Müller, M. (2020). Local key estimation in music recordings: A case\nstudy across songs, versions, and annotators. IEEE/ACM Transactions on Audio, Speech\n& Language Processing, 28, 2919-2932. https://doi.org/10.1109/TASLP.2020.3030485\nWeiß, C., Zalkow, F., Arifi-Müller, V., Müller, M., Koops, H. V., Volk, A., & Grohganz,\nH. G. (2021). Schubert Winterreise dataset: A multimodal scenario for music analysis.\nACM Journal on Computing and Cultural Heritage (JOCCH), 14(2), 25:1-18. https:\n//doi.org/10.1145/3429743\nZalkow, F., Weiß, C., Prätzlich, T., Arifi-Müller, V., & Müller, M. (2017). A multi-version\napproach for transferring measure annotations between music recordings. Proceedings of\nthe AES International Conference on Semantic Audio, 148-155.",
+   "margin_text": ""
+  }
+ ]
+}

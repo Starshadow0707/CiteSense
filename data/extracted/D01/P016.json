@@ -1,0 +1,97 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P016",
+ "doi": "10.21105/joss.01708",
+ "title": "Adeft: Acromine-based Disambiguation of Entities from Text with applications to the biomedical literature",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.01708.pdf",
+ "pdf_sha256": "1c22d228a8d3d716ae2bcaef447136516aa8ffcc6b0c7a624c024729ed8ab241",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 226,
+   "doc_offset": 226,
+   "heading_end": 233,
+   "bbox": [
+    166.9,
+    256.3,
+    228.2,
+    270.7
+   ],
+   "section_end": 5544
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1968,
+   "doc_offset": 5544,
+   "heading_end": 5560,
+   "bbox": [
+    166.9,
+    417.5,
+    291.7,
+    431.8
+   ],
+   "section_end": 5745
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2169,
+   "doc_offset": 5745,
+   "heading_end": 5755,
+   "bbox": [
+    166.9,
+    509.6,
+    237.6,
+    524.0
+   ],
+   "section_end": 8629
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3574,
+   "text": "Adeft: Acromine-based Disambiguation of Entities from\nText with applications to the biomedical literature\nAlbert Steppi1, Benjamin M. Gyori1, and John A. Bachman1\n\n1 Laboratory of Systems Pharmacology, Harvard Medical School\n\nSummary\n\nFor machines to extract useful information from scientific documents, they must be able to\nidentify the entities referenced in the text. For example, in the phrase “binding of ligand to\nthe IR is reduced”, “IR” refers to the insulin receptor, a gene with official symbol INSR. This\nprocess of identification, known as named entity disambiguation or grounding, requires the text\nstring for the entity to be mapped to an identifier in a database or ontology. A complicating\nfactor is that multiple distinct entities may be associated with the same text, leading to\nambiguity. In scientific and technical documents, this ambiguity frequently originates from\nthe use of overlapping acronyms or abbreviations: for example, in the biomedical literature, the\nterm “IR” can refer not only to the insulin receptor, but also to ionizing radiation, ischemia\nreperfusion, insulin resistance, and other concepts. While interpreting these ambiguities is\nrarely a problem for human readers given the context of the whole document, it remains a\nchallenge for text mining tools, many of which process text one sentence at a time.\nAdeft (Acromine-based Disambiguation of Entities From Text) is a Python package for training\nand using statistical models to disambiguate named entities in text using document context.\nIt is based on Acromine, a previously-published algorithm that assembles a training corpus for\nthe different senses of an acronym by searching the text for defining patterns (DPs) (Okazaki\n& Ananiadou, 2006; Okazaki, Ananiadou, & Tsujii, 2010). Defining patterns typically take\nthe form of parenthetical expressions, e.g. “long form (shortform)”, which can be identified\nsystematically with regular expressions (for example, in the preceding sentence, “defining\npatterns (DPs)” is a defining pattern).\nDisambiguation of abbreviations is a special case of word sense disambiguation (WSD)\n(McInnes & Stevenson, 2014; Navigli, 2009; Schuemie, Kors, & Mons, 2005). It is recognized\nas easier than disambiguation of general terms, first, because the existence of defining\npatterns allows for automatic labeling of text corpora, and second, because the senses\nof overlapping abbreviations tend to be more distinct than for general ambiguous terms\n(Stevenson & Guo, 2010; Stevenson, Guo, Al Amri, & Gaizauskas, 2009). Sophisticated\nmethods have been developed for general WSD (Le, Postma, Urbani, & Vossen, 2018;\nLoureiro & Jorge, 2019; Luo, Liu, Xia, Chang, & Sui, 2018), but for the specific case of\nabbreviations, simple classification methods as used by Adeft achieve 98-99% prediction\naccuracy for most shortforms (Liu, Teller, & Friedman, 2004; Okazaki et al., 2010; Stevenson\net al., 2009).\nGiven a named entity shortform (e.g., “IR”) and a set of texts containing the shortform, Adeft\nfirst uses the Acromine algorithm to identify candidate longforms (e.g., “insulin receptor”,\n“ionizing radiation”, etc.) by searching for defining patterns. Second, the user selects the\nsubset of longforms relevant to their text mining use case and maps them to uniform identifiers\neither manually or programmatically (e.g., “insulin receptor” is mapped to gene symbol INSR,\nwhereas “ionizing radiation” is mapped to MESH ID D011839). In addition to its Python\nAPI, Adeft provides a simple web-based interface to facilitate the curation of these mappings.",
+   "margin_text": "DOI: 10.21105/joss.01708\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Roman Valls Guimera\nReviewers:\n• @GullyAPCBurns\n• @gbader\n\nSubmitted: 25 June 2019\nPublished: 16 January 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3576,
+   "char_end": 6920,
+   "text": "Third, Adeft stratifies the source documents according to the defining patterns they contain,\nresulting in a training corpus with multiple subsets of documents, one for each target concept\n(a concept may be associated with multiple longforms).\nBased on this training corpus, Adeft builds logistic regression models (one for each entity\nshortform) that can be used to disambiguate an entity given the full text of the document.\nAdeft uses the Python package Scikit-learn (Pedregosa et al., 2011) to normalize the word\nfrequencies for the documents in the training corpus by term frequency-inverse document\nfrequency (TF-IDF), and then trains logistic regression models to predict the entity identity\nfrom the normalized word frequency vectors.\nOnce trained, these models can be used to disambiguate entities in new documents (including\nthose not containing the defining pattern). Downstream applications make use of Adeft\nmodels by loading the appropriate model for the shortform and passing the enclosing text to\nthe AdeftDisambiguator.disambiguate method. The method returns the top grounding\nalong with a dictionary including probabilities for all alternative groundings. Adeft has already\nbeen integrated into the Integrated Network and Dynamical Reasoning Assembler (INDRA),\na system that assembles mechanistic information from multiple natural language processing\nsystems (Gyori et al., 2017). INDRA uses Adeft in its grounding_mapper submodule to\nre-ground ambiguous entities from external NLP systems.\nIn addition to the tools provided to build disambiguation models, Adeft also facilitates the use\nof pre-trained models for 46 ambiguous acronyms from the biomedical literature. However,\nthe methods used by Adeft are not specific to any particular domain or type of document. In\naddition to documentation, the Adeft repository contains Jupyter notebooks demonstrating\nAdeft workflows, including the use of pre-trained models and the construction of new ones.\n\nAcknowledgements\n\nDevelopment of this software was supported by the Defense Advanced Research Projects\nAgency under award W911NF018-1-0124 and the National Cancer Institute under award U54-\nCA225088.\n\nReferences\n\nGyori, B. M., Bachman, J. A., Subramanian, K., Muhlich, J. L., Galescu, L., & Sorger, P. K.\n(2017). From word models to executable models of signaling networks using automated\nassembly. Mol. Syst. Biol., 13(11), 954. doi:10.15252/msb.20177651\nLe, M., Postma, M., Urbani, J., & Vossen, P. (2018). A deep dive into word sense disambiguation with LSTM. In Proceedings of the 27th international conference on computational\nlinguistics (pp. 354-365). Santa Fe, New Mexico, USA: Association for Computational\nLinguistics.\nLiu, H., Teller, V., & Friedman, C. (2004). A multi-aspect comparison study of supervised\nword sense disambiguation. J Am Med Inform Assoc, 11(4), 320-331. doi:10.1197/jamia.\nm1533\nLoureiro, D., & Jorge, A. M. (2019). Language modelling makes sense: Propagating representations through wordnet for full-coverage word sense disambiguation. In Proceedings of\nthe 57th annual meeting of the association for computational linguistics (p. forthcoming).\ndoi:10.18653/v1/p19-1569\nLuo, F., Liu, T., Xia, Q., Chang, B., & Sui, Z. (2018). Incorporating glosses into neural\nword sense disambiguation. In Proceedings of the 56th annual meeting of the associa-",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6922,
+   "char_end": 8629,
+   "text": "tion for computational linguistics (acl) (pp. 2473-2482). Association for Computational\nLinguistics. doi:10.18653/v1/p18-1230\nMcInnes, B. T., & Stevenson, M. (2014). Determining the difficulty of Word Sense Disambiguation. J Biomed Inform, 47, 83-90. doi:10.1016/j.jbi.2013.09.009\nNavigli, R. (2009). Word sense disambiguation: A survey. ACM Comput. Surv., 41(2),\n10:1-10:69. doi:10.1145/1459352.1459355\nOkazaki, N., & Ananiadou, S. (2006). Building an abbreviation dictionary using a term\nrecognition approach. Bioinformatics, 22(24), 3089-3095. doi:10.1093/bioinformatics/\nbtl534\nOkazaki, N., Ananiadou, S., & Tsujii, J. (2010). Building a high-quality sense inventory for\nimproved abbreviation disambiguation. Bioinformatics, 26(9), 1246-1253. doi:10.1093/\nbioinformatics/btq129\nPedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M.,\net al. (2011). Scikit-learn: Machine Learning in Python. Journal of Machine Learning\nResearch, 12, 2825-2830. Retrieved from http://dl.acm.org/citation.cfm?id=1953048.\n2078195\nSchuemie, M. J., Kors, J. A., & Mons, B. (2005). Word sense disambiguation in the biomedical\ndomain: an overview. J. Comput. Biol., 12(5), 554-565. doi:10.1089/cmb.2005.12.554\nStevenson, M., & Guo, Y. (2010). Disambiguation in the biomedical domain: the role of\nambiguity type. J Biomed Inform, 43(6), 972-981. doi:10.1016/j.jbi.2010.08.009\nStevenson, M., Guo, Y., Al Amri, A., & Gaizauskas, R. (2009). Disambiguation of biomedical\nabbreviations. In Proceedings of the workshop on current trends in biomedical natural\nlanguage processing, BioNLP ’09 (pp. 71-79). Stroudsburg, PA, USA: Association for\nComputational Linguistics. doi:10.3115/1572364.1572374",
+   "margin_text": ""
+  }
+ ]
+}

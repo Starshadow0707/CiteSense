@@ -1,0 +1,145 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P658",
+ "doi": "10.21105/joss.08757",
+ "title": "deflake.rs: Detect Flaky Tests in Rust Projects using Execution Data",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.08757.pdf",
+ "pdf_sha256": "e950e6905effa30085fec54ab668b5c0842b0d8edd98cdf269e68c0ab591dff0",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 149,
+   "doc_offset": 149,
+   "heading_end": 156,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 1924
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1924,
+   "doc_offset": 1924,
+   "heading_end": 1941,
+   "bbox": [
+    166.9,
+    564.9,
+    279.9,
+    578.8
+   ],
+   "section_end": 3127
+  },
+  {
+   "heading": "Technical details",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 26,
+   "doc_offset": 3127,
+   "heading_end": 3144,
+   "bbox": [
+    166.9,
+    132.4,
+    266.9,
+    146.3
+   ],
+   "section_end": 5324
+  },
+  {
+   "heading": "Limitations",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 657,
+   "doc_offset": 5324,
+   "heading_end": 5335,
+   "bbox": [
+    166.9,
+    222.0,
+    233.8,
+    235.9
+   ],
+   "section_end": 6193
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1526,
+   "doc_offset": 6193,
+   "heading_end": 6209,
+   "bbox": [
+    166.9,
+    391.8,
+    281.3,
+    405.7
+   ],
+   "section_end": 6394
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1727,
+   "doc_offset": 6394,
+   "heading_end": 6404,
+   "bbox": [
+    166.9,
+    460.1,
+    231.8,
+    474.0
+   ],
+   "section_end": 7975
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3099,
+   "text": "deflake.rs: Detect Flaky Tests in Rust Projects using\nExecution Data\nBenjamin Magill 1 and Phil McMinn 1\n\n1 University of Sheffield, United Kingdom\n\nSummary\nIn automated software testing, flaky tests are test cases that fail non-deterministically, without\nany modifications to the code under test (Parry et al., 2021). They can occur in any\nprogramming language, and pose a painful issue for developers due to their randomness and\nuncontrollability.\nTo deal with flaky tests, many tools have been created to detect them so that developers can\nfix, ignore or remove them. Such tools may detect flaky tests by simply running test cases\nmultiple times and checking for diverging results, or use more advanced methods that take\ninto account static (data collectable without running any tests) and/or execution data (data\ncollected by running the test suite) to determine or predict if a test is flaky without multiple\nruns.\ndeflake.rs is a tool for detecting flaky tests in Rust projects without re-running failed tests,\nand due to this, it provides an efficient method for quickly detecting flaky tests that can\nassist developers and save them time. It uses per-test code coverage and the changes to\nthe source code since the last good version to determine if the code run by a failing test\nincludes anything that was modified, and if not, it will report the test as flaky. This method\nwas originally proposed by DeFlaker (Bell et al., 2018), a tool for Java programs that showed\nit could accurately detect flaky tests with high accuracy across a diverse range of projects.\ndeflake.rs builds upon this work by showing that it can be adapted to other languages,\nwhile also showing how the necessary execution data can be collected in Rust for this and\nany detection methods. The tool is also easy to use within any Rust project as it requires no\nmodifications to the codebase to work, making it simple for developers to adopt.\n\nStatement of need\n\nWhile some languages have been the focus of lots of research on flaky test detection (Tahir et\nal., 2023) (e.g., Java (Bell et al., 2018; Lam et al., 2019) and Python (Cordeiro et al., 2021;\nParry et al., 2020)), others such as the Rust programming language have not.\nThe most advanced tool for detecting flaky tests in Rust is Nextest (Rain & others, 2025),\nwhich is an alternative test runner that supports rerunning failed tests multiple times to detect\nflaky tests. The default test runner “cargo test”, which is used by most Rust developers,\ndoes not include any functionality for handling or detecting flaky tests. Compared to the state\nof the art, this is very far behind what has been shown to be possible and is widely available in\nother languages, and the limited diversity of detection tools available means developers can’t\nuse the best tool for their specific needs. Reruns can also be very time consuming, making\nthem very undesirable in some circumstances.\ndeflake.rs therefore bridges this gap by developing the first flaky test detection method for\nRust that does not rely on rerunning tests, showing that Rust can support advanced methods",
+   "margin_text": "DOI: 10.21105/joss.08757\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Richard Littauer\nReviewers:\n• @jabhalla\n• @djmitche\n\nSubmitted: 04 August 2025\nPublished: 09 September 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3101,
+   "char_end": 4665,
+   "text": "of flaky test detection.\n\nTechnical details\nIn order to collect the data used for classification, deflake.rs uses “cargo test” internally to\nbuild and collect all of the test cases, but executes each individually to retrieve the necessary\nper-test coverage, which is not possible otherwise. This is because the code coverage for a\nprogram is only available upon exit, and as “cargo test” executes all tests in each file at\nonce, it would be impossible to separate the coverage for each test after it exits, or collect\nit after each test finishes while the program is still running. By using “cargo test” under\nthe hood for compiling tests, all projects that work with it will also work with deflake.rs,\nlowering the barrier to entry and making it very accessible for developers to use.\nTo determine the code affected by modifications, “git diff” is used to collect a list of all\nfiles that have been modified, and their changes since the previous or specified commit. For\neach modified file, the Abstract Syntax Tree (tree structure representing the source code) is\ngenerated for both the new and old version, and these are compared to find how the structure\nof both versions varies. This does not compare the changes to statements in functions, only\nthe functions, modules and other structures that can include executable statements, as shown\nin Figure 1.\nmod module {\nfn function_a(a: bool) -> bool {\n...\n}\n\nstruct A;\nimpl A {\nfn function_c(a: u32) {\n...\n}\n}\n}\n\nfn function_c(\na: u32,\nb: u32\n) {\n...\n}\n\nFigure 1: An example tree structure and its associated code",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4667,
+   "char_end": 7975,
+   "text": "By comparing the change of structure, the functions that have been added or moved can\nbe found and tracked for their overall execution instead of the statements within them. For\nall other changes, the statements modified are determined from the diff and used to directly\ndetermine if any modified code was executed per test. By combining the use of both ASTs\nand “git diff”, deflake.rs is able to more effectively determine how each file has changed,\nand simplify tracking if they were executed.\nTo classify a test as flaky, the program will simply check if any line or function that was\nmodified was executed, and if not then it is predicted to be flaky.\n\nLimitations\nWhile the described approach will work for detecting flaky tests under most changes to a\nproject, there are some limitations. For one, any test that was modified and fails will be\nclassified as non-flaky no matter what. The tool also requires that the commit being compared\nagainst is one where all of the test cases succeed or are flaky. If not, the failures from the\nprevious commit will be classified as flaky (if they are not modified). Lastly, the tool can only\ntrack changes to Rust files, so any changes to other files that have impacted a tests result will\nnot be detected and the test case will be marked as flaky.\nWhile it can’t be perfectly accurate due to these limitations, as it does not use rerunning tests\nto detect flakiness, it can greatly speed up the process of detecting most flaky tests, especially\nfor larger and slower test suites.\n\nAcknowledgements\nWe would like to thank Owain Parry and Zalán Lévai for their contributions to the direction of\nthe project. Phil McMinn is funded, in part, by EPSRC grant “Test FLARE”, EP/X024539/1.\n\nReferences\n\nBell, J., Legunsen, O., Hilton, M., Eloussi, L., Yung, T., & Marinov, D. (2018). DeFlaker:\nAutomatically detecting flaky tests. Proceedings of the 40th International Conference on\nSoftware Engineering, 433-444. https://doi.org/10.1145/3180155.3180164\nCordeiro, M., Silva, D., Teixeira, L., Miranda, B., & d’Amorim, M. (2021). Shaker: A tool\nfor detecting more flaky tests faster. 2021 36th IEEE/ACM International Conference on\nAutomated Software Engineering (ASE), 1281-1285. https://doi.org/10.1109/ASE51524.\n2021.9678918\nLam, W., Oei, R., Shi, A., Marinov, D., & Xie, T. (2019). iDFlakies: A framework for detecting\nand partially classifying flaky tests. 2019 12th IEEE Conference on Software Testing,\nValidation and Verification (ICST), 312-322. https://doi.org/10.1109/ICST.2019.00038\nParry, O., Hilton, M., Kapfhammer, G. M., & McMinn, P. (2021). A survey of flaky tests. ACM\nTransactions on Software Engineering and Methodology. https://doi.org/10.1145/3476105\nParry, O., Kapfhammer, G. M., Hilton, M., & McMinn, P. (2020). Flake it ’till you make\nit: Using automated repair to induce and fix latent test flakiness. Proceedings of the\nIEEE/ACM 42nd International Conference on Software Engineering Workshops, 11-12.\nhttps://doi.org/10.1145/3387940.3392177\nRain, & others. (2025). Nextest. https://github.com/nextest-rs/nextest\nTahir, A., Rasheed, S., Dietrich, J., Hashemi, N., & Zhang, L. (2023). Test flakiness’ causes,\ndetection, impact and responses: A multivocal review. Journal of Systems and Software,\n206, 111837. https://doi.org/10.1016/j.jss.2023.111837",
+   "margin_text": ""
+  }
+ ]
+}

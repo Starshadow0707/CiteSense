@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P086",
+ "doi": "10.21105/joss.02006",
+ "title": "LiberTEM: Software platform for scalable multidimensional data processing in transmission electron microscopy",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.02006.pdf",
+ "pdf_sha256": "0957b1621aac451a5083b0f4815a9f1d072f49a5b1e56918d60d0ab82e078a45",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 627,
+   "doc_offset": 627,
+   "heading_end": 634,
+   "bbox": [
+    166.9,
+    355.4,
+    228.2,
+    369.8
+   ],
+   "section_end": 1021
+  },
+  {
+   "heading": "Motivation",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1021,
+   "doc_offset": 1021,
+   "heading_end": 1031,
+   "bbox": [
+    166.9,
+    471.9,
+    238.4,
+    486.2
+   ],
+   "section_end": 2125
+  },
+  {
+   "heading": "Description",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2125,
+   "doc_offset": 2125,
+   "heading_end": 2136,
+   "bbox": [
+    166.9,
+    671.6,
+    241.1,
+    685.9
+   ],
+   "section_end": 7001
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 320,
+   "doc_offset": 7001,
+   "heading_end": 7017,
+   "bbox": [
+    166.9,
+    172.4,
+    291.7,
+    186.8
+   ],
+   "section_end": 8302
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1621,
+   "doc_offset": 8302,
+   "heading_end": 8312,
+   "bbox": [
+    166.9,
+    498.1,
+    237.6,
+    512.4
+   ],
+   "section_end": 10355
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 2507,
+   "text": "LiberTEM: Software platform for scalable\nmultidimensional data processing in transmission electron\nmicroscopy\n\nAlexander Clausen1, Dieter Weber1, Karina Ruzaeva1, Vadim\nMigunov1, 3, Anand Baburajan5, Abijith Bahuleyan5, Jan Caron1, Rahul\nChandra2, Sayandip Halder6, Magnus Nord4, Knut Müller-Caspary1,\nand Rafal E. Dunin-Borkowski1\n\n1 Forschungszentrum Jülich, Ernst Ruska-Centre for Microscopy and Spectroscopy with Electrons 2\nChandigarh University 3 Central Facility for Electron Microscopy (GFE), RWTH Aachen University\n4 University of Antwerp, EMAT 5 Government Engineering College Sreekrishnapuram 6 Jadavpur\nUniversity\n\nSummary\n\nIncreases in the data rates of detectors for electron microscopy (EM) have outpaced increases\nin network, mass storage and memory bandwidth by two orders of magnitude between 2009\nand 2019 (Weber, 2018). The LiberTEM open source platform (Clausen et al., 2020) is\ndesigned to match the growing performance requirements of EM data processing (Weber,\nClausen, & Dunin-Borkowski, 2020).\n\nMotivation\n\nThe data rate of the fastest detectors for electron microscopy that are available in 2019 exceeds\n50 GB/s, which is faster than the memory bandwidth of typical personal computers (PCs) at\nthis time. Applications from ten years before that ran smoothly on a typical PC have evolved\ninto numerical analysis of complex multidimensional datasets (Ophus, 2019) that require\ndistributed processing on high-performance systems. Furthermore, electron microscopy is\ninteractive and visual, and experiments performed inside electron microscopes (so-called in situ\nexperiments) often rely on fast on-line data processing as the experimental parameters need\nto be adjusted based on the observation results. As a consequence, modern data processing\nsystems for electron microscopy should be designed for very high throughput in combination\nwith short response times for interactive GUI use and closed-loop feedback. That requires\nfundamental changes in the architecture and programming model, and consequently in the\nimplementation of algorithms and user interfaces for electron microscopy applications.\n\nDescription\n\nThe LiberTEM open source platform for high-throughput distributed processing of large-scale\nbinary data sets is developed to fulfill these demanding requirements: Very high throughput\non distributed systems, in combination with a responsive, interactive interface. The current\nfocus for application development is electron microscopy. Nevertheless, LiberTEM is suitable",
+   "margin_text": "DOI: 10.21105/joss.02006\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mark A. Jensen\nReviewers:\n• @alvarolopez\n• @fedorov\n\nSubmitted: 16 December 2019\nPublished: 20 June 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2509,
+   "char_end": 6679,
+   "text": "for any kind of large-scale binary data that has a hyper-rectangular array layout, notably data\nfrom synchrotrons and neutron sources.\nLiberTEM uses a simplified MapReduce (Dean & Ghemawat, 2008) programming model. It\nis designed to run and perform well on PCs, single server nodes, clusters and cloud services.\nOn clusters it can use fast distributed local storage on high-performance SSDs. That way\nit achieves very high aggregate IO performance on a compact and cost-efficient system built\nfrom stock components. On a cluster with eight microblade nodes we could show a mass\nstorage throughput of 46 GB/s for a virtual detector calculation.\nLiberTEM is supported on Linux, Mac OS X and Windows. Other platforms that allow\ninstallation of Python 3 and the required packages will likely work as well. The GUI is running\nin a web browser.\nBased on its processing architecture, LiberTEM offers implementations for various applications of electron microscopy data. That includes basic capabilities such as integrating over\nranges of the input data (virtual detectors and virtual darkfield imaging, for example), and\nadvanced applications such as data processing for strain mapping, amorphous materials and\nphase change materials. More applications will be added as development progresses.\nCompared to established MapReduce-like systems like Apache Spark (Zaharia et al., 2016) or\nApache Hadoop (Patel, Birla, & Nair, 2012), it offers a data model that is similar to NumPy\n(Walt, Colbert, & Varoquaux, 2011), suitable for typical binary data from area detectors, as\nopposed to tabular data in the case of Spark and Hadoop. It includes interfaces to the established Python-based numerical processing tools, supports a number of relevant file formats for\nEM data, and features optimized data paths for numerical data that eliminate unnecessary\ncopies and allow cache-efficient processing.\nCompared to tools such as Dask arrays for NumPy-based distributed computations (Rocklin,\n2015), LiberTEM is developed towards low-latency interactive feedback for GUI display as well\nas future applications for high-throughput distributed live data processing. As a consequence,\ndata reduction operations in LiberTEM are not defined as top-down operations like in the\ncase of Dask arrays that are then broken down into a graph of lower-level operations, but as\nexplicitly defined bottom-up streaming operations that work on small portions of the input\ndata. That way, LiberTEM can work efficiently on smaller data portions that fit into the L3\ncache of typical CPUs.\nWhen compared to Dask arrays that try to emulate NumPy arrays as closely as possible, the\ndata and programming model of LiberTEM is more rigid and closely linked to the way how\nthe data is structured and how reduction operations are performed in the back-end. That\nplaces restrictions on the implementation of operations, but at the same time it is easier to\nunderstand, control and optimize how a specific operation is executed, both in the back-end\nand in user-defined operations. In particular, it is easier to implement complex reductions in\nsuch a way that they are performed efficiently with a single pass over the data.\nThe main focus in LiberTEM has been achieving very high throughput, responsive GUI interaction and scalability for both offline and live data processing. These requirements resulted\nin a distinctive way of handling data in combination with a matching programming model.\nEnsuring compatibility and interoperability with other solutions like Gatan Microscopy Suite\n(GMS), Dask, HyperSpy (Peña et al., 2019), pyXem (Johnstone et al., 2019), pixStem and\nothers is work in progress. They use a similar data model, which makes integration possible,\nin principle. As an example, LiberTEM can be run from within development versions of an\nupcoming GMS release that includes an embedded Python interpreter, and it can already\ngenerate efficient Dask.distributed arrays from the data formats it supports.\nThe online documentation with more details on installation, use, architecture, applications,\nsupported formats, performance benchmarks and more can be found at https://libertem.\ngithub.io/LiberTEM/.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6681,
+   "char_end": 9394,
+   "text": "Live data processing for interactive microscopy and automation of experiments is currently\nunder development. The architecture and programming model of LiberTEM are already\ndeveloped in such a way that current applications will work on live data streams without\nmodification as soon as back-end support is implemented.\n\nAcknowledgements\n\nThis project has received funding from the European Research Council (ERC) under the\nEuropean Union’s Horizon 2020 research and innovation programme (grant agreements No\n780487 - VIDEO and No 856538 - 3D MAGiC).\nThis project has received funding from the European Union’s Horizon 2020 research and innovation programme under grant agreements No 686053 - CritCat and No 823717 - ESTEEM3.\nWe gratefully acknowledge funding from the Initiative and Networking Fund of the Helmholtz\nAssociation within the Helmholtz Young Investigator Group moreSTEM under Contract\nNo. VH-NG-1317 at Forschungszentrum Jülich in Germany.\nWe gratefully acknowledge funding from the Information & Data Science Pilot Project “Ptychography 4.0” of the Helmholtz Association.\nWe kindly acknowledge funding from Google Summer of Code 2019 under the umbrella of the\nPython software foundation.\nSTEMx equipment and software for 4D STEM data acquisition with K2 IS camera courtesy\nof Gatan Inc.\nForschungszentrum Jülich is supporting LiberTEM with funding for personnel, access to its\ninfrastructure and administrative support.\nFurthermore, we wish to thank a large number of people who contributed in various ways\nto LiberTEM. We maintain a full and continuously updated list of creators and contributors\nonline.\n\nReferences\n\nClausen, A., Weber, D., Ruzaeva, K., Migunov, V., Baburajan, A., Bahuleyan, A., Caron, J.,\net al. (2020). LiberTEM/libertem: 0.5.0. Zenodo. doi:10.5281/ZENODO.3763313\nDean, J., & Ghemawat, S. (2008). MapReduce. Communications of the ACM, 51(1), 107.\ndoi:10.1145/1327452.1327492\nJohnstone, D. N., Crout, P., Høgås, S., Martineau, B., Smeets, S., Joonatan Laulainen,\nCollins, S., et al. (2019). Pyxem/pyxem: PyXem 0.9.2. Zenodo. doi:10.5281/ZENODO.\n2649351\nOphus, C. (2019). Four-dimensional scanning transmission electron microscopy (4D-STEM):\nFrom scanning nanodiffraction to ptychography and beyond. Microscopy and Microanalysis, 25(3), 563-582. doi:10.1017/s1431927619000497\nPatel, A. B., Birla, M., & Nair, U. (2012). Addressing big data problem using Hadoop and Map\nReduce. In 2012 Nirma University International Conference on Engineering (NUiCONE).\nIEEE. doi:10.1109/nuicone.2012.6493198\nPeña, F. D. L., Prestat, E., Fauske, V. T., Burdet, P., Jokubauskas, P., Nord, M., Ostasevicius,\nT., et al. (2019). Hyperspy/hyperspy: HyperSpy v1.5.2. Zenodo. doi:10.5281/ZENODO.\n3396791",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9396,
+   "char_end": 10355,
+   "text": "Rocklin, M. (2015). Dask: Parallel computation with blocked algorithms and task scheduling. In Proceedings of the 14th Python in Science Conference. SciPy. doi:10.25080/\nmajora-7b98e3ed-013\nWalt, S. van der, Colbert, S. C., & Varoquaux, G. (2011). The NumPy array: A structure\nfor efficient numerical computation. Computing in Science & Engineering, 13(2), 22-30.\ndoi:10.1109/mcse.2011.37\nWeber, D. (2018). Evolution of IT system and TEM camera performance. Zenodo. doi:10.\n5281/zenodo.2450624\nWeber, D., Clausen, A., & Dunin-Borkowski, R. E. (2020). Next-generation information\ntechnology systems for fast detectors in electron microscopy. In Handbook on Big Data\nand Machine Learning in the Physical Sciences (pp. 83-120). World Scientific. doi:10.\n1142/9789811204579_0005\nZaharia, M., Franklin, M. J., Ghodsi, A., Gonzalez, J., Shenker, S., Stoica, I., Xin, R. S., et\nal. (2016). Apache Spark. Communications of the ACM, 59(11), 56-65. doi:10.1145/\n2934664",
+   "margin_text": ""
+  }
+ ]
+}

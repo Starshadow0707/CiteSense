@@ -1,0 +1,247 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P324",
+ "doi": "10.21105/joss.02435",
+ "title": "OMG: A Scalable and Flexible Simulation and Testing Environment Toolbox for Intelligent Microgrid Control",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.02435.pdf",
+ "pdf_sha256": "d2f8b4a984523e164ccf09dce0d98fcc9dac256bb74e46582840b07da14cd956",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 381,
+   "doc_offset": 381,
+   "heading_end": 388,
+   "bbox": [
+    166.9,
+    283.7,
+    228.2,
+    298.1
+   ],
+   "section_end": 1250
+  },
+  {
+   "heading": "Background on microgrids and their control",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1250,
+   "doc_offset": 1250,
+   "heading_end": 1292,
+   "bbox": [
+    166.9,
+    640.3,
+    453.9,
+    654.6
+   ],
+   "section_end": 2776
+  },
+  {
+   "heading": "State of field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 836,
+   "doc_offset": 2776,
+   "heading_end": 2790,
+   "bbox": [
+    166.9,
+    250.1,
+    252.8,
+    264.5
+   ],
+   "section_end": 3950
+  },
+  {
+   "heading": "Interfaces for control and reinforcement learning",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2010,
+   "doc_offset": 3950,
+   "heading_end": 3999,
+   "bbox": [
+    166.9,
+    461.8,
+    485.1,
+    476.1
+   ],
+   "section_end": 5235
+  },
+  {
+   "heading": "Intended use and targeted audience",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3295,
+   "doc_offset": 5235,
+   "heading_end": 5269,
+   "bbox": [
+    166.9,
+    685.8,
+    402.0,
+    700.2
+   ],
+   "section_end": 5675
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 125,
+   "doc_offset": 5675,
+   "heading_end": 5683,
+   "bbox": [
+    166.9,
+    147.4,
+    222.6,
+    161.8
+   ],
+   "section_end": 7274
+  },
+  {
+   "heading": "Examples",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1724,
+   "doc_offset": 7274,
+   "heading_end": 7282,
+   "bbox": [
+    166.9,
+    518.2,
+    228.3,
+    532.6
+   ],
+   "section_end": 7852
+  },
+  {
+   "heading": "Availability and installation",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2302,
+   "doc_offset": 7852,
+   "heading_end": 7881,
+   "bbox": [
+    166.9,
+    657.0,
+    343.6,
+    671.3
+   ],
+   "section_end": 8341
+  },
+  {
+   "heading": "Individual contributions of the authors",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 8341,
+   "heading_end": 8380,
+   "bbox": [
+    166.9,
+    100.2,
+    418.1,
+    114.5
+   ],
+   "section_end": 9014
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 673,
+   "doc_offset": 9014,
+   "heading_end": 9030,
+   "bbox": [
+    166.9,
+    312.0,
+    291.7,
+    326.3
+   ],
+   "section_end": 9280
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 939,
+   "doc_offset": 9280,
+   "heading_end": 9290,
+   "bbox": [
+    166.9,
+    404.0,
+    237.6,
+    418.3
+   ],
+   "section_end": 11800
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 1938,
+   "text": "OMG: A Scalable and Flexible Simulation and Testing\nEnvironment Toolbox for Intelligent Microgrid Control\n\nStefan Heid1, Daniel Weber2, Henrik Bode2, Eyke Hüllermeier1, and\nOliver Wallscheid2\n\n1 Chair of Intelligent Systems and Machine Learning, Paderborn University, Paderborn, Germany 2\nChair of Power Electronics and Electrical Drives, Paderborn University, Paderborn, Germany\n\nSummary\n\nThe OpenModelica Microgrid Gym (OMG) toolbox provides a transient simulation framework\nfor local energy grids based on power electronic converters. OpenModelica is used as the\nbackend, allowing users to set up arbitrary electric grid designs via its well-known graphical\nuser interface in a plug-and-play fashion (Fritzson et al., 2018). Simulations can be configured\nusing a python interface, making it easy to integrate software modules for the realization and\ntesting of closed control loops. In addition, the OpenAI Gym interface is provided to connect\ndata-driven reinforcement learning algorithms for investigating intelligent microgrid control\napproaches (Brockman et al., 2016).\n\nFig. 1: Overview of the interconnections between the different parts of the OMG toolbox.\nThe OpenModelica and OpenAIGym logos are the property of their respective owners.\n\nBackground on microgrids and their control\n\nMicro- and smart-grids (MSG) play an important role for integrating renewable energy sources\nin conventional electricity grids and for providing power supply in remote areas (Lund, Østergaard, Connolly, & Mathiesen, 2017). Due to their high efficiency and flexibility, power\nelectronic converters are largely used to drive modern MSG. Power electronics describes the\napplication of solid-state electronics to the control and conversion of electric power, which is\nlargely performed with semiconductor switching devices such as diodes or power transistors.\nThis includes energy conversion in terms of voltage and current amplitude, frequency and",
+   "margin_text": "DOI: 10.21105/joss.02435\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: David Hagan\nReviewers:\n• @katyhuff\n• @gonsie\n\nSubmitted: 26 May 2020\nPublished: 05 October 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 1940,
+   "char_end": 5548,
+   "text": "phase angle, as well as the number of phases between two or more electrical energy systems\nto be connected.\nControlling MSGs is a challenging task due to the high requirements on energy availability,\nsafety, and voltage quality. This is particularly demanding due to the wide range of different\nMSG topologies depending on their field of application like industrial campuses, residential\nareas or remote off-grid electrification (Kroposki et al., 2008). This results in high demand for\ncomprehensive testing of new control concepts during their development phase and comparisons with the state of the art to ensure their feasibility. This applies in particular to data-driven\ncontrol approaches such as reinforcement learning (RL), the stability and operating behavior\nof which cannot be evaluated a priori (Garcıa & Fernández, 2015).\n\nState of field\n\nOMG is a Python-based package for the modeling and simulation of microgrids based on power\nelectronic energy conversion. The OpenModelica (Fritzson et al., 2018) library enables the\nuser to define their microgrid (i.e. a local electricity grid containing arbitrary sources, storages\nand loads) in a flexible and scalable way or to use certain predefined example grids. Due\nto the component-oriented modeling framework based on OpenModelica, dynamic processes\non small time scales are in focus, which allows for accurate control and test investigations\nduring transients and steady-state. This is an essential difference to already available opensource solutions for the simulation of electrical energy networks, which, in contrast, generally\ndepict large-scale transmission networks with abstracted models in the (quasi)-stationary state\n(e.g. PyPSA (Brown, Hörsch, & Schlachtberger, 2018) or Pandapower (Thurner et al., 2018)).\nIn addition to the pure modeling and simulation of microgrids, basic building blocks for setting\nup a hierarchical control framework on the inner and primary level (Guerrero, Chandorkar, Lee,\n& Loh, 2013) are provided with OMG.\n\nInterfaces for control and reinforcement learning\n\nThe API is designed to provide a user-friendly interface to connect a modeled microgrid (the\nsimulation environment) with a wide range of control methods such as classical linear feedback\ncontrol or model predictive control techniques (cf. Fig. 1). Moreover, the standardized\nOpenAI Gym interface (Brockman et al., 2016) is also available for training data-driven control\napproaches like RL. This enables users who want to integrate contemporary open-source\nPython-based RL toolboxes such as Stable Baselines3 (Raffin et al., 2019), TF-Agents\n(Guadarrama et al., 2018) or keras-rl (Plappert, 2016). Many auxiliary functionalities for\nthe essential operation of microgrids are shipped with OMG such as coordinate transformations\nfor basic controller classes, monitoring wrappers, and phase-locked loops for frequency and\nphase angle extraction. Following this structure, nearly every control approach, including\ndata-driven RL, can be implemented and tested with OMG in a relatively short amount of time.\nTo highlight the challenges of data-driven control approaches in safety-critical environments,\napplication examples using safe Bayesian optimization (Berkenkamp, 2020) for automated\ncontroller design are provided in the toolbox.\n\nIntended use and targeted audience\n\nOMG is designed to be used by students, academics, and industrial researchers in the field of\ncontrol and energy engineering and data science. The primary objective of the toolbox is to\nfacilitate entry for new users into the modeling, control, and testing of microgrids and to",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5550,
+   "char_end": 8339,
+   "text": "provide a platform on which different control methods (including RL) can be compared under\ndefined conditions (benchmarks).\n\nFeatures\n\nThe OMG toolbox provides the following key features:\n\n• A library for the scalable and flexible design of local electricity grids in OpenModelica.\nUsers can select between a wide range of different grid components and connect them\nin a plug-and-play approach.\n• Dynamic simulation of local electricity grids on component level including single and\nmulti-phase systems as well as AC and DC operation.\n• Easy exchange of models between computing platforms and simulation of the models\nby using the FMI 2.0 standard (Modelica Association, 2020) with C++ code inside and\nPyFMI (Modelon AB, 2020) for access in Python. Appropriate numeric solvers for the\nunderlying system of ordinary differential equations can be easily chosen within the usual\nPython packages (e.g. SciPy) due to the usage of co-simulation.\n• Calculation, evaluation and monitoring of every single time step covering states, action\nand auxiliary quantities provides an interface for manual or automated inspection. The\nlatter is particularly useful for the automatic training of data-driven control approaches\nsuch as reinforcement learning.\n• Large variety of predefined and parameterizable controllers (droop, voltage, current in\nmulti- and singlephase) available, easy implementation of user-defined control structures\npossible.\n• Monitoring tools to follow the live performance of the RL agent and to map the overall\ngrid behaviour depending of each selected parameter set\n• Interesting use cases applying safe data-driven learning to highlight the requirement of\nsafety in a delicate control environment are available.\n\nExamples\n\nDetailed examples are shown in the OMG whitepaper (https://arxiv.org/pdf/2005.04869.pdf)\nincluding the implementation and evaluation of a safe Bayesian controller (Berkenkamp, 2020).\nThe SafeOpt learning algorithm is applied to an automatic controller tuning problem with\nsafety-relevant state constraints in different microgrid topologies (e.g. different number of\ninverters, load characteristics). Furthermore, the provided evaluation tools enable users to\ncompare the performance of different RL algorithms against each other and against manually\ntuned inverters.\n\nAvailability and installation\n\nOMG is supported and tested on Linux and Windows. Mac users are asked to run this toolbox\non a Linux VM. The package should be installed in a conda environment. PyFMI can be installed via conda install -c conda-forge pyfmi, the OMG package by pip Python package manager using pip install openmodelica_microgrid_gym command. The source\ncode, guide and datasets are available on the GitHub repository (https://github.com/upb-lea/\nopenmodelica-microgrid-gym).",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8341,
+   "char_end": 10976,
+   "text": "Individual contributions of the authors\n\nFollowing are shown the main fields of each individual contributor of OMG:\n\n• S. Heid: Main software architecture, software module integration, unit tests\n\n• D. Weber: Application examples, control-related auxiliary features (e.g. basic expert\ncontrollers), unit tests\n\n• H. Bode: Design of the specific OpenModelica library created for OMG, grid modelling\nand simulation, data transfer between OpenModelica and Python, unit tests\n\n• O. Wallscheid: Concept design and idea generation, testing and technical feedback,\nadministrative project management\n\n• E. Hüllermeier: Administrative project management, concept-oriented feedback\n\nAcknowledgements\n\nThe authors kindly acknowledge the valuable contributions and advice regarding grid and\ncontroller design by Jarren Lange. The authors would also like to acknowledge the funding\nand support of this work by the Paderborn University research grant.\n\nReferences\n\nBerkenkamp, F. (2020). SafeOpt: Safe Bayesian Optimization. Retrieved from https://\ngithub.com/befelix/SafeOpt\nBrockman, G., Cheung, V., Pettersson, L., Schneider, J., Schulman, J., Tang, J., & Zaremba,\nW. (2016). OpenAI gym. Retrieved from https://arxiv.org/abs/1606.01540\nBrown, T., Hörsch, J., & Schlachtberger, D. (2018). PyPSA: Python for Power System\nAnalysis. Journal of Open Research Software, 6(1). doi:10.5334/jors.188\nFritzson, P., Pop, A., Asghar, A., Bachmann, B., Braun, W., Braun, R., Buffoni, L., et al.\n(2018). The OpenModelica Integrated Modeling, Simulation and Optimization Environment. In. doi:10.3384/ecp18154206\nGarcıa, J., & Fernández, F. (2015). A comprehensive survey on safe reinforcement learning.\nJournal of Machine Learning Research, 16(1), 1437-1480.\nGuadarrama, S., Korattikara, A., Ramirez, O., Castro, P., Holly, E., Fishman, S., Wang, K.,\net al. (2018). TF-Agents: A library for reinforcement learning in tensorflow. GitHub\nrepository. https://github.com/tensorflow/agents. Retrieved from https://github.com/\ntensorflow/agents\nGuerrero, J. M., Chandorkar, M., Lee, T., & Loh, P. C. (2013). Advanced Control Architectures for Intelligent Microgrids, Part I: Decentralized and Hierarchical Control. IEEE\nTransactions on Industrial Electronics, 60(4), 1254-1262. doi:10.1109/TIE.2012.2194969\nKroposki, B., Lasseter, R., Ise, T., Morozumi, S., Papathanassiou, S., & Hatziargyriou, N.\n(2008). Making Microgrids Work. IEEE Power and Energy Magazine, 6(3), 40-53. doi:10.\n1109/MPE.2008.918718\nLund, H., Østergaard, P. A., Connolly, D., & Mathiesen, B. V. (2017). Smart Energy and\nSmart Energy Systems. Energy, 137, 556-565. doi:10.1016/j.energy.2017.05.123",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10978,
+   "char_end": 11800,
+   "text": "Modelica Association. (2020). Functional Mock-up Interface. Retrieved from https://\nfmi-standard.org/\nModelon AB. (2020). PyFMI. Retrieved from https://github.com/modelon-community/\nPyFMI\nPlappert, M. (2016). Keras-rl. GitHub repository. https://github.com/keras-rl/keras-rl;\nGitHub. Retrieved from https://github.com/keras-rl/keras-rl\nRaffin, A., Hill, A., Ernestus, M., Gleave, A., Kanervisto, A., & Dormann, N. (2019). Stable\nbaselines3. GitHub repository. https://github.com/DLR-RM/stable-baselines3; GitHub.\nThurner, L., Scheidler, A., Schäfer, F., Menke, J., Dollichon, J., Meier, F., Meinecke, S., et al.\n(2018). Pandapower: An Open-Source Python Tool for Convenient Modeling, Analysis,\nand Optimization of Electric Power Systems. IEEE Transactions on Power Systems, 33(6),\n6510-6521. doi:10.1109/TPWRS.2018.2829021",
+   "margin_text": ""
+  }
+ ]
+}

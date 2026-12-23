@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P626",
+ "doi": "10.21105/joss.01989",
+ "title": "pylustrator: code generation for reproducible figures for publication",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.01989.pdf",
+ "pdf_sha256": "146305471062c45ad5ea619148617e3ec6d976c88c694578f71c7eb2586b268b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Background",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 154,
+   "doc_offset": 154,
+   "heading_end": 164,
+   "bbox": [
+    166.9,
+    258.8,
+    244.8,
+    273.1
+   ],
+   "section_end": 3184
+  },
+  {
+   "heading": "Algorithm and Examples",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3184,
+   "heading_end": 3206,
+   "bbox": [
+    166.9,
+    100.2,
+    327.3,
+    114.5
+   ],
+   "section_end": 7323
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2420,
+   "doc_offset": 7323,
+   "heading_end": 7333,
+   "bbox": [
+    166.9,
+    698.1,
+    237.3,
+    712.5
+   ],
+   "section_end": 7685
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 165,
+   "doc_offset": 7685,
+   "heading_end": 7701,
+   "bbox": [
+    166.9,
+    148.5,
+    291.7,
+    162.8
+   ],
+   "section_end": 7867
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 347,
+   "doc_offset": 7867,
+   "heading_end": 7877,
+   "bbox": [
+    166.9,
+    228.8,
+    237.6,
+    243.1
+   ],
+   "section_end": 9629
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3182,
+   "text": "pylustrator: code generation for reproducible figures for\npublication\n\nRichard Gerum1\n\n1 Department of Physics, University of Erlangen-Nürnberg, Germany\n\nBackground\n\nIn recent years, more and more researchers have called attention to a growing “reproducibility\ncrisis” (Sayre & Riegelman, 2018). An important factor contributing to problems in the\nreproducibility of results from published studies is the unavailability of the raw data from the\noriginal experiment and the unavailability of the methods or code used for the analysis of raw\ndata (Baker & Penny, 2016). One major step to overcome these shortcomings is publishing\nall raw data and a documented version of the code used for analysis (Baker, 2016). Ideally,\nanyone interested should be able to download the raw data and reproduce the figures of the\npublication exactly.\nTo address the issue of data availability, researchers are encouraged to make their data available in online repositories such as Dryad (“Dryad,” n.d.). However, these data are useless\nunless the complete analysis procedure, including all analysis and visualisation steps, can be\ncomprehended by other scientists. The best way to achieve this is to provide a complete, welldocumented analysis code, including all important steps from the basic artifact corrections to\nthe final plot to be published. Open source scripting languages such as Python (Van Rossum\n& Drake Jr, 1995) or R (R Core Team, 2019) are ideal for such code because open source\nlanguages are accessible to everyone. In addition, interpreted languages do not need to be\ncompiled, therefore present fewer obstacles for the user to run the code. The final part of the\ndata analysis is the visualisation, which is crucial for communicating the results (Tufte, 1893).\nThis paper deals with the visualization step, consisting of two parts: generating simple plots\nfrom data, and composing meaningful figures from these plots.\nThe first part of generating the building blocks of figures, the plots, is already covered in various\ntoolkits, e.g., Matplotlib (Hunter, 2007), Bokeh (Bokeh Development Team, 2019) or Seaborn\n(Waskom et al., 2017). There already exist some software that records user interactions to\ngenerate 3D plots (Ahrens, Geveci, & Law, 2005, p. @westenberger2008avizo,@dragonfly),\nbut no convenient Python toolkit is yet available to generate reproducible figures from simple\nplots scripts. Matplotlib offers figures composed of several subplots, but to create a complete,\npublication-ready figure a lot of code is needed to add all formatting, annotation and styling\ncommands. Users often prefer graphical tools like image manipulation software, e.g., GIMP\n(GIMP Development Team, 2019) or Inkscape (Team, 2019). These offer great flexibility,\nbut do not provide a reproducible way of generating figures and bear the risk of accidentally\nchanging data points. It is also important to note that when using an image manipulation\nsoftware, every small change in the analysis requires re-editing the figure in the image manipulation software. This process slows down the creation of figures and is prone to errors. The\npylustrator package was developed to address this issue.",
+   "margin_text": "DOI: 10.21105/joss.01989\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Lorena A Barba\nReviewers:\n• @story645\n• @tacaswell\n\nSubmitted: 04 October 2019\nPublished: 20 July 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 189.0,
+   "char_start": 3184,
+   "char_end": 4901,
+   "text": "Algorithm and Examples\n\nPylustrator fills the gap from single plots to complete figures via a code-generation algorithm\nthat converts user input into Python code for reproducible figure assembly (Fig. 1). Minor\nchanges to the analysis or new data only require re-execution of the code to update the figure.\n\na\nb\n8\n15\n6\n8\n10\n15\n7\n4\n\n6\n\ncompose figure\n5\nwith pylustrator\n2\n10\n5\n0\n0\n4\nA B\n5\n10\n5\n3\nA\nc\n2\n2\n0\n1\n\n0\n0\n1\n2\n2.5 5.0 7.5 10.0\n0.0 0.5 1.0\n\n2\n0.0\n0.5\n1.0\n1.5\n2.0\ngenerate\ntime\n\ncode\n\n#% start: automatic generated code from pylustrator\nplt.figure(1).set_size_inches(8.000000/2.54, 8.000000/2.54, forward=True)\nplt.figure(1).axes[0].set_position([0.191879, 0.148168, 0.798133, 0.742010])\nplt.figure(1).axes[0].set_xlabel(\"data x\")\nplt.figure(1).axes[0].set_ylabel(\"data y\")\nplt.figure(1).axes[1].set_position([0.375743, 0.603616, 0.339534, 0.248372])\nplt.figure(1).axes[1].set_xlabel(\"data x\")\nplt.figure(1).axes[1].set_ylabel(\"data y\")\nplt.figure(1).axes[1].set_ylim(-40.0, 90.0)\n#% end: automatic generated code from pylustrator\n\nFigure 1: Example of composing a figure with pylustrator.\n\nUsing pylustrator in any Python file that uses Matplotlib to plot data requires only the\naddition of two lines of code:\n\nimport pylustrator\npylustrator.start()\n\nThe Matplotlib figure is then displayed in an interactive window (Fig. 2) when the command\nplt.show() is called. In this interactive window pylustrator allows the user to:\n\nresize and position plots by dragging with the mouse\nadjust the position of plots legends\nalign elements easily through automatic “snap-in” mechanism\nchange the size of the whole figure in cm/inch\nadd text and annotations and change their style and color\nadjust plot ticks and tick labels",
+   "margin_text": "2.0\n\n1.5\n\n1.0\n\n0.5\n\n0.0\n\n0.5\n\n1.0\n\n1.5\n\n2.0\n\n0\n\n•\n•\n•\n•\n•\n•"
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4903,
+   "char_end": 7518,
+   "text": "plot preview\n\noverview\ncolor\nof elements\neditor\n\nproperties\nof element\n\nFigure 2: The interface of pylustrator. The user can view the elements of the plot, edit their\nproperties, edit them in the plot preview and experiment with different color schemes.\n\npylustrator tracks all changes to the figure and translates them into Python code. To do\nso, the internal representation of changes has to fulfill some requirements. Changes need to be\nable to be replaced by newer changes that affect the same property of the same object, they\nneed to be able to be converted to code, and changes need to be retrieved from generated\ncode when loading a file that has already pylustrator-generated code in it.\nEach change is defined by two parts: the affected object (e.g., a text object) and the affected\nproperty (e.g., its color). If a change has the same object and property as a previous change,\nit overwrites the previous change.\nChanges are converted to code by first serializing the affected object by iteratively going up the\nparent-child tree from, e.g., a text object, to the axis that contains the text to the figure that\ncontains the axis. From this dependency relation, a Python code segment is generated (e.g.,\nplt.figure(1).axes[0].texts[0], the first text of the first axis of figure 1). Then the\nproperty command is added (e.g., .set_color(\"#ff0000ff\")). When saving, pylustrator\nintrospects its current execution stack to find the line of code from where it was called and\ninserts the automatically generated code directly before the command calling pylustrator.\nWhen a file with automatically generated code is loaded (see code example in figure 1),\npylustrator splits all the automatically generated lines into the affected objects and affected\nproperties. New changes, where both the affected object and the affected property match a\nprevious change, overwrite the previous change. This ensures that previously generated code\ncan be loaded appropriately, and saving the same figure multiple times does not generate the\nline of code for this change multiple times.\nIt is important to note that the automatically generated code only relies on Matplotlib and\ndoes not need the pylustrator package anymore. Thus, the pylustrator import can later\nbe removed to allow sharing the code without an additional introduced dependency.\nThe documentation of pylustrator can be found on https://pylustrator.readthedocs.org.\n\nConclusion\n\nThis packages offers an improvement to create publishable figures from single plots based on\nan open source Python library called pylustrator. The figures can be arranged by drag-and-",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7520,
+   "char_end": 9629,
+   "text": "drop, and the pylustrator library generates the corresponding code. This library provides a\nvaluable contribution to improve reproducibility of scientific results.\n\nAcknowledgements\n\nWe acknowledge testing, support and feedback from Christoph Mark, Sebastian Richter, and\nAchim Schilling and Ronny Reimann for the design of the Pylustrator Logo.\n\nReferences\n\nAhrens, J., Geveci, B., & Law, C. (2005). Paraview: An end-user tool for large data visualization. In The visualization handbook (pp. 717-731). Elsevier München. doi:10.1016/\nB978-012387582-2/50038-1\nBaker, M. (2016). Why scientists must share their research code. Nature News. doi:10.1038/\nnature.2016.20504\nBaker, M., & Penny, D. (2016, May). Is there a reproducibility crisis? doi:10.1038/533452A\nBokeh Development Team. (2019). Bokeh: Python library for interactive visualization. Retrieved from https://bokeh.org/\nDragonfly. (n.d.). https://www.theobjects.com/dragonfly/.\nDryad. (n.d.). https://datadryad.org.\nGIMP Development Team. (2019). GIMP:GNU image manipulation program. Retrieved from\nhttps://gimp.org/\nHunter, J. D. (2007). Matplotlib: A 2D graphics environment. Comput. Sci. Eng., 9(3),\n90-95. doi:10.1109/MCSE.2007.55\nR Core Team. (2019). R: A language and environment for statistical computing. Vienna,\nAustria: R Foundation for Statistical Computing. Retrieved from https://www.R-project.\norg\nSayre, F., & Riegelman, A. (2018). The reproducibility crisis and academic libraries. College\n& Research Libraries, 79(1), 2. doi:10.5860/crl.79.1.2\nTeam, T. I. (2019). Inkscape. Retrieved from https://inkscape.org/\nTufte, E. (1893). The visual display of quantitative information. Cheshire, Connecticut:\nGraphics Press.\nVan Rossum, G., & Drake Jr, F. L. (1995). Python tutorial. Centrum voor Wiskunde en\nInformatica Amsterdam, The Netherlands.\nWaskom, M., Botvinnik, O., O’Kane, D., Hobson, P., Lukauskas, S., Gemperline, D. C.,\nAugspurger, T., et al. (2017, September). Mwaskom/seaborn: V0.8.1 (september 2017).\ndoi:10.5281/zenodo.883859\nWestenberger, P. (2008). AVIZO-3D visualization framework. In Geoinformatics conference\n(pp. 1-11).",
+   "margin_text": ""
+  }
+ ]
+}

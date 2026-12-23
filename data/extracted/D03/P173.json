@@ -1,0 +1,199 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P173",
+ "doi": "10.21105/joss.07830",
+ "title": "jaxKAN: A unified JAX framework for Kolmogorov-Arnold Networks",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.07830.pdf",
+ "pdf_sha256": "c21feeaddfd8087b353d772ae3b789973477293da5db6ed3f6db92d57a157712",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 336,
+   "doc_offset": 336,
+   "heading_end": 343,
+   "bbox": [
+    166.9,
+    279.5,
+    223.2,
+    293.4
+   ],
+   "section_end": 1334
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1334,
+   "doc_offset": 1334,
+   "heading_end": 1351,
+   "bbox": [
+    166.9,
+    455.7,
+    279.9,
+    469.6
+   ],
+   "section_end": 4140
+  },
+  {
+   "heading": "Core Functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 805,
+   "doc_offset": 4140,
+   "heading_end": 4158,
+   "bbox": [
+    166.9,
+    228.0,
+    277.3,
+    241.9
+   ],
+   "section_end": 4246
+  },
+  {
+   "heading": "Layer Selection",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 911,
+   "doc_offset": 4246,
+   "heading_end": 4261,
+   "bbox": [
+    166.9,
+    280.8,
+    243.5,
+    292.4
+   ],
+   "section_end": 5051
+  },
+  {
+   "heading": "Network Methods",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1716,
+   "doc_offset": 5051,
+   "heading_end": 5066,
+   "bbox": [
+    166.9,
+    494.5,
+    257.6,
+    506.1
+   ],
+   "section_end": 5989
+  },
+  {
+   "heading": "PIKAN utilities",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2654,
+   "doc_offset": 5989,
+   "heading_end": 6004,
+   "bbox": [
+    166.9,
+    660.3,
+    245.8,
+    671.9
+   ],
+   "section_end": 6399
+  },
+  {
+   "heading": "Case Study",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6399,
+   "heading_end": 6409,
+   "bbox": [
+    166.9,
+    102.0,
+    235.8,
+    115.9
+   ],
+   "section_end": 7698
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 307,
+   "doc_offset": 7698,
+   "heading_end": 7708,
+   "bbox": [
+    166.9,
+    167.4,
+    231.8,
+    181.3
+   ],
+   "section_end": 11048
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3333,
+   "text": "jaxKAN: A unified JAX framework for\nKolmogorov-Arnold Networks\nSpyros Rigas 1¶ and Michalis Papachristou 2\n\n1 Department of Digital Industry Technologies, School of Science, National and Kapodistrian University\nof Athens 2 Department of Physics, School of Science, National and Kapodistrian University of Athens ¶\nCorresponding author\n\nSummary\n\njaxKAN is a JAX-based library for building and training Kolmogorov-Arnold Networks (KANs)\n(Liu et al., 2024), built on Flax’s NNX (Heek et al., 2024) with Optax (DeepMind et al., 2020)\nfor optimization. It provides a broad selection of layer implementations - from the original KAN\ndesign to more recent or efficient variants - and unifies them under a single interface. Beyond\nbasic model instance definition and training, jaxKAN supports class-inherent adaptive training\nmethods (e.g., grid updates) and provides utilities that address performance limitations in\nthe original KAN framework. KANs from jaxKAN can be used in any setting where standard\nmultilayer perceptrons (MLPs) would otherwise be employed as the underlying architecture,\nalthough the library includes specialized utilities for adaptive Partial Differential Equation\n(PDE) solving tasks, thus placing emphasis on scientific applications with Physics-Informed\nKolmogorov-Arnold Networks (PIKANs) (Shukla et al., 2024).\n\nStatement of need\n\nThe recent introduction of KANs (Liu et al., 2024) in machine learning provided an alternative\nto traditional MLPs by making the network activation functions trainable, through expansions\nin terms of basis functions - originally B-splines. This novel idea proved to be effective across\ndiverse applications, from engineering to scientific computing. Consequently, KANs were\nextended to incorporate alternative basis functions, such as polynomial (Sidharth et al., 2024)\nor trigonometric (Gist Noesis, 2024) functions. Moreover, more efficient architectures were\nproposed to overcome performance bottlenecks in the original design (Blealtan, 2024). As a\nresult, a growing body of research has explored new ways to build, refine and utilize KANs, yet\na comprehensive, high-performance software framework that integrates these ideas under one\nroof has been lacking.\nExisting libraries only partially address this need. For instance, pykan (Liu, 2024), the original\nPyTorch-based (Paszke et al., 2019) KAN implementation, does not provide expandability\nto multiple layer types. Similarly, frameworks like NeuroMANCER (Drgona et al., 2023), while\nvaluable for physics-informed applications, restrict KAN usage mainly to scientific computing\ntasks via the use of high-level APIs, thus limiting their applicability for other types of problems\nor low-level integration into novel deep learning architectures. Additionally, while decentralized\nrepositories exist for individual KAN layer types, there is no unified approach to constructing and\ntraining KANs, making it challenging to combine them into hybrid architectures or incorporate\nthem into broader workflows. This fragmented landscape perpetuates the tendency towards\nassembling custom, case-specific solutions by researchers and practitioners.\njaxKAN fills this gap by providing a JAX-native codebase that encompasses multiple KAN layer\ntypes, from the original B-spline-based approach to alternative variants. Through its unified",
+   "margin_text": "DOI: 10.21105/joss.07830\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Fabian Scheipl\nReviewers:\n• @kazewong\n• @ColCarroll\n\nSubmitted: 09 January 2025\nPublished: 07 April 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3335,
+   "char_end": 6397,
+   "text": "interface, users can not only choose from various basis expansions but also utilize built-in\nadaptive routines - such as grid updates, adaptive state transitions, or basis order extension -\nto tackle problems where static representations underperform. Moreover, it delivers specialized\nutilities for the adaptive training of PIKANs, a field where KANs have proven to be equally or\neven more efficient than MLPs in several occasions (Rigas et al., 2024; Shukla et al., 2024).\nAt the time of writing, jaxKAN has been used in a series of academic works relevant to PDE\nproblems (Howard, Jacob, Murphy, et al., 2024; Howard, Jacob, & Stinis, 2024; Jacob et al.,\n2024; Rigas et al., 2024), and has showcased significantly faster performance compared to the\noriginal pykan implementation (Rigas et al., 2024).\n\nCore Functionality\nIn the following, a brief discussion on the core functionality of jaxKAN is provided.\n\nLayer Selection\nIn jaxKAN, KANs are built as instances of the KAN class, which comprises one or more\nKolmogorov-Arnold layers. These layers are defined within the jaxkan.layers module, which\ncurrently includes five types:\n• base: the original B-spline-based layer.\n• spline: the efficient variant of the original B-spline-based layer (Blealtan, 2024).\n• cheby: a layer using Chebyshev polynomials.\n• mod-cheby: a layer using Chebyshev polynomials without incorporating trigonometric\nfunctions for their calculation (Shukla et al., 2024).\n• fourier: a layer utilizing sines and cosines as basis functions.\nWhile these cover the most commonly used basis functions, the library will remain under active\ndevelopment, aiming to add further variants as research continues and identifies promising\nnew options.\n\nNetwork Methods\nEach KAN instance provides three primary methods: initialization for customizing layer\nparameters, a forward pass for passing inputs through the network, and an update_grids\nmethod for in-place adjustments to each layer’s grid. In particular, the update_grids method\ncan be called during training with a new grid size as its argument to extend the network’s\ncurrent grid and subsequently adapt the extended grid to the training data. Although grid\nupdates are naturally interpreted in spline-based layers, they also extend to other types: for\nChebyshev layers, the method increases the degree of the polynomial basis functions, while\nin Fourier layers the method adds more terms to the Fourier sums. Notably, this method\nrequires a technique to solve batched least-squares problems in parallel - an operation currently\nnot supported natively by JAX libraries but implemented internally in jaxKAN for optimal\nperformance.\n\nPIKAN utilities\nBeyond its low-level KAN functionality, jaxKAN supplies dedicated utilities for PIKANs. Users\nwishing to fine-tune every detail can extend the KAN class to their own needs, as illustrated in\nthe documentation’s tutorials. Alternatively, a higher-level train_PIKAN function automates\nthe end-to-end adaptive training loop, allowing a PIKAN to solve a forward PDE problem with\nminimal overhead.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6399,
+   "char_end": 7389,
+   "text": "Case Study\nAs a case study, the Allen-Cahn equation, defined by\n\n𝜕𝑢\n𝜕2𝑢\n− 𝐷\n+ 5 (𝑢3 − 𝑢) = 0,\n(1)\n𝜕𝑡\n𝜕𝑥2\n\nfor 𝐷 = 10−3 in the Ω = [0, 1] × [−1, 1] domain, subject to the boundary conditions\n\n𝑢 (𝑡 = 0, 𝑥) = 𝑥2 cos (𝜋𝑥) ,\n\n𝑢 (𝑡, 𝑥 = −1) = 𝑢 (𝑡, 𝑥 = 1) = −1,\n\nis solved, by training a network of spline layers for 5 ⋅ 104 epochs.\n\nFigure 1: Upper row: reference solution to Equation 1. Middle row: approximation by vanilla PIKAN\n(left) and adaptive PIKAN (right). Lower row: absolute errors relative to the reference solution.\n\nThe reference solution to Equation 1 is depicted in the upper row of Figure 1; since the\nAllen-Cahn equation does not have an analytical solution, the reference solution used by Wu et\nal. (2023) is adopted herein. The plots in the middle row of Figure 1 depict two approximate\nsolutions, corresponding to the results obtained after training a vanilla PIKAN, i.e., a PIKAN\ntrained without adopting adaptive techniques, (left) and an adaptively trained PIKAN (right).",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7391,
+   "char_end": 10768,
+   "text": "Finally, the lower row of Figure 1 showcases the absolute error corresponding to each PIKAN’s\napproximation, relative to the reference. This example highlights the benefits of adaptive\ntraining, as the vanilla PIKAN fails to capture the details of the reference solution, especially\nin the 𝑡 ≥ 0.3 region.\n\nReferences\n\nBlealtan. (2024). An Efficient Implementation of Kolmogorov-Arnold Network. In GitHub\nrepository. GitHub. https://github.com/Blealtan/efficient-kan\nDeepMind, Babuschkin, I., Baumli, K., Bell, A., Bhupatiraju, D., Bruce, J., Buchlovsky, P.,\nBudden, D., Cai, T., Clark, A., Danihelka, I., Dedieu, A., Fantacci, C., Godwin, J., Jones,\nC., Hemsley, R., Hennigan, T., Hessel, M., Hou, S., … Viola, F. (2020). The DeepMind\nJAX Ecosystem. In GitHub repository. GitHub. https://github.com/google-deepmind\nDrgona, J., Tuor, A., Koch, J., Shapiro, M., Jacob, B., & Vrabie, D. (2023). NeuroMANCER:\nNeural Modules with Adaptive Nonlinear Constraints and Efficient Regularizations. In\nGitHub repository. GitHub. https://github.com/pnnl/neuromancer\nGist Noesis. (2024). FourierKAN. In GitHub repository. GitHub. https://github.com/\nGistNoesis/FourierKAN\nHeek, J., Levskaya, A., Oliver, A., Ritter, M., Rondepierre, B., Steiner, A., & van Zee, M.\n(2024). Flax: A neural network library and ecosystem for JAX. In GitHub repository.\nGitHub. https://github.com/google/flax\nHoward, A. A., Jacob, B., Murphy, S. H., Heinlein, A., & Stinis, P. (2024). Finite basis\nKolmogorov-Arnold networks: domain decomposition for data-driven and physics-informed\nproblems. ArXiv e-Prints. https://arxiv.org/abs/2406.19662\nHoward, A. A., Jacob, B., & Stinis, P. (2024). Multifidelity Kolmogorov-Arnold Networks.\nArXiv e-Prints. https://arxiv.org/abs/2410.14764\nJacob, B., Howard, A. A., & Stinis, P. (2024). SPIKANs: Separable Physics-Informed\nKolmogorov-Arnold Networks. ArXiv e-Prints. https://arxiv.org/abs/2411.06286\nLiu, Z. (2024). Kolmogorov-Arnold Networks (KANs). In GitHub repository. GitHub. https:\n//github.com/KindXiaoming/pykan\nLiu, Z., Wang, Y., Vaidya, S., Ruehle, F., Halverson, J., Soljačić, M., Hou, T. Y., & Tegmark,\nM. (2024). KAN: Kolmogorov-Arnold Networks. ArXiv e-Prints. https://arxiv.org/abs/\n2404.19756\nPaszke, A., Gross, S., Massa, F., A., L., Bradbury, J., Chanan, G., Killeen, T., Lin, Z.,\nGimelshein, N., Antiga, L., Desmaison, A., Köpf, A., Yang, E., DeVito, Z., Raison, M.,\nTejani, A., Chilamkurthy, S., Steiner, B., Fang, L., … Chintala, S. (2019). PyTorch:\nAn Imperative Style, High-Performance Deep Learning Library. ArXiv e-Prints. https:\n//arxiv.org/abs/1912.01703\nRigas, S., Papachristou, M., Papadopoulos, T., Anagnostopoulos, F., & Alexandridis, G. (2024).\nAdaptive Training of Grid-Dependent Physics-Informed Kolmogorov-Arnold Networks. IEEE\nAccess, 12, 176982. https://doi.org/10.1109/ACCESS.2024.3504962\nShukla, K., Toscano, J. D., Wang, Z., Zou, Z., & Karniadakis, G. E. (2024). A comprehensive\nand FAIR comparison between MLP and KAN representations for differential equations\nand operator networks. Computer Methods in Applied Mechanics and Engineering, 431,\n117290. https://doi.org/10.1016/j.cma.2024.117290\nSidharth, S. S., Keerthana, A. R., Gokul, R., & Anas, K. P. (2024). Chebyshev Polynomial-\nBased Kolmogorov-Arnold Networks: An Efficient Architecture for Nonlinear Function\nApproximation. ArXiv e-Prints. https://arxiv.org/abs/2405.07200",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10770,
+   "char_end": 11048,
+   "text": "Wu, C., Zhu, M., Tan, Q., Kartha, Y., & Lu, L. (2023). A comprehensive study of non-adaptive\nand residual-based adaptive sampling for physics-informed neural networks. Computer\nMethods in Applied Mechanics and Engineering, 403, 115671. https://doi.org/10.1016/j.\ncma.2022.115671",
+   "margin_text": ""
+  }
+ ]
+}

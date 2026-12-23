@@ -1,0 +1,242 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P116",
+ "doi": "10.21105/joss.09410",
+ "title": "traversability_generator3d: A C++ library for 3D traversability estimation from MLS maps",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.09410.pdf",
+ "pdf_sha256": "aad3080ddd0c7cf0b4fe87a069ba89b3c1c64c2d4696d42a99611004716f1277",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 309,
+   "doc_offset": 309,
+   "heading_end": 316,
+   "bbox": [
+    166.9,
+    282.5,
+    223.2,
+    296.4
+   ],
+   "section_end": 1649
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1649,
+   "doc_offset": 1649,
+   "heading_end": 1666,
+   "bbox": [
+    166.9,
+    662.0,
+    279.9,
+    675.9
+   ],
+   "section_end": 2935
+  },
+  {
+   "heading": "Input",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 714,
+   "doc_offset": 2935,
+   "heading_end": 2940,
+   "bbox": [
+    166.9,
+    260.4,
+    193.4,
+    272.0
+   ],
+   "section_end": 3203
+  },
+  {
+   "heading": "Processing pipeline",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 982,
+   "doc_offset": 3203,
+   "heading_end": 3222,
+   "bbox": [
+    166.9,
+    330.6,
+    262.8,
+    342.2
+   ],
+   "section_end": 5140
+  },
+  {
+   "heading": "Output",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1026,
+   "doc_offset": 5140,
+   "heading_end": 5146,
+   "bbox": [
+    166.9,
+    380.0,
+    203.2,
+    391.6
+   ],
+   "section_end": 5421
+  },
+  {
+   "heading": "Traversability node types",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1307,
+   "doc_offset": 5421,
+   "heading_end": 5446,
+   "bbox": [
+    166.9,
+    471.6,
+    317.1,
+    485.5
+   ],
+   "section_end": 6267
+  },
+  {
+   "heading": "Soil-aware traversability",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 212,
+   "doc_offset": 6267,
+   "heading_end": 6292,
+   "bbox": [
+    166.9,
+    402.6,
+    309.4,
+    416.5
+   ],
+   "section_end": 7142
+  },
+  {
+   "heading": "Field Tests",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 285,
+   "doc_offset": 7142,
+   "heading_end": 7153,
+   "bbox": [
+    166.9,
+    156.3,
+    233.0,
+    170.2
+   ],
+   "section_end": 7761
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 904,
+   "doc_offset": 7761,
+   "heading_end": 7777,
+   "bbox": [
+    166.9,
+    302.2,
+    281.3,
+    316.1
+   ],
+   "section_end": 8702
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1845,
+   "doc_offset": 8702,
+   "heading_end": 8712,
+   "bbox": [
+    166.9,
+    483.8,
+    231.8,
+    497.7
+   ],
+   "section_end": 11453
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2219,
+   "text": "traversability_generator3d: A C++ library for 3D\ntraversability estimation from MLS maps\nMuhammad Haider Khan Lodhi 1, Christoph Hertzberg 1, Arne\nBöckmann2, and Janosch Machowinski2\n\n1 Robotics Innovation Center, German Research Center for Artificial Intelligence (DFKI), Bremen,\nGermany 2 Cellumation GmbH\n\nSummary\n\ntraversability_generator3d is a C++ library that converts Multi-Level Surface (MLS)\n(Triebel et al., 2006) maps into 3D traversability maps. Unlike traditional 2D elevationbased maps, MLS preserves multiple surface hypotheses per cell, making it well-suited for\nenvironments with rubble, vegetation, bridges, or overlapping terrain layers. The library builds\non the MLS representation to provide robot-specific traversability analysis, where each grid\ncell is enriched with slope, step height, plane fitting results, allowed motion orientations,\nand optional soil semantics. The result is a TraversabilityMap3d suitable for autonomous\nnavigation. It is designed for real-world robotic applications including construction robotics,\ndisaster response, search-and-rescue, and planetary exploration, where terrain is uneven,\nuncertain, and multi-layered.\ntraversability_generator3d was originally developed as part of ugv_nav4d (Böckmann et\nal., 2024) and later separated into a stand-alone library to facilitate independent use and\nbroader applicability.\n\nFigure 1: Comparison between the original Multi-Level Surface (MLS) map (left) and the generated\nTraversabilityMap3d (right). The MLS encodes the underlying 3D terrain structure, whereas the\nTraversabilityMap3d highlights navigable and non-navigable regions for path planning.\n\nStatement of need\nSafe and efficient navigation requires robots to distinguish where they can move from where\nthey cannot. This is especially critical for outdoor field robots, walking excavators, and\nplanetary rovers that face slopes, steps, loose soil, or debris. Existing approaches often\nuse 2.5D elevation maps (Fankhauser et al., 2018) that store only one surface per XY cell,\nlosing critical information when multiple layers overlap, voxel/octree maps (Hornung et al.,\n2013) preserve 3D structure but are memory-intensive and less tailored for traversability, and",
+   "margin_text": "DOI: 10.21105/joss.09410\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Sébastien Boisgérault\nReviewers:\n• @c-joly\n• @bstanciulescu\n\nSubmitted: 15 September 2025\nPublished: 24 February 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2221,
+   "char_end": 4112,
+   "text": "purely semantic approaches (Cramer et al., 2018; Wiesmann et al., 2021) that classify terrain\nappearance but often neglect physical constraints like slope or robot footprint.\ntraversability_generator3d addresses these limitations by:\n• Taking MLS as input, retaining multi-level terrain structure.\n• Performing plane fitting and slope analysis per patch, allowing orientation-dependent\nmotion constraints.\n• Checking step height and body collisions with robot-specific geometry (AABB/OBB\nchecks).\n• Supporting soil-aware traversability, where semantic labels (sand, gravel, rocks, concrete)\nare integrated with uncertainty.\n• Producing a 3D traversability map with rich node types that planners can use directly.\n\nInput\nThe library consumes Multi-Level Surface (MLS) maps, which store multiple surface hypotheses\nper grid cell. This allows the library to reason about environments with overlapping structures\n(e.g. bridges, rubble, vegetation), unlike simpler 2.5D elevation maps.\n\nProcessing pipeline\nThe traversability generation proceeds in several stages:\n\nFigure 2: Traversability generation pipeline showing plane fitting, step height checks, orientation limits,\nfootprint inflation, soil integration, and map expansion.\n\n1. Plane fitting and slope estimation\n• Local surface patches are extracted from the MLS and fitted with planes using\nRANSAC (via PCL).\n• Each patch’s slope angle and slope direction are computed from the fitted plane\nnormal.\n2. Step height evaluation\n• Both axis-aligned (AABB) and oriented bounding box (OBB) checks are performed\nto test whether nearby patches exceed the robot’s configured maximum step height.\n• This ensures that steps or discontinuities larger than the robot’s physical capability\nare marked as obstacles.\n3. Orientation-dependent traversability\n• On steep slopes, the library restricts the allowed orientations of motion (incline\nlimiting).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4114,
+   "char_end": 6053,
+   "text": "• For example, forward uphill/downhill motion may be permitted.\n4. Footprint-aware obstacle inflation\n• Obstacles and frontiers are grown outward by the robot’s footprint radius.\n• This guarantees that planned paths account for the full robot body, not just its\ncenter point.\n5. Soil-aware traversability\n• In addition to geometry, the library maintains a parallel TraversabilityMap3d<SoilNode*>\nto model soil types.\n• Soil samples (sand, gravel, rocks, concrete) can be injected with associated\nuncertainty.\n• A Gaussian propagation mechanism distributes soil probabilities spatially, and costs\nare updated accordingly.\n• Certain soils may be forbidden entirely (e.g., robots not allowed to enter sand), in\nwhich case nodes are automatically converted to obstacles.\n6. Map expansion\n• The library grows the traversability map outward from user-defined start nodes.\n• Unknown areas are classified as FRONTIER nodes, guiding exploration.\n• Expansion can be bounded by distance to restrict computation to a region of\ninterest.\n\nOutput\nThe result is a TraversabilityMap3d structure with two layers:\n• Geometric traversability (TravGenNode) containing slope, plane, step height, allowed\norientations, cost, and node type.\n• Soil traversability (SoilNode) containing soil type probabilities and semantic costs.\n\nTraversability node types\nEach cell in the TraversabilityMap3d is represented as a TravGenNode with geometric,\nsemantic, and cost attributes.\nNodes are categorized as:\n• TRAVERSABLE: patches where the robot can safely move.\n• OBSTACLE: unsafe regions due to excessive slope, step height, body collisions, or forbidden\nsoil.\n• FRONTIER: expansion boundaries between known and unknown areas.\n• INFLATED_OBSTACLE: obstacles grown outward to include robot footprint.\n• INFLATED_FRONTIER: expanded frontiers with safety margins.\n• UNKNOWN: regions with insufficient or missing MLS data.\n• UNSET: unclassified nodes during initialization.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6055,
+   "char_end": 6855,
+   "text": "Figure 3: Traversability map with semantic node classifications.\n\nThis classification enables downstream planners to reason not only about safe/unsafe areas\nbut also about uncertainty and exploration frontiers.\n\nSoil-aware traversability\nIn addition to geometry, traversability_generator3d models soil composition. Each\nSoilNode stores probability distributions over soil types. By default, costs are adapted as\nfollows:\n• Concrete: low cost (preferred).\n• Sand/Gravel: higher cost (risky terrain).\n• Rocks: costly or forbidden depending on configuration.\n• Unknown soil: assigned maximum cost.\n\nFigure 4: Map layers for terrain assessment. Left: Soil map with sand (yellow), gravel (green), and\n\nunknown (light blue). Right: Corresponding traversability map, where sand is treated as obstacle (red).",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6857,
+   "char_end": 10183,
+   "text": "Through configuration, users can forbid traversal on certain soils, automatically converting\naffected nodes to obstacles. This enables integration of perceptual information (e.g. from\nground-penetrating radar, visual classifiers, or tactile sensors) with geometric terrain reasoning.\n\nField Tests\nThe traversability_generator3d library has been used extensively in research projects for\nalmost a decade. It has supported autonomous navigation in several projects, including\nEntern (Schwendner et al., 2015), ANT (Dettmann et al., 2022), VIPE (Dettmann et al.,\n2018), KiMMI-SF, HiSE, PerSim, CoRob-X (Domıń guez et al., 2025), Robdekon2, and\nNoStrandAMust.\nAs a versatile component for terrain assessment, it has also been applied on a wide range\nof terrestrial robots at the DFKI Robotics Innovation Center (RIC), such as Arter, Artemis,\nCoyote-III, Crex, Charlie, Hunter-SE, SherpaTT, and Asguard-IV.\n\nAcknowledgements\nThe traversability_generator3d library was initiated and is being developed at the Robotics\nInnovation Center of the German Research Center for Artificial Intelligence (DFKI) in Bremen,\nin close collaboration with the Robotics Group of the University of Bremen. Its development\nbegan within the framework of the Entern project (grant no. 50RA1406) and has since been\nfurther advanced in the context of Robdekon2 (grant no. 13N16537) and NoStrandAMust\n(grant no. 50RA2122). The work has been supported by the German Aerospace Center (DLR)\nwith funding from the German Federal Ministry for Economic Affairs and Climate Action\n(BMWK) as well as by the German Federal Ministry of Education and Research (BMBF).\nWe would also like to acknowledge the contributors of the traversability_generator3d\nrepository, including the developers visible on the project’s GitHub contributors page, for their\nvaluable efforts and dedication.\n\nReferences\n\nBöckmann, A., Machowinski, J., & Lodhi, M. H. K. (2024). ugv_nav4d: Advanced Multi-\nSurface Navigation for Unmanned Ground Vehicles Using 4D Path Planning Techniques.\nJournal of Open Source Software, 9(104), 6983. https://doi.org/10.21105/joss.06983\nCramer, D., Schulz, H., & Behnke, S. (2018). Traversability analysis for mobile robots in\noutdoor environments: A survey. 2018 IEEE/RSJ International Conference on Intelligent\nRobots and Systems (IROS), 7624-7631.\nDettmann, A., Kuehn, D., Van Opdenbosch, D., Stark, T., Peters, H., Natarajan, S.,\nKasperski, S., Boeckmann, A., Garcea, A., Steinbach, E., & others. (2018). Exploration\nin inaccessible terrain using visual and proprioceptive data. International Symposium on\nArtificial Intelligence, Robotics and Automation in Space (i-SAIRAS), Madrid, Spain.\nDettmann, A., Planthaber, S., Bargsten, V., Dominguez, R., Cerilli, G., Marchitto, M., Fink,\nG., Focchi, M., Barasuol, V., Semini, C., & others. (2022). Towards a generic navigation\nand locomotion control system for legged space exploration. 16th Symposium on Advanced\nSpace Technologies in Robotics and Automation (ASTRA 2022).\nDomıń guez, R., Pérez-del-Pulgar, C., Paz-Delgado, G. J., Polisano, F., Babel, J., Germa, T.,\nDragomir, I., Ciarletti, V., Berthet, A.-C., Danter, L. C., & others. (2025). Cooperative\nrobotic exploration of a planetary skylight surface and lava cave. Science Robotics, 10(105),\neadj9699. https://doi.org/10.1126/scirobotics.adj9699",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10185,
+   "char_end": 11453,
+   "text": "Fankhauser, P., Bloesch, M., Rodriguez, D., Kaestner, M., Hutter, M., & Siegwart, R.\n(2018). Probabilistic terrain mapping for mobile robots with uncertain localization. 2018\nIEEE International Conference on Robotics and Automation (ICRA), 1875-1882. https:\n//doi.org/10.1109/lra.2018.2849506\nHornung, A., Wurm, K. M., Bennewitz, M., Stachniss, C., & Burgard, W. (2013). OctoMap:\nAn efficient probabilistic 3D mapping framework based on octrees. Autonomous Robots,\n34(3), 189-206. https://doi.org/10.1007/s10514-012-9321-0\nSchwendner, J., Carrió, J., Domıń guez, R., Plan-thaber, S., Yoo, Y.-H., Asadi, B., Machowinski,\nJ., Rauch, C., & Kirchner, F. (2015). Entern: Environment modelling and navigation for\nrobotic space-exploration. Symposium on Advanced Space Technologies in Robotics and\nAutomation (ASTRA),(ASTRA), Noordwijk, in Proceedings ASTRA.\nTriebel, R., Pfaff, P., & Burgard, W. (2006). Multi-level surface maps for outdoor terrain\nmapping and loop closing. 2006 IEEE/RSJ International Conference on Intelligent Robots\nand Systems, 2276-2282. https://doi.org/10.1109/iros.2006.282632\nWiesmann, L., Furrer, F., Siegwart, R., & Cadena, C. (2021). Traversability estimation for\nmobile robots in natural environments: A survey. Frontiers in Robotics and AI, 8.",
+   "margin_text": ""
+  }
+ ]
+}

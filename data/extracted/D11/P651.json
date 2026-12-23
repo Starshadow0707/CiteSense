@@ -1,0 +1,188 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P651",
+ "doi": "10.21105/joss.06491",
+ "title": "BiGGer: A Model Transformation Tool written in Java for Bigraph Rewriting in GrGen.NET",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.06491.pdf",
+ "pdf_sha256": "2113c991ae5959a73c9a1338f0abe1d5c282cf29fbf5d3ee9276e2652f74a72b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 278,
+   "doc_offset": 278,
+   "heading_end": 285,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 1864
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1864,
+   "doc_offset": 1864,
+   "heading_end": 1881,
+   "bbox": [
+    166.9,
+    557.9,
+    283.6,
+    571.8
+   ],
+   "section_end": 1883
+  },
+  {
+   "heading": "Primary Purpose",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 1883,
+   "doc_offset": 1883,
+   "heading_end": 1898,
+   "bbox": [
+    166.9,
+    585.5,
+    237.2,
+    595.2
+   ],
+   "section_end": 2925
+  },
+  {
+   "heading": "Efficiency",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2925,
+   "heading_end": 2935,
+   "bbox": [
+    166.9,
+    102.4,
+    207.1,
+    112.0
+   ],
+   "section_end": 4854
+  },
+  {
+   "heading": "Key Features",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1929,
+   "doc_offset": 4854,
+   "heading_end": 4866,
+   "bbox": [
+    166.9,
+    413.8,
+    247.1,
+    427.7
+   ],
+   "section_end": 6262
+  },
+  {
+   "heading": "State of the Field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3337,
+   "doc_offset": 6262,
+   "heading_end": 6280,
+   "bbox": [
+    166.9,
+    661.3,
+    274.8,
+    675.2
+   ],
+   "section_end": 7171
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 331,
+   "doc_offset": 7171,
+   "heading_end": 7187,
+   "bbox": [
+    166.9,
+    168.2,
+    281.3,
+    182.1
+   ],
+   "section_end": 7479
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 639,
+   "doc_offset": 7479,
+   "heading_end": 7489,
+   "bbox": [
+    166.9,
+    260.8,
+    231.8,
+    274.7
+   ],
+   "section_end": 12055
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2923,
+   "text": "BiGGer: A Model Transformation Tool written in Java\nfor Bigraph Rewriting in GrGen.NET\nDominik Grzelak 1,2¶\n\n1 Chair of Software Technology, Technische Universität Dresden, Germany 2 The Centre for Tactile\nInternet with Human-in-the-Loop (CeTI), Germany ¶ Corresponding author\n\nSummary\nGraphs are well-studied mathematical structures that have diverse applications in fields such as\ncomputer science, chemistry, biology, and social sciences. In this respect, graph rewriting is a\npowerful technique that allows for the manipulation of graph structures through the application\nof so-called graph transformation rules.1 In other words, graph rewriting techniques elevate\nstatic graphs to the concept of time-varying graphs.\nBiGGer is a Java library that implements a novel approach to graph rewriting for bigraphs,\nas devised by Robin Milner (Milner, 2009), using the graph transformation tool GrGen.NET\n(Geiß et al., 2006).2 Bigraphs provide a compositional framework to model graph structures\nwith two semantic dimensions that can be reconfigured by rules.\nWith regard to BiGGer, bigraphs are specified using a meta-modeling approach (Grzelak, 2023;\nKehrer et al., 2016) that is based on the EMOF standard (ISO/IEC 19508:2014, 2014), which\nis common in the software engineering sciences, where this library is most useful. Grounding\nbigraphs on metamodels facilitate its construction via a universal and platform-agnostic\nlanguage.\nUltimately, this library transforms EMOF-complaint bigraphs into multigraphs that GrGen.NET\ncan visualize and execute. Furthermore, BiGGer is also shipped as a command-line tool for\nusing the functionality via the terminal for experimentation. The most challenging aspect\nwas the accurate translation of bigraphical rules to SPO-based rules, given that bigraphs and\nGrGen.NET employ distinct approaches regarding graph rewriting.3\n\nStatement of Need\n\nPrimary Purpose\nThe tool is built upon the formal principles of bigraphs, allowing for the intuitive and expressive\nrepresentation of dynamic graph structures equipped with two semantic dimensions. In the\ndomain of bigraph rewriting, the Java library and command-line utility BiGGer provide a\nhighly efficient solution by streamlining the intricacies linked to model conversions and system\nsimulation when bigraphs and GrGen.NET are utilized in conjunction. The fundamental\nobjective of BiGGer is to establish an alternative and resilient setting for bigraph matching and\nrewriting. This will enable the simulation of state transitions in software applications, models,\nand systems, as well as in any other field where graph-structured data possesses inherent\nadvantages over simple data structures such as scalars, lists, or pointers.\n\n1The terms graph rewriting and graph transformation are used interchangeably.\n2https://grgen.de/\n3For an analysis of the interrelated aspects of these approaches, refer to Milner (2005) and Ehrig (2004).",
+   "margin_text": "DOI: 10.21105/joss.06491\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Vissarion Fisikopoulos\nReviewers:\n• @abhishektiwari\n• @idoby\n\nSubmitted: 09 February 2024\nPublished: 11 June 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2925,
+   "char_end": 6838,
+   "text": "Efficiency\nWhen considering the manipulation of bigraphs through rules, the central elements that require\nimplementation are bigraph matching and rewriting. This issue is mathematically known as\nthe subgraph isomorphism problem, a general variant of the graph isomorphism problem. It\nis currently not known if the test for graph isomorphism can be solved in polynomial time\nor if it is NP-complete. Subgraph isomorphism is computationally more complex than graph\nisomorphism and is known to be NP-complete due to the combinatorial nature of finding\nsubpatterns in graphs. Thus, graph rewriting is NP-complete (Bacci et al., 2014).\nHowever, bigraphs require the matching and rewriting of two substructures. Specifically, one\nsubstructure of a bigraph is a forest, which is relevant to the problem of locating forests in trees\n(Bacci et al., 2014), while the other substructure is a hypergraph, which is associated with the\nsubhypergraph matching problem. To date, practical bigraph matching primarily exists as a\nCSP implementation (Miculan & Peressotti, 2014), or SAT-based algorithm (Sevegnani et al.,\n2010) in the literature.\nGrGen.NET provides a universal framework, written in C#, that implements the so-called\nSingle-Pushout (SPO) approach of graph rewriting for multigraphs (see, for example, Ehrig\net al. (2006) and Jakumeit et al. (2023).) The choice to use GrGen.NET instead of other\ncommon graph rewrite systems in the software domain (e.g., AGG, PROGRES, FUJABA) is\nits execution performance with respect to matching and rewriting (refer to the benchmark\ndescribed in Geiß & Kroll (2007), which was first introduced in Varro et al. (2005).) Specifically,\nGrGen.NET’s pattern matching engine employs some techniques that increase the practical\nexecution performance of subgraph matching, which is an NP-complete problem but is at least\none order of magnitude faster than comparable candidates (Jakumeit et al., 2023).\n\nKey Features\nThe tool implements a unidirectional transformation from bigraph models to GrGen.NET\nmodels and generates several files that GrGen.NET can execute and visualize. These include\nGrGen.NET’s graph metamodel (*.gm), the graph model conforming to the metamodel (*.grs),\nrules (*.grg), and a script that configures the initial graph state and defines a simple rule\nexecution strategy (*.grs). In turn this means that BiGGer is able to process the signature,\nbigraph, rules, and tracking maps specified in the Eclipse EMF Ecore format (Steinberg et\nal., 2008), which implements the EMOF standard (ISO/IEC 19508:2014, 2014). Refer to\nwww.bigraphs.org on how to model EMOF-compliant bigraphs in Java, visually or via the\ndedicated domain-specific language (Grzelak, 2021).\nThe functionality of BiGGer is offered via different interfaces suited for users of different\nbackgrounds: programmatically in Java via the API, or by using the command-line tool.\nDevelopers and students benefit from the integration of BiGGer with other software systems\nrelying on bigraph rewriting via an object-oriented API. BiGGer supports the efficient execution\nof transformation rules on large bigraphs currently available in the literature.\nMoreover, BiGGer is shipped with sample bigraphs and rules and detailed instructions, which\nare essential in facilitating a better understanding of BiGGer’s capabilities and usage.\n\nState of the Field\nThere are few practical solutions concerned with the bigraph matching problem for various\nkinds of bigraphs; a non-exhaustive presentation is the following. For binding bigraphs (i.e.,\nlinks have local scopes) by an inductive characterization of matching (Birkedal et al., 2007;\nDamgaard et al., 2013); for directed bigraphs (which subsume pure bigraphs) (Bacci et al.,\n2009); for bigraphs with sharing (i.e., the place graph is a directed acyclic graph) by using a\nSAT-based algorithm (Sevegnani & Calder, 2016); for the pure case by (Miculan & Peressotti,",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6840,
+   "char_end": 9955,
+   "text": "2014) as a CSP, and further an adapted reduction of the problem for directed bigraphs to\na CSP (Chiapperini et al., 2020); and the work in Gassara et al. (2019), which proposes a\ntoolchain for bigraph matching that is conceptually most similar to our approach but not\nactively developed anymore and not as efficient as GrGen.NET.\n\nAcknowledgements\n\nThe work was funded by the German Research Foundation (DFG, Deutsche Forschungsgemeinschaft) as part of Germany’s Excellence Strategy - EXC 2050/1 - Project ID 390696704\n- Cluster of Excellence “Centre for Tactile Internet with Human-in-the-Loop” (CeTI) of\nTechnische Universität Dresden.\n\nReferences\n\nBacci, G., Grohmann, D., & Miculan, M. (2009). DBtk: A toolkit for directed bigraphs.\nProceedings of the 3rd International Conference on Algebra and Coalgebra in Computer\nScience, 413-422. https://doi.org/10.1007/978-3-642-03741-2_28\nBacci, G., Miculan, M., & Rizzi, R. (2014). Finding a forest in a tree. In M. Maffei & E.\nTuosto (Eds.), Trustworthy global computing (pp. 17-33). Springer Berlin Heidelberg.\nhttps://doi.org/10.1007/978-3-662-45917-1_2\nBirkedal, L., Damgaard, T. C., Glenstrup, A. J., & Milner, R. (2007). Matching of bigraphs.\nElectronic Notes in Theoretical Computer Science, 175(4), 3-19. https://doi.org/10.1016/\nj.entcs.2007.04.013\nChiapperini, A., Miculan, M., & Peressotti, M. (2020). Computing embeddings of directed\nbigraphs. In F. Gadducci & T. Kehrer (Eds.), Graph transformation (pp. 38-56). Springer\nInternational Publishing. https://doi.org/10.1007/978-3-030-51372-6_3\nDamgaard, T. C., Glenstrup, A. J., Birkedal, L., & Milner, R. (2013). An inductive characterization of matching in binding bigraphs. Formal Aspects of Computing, 25(2), 257-288.\nhttps://doi.org/10.1007/s00165-011-0184-5\nEhrig, H. (2004). Bigraphs meet double pushouts. In Current trends in theoretical computer\nscience (Vol. 1-0, pp. 27-40). World Scientific. https://doi.org/10.1142/9789812562494_\n0038\nEhrig, H., Ehrig, K., Prange, U., & Taentzer, G. (2006). Fundamentals of algebraic graph\ntransformation. Springer-Verlag. https://doi.org/10.1007/3-540-31188-2\nGassara, A., Bouassida Rodriguez, I., Jmaiel, M., & Drira, K. (2019). Executing bigraphical\nreactive systems. Discrete Applied Mathematics, 253, 73-92. https://doi.org/10.1016/j.\ndam.2018.07.006\nGeiß, R., Batz, G. V., Grund, D., Hack, S., & Szalkowski, A. (2006). GrGen: A fast\nSPO-based graph rewriting tool. In A. Corradini, H. g, U. Montanari, L. Ribeiro, & G.\nRozenberg (Eds.), Graph transformations (pp. 383-397). Springer Berlin Heidelberg.\nhttps://doi.org/10.1007/11841883_27\nGeiß, R., & Kroll, M. (2007). On improvements of the Varró benchmark for graph transformation tools (No. 7; Interner Bericht. Fakultät Für Informatik, Universität Karlsruhe, Vol.\n2007). Universität Karlsruhe (TH). https://doi.org/10.5445/IR/1000007369\nGrzelak, D. (2021). Bigraphical Domain-specific Language (BDSL): User Manual [Report].\nTechnische Universität Dresden.\nhttps://nbn-resolving.org/urn:nbn:de:bsz:\n14-qucosa2-752170\nGrzelak, D. (2023). Bigraph ecore metamodel (BEM): An EMOF-compliant specification for",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9957,
+   "char_end": 12055,
+   "text": "bigraphs. https://zenodo.org/records/10043063\nISO/IEC 19508:2014. (2014). ISO/IEC 19508:2014 Information technology - Object Management Group Meta Object Facility (MOF) Core [ISO/IEC Standard]. International\nOrganization for Standardization (ISO). https://www.iso.org/standard/61844.html\nJakumeit, E., Blomer, J., & Geiß, R. (2023). The GrGen.NET user manual: Refers to\nGrGen.NET release 6.7. https://www.grgen.de/GrGenNET-Manual.pdf\nKehrer, T., Tsigkanos, C., & Ghezzi, C. (2016). An EMOF-compliant abstract syntax for\nbigraphs. Electronic Proceedings in Theoretical Computer Science, 231, 16-30. https:\n//doi.org/10.4204/EPTCS.231.2\nMiculan, M., & Peressotti, M. (2014). A CSP implementation of the bigraph embedding\nproblem. http://arxiv.org/abs/1412.1042\nMilner, R. (2005). Embeddings and contexts for link graphs. In H.-J. Kreowski, U. Montanari,\nF. Orejas, G. Rozenberg, & G. Taentzer (Eds.), Formal methods in software and systems\nmodeling: Essays dedicated to Hartmut Ehrig on the occasion of his 60th birthday (pp.\n343-351). Springer. https://doi.org/10.1007/978-3-540-31847-7_20\nMilner, R. (2009). The space and motion of communicating agents (1st ed.). Cambridge\nUniversity Press. ISBN: 978-0-521-73833-0\nSevegnani, M., & Calder, M. (2016). BigraphER: Rewriting and analysis engine for bigraphs.\nIn S. Chaudhuri & A. Farzan (Eds.), 28th international conference on computer aided\nverification (Vol. 9780, pp. 494-501). Springer International Publishing. https://doi.org/\n10.1007/978-3-319-41540-6_27\nSevegnani, M., Unsworth, C., & Calder, M. (2010). A SAT based algorithm for the matching\nproblem in bigraphs with sharing (Technical Report TR-2010-311; p. 27). Department of\nComputing Science, University of Glasgow.\nSteinberg, D., Budinsky, F., & Paternostro, M. (2008). EMF: Eclipse modeling framework\n(2nd Revised edition). Addison-Wesley Professional. ISBN: 978-0-321-33188-5\nVarro, G., Schurr, A., & Varro, D. (2005). Benchmarking for graph transformation. 2005 IEEE\nSymposium on Visual Languages and Human-Centric Computing (VL/HCC’05), 79-88.\nhttps://doi.org/10.1109/VLHCC.2005.23",
+   "margin_text": ""
+  }
+ ]
+}

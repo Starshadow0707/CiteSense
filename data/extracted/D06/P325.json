@@ -1,0 +1,183 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P325",
+ "doi": "10.21105/joss.02498",
+ "title": "gym-electric-motor (GEM): A Python toolbox for the simulation of electric drive systems",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.02498.pdf",
+ "pdf_sha256": "97ce4b35578bee022e68d3adfb5be55760ab8065f1ebf64f3d394906f4bd581a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 295,
+   "doc_offset": 295,
+   "heading_end": 302,
+   "bbox": [
+    166.9,
+    272.7,
+    228.2,
+    287.1
+   ],
+   "section_end": 1132
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1132,
+   "doc_offset": 1132,
+   "heading_end": 1149,
+   "bbox": [
+    166.9,
+    437.0,
+    293.0,
+    451.4
+   ],
+   "section_end": 3121
+  },
+  {
+   "heading": "Related software",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 3121,
+   "heading_end": 3137,
+   "bbox": [
+    166.9,
+    100.2,
+    276.0,
+    114.5
+   ],
+   "section_end": 5436
+  },
+  {
+   "heading": "Package Architecture",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2315,
+   "doc_offset": 5436,
+   "heading_end": 5456,
+   "bbox": [
+    166.9,
+    485.2,
+    307.9,
+    499.6
+   ],
+   "section_end": 8353
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2050,
+   "doc_offset": 8353,
+   "heading_end": 8361,
+   "bbox": [
+    166.9,
+    399.6,
+    222.6,
+    413.9
+   ],
+   "section_end": 9924
+  },
+  {
+   "heading": "Examples",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 3621,
+   "doc_offset": 9924,
+   "heading_end": 9932,
+   "bbox": [
+    166.9,
+    659.0,
+    228.3,
+    673.4
+   ],
+   "section_end": 11006
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 656,
+   "doc_offset": 11006,
+   "heading_end": 11016,
+   "bbox": [
+    166.9,
+    400.6,
+    237.6,
+    414.9
+   ],
+   "section_end": 14223
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3119,
+   "text": "gym-electric-motor (GEM): A Python toolbox for the\nsimulation of electric drive systems\n\nPraneeth Balakrishna1, Gerrit Book1, Wilhelm Kirchgässner1,\nMaximilian Schenke1, Arne Traue1, and Oliver Wallscheid1\n\n1 Department of Power Electronics and Electrical Drives, Paderborn University, Germany\n\nSummary\n\nThe gym-electric-motor (GEM) library provides simulation environments for electrical drive\nsystems and, therefore, allows to easily design and analyze drive control solutions in Python.\nSince GEM is strongly inspired by OpenAI’s gym (Brockman et al., 2016), it is particularly\nwell-equipped for (but not limited to) applications in the field of reinforcement-learning-based\ncontrol algorithms. In addition, the interface allows to plug in any expert-driven control approach, such as model predictive control, to be tested and to perform benchmark comparisons.\nThe GEM package includes a wide variety of motors, power electronic converters and mechanical load models that can be flexibly selected and parameterized via the API. A modular\nstructure allows additional system components to be included in the simulation framework.\n\nStatement of Need\n\nElectric drive systems and their control are an important topic in both academic and industrial\nresearch due to their worldwide usage and deployment. Control algorithms for these systems\nhave usually been designed, parameterized and tested within MATLAB - Simulink (The\nMathWorks, Inc., 2020), which is developed and promoted specifically for such engineering\ntasks. In the more recent past, however, commercial software like MATLAB has difficulties to\nstay on par with state-of-the-art concepts for scientific modeling and the flexibility offered by\nopen-source libraries that are available for more accessible programming languages like Python.\nConsequently, a Python-based drive simulation framework like GEM is an evident step in order\nto accelerate corresponding control research and development. Specifically, the latest efforts\nconcerning industrial application of reinforcement-learning control algorithms heavily depend\non Python packages like Keras (Chollet & others, 2015), Tensorflow (Abadi et al., 2015) or\nPyTorch(Paszke et al., 2019). Hence, the built-in OpenAI gym interface allows to easily couple\nGEM to other open-source reinforcement learning toolboxes such as Stable Baselines3\n(Raffin et al., 2019), TF-Agents (Guadarrama et al., 2018) or keras-rl (Plappert, 2016).\nProviding easy access to the non-commercial, open-source GEM library allows users from any\nengineering domain to include accurate drive models into their simulations, also beyond the\ntopic of control applications. Considering the prevalence of commercial software like MATLAB\nfor educational purposes, a free-of-charge simulation alternative that does not force students\nor institutions to pay for licenses, has great potential to support and encourage training of\nnew talents in the field of electrical drives and neighbouring domains (e.g. power electronics\nor energy systems). GEM has already been used in graduate courses on reinforcement learning\n(Kirchgässner et al., 2020).",
+   "margin_text": "DOI: 10.21105/joss.02498\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kevin M. Moerman\nReviewers:\n• @moorepants\n• @dineshresearch\n\nSubmitted: 29 May 2020\nPublished: 07 February 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3121,
+   "char_end": 6301,
+   "text": "Related software\n\nDue to the strong dependence of downstream industrial development on simulated environments there is a comprehensive variety of commercial software that enables numerical analysis\nof every facet of electric drives. To name just a few, MATLAB - Simulink is probably the\nmost popular software environment for numerical analysis in engineering. Herein, MATLAB is\nproviding for a scientific calculation framework and Simulink for a model-driven graphical\ninterface with a very large field of applications. Examples that are designed for real-time\ncapability (e.g., for hardware-in-the-loop prototyping) can be found in VEOS (dSPACE GmbH,\n2019) or HYPERSIM (OPAL-RT TECHNOLOGIES, Inc., 2020). Non-commercial simulation libraries exist, but they rarely come with predefined system models. An exemplary package from\nthis category is SimuPy (Margolis, 2017), which provides lots of flexibility for the synthesis of\ngeneric simulation models, but also requires the user to possess the necessary expert knowledge\nin order to implement a desired system model. Likewise, general purpose component-oriented\nsimulation frameworks like OpenModelica (Open Source Modelica Consortium, 2020) or XCos\n(Scilab, 2020) can be used for setting up electrical drive models, too, but this requires expert\ndomain knowledge and out-of-the-box Python interfaces (e.g., for reinforcement learning) are\nnot available.\nIn the domain of motor construction it is furthermore interesting to observe the behavior of\nmagnetic and electric fields within a motor (simulation of partial differential equations). Corresponding commercial simulation environments, like ANSYS Maxwell (ANSYS, Inc., 2020),\nMotor-CAD (Motor Design Ltd., 2020) or MotorWizard (ElectroMagneticWorks, Inc., 2020)\nand the exemplary non-commercial alternative FEMM (Meeker, 2020) are very resource and\ntime consuming because they depend on the finite element method, which is a spatial discretization and numerical integration procedure. Hence, these software packages are usually\nnot considered in control development, and complement GEM at most. This particularly applies in the early control design phase when researching new, innovative control approaches\n(rapid control prototyping) or when students want to receive quasi-instantaneous simulation\nfeedbacks.\n\nPackage Architecture\n\nThe GEM library models an electric drive system by its four main components: voltage supply,\npower converter, electric motor and mechanical load. The general structure of such a system\nis depicted in Figure 1.\n\nAction a t\n\nisup\ni in\nT L ( me )\nVoltage\nu\nElectric\nMechanical\nsup\nConverter\nu in\nSupply\nMotor\nLoad\nme, T\n\nFigure 1: Simplified structure diagram of an electric drive system\n\nThe voltage supply provides the necessary power that is used by the motor. It is modeled\nby a fixed supply voltage u sup , which allows to monitor the supply current into the converter.\nA power electronic converter is needed to supply the motor with electric power of proper\nfrequency and magnitude, which commonly includes the conversion of the supply’s direct\ncurrent to alternating current. Typical drive converters exhibit switching behavior: there is a",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6303,
+   "char_end": 10348,
+   "text": "finite set of different voltages that can be applied to the motor, depending on which switches\nare open and which are closed. Besides this physically accurate view, a popular modeling\napproach for switched mode converters is based on dynamic averaging of the applied voltage\nu in , rendering the voltage a continuous variable. Both of these modeling approaches are\nimplemented and can be chosen freely, allowing usage of control algorithms that operate\non a finite set of switching states or on continuous input voltages. The electric motor is\nthe centerpiece of every drive system. It is described by a system of ordinary differential\nequations (ODEs), which represents the motor’s electrical behavior. In particular, the domain\nof three-phase drives makes use of coordinate transformations to view these ODEs in the more\ninterpretable frame of field-oriented coordinates. In GEM, both, the physically accurate threephase system (abc-coordinates) and the simplified, two-dimensional, field-oriented system (dqcoordinates) are available to be used as the frame of input and output variables, allowing for\neasy and quick controller analysis and diagnose within the most convenient coordinate system.\nFinally, the torque T resulting from the motor is applied to the mechanical load. The load is\ncharacterized by a moment of inertia and by a load torque T L that is directed against the motor\ntorque. Load torque behavior can be parameterized with respect to the angular velocity ! me in\nthe form of constant, linear and quadratic dependency (and arbitrary combinations thereof).\nSpeed changes that result from the difference between motor and load torque are modeled\nwith another ODE which completely covers the mechanical system behavior. Alternatively, the\nmotor speed can be set to a fixed value, which can be useful for the investigation of control\nalgorithms concerning generator operation, or it can be set to follow a specified trajectory,\nwhich is convenient when inspecting scenarios with defined speed demands like in traction\napplications.\n\nFeatures\n\nA large number of different motor systems is already implemented. These include DC drives\nas well as synchronous and induction three-phase drives. A complete list can be viewed in the\nGEM documentation (Balakrishna et al., 2020). The corresponding power converters allow to\ncontrol the motor either directly via applied voltage (continuous-control-set) or by defining the\nconverter’s switching state (finite-control-set). Specifically for the use within reinforcementlearning applications and for testing state-of-the-art expert-driven control designs, the toolbox\ncomes with a built-in reference generator, which can be used to create arbitrary reference\ntrajectories (e.g., for the motor current, velocity or torque). These generated references are\nfurthermore used to calculate a reward. In the domain of reinforcement learning, reward is\nthe optimization variable that is to be maximized. For the control system scenario, reward is\nusually defined by the negative distance between the momentary and desired operation point,\nsuch that expedient controller behavior can be monitored easily. The reward mechanism also\nallows to take physical limitations of the drive system into account, e.g., in the way of a notably\nlow reward if limit values are surpassed. Optionally, the environment can be setup such that\na reset of the system is induced in case of a limit violation. In addition, built-in visualization\nand plotting routines allow to monitor the training process of reinforcement learning agents\nor the performance of expert-driven control approaches.\n\nExamples\n\nA minimal example of GEM's simulation capability is presented in Figure 2. The plot shows\nthe start-up behavior of a squirrel cage induction motor connected to an idealized three-phase\nelectric grid depicting the angular velocity ! me , the torque T, the voltage u a;b;c and the\ncurrent i d;q . Here, the voltage is depicted within the physical abc-frame while the current is\nviewed within the simplified dq-frame.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10350,
+   "char_end": 12618,
+   "text": "200\n150\n\n100\n0\n\n50\nua\nub\nuc −200\n0\n\n20\nid\niq\n30\n20\n10\n0\n0\n\n0\n10 20\n30 40\n50 60 0\n10 20\n30 40\n50 60\nt / ms\nt / ms\n\nFigure 2: Simulation of a squirrel cage induction motor connected to a rigid network at 50 Hz\n\nExemplary code snippets that demonstrate the usage of GEM within both, the classical control\nand the reinforcement learning context are included within the project’s examples folder.\nFeatured examples:\n\n• GEM_cookbook.ipynb: a basic tutorial-style notebook that presents the basic interface\nand usage of GEM\n• scim_ideal_grid_simulation.py: a simple motor simulation showcase of the squirrel\ncage induction motor that was used to create Figure 2\n\nReferences\n\nAbadi, M., Agarwal, A., Barham, P., Brevdo, E., Chen, Z., Citro, C., Corrado, G. S., Davis,\nA., Dean, J., Devin, M., Ghemawat, S., Goodfellow, I., Harp, A., Irving, G., Isard, M., Jia,\nY., Jozefowicz, R., Kaiser, L., Kudlur, M., … Zheng, X. (2015). TensorFlow: Large-Scale\nMachine Learning on Heterogeneous Systems. https://www.tensorflow.org/\nANSYS, Inc.\n(2020).\nANSYS Maxwell 2020 R1.\nhttps://www.ansys.com/products/\nelectronics/ansys-maxwell\nBalakrishna, P., Book, G., Kirchgässner, W., Schenke, M., Traue, A., & Wallscheid, O. (2020).\nGym-electric-motor documentation. https://upb-lea.github.io/gym-electric-motor/\nBrockman, G., Cheung, V., Pettersson, L., Schneider, J., Schulman, J., Tang, J., & Zaremba,\nW. (2016). OpenAI Gym. https://github.com/openai/gym\nChollet, F., & others. (2015). Keras. https://keras.io\ndSPACE GmbH. (2019). VEOS 4.5. https://www.dspace.com/en/inc/home/products/sw/\nsimulation_software/veos.cfm\nElectroMagneticWorks, Inc. (2020). MotorWizard. https://www.emworks.com/product/\nMotorWizard\nGuadarrama, S., Korattikara, A., Ramirez, O., Castro, P., Holly, E., Fishman, S., Wang,\nK., Gonina, E., Wu, N., Kokiopoulou, E., Sbaiz, L., Smith, J., Bartók, G., Berent, J.,\nHarris, C., Vanhoucke, V., & Brevdo, E. (2018). TF-Agents: A library for reinforcement\nlearning in TensorFlow. In GitHub repository. https://github.com/tensorflow/agents.\nhttps://github.com/tensorflow/agents\nKirchgässner, W., Schenke, M., Wallscheid, O., & Weber, D. (2020). Paderborn university:\nReinforcement learning course materials. https://github.com/upb-lea/reinforcement_\nlearning_course_materials",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12620,
+   "char_end": 14223,
+   "text": "Margolis, B. W. L. (2017). SimuPy 1.0.0. In GitHub repository. https://github.com/simupy/\nsimupy\nMeeker, D. (2020). FEMM 4.2. http://www.femm.info/wiki/HomePage\nMotor Design Ltd.\n(2020).\nMotor-CAD v12.\nhttps://www.motor-design.com/\nmotor-cad-software/\nOPAL-RT TECHNOLOGIES, Inc. (2020). HYPERSIM 2020.1. https://www.opal-rt.com/\nsystems-hypersim/\nOpen Source Modelica Consortium. (2020). OpenModelica. https://openmodelica.org/.\nhttps://openmodelica.org/\nPaszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin, Z.,\nGimelshein, N., Antiga, L., Desmaison, A., Kopf, A., Yang, E., DeVito, Z., Raison, M.,\nTejani, A., Chilamkurthy, S., Steiner, B., Fang, L., … Chintala, S. (2019). PyTorch: An\nimperative style, high-performance deep learning library. In H. Wallach, H. Larochelle, A.\nBeygelzimer, F. dAlché-Buc, E. Fox, & R. Garnett (Eds.), Advances in neural information\nprocessing systems 32 (pp. 8024-8035). Curran Associates, Inc. http://papers.neurips.\ncc/paper/9015-pytorch-an-imperative-style-high-performance-deep-learning-library.pdf\nPlappert, M. (2016). Keras-rl. In GitHub repository. https://github.com/keras-rl/keras-rl;\nGitHub. https://github.com/keras-rl/keras-rl\nRaffin, A., Hill, A., Ernestus, M., Gleave, A., Kanervisto, A., & Dormann, N. (2019). Stable Baselines3. In GitHub repository. https://github.com/DLR-RM/stable-baselines3;\nGitHub.\nScilab. (2020). Xcos (scilab 6.1.0). https://www.scilab.org/software/xcos. https://www.\nscilab.org/software/xcos\nThe MathWorks, Inc. (2020). MATLAB - simulink R2020a. https://www.mathworks.com/\nproducts/matlab.html",
+   "margin_text": ""
+  }
+ ]
+}

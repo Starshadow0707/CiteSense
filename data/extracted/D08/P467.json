@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P467",
+ "doi": "10.21105/joss.05225",
+ "title": "popkinmocks: mock IFU datacubes for modelling stellar populations and kinematics",
+ "pdf_file": "data/pdfs/D08/10.21105.joss.05225.pdf",
+ "pdf_sha256": "ae138af19d16707409ce84fbce0467bddbcaaf5dea831fb2beb149ec4aea41b4",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 198,
+   "doc_offset": 198,
+   "heading_end": 205,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 1810
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1810,
+   "doc_offset": 1810,
+   "heading_end": 1827,
+   "bbox": [
+    166.9,
+    523.5,
+    279.9,
+    537.4
+   ],
+   "section_end": 4387
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1232,
+   "doc_offset": 4387,
+   "heading_end": 4403,
+   "bbox": [
+    166.9,
+    293.8,
+    281.3,
+    307.7
+   ],
+   "section_end": 4728
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1573,
+   "doc_offset": 4728,
+   "heading_end": 4738,
+   "bbox": [
+    166.9,
+    386.3,
+    231.8,
+    400.2
+   ],
+   "section_end": 8077
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3153,
+   "text": "popkinmocks: mock IFU datacubes for modelling\nstellar populations and kinematics\nPrashin Jethwa 1\n\n1 Department of Astrophysics, University of Vienna, Türkenschanzstraße 17, A-1180 Vienna, Austria\n\nSummary\n\nIntegral Field Units (IFUs) are a type of detector which measure both spatial and spectral\ninformation. These detectors output 3D data-products known as datacubes: 2D images with a\nspectrum associated with each image pixel. Beyond the very local Universe where individual\nstars can be resolved, IFU datacubes are our most information-rich datasets of galaxies, and\nlarge samples of these have been observed (e.g. Croom et al., 2021). Major results from galaxy\nIFU studies include the discovery of the fast versus slow rotator dichotomy (Emsellem et al.,\n2011), evidence for inside-out galaxy growth (Pérez et al., 2013), and the ubiquity of warm\norbits across galaxy types (Zhu et al., 2018).\nGalaxies are built from stars, gas, dust and dark matter. Stars are an especially useful\nobservational probe as many physical properties can be inferred from their spectra. Stellar\npopulations are intrinsic properties such as a star’s age or chemical composition, which affect\nthe strengths of spectral absorption lines. Stellar kinematics are the positions and velocities of\nstars within the galaxy. The component of velocity along the line-of-sight produces Doppler\nshifting of absorption lines. In the past, stellar populations and kinematics of external galaxies\nhave been modelled separately; often thought of as distinct subfields. Recent work has\ndemonstrated the power of moving beyond this dichotomy to study galaxy evolution (e.g. Poci\net al., 2019). popkinmocks is software to create mock observations of IFU datacubes of galaxy\nstellar light for the era of combined population-kinematic analyses.\n\nStatement of need\nCombined population-kinematic models require a framework that can self-consistently describe\ninteractions between populations and kinematics. To this end, popkinmocks has been formulated in probabilistic language where the galaxy is represented as a joint probability density\n𝑝(𝑡, 𝑣, x, 𝑧) over stellar age 𝑡, velocity 𝑣, position x and metallicity 𝑧. This joint distribution\ncan encode all interaction between these variables. Projections of this distribution are familiar\nquantities for any galactic astrophysicist, e.g. the 1D marginal 𝑝(𝑡) is the star formation\nhistory, the 2D marginal 𝑝(𝑡, 𝑧) is the age-metallity relation, the conditional mean of 𝑝(𝑣|x)\nis the mean velocity map. The popkinmocks API puts this unified, probabilistic formulation\nfront-and-center, e.g.\nmean_velocity_map = galaxy.get_mean('v_x')\n\nThis framework elucidates underlying connections between various quantities e.g. it is used in\nthe documentation to explain a common assumption used in spectral modelling. Furthermore,\nthis unified formulation may promote exploration of higher-order cross-moments which combine\npopulation and kinematics in novel ways.\nAnother unique feature of popkinmocks is the ability to create mock IFU observations of highly\nidealised galaxy models. Idealised models are useful as they provide a controlled setting to",
+   "margin_text": "DOI: 10.21105/joss.05225\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Paul La Plante\nReviewers:\n• @apoudel2014\n• @Jammy2211\n\nSubmitted: 10 February 2023\nPublished: 05 May 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3155,
+   "char_end": 6756,
+   "text": "develop new inference methods. All existing software to produce mock IFU observations (listed\nbelow) use stellar particles from simulations, which are inherently stochastic. In addition to\nsimulation particles, popkinmocks can also create mock observations using smooth galaxy\nmodels based on analytic equations. These smooth models were used in Hinterer et al. (2023)\nto test a novel inference method, and ongoing development of this method will continue to\nmake significant use of popkinmocks.\nExisting software for mock IFU observations include simspin (Harborne et al., 2020), RealSim-\nIFS (Bottrell & Hani, 2022), and the (currently private) code behind the iMaNGA project\n(Nanni et al., 2022). A key functionality needed to create mock IFU datacubes is Doppler\nshifting of spectra. All three existing tools implement this functionality in the same way: using a\nparticle-by-particle approach, shifting a particle’s spectrum according to its velocity. By contrast,\nin popkinmocks we realise Doppler shifting via convolutions using Fast Fourier Transforms.\nThis significantly different implementation of a key functionality makes popkinmocks a useful\nalternative which may be more computationally efficient in certain contexts.\n\nAcknowledgements\n\nI acknowledge support from the Austrian Science Fund (FWF): F6811-N36 and from the\nEuropean Research Council (ERC) under the European Union’s Horizon 2020 research and\ninnovation programme under grant agreement No 724857 (Consolidator Grant ArcheoDyn). I\nalso thank Stefanie Reiter and Christine Ackerl for useful advice.\n\nReferences\n\nBottrell, C., & Hani, M. H. (2022). Realistic synthetic integral field spectroscopy with\nRealSim-IFS. Monthly Notices of the Royal Astronomical Society, 514(2), 2821-2838.\nhttps://doi.org/10.1093/mnras/stac1532\nCroom, S. M., Owers, M. S., Scott, N., Poetrodjojo, H., Groves, B., van de Sande, J., Barone,\nT. M., Cortese, L., D’Eugenio, F., Bland-Hawthorn, J., Bryant, J., Oh, S., Brough, S.,\nAgostino, J., Casura, S., Catinella, B., Colless, M., Cecil, G., Davies, R. L., … Vaughan, S. P.\n(2021). The SAMI Galaxy Survey: the third and final data release. Monthly Notices of the\nRoyal Astronomical Society, 505(1), 991-1016. https://doi.org/10.1093/mnras/stab229\nEmsellem, E., Cappellari, M., Krajnović, D., Alatalo, K., Blitz, L., Bois, M., Bournaud, F.,\nBureau, M., Davies, R. L., Davis, T. A., Zeeuw, P. T. de, Khochfar, S., Kuntschner,\nH., Lablanche, P.-Y., McDermid, R. M., Morganti, R., Naab, T., Oosterloo, T., Sarzi,\nM., … Young, L. M. (2011). The ATLAS3D project - III. A census of the stellar angular\nmomentum within the effective radius of early-type galaxies: Unveiling the distribution\nof fast and slow rotators. Monthly Notices of the Royal Astronomical Society, 414(2),\n888-912. https://doi.org/10.1111/j.1365-2966.2011.18496.x\nHarborne, K. E., Power, C., & Robotham, A. S. G. (2020). SIMSPIN - Constructing mock\nIFS kinematic data cubes. Publications of the Astronomical Society of Australia, 37, e016.\nhttps://doi.org/10.1017/pasa.2020.8\nHinterer, F., Hubmer, S., Jethwa, P., Soodhalter, K. M., Ven, G. van de, & Ramlau, R.\n(2023). A projected nesterov-kaczmarz approach to stellar population-kinematic distribution\nreconstruction in extragalactic archaeology. SIAM Journal on Imaging Sciences, 16(1),\n192-222. https://doi.org/10.1137/22M1503002\nNanni, L., Thomas, D., Trayford, J., Maraston, C., Neumann, J., Law, D. R., Hill, L.,\nPillepich, A., Yan, R., Chen, Y., & Lazarz, D. (2022). iMaNGA: mock MaNGA galaxies\nbased on IllustrisTNG and MaStar SSPs - I. Construction and analysis of the mock data",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6758,
+   "char_end": 8077,
+   "text": "cubes. Monthly Notices of the Royal Astronomical Society, 515(1), 320-338. https:\n//doi.org/10.1093/mnras/stac1531\nPérez, E., Cid Fernandes, R., González Delgado, R. M., Garcıá -Benito, R., Sánchez, S. F.,\nHusemann, B., Mast, D., Rodón, J. R., Kupko, D., Backsmann, N., de Amorim, A. L.,\nvan de Ven, G., Walcher, J., Wisotzki, L., Cortijo-Ferrero, C., & CALIFA Collaboration.\n(2013). The Evolution of Galaxies Resolved in Space and Time: A View of Insideout Growth from the CALIFA Survey. The Astrophysical Journal Letters, 764(1), L1.\nhttps://doi.org/10.1088/2041-8205/764/1/L1\nPoci, A., McDermid, R. M., Zhu, L., & Ven, G. van de. (2019). Combining stellar populations\nwith orbit-superposition dynamical modelling: The formation history of the lenticular\ngalaxy NGC 3115. Monthly Notices of the Royal Astronomical Society, 487(3), 3776-3796.\nhttps://doi.org/10.1093/mnras/stz1154\nZhu, L., van de Ven, G., van den Bosch, R., Rix, H.-W., Lyubenova, M., Falcón-Barroso, J.,\nMartig, M., Mao, S., Xu, D., Jin, Y., Obreja, A., Grand, R. J. J., Dutton, A. A., Macciò,\nA. V., Gómez, F. A., Walcher, J. C., Garcıá -Benito, R., Zibetti, S., & Sánchez, S. F.\n(2018). The stellar orbit distribution in present-day galaxies inferred from the CALIFA\nsurvey. Nature Astronomy, 2, 233-238. https://doi.org/10.1038/s41550-017-0348-1",
+   "margin_text": ""
+  }
+ ]
+}

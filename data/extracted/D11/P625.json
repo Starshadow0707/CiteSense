@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P625",
+ "doi": "10.21105/joss.01592",
+ "title": "Simple-Web-Server: a fast and flexible HTTP/1.1 C++ client and server library",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.01592.pdf",
+ "pdf_sha256": "4df89a25a11d10510c1f8f0623bd4c95b2dc633fb6dc3501d8c006394dfe8ae3",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 184,
+   "doc_offset": 184,
+   "heading_end": 191,
+   "bbox": [
+    166.9,
+    251.7,
+    228.2,
+    266.0
+   ],
+   "section_end": 4892
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1474,
+   "doc_offset": 4892,
+   "heading_end": 4907,
+   "bbox": [
+    166.9,
+    351.7,
+    284.4,
+    366.1
+   ],
+   "section_end": 4997
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1579,
+   "doc_offset": 4997,
+   "heading_end": 5007,
+   "bbox": [
+    166.9,
+    420.1,
+    237.6,
+    434.4
+   ],
+   "section_end": 6225
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3416,
+   "text": "Simple-Web-Server: a fast and flexible HTTP/1.1 C++\nclient and server library\nOle Christian Eidheim1\n\n1 Department of Computer Science, Norwegian University of Science and Technology\n\nSummary\n\nThe programming language C++ is commonly used for resource intensive tasks. Simple-\nWeb-Server is a library that can be utilized in C++ applications to implement web-resources\nor perform HTTP or HTTPS requests in a simple manner across OS platforms compared to\nusing a networking library directly. Thus, Simple-Web-Server can be helpful for any research\nsoftware written in C++ that needs to communicate with remote endpoints through HTTP\nor HTTPS.\nThe main features, apart from speed and ease of use, are flexibility and safety. The asynchronous I/O library Asio C++ Library (Kohlhoff, 2003) is used to implement networking\nand asynchronous event handling. The sending of outgoing messages has been made thread\nsafe, and event handling in one or several threads is supported. The default event handling\nstrategy is using one thread, commonly called event-loop, which makes accessing shared resources safe without using resource locking through for instance mutexes. Although, accessing\nshared resources in a multithreaded event-handling strategy can be made safer by utilizing\nthe annotation offered in Clang Thread Safety Analysis (The Clang Team, 2007). In some\ncases, however, processing requests sequentially, in an event-loop scheme, can be faster than\nprocessing the requests in several threads where shared resources must be protected from\nsimultaneous use.\nAn additional safety feature is stopping of asynchronous handlers when the associated client\nor server object has been destroyed. An atomic instruction based class, ScopeRunner, was\nimplemented to achieve this since reader-writer locks proved more resource intensive for this\nspecific task. In detail, a ScopeRunner object has an internal atomic counter that is increased\nwhen an asynchronous handler is run. At the end of the handler, the counter is decreased.\nWhen the destructor of a client or server object is called, the ScopeRunner object delays the\ndestructor until its internal counter is 0, then sets the counter to a negative value. Finally,\nwhen the internal counter is negative, the handlers are returned from instead of potentially\ncalling methods or using member variables of a destroyed client or server object.\nCompared to using a low-level network library, specialized for a specific task, a slight performance overhead is expected when using the more generalized Simple-Web-Server library. The\nvarious utility and safety features, and code abstractions contribute to this overhead, but a\ngood balance between safety, usability and speed is continuously sought during development\nof this library. Regular expressions can for instance be used to define which functions to be\ncalled for specific request paths. This can be convenient for the library user, but a more\nspecific algorithm can be more efficient than using regular expressions.\nThe Asio C++ Library (Kohlhoff, 2003) is currently proposed to the C++ standard library\n(Wakely, 2017). If accepted in one of the future revisions of the C++ programming language,\nC++ applications can make use of a standardized event handling system. Until then, efforts\nare made to support old and new versions of the Asio C++ Library, as well as both the\nstandalone and Boost variants of the library.",
+   "margin_text": "DOI: 10.21105/joss.01592\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 18 July 2019\nPublished: 26 August 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3418,
+   "char_end": 6225,
+   "text": "Simple-Web-Server is used in teaching at the Norwegian University of Science and Technology,\nand used in many external projects, for instance in the multi-purpose emulation framework\nMAME (MAMEDev, 1997). The library was also used in the senior thesis by Chung and\nCallin (Chung & Callin, 2017). Furthermore, one of the motivations for the Simple-Web-\nServer project was to create a HTTP/1.1 library that was relatively easy to modify and extend\nto suit a specific need, which could also be positive with regards to source code contributions\nto the project.\nThere are several alternatives to Simple-Web-Server. Most notably Boost.Beast (Falco, 2016),\nbut this library is made for library authors and is thus harder to utilize in a C++ application.\nAdditionally, Boost.Beast does not support standalone Asio. Another alternative is H2O\n(DeNA Co., Ltd., 2014) that supports several event handling systems, however, Asio is not yet\nsupported. Both Boost.Beast, and to a lesser degree H2O, supports the WebSocket protocol\n(Fette & Melnikov, 2011). In the case of Simple-Web-Server, WebSocket is supported through\na related external project named Simple-WebSocket-Server (Eidheim, 2014).\nBased on Simple-Web-Server, a new C++ library supporting HTTP/2 is under development.\nHTTP/2 is very different from HTTP/1.1, but the experiences from developing Simple-Web-\nServer, and some its implementations, such as the ScopeRunner class, can be helpful when\nwriting an HTTP/2 library.\n\nAcknowledgments\n\nI would like to thank all those who have contributed to the Simple-Web-Server project.\n\nReferences\n\nChung, M., & Callin, J. (2017). Point cloud framework for rendering 3D models using Google\nTango. Computer Science and Engineering Senior Theses, Santa Clara University; Santa\nClara: Santa Clara University, 2017. Retrieved from https://scholarcommons.scu.edu/cseng_\nsenior/84\nDeNA Co., Ltd. (2014). H2O. Retrieved July 17, 2018, from https://github.com/h2o/h2o\nEidheim, O. C. (2014). Simple-websocket-server. Retrieved July 17, 2018, from https://\ngitlab.com/eidheim/Simple-WebSocket-Server\nFalco, V. (2016). Boost.Beast. Retrieved July 17, 2018, from https://github.com/boostorg/\nbeast\nFette, I., & Melnikov, A. (2011, December). The websocket protocol. RFC, RFC Editor;\nInternet Requests for Comments; RFC Editor. doi:10.17487/RFC6455\nKohlhoff, C. M. (2003). Asio c++ library. Retrieved July 17, 2018, from https://think-async.\ncom/Asio/\nMAMEDev. (1997). MAME. Retrieved July 17, 2018, from https://www.mamedev.org/\nThe Clang Team. (2007). Clang thread safety analysis. Retrieved July 17, 2018, from\nhttps://clang.llvm.org/docs/ThreadSafetyAnalysis.html\nWakely, J. (2017). Working draft, c++ extensions for networking. Retrieved July 17, 2018,\nfrom http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/n4656.pdf",
+   "margin_text": ""
+  }
+ ]
+}

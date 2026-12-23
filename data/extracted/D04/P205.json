@@ -1,0 +1,247 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P205",
+ "doi": "10.21105/joss.03391",
+ "title": "Omnizart: A General Toolbox for Automatic Music Transcription",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.03391.pdf",
+ "pdf_sha256": "3bfeb2c467dafdd70cf3e3e1ec8bdb9b8e119a3c74c49f4fcfcd70a67cb0ce66",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 268,
+   "doc_offset": 268,
+   "heading_end": 275,
+   "bbox": [
+    166.9,
+    283.7,
+    228.2,
+    298.1
+   ],
+   "section_end": 1470
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1470,
+   "doc_offset": 1470,
+   "heading_end": 1487,
+   "bbox": [
+    166.9,
+    569.2,
+    289.7,
+    583.5
+   ],
+   "section_end": 2384
+  },
+  {
+   "heading": "Implementation Details",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2384,
+   "heading_end": 2406,
+   "bbox": [
+    166.9,
+    100.2,
+    320.4,
+    114.5
+   ],
+   "section_end": 2408
+  },
+  {
+   "heading": "Piano solo transcription",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 24,
+   "doc_offset": 2408,
+   "heading_end": 2432,
+   "bbox": [
+    166.9,
+    134.1,
+    296.5,
+    146.1
+   ],
+   "section_end": 3352
+  },
+  {
+   "heading": "Multi-instrument polyphonic transcription",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 968,
+   "doc_offset": 3352,
+   "heading_end": 3393,
+   "bbox": [
+    166.9,
+    317.9,
+    395.0,
+    329.9
+   ],
+   "section_end": 3832
+  },
+  {
+   "heading": "Drum transcription",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1448,
+   "doc_offset": 3832,
+   "heading_end": 3850,
+   "bbox": [
+    166.9,
+    424.0,
+    270.8,
+    435.9
+   ],
+   "section_end": 4356
+  },
+  {
+   "heading": "Vocal transcription in polyphonic music",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1972,
+   "doc_offset": 4356,
+   "heading_end": 4395,
+   "bbox": [
+    166.9,
+    548.0,
+    382.6,
+    559.9
+   ],
+   "section_end": 5149
+  },
+  {
+   "heading": "Chord recognition",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5149,
+   "heading_end": 5166,
+   "bbox": [
+    166.9,
+    99.5,
+    264.2,
+    111.5
+   ],
+   "section_end": 6063
+  },
+  {
+   "heading": "Beat/downbeat tracking",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 914,
+   "doc_offset": 6063,
+   "heading_end": 6085,
+   "bbox": [
+    166.9,
+    289.3,
+    300.7,
+    301.3
+   ],
+   "section_end": 6984
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1835,
+   "doc_offset": 6984,
+   "heading_end": 6994,
+   "bbox": [
+    166.9,
+    494.1,
+    237.3,
+    508.5
+   ],
+   "section_end": 7427
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2278,
+   "doc_offset": 7427,
+   "heading_end": 7437,
+   "bbox": [
+    166.9,
+    610.3,
+    237.6,
+    624.6
+   ],
+   "section_end": 13393
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 157.0,
+   "char_start": 0,
+   "char_end": 2382,
+   "text": "Omnizart: A General Toolbox for Automatic Music\nTranscription\n\nYu-Te Wu1, Yin-Jyun Luo1, Tsung-Ping Chen1, I-Chieh Wei1, Jui-Yang\nHsu1, Yi-Chin Chuang1, and Li Su1\n\n1 Music and Culture Technology Lab, Institute of Information Science, Academia Sinica, Taipei,\nTaiwan\n\nSummary\n\nWe present and release Omnizart, a new Python library that provides a streamlined solution to automatic music transcription (AMT). Omnizart encompasses modules that construct\nthe life-cycle of deep learning-based AMT, and is designed for ease of use with a compact\ncommand-line interface. To the best of our knowledge, Omnizart is the first toolkit that offers\ntranscription models for various music content including piano solo, instrument ensembles, percussion and vocal. Omnizart also supports models for chord recognition and beat/downbeat\ntracking, which are highly related to AMT.\nIn summary, Omnizart incorporates:\n\n• Pre-trained models for frame-level and note-level transcription of multiple pitched instruments, vocal melody, and drum events;\n• Pre-trained models of chord recognition and beat/downbeat tracking;\n• The main functionalities in the life-cycle of AMT research, covering dataset downloading,\nfeature pre-processing, model training, to the sonification of the transcription result.\n\nOmnizart is based on Tensorflow (Abadi et al., 2016). The complete code base, commandline interface, documentation, as well as demo examples can all be accessed from the project\nwebsite.\n\nStatement of need\n\nAMT of polyphonic music is a complicated MIR task because the note-, melody-, timbre-,\nand rhythm-level attributes of music are overlapped with each other in music signals. A unified solution of AMT is therefore in eager demand. AMT is also strongly related to other\nMIR tasks such as source separation and music generation with transcribed data needed as\nsupervisory resources. Omnizart considers multi-instrument transcription and collects several\nstate-of-the-art models for transcribing pitched and percussive instruments, as well as singing\nvoice, within polyphonic music signals. Omnizart is an AMT tool that unifies multiple transcription utilities and enables further productivity. Omnizart can save one’s time and labor in\ngenerating a massive number of multi-track MIDI files, which could have a large impact on\nmusic production, music generation, education, and musicology research.",
+   "margin_text": "DOI: 10.21105/joss.03391\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Fabian-Robert Stöter\nReviewers:\n• @hagenw\n• @keunwoochoi\n\nSubmitted: 24 April 2021\nPublished: 10 December 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2384,
+   "char_end": 5147,
+   "text": "Implementation Details\n\nPiano solo transcription\n\nThe piano solo transcription model in Omnizart reproduces the implementation of Wu et al.\n(2020). The model features a U-net that takes as inputs the audio spectrogram, generalized\ncepstrum (GC) (Su & Yang, 2015), and GC of spectrogram (GCoS) (Wu et al., 2018), and\noutputs a multi-channel time-pitch representation with time- and pitch-resolution of 20 ms\nand 25 cents, respectively. For the U-net, implementation of the encoder and the decoder\nfollows DeepLabV3+ (L.-C. Chen et al., 2018), and the bottleneck layer is adapted from the\nImage Transformer (Parmar et al., 2018).\nThe model is trained on the MAESTRO dataset (Hawthorne et al., 2019), an external dataset\ncontaining 1,184 real piano performance recordings with a total length of 172.3 hours. The\nmodel achieves 72.50% and 79.57% for frame- and note-level F1-scores, respectively, on the\nConfiguration-II test set of the MAPS dataset (Kelz et al., 2016).\n\nMulti-instrument polyphonic transcription\n\nThe multi-instrument transcription model extends the piano solo model to support 11 output\nclasses, namely piano, violin, viola, cello, flute, horn, bassoon, clarinet, harpsichord, contrabass, and oboe, accessed from MusicNet (Thickstun et al., 2017). Detailed characteristics of\nthe model can be seen in Wu et al. (2020). The evaluation on the test set from MusicNet\n(Thickstun et al., 2018) yields 66.59% for the note streaming task.\n\nDrum transcription\n\nThe model for drum transcription is a re-implementation of Wei et al. (2021). Building blocks\nof the network include convolutional layers and the attention mechanism.\nThe model is trained on a dataset with 1,454 audio clips of polyphonic music with synchronized\ndrum events (Wei et al., 2021). The model demonstrates SoTA performance on two commonly\nused benchmark datasets, i.e., 74% for ENST (Gillet & Richard, 2006) and 71% for MDB-\nDrums (Southall et al., 2017) in terms of the note-level F1-score.\n\nVocal transcription in polyphonic music\n\nThe system for vocal transcription features a pitch extractor and a module for note segmentation. The inputs to the model are composed of spectrogram, GS, and GCoS derived from\npolyphonic music recordings (Wu et al., 2018).\nA pre-trained Patch-CNN (Su, 2018) is leveraged as the pitch extractor. The module for note\nsegmentation is implemented with PyramidNet-110 and ShakeDrop regularization (Yamada et\nal., 2019), which is trained using Virtual Adversarial Training (Miyato et al., 2019) enabling\nsemi-supervised learning.\nThe training data includes labeled data from TONAS (Mora et al., 2010) and unlabeled data\nfrom MIR-1K (Hsu & Jang, 2009). The model yields the SoTA F1-score of 68.4% evaluated\nwith the ISMIR2014 dataset (Molina et al., 2014).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5149,
+   "char_end": 7953,
+   "text": "Chord recognition\n\nThe harmony recognition model of Omnizart is implemented using the Harmony Transformer\n(HT) (T.-P. Chen & Su, 2019). The HT model is based on an encoder-decoder architecture,\nwhere the encoder performs chord segmentation on the input, and the decoder recognizes the\nchord progression based on the segmentation result.\nThe original HT supports both audio and symbolic inputs. Currently, Omnizart supports only\naudio inputs. A given audio input is pre-processed using Chordino VAMP plugin (Mauch\n& Dixon, 2010) as the non-negative-least-squares chromagram. The outputs of the model\ninclude 25 chord types, covering 12 major and minor chords together with a class referred to\nthe absence of chord, with a time resolution of 230 ms.\nIn an experiment with evaluations on the McGill Billboard dataset (Burgoyne et al., 2011),\nthe HT outperforms the previous state of the art (T.-P. Chen & Su, 2019).\n\nBeat/downbeat tracking\n\nThe model for beat and downbeat tracking provided in Omnizart is a reproduction of Chuang\n& Su (2020). Unlike most of the available open-source projects such as madmom (Böck et al.,\n2016) and librosa (McFee et al., 2015) which focus on audio, the provided model targets\nsymbolic data.\nThe input and output of the model are respectively MIDI and beat/downbeat positions with\nthe time resolution of 10 ms. The input representation combines piano-roll, spectral flux, and\ninter-onset interval extracted from MIDI. The model composes a two-layer BLSTM network\nwith the attention mechanism, and predicts probabilities of the presence of beat and downbeat\nper time step.\nExperiments on the MusicNet dataset (Thickstun et al., 2018) with the synchronized beat\nannotation show that the proposed model outperforms the state-of-the-art beat trackers which\noperate on synthesized audio (Chuang & Su, 2020).\n\nConclusion\n\nOmnizart represents the first systematic solution for the polyphonic AMT of general music\ncontents ranging from pitched instruments, percussion instruments, to voices. In addition to\nnote transcription, Omnizart also includes high-level MIR tasks such as chord recognition and\nbeat/downbeat tracking. As an ongoing project, the research group will keep refining the\npackage and extending the scope of transcription in the future.\n\nReferences\n\nAbadi, M., Barham, P., Chen, J., Chen, Z., Davis, A., Dean, J., Devin, M., Ghemawat, S.,\nIrving, G., Isard, M., & others. (2016). Tensorflow: A system for large-scale machine\nlearning. USENIX Symposium on Operating Systems Design and Implementation (OSDI),\n265-283.\nBöck, S., Korzeniowski, F., Schlüter, J., Krebs, F., & Widmer, G. (2016). Madmom: A new\nPython audio and music signal processing library. Proceedings of the ACM Conference on\nMultimedia Conference, 1174-1178. https://doi.org/10.1145/2964284.2973795",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7955,
+   "char_end": 11546,
+   "text": "Burgoyne, J. A., Wild, J., & Fujinaga, I. (2011). An expert ground truth set for audio\nchord recognition and music analysis. Proceedings of the International Society for Music\nInformation Retrieval Conference (ISMIR), 633-638.\nChen, L.-C., Zhu, Y., Papandreou, G., Schroff, F., & Adam, H. (2018). Encoder-decoder\nwith atrous separable convolution for semantic image segmentation. In Computer vision ECCV (pp. 833-851). Springer International Publishing. https://doi.org/10.1007/\n978-3-030-01234-2_49\nChen, T.-P., & Su, L. (2019). Harmony transformer: Incorporating chord segmentation\ninto harmony recognition. Proceedings of the International Society for Music Information\nRetrieval Conference (ISMIR).\nChuang, Y.-C., & Su, L. (2020). Beat and downbeat tracking of symbolic music data using\ndeep recurrent neural networks. Asia-Pacific Signal and Information Processing Association\nAnnual Summit and Conference (APSIPA ASC), 346-352.\nGillet, O., & Richard, G. (2006). ENST-drums: An extensive audio-visual database for drum\nsignals processing. Proceedings of the International Society for Music Information Retrieval\nConference (ISMIR), 156-159.\nHawthorne, C., Stasyuk, A., Roberts, A., Simon, I., Huang, C.-Z. A., Dieleman, S., Elsen, E.,\nEngel, J. H., & Eck, D. (2019). Enabling factorized piano music modeling and generation with the MAESTRO dataset. International Conference on Learning Representations\n(ICLR).\nHsu, C.-L., & Jang, J.-S. R. (2009). On the improvement of singing voice separation for\nmonaural recordings using the MIR-1K dataset. IEEE/ACM Transactions on Audio,\nSpeech, and Language Processing, 18(2), 310-319. https://doi.org/10.1109/tasl.2009.\n2026503\nKelz, R., Dorfer, M., Korzeniowski, F., Böck, S., Arzt, A., & Widmer, G. (2016). On the\npotential of simple framewise approaches to piano transcription. Proceedings of the International Society for Music Information Retrieval Conference (ISMIR), 475-481.\nMauch, M., & Dixon, S. (2010). Approximate note transcription for the improved identification of difficult chords. Proceedings of the International Society for Music Information\nRetrieval Conference (ISMIR), 135-140.\nMcFee, B., Raffel, C., Liang, D., Ellis, D. P., McVicar, M., Battenberg, E., & Nieto, O.\n(2015). Librosa: Audio and music signal analysis in Python. Proceedings of the 14th\nPython in Science Conference, 8, 18-25. https://doi.org/10.25080/majora-7b98e3ed-003\nMiyato, T., Maeda, S., Koyama, M., & Ishii, S. (2019). Virtual adversarial training: A\nregularization method for supervised and semi-supervised learning. IEEE Trans. Pattern\nAnal. Mach. Intell., 41(8), 1979-1993. https://doi.org/10.1109/TPAMI.2018.2858821\nMolina, E., Barbancho-Perez, A. M., Tardón, L. J., Barbancho-Perez, I., & others. (2014).\nEvaluation framework for automatic singing transcription. Proceedings of the International\nSociety for Music Information Retrieval Conference (ISMIR).\nMora, J., Gómez, F., Gómez, E., Escobar-Borrego, F., & Dı́az-Báñez, J. M. (2010). Characterization and melodic similarity of a cappella flamenco cantes. Proceedings of the\nInternational Society for Music Information Retrieval Conference (ISMIR), 9-13.\nParmar, N., Vaswani, A., Uszkoreit, J., Kaiser, L., Shazeer, N., Ku, A., & Tran, D. (2018).\nImage transformer. Proceedings of the 35th International Conference on Machine Learning\n(ICML), 4052-4061.\nSouthall, C., Wu, C.-W., Lerch, A., & Hockman, J. (2017). MDB drums: An annotated\nsubset of MedleyDB for automatic drum transcription. Late Breaking/Demos of the 18th\nInternational Society for Music Information Retrieval Conference (ISMIR).",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11548,
+   "char_end": 13393,
+   "text": "Su, L. (2018). Vocal melody extraction using patch-based CNN. IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 371-375. https://doi.org/\n10.1109/icassp.2018.8462420\nSu, L., & Yang, Y.-H. (2015). Combining spectral and temporal representations for multipitch\nestimation of polyphonic music. IEEE/ACM Transactions on Audio, Speech, and Language\nProcessing, 23(10), 1600-1612. https://doi.org/10.1109/taslp.2015.2442411\nThickstun, J., Harchaoui, Z., Foster, D. P., & Kakade, S. M. (2018). Invariances and\ndata augmentation for supervised music transcription. IEEE International Conference on\nAcoustics, Speech and Signal Processing (ICASSP), 2241-2245. https://doi.org/10.1109/\nicassp.2018.8461686\nThickstun, J., Harchaoui, Z., & Kakade, S. M. (2017). Learning features of music from\nscratch. International Conference on Learning Representations (ICLR).\nWei, I.-C., Wu, C.-W., & Su, L. (2021). Improving automatic drum transcription using largescale audio-to-MIDI aligned data. IEEE International Conference on Acoustics, Speech\nand Signal Processing (ICASSP). https://doi.org/10.1109/icassp39728.2021.9414409\nWu, Y.-T., Chen, B., & Su, L. (2018). Automatic music transcription leveraging generalized\ncepstral features and deep learning. IEEE International Conference on Acoustics, Speech\nand Signal Processing (ICASSP), 401-405. https://doi.org/10.1109/icassp.2018.8462079\nWu, Y.-T., Chen, B., & Su, L. (2020). Multi-instrument automatic music transcription with\nself-attention-based instance segmentation. IEEE/ACM Transactions on Audio, Speech,\nand Language Processing, 28, 2796-2809. https://doi.org/10.1109/taslp.2020.3030482\nYamada, Y., Iwamura, M., Akiba, T., & Kise, K. (2019). Shakedrop regularization for deep\nresidual learning. IEEE Access, 7, 186126-186136. https://doi.org/10.1109/access.2019.\n2960566",
+   "margin_text": ""
+  }
+ ]
+}

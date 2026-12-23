@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P617",
+ "doi": "10.21105/joss.00651",
+ "title": "mmappickle: Python 3 module to store memory-mapped numpy array in pickle format",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.00651.pdf",
+ "pdf_sha256": "afe3421bc5b510961edcb3c9de1aa9a4060cc69150207dcc1fc7f516bfbbb5d2",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 126,
+   "doc_offset": 126,
+   "heading_end": 133,
+   "bbox": [
+    166.9,
+    248.3,
+    228.2,
+    262.6
+   ],
+   "section_end": 3548
+  },
+  {
+   "heading": "Limitation and further work",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 581,
+   "doc_offset": 3548,
+   "heading_end": 3575,
+   "bbox": [
+    166.9,
+    212.2,
+    348.5,
+    226.6
+   ],
+   "section_end": 3920
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 953,
+   "doc_offset": 3920,
+   "heading_end": 3930,
+   "bbox": [
+    166.9,
+    331.7,
+    237.5,
+    346.0
+   ],
+   "section_end": 4686
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2965,
+   "text": "mmappickle: Python 3 module to store memory-mapped\nnumpy array in pickle format\nLaurent Fasnacht1\n\n1 University of Neuchâtel\n\nSummary\n\nMmappickle is a Python 3 library which enables storing large numpy arrays into a file,\nalong with the associated metadata, and to retrieve it in such a way that the numpy array\nare memory-mapped (numpy.memmap) instead of copied into the system memory.\nThis library allows working on matrices bigger than the size of the RAM, and allows\nconcurrent read/write access from multiple processes, while having data stored in a structure behaving like a normal Python dictionary. This structure is mutable, as keys can\nbe added and removed without having to rewrite the entire file. Moreover, the file complies with the Python Pickle format, and can be loaded on computers which don’t have\nmmappickle installed (provided enough RAM is available to load all the matrices).\nMmappickle is designed to be used for the development of parallel algorithms, using for\nexample the Python multiprocessing module (“multiprocessing - Process-based parallelism - Python 3.6.4 documentation,” n.d.). It also allows unstructured parallel access,\nsuch as multiple different programs accessing the same file.\nAlternative solutions exist, for example:\n• The various bindings for HDF5, like pytables (Alted, Vilata, and others 2002) or\nh5py (Collette 2013). However, they have severe limitations for concurrent access,\nand the API adds complexity to the source code. It also adds additional binary\ndependencies (and therefore requires either a compiler or binary packages).\n• Joblib (“Joblib: running Python functions as pipeline jobs,” n.d.) provides advanced features, such as providing memory-mapped access to arrays embedded in\ncomplex structures, compression, and features to enable caching with minimal code\nmodifications. However, the files it produce are not mutable (it is not possible to\nadd or remove entries from a structure), and are not compatible with the Python\nPickle protocol.\n• The direct use of numpy.memmap (“numpy.memmap - NumPy v1.14 Manual,” n.d.).\nUnfortunately, numpy.memmap is only able to store the matrix data into a file, but\nnot its shape (i.e. its dimensionality) or datatype. Moreover, numpy.memmap is\ndifficult to use in practice because one needs to work on multiple matrices simultaneously (and even additional metadata) and the direct use of numpy.memmap is\nparticularly challenging in this situation.\n• The use of numpy.lib.format.open_memmap (“Numpy source code: numpy/lib/format.py,”\nn.d.), which is not documented in the numpy main documentation. It is a wrapper\nto numpy.memmap, which uses the standard npy file format (hence storing the\nshape and the datatype). It still has the limitation that only one array can be\nstored per file, and it requires specifying an explicit file access mode. This is an\ninconvenience, because a wrong choice of access mode can result in overwriting the\nfile, resulting in data loss.",
+   "margin_text": "DOI: 10.21105/joss.00651\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 12 March 2018\nPublished: 18 June 2018\nLicense\nAuthors of papers retain copyright\nand release the work under a Creative Commons Attribution 4.0 International License (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2967,
+   "char_end": 4686,
+   "text": "Mmappickle exhibits similar performance as these alternative solutions, as the underlying array access technique is similar. Mmappickle is also the only approach capable of\nhandling arrays with masked values (i.e. missing data).\nThis library is currently used for storing and processing hyperspectral imaging data. For\nsuch application, the ability to modify the dictionary to add data is crucial: as an example,\nit enables to store a timelapse incrementally to a file (adding new images as new dictionary\nentries), while simultaneously monitoring the file from a viewer program.\n\nLimitation and further work\n\nAs this library relies on Python Pickle format, which is not secure (“pickle - Python\nobject serialization - Python 3.6.4 documentation,” n.d.), it should not be used with files\nfrom untrusted sources.\nFurther work is ongoing to allow it to load data directly when needed from a (trusted)\nHTTP server, in order to simplify data distribution.\n\nReferences\n\nAlted, Francesc, Ivan Vilata, and others. 2002. “PyTables: Hierarchical Datasets in\nPython.” http://www.pytables.org/.\nCollette, Andrew. 2013. Python and Hdf5. O’Reilly.\n“Joblib: running Python functions as pipeline jobs.” n.d. https://pythonhosted.org/\njoblib/.\n“multiprocessing - Process-based parallelism - Python 3.6.4 documentation.” n.d.\nhttps://docs.python.org/3/library/multiprocessing.html.\n“Numpy source code: numpy/lib/format.py.” n.d. https://github.com/numpy/numpy/\nblob/8d5bdd1/numpy/lib/format.py#L696.\n“numpy.memmap - NumPy v1.14 Manual.” n.d. https://docs.scipy.org/doc/numpy/\nreference/generated/numpy.memmap.html.\n“pickle - Python object serialization - Python 3.6.4 documentation.” n.d. https://docs.\npython.org/3/library/pickle.html.",
+   "margin_text": ""
+  }
+ ]
+}

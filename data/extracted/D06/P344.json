@@ -1,0 +1,183 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P344",
+ "doi": "10.21105/joss.06473",
+ "title": "whalestrike: An R package for simulating ship strikes on whales",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.06473.pdf",
+ "pdf_sha256": "105346f066844967bb97d4ffcbbe68cc5377d6393388d29d6f411639474897a3",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 163,
+   "doc_offset": 163,
+   "heading_end": 170,
+   "bbox": [
+    166.9,
+    257.6,
+    223.2,
+    271.5
+   ],
+   "section_end": 962
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 962,
+   "doc_offset": 962,
+   "heading_end": 979,
+   "bbox": [
+    166.9,
+    409.4,
+    279.9,
+    423.4
+   ],
+   "section_end": 3408
+  },
+  {
+   "heading": "Model formulation",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 190,
+   "doc_offset": 3408,
+   "heading_end": 3425,
+   "bbox": [
+    166.9,
+    156.3,
+    278.5,
+    170.2
+   ],
+   "section_end": 5670
+  },
+  {
+   "heading": "Package installation and use",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2452,
+   "doc_offset": 5670,
+   "heading_end": 5698,
+   "bbox": [
+    166.9,
+    505.9,
+    338.6,
+    519.8
+   ],
+   "section_end": 9622
+  },
+  {
+   "heading": "Conclusions",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 305,
+   "doc_offset": 9622,
+   "heading_end": 9633,
+   "bbox": [
+    166.9,
+    408.5,
+    237.1,
+    422.4
+   ],
+   "section_end": 10600
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1283,
+   "doc_offset": 10600,
+   "heading_end": 10616,
+   "bbox": [
+    166.9,
+    590.2,
+    281.3,
+    604.1
+   ],
+   "section_end": 11351
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 11351,
+   "heading_end": 11361,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 14315
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3216,
+   "text": "whalestrike: An R package for simulating ship strikes\non whales\nDan E. Kelley 1\n\n1 Department of Oceanography, Dalhousie University, Halifax, Nova Scotia, Canada\n\nSummary\nThe collision of ships with whales can result in serious injury or death of the animal. This is\nparticularly concerning for endangered species such as the North Atlantic right whale. Although\nspeed reduction policies have been developed and implemented, simple considerations suggest\nthat other factors, such as ship mass and prow shape, should also be taken into account. An R\npackage called whalestrike has been developed to address such issues. It was used by Kelley\net al. (2021) in the development of a biomechanically based criterion for the lethality of ship\nstrikes, but this was just a starting point. The next step, and goal of the present paper, is to\nintroduce the model code to a broader community, encouraging its use and development by\ndiverse researchers and policy makers.\n\nStatement of need\n\nShip collisions pose significant threats to endangered marine mammals (Laist et al., 2001).\nThe case of the North Atlantic right whale (Eubalaena glacialis) is of particular concern, since\nit is considered a “Critically Endangered” species (IUCN, 2020). The trend is not encouraging\nfor this animal, the population of which was 340 ± 7 in 2021 (Pettis et al., 2023), down\nsignificantly from 483 in 2010 (Pace et al., 2017). According to necropsy studies, ship strikes\nare involved in over half of right whale deaths (Campbell-Malone et al., 2008).\nMotivated by such studies, efforts have been made in recent years to mitigate the consequences\nof collision by imposing speed restrictions on ships, and evidence of successful results (e.g.\nConn & Silber, 2013) has led to marine policy changes, including both static and dynamic zones\nof speed restriction (e.g. Transport Canada, 2023). Even so, it seems unwise to measure the\nsuccess of speed restrictions by counting dead or injured whales, given the low numbers alive\ntoday. In addition, basic reasoning reveals that speed cannot be the only factor. Variations\nin ship mass, prow shape, etc. should also be considered, along with whale morphometric\nparameters, making for a multifactorial problem that requires even more data to achieve\nstatistical reliability.\nWith this in mind, Kelley et al. (2021) devised a simple numerical model of the biophysical\ndynamics of collisions between vessels and whales. This involved using published records of\nwhale injury and death (across multiple species) to calibrate a lethality criterion that depends\nnot just on vessel speed, but also on other factors such as vessel mass, prow geometry, etc.,\nin addition to whale morphometric parameters. The model was expressed in the R language,\nbecause it is familiar to many marine biologists and because it provides a wide scope of\nstatistical tools for followup work. The purpose of the present paper is not to recapitulate the\nresults of Kelley et al. (2021), but rather to introduce readers to the whalestrike code.\nTo the author’s knowledge, there are no other R packages that address the topic of collision\nmechanics and whale lethality in this way. Readers interested in the related topic of the",
+   "margin_text": "DOI: 10.21105/joss.06473\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Renata Diaz\nReviewers:\n• @alexee-mayette\n• @hansenjohnson\n\nSubmitted: 29 January 2024\nPublished: 29 May 2024\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3218,
+   "char_end": 6842,
+   "text": "probability of collision given shipping patterns and whale distributions might find it helpful\nto start with R packages named whalemap (Johnson et al. (2021)) and shipstrike (Keen\n(2023)).\n\nModel formulation\n\nA desire to produce a GUI (graphical user interface) tool permitting easy exploration of various\nmodel scenarios led to a decision to create a simplified model that yields results quickly, as\nopposed to a much more computationally-expensive finite element model that might account\nmore accurately for the deformation of whale flesh (see e.g. Raymond, 2007). The new model\nignores ship deformation upon impact, and considers whale deformation to occur only in a\nspecified impact area dictated by the geometry of the ship’s prow. It uses a layered scheme\nto represent the whale, with skin covering blubber, with that blubber covering a sub-layer\nrepresenting a combination of muscle and organs, and with bone at the core. Thicknesses and\nmaterial properties (including a nonlinear stress-strain relationship) for each layer are taken\nfrom the literature, with the idea being that adjusting these parameters will provide a way\nto simulate strikes on different species, or at different body locations. Skin deformation is\nmodeled with both extension and compression forces, while only compression is considered\nfor interior layers. Lacking reliable information on failure limits for these biomaterials, critical\nvalues for stresses are posited in the context of published results of the damage experienced in\ndocumented ship strikes. Kelley et al. (2021) provide more information on the methodologies\nand issues involved.\nThe model is simple, with acceleration and forces being linked via Newton’s second law.\nNumerical integration is carried out with the lsoda() function of the deSolve R package\n(Soetaert et al., 2010). Predicted velocities are used in computing water drag and the relative\npositions of ship and whale. After contact is made, extensive and compressive forces arise, and\nthe stresses associated with these forces are monitored in the context of the lethality index\nproposed by Kelley et al. (2021). Dynamical elements involved in this process are distilled into\nseveral dozen model parameters. Although a great deal of effort has been put into formulating\nthese parameters appropriately (mainly for application to right whales), whalestrike offers a\nsimple way for users to adjust each of them, if needed for new applications.\n\nPackage installation and use\nThe package may be installed from its development website by typing\nlibrary(remotes)\ninstall_github(\"dankelley/whalestrike\", ref=\"main\")\n\nin an R console1. Once this is done, the user has access to over 20 functions and their\ndocumentation. The latter makes frequent reference to the scientific literature, since the\npackage is aimed at scientists and managers who seek to trace the sources of the formulae\ninvolved in a computation. A vignette is also provided for wider context.\nA good way to start using whalestrike is to become familiar with strike(), a function that\nsimulates a collision event and produces an object that can then be plotted (using the R\ngeneric function system) in multiple ways.\nThree arguments must be provided to strike(). The first sets the times at which model\noutput is desired, the second establishes the initial locations and speeds of the ship and the\nwhale, and the third describes the biological and physical properties of the ship and the whale.\nAn example is provided in the documentation of strike(), e.g. typing\n\n1There are plans to submit whalestrike to the Comprehensive R Archive Network (CRAN, 2024).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6844,
+   "char_end": 9315,
+   "text": "library(whalestrike)\nexample(strike)\n\nin an R console will run a sample simulation, and show a three-panel plot (reproduced here as\nFigure 1) of the relative position of whale and ship, the compression of the whale’s layers, and\nthe associated lethality index.\n\nFigure 1: Diagram produced by typing example(strike,package=\"whalestrike\") in an R session.\nThree of the possible 12 plots are shown. Left: positions of 45-tonne vessel initially moving at 10 knots\n(dashed line) and the boundaries between the three layers on the shipward side of the whale. Contact\noccurs at about 0.2 s, and continues to about 0.6 s. Note that a small fishing vessel is used in this\nsimulation, and so its speed is significantly reduced by the collision. Middle: As the left panel, but\nshowing only the positions of the interfaces between the whale layers, relative to the whale’s centre\nposition. In this view, the thin skin can be seen at the bottom, with blubber, sublayer and then bone to\nthe interior. Right: An index of lethality, with the line thickened for the interval during which stresses\nare predicted to exceed a threshold for lethal damage according to Kelley et al. (2021).\n\nRunning the simulation and plotting the results as in Figure 1 takes a fraction of a second\non a typical laptop, showing that the system is computationally inexpensive. This is helpful\nin detailed studies that involve calling strike() with a wide suite of parameter values, such\nas the creation of the diagrams in Kelley et al. (2021), some of which involved of order 105\nmodel runs to cover parameter space in detail.\nThere are also applications for which a few model runs may suffice. For such work, whalestrike\nprovides an R-shiny application that is run by executing the following in an R console.\nlibrary(whalestrike)\napp2()\n\nDoing this creates a window, shown in Figure 2 here and in video form online (Kelley, 2024).\nWith a variety of sliders and other GUI elements, the application makes it easy to explore\n“what if” scenarios for ship strikes. For example, monitoring the Lethality Index plot while\nadjusting the ship-specification tools and the impact speed might prove useful in discussions\nof speed restrictions across ship masses and classes. More detailed (and reproducible) work is\nalso facilitated by app2(), because it can display the underlying code used in the simulation,\nproviding a good starting point for more extensive analyses, such as the exploration of covarying\nparameters.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9317,
+   "char_end": 11349,
+   "text": "Figure 2: View of an interactive application for simulating ship-whale collisions. Adjusting the slider for\nship speed will reveal that the vessel in this simulation would have to slow down to 6.5 knots in order to\nreduce the inferred Lethality Index below a critical value (dashed line in right panel).\n\nConclusions\nThe whalestrike package is intended to provide guidance for the development of marine\npolicies related to ship speeds. It is written in R, a language that is familiar to many marine\nbiologists, and one that also offers a vast array of statistical tools for analysing the results of\nmodel simulations. In addition to tools for detailed control of simulations, the package also\nprovides a GUI-based tools for basic exploration, which may be useful in making or explaining\npolicy decisions.\nBeing founded on physical principles, whalestrike complements the more statistical approaches\nof most studies in this field. An advantage of this foundation is a reduction in the need for a\ndatabase of collision events that covers the relevant range of ship types and speeds. This is\nespecially important for an application such as this, because each entry in a collision database\nrepresents the loss of one more member of a species that is already at high risk of extinction.\n\nAcknowledgements\n\nI thank Sean W. Brillant for asking me to explain what I (then) knew about ship-whale\ncollisions, and James P. Vlasic for finding and collating published records of such collisions and\ndiscussing representations of material properties with me. I would not have considered writing\nthe whalestrike package without the motivation of working with these two fine collaborators.\nJaimie Harbin provided useful comments on this manuscript. I am also grateful to Christopher\nT. Taggart, for discussions about whales and other things that I never realized would interest\nme as much as they do. Finally, I thank the reviewers of this manuscript, for careful reading of\nthis document and thoughtful examination of the whalestrike package code.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11351,
+   "char_end": 14315,
+   "text": "References\nCampbell-Malone, R., Barco, S. G., Daoust, P.-Y., Knowlton, A. R., McLellan, W. A., Rotstein,\nD. S., & Moore, M. J. (2008). Gross and histologic evidence of sharp and blunt trauma in\nNorth Atlantic Right Whales (Eubalaena glacialis) killed by vessels. Journal of Zoo and\nWildlife Medicine, 39(1), 37-55. https://doi.org/10.1638/2006-0057.1\nConn, P. B., & Silber, G. K. (2013). Vessel speed restrictions reduce risk of collision‐related\nmortality for North Atlantic right whales. Ecosphere, 4(4), art43. https://doi.org/10.1890/\nES13-00004.1\nCRAN. (2024). The Comprehensive R Archive Network. https://doi.org/10.1002/wics.1212\nIUCN. (2020). Eubalaena glacialis: Cooke, J.G.: The IUCN Red List of Threatened Species\n2020: E.T41712A178589687. International Union for Conservation of Nature. https:\n//doi.org/10.2305/IUCN.UK.2020-2.RLTS.T41712A178589687.en\nJohnson, H., Morrison, D., & Taggart, C. (2021). WhaleMap: A tool to collate and display\nwhale survey results in near real-time. Journal of Open Source Software, 6(62), 3094.\nhttps://doi.org/10.21105/joss.03094\nKeen, E. (2023). Ericmkeen/shipstrike: Utilities for spatially and temporally explicit predictions\nof whale-ship collisions. https://github.com/ericmkeen/shipstrike\nKelley, D. E. (2024). Using app2() of the whalestrike R package. https://www.youtube.com/\nwatch?v=kTMl3nXa5A4\nKelley, D. E., Vlasic, J. P., & Brillant, S. W. (2021). Assessing the lethality of ship strikes\non whales using simple biophysical models. Marine Mammal Science, 37(1), 251-267.\nhttps://doi.org/10.1111/mms.12745\nLaist, D. W., Knowlton, A. R., Mead, J. G., Collet, A. S., & Podesta, M. (2001). Collisions\nbetween ships and whales. Marine Mammal Science, 17(1), 35-75. https://doi.org/10.\n1111/j.1748-7692.2001.tb00980.x\nPace, R. M., Corkeron, P. J., & Kraus, S. D. (2017). State-space mark-recapture estimates\nreveal a recent decline in abundance of North Atlantic right whales. Ecology and Evolution,\n7(21), 8730-8741. https://doi.org/10.1002/ece3.3406\nPettis, H. M., Pace, R. M., & Hamilton, P. K. (2023). North Atlantic Right Whale Consortium\n2022 Annual Report Card. North Atlantic Right Whale Consortium. https://doi.org/10.\n1575/1912/29601\nRaymond, J. J. (2007). Development of a numerical model to predict impact forces on a\nNorth Atlantic Right Whale during collision with a vessel [Master’s thesis, University of\nNew Hampshire]. https://scholars.unh.edu/thesis/309\nSoetaert, K., Petzoldt, T., & Setzer, R. W. (2010). Solving differential equations in R: Package\ndeSolve. Journal of Statistical Software; Vol 1, Issue 9 (2010). https://doi.org/10.18637/\njss.v033.i09\nTransport Canada.\n(2023).\nProtecting the North Atlantic right whale: Speed restriction measures in the Gulf of St. Lawrence - SSB No.: 05/2023. In AMSEC\n18265176.https://tc.canada.ca/en/marine-transportation/marine-safety/ship-safety-bulletins/protecting-north-atlantic-right-whale-speed-restriction-measures-gulf-st-lawrence-ssb-no-05-2023",
+   "margin_text": ""
+  }
+ ]
+}

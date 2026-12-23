@@ -1,0 +1,220 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P177",
+ "doi": "10.21105/joss.09127",
+ "title": "Speckle Cn2 Profiler: Improving Satellite Communications with Machine Learning",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.09127.pdf",
+ "pdf_sha256": "b480f46b8ebbd82274862f95b0fb79d40159d04fc3b62d8c193513f3a0e36d62",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 346,
+   "doc_offset": 346,
+   "heading_end": 353,
+   "bbox": [
+    166.9,
+    282.5,
+    223.2,
+    296.4
+   ],
+   "section_end": 2111
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2111,
+   "heading_end": 2128,
+   "bbox": [
+    166.9,
+    102.0,
+    279.9,
+    115.9
+   ],
+   "section_end": 4907
+  },
+  {
+   "heading": "Key features",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2796,
+   "doc_offset": 4907,
+   "heading_end": 4919,
+   "bbox": [
+    166.9,
+    558.7,
+    243.4,
+    572.6
+   ],
+   "section_end": 4921
+  },
+  {
+   "heading": "Instrument specialization",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2810,
+   "doc_offset": 4921,
+   "heading_end": 4946,
+   "bbox": [
+    166.9,
+    586.4,
+    291.9,
+    598.0
+   ],
+   "section_end": 5615
+  },
+  {
+   "heading": "Equivariant model",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 3504,
+   "doc_offset": 5615,
+   "heading_end": 5632,
+   "bbox": [
+    166.9,
+    716.4,
+    257.7,
+    727.9
+   ],
+   "section_end": 6483
+  },
+  {
+   "heading": "Ensemble learning",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 682,
+   "doc_offset": 6483,
+   "heading_end": 6500,
+   "bbox": [
+    166.9,
+    236.5,
+    257.6,
+    248.1
+   ],
+   "section_end": 6857
+  },
+  {
+   "heading": "Applications: STORM for Laser Satellite Communications",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1056,
+   "doc_offset": 6857,
+   "heading_end": 6911,
+   "bbox": [
+    166.9,
+    322.1,
+    521.7,
+    336.0
+   ],
+   "section_end": 7710
+  },
+  {
+   "heading": "Software implementation",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1909,
+   "doc_offset": 7710,
+   "heading_end": 7733,
+   "bbox": [
+    166.9,
+    471.0,
+    291.9,
+    482.6
+   ],
+   "section_end": 8495
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2694,
+   "doc_offset": 8495,
+   "heading_end": 8511,
+   "bbox": [
+    166.9,
+    640.3,
+    281.3,
+    654.2
+   ],
+   "section_end": 8650
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2849,
+   "doc_offset": 8650,
+   "heading_end": 8660,
+   "bbox": [
+    166.9,
+    708.6,
+    231.8,
+    722.5
+   ],
+   "section_end": 11539
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2109,
+   "text": "Speckle Cn2 Profiler: Improving Satellite\nCommunications with Machine Learning\nSimone Ciarella 1¶, Luisa Orozco 1, Victor Azizi 1, Marguerite Arvis 2,\nand Rudolf Saathof 2\n\n1 Netherlands eScience Center, Amsterdam, The Netherlands 2 Faculty of Aerospace Engineering, Delft\nUniversity of Technology, Delft, The Netherlands ¶ Corresponding author\n\nSummary\nOptical satellite communications is a growing research field in which -using lasers- signals can\nbe sent from the ground to satellites, from satellites to satellites and then back to the ground.\nThe main advantage of using laser communication over radio waves is increased bandwidth\nthat enables the transfer of more data in less time. However, one of the challenges for this\nprotocol is the turbulence in the atmosphere that perturbs such transmission. The reduction\nof the quality of signal communication can be calculated and then compensated, but this\nrequires a knowledge of the turbulence strength. A common way to model the turbulence\nis to use the refractive index structure constant, 𝐶2, 𝑛 which is a measure of the strength\nof the turbulence. Its profile can be used to estimate the effect of the turbulence on the\nsignal and then apply a correction. To measure 𝐶2, there are several alternative instruments,\n𝑛\neach one with its own limitations. One possibility is to use speckle-based observation, which\nconsists on looking at the twinkling of the stars and use their pattern to infer the turbulence\nprofile. This is a non-intrusive method that can be used in real time, but it requires a deep\nunderstanding of the turbulence and the observed speckle patterns, which are highly influenced\nby the turbulence profile. The connection between speckle observation, and turbulence (𝐶2)\n𝑛\nis not clearly understood, so an analytical theory does not exist. Here we present speckcn2,\na Python package that uses machine learning to provide a numerical reconstruction of the\nturbulence profile from a speckle pattern (Ciarella, 2024).\n\nFigure 1: Example of speckcn2 pipeline: speckle pattern as input to output a prediction of the turbulence\n\nprofile (J).",
+   "margin_text": "DOI: 10.21105/joss.09127\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Chris Vernon\nReviewers:\n• @acsenrafilho\n• @HectorMozo3110\n\nSubmitted: 03 December 2024\nPublished: 15 October 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2111,
+   "char_end": 5799,
+   "text": "Statement of need\nWhile deep learning has been applied to mitigate atmospheric turbulence effects in imaging\nthrough temporal mitigation using videos (Zhang et al., 2024) and static image degradation\ncompensation (Yasarla & Patel, 2021), these approaches focus on visual correction rather than\nquantitative turbulence characterization. In contrast, speckcn2 addresses the critical need for\nnumerical reconstruction of 𝐶2 𝑛 profiles, enabling both scientific understanding of atmospheric\nturbulence and practical integration into communication system models for performance\noptimization.\nThe primary target users of speckcn2 are aerospace engineers working on optical satellite communication systems, atmospheric scientists studying turbulence phenomena, and astronomers\ndeveloping adaptive optics systems. The package provides these communities with a tool to\nestimate turbulence profiles from speckle observations where analytical theories are lacking,\nusing machine learning to bridge this gap.\nExisting software packages address atmospheric turbulence from different perspectives. AOtools\n(Townson et al., 2019) provides general-purpose adaptive optics utilities including phase screen\ngeneration and turbulence parameter conversions, but lacks ML-based profile reconstruction\nfrom observations. FAST (Farley et al., 2022) (Fourier domain Adaptive optics Simulation Tool)\noffers rapid Monte Carlo characterization of free space optical links with turbulence modeling,\nwhile OOPAO (Heritier et al., 2023) (Object-Oriented Python Adaptive Optics) provides\nend-to-end adaptive optics simulation. However, both focus on forward modeling-simulating\nturbulence effects given known profiles-rather than the inverse problem of reconstructing\nprofiles from measurements. Traditional 𝐶2 𝑛 profiling instruments such as radiosondes, SCIDAR,\nor MASS require specialized hardware and intrusive deployment. speckcn2 uniquely combines\nML-based inverse modeling with speckle pattern analysis to provide explicit turbulence profile\nreconstruction in real-time, using only optical detection systems without specialized hardware.\nThis fills a critical gap for applications requiring quantitative atmospheric characterization\nfrom passive observations.\nBuilt on PyTorch (Ansel et al., 2024), the package is designed to handle diverse image\nregression tasks with both synthetic and experimental data. By combining techniques like\nequivariance and ensemble learning, speckcn2 provides a robust framework applicable beyond\naerospace engineering to any field requiring image-to-profile regression. Complete documentation and API references are available at https://males-project.github.io/SpeckleCn2Profiler/,\nwith installation instructions and examples to facilitate adoption across different research\ncommunities.\n\nKey features\n\nInstrument specialization\nWhen estimating the turbulence features, it is of fundamental importance to not mix the\ninstrumental noise with the real effects that are being measured. A fundamental aspect of\nspeckcn2 is the possibility to train models with different noise profiles, representing the noise of\ndifferent instruments and modeling different detectors, whether real or simulated. By adapting\nthe apply_noise function, users can model any type of effect related to their research and\ninstruments. The current API provides a series of parameters that can be tuned to simulate\nthe noise of different instruments, such as the signal-to-noise ratio, the detector gain, and the\nobscuration.\n\nEquivariant model\nTo take advantage of the symmetry in the input data, speckcn2 uses a concept called\nequivariance (Cohen & Welling, 2016). This means that the model can learn the same",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5801,
+   "char_end": 8830,
+   "text": "features independently of the input data orientation. This is especially helpful for turbulence\nreconstruction, where the direction of the speckle pattern is not relevant.\nspeckcn2 supports two types of equivariance: weak and strong. Weak equivariance is achieved\nby randomly rotating the input data, which can then be used with any model from torchvision\n(TorchVision maintainers and contributors, 2016), including fine-tuning ResNets (He et al.,\n2015).\nStrong equivariance is achieved by using the equivariant sparse convolutional neural network\n(escnn) (Cesa et al., 2021; Weiler & Cesa, 2021). These networks are more powerful for this\ntype of problem but are harder to train.\n\nEnsemble learning\nspeckcn2 can also use ensemble learning by averaging the predictions from multiple input\nimages. This means that the prediction of each model requires a set of multiple input images.\nThis is only useful if the input images change faster than the output. Since this is not the\ncase for laser communications, this feature is optional and can be turned off.\n\nApplications: STORM for Laser Satellite Communications\n\nA notable application of speckcn2 is STORM (Speckle-based Turbulence Observation and\nReconstruction via Machine learning) (Arvis et al., 2025), designed for line-of-sight turbulence\nprofiling in laser satellite communications. STORM reconstructs 8-layer 𝐶2(ℎ) 𝑛\nprofiles from\nsingle-shot speckle patterns, addressing limitations of traditional methods like SCIDAR or\nSLODAR that require binary sources or time-series measurements. This single-source-single-shot capability is crucial for tracking fast-moving LEO satellites where the air column changes\nrapidly between measurements. Simulation results show over 90% accuracy on the Fried\nparameter, isoplanatic angle, and Rytov index, enabling improved adaptive optics design and\ncommunication link optimization for optical space communications.\n\nSoftware implementation\nspeckcn2 is implemented in Python and uses PyTorch (Ansel et al., 2024) for its machine learning tasks. This allows the user to take advantage of GPU acceleration, making computations\nfaster and more efficient.\nThe package is published to PyPI and is easy to install via pip, and it works on both Linux\nand MacOS. It has a simple and user-friendly API that lets users quickly build, train, and\nevaluate models. Whether you are a beginner or an experienced user, speckcn2 is designed to\nbe accessible and flexible.\nFor new users, the documentation and examples provide a great starting point, helping them\nget up to speed quickly. Experienced users will appreciate the flexibility of the package, which\nallows for customization to meet specific research needs.\n\nAcknowledgements\nThe authors would like to acknowledge the Netherlands eScience Center for the funding\nprovided under grant number NLESC.SSIML.2022c.021.\n\nReferences\nAnsel, J., Yang, E., He, H., Gimelshein, N., Jain, A., Voznesensky, M., Bao, B., Bell,\nP., Berard, D., Burovski, E., Chauhan, G., Chourdia, A., Constable, W., Desmaison,",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8832,
+   "char_end": 11539,
+   "text": "A., DeVito, Z., Ellison, E., Feng, W., Gong, J., Gschwind, M., … Chintala, S. (2024).\nPyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation\nand Graph Compilation. 29th ACM International Conference on Architectural Support\nfor Programming Languages and Operating Systems, Volume 2 (ASPLOS ’24). https:\n//doi.org/10.1145/3620665.3640366\nArvis, M., Ciarella, S., Loicq, J., & Saathof, R. (2025). Single shot line-of-sight atmospheric\nturbulence profiling for laser satellite communications with STORM. Applied Optics.\nCesa, G., Lang, L., & Weiler, M. (2021, October 6). A Program to Build E(N)-Equivariant\nSteerable CNNs. International Conference on Learning Representations. https://openreview.\nnet/forum?id=WE4qe9xlnQw\nCiarella, S. (2024). Speckle to Cn2 (Version 1.0.0). Zenodo. https://doi.org/10.5281/zenodo.\n14178688\nCohen, T., & Welling, M. (2016). Group Equivariant Convolutional Networks. In M. F. Balcan\n& K. Q. Weinberger (Eds.), Proceedings of The 33rd International Conference on Machine\nLearning (Vol. 48, pp. 2990-2999). PMLR. https://proceedings.mlr.press/v48/cohenc16.\nhtml\nFarley, O. J. D., Townson, M. J., & Osborn, J. (2022). FAST: Fourier domain adaptive optics\nsimulation tool for bidirectional ground-space optical links through atmospheric turbulence.\nOpt. Express, 30(13), 23050-23064. https://doi.org/10.1364/OE.458659\nHe, K., Zhang, X., Ren, S., & Sun, J. (2015). Deep residual learning for image recognition.\nhttps://doi.org/10.48550/arXiv.1512.03385\nHeritier, C. T., Verinaud, C., & Correia, C. M. (2023, June). OOPAO: Object Oriented\nPython Adaptive Optics. Adaptive Optics for Extremely Large Telescopes 7th Edition.\nhttps://doi.org/10.13009/AO4ELT7-2023-052\nTorchVision maintainers and contributors. (2016). TorchVision: PyTorch’s Computer Vision\nlibrary. https://github.com/pytorch/vision\nTownson, M. J., Farley, O. J. D., Xivry, G. O. de, Osborn, J., & Reeves, A. P. (2019). AOtools:\na Python package for adaptive optics modelling and analysis. Opt. Express, 27(22),\n31316-31329. https://doi.org/10.1364/OE.27.031316\nWeiler, M., & Cesa, G. (2021, April 6). General $E(2)$-Equivariant Steerable CNNs. https:\n//doi.org/10.48550/arXiv.1911.08251\nYasarla, R., & Patel, V. M. (2021). Learning to restore images degraded by atmospheric\nturbulence using uncertainty. 2021 IEEE International Conference on Image Processing\n(ICIP), 1694-1698. https://doi.org/10.1109/ICIP42928.2021.9506614\nZhang, X., Chimitt, N., Chi, Y., Mao, Z., & Chan, S. H. (2024). Spatio-temporal turbulence\nmitigation: A translational perspective. Proceedings of the IEEE/CVF Conference on\nComputer Vision and Pattern Recognition (CVPR). https://doi.org/10.1109/CVPR52733.\n2024.00279",
+   "margin_text": ""
+  }
+ ]
+}

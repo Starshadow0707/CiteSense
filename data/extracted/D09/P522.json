@@ -1,0 +1,124 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P522",
+ "doi": "10.21105/joss.04364",
+ "title": "Simmate: a framework for materials science",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.04364.pdf",
+ "pdf_sha256": "bc32a5e60874df9efc2fb5fbcfbb13de27f5d23d684d89d594f6423c3a4e7615",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 419,
+   "doc_offset": 419,
+   "heading_end": 426,
+   "bbox": [
+    166.9,
+    271.2,
+    228.2,
+    285.6
+   ],
+   "section_end": 1722
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1722,
+   "doc_offset": 1722,
+   "heading_end": 1739,
+   "bbox": [
+    166.9,
+    483.0,
+    293.0,
+    497.3
+   ],
+   "section_end": 6482
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3028,
+   "doc_offset": 6482,
+   "heading_end": 6498,
+   "bbox": [
+    166.9,
+    538.5,
+    291.7,
+    552.9
+   ],
+   "section_end": 6902
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3448,
+   "doc_offset": 6902,
+   "heading_end": 6912,
+   "bbox": [
+    166.9,
+    642.7,
+    237.6,
+    657.0
+   ],
+   "section_end": 12179
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3452,
+   "text": "Simmate: a framework for materials science\nJack D. Sundberg 1¶, Siona S. Benjamin 1, Lauren M. McRae 1,\nand Scott C. Warren 1,2\n\n1 Department of Chemistry, The University of North Carolina at Chapel Hill, Chapel Hill, North\nCarolina 27599, United States 2 Department of Applied Physical Sciences, The University of North\nCarolina at Chapel Hill, Chapel Hill, North Carolina 27599, United States ¶ Corresponding author\n\nSummary\nOver the past decade, the automation of electronic structure codes has led to many large-scale\ninitiatives for materials discovery, such as the Materials Project (Jain et al., 2013), AFLOW\n(Curtarolo et al., 2012), OQMD (Saal et al., 2013), JARVIS (Choudhary et al., 2020), and\nothers (Draxl & Scheffler, 2019; Pizzi et al., 2016; Talirz et al., 2020). Each of these projects\nfacilitate the creation and distribution of materials science data to the broader researcher\ncommunity through databases, workflow libraries, and web interfaces. However, each software\necosystem (i.e. the collection of software used by a specific project) still possesses several painpoints for users attempting to implement new standards for computational research. Proper\nsetup involves learning how (i) workflows are defined/orchestrated, (ii) how databases are\nbuilt/accessed, and (iii) how website interfaces/APIs make results accessible to the community,\nwhere each component requires learning a new package and, more importantly, learning how\nthat package integrates with others. As a result, it can be difficult to integrate several smaller\npackages when building a production-ready server and database for materials science research.\nTo address this, we developed the Simulated Materials Ecosystem (Simmate).\n\nStatement of Need\nSimmate strives to simplify the process for researchers who are setting up a full-featured\nserver. For the purposes of beginners, we desired a framework that could run locally without\nrequiring any additional setup. For the purposes of experts, we sought to enable scaling of\ncalculations across any number of resources and to facilitate the addition of new functionality.\nSimmate accomplishes these goals by (i) building on top of popular, well-established packages\nfor workflow orchestration, database management, and materials science analysis and (ii)\ndistributing our software as an “all-in-one” package that integrates all of these features. This\nis contrary to analogous software ecosystems that maintain custom packages and distribute\nsolutions as separate programs.\nFor example, while other materials science ecosystems write workflow managers and task\ndistribution from scratch (e.g. Fireworks (Jain et al., 2015) or AiiDA (Pizzi et al., 2016)), we\ninstead use high-level, beginner-friendly packages such as Dask (Dask Collaboration, 2022)\nand Prefect (Prefect Collaboration, 2022). Using well-established packages also extends to our\nchoice of website framework (Django (Django Collaboration, 2022)) and underlying materials\nanalysis toolkit (PyMatGen (Ong et al., 2013)). The use of popular packages lets Simmate\nusers take advantage of these packages’ large user communities, abundant guides, and robust\ncoding standards, while Simmate handles the integration of these packages in the context of\nmaterials science. This greatly facilitates the addition of new features while also enabling best\npractices.\nTo understand our aim to be an “all-in-one” solution, it is useful to compare Simmate with the",
+   "margin_text": "DOI: 10.21105/joss.04364\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Rachel Kurchin\nReviewers:\n• @bocklund\n• @utf\n\nSubmitted: 08 April 2022\nPublished: 19 July 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3454,
+   "char_end": 7387,
+   "text": "collection of packages developed by the Materials Project (Jain et al., 2013). The Materials\nProject is powered by many smaller packages, each with a specific use case - e.g. Atomate\nfor a workflow library (Mathew et al., 2017), Fireworks for workflow orchestration (Jain et al.,\n2015), Custodian for error handling (Ong et al., 2013), EMMET for schemas/APIs (EMMET\nCollaboration, 2022), MPContribs for third-party data (MPContrib Collaboration, 2022), and\nmany others. Each of these are powerful tools, but it can require significant effort and expertise\nto properly integrate several packages into a full-featured server. Meanwhile, Simmate contains\nmodules for each of these features within a single, larger package - e.g. within our workflows,\nworkflow_engine, database, and website modules. By maintaining these features within a\nsingle space, high-level integrated features can more readily be developed. This includes features\nthat are unique to Simmate, such as dynamically built REST APIs and website interfaces.\nThere is also a run-server command that compiles all features (including user-defined projects)\nwith minimal setup. Many comparisons can be made between Simmate modules and existing\npackages from the materials science community, but most notably, Simmate focuses on the\nunification of components for high-level features and capabilities.\nAt the lowest level, Simmate is designed specifically for materials science research and the\ncalculation of materials properties. While our current implementation is focused on periodic\ncrystals and ab-initio calculations, the framework is built around abstract data types and\nfunctionality. This allows easy integration of third-party software and databases. For example,\nwe currently distribute data from other providers (COD (Gražulis et al., 2009), Materials\nProject (Jain et al., 2013), OQMD (Saal et al., 2013), and JARVIS (Choudhary et al., 2020))\nas well as orchestrate calculations from popular DFT codes (e.g. VASP (Kresse & Furthmüller,\n1996)). Each of these integrations benefit by inheriting from our core data types, which\nimplement features such as error handling and job recovery for workflow integrations, as well\nas the automatic generation of Python APIs, REST APIs, and website interfaces for results\nand databases. Moreover, data can be converted to other useful Python objects such as those\nfrom PyMatGen (Ong et al., 2013) or ASE (Larsen et al., 2017), allowing further analysis of\nthe materials.\nBecause Simmate removes many obstacles to advanced computation, we anticipate that this\ncode will be utilized by beginners and experts alike. Thus, our tutorials are written for researchers\nthat have never used the command-line or python. However, as users become comfortable, they\ncan begin exploring underlying API and integrated packages for advanced features. Together,\nthese features help Simmate bridge the gap between the existing ecosystems of materials\nscience software, while making production-ready implementations as easy as possible.\n\nAcknowledgements\nS.C.W. acknowledges support of this research by NSF grant DMR-1905294. L.M.M. acknowledges support by the NSF Graduate Research Fellowship (GRF) under grant DGE-1650116.\nJ.D.S acknowledges support by the NSF GRF under grant DGE-1650114. While developing\nthis software, computational resources were provided, in part, by the Research Computing\nCenter at the University of North Carolina at Chapel Hill.\n\nReferences\nChoudhary, K., Garrity, K. F., Reid, A. C. E., DeCost, B., Biacchi, A. J., Hight Walker, A.\nR., Trautt, Z., Hattrick-Simpers, J., Kusne, A. G., Centrone, A., Davydov, A., Jiang, J.,\nPachter, R., Cheon, G., Reed, E., Agrawal, A., Qian, X., Sharma, V., Zhuang, H., …\nTavazza, F. (2020). The joint automated repository for various integrated simulations\n(JARVIS) for data-driven materials design. Npj Computational Materials, 6(173). https:\n//doi.org/10.1038/s41524-020-00440-1",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7389,
+   "char_end": 11094,
+   "text": "Curtarolo, S., Setyawan, W., Hart, G. L. W., Jahnatek, M., Chepulskii, R. V., Taylor, R.\nH., Wang, S., Xue, J., Yang, K., Levy, O., Mehl, M. J., Stokes, H. T., Demchenko,\nD. O., & Morgan, D. (2012). AFLOW: An automatic framework for high-throughput\nmaterials discovery. Computational Materials Science, 58, 218-226. https://doi.org/10.\n1016/j.commatsci.2012.02.005\nDask Collaboration. (2022). Dask: Parallel computing with task scheduling. In GitHub\nrepository. GitHub. https://github.com/dask/dask\nDjango Collaboration. (2022). Django: The web framework for perfectionists with deadlines.\nIn GitHub repository. GitHub. https://github.com/django/django\nDraxl, C., & Scheffler, M. (2019). The NOMAD laboratory: From data sharing to artificial\nintelligence. Journal of Physics: Materials, 2(3), 036001. https://doi.org/10.1088/\n2515-7639/ab13bb\nEMMET Collaboration. (2022). EMMET: Be a master builder of databases of material properties. Avoid the kragle. In GitHub repository. GitHub. https://github.com/materialsproject/\nemmet\nGražulis, S., Chateigner, D., Downs, R. T., Yokochi, A. F. T., Quirós, M., Lutterotti, L.,\nManakova, E., Butkus, J., Moeck, P., & Le Bail, A. (2009). Crystallography Open Database\n- an open-access collection of crystal structures. Journal of Applied Crystallography, 42(4),\n726-729. https://doi.org/10.1107/S0021889809016690\nJain, A., Ong, S. P., Chen, W., Medasani, B., Qu, X., Kocher, M., Brafman, M., Petretto, G.,\nRignanese, G. M., Hautier, G., Gunter, D., & Persson, K. A. (2015). FireWorks: A dynamic\nworkflow system designed for high-throughput applications. Concurrency and Computation:\nPractice and Experience, 27(17), 5037-5059. https://doi.org/10.1002/cpe.3505\nJain, A., Ong, S. P., Hautier, G., Chen, W., Richards, W. D., Dacek, S., Cholia, S., Gunter,\nD., Skinner, D., Ceder, G., & Persson, K. A. (2013). Commentary: The materials project:\nA materials genome approach to accelerating materials innovation. APL Materials, 1(1),\n011002. https://doi.org/10.1063/1.4812323\nKresse, G., & Furthmüller, J. (1996). Efficient iterative schemes for ab initio total-energy\ncalculations using a plane-wave basis set. Phys. Rev. B, 54, 11169-11186. https:\n//doi.org/10.1103/PhysRevB.54.11169\nLarsen, A. H., Mortensen, J. J., Blomqvist, J., Castelli, I. E., Christensen, R., Marcin Dułak,\nM., Friis, J., Groves, M. N., Hammer, B., Hargus, C., Hermes, E. D., Jennings, P. C.,\nJensen, P. B., Kermode, J., Kitchin, J. R., Kolsbjerg, E. L., Kubal, J., Kaasbjerg, K.,\nLysgaard, S., … Jacobsen, K. W. (2017). The atomic simulation environment - a python\nlibrary for working with atoms. Journal of Physics: Condensed Matter, 29(27), 273002.\nhttps://doi.org/10.1088/1361-648x/aa680e\nMathew, K., Montoya, J. H., Faghaninia, A., Dwarakanath, S., Aykol, M., Tang, H., Chu, I.,\nSmidt, T., Bocklund, B., Horton, M., Dagdelen, J., Wood, B., Liu, Z., Neaton, J., Ong, S.\nP., Persson, K., & Jain, A. (2017). Atomate: A high-level interface to generate, execute,\nand analyze computational materials science workflows. Computational Materials Science,\n139(140-152). https://doi.org/10.1016/j.commatsci.2017.07.030\nMPContrib Collaboration. (2022). MPContrib: Platform for materials scientists to contribute\nand disseminate their materials data through materials project. In GitHub repository.\nGitHub. https://github.com/materialsproject/MPContribs\nOng, S. P., William Davidson Richards, W. M., Jain, A., Hautier, G., Kocher, M., Cholia, S.,\nGunter, D., Chevrier, V. L., Persson, K. A., & Ceder, G. (2013). Python materials genomics\n(pymatgen): A robust, open-source python library for materials analysis. Computational\nMaterials Science, 68, 314-319. https://doi.org/10.1016/j.commatsci.2012.10.028",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11096,
+   "char_end": 12179,
+   "text": "Pizzi, G., Cepellotti, A., Sabatini, R., Marzari, N., & Kozinsky, B. (2016). AiiDA: Automated\ninteractive infrastructure and database for computational science. Computational Materials\nScience, 111, 218-230. https://doi.org/10.1016/j.commatsci.2015.09.013\nPrefect Collaboration. (2022). Prefect: The easiest way to automate your data. In GitHub\nrepository. GitHub. https://github.com/PrefectHQ/prefect\nSaal, J. E., Kirklin, S., Aykol, M., Meredig, B., & Wolverton, C. (2013). Materials design and\ndiscovery with high-throughput density functional theory: The open quantum materials\ndatabase (OQMD). JOM, 65, 1501-1509. https://doi.org/10.1007/s11837-013-0755-4\nTalirz, L., Kumbhar, S., Passaro, E., Yakutovich, A. V., Granata, V., Gargiulo, F., Borelli,\nM., Uhrin, M., Huber, S. P., Zoupanos, S., Adorf, C. S., Andersen, C. W., Schütt, O.,\nPignedoli, C. A., Passerone, D., VandeVondele, J., Schulthess, T. C., Smit, B., Pizzi, G., &\nMarzari, N. (2020). Materials cloud, a platform for open computational science. Scientific\nData, 7(299, 1). https://doi.org/10.1038/s41597-020-00637-5",
+   "margin_text": ""
+  }
+ ]
+}

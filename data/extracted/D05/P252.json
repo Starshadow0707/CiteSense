@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P252",
+ "doi": "10.21105/joss.00921",
+ "title": "DataDepsGenerators.jl: making reusing data easy by automatically generating DataDeps.jl registration code",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.00921.pdf",
+ "pdf_sha256": "5e35789c11492b36ec16dd70de80ae02e3de1784e88b56e72f12ac00dd809627",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 222,
+   "doc_offset": 222,
+   "heading_end": 229,
+   "bbox": [
+    166.9,
+    266.7,
+    228.2,
+    281.0
+   ],
+   "section_end": 4581
+  },
+  {
+   "heading": "Other similar packages",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 2139,
+   "doc_offset": 4581,
+   "heading_end": 4603,
+   "bbox": [
+    166.9,
+    665.4,
+    291.4,
+    677.4
+   ],
+   "section_end": 6105
+  },
+  {
+   "heading": "Acknowledgments",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1058,
+   "doc_offset": 6105,
+   "heading_end": 6120,
+   "bbox": [
+    166.9,
+    362.6,
+    264.8,
+    374.5
+   ],
+   "section_end": 6656
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1609,
+   "doc_offset": 6656,
+   "heading_end": 6666,
+   "bbox": [
+    166.9,
+    501.6,
+    237.6,
+    516.0
+   ],
+   "section_end": 7144
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2440,
+   "text": "DataDepsGenerators.jl: making reusing data easy by\nautomatically generating DataDeps.jl registration code\nLyndon White1 and Sebastin Santy2\n\n1 The University of Western Australia 2 BITS Pilani, KK Birla Goa Campus, India\n\nSummary\n\nDataDepsGenerators.jl is a tool written to help users of the Julia programming language\n(Bezanson, Edelman, Karpinski, & Shah, 2017), to observe best practices when making\nuse of published datasets. Using the metadata present in published datasets, it generates\nthe code for the data dependency registration blocks required by DataDeps.jl (White,\nTogneri, Liu, & Bennamoun, 2018). These registration blocks are effectively executable\nmetadata, which can be resolved by DataDeps.jl to download the dataset. They include a\nmessage that is displayed to the user whenever the data set is automatically downloaded.\nThis message should include provenance information on the dataset, so that downstream\nusers know its original source and details on its processing.\nDataDepsGenerators.jl attempts to use the metadata available for a dataset to capture\nand record:\n\n• The dataset name.\n• A URL for a website about the dataset.\n• The names of the authors and maintainers.\n• The creation date, publication date, and the date of the most recent modification.\n• The license that the dataset is released under.\n• The formatted bibliographic details of any paper about or relating to the dataset.\n• The formatted bibliographic details of how to cite the dataset itself.\n• A list of URLs where the files making up the dataset can be downloaded.\n• A corresponding list of file hashes, such as MD5 or SHA256, to validate the files\nafter download.\n• A description of the dataset.\n\nDepending on the APIs supported by the repository some of this information may not\nbe available. DataDepsGenerators.jl makes a best-effort attempt to acquire as much\nprovenance information as possible. Where multiple APIs are supported, it makes use of\nall APIs possible, merging their responses to fill any gaps. It thus often produces higher\nquality and more comprehensive dataset metadata than is available from any one source.\nDataDepsGenerators.jl leverages many different APIs to support a very large number\nof repositories. By current estimates tens of millions of datasets are supported, from\nhundreds of repositories. The APIs supported include:\n\n• DataCite / CrossRef\n- This is valid for the majority of all dataset with a DOI.\n• DataOne",
+   "margin_text": "DOI: 10.21105/joss.00921\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 24 August 2018\nPublished: 06 November 2018\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2442,
+   "char_end": 5045,
+   "text": "- This supports a number of data repositories used in the earth sciences.\n• FigShare\n- A popular general purpose data repository.\n• Dryad\n- A data repository particularly popular with evolutionary biology and ecology.\n• UCI ML repository\n- A data repository commonly used for small-medium machine learning benchmark datasets.\n• GitHub\n- Most well known for hosting code; but is fairly regularly used to host versioned\ndatasets.\n• CKAN\n- This is the system behind a large number of government open data initiatives\nsuch as Data.Gov, data.gov.au, and the European Data Portal.\n• Embedded JSON-LD fragments in HTML pages.\n- This is commonly used on many websites to describe their datasets. Including\nsome of those listed above; as well as Zenodo, Kaggle Datasets, all DataVerse\nsites and many others.\n\nDataDepsGenerators.jl as the name suggests, generates static code which the user can\nadd into their project’s Julia source code to make use of with DataDeps.jl. There are a\nnumber of reasons why static code generation is preferred over directly using the APIs.\n\n• On occasion the information reported by the APIs is wrong, incomplete or overly\ndetailed. The user may tweak the details as required by editing the generated code.\n• The process of accessing the APIs requires a number of heavy dependencies, such as\nHTML and JSON parsers. If these APIs were to be accessed directly by a project,\nit would require adding this large dependency tree to the project.\n• It is important to know if a dataset has changed. As such retrieving the file hash\nand last modification date would be pointless if they are updated automatically.\n\nFinally: having the provenance information recorded in plain text, makes the dataset\nmetadata readily accessible to anyone reading the source code; without having to run the\nproject’s application.\nThe automatic downloading of data is important to allow for robustly replicable scientific\ncode. The inclusion of provenance information is required to give proper credit and to\nallow for good understanding of the dataset’s real world context. DataDepsGenerators.jl\nmakes this easy by automating most of the work.\n\nOther similar packages\n\nIn the R software ecosystem there is the suppdata (Pearse & Chamberlain, 2018) package.\nsuppdata is a package for easily downloading supplementary data files attached to journal\narticles. It is thus very similar in purpose: to make research data more accessible. It\nis a direct download tool, rather than DataDepsGenerators.jl’s approach of generating\nmetadata that is evaluated to preform the download. While there is some overlap, in that",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5047,
+   "char_end": 7144,
+   "text": "both support FigShare and Dryad, suppdata primarily supports journals rather than data\nrepositories.\nWhen it comes to accessing data repositories, there exists several R packages which only\nsupport a single provider of data. These vary in their support for different functionality.\nThey often support features beyond the scope of DataDepsGenerators.jl, to search, or\nupload data to the supported repository. Examples include:\n\n• rdryad for DataDryad\n• rfigshare for FigShare\n• ckanr for CKAN\n• rdatacite for DataCite\n• rdataone for DataOne\n\nTo the best of our knowledge at present there does not exist a unifying R package that supports anywhere near the range of data repositories supported by DataDepsGenerators.jl.\nContemporaneously, with the creation of DataDepsGenerator.jl, there was a proposal for\nanother related R package (doidata) which would access data based on a DOI. While\nthis has yet to eventuate into usable software, several of the discussions relating to it were\ninsightful, and contributed to the functionality of DataDepsGenerators.jl.\n\nAcknowledgments\n\nThis work was largely carried out as a Google Summer of Code project, as part of the\nNumFocus organisation. It also benefited from funding from Australian Research Council\nGrants DP150102405 and LP110100050.\nWe also wish to thank the support teams behind the APIs and repositories listed above.\nIn the course of creating this tool we thoroughly exercised a number of APIs. In doing\nso we encountered a number of bugs and issues; almost all of which have now been fixed,\nby the attentive support and operation staff of the providers.\n\nReferences\n\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. (2017). Julia: A fresh approach to\nnumerical computing. SIAM Review, 59(1), 65-98. doi:10.1137/141000671\nPearse, W. D., & Chamberlain, S. A. (2018). Suppdata: Downloading supplementary data from published manuscripts. Journal of Open Source Software, 3(25), 721.\ndoi:10.21105/joss.00721\nWhite, L., Togneri, R., Liu, W., & Bennamoun, M. (2018). DataDeps.jl: Repeatable\nData Setup for Replicable Data Science. ArXiv e-prints.",
+   "margin_text": ""
+  }
+ ]
+}

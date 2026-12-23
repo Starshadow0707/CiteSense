@@ -1,0 +1,167 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P536",
+ "doi": "10.21105/joss.09160",
+ "title": "FElupe: Finite element analysis for continuum mechanics of solid bodies",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.09160.pdf",
+ "pdf_sha256": "bea43aaf6014cf4ed0fa64dedafd35bd2ac0785cc68c8045ffdfef677211fe92",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 256,
+   "doc_offset": 256,
+   "heading_end": 263,
+   "bbox": [
+    166.9,
+    268.5,
+    223.2,
+    282.4
+   ],
+   "section_end": 904
+  },
+  {
+   "heading": "Highlights",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 904,
+   "doc_offset": 904,
+   "heading_end": 914,
+   "bbox": [
+    166.9,
+    393.1,
+    217.8,
+    404.7
+   ],
+   "section_end": 1136
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1136,
+   "doc_offset": 1136,
+   "heading_end": 1153,
+   "bbox": [
+    166.9,
+    478.7,
+    279.9,
+    492.6
+   ],
+   "section_end": 2971
+  },
+  {
+   "heading": "Features",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2971,
+   "heading_end": 2979,
+   "bbox": [
+    166.9,
+    102.0,
+    218.1,
+    115.9
+   ],
+   "section_end": 6880
+  },
+  {
+   "heading": "Examples",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1597,
+   "doc_offset": 6880,
+   "heading_end": 6888,
+   "bbox": [
+    166.9,
+    679.9,
+    223.4,
+    693.8
+   ],
+   "section_end": 7594
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 365,
+   "doc_offset": 7594,
+   "heading_end": 7604,
+   "bbox": [
+    166.9,
+    335.2,
+    231.8,
+    349.1
+   ],
+   "section_end": 12673
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2969,
+   "text": "FElupe: Finite element analysis for continuum\nmechanics of solid bodies\nAndreas Dutzler 1,2 and Martin Leitner 1\n\n1 Institute of Structural Durability and Railway Technology, Graz University of Technology, Austria 2\nSiemens Mobility Austria GmbH, Austria\n\nSummary\nFElupe is a Python package for finite element analysis focusing on the formulation and\nnumerical solution of nonlinear problems in continuum mechanics of solid bodies. This package\nis intended for scientific research, but is also suitable for running nonlinear simulations in\ngeneral. In addition to the transformation of general weak forms into sparse vectors and\nmatrices, FElupe provides an efficient high-level abstraction layer for the simulation of the\ndeformation of solid bodies. The finite element method, as used in FElupe, is generally based\non the preliminary works by Bonet & Wood (2008), Bathe (2006) and Zienkiewicz (2013).\n\nHighlights\n• pure Python package built with NumPy and SciPy\n• easy-to-learn and productive high-level API\n• nonlinear deformation of solid bodies with interactive views\n• hyperelastic material models with automatic differentiation\n\nStatement of need\nThere are well-established Python packages available for finite element analysis. These packages\nare either distributed as binary packages or need to be compiled on installation, like FEniCSx\n(Baratta et al., 2023), GetFEM (Renard & Poulios, 2020) or SfePy (Cimrman et al., 2019).\nJAX-FEM (Xue et al., 2023), which is built on JAX (Bradbury et al., 2018), is a pure Python\npackage but requires many dependencies in its recommended environment. scikit-fem\n(Gustafsson & McBain, 2020) is a pure Python package with minimal dependencies but with a\nmore general scope (Gustafsson & McBain, 2020). FElupe is both easy-to-install as well as\neasy-to-use in its target domain of hyperelastic solid bodies.\nThe performance of FElupe is good for a non-compiled package and it is well-suited for up to\nmid-sized problems, i.e., up to 105 degrees of freedom, when hyperelastic model formulations\nare used. A performance benchmark for times spent on stiffness matrix assembly is included in\nthe documentation. Internally, efficient NumPy (Harris et al., 2020) based math is realized by\nelement-wise operating trailing axes (Gustafsson & McBain, 2020). An all-at-once approach\nper operation is used instead of a cell-by-cell evaluation loop. The constitutive material\nformulation class is backend agnostic: FElupe provides NumPy-arrays as input arguments and\nrequires NumPy-arrays as return values. This enables backends like JAX (Bradbury et al.,\n2018) or PyTorch (Ansel et al., 2024) to be used. Interactive views of meshes, fields and solid\nbodies are enabled by PyVista (Sullivan & Kaszynski, 2019). The capabilities of FElupe may\nbe enhanced with additional Python packages, e.g. meshio (Schlömer, 2024), matadi (Dutzler,\n2024b), tensortrax (Dutzler, 2024c), hyperelastic (Dutzler, 2024a) or feplot (Mohamed\nZAARAOUI, 2023).",
+   "margin_text": "DOI: 10.21105/joss.09160\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kyle Niemeyer\nReviewers:\n• @kyleniemeyer\n\nSubmitted: 28 September 2025\nPublished: 07 October 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2971,
+   "char_end": 5281,
+   "text": "Features\nThe essential high-level parts of solving problems with FElupe include a field, a solid body,\nboundary conditions and a job. With the combination of a mesh, a finite element formulation\nand a quadrature rule, a numeric region is created. A field for a field container is further\ncreated on top of this numeric region, see Figure 1.\n\nMesh\nlist\nElement\nRegion\nField\n(fields)\nFieldContainer\n\nQuadrature\n\nFigure 1: Schematic representation of classes needed to create a field container.\n\nIn a solid body, a constitutive material formulation is applied on this field container. Along\nwith constant and ramped boundary conditions a step is created. During job evaluation, the\nfield values are updated in-place after each completed substep as shown in Figure 2.\n\nupdate values\nFieldContainer\n\nConstitutiveMaterial\ndict\nboundaries\n\nlist\nlist\ntime-series\nSolidBody\nStep\nJob\n(items)\n(steps)\nXDMF-file\ndict\nramped boundaries\nand ramped items\n\nFigure 2: Schematic representation of classes needed to evaluate a job.\n\nFor example, consider a quarter model of a solid cube with nearly-incompressible hyperelastic\nmaterial behavior subjected to a uniaxial elongation applied at a clamped end-face. First, a\nmeshed cube out of hexahedron cells is created. A numeric region, pre-defined for hexahedrons,\nis created on the mesh. The appropriate finite element and its quadrature scheme are chosen\nautomatically. A vector-valued displacement field is initiated on the region and is further added\nto a field container.\nA uniaxial load case is applied on the displacement field to create the boundary conditions.\nThis involves setting up symmetry planes as well as the absolute value of the prescribed\ndisplacement at the mesh-points on the right-end face of the cube. The right-end face is\nclamped, i.e. its displacements are fixed, except for the components in longitudinal direction.\nAn isotropic hyperelastic Neo-Hookean material formulation (Bonet & Wood, 2008; Treloar,\n1943) is applied on the displacement field of a solid body. A step generates the consecutive\nsubstep-movements of a selected boundary condition. The step is further added to a list\nof steps of a job. After the job evaluation is completed, the maximum principal values of\nlogarithmic strain of the last completed substep are plotted, see Figure 3.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5283,
+   "char_end": 7227,
+   "text": "import felupe as fem\n\nregion = fem.RegionHexahedron(mesh=fem.Cube(n=6))\nfield = fem.FieldContainer([fem.Field(region, dim=3)])\numat = fem.NeoHooke(mu=1)\nsolid = fem.SolidBodyNearlyIncompressible(umat=umat, field=field, bulk=5000)\nboundaries, loadcase = fem.dof.uniaxial(field, clamped=True)\n\nmove = fem.math.linsteps([0, 1], num=5)\nstep = fem.Step([solid], ramp={boundaries[\"move\"]: move}, boundaries=boundaries)\njob = fem.Job(steps=[step]).evaluate()\n\nsolid.plot(\"Principal Values of Logarithmic Strain\").show()\n\nFigure 3: Final logarithmic strain distribution of the deformed hyperelastic solid body at a stretch\n𝑙/𝐿 = 2, where 𝑙 is the deformed length and 𝐿 the undeformed length of the solid body in longitudinal\ndirection. The undeformed configuration is shown in transparent grey.\n\nAny other hyperelastic material model formulation may be used instead of the Neo-Hookean\nmaterial model given above, most easily by its strain energy density function. The strain energy\ndensity function of the Mooney-Rivlin material model formulation (Mooney, 1940; Rivlin &\nSaunders, 1951), as given in Equation 1, is implemented by a hyperelastic material class in\nFElupe with the help of tensortrax (bundled with FElupe).\n\n𝜓̂(𝐶) = 𝐶 10 (𝐼̂ 1 − 3) + 𝐶 01 (𝐼̂ 2 − 3)\n(1)\nimport tensortrax.math as tm\n\ndef mooney_rivlin(C, C10, C01):\nI1 = tm.trace(C)\nI2 = (I1**2 - tm.trace(C @ C)) / 2\nI3 = tm.linalg.det(C)\nreturn C10 * (I3**(-1/3) * I1 - 3) + C01 * (I3**(-2/3) * I2 - 3)\n\numat = fem.Hyperelastic(mooney_rivlin, C10=0.5, C01=0.1)\nsolid = fem.SolidBodyNearlyIncompressible(umat=umat, field=field, bulk=5000)\n\nExamples\nThe documentation of FElupe contains interactive tutorials and examples for simulating the\ndeformation of solid bodies. Resulting deformed solid bodies of selected examples are shown in\nFigure 4. Computational results of FElupe are used in several scientific publications (Buzzi et\nal., 2022; Dutzler et al., 2021; Torggler et al., 2023).",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7229,
+   "char_end": 9853,
+   "text": "Figure 4: Equivalent stress distribution of a plate with a hole (top left). Shear-loaded hyperelastic block\n(top middle). Endurable cycles obtained by local stresses (top right). Multiaxially loaded rubber bushing\n(bottom left). Rotating rubber wheel on a frictionless contact (bottom middle). A hyperelastic solid\nwith frictionless rigid contacts (bottom right).\n\nReferences\nAnsel, J., Yang, E., He, H., Gimelshein, N., Jain, A., Voznesensky, M., Bao, B., Bell, P.,\nBerard, D., Burovski, E., Chauhan, G., Chourdia, A., Constable, W., Desmaison, A.,\nDeVito, Z., Ellison, E., Feng, W., Gong, J., Gschwind, M., … Chintala, S. (2024). PyTorch\n2: Faster machine learning through dynamic python bytecode transformation and graph\ncompilation. Proceedings of the 29th ACM International Conference on Architectural\nSupport for Programming Languages and Operating Systems, Volume 2, 5, 929-947.\nhttps://doi.org/10.1145/3620665.3640366\nBaratta, I. A., Dean, J. P., Dokken, J. S., Habera, M., Hale, J. S., Richardson, C. N., Rognes,\nM. E., Scroggs, M. W., Sime, N., & Wells, G. N. (2023). DOLFINx: The next generation\nFEniCS problem solving environment. Zenodo. https://doi.org/10.5281/zenodo.10447666\nBathe, K.-J. (2006). Finite element procedures. Bathe. ISBN: 9780979004902\nBonet, J., & Wood, R. D. (2008). Nonlinear continuum mechanics for finite element analysis.\nCambridge University Press. https://doi.org/10.1017/cbo9780511755446\nBradbury, J., Frostig, R., Hawkins, P., Johnson, M. J., Leary, C., Maclaurin, D., Necula, G.,\nPaszke, A., VanderPlas, J., Wanderman-Milne, S., & Zhang, Q. (2018). JAX: Composable\ntransformations of Python+NumPy programs (Version 0.3.13). http://github.com/jax-ml/\njax\nBuzzi, C., Dutzler, A., Faethe, T., Lassacher, J., Leitner, M., & Weber, F.-J. (2022). Development of a tool for estimating the characteristic curves of rubber-metal parts. In A. Szabó\n(Ed.), Proceedings of the 12th international conference on railway bogies and running gears\n(pp. 191-200). Scientific Society for Mechanical Engineering. ISBN: 978-963-9058-46-0\nCimrman, R., Lukeš, V., & Rohan, E. (2019). Multiscale finite element calculations in\npython using SfePy. Advances in Computational Mathematics, 45(4), 1897-1921. https:\n//doi.org/10.1007/s10444-019-09666-0\nDutzler, A. (2024a). Hyperelastic: Constitutive hyperelastic material formulations for FElupe.\nZenodo. https://doi.org/10.5281/zenodo.8106469\nDutzler, A. (2024b). matADi: Material definition with automatic differentiation. Zenodo.\nhttps://doi.org/10.5281/zenodo.5519971\nDutzler, A. (2024c). Tensortrax: Math on (hyper-dual) tensors with trailing axes. Zenodo.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9855,
+   "char_end": 12673,
+   "text": "https://doi.org/10.5281/zenodo.7384105\nDutzler, A., Buzzi, C., & Leitner, M. (2021). Nondimensional translational characteristics\nof elastomer components. Journal of Applied Engineering Design and Simulation, 1(1).\nhttps://doi.org/10.24191/jaeds.v1i1.20\nGustafsson, T., & McBain, G. (2020). Scikit-fem: A python package for finite element assembly.\nJournal of Open Source Software, 5(52), 2369. https://doi.org/10.21105/joss.02369\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau, D.,\nWieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Río, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nMohamed ZAARAOUI. (2023). ZAARAOUI999/feplot: v0.1.13. Zenodo. https://doi.org/10.\n5281/zenodo.10429691\nMooney, M. (1940). A theory of large elastic deformation. Journal of Applied Physics, 11(9),\n582-592. https://doi.org/10.1063/1.1712836\nRenard, Y., & Poulios, K. (2020). GetFEM: Automated FE modeling of multiphysics problems\nbased on a generic weak form language. https://hal.science/hal-02532422\nRivlin, R. S., & Saunders, D. W. (1951). Large elastic deformations of isotropic materials\nVII. Experiments on the deformation of rubber. Philosophical Transactions of the Royal\nSociety of London. Series A, Mathematical and Physical Sciences, 243(865), 251-288.\nhttps://doi.org/10.1098/rsta.1951.0004\nSchlömer, N. (2024). Meshio: Tools for mesh files. Zenodo. https://doi.org/10.5281/zenodo.\n1173115\nSullivan, C., & Kaszynski, A. (2019). PyVista: 3D plotting and mesh analysis through a\nstreamlined interface for the visualization toolkit (VTK). Journal of Open Source Software,\n4(37), 1450. https://doi.org/10.21105/joss.01450\nTorggler, J., Dutzler, A., Oberdorfer, B., Faethe, T., Müller, H., Buzzi, C., & Leitner, M.\n(2023). Investigating damage mechanisms in cord-rubber composite air spring bellows\nof rail vehicles and representative specimen design. Applied Composite Materials, 30(6),\n1979-1999. https://doi.org/10.1007/s10443-023-10157-1\nTreloar, L. R. G. (1943). The elasticity of a network of long-chain molecules-II. Transactions\nof the Faraday Society, 39(0), 241-246. https://doi.org/10.1039/tf9433900241\nXue, T., Liao, S., Gan, Z., Park, C., Xie, X., Liu, W. K., & Cao, J. (2023). JAX-FEM:\nA differentiable GPU-accelerated 3D finite element solver for automatic inverse design\nand mechanistic data science. Computer Physics Communications, 291, 108802. https:\n//doi.org/10.1016/j.cpc.2023.108802\nZienkiewicz, O. C. (2013). Finite element method: Its basis and fundamentals (R. L.\nTaylor, J. Zhu, & O. C. Zienkiewicz, Eds.; 7th ed.). Elsevier Science & Technology.\nISBN: 9780080951355",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P659",
+ "doi": "10.21105/joss.09069",
+ "title": "CommaSuite: Monitoring and Testing of OpenAPI and AsyncAPI Software Interfaces",
+ "pdf_file": "data/pdfs/D11/10.21105.joss.09069.pdf",
+ "pdf_sha256": "0c660d8bb2974ceac17d528bc0e22f655457c98b238db4dfdc220cf408a77b1b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 217,
+   "doc_offset": 217,
+   "heading_end": 224,
+   "bbox": [
+    166.9,
+    257.5,
+    223.2,
+    271.4
+   ],
+   "section_end": 1416
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1416,
+   "doc_offset": 1416,
+   "heading_end": 1433,
+   "bbox": [
+    166.9,
+    475.0,
+    279.9,
+    488.9
+   ],
+   "section_end": 3574
+  },
+  {
+   "heading": "Functionality",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 468,
+   "doc_offset": 3574,
+   "heading_end": 3587,
+   "bbox": [
+    166.9,
+    192.1,
+    244.1,
+    206.0
+   ],
+   "section_end": 4232
+  },
+  {
+   "heading": "Generating Specifications",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1126,
+   "doc_offset": 4232,
+   "heading_end": 4257,
+   "bbox": [
+    166.9,
+    520.3,
+    294.9,
+    531.9
+   ],
+   "section_end": 4855
+  },
+  {
+   "heading": "Runtime Monitoring",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1749,
+   "doc_offset": 4855,
+   "heading_end": 4873,
+   "bbox": [
+    166.9,
+    638.3,
+    268.6,
+    649.9
+   ],
+   "section_end": 5598
+  },
+  {
+   "heading": "Model-Based Testing",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 134,
+   "doc_offset": 5598,
+   "heading_end": 5617,
+   "bbox": [
+    166.9,
+    140.9,
+    274.9,
+    152.5
+   ],
+   "section_end": 6058
+  },
+  {
+   "heading": "Application at Philips IGT",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 594,
+   "doc_offset": 6058,
+   "heading_end": 6084,
+   "bbox": [
+    166.9,
+    235.0,
+    300.5,
+    246.6
+   ],
+   "section_end": 6667
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1203,
+   "doc_offset": 6667,
+   "heading_end": 6685,
+   "bbox": [
+    166.9,
+    362.4,
+    271.1,
+    376.4
+   ],
+   "section_end": 7677
+  },
+  {
+   "heading": "Documentation",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 2213,
+   "doc_offset": 7677,
+   "heading_end": 7690,
+   "bbox": [
+    166.9,
+    563.4,
+    259.8,
+    577.3
+   ],
+   "section_end": 8675
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 8675,
+   "heading_end": 8691,
+   "bbox": [
+    166.9,
+    102.0,
+    281.3,
+    115.9
+   ],
+   "section_end": 9135
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 460,
+   "doc_offset": 9135,
+   "heading_end": 9145,
+   "bbox": [
+    166.9,
+    224.0,
+    231.8,
+    237.9
+   ],
+   "section_end": 12266
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3104,
+   "text": "CommaSuite: Monitoring and Testing of OpenAPI\nand AsyncAPI Software Interfaces\nIvan Kurtev 1, Daan van der Munnik2, and Mathijs Schuts 3\n\n1 TU/e, The Netherlands 2 Philips, The Netherlands 3 TNO-ESI, The Netherlands\n\nSummary\nA broad spectrum of scientific software engineering research can benefit from the use of precise\ncomponent descriptions. CommaSuite1 is an open-source research tool designed to support\nthe specification and design of software interfaces and components (Kurtev et al., 2024). It\nutilizes DSLs (Domain Specific Languages) to model interface and component behavior in an\nimplementation technology agnostic notation. CommaSuite’s main capability is to generate a\nruntime monitor (Falcone et al., 2021) from these models. This monitor enables verification\nof whether the component interactions conform to the specified behavior. A recent addition\nto CommaSuite includes support for MBT (Model-Based Testing) (Utting et al., 2012) of\ncomponent implementations. With this capability, test applications are automatically generated\nfrom models.\nSince 2015, CommaSuite has been used in applied research projects within the Dutch high-tech\nindustry. Initially, only proprietary, company-specific interface technologies that are closedsource were supported. In this paper, we present a major new release of CommaSuite that\nincludes support for widely used, open-source software interface technologies.\n\nStatement of need\nVerification of high-tech systems remains a dynamic and evolving area of research. Key solution\napproaches are being explored across several research directions such as interface definition\nlanguages, runtime monitoring, and model-based testing.\nCPSs (Cyber-Physical Systems)-such as autonomous vehicles (Araujo et al., 2023), robots\n(Caldas et al., 2024), and drones (Islam et al., 2024)-are increasingly driven by AI (Artificial\nIntelligence) (Rahman et al., 2021). To ensure the safe operation of these AI-enabled systems,\nruntime monitoring can be employed to detect and respond to deviations from the specified\nbehavior. For systems that do not rely on AI, MBT offers a promising approach for pre-release\nacquiring confidence in the correctness.\nAlthough CommaSuite is based on technology agnostic specification languages, the generated\nartefacts have to interact or consume data via concrete interface technologies. This requires\ndevelopment of converters and adaptors. For example, the observed messages to and from\ncomponents are usually interface technology specific and need to be converted to a format\nunderstandable by the generated runtime monitor. Similarly, the generated test applications\nneed to use a concrete interface technology to access the intended component under test.\nIn the 3.0.0 release2 of CommaSuite, support has been added for two widely adopted open-source\nsoftware interface technologies: OpenAPI and AsyncAPI. OpenAPI (Karavisileiou et al., 2020) is\nextensively used in both web development and CPSs, and is supported by a broad ecosystem of\n\n1https://eclipse.dev/comma/\n2https://gitlab.eclipse.org/eclipse/comma/comma/-/releases/v3.0.0",
+   "margin_text": "DOI: 10.21105/joss.09069\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Richard Littauer\nReviewers:\n• @rohanrasane\n• @kkmurthyt21\n• @abhishektiwari\n\nSubmitted: 08 September 2025\nPublished: 08 October 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3106,
+   "char_end": 5462,
+   "text": "tools3. AsyncAPI (Gómez et al., 2020) is commonly used in the development of IoT (Internetof-Things) applications and CPSs, and also benefits from a rich set of supporting tools4.\nBy integrating these technologies into the open-source version of CommaSuite, researchers\nand practitioners can benefit from CommaSuite across a wider range of active research and\napplication domains, and can experiment with the verification of applications based on these\ntechnologies.\n\nFunctionality\nTo tailor CommaSuite to specific interface technologies, dedicated translators and generators\nare required. Figure 1 illustrates the architecture of CommaSuite, which includes DSLs at its\ncore along with the translators and generators that handle technology-specific artifacts. In the\nfollowing sections, we describe the generation of interface technology-specific specifications, and\nthe translation of Wireshark captures into CommaSuite’s input format for runtime monitoring.\nAdditionally, we explain the generation of adapters for CommaSuite’s model-based testing\napplication.\n\nFigure 1: Overview of CommaSuite’s translators and generators\n\nGenerating Specifications\nAs illustrated in Figure 1, CommaSuite can generate OpenAPI and AsyncAPI interface specifications directly from CommaSuite models. These specifications are produced in YAML (YAML\nAin’t Markup Language) format (Evans et al., 2017), which serves as input for the various\nsupporting tools referenced earlier. Since OpenAPI and AsyncAPI share a common format\nfor defining data types, the CommaSuite generator avoids duplication by creating a separate\nYAML file containing all data type definitions. This shared data types file is then imported\ninto the OpenAPI and AsyncAPI interface specifications.\n\nRuntime Monitoring\nRuntime Monitoring (Kurtev et al., 2017; Kurtev & Hooman, 2022) is the main capability\nof CommaSuite. It includes the interface technology agnostic Events DSL, a core part of\nCommaSuite, which serves as an input language for the runtime monitor. The Events DSL\nis used to encode the observed component interactions in terms of exchanged messages.\nTo enable runtime monitoring for OpenAPI and AsyncAPI software interfaces, a dedicated\ntranslator has been developed. This allows interactions between components-observable at the\n\n3https://tools.openapis.org/\n4https://www.asyncapi.com/tools",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5464,
+   "char_end": 8673,
+   "text": "software interface level such as using Wireshark (Jain, 2022)-to be captured and translated\ninto the CommaSuite’s Events DSL format.\n\nModel-Based Testing\nMBT (Schuts et al., 2025) is another capability of CommaSuite. From CommaSuite models, a\ntest application can be automatically generated. This test application is interface technology\nagnostic by design. However, to test a SUT (System Under Test) that uses OpenAPI and/or\nAsyncAPI interfaces, a dedicated test adapter is required. This adapter, which bridges the test\napplication and the SUT, can also be generated from CommaSuite models.\n\nApplication at Philips IGT\nEarlier versions of CommaSuite have been successfully applied in industrial research projects\nat Philips IGT. In these projects, both runtime monitoring (Kurtev et al., 2017) and MBT\n(Schuts et al., 2025) were employed using a proprietary, Philips-specific interface technology.\nMore recently, the newly added support for OpenAPI and AsyncAPI has been utilized at Philips\nIGT for the definition, design, implementation, and verification of new software interfaces.\nThis demonstrates CommaSuite’s applicability to open-source interface standards in a large,\nindustrial application.\n\nState of the field\nThere exist a number of tools that support development of APIs such as Postman5, SwaggerHub6, AsyncAPI Studio7, among others. These tools usually support technology-specific\nnotations for specifying the APIs and data schemas, for example, YAML files.\nCommaSuite provides interface technology agnostic modeling notation at a higher level of\nabstraction where the models can be used for multiple purposes. Furthermore, CommaSuite\nsupports the specification of the allowed order of API calls in the form of state machines\nand the expected timing behavior. While some of the existing tools provide a degree of test\nautomation, in most of the cases the developers still need to develop the test cases manually.\nCommaSuite via its MBT support enables automatic generation of test cases and test adapters.\nIt should be noted that our approach does not aim at generating implementation of the\nOpenAPI and AsyncAPI specifications. Some of the mentioned existing tools provide support\nfor this task.\n\nDocumentation\nComprehensive documentation for the newly added OpenAPI and AsyncAPI support is available at https://eclipse.dev/comma/generators/generators.html; navigate to “OpenAPI and\nAsyncAPI Support” from the left-hand side menu.\nThe CommaSuite version 3.0.0 release includes an example project that demonstrates how\nto use CommaSuite with OpenAPI and AsyncAPI software interfaces. The example project\nprovides users with a concrete starting point to explore and apply the described capabilities8.\nNote that the limitations of the described capabilities are part of the referenced documentation.\n\n5https://www.postman.com/\n6https://tools.openapis.org/\n7https://www.asyncapi.com/tools\n8See https://eclipse.dev/comma/site/download.html; the example can be obtained via File → New →\nExample… → Vending Machine Test Application REST Example; the README file of this example contains\nmore information, e.g., on the execution of the SUT and test application, and about creating a Wireshark\ncapture.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8675,
+   "char_end": 11830,
+   "text": "Acknowledgements\nThe research is carried out as part of the “Model-Based Testing with ComMA” program under\nthe responsibility of TNO-ESI in cooperation with Philips. Model-Based Testing with ComMA\nis funded by Holland High Tech | TKI HSTM via the PPP Innovation Scheme (PPP-I) for\npublic-private partnerships.\nWe would like to thank Jordi Betting and Dheeraj Kulkarni from Philips for their valuable\ndiscussions and feedback on the prototype implementations.\n\nReferences\n\nAraujo, H., Mousavi, M. R., & Varshosaz, M. (2023). Testing, validation, and verification of\nrobotic and autonomous systems: A systematic review. ACM Transactions on Software\nEngineering and Methodology, 32(2), 1-61. https://doi.org/10.1145/3542945\nCaldas, R., Garcıá , J. A. P., Schiopu, M., Pelliccione, P., Rodrigues, G., & Berger, T.\n(2024). Runtime verification and field-based testing for ROS-based robotic systems. IEEE\nTransactions on Software Engineering. https://doi.org/10.1109/tse.2024.3444697\nEvans, C., Ben-Kiki, O., & Net, I. döt. (2017). YAML ain’t markup language (YAML™)\nversion 1.2.\nFalcone, Y., Krstić, S., Reger, G., & Traytel, D. (2021). A taxonomy for classifying runtime\nverification tools. International Journal on Software Tools for Technology Transfer, 23(2),\n255-284. https://doi.org/10.1007/s10009-021-00609-z\nGómez, A., Iglesias-Urkia, M., Urbieta, A., & Cabot, J. (2020). A model-based approach for\ndeveloping event-driven architectures with AsyncAPI. Proceedings of the 23rd ACM/IEEE\nInternational Conference on Model Driven Engineering Languages and Systems, 121-131.\nhttps://doi.org/10.1145/3365438.3410948\nIslam, M. N. A., Cleland-Huang, J., & Vierhauser, M. (2024). Adam: Adaptive monitoring of\nruntime anomalies in small uncrewed aerial systems. Proceedings of the 19th International\nSymposium on Software Engineering for Adaptive and Self-Managing Systems, 44-55.\nhttps://doi.org/10.1145/3643915.3644092\nJain, V. (2022). Introduction to Wireshark (pp. 1-34). Apress. https://doi.org/10.1007/\n978-1-4842-8002-7_1\nKaravisileiou, A., Mainas, N., & Petrakis, E. G. (2020). Ontology for OpenAPI REST services\ndescriptions. 2020 IEEE 32nd International Conference on Tools with Artificial Intelligence\n(ICTAI), 35-40. https://doi.org/10.1109/ictai50040.2020.00016\nKurtev, I., & Hooman, J. (2022). Runtime verification of compound components with ComMA.\nIn A journey from process algebra via timed automata to model learning: Essays dedicated\nto Frits Vaandrager on the occasion of his 60th birthday (pp. 382-402). Springer.\nhttps://doi.org/10.1007/978-3-031-15629-8_21\nKurtev, I., Hooman, J., & Schuts, M. (2017). Runtime monitoring based on interface\nspecifications. Springer. https://doi.org/10.1007/978-3-319-68270-9_17\nKurtev, I., Hooman, J., Schuts, M., & Munnik, D. van der. (2024). Model based component\ndevelopment and analysis with ComMA. Science of Computer Programming, 233, 103067.\nhttps://doi.org/10.1016/j.scico.2023.103067\nRahman, Q. M., Corke, P., & Dayoub, F. (2021). Run-time monitoring of machine learning\nfor robotic perception: A survey of emerging trends. IEEE Access, 9, 20067-20075.\nhttps://doi.org/10.1109/access.2021.3055015",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11832,
+   "char_end": 12266,
+   "text": "Schuts, M., Hooman, J., Kurtev, I., Tlili, I., & Oerlemans, E. (2025). Online model-based\ntesting reusing multiple design models in an industrial setting. Journal of Object Technology,\n24(2), 2:1-14. https://doi.org/10.5381/jot.2025.24.2.a6\nUtting, M., Pretschner, A., & Legeard, B. (2012). A taxonomy of model-based testing\napproaches. Software Testing, Verification and Reliability, 22(5), 297-312. https://doi.\norg/10.1002/stvr.456",
+   "margin_text": ""
+  }
+ ]
+}

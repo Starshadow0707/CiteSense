@@ -1,0 +1,178 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P331",
+ "doi": "10.21105/joss.03849",
+ "title": "gym-saturation: an OpenAI Gym environment for saturation provers",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.03849.pdf",
+ "pdf_sha256": "c5ceaa6d70c53b552d8cc6c60e5d27f49ab0c815ff688965711e6db75c643742",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1117,
+   "doc_offset": 1117,
+   "heading_end": 1134,
+   "bbox": [
+    166.9,
+    394.8,
+    289.7,
+    409.1
+   ],
+   "section_end": 2347
+  },
+  {
+   "heading": "Usage example",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2347,
+   "doc_offset": 2347,
+   "heading_end": 2360,
+   "bbox": [
+    166.9,
+    606.9,
+    265.4,
+    621.2
+   ],
+   "section_end": 3851
+  },
+  {
+   "heading": "Architecture",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1155,
+   "doc_offset": 3851,
+   "heading_end": 3863,
+   "bbox": [
+    166.9,
+    526.6,
+    248.1,
+    540.9
+   ],
+   "section_end": 6929
+  },
+  {
+   "heading": "Mentions",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 0,
+   "doc_offset": 6929,
+   "heading_end": 6937,
+   "bbox": [
+    166.9,
+    101.7,
+    227.7,
+    116.0
+   ],
+   "section_end": 7080
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 151,
+   "doc_offset": 7080,
+   "heading_end": 7096,
+   "bbox": [
+    166.9,
+    169.9,
+    291.7,
+    184.2
+   ],
+   "section_end": 7392
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 463,
+   "doc_offset": 7392,
+   "heading_end": 7402,
+   "bbox": [
+    166.9,
+    262.0,
+    237.6,
+    276.3
+   ],
+   "section_end": 11831
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2694,
+   "text": "gym-saturation: an OpenAI Gym environment for\nsaturation provers\nBoris Shminke 1\n\n1 Laboratoire J.A. Dieudonné, CNRS and Université Côte d’Azur, France\n\ngym-saturation is an OpenAI Gym (Brockman et al., 2016) environment for reinforcement\nlearning (RL) agents capable of proving theorems. Currently, only theorems written in a\nformal language of the Thousands of Problems for Theorem Provers (TPTP) library (Sutcliffe,\n2017) in clausal normal form (CNF) are supported. gym-saturation implements the ‘given\nclause’ algorithm (similar to the one used in Vampire (Kovács & Voronkov, 2013) and E\nProver (Schulz et al., 2019)). Being written in Python, gym-saturation was inspired by PyRes\n(Schulz & Pease, 2020). In contrast to the monolithic architecture of a typical Automated\nTheorem Prover (ATP), gym-saturation gives different agents opportunities to select clauses\nthemselves and train from their experience. Combined with a particular agent, gym-saturation\ncan work as an ATP. Even with a non trained agent based on heuristics, gym-saturation can\nfind refutations for 688 (of 8257) CNF problems from TPTP v7.5.0.\n\nStatement of need\nCurrent applications of RL to saturation-based ATPs like Enigma (Jakubuv et al., 2020) or\nDeepire (Suda, 2021) are similar in that the environment and the agent are not separate pieces\nof software but parts of larger systems that are hard to disentangle. The same is true for\nnon saturation-based RL-friendly provers too (e.g. lazyCoP, Rawson & Reger (2021)). This\nmonolithic approach hinders free experimentation with novel machine learning (ML) models\nand RL algorithms and creates unnecessary complications for ML and RL experts willing to\ncontribute to the field. In contrast, for interactive theorem provers, projects like HOList\n(Bansal, Loos, Rabe, Szegedy, & Wilcox, 2019) or GamePad (Huang et al., 2019) separate the\nconcepts of environment and agent. Such modular architecture may lead to the development\nof easily comparable agents based on diverse approaches (see, e.g. Paliwal et al. (2020)\nor Bansal, Loos, Rabe, & Szegedy (2019)). gym-saturation is an attempt to implement a\nmodular environment-agent architecture of an RL-based ATP. In addition, some RL empowered\nsaturation ATPs are not accompanied with their source code (Abdelaziz et al., 2022), while\ngym-saturation is open-source software.\n\nUsage example\nSuppose we want to prove an extremely simple theorem with a very basic agent. We can do\nthat in the following way:\n\n# first we create and reset a OpenAI Gym environment\nfrom importlib.resources import files\nimport gym\n\nenv = gym.make(\n”gym_saturation:saturation-v0”,\n# we will try to find a proof shorter than 10 steps\nstep_limit=10,",
+   "margin_text": "DOI: 10.21105/joss.03849\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor:\nReviewers:\n• @lutzhamel\n• @quickbeam123\n\nSubmitted: 01 October 2021\nPublished: 03 March 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2696,
+   "char_end": 4433,
+   "text": "# for a classical syllogism about Socrates\nproblem_list=[\nfiles(”gym_saturation”).joinpath(\n”resources/TPTP-mock/Problems/TST/TST003-1.p”\n)\n],\n)\nenv.reset()\n# we can render the environment (that will become the beginning of the proof)\nprint(”starting hypotheses:”)\nprint(env.render(”human”))\n# our 'age' agent will always select clauses for inference\n# in the order they appeared in current proof attempt\naction = 0\ndone = False\nwhile not done:\nobservation, reward, done, info = env.step(action)\naction += 1\n# SaturationEnv has an additional method\n# for extracting only clauses which became parts of the proof\n# (some steps were unnecessary to find the proof)\nprint(”refutation proof:”)\nprint(env.tstp_proof)\nprint(f”number of attempted steps: {action}”)\n\nThe output of this script includes a refutation proof found:\nstarting hypotheses:\ncnf(p_imp_q, hypothesis, ~man(X0) | mortal(X0)).\ncnf(p, hypothesis, man(socrates)).\ncnf(q, hypothesis, ~mortal(socrates)).\nrefutation proof:\ncnf(_0, hypothesis, mortal(socrates), inference(resolution, [], [p_imp_q, p])).\ncnf(_2, hypothesis, $false, inference(resolution, [], [q, _0])).\nnumber of attempted steps: 6\n\nArchitecture\ngym-saturation includes several sub-packages:\n• parsing (happens during env.reset() in example code snippet)\n• logic operations (happen during env.step(action) in the example)\n• AI Gym environment implementation\n• agent testing (a bit more elaborated version of the while loop from the examle)\ngym-saturation relies on a deduction system of four rules which is known to be refutationally\ncomplete (Brand, 1975):\n\nC 1 ∨ A 1 , C 2 ∨ ¬A 2\n, σ = mgu (A 1 , A 2 )\n(resolution)\nσ (C 1 ∨ C 2 )\n\nC 1 ∨ s ≈ t, C 2 ∨ L [r]\n, σ = mgu (s, r)\n(paramodulation)\nσ (L [t] ∨ C 1 ∨ C 2 )",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4435,
+   "char_end": 5722,
+   "text": "C ∨ A 1 ∨ A 2\n, σ = mgu (A 1 , A 2 )\n(factoring)\nσ (C ∨ L 1 )\n\nC ∨ s ≈≈ t\n, σ = mgu (s, t)\n(reflexivity resolution)\nσ (C)\n\nwhere C, C 1 , C 2 are clauses, A 1 , A 2 are atomic formulae, L is a literal, r, s, t are terms, and σ\nis a substitution (most general unifier). L [t] is a result of substituting the term t in L [r] for\nthe term r at only one chosen position.\nFor parsing, we use the LARK parser (Shinan, 2021). We represent the clauses as Python classes\nforming tree-like structures. gym-saturation also includes a JSON serializer/deserializer for\nthose trees. For example, a TPTP clause\ncnf(a2,hypothesis,\n( ~ q(a) | f(X) = X )).\n\nbecomes\nClause(\nliterals=[\nLiteral(\nnegated=True,\natom=Predicate(\nname=”q”, arguments=[Function(name=”a”, arguments=[])]\n),\n),\nLiteral(\nnegated=False,\natom=Predicate(\nname=”=”,\narguments=[\nFunction(name=”f”, arguments=[Variable(name=”X”)]),\nVariable(name=”X”),\n],\n),\n),\n],\nlabel=”a2”,\n)\n\nThis grammar serves as the glue for gym-saturation sub-packages, which are, in principle,\nindependent of each other. After switching to another parser or another deduction system,\nthe agent testing script won’t break, and RL developers won’t need to modify their agents for\ncompatibility (for them, the environment will have the same standard OpenAI Gym API).",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5724,
+   "char_end": 6927,
+   "text": "Figure 1: A diagram showing interactions between four main subpackages of gym-saturation: 1)\nparsing; 2) logic operations (including the given clause algorithm); 3) OpenAI Gym Env implementation;\n4) the agent testing script.\n\nAgent testing is a simple episode pipeline (see Figure 1). It is supposed to be run in parallel\n(e.g. using GNU Parallel, Tange (2021)) for a testing subset of problems. See the following\ntable for the testing results of two popular heuristic-based agents on TPTP v7.5.0 (trained RL\nagents should strive to be more successful than those primitive baselines):\n\nsize agent\nage agent\nsize&age agent\nproof found\n509\n206\n688\nstep limit\n1385\n35\n223\nout of memory\n148\n149\n148\n5 min time out\n6215\n7867\n7198\ntotal\n8257\n8257\n8257\n\nsize agent is an agent which always selects the shortest clause.\nage agent is an agent which always selects the clause which arrived first to the set of\nunprocessed clauses (‘the oldest one’).\nsize&age agent is an agent which selects the shortest clause five times in a row and then one\ntime - the oldest one.\n‘Step limit’ means an agent didn’t find proof after 1000 steps (the longest proof found consists\nof 287 steps). This can work as a ‘soft timeout’.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6929,
+   "char_end": 10274,
+   "text": "Mentions\nAt the moment of writing this paper, gym-saturation was used by its author during their PhD\nstudies for creating experimental RL-based ATPs.\n\nAcknowledgements\nThis work has been supported by the French government, through the 3IA Côte d’Azur\nInvestments in the Future project managed by the National Research Agency (ANR) with the\nreference number ANR-19-P3IA-0002. This work was performed using HPC resources from\nGENCI-IDRIS (Grant 2021-AD011013125).\n\nReferences\nAbdelaziz, I., Crouse, M., Makni, B., Austel, V., Cornelio, C., Ikbal, S., Kapanipathi, P.,\nMakondo, N., Srinivas, K., Witbrock, M., & Fokoue, A. (2022). Learning to guide a\nsaturation-based theorem prover. IEEE Transactions on Pattern Analysis and Machine\nIntelligence, 1-1. https://doi.org/10.1109/TPAMI.2022.3140382\nBansal, K., Loos, S. M., Rabe, M. N., & Szegedy, C. (2019). Learning to reason in large\ntheories without imitation. CoRR, abs/1905.10501. http://arxiv.org/abs/1905.10501\nBansal, K., Loos, S. M., Rabe, M. N., Szegedy, C., & Wilcox, S. (2019). HOList: An\nenvironment for machine learning of higher order logic theorem proving. In K. Chaudhuri\n& R. Salakhutdinov (Eds.), Proceedings of the 36th international conference on machine\nlearning, ICML 2019, 9-15 june 2019, long beach, california, USA (Vol. 97, pp. 454-463).\nPMLR. http://proceedings.mlr.press/v97/bansal19a.html\nBrand, D. (1975). Proving theorems with the modification method. SIAM Journal on\nComputing, 4(4), 412-430. https://doi.org/10.1137/0204036\nBrockman, G., Cheung, V., Pettersson, L., Schneider, J., Schulman, J., Tang, J., & Zaremba,\nW. (2016). OpenAI gym. CoRR, abs/1606.01540. http://arxiv.org/abs/1606.01540\nHuang, D., Dhariwal, P., Song, D., & Sutskever, I. (2019). GamePad: A learning environment\nfor theorem proving. 7th International Conference on Learning Representations, ICLR 2019,\nNew Orleans, LA, USA, May 6-9, 2019. https://openreview.net/forum?id=r1xwKoR9Y7\nJakubuv, J., Chvalovský, K., Olsák, M., Piotrowski, B., Suda, M., & Urban, J. (2020). ENIGMA\nanonymous: Symbol-independent inference guiding machine (system description). In N.\nPeltier & V. Sofronie-Stokkermans (Eds.), Automated reasoning - 10th international joint\nconference, IJCAR 2020, paris, france, july 1-4, 2020, proceedings, part II (Vol. 12167,\npp. 448-463). Springer. https://doi.org/10.1007/978-3-030-51054-1/_29\nKovács, L., & Voronkov, A. (2013). First-order theorem proving and vampire. In N. Sharygina\n& H. Veith (Eds.), Computer aided verification - 25th international conference, CAV 2013,\nsaint petersburg, russia, july 13-19, 2013. proceedings (Vol. 8044, pp. 1-35). Springer.\nhttps://doi.org/10.1007/978-3-642-39799-8/_1\nPaliwal, A., Loos, S. M., Rabe, M. N., Bansal, K., & Szegedy, C. (2020). Graph representations\nfor higher-order logic and theorem proving. The Thirty-Fourth AAAI Conference on\nArtificial Intelligence, AAAI 2020, the Thirty-Second Innovative Applications of Artificial\nIntelligence Conference, IAAI 2020, the Tenth AAAI Symposium on Educational Advances\nin Artificial Intelligence, EAAI 2020, New York, NY, USA, February 7-12, 2020, 2967-2974.\nhttps://aaai.org/ojs/index.php/AAAI/article/view/5689\nRawson, M., & Reger, G. (2021). lazyCoP: Lazy paramodulation meets neurally guided search.\nIn A. Das & S. Negri (Eds.), Automated reasoning with analytic tableaux and related",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10276,
+   "char_end": 11831,
+   "text": "methods - 30th international conference, TABLEAUX 2021, birmingham, UK, september\n6-9, 2021, proceedings (Vol. 12842, pp. 187-199). Springer. https://doi.org/10.1007/\n978-3-030-86059-2/_11\nSchulz, S., Cruanes, S., & Vukmirovic, P. (2019). Faster, higher, stronger: E 2.3. In\nP. Fontaine (Ed.), Automated deduction - CADE 27 - 27th international conference on\nautomated deduction, natal, brazil, august 27-30, 2019, proceedings (Vol. 11716, pp.\n495-507). Springer. https://doi.org/10.1007/978-3-030-29436-6/_29\nSchulz, S., & Pease, A. (2020). Teaching automated theorem proving by example: PyRes\n1.2 - (system description). In N. Peltier & V. Sofronie-Stokkermans (Eds.), Automated\nreasoning - 10th international joint conference, IJCAR 2020, paris, france, july 1-4, 2020,\nproceedings, part II (Vol. 12167, pp. 158-166). Springer. https://doi.org/10.1007/\n978-3-030-51054-1/_9\nShinan, E. (2021). Lark-parser (Version 0.12.0). https://pypi.org/project/lark-parser/\nSuda, M. (2021). Improving ENIGMA-style clause selection while learning from history. In\nA. Platzer & G. Sutcliffe (Eds.), Automated deduction - CADE 28 - 28th international\nconference on automated deduction, virtual event, july 12-15, 2021, proceedings (Vol.\n12699, pp. 543-561). Springer. https://doi.org/10.1007/978-3-030-79876-5/_31\nSutcliffe, G. (2017). The TPTP Problem Library and Associated Infrastructure. From CNF to\nTH0, TPTP v6.4.0. Journal of Automated Reasoning, 59(4), 483-502.\nTange, O. (2021). GNU parallel 20210822 (’kabul’). Zenodo. https://doi.org/10.5281/zenodo.\n5233953",
+   "margin_text": ""
+  }
+ ]
+}

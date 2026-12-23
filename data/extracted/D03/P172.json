@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P172",
+ "doi": "10.21105/joss.07771",
+ "title": "unxt: A Python package for unit-aware computing with JAX",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.07771.pdf",
+ "pdf_sha256": "11c0d0444ff6781858cd4f9f6020f093978fbb27028c6ff8eeb7a22b3276d792",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 388,
+   "doc_offset": 388,
+   "heading_end": 395,
+   "bbox": [
+    166.9,
+    279.0,
+    223.2,
+    292.9
+   ],
+   "section_end": 2221
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2221,
+   "doc_offset": 2221,
+   "heading_end": 2238,
+   "bbox": [
+    166.9,
+    586.3,
+    283.6,
+    600.2
+   ],
+   "section_end": 4702
+  },
+  {
+   "heading": "Related Works",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1408,
+   "doc_offset": 4702,
+   "heading_end": 4715,
+   "bbox": [
+    166.9,
+    329.6,
+    256.0,
+    343.5
+   ],
+   "section_end": 5673
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2379,
+   "doc_offset": 5673,
+   "heading_end": 5689,
+   "bbox": [
+    166.9,
+    535.3,
+    281.3,
+    549.2
+   ],
+   "section_end": 6461
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3167,
+   "doc_offset": 6461,
+   "heading_end": 6471,
+   "bbox": [
+    166.9,
+    705.2,
+    231.8,
+    719.1
+   ],
+   "section_end": 8645
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3292,
+   "text": "unxt: A Python package for unit-aware computing\nwith JAX\nNathaniel Starkman 1¶, Adrian M. Price-Whelan 2, and Jake Nibauer 3\n\n1 Brinson Prize Fellow at Kavli Institute for Astrophysics and Space Research, Massachusetts Institute of\nTechnology, USA\n2 Center for Computational Astrophysics, Flatiron Institute, USA\n3\nDepartment of Physics, Princeton University, USA\n¶ Corresponding author\n\nSummary\n\nunxt is a Python package for unit-aware computing with JAX (Bradbury et al., 2018), which\nis a high-performance numerical computing library that enables automatic differentiation and\njust-in-time compilation to accelerate code execution on multiple compute architectures. unxt\nis built on top of quax (Kidger, 2023), which provides a framework for building array-like objects\nthat can be used with JAX. unxt extends quax to provide support for unit-aware computing\nusing the astropy.units package (Astropy Collaboration et al., 2013, 2022) as a units\nbackend. unxt provides seamless integration of physical units into high performance numerical\ncomputations, significantly enhancing the capabilities of JAX for scientific applications.\nThe primary purpose of unxt is to facilitate unit-aware computations in JAX, ensuring that\noperations involving physical quantities are handled correctly and consistently. This is crucial\nfor avoiding errors in scientific calculations, such as those that could lead to significant\nconsequences like the infamous Mars Climate Orbiter incident (NASA). unxt is designed to be\nintuitive, easy to use, and performant, allowing for a straightforward implementation of units\ninto existing JAX codebases.\nunxt is accessible to researchers and developers, providing a user-friendly interface for defining\nand working with units and unit systems. It supports both static and dynamic definitions\nof unit systems, allowing for flexibility in various computational environments. Additionally,\nunxt leverages multiple dispatch to enable deep interoperability with other libraries, currently\nastropy, and to support custom array-like objects in JAX. This extensibility makes unxt a\npowerful tool for a wide range of scientific and engineering applications, where unit-aware\ncomputations are essential.\n\nStatement of Need\nJAX is a powerful tool for high-performance numerical computing, offering features such as\nautomatic differentiation, just-in-time compilation, and support for sharding computations\nacross multiple devices. It excels in providing unified interfaces to various compute architectures,\nincluding CPUs, GPUs, and TPUs, to accelerate code execution (Bradbury et al., 2018).\nHowever, JAX operates primarily on “pure” arrays, which means it lacks support to define\ncustom array-like objects, including those that can handle units, and to use those use those\nobjects in within the JAX ecosystem. While JAX can handle PyTrees with some pre-programmed\nsupport and the ability to register additional support, the operations it performs are still\nfundamentally array-based. This limitation poses a challenge for scientific applications that\nrequire handling of physical units.\nAstropy has been an invaluable resource for the scientific community, with over 10,000 citations\nto its initial paper and more than 2,000 citations to its 2022 paper (Astropy Collaboration",
+   "margin_text": "DOI: 10.21105/joss.07771\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Daniel S. Katz\nReviewers:\n• @Cadair\n• @tbekolay\n\nSubmitted: 02 December 2024\nPublished: 28 March 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3294,
+   "char_end": 6656,
+   "text": "et al., 2013, 2022). One of the foundational sub-packages within Astropy is astropy.units,\nwhich provides robust support for units and quantities, enabling the propagation of units\nthrough NumPy functions. This functionality ensures that scientific calculations involving\nphysical quantities are handled correctly and consistently. However, despite JAX’s numpy-like\nAPI, it does not support the same level of extensibility, and astropy.units cannot be directly\nextended to work with JAX. This gap highlights the need for a solution that integrates the\npowerful unit-handling capabilities of Astropy with the high-performance computing features\nof JAX.\nunxt addresses this gap by providing a function-oriented framework-consistent with the\nstyle of JAX-for handling units and dimensions, with an object-oriented front-end that will\nbe familiar to users of astropy.units. By leveraging quax, unxt defines a Quantity class\nthat seamlessly integrates with JAX functions. This integration is achieved by providing a\ncomprehensive set of overrides for JAX primitives, ensuring that users can utilize the Quantity\nclass without needing to worry about the underlying JAX interfacing. This design allows\nusers to perform unit-aware computations effortlessly, maintaining the high performance and\nflexibility that JAX offers while ensuring the correctness and consistency of operations involving\nphysical quantities.\n\nRelated Works\nunxt is designed to be extensible to other unitful-computation libraries. The unxt package is\nnot intended to replace these libraries, but rather to provide a JAX-optimized frontend. Some\nprominent libraries include:\n• astropy.units (Astropy Collaboration et al., 2013, 2022). The unxt package currently\nuses the unit conversion framework from astropy.units package in its backend, providing\na more flexible front-end interface and particularly JAX-compatible Quantity classes for\ndoing array computations with units.\n• unyt (Goldbaum et al., 2018). The unyt library is a popular Python package for unitaware computations. It provides Quantity classes that work with (at time of writing)\nnumpy (Harris et al., 2020) and dask (Dask Development Team, 2016) arrays.\n• pint (Grecco, 2012). The pint library is a popular Python package for unit-aware\ncomputations. It provides Quantity classes that work with many array types, but not\njax (at time of writing).\n\nAcknowledgements\nSupport for this work was provided by The Brinson Foundation through a Brinson Prize\nFellowship grant.\nThe authors thank the Astropy collaboration and many contributors for their work on astropy,\nwhich has been invaluable to the scientific community. Members of the unxt development\nteam are also core developers and maintainers of the astropy.units package, and we had\nastropy.units as our guiding star while developing unxt. The authors also thank Dan\nForeman-Mackey for useful discussions, and the attendees of the 2024 JAXtronomy workshop\nat the Center for Computational Astrophysics at the Flatiron Institute. We also extend our\ngratitude to Patrick Kidger for his valuable communications and guidance on using quax to\nensure seamless integration of unxt with jax.\n\nReferences\nAstropy Collaboration, Price-Whelan, A. M., Lim, P. L., Earl, N., Starkman, N., Bradley, L.,\nShupe, D. L., Patil, A. A., Corrales, L., Brasseur, C. E., Nöthe, M., Donath, A., Tollerud,",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6658,
+   "char_end": 8645,
+   "text": "E., Morris, B. M., Ginsburg, A., Vaher, E., Weaver, B. A., Tocknell, J., Jamieson, W.,\n… Astropy Project Contributors. (2022). The Astropy project: Sustaining and growing a\ncommunity-oriented open-source project and the latest major release (v5.0) of the core\npackage. 935(2), 167. https://doi.org/10.3847/1538-4357/ac7c74\nAstropy Collaboration, Robitaille, T. P., Tollerud, E. J., Greenfield, P., Droettboom, M., Bray,\nE., Aldcroft, T., Davis, M., Ginsburg, A., Price-Whelan, A. M., Kerzendorf, W. E., Conley,\nA., Crighton, N., Barbary, K., Muna, D., Ferguson, H., Grollier, F., Parikh, M. M., Nair, P.\nH., … Streicher, O. (2013). Astropy: A community Python package for astronomy. 558,\nA33. https://doi.org/10.1051/0004-6361/201322068\nBradbury, J., Frostig, R., Hawkins, P., Johnson, M. J., Leary, C., Maclaurin, D., Necula, G.,\nPaszke, A., VanderPlas, J., Wanderman-Milne, S., & Zhang, Q. (2018). JAX: Composable\ntransformations of Python+NumPy programs (Version 0.4.35). http://github.com/jax-ml/\njax\nDask Development Team. (2016). Dask: Library for dynamic task scheduling. http://dask.\npydata.org\nGoldbaum, N. J., ZuHone, J. A., Turk, M. J., Kowalik, K., & Rosen, A. L. (2018). unyt:\nHandle, manipulate, and convert data with units in Python. Journal of Open Source\nSoftware, 3(28), 809. https://doi.org/10.21105/joss.00809\nGrecco, H. (2012). Pint: Makes units easy. https://github.com/hgrecco/pint\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau, D.,\nWieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Río, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nKidger, P. (2023). Quax: JAX + multiple dispatch + custom array-ish objects.\nNASA. Mars Climate Orbiter - NASA Science - science.nasa.gov. https://science.nasa.gov/\nmission/mars-climate-orbiter/",
+   "margin_text": ""
+  }
+ ]
+}

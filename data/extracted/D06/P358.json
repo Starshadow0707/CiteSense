@@ -1,0 +1,269 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P358",
+ "doi": "10.21105/joss.10245",
+ "title": "The Pulmonary Agent-based Infection simulator (PAI): A Multi-Scale Agent-Based Model of Pulmonary Host-Pathogen Interactions",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.10245.pdf",
+ "pdf_sha256": "760ca5c8f39ba3aa02a4540a2d9e20fc7762ee3b525f47d44a32d3423e51f75f",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 7,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 382,
+   "doc_offset": 382,
+   "heading_end": 389,
+   "bbox": [
+    166.9,
+    304.4,
+    223.2,
+    318.3
+   ],
+   "section_end": 1510
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1510,
+   "doc_offset": 1510,
+   "heading_end": 1527,
+   "bbox": [
+    166.9,
+    516.0,
+    283.6,
+    530.0
+   ],
+   "section_end": 3702
+  },
+  {
+   "heading": "State of the Field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1210,
+   "doc_offset": 3702,
+   "heading_end": 3720,
+   "bbox": [
+    166.9,
+    609.5,
+    274.8,
+    623.4
+   ],
+   "section_end": 4898
+  },
+  {
+   "heading": "Research Impact Statement",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 291,
+   "doc_offset": 4898,
+   "heading_end": 4923,
+   "bbox": [
+    166.9,
+    168.2,
+    335.8,
+    182.1
+   ],
+   "section_end": 5764
+  },
+  {
+   "heading": "Software Design",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1157,
+   "doc_offset": 5764,
+   "heading_end": 5779,
+   "bbox": [
+    166.9,
+    332.1,
+    265.5,
+    346.0
+   ],
+   "section_end": 5781
+  },
+  {
+   "heading": "Architecture",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1174,
+   "doc_offset": 5781,
+   "heading_end": 5793,
+   "bbox": [
+    166.9,
+    359.7,
+    229.0,
+    371.3
+   ],
+   "section_end": 7365
+  },
+  {
+   "heading": "Instantiation",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 181,
+   "doc_offset": 7365,
+   "heading_end": 7378,
+   "bbox": [
+    166.9,
+    449.1,
+    229.8,
+    460.6
+   ],
+   "section_end": 8855
+  },
+  {
+   "heading": "Benchmark",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 681,
+   "doc_offset": 8855,
+   "heading_end": 8864,
+   "bbox": [
+    166.9,
+    525.4,
+    234.4,
+    539.3
+   ],
+   "section_end": 9749
+  },
+  {
+   "heading": "Output Description and Code Availability",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1575,
+   "doc_offset": 9749,
+   "heading_end": 9789,
+   "bbox": [
+    166.9,
+    707.6,
+    417.5,
+    721.5
+   ],
+   "section_end": 10522
+  },
+  {
+   "heading": "AI Usage Disclosure",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 546,
+   "doc_offset": 10522,
+   "heading_end": 10541,
+   "bbox": [
+    166.9,
+    210.1,
+    290.0,
+    224.0
+   ],
+   "section_end": 11035
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 1059,
+   "doc_offset": 11035,
+   "heading_end": 11045,
+   "bbox": [
+    166.9,
+    326.1,
+    231.8,
+    340.0
+   ],
+   "section_end": 15248
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2490,
+   "text": "The Pulmonary Agent-based Infection simulator (PAI):\nA Multi-Scale Agent-Based Model of Pulmonary\nHost-Pathogen Interactions\nHenrique AL Ribeiro 1¶, Sandra A Tsiorintsoa 1, and Reinhard\nLaubenbacher 1\n\n1 Department of Medicine, Division of Pulmonary, Critical Care, and Sleep Medicine, University of\nFlorida, Gainesville 32610, FL, United States of America. ¶ Corresponding author\n\nSummary\nUnderstanding the spatial and regulatory dynamics of the immune response to pulmonary\ninfections remains a central challenge in computational immunology. While mechanistic\nmodels, such as ODEs and PDEs, offer insights into intracellular processes, they are limited in\nrepresenting discrete behaviors and spatial heterogeneity. The pulmonary Agent-based Infection\nsimulator (PAI) addresses this gap through an extensible, multi-scale agent-based modeling\ndesigned to simulate lung immune responses to pathogens such as Aspergillus fumigatus.\nPAI operates within a three-dimensional voxelized space that approximates the alveolar\nmicroenvironment, incorporating host and fungal cells. It models inter- and intracellular\nsignaling, immune cell recruitment and movement, and pathogen nutrient acquisition.\nPAI is implemented in both Java (jPAI) and C++ (PAI++), with identical outputs and\ncomparable performance, though PAI++ significantly reduces memory usage. With its modular\narchitecture and biological fidelity, PAI provides a valuable tool for conducting in silico\nexperiments where empirical approaches are limited.\n\nStatement of Need\nInvasive Pulmonary aspergillosis is a human infection with increasing incidence in\nimmunosuppressed patients such as those receiving chemotherapy or organ transplants (Pappas\net al. (2010)). It has also been observed that 10%-14% of COVID-19 patients in the ICU\ndevelop invasive aspergillosis (Mitaka et al. (2021); Chong & Neu (2021)). Despite advances\nin diagnostics and therapy, mortality remains as high as 30-60% in recent surveys (Neofytos\net al. (2013)).\nUnderstanding the complex interplay between immune cells, pathogens, and signaling molecules\nduring pulmonary infections requires computational models that capture both the spatial and\nregulatory dynamics of the immune response (Minucci et al. (2020); Yue & Dutta (2022)).\nWhile mechanistic models such as ODEs or PDEs are effective at simulating intracellular or\npopulation-level behavior, they lack the flexibility to represent discrete cellular interactions and\nheterogeneous spatial environments.",
+   "margin_text": "DOI: 10.21105/joss.10245\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mark A. Jensen\nReviewers:\n• @DavidNickle\n• @majensen\n\nSubmitted: 13 June 2025\nPublished: 05 June 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2492,
+   "char_end": 4605,
+   "text": "Figure 1: ABM Architecture. A: Overall architecture. The “Exec” iterates through the grid-of-voxels\n(green) and executes the public methods of Voxel (blue). The Voxels iterates through their local lists of\nagents (orange bottom), executing their public methods. Exec also executes molecule diffusion, “garbage\ncollection (gc)” of dead cells, and cell recruitment. B: Diagram showing the agent’s classes. Black arrows\nrepresent inheritance, while red represents composition. All agents are interactables, which means that\nthey can potentially interact with any other agents.\n\nPAI addresses this gap by providing a scalable, extensible agent-based modeling framework for\nsimulating the tissue-scale immune response to lung infections, such as Aspergillus fumigatus.\nPAI has been used before, and the mathematical and biological components are better explained\nin Ribeiro et al. (2022). While in Ribeiro et al. (2023), we modified it to simulate and generate\na hypothesis about Covid-Associated-Pulmonary-Aspergillosis. Qu et al. (2025) expanded the\noriginal model to simulate the effect of NETosis and hemorrhage on Aspergillosis. However,\nnone of these papers provides detailed information about the software.\n\nState of the Field\nSeveral ABMs of the Immune System have been proposed. For example, the Celada-Seiden\n(Celada & Seiden (1992)) model and its successors, such as C-IMMSIM (Rapin et al. (2010)),\nintroduced the concept of representing immune cells and molecules as discrete interacting\nagents governed by probabilistic rules. C-IMMSIM (Basak et al. (2021)) has been widely used\nto study vaccination strategies and systemic immune responses. However, its design is largely\nfocused on systemic and lymphoid processes rather than the lung environment. In contrast,\nGRAN-SIM (Segovia-Juarez et al. (2004)) represents a highly specialized and biologically\ndetailed ABM tailored to the study of tuberculosis granulomas. Its high level of specialization\nenables deep mechanistic insights but also limits its generalizability.\nThe PAI framework addresses this gap by integrating a spatially explicit, voxel-based",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4607,
+   "char_end": 7182,
+   "text": "representation of the lung with a modular and extensible agent architecture. Unlike general\nimmune simulators, it explicitly models the pulmonary microenvironment, and unlike highly\nspecialized models, it is structured to support adaptation to multiple pathogens and biological\nhypotheses.\n\nResearch Impact Statement\nPulmonary infections such as invasive aspergillosis and viral pneumonias remain major causes\nof morbidity and mortality, particularly in immunocompromised populations (Pappas et al.\n(2010)), yet their underlying immune dynamics are difficult to study experimentally due to\nspatial complexity and limited access to human lung tissue. The Pulmonary Agent-based\nInfection simulator (PAI) addresses this challenge by providing a biologically grounded, spatially\nexplicit computational framework that enables in silico experimentation on host-pathogen\ninteractions within the lung microenvironment. PAI has been applied in hypothesis generation,\nexperimental design, and therapeutic exploration, including the study of immune modulation,\nco-infections, and treatment strategies (Ribeiro et al. (2022); Ribeiro et al. (2023); Qu et al.\n(2025)).\n\nSoftware Design\n\nArchitecture\nAs shown in Figure 1A, at the top level, a Main module orchestrates the initialization\nand execution of simulations, including setting up initial conditions, managing output, and\ncontrolling the simulation loop. Initialization is handled by a dedicated Initializer class, which\ninstantiates the molecular fields, populates the simulation space with agents, and assigns\nintracellular models where appropriate.\nThe simulation domain is discretized into a three-dimensional voxel grid, where each voxel\nrepresents a microenvironment (~40 µm per side) and maintains localized lists of agents.\nThe Voxel class governs local interactions (interact method), molecular degradation (degrade\nmethod), and cell updates (update method) and is invoked iteratively by the Exec class. The\nExec class also handles molecular diffusion (via PDE solvers), cellular recruitment (based on\nchemokine gradients), and agent-level garbage collection.\nAgents in the PAI are broadly categorized as Cells or Molecules, both inheriting from an abstract\nInteractable class (Figure 1B). This base class implements a symmetric interact method based\non an “inductive” architecture: new agent types define how they interact with existing agents.\nIf Agent “A” does not provide code to interact with Agent “B,” nor does Agent “B” provide\ncode to interact with “A,” they learn on the fly that they do not interact (Figure 2).",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7184,
+   "char_end": 8172,
+   "text": "Figure 2: Dynamics of interaction between two agents. Decision diagram made by the methods “interact”\nand “templateInteract” from the two classes trying to interact (“A” and “B”).\n\nInstantiation\nA typical instantiation of the PAI model, as used in Ribeiro et al. (2022), involves a 10×10×10\nvoxel grid populated with both cellular and molecular agents. The simulation initializes\nmolecular fields, Transferrin, Lactoferrin, TAFC, Iron, IL-6, TNF-α, IL-10, TGF-β, CXCL2,\nCCL4, and Hepcidin. It is also initialized with 640 Type II pneumocytes, 15 macrophages, 15\nneutrophils, and 1920 Aspergillus fumigatus (in the resting conidia state) randomly distributed\nacross the grid. The simulation proceeds via the Exec class, which iterates over all voxels and\nover the lists of agents they contain. Simulations typically run for 2160 iterations (approximately\n72 hours), as in Ribeiro et al. (2022), where results were quantitatively compared with in vivo\ndata and demonstrated close agreement.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8174,
+   "char_end": 9974,
+   "text": "Figure 3: jPAI and PAI++ comparison. A: Macrophage time series. B: TNF-a time series. C: Running\ntime. D: Memory usage. Memory recorded with Valgrind (C++) and JProfiler (Java). All figures\nrepresent the average of 100 simulations. Simulations initialized with 10X10X10 voxels, 640 pneumocytes,\n1920 conidia, 15 macrophages, and 2160 iterations. PAI++ compiled with g++ 12.4.0 using the MinGW\ntoolchain with level three optimization; jPAI run with Java 23.0.1. Execution environment: Windows 10\nEducation 64-Bit Dell laptop, Intel® Core™ Ultra 7 155U (14CPUs), ~2.1GHz, 16384MB RAM. A-B:\npaired t-test. C-D: Wilcoxon rank-sum test. (ns not significant p > 0.05; **** p < 0.0001).\n\nBenchmark\n\nPAI++ contains only the code of the Ribeiro et al. (2022) model, which is the focus of this\npaper, while jPAI contains other pieces of code not discussed here. The code used for this\nbenchmark is a simplification of Ribeiro et al. (2022). Within this context, PAI++ and jPAI\nare nearly identical (Figure 3A-B). The similarity between the two implementations serves as\nan important benchmark for model reproducibility, a key target in the modeling community\n(Donkin et al. (2017); Masison et al. (2021)). Figure 3C shows that the running time (wall\ntime) of both implementations is similar (~11 sec), with C++ being slightly faster. On the\nother hand, there were major differences in the memory usage (Figure 3D). A more thorough\nbenchmark is provided in Benchmark.pdf.\nWe provided documentation only for the Java version of the code. However, a C++ code\nfollows the same structure.\n\nOutput Description and Code Availability\nThe model outputs several values. For cells such as Aspergillus fumigatus and its several\nlife stages (resting conidia, swelling conidia, germinating conidia, and hyphae), Macrophages,",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9976,
+   "char_end": 13455,
+   "text": "Neutrophils, and Type-II pneumocytes, the outputs are integer counts of these cells. For\nmolecules (Lactoferin, Transferrin, and TAFC and its bound to iron forms, TNF-a, TGF-b,\nIL10, MIP1-b, MIP-2), the outputs are double floating point numbers representing the quantity\nof these molecules in mols (not concentration in molar). Concentration can be obtained by\ndividing these numbers by the simulated volume, 6.4e-8 liters. More details are provided in the\ndocumentation.\nCode is available at: https://github.com/NutritionalLungImmunity/PAI.git\n\nAI Usage Disclosure\nGenerative AI tools were used to assist with paper writing and documentation. The software\nimplementation, algorithmic design, benchmarking, and core technical contributions were\ndeveloped without AI assistance. However, AI was used to assist with translating code from\nJava to C++, although there was extensive manual input in the form of coding, checking,\nand debugging. All AI-assisted content has been reviewed and validated by the authors for\ntechnical accuracy and scholarly integrity.\n\nReferences\nBasak, S., Deb, D., Narsaria, U., Kar, T., Castiglione, F., Sanyal, I., Bade, P. D., & Srivastava,\nA. P. (2021). In silico designing of vaccine candidate against clostridium difficile. Scientific\nReports, 11(1), 14215. https://doi.org/10.1038/s41598-021-93305-6\nCelada, F., & Seiden, P. E. (1992). A computer model of cellular interactions in the immune\nsystem. Immunology Today, 13(2), 56-62. https://doi.org/10.1016/0167-5699(92)90135-\nT\nChong, W. H., & Neu, K. P. (2021). Incidence, diagnosis and outcomes of COVID-19-associated\npulmonary aspergillosis (CAPA): A systematic review. Journal of Hospital Infection, 113,\n115-129. https://doi.org/10.1016/j.jhin.2021.04.012\nDonkin, E., Dennis, P., Ustalakov, A., Warren, J., & Clare, A. (2017). Replicating complex\nagent based models, a formidable task. Environmental Modelling & Software, 92, 142-151.\nhttps://doi.org/10.1016/j.envsoft.2017.01.020\nMasison, J., Beezley, J., Mei, Y., Ribeiro, H. A. L., Knapp, A. C., Sordo Vieira, L., Adhikari, B.,\nScindia, Y., Grauer, M., Helba, B., & others. (2021). A modular computational framework\nfor medical digital twins. Proceedings of the National Academy of Sciences, 118(20),\ne2024287118. https://doi.org/10.1073/pnas.2024287118\nMinucci, S. B., Heise, R. L., & Reynolds, A. M. (2020). Review of mathematical modeling of\nthe inflammatory response in lung infections and injuries. Frontiers in Applied Mathematics\nand Statistics, 6, 36. https://doi.org/10.3389/fams.2020.00036\nMitaka, H., Kuno, T., Takagi, H., & Patrawalla, P. (2021). Incidence and mortality of COVID-\n19-associated pulmonary aspergillosis: A systematic review and meta-analysis. Mycoses,\n64(9), 993-1001. https://doi.org/10.1111/myc.13292\nNeofytos, D., Treadway, S., Ostrander, D., Alonso, C., Dierberg, K., Nussenblatt, V., Durand,\nC., Thompson, C., & Marr, K. (2013). Epidemiology, outcomes, and mortality predictors\nof invasive mold infections among transplant recipients: A 10-year, single-center experience.\nTransplant Infectious Disease, 15(3), 233-242. https://doi.org/10.1111/tid.12060\nPappas, P. G., Alexander, B. D., Andes, D. R., Hadley, S., Kauffman, C. A., Freifeld,\nA., Anaissie, E. J., Brumble, L. M., Herwaldt, L., Ito, J., & others. (2010). Invasive\nfungal infections among organ transplant recipients: Results of the transplant-associated\ninfection surveillance network (TRANSNET). Clinical Infectious Diseases, 50(8), 1101-1111.",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13457,
+   "char_end": 15248,
+   "text": "https://doi.org/10.1086/651262\nQu, G., Ribeiro, H. A., Solomon, A. L., Vieira, L. S., Goddard, Y., Diodati, N. G., Lazarte,\nA. V., Wheeler, M., Laubenbacher, R., & Mehrad, B. (2025). The heme scavenger\nhemopexin protects against lung injury during aspergillosis by mitigating release of neutrophil\nextracellular traps. JCI Insight, 10(10), e189151. https://doi.org/10.1172/jci.insight.\n189151\nRapin, N., Lund, O., Bernaschi, M., & Castiglione, F. (2010). Computational immunology\nmeets bioinformatics: The use of prediction tools for molecular binding in the simulation of\nthe immune system. PloS One, 5(4), e9862. https://doi.org/10.1371/journal.pone.0009862\nRibeiro, H. A., Scindia, Y., Mehrad, B., & Laubenbacher, R. (2023). COVID-19-associated\npulmonary aspergillosis in immunocompetent patients: A virtual patient cohort study.\nJournal of Mathematical Biology, 87(1), 6. https://doi.org/10.1007/s00285-023-01940-6\nRibeiro, H. A., Vieira, L. S., Scindia, Y., Adhikari, B., Wheeler, M., Knapp, A., Schroeder,\nW., Mehrad, B., & Laubenbacher, R. (2022). Multi-scale mechanistic modelling of the\nhost defence in invasive aspergillosis reveals leucocyte activation and iron acquisition as\ndrivers of infection outcome. Journal of The Royal Society Interface, 19(189), 20210806.\nhttps://doi.org/10.1098/rsif.2021.0806\nSegovia-Juarez, J. L., Ganguli, S., & Kirschner, D. (2004). Identifying control mechanisms of\ngranuloma formation during m. Tuberculosis infection using an agent-based model. Journal\nof Theoretical Biology, 231(3), 357-376. https://doi.org/10.1016/j.jtbi.2004.06.031\nYue, R., & Dutta, A. (2022). Computational systems biology in disease modeling and\ncontrol, review and perspectives. Npj Systems Biology and Applications, 8(1), 37. https:\n//doi.org/10.1038/s41540-022-00247-4",
+   "margin_text": ""
+  }
+ ]
+}

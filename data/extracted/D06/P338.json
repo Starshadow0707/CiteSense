@@ -1,0 +1,226 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P338",
+ "doi": "10.21105/joss.05174",
+ "title": "PyBullet Industrial: A process-aware robot simulation",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.05174.pdf",
+ "pdf_sha256": "b197fad39696282aac996b47ea3c150a00928a3b318649843555aa63b7e5497a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 216,
+   "doc_offset": 216,
+   "heading_end": 223,
+   "bbox": [
+    166.9,
+    249.6,
+    223.2,
+    263.5
+   ],
+   "section_end": 2141
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 46,
+   "doc_offset": 2141,
+   "heading_end": 2158,
+   "bbox": [
+    166.9,
+    333.4,
+    279.9,
+    347.2
+   ],
+   "section_end": 3801
+  },
+  {
+   "heading": "Overview",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1706,
+   "doc_offset": 3801,
+   "heading_end": 3809,
+   "bbox": [
+    166.9,
+    628.7,
+    222.2,
+    642.6
+   ],
+   "section_end": 4433
+  },
+  {
+   "heading": "Robot objects",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 168,
+   "doc_offset": 4433,
+   "heading_end": 4446,
+   "bbox": [
+    166.9,
+    382.0,
+    237.2,
+    393.6
+   ],
+   "section_end": 5336
+  },
+  {
+   "heading": "End effector Tools",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1071,
+   "doc_offset": 5336,
+   "heading_end": 5354,
+   "bbox": [
+    166.9,
+    565.8,
+    260.1,
+    577.4
+   ],
+   "section_end": 7822
+  },
+  {
+   "heading": "Utility",
+   "number": "",
+   "level": 2,
+   "page": 5,
+   "page_offset": 361,
+   "doc_offset": 7822,
+   "heading_end": 7829,
+   "bbox": [
+    166.9,
+    361.1,
+    198.0,
+    372.6
+   ],
+   "section_end": 8356
+  },
+  {
+   "heading": "Example Research Applications",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 895,
+   "doc_offset": 8356,
+   "heading_end": 8385,
+   "bbox": [
+    166.9,
+    470.6,
+    355.1,
+    484.5
+   ],
+   "section_end": 8910
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 1449,
+   "doc_offset": 8910,
+   "heading_end": 8920,
+   "bbox": [
+    166.9,
+    604.5,
+    231.6,
+    618.4
+   ],
+   "section_end": 9559
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 6,
+   "page_offset": 0,
+   "doc_offset": 9559,
+   "heading_end": 9569,
+   "bbox": [
+    166.9,
+    102.0,
+    231.8,
+    115.9
+   ],
+   "section_end": 11512
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2093,
+   "text": "PyBullet Industrial: A process-aware robot simulation\nJan Baumgärtner 1, Malte Hansjosten1, Dominik Schönhofen2, and Prof.\nDr.-Ing. Jürgen Fleischer 1\n\n1 wbk Institute of Production Science 2 Independent Researcher\n\nSummary\nThe trend towards individualized products and the increasing demand for a greater number of\nvariants require a rethinking in the production engineering environment. In the context of this\ntransformation, we see robots taking on more and more manufacturing tasks (Mühlbeier et\nal., 2021). The development of this field is hampered by a toolchain gap: While there are a\nlarge number of robot simulations and process simulations there is not yet a simple simulation\nenvironment that combines the two and allows the user to investigate the interplay of both.\nProcess simulation in this case refers to the simulation of manufacturing processes which\naccording to (Mourtzis et al., 2014) is defined as the use of one or more physical mechanisms\nto transform the shape and/or form of a workpiece. While process simulation is a vast field\nthat studies different levels of detail, we focus on the simulation of how the process affects the\nenvironment and the robot.\nTo meet this challenge we developed PyBullet Industrial. This Python package extends\nthe open-source multi-body physics package PyBullet with manufacturing process models\nto simulate manufacturing applications that add material, remove material or simply move\nmaterial. A sample of concrete manufacturing applications in each category can be seen in\nFigure 3.\nThe package not only simulates the environmental effect of the processes but also the forces\nimparted on the robot. It also allows the dynamic switching of processes with the same robot\ncorresponding to tool changes during the manufacturing process. The package also contains\nutility functions such as path builder classes which are based on G-code (also called RS274)\ninterpolation schemes (Kramer et al., 2000) or a variety of drawing and visualization functions.\nA sample screenshot of a simulation using PyBullet Industrial can be seen in Figure 1.",
+   "margin_text": "DOI: 10.21105/joss.05174\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Adi Singh\nReviewers:\n• @CameronDevine\n• @sea-bass\n\nSubmitted: 11 November 2022\nPublished: 18 May 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2095,
+   "char_end": 4263,
+   "text": "Figure 1: Sample view of Pybullet Industrial\n\nStatement of need\nPyBullet Industrial was developed for the interdisciplinary field of robot manufacturing. While\nthere are a large number of simulation tools for robotics research such as Gazebo (Koenig &\nHoward, n.d.), CoppeliaSim (Rohmer et al., 2013), or webots (Michel, 2004), their capabilities\nall end at the robot end effector as they are unable to simulate manufacturing processes. In\nthe same vein, there are several popular FE simulation tools such as Abaqus (Smith, 2009)\ncapable of simulating process behavior. These simulations end at the tool as they are not\nmeant to simulate the systems that move the tool. Since robots are now performing more and\nmore manufacturing tasks studying and accounting for the interaction between robots and\nprocesses becomes ever more important. This requires a simulation that can simulate robots\nand processes.\nPyBullet Industrial closes this gap by taking classical robot multibody simulations and extending\nthem using simple process simulations which impact the environment. PyBullet Industrial is\nthus the first process-aware robot simulation platform built for research. Note that PyBullet\nIndustrial neither aims to develop perfect process simulations nor robot simulations, it focuses\non the interplay of both. Example applications of PyBullet Industrial are:\n• Designing joint controllers that compensate for the large process forces during milling.\n• Designing path planning algorithms for 3D printing that can detect if a robot combines\nwith a previously printed object.\n• Checking the coating of an object in complex scenarios where the object is moved by a\nrobot while another one is spraying paint.\n\nOverview\nRobot simulations typically start at the base and stop at the end effector while process\nsimulations typically start at the process and end where the tool is connected to the machine.\nPyBullet Industrial divides functionality similarly by employing a RobotBase class simulating\nthe multibody dynamics of a Robot manipulator and an EndeffectorTool class capable of\nsimulating processes. A sample simulation view with both objects can be seen in Figure 2.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4265,
+   "char_end": 6309,
+   "text": "Figure 2: Overview over the two main Objects\n\nThese objects can be deployed into a standard PyBullet simulation environment and used to\nbuild manufacturing scenarios.\n\nRobot objects\nThe RobotBase class builds upon PyBullet’s URDF (Universal Robot Description Format)\n(Tola & Corke, 2023) import feature which allows the loading of dynamic multibody robot\nmodels. The class adds several convenient interfaces which allow the setting and measuring of\njoint and end effector states. This latter allows the user to reposition the end effector without\nworrying about the underlying kinematics. The list of interfaces includes:\n• A joint state interface that allows the user to set and read joint positions, velocities, and\ntorques.\n• A end effector state interface that allows the user to set and read the end effector\nposition, orientation, and velocity. The inverse kinematics is in this case calculated using\nPyBullets built-in inverse kinematics solver.\n• A world state interface that allows the user to set and read the world position and\norientation of the robot base.\n\nEnd effector Tools\nEnd effector tools are the main novelty of this library and implement various process models.\nAn EndeffectorTool object can be coupled with a robot attaching it to the flange of the end\neffector. The tool provides a positioning interface that automatically calls the end effector\ninterface of a coupled robot making it easy to reposition the tool center point in space.\nNote that coupling and decoupling of tools can be done during runtime to simulate tool quick\nchanges common in complex manufacturing cells. The geometry of a specific tools is defined\nby a URDF file where the last link is the default tool center point although this can be changed\nby the user.\nWhile the base object implements the main interfaces and structure of the class, different\nprocess models are implemented as children of the EndeffectorTool object. These models\ncan be grouped into three different categories according to how they interact with material as\nseen in Figure 3.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6311,
+   "char_end": 7459,
+   "text": "Figure 3: Classes of Manufacturing processes that can be simulated using this package\n\nThe adding of material is done using the Extruder class which uses raycasts (Roth, 1982) to\nspawn objects either on the surface of another object or at the end of the raycast. This is\nindicated in Figure 4, which also shows the extruder parameters that can be set.\n\nFigure 4: Extruder parameters visualization\n\nThese objects are implemented as Materials that can have different properties from massless\nparticles sticking to surfaces (such as paint) to physical bodies like 3D printing plastic. By\ndefault, no force is imparted during such processes although custom force models can be added\nby implementing the calculate_process_force function.\nRemoving of material is either done using the MillingTool which uses the Kienzle force model\n(Kienzle, 1952) for planar milling or the Remover which is the twin of the Extruder and can\nbe used to simulate ablative processes such as sandblasting or waterjet cutting. The process\nforce model for milling can be seen in Figure 5. Here the chip thickness exponent and the\nmaterial-specific force are material-dependent.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7461,
+   "char_end": 9557,
+   "text": "Figure 5: Cutting Force calculation as described by the Kienzle Model (Kienzle, 1952)\n\nThe moving of material is achieved using grippers. PyBullet Industrial supports both finger\ngrippers and suction grippers for this purpose.\nFor camera-based applications, the library also contains a camera sensor tool that can be used\nto simulate process inspection tasks.\n\nUtility\nTo make development easier, the library has several utility functions. This includes the\nToolPath class which has a custom iterator making it easy for tools and robots to follow\npredetermined paths. These paths can be built using different interpolation functions such\nas linear interpolation, spline interpolation, or circular interpolation. Path positions and\norientations can be visualized using drawing functions. These underlying functions can also be\nused to visualize arbitrary coordinate systems or robot link poses.\n\nExample Research Applications\nApart from the example applications mentioned in the statement of need, the library is also\nalready been used in a number of ongoing research projects. These include:\n• A study on VR-based robot programming where a welding task was simulated in VR using\nPyBullet Industrial. The resulting Project Demonstrator can be seen at the Hannover\nMesse 2023.\n• A project on automated Electromotor disassembly where the simulation is used to validate\na given disassembly plan including for example the milling away of rusted screws.\n\nConclusion\nPyBullet Industrial is a novel simulation platform for robot manufacturing research. It allows\nthe simulation of robots and processes in a single environment. While the library offers the\nbasic functionality to simulate robots and processes, these blocks need to be parameterized\nand combined to create a meaningful simulation. Future work will focus on the development\nof such parameterization and combination methods. For deployment on real robots, the library\nwill also be extended to directly parse g-code files and convert them into tool paths. For direct\ncontrol, a ROS interface will be added to allow the use of ROS controllers.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9559,
+   "char_end": 11512,
+   "text": "References\n\nKienzle, O. (1952). Die bestimmung von kräften und leistungen an spanenden werkzeugen\nund werkzeugmaschinen. Zeitschrift Des Vereins Deutscher Ingenieure, 94, 299-305.\nKoenig, N., & Howard, A. (n.d.). Design and use paradigms for gazebo, an open-source\nmulti-robot simulator. 2004 IEEE/RSJ International Conference on Intelligent Robots and\nSystems (IROS)(IEEE Cat. No. 04CH37566), 3, 2149-2154. https://doi.org/10.1109/\nIROS.2004.1389727\nKramer, T., Proctor, F., & Messina, E. (2000). The NIST RS274NGC interpreter - version 3.\nNIST Interagency/Internal Report (NISTIR), National Institute of Standards; Technology,\nGaithersburg, MD. https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=823374\nMichel, O. (2004). Webots: Professional mobile robot simulation. Journal of Advanced\nRobotics Systems, 1(1), 39-42. http://www.ars-journal.com/International-Journal-of-\nAdvanced-Robotic-Systems/Volume-1/39-42.pdf\nMourtzis, D., Doukas, M., & Bernidaki, D. (2014). Simulation in manufacturing: Review and\nchallenges. Procedia CIRP, 25, 213-229. https://doi.org/10.1016/j.procir.2014.10.032\nMühlbeier, E., Gönnheimer, P., Hausmann, L., & Fleischer, J. (2021). Value stream kinematics.\nProduction at the leading edge of technology. WGP 2020. Lecture Notes in Production\nEngineering, 409-418. https://doi.org/10.1007/978-3-662-62138-7_41\nRohmer, E., Singh, S. P. N., & Freese, M. (2013). V-REP: A versatile and scalable robot\nsimulation framework. 2013 IEEE/RSJ International Conference on Intelligent Robots and\nSystems, 1321-1326. https://doi.org/10.1109/IROS.2013.6696520\nRoth, S. D. (1982). Ray casting for modeling solids. Computer Graphics and Image Processing,\n18(2), 109-144. https://doi.org/10.1016/0146-664X(82)90169-1\nSmith, M. (2009). ABAQUS/standard user’s manual, version 6.9. Dassault Systèmes Simulia\nCorp.\nTola, D., & Corke, P. (2023). Understanding URDF: A survey based on user experience.\nhttps://doi.org/10.48550/arXiv.2302.13442",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P560",
+ "doi": "10.21105/joss.01209",
+ "title": "pyscses: a PYthon Space-Charge Site-Explicit Solver",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.01209.pdf",
+ "pdf_sha256": "6d70839dbd62d7d8c09f5e712604149136931f84701cc6e389fd4f0239727068",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 265,
+   "doc_offset": 265,
+   "heading_end": 272,
+   "bbox": [
+    166.9,
+    259.2,
+    228.2,
+    273.6
+   ],
+   "section_end": 2030
+  },
+  {
+   "heading": "Scientific Context",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2030,
+   "doc_offset": 2030,
+   "heading_end": 2048,
+   "bbox": [
+    166.9,
+    572.5,
+    284.0,
+    586.9
+   ],
+   "section_end": 4007
+  },
+  {
+   "heading": "Numerical Model",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 895,
+   "doc_offset": 4007,
+   "heading_end": 4022,
+   "bbox": [
+    166.9,
+    256.1,
+    280.0,
+    270.4
+   ],
+   "section_end": 5666
+  },
+  {
+   "heading": "Approximations and limitations",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5666,
+   "heading_end": 5696,
+   "bbox": [
+    166.9,
+    99.5,
+    336.6,
+    111.5
+   ],
+   "section_end": 6006
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 340,
+   "doc_offset": 6006,
+   "heading_end": 6022,
+   "bbox": [
+    166.9,
+    196.8,
+    291.7,
+    211.1
+   ],
+   "section_end": 6144
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 478,
+   "doc_offset": 6144,
+   "heading_end": 6154,
+   "bbox": [
+    166.9,
+    277.4,
+    237.6,
+    291.7
+   ],
+   "section_end": 10170
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 3110,
+   "text": "pyscses: a PYthon Space-Charge Site-Explicit Solver\n\nGeorgina L. Wellock1 and Benjamin J. Morgan1, 2\n\n1 Department of Chemistry, University of Bath, Claverton Down, UK, BA2 7AY 2 The Faraday\nInstitution, Quad One, Harwell Science and Innovation Campus, Didcot, UK\n\nSummary\n\npyscses is a Python package for modelling ionic space-charges in solid electrolytes. Its\nprimary use is to calculate equilibrium distributions of point-charge atomic defects within\none-dimensional “Poisson-Boltzmann”-like mean-field models. These calculations take as\ninputs a set of defect site positions, within a specific crystal structure, and the associated defect segregation energies. pyscses can also be used to calculate ionic transport\nproperties (space-charge resistivities and activation energies) for these equilibrium defect\ndistributions.\nOne approach to modelling space-charge formation in solid electrolytes is to consider\ndefects as ideal point-charges embedded in a continuum dielectric, and to calculate equilibrium defect distributions by solving mean-field “Poisson-Boltzmann”-like equations\n(Franceschetti, 1981; Guo & Waser, 2006; E. E. Helgee, Lindman, & Wahnström, 2013;\nA. Lindman, Helgee, & Wahnström, 2013; Nyman, Helgee, & Wahnström, 2012; Polfus, Norby, & Bredesen, 2016). While numerical solutions to the 1D Poisson-Boltzmann\nequation are relatively simple to implement, published results are typically obtained using\nprivate closed-source codes, making it difficult to reproduce results or to test the effect\nof different approximations included in specific models. pyscses provides an open-source\nPython package for modelling space-charge formation in solid electrolytes, within a 1D\nPoisson-Boltzmann-like formalism.We are currently using pyscses in our own research\ninto space-charge formation in solid electrolytes for fuel cells and lithium-ion batteries,\nand hope that this open-source resource will support reproducible research practices in\nfuture studies in this area (Sandve, Nekrutenko, Taylor, & Hovig, 2013).\n\nScientific Context\n\nCrystalline solids consist of periodic arrangements of atoms that vibrate about fixed\nlattice sites. In most solids, atoms rarely move between lattice sites, and long ranged\natomic diffusion is slow. Solid electrolytes are notable because they contain atoms that\ncan rapidly move between lattice sites, giving high diffusion coefficients. This unusual\nproperty makes them useful in solid-state electrochemical devices such as fuel cells and\nsolid-state batteries (Mahato, Banerjee, Gupta, Omar, & Balani, 2015; Zheng, Kotobuki,\nSong, Lai, & Lu, 2018). Many practical solid electrolytes are polycrystalline: they contain\nmultiple crystalline domains, with varied orientations, that meet at grain boundaries.\nAll (poly)crystalline materials contain defects-these are structural imperfections in the\ncrystal that break local crystal symmetries, such as vacancies of interstitials. Thermodynamic arguments predict that defects will spontaneously segregate towards, or away\nfrom, interfaces and grain boundaries. In ionic crystals, such as solid electrolytes, these",
+   "margin_text": "DOI: 10.21105/joss.01209\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 10 January 2019\nPublished: 20 March 2019\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3112,
+   "char_end": 5664,
+   "text": "defects carry electric charge, and their segregation produces a build up of charge at grain\nboundaries. This, in turn, causes a redistribution of charged defects in adjacent crystalline regions, to form locally charged “space-charge” regions (Chiang, Lavik, Kosacki,\nTuller, & Ying, 1996; S. Kim & Maier, 2002; Maier, 1984, 1985, 2003). In space-charge\nregions, defect concentrations may differ significantly from average “bulk” values in a\nsingle crystal (Fleig & J., 1996). Ionic conductivities depend on local defect concentrations, and space-charge regions with reduced or enhanced defect numbers can therefore\nsignificantly affect the ionic conductivities of solid electrolytes (Jamnik & Maier, 1999).\nUnderstanding the defect segregation and space-charge formation in solid electrolytes is\ntherefore key to optimising the properties of these materials for use in electrochemical\ndevices.\n\nNumerical Model\n\npyscses considers simple one-dimensional models of crystallographic interfaces, and calculates equilibrium defect distributions by solving a modified Poisson-Boltzmann equation\n(De Souza, Munir, Kim, & Martin, 2011; Maier, 1995), which can be derived by considering the condition that at equilibrium the electrochemical potential for a given defect\nspecies is constant (Maier, 2005):\n(\n)\n(\n)\nc i; x\nc i; 1\nµo i;x + RT ln\n−\n+ z i FΦ x = µo i;1 + RT ln\n−\n+ z i FΦ1:\n1 c i;x\n1 c i;1\n\nThe thermodynamic driving force for poin{t-defec}t segregation to or from the interface is\ndescribed by defect segregation energies, ∆Ei;x seg\n\n∆Ei;x seg = Ei;x f\n\n− Ei;1 f\n\ni.e., ∆Ei;x seg is the difference in defect formation energy for defect species i at site x compared to a reference site in the “bulk” of the crystal.\nWithin the general framework of solving this modified 1D Poisson-Boltzmann equation,\npyscses implements a range of numerical models:\n\n• Continuum (regular grid) and site-explicit (irregular grid) models.\n• Periodic and Dirichlet boundary conditions.\n• “Mott-Schottky” and “Gouy-Champman” condtions. These are implemented by\nsetting the mobilities of different defect species. In the case of Mott-Schottky conditions, all but one defect species have mobilities of zero.\n• Inclusion of “lattice”site charges to account for non-defective species in the crystal\nstructure.\n\nProperties that can be calculated include:\n\n• Defect mole fractions.\n• Charge density.\n• Electrostatic potential.\n• Parallel and perpendicular grain boundary resistivities (Hwang, McLachlan, & Mason, 1999).\n• Grain boundary activation energies (Sangtae Kim, 2016).",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5666,
+   "char_end": 8426,
+   "text": "Approximations and limitations\n\n• The modified Poisson-Boltzmann model implemented in pyscses assumes that defects only interact via point-charge electrostatics and volume exclusion.\n• The resistivitity and activation energy calculations implemented in pyscses assume\nthat defect mobilities are independent of the local crystal structure.\n\nAcknowledgements\n\nB. J. M. acknowledges support from the Royal Society (Grant No. UF130329), and from\nthe Faraday Institution (FIRG003).\n\nReferences\n\nChiang, Y. M., Lavik, E. B., Kosacki, I., Tuller, H. L., & Ying, J. Y. (1996). Defect\nand transport properties of nanocrystalline CeO 2−x . Appl. Phys. Lett., 69(2), 185-187.\ndoi:10.1063/1.117366\nDe Souza, R. A., Munir, Z. A., Kim, S., & Martin, M. (2011). Defect chemistry of grain\nboundaries in proton-conducting solid oxides. Solid State Ionics, 196(1), 1-8. doi:10.\n1016/j.ssi.2011.07.001\nFleig, J., & J., M. (1996). Point contacts in solid state ionics: Finite element calculations\nand local conductivity measurements. Solid State Ionics, 86-88, 1351-1356. doi:10.1016/\n0167-2738(96)00316-5\nFranceschetti, D. R. (1981). Local thermodynamic formalism for space-charge in ioniccrystals. Sol. Stat. Ionics, 2(1), 39-42. doi:10.1016/0167-2738(81)90017-5\nGuo, X., & Waser, R. (2006). Electrical properties of the grain boundaries of oxygen\nion conductors: Acceptor-doped zirconia and ceria. Progress in Materials Science, 51(2),\n151-210. doi:10.1016/j.pmatsci.2005.07.001\nHelgee, E. E., Lindman, A., & Wahnström, G. (2013). Origin of space charge in grain\nboundaries of proton-conducting BaZrO 3 . Fuel Cells, 13(1), 19-28. doi:10.1002/fuce.\n201200071\nHwang, J.-H., McLachlan, D. S., & Mason, T. O. (1999). Brick layer model analysis\nof nanoscale-to-microscale cerium dioxide. J. Electroceram., 3(1), 7-16. doi:10.1023/A:\n1009998114205\nJamnik, J., & Maier, J. (1999). Defect chemistry and chemical transport involving interfaces. Solid State Ionics, 119(1), 191-198. doi:10.1016/S0167-2738(98)00502-5\nKim, S. (2016). Isn’t the space-charge potential in ceria-based solid electrolytes largely\noverestimated? Phys. Chem. Chem. Phys., 18, 197870-19791. doi:10.1039/C6CP02177H\nKim, S., & Maier, J. (2002). On the conductivity mechanism of nanocrystalline ceria. J.\nElectrochem. Soc., 149(10), J73-J83. doi:10.1149/1.1507597\nLindman, A., Helgee, E. E., & Wahnström, G. (2013). Theoretical modeling of defect\nsegregation and space-charge formation in the BaZrO 3 (210)[001] tilt grain boundary. Sol.\nStat. Ionics, 1-5. doi:10.1016/j.ssi.2013.04.008\nMahato, N., Banerjee, A., Gupta, A., Omar, S., & Balani, K. (2015). Progress in material\nselection for solid oxide fuel cell technology: A review. Progress in Materials Science,\n72(C), 141-337. doi:10.1016/j.pmatsci.2015.01.001",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8428,
+   "char_end": 10170,
+   "text": "Maier, J. (1984). Enhancement of the ionic conductivity in solid-solid-dispersions by\nsurface induced defects. Berichte der Bunsengesellschaft für physikalische Chemie, 88(11),\n1057-1062. doi:10.1002/bbpc.198400007\nMaier, J. (1985). Space charge regions in solid two-phase systems and their conduction\ncontribution I. Conductance enhancement in the system ionic conductor-inert phase and\napplication on AgCl:Al 2 O 3 and AgCl:SiO 2 . J. Phys. Chem. Sol., 46(3), 309-320. doi:10.\n1016/0022-3697(85)90172-6\nMaier, J. (1995). Ionic conduction in space charge regions. Prog. Sol. Stat. Chem.,\n23(3), 171-263. doi:10.1016/0079-6786(95)00004-E\nMaier, J. (2003). Defect chemistry and ion transport in nanostructured materials: Part ii.\nAspects of nanoionics. Solid State Ionics, 157(1), 327-334. doi:10.1016/S0167-2738(02)\n00229-1\nMaier, J. (2005). Physical chemistry of ionic materials: Ions and electrons in solid.\ndoi:10.1002/0470020229.ch1\nNyman, J. B., Helgee, E. E., & Wahnström, G. (2012). Oxygen vacancy segregation and\nspace-charge effects in grain boundaries of dry and hydrated BaZrO 3 . Appl. Phys. Lett.,\n100(6), 061903-4. doi:10.1063/1.3681169\nPolfus, J. M., Norby, T., & Bredesen, R. (2016). Proton segregation and space-charge\nat the BaZrO 3 (001)/MgO (001) heterointerface. Sol. Stat. Ionics, 297, 77-81. doi:10.\n1016/j.ssi.2016.10.010\nSandve, G. K., Nekrutenko, A., Taylor, J., & Hovig, E. (2013). Ten simple rules for\nreproducible computational research. PLoS Comput. Biol., 9(10), e1003285-4. doi:10.\n1371/journal.pcbi.1003285\nZheng, F., Kotobuki, M., Song, S., Lai, M. O., & Lu, L. (2018). Review on solid\nelectrolytes for all-solid-state lithium-ion batteries. J. Power Sources, 389, 198-213.\ndoi:10.1016/j.jpowsour.2018.04.022",
+   "margin_text": ""
+  }
+ ]
+}

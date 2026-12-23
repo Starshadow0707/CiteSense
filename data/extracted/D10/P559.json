@@ -1,0 +1,113 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P559",
+ "doi": "10.21105/joss.01073",
+ "title": "Rule-based integration: An extensive system of symbolic integration rules",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.01073.pdf",
+ "pdf_sha256": "9166fa9285e6044950f44bcba9c35979471224ab72feff771725f5ee60ded5e3",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 351,
+   "doc_offset": 351,
+   "heading_end": 358,
+   "bbox": [
+    166.9,
+    292.1,
+    228.2,
+    306.4
+   ],
+   "section_end": 4805
+  },
+  {
+   "heading": "Short Example",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1684,
+   "doc_offset": 4805,
+   "heading_end": 4818,
+   "bbox": [
+    166.9,
+    575.5,
+    262.9,
+    589.9
+   ],
+   "section_end": 5511
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5511,
+   "heading_end": 5527,
+   "bbox": [
+    166.9,
+    100.2,
+    291.7,
+    114.5
+   ],
+   "section_end": 5653
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 142,
+   "doc_offset": 5653,
+   "heading_end": 5663,
+   "bbox": [
+    166.9,
+    180.3,
+    237.6,
+    194.7
+   ],
+   "section_end": 7147
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 3119,
+   "text": "Rule-based integration: An extensive system of symbolic\nintegration rules\n\nAlbert Rich1, Patrick Scheibe2, and Nasser M Abbasi3\n\n1 Independent researcher, co-author of the Derive computer algebra system 2 Leipzig University,\nSaxonian Incubator for Clinical Translation, Philipp-Rosenthal-Straße 55, 04103 Leipzig 3\nUW-Madison, Madison, WI 53706, USA\n\nSummary\n\nFinding the antiderivative of expressions is often challenging and requires advanced mathematical skills even for simple looking problems. Computer algebra systems (CAS) like\nMathematica (Wolfram Research, Inc., Champaign, IL), Maple (Maplesoft, a division of\nWaterloo Maple Inc., Waterloo, Ontario), and Maxima (maxima.sourceforge.net) provide\nintegrators to compute antiderivatives symbolically. However, these systems give no insight as to how an antiderivative is found or why it could not be computed. Also, they use\nadvanced methods incomprehensible to humans that often result in huge antiderivatives\nunnecessarily involving special functions.\nIn this work we present Rubi (The Rubi Organization, 2018a), a rule-based integrator\nand its implementation in Mathematica (The Rubi Organization, 2018b). Rubi systematically applies an extensive system of symbolic integration rules able to find the optimal\nantiderivative of a wide variety of mathematical expressions. It currently has over 6600\nrules implemented in Mathematica’s pattern-matching language. Some of these rules are\nbased on integration formulas from (Abramowitz, 2012; Burington, 1973; Gradshteyn,\n2014; Zwillinger, 2011) transformed into rules that include precise instructions as to\nwhen a formula should be applied. Numerous other rules were derived during Rubi’s\ndevelopment in order to integrate expressions not addressed by formulas in published\ntables.\nThe key to the success of Rubi is the rigorous definition of conditions for the integration\nsteps that determine under which circumstances the application of a specific rule is correct\nand useful. Therefore, Rubi produces optimal antiderivatives that are often dramatically\nsimpler than antiderivatives provided by commercial CAS integrators.\nRubi is implemented as a Mathematica package that gives the user the option to inspect\nintegration steps and application conditions in detail. An extensive test-suite of over\n70,000 integrals with known, optimal antiderivatives is employed to thoroughly test the\nsystem before each new release (The Rubi Organization, 2018c). Since it is also useful\nfor testing other symbolic integrators, the entire test-suite is available on Rubi’s website\n(The Rubi Organization, 2018a) expressed in Axiom, Maple, Mathematica, and Maxima\nsyntax. Also on the website are PDF files showing how Rubi and Mathematica’s built-in\nintegrator perform on the test-suite. All information about Rubi, i.e. integration rules,\nsource-code, and test-files, is publicly available on its GitHub organization page (The\nRubi Organization, 2018d).\nHowever, the value of Rubi goes far beyond its Mathematica implementation. All integration rules are available in human readable form as PDF files or Mathematica notebooks",
+   "margin_text": "DOI: 10.21105/joss.01073\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 29 October 2018\nPublished: 16 December 2018\nLicense\nAuthors of papers retain copyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3121,
+   "char_end": 5509,
+   "text": "In[]:= Steps@ Int[(Sec[x] ^ 2 + Sec[x] ^ 2 * Tan[x]) / ((2 - Tan[x]) * Sqrt[1 + Tan[x] ^ 3]), x]\n\nSubst F(x) x, x, tan(a+ bx)\nF(tan(a+ bx)) x\n∫ 1+x2 ⅆ\n\n\nⅆ\n⟶\nb\n\n1 + x\nSubst Int\n, x , x, Tan[x]\n\n\nx3\n\n\n(2 - x) 1 +\n\n1+f e x 2\n(2 e) Subst\n1 x, x, \n\ne+ fx\n∫ 9-ax2 ⅆ\na+bx3\nx\n-\nⅆ\n⟶\nd\n (c+ dx) a+ bx3\n\n1\n(1 + Tan[x])2\nDist 2, Subst Int\n, x , x,\n, x\n\n\n 9 - x2\n\n \n1 + Tan[x]3\n\ntanh-1 -b x\n1\n a \nx\n a+ bx2 ⅆ\n⟶\na -b\n\n2\n(1 + Tan[x])2\nArcTanh\n3\n\nTan[x]3 \n3 1 +\n\nCopy Steps\n\n2\n(1 + Tan[x])2\nOut[]=\nArcTanh\n3\n\nTan[x]3 \n3 1 +\n\nFigure 1: Example of computing the antiderivative of an expression, showing intermediate results\nand applied rules.\n\nthat contain additional details and references to the relevant literature. Since Rubi’s\nrules in general only require a system for manipulating symbolic expressions by applying\npattern-based rules, it is feasible to implement the integration rules in other systems.\nThat this is indeed possible has been shown in the case of Symja (Kramer, 2013), an opensource Java system for symbolic math, where we assisted in the translation and testing\nof Rubi’s integration rules. Now Rubi is used as the main integration engine in Symja\nfor all but the most trivial problems. Furthermore, there are efforts to include Rubi into\nSymPy (Meurer et al., 2017), a Python library for symbolic mathematics, which would\nallow Rubi’s use in Sage(The Sage Developers, 2018), a free and open-source CAS.\nUltimately, the rationale behind Rubi is to make rule-based integration publicly available\nto enable researchers and enthusiast to find optimal antiderivatives and to verify the\ncorrectness of each integration step in the context of their problems.\n\nShort Example\n\nFigure 1 shows the computation of\n∫\nsec(x)2 + sec(x)2 · tan(x)\n√\ndx\n(2 − tan(x)) ·\n1 + tan(x)3\n\nusing Rubi when all integration steps are displayed. The specific rules that are applied\nare shown in red, and it is possible to open the rule display to inspect the exact conditions\nthat need to hold to make the transformation valid. In blue, the intermediate expressions\nare visible. At the end the final antiderivative is returned. It should be noted that the\nsize of the found antiderivative is 25, counting the leaves in the expression tree of the\nresult. In comparison, Mathematica’s current version 11.3 returns an antiderivative that\nhas a leaf count of 290 and contains complex terms.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5511,
+   "char_end": 7147,
+   "text": "Acknowledgements\n\nWe to thank David Jeffrey, Daniel Lichtblau, David Stoutemyer, and Martin Welz for\ncontributions and fruitful discussions.\n\nReferences\n\nAbramowitz, I. A., Milton AND Stegun. (2012). Handbook of mathematical functions.\nNew York: Courier Corporation.\nBurington, R. S. (1973). Handbook of mathematical tables and formulas (5th ed.). New\nYork: McGraw-Hill.\nGradshteyn, I. M., I S AND Ryzhik. (2014). Table of integrals, series, and products.\nAmsterdam, Boston: Academic Press.\nKramer, A. (2013). Symja library - java symbolic math system. Retrieved October 25,\n2018, from https://github.com/axkr/symja_android_library\nMeurer, A., Smith, C. P., Paprocki, M., Čertík, O., Kirpichev, S. B., Rocklin, M., Kumar,\nA., et al. (2017). SymPy: Symbolic computing in python. PeerJ Computer Science, 3,\n103. doi:10.7717/peerj-cs.103\nThe Rubi Organization. (2018a). Rule-based integration - an extensive system of symbolic integration rules. Retrieved October 25, 2018, from https://rulebasedintegration.org\nThe Rubi Organization. (2018b). Mathematica Implementation of Rubi. Retrieved October 25, 2018, from https://github.com/RuleBasedIntegration/Rubi\nThe Rubi Organization. (2018c). Rubi Mathematica Test Suite. Retrieved October 25,\n2018, from https://github.com/RuleBasedIntegration/MathematicaSyntaxTestSuite\nThe Rubi Organization. (2018d). The Rubi GitHub Organization. Retrieved October 25,\n2018, from https://github.com/RuleBasedIntegration\nThe Sage Developers. (2018). SageMath, the Sage Mathematics Software System.\nZwillinger, D. (2011). CRC standard mathematical tables and formulae (32nd ed.). Boca\nRaton, Fla: CRC Press.",
+   "margin_text": ""
+  }
+ ]
+}

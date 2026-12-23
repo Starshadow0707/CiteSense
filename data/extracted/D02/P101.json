@@ -1,0 +1,156 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P101",
+ "doi": "10.21105/joss.04981",
+ "title": "FijiRelax: Fast and noise-corrected estimation of MRI relaxation maps in 3D + t",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.04981.pdf",
+ "pdf_sha256": "1a9bd96c009077ae14ab248523a689d06965137f7c7576ad6868f7ca28705f48",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 360,
+   "doc_offset": 360,
+   "heading_end": 367,
+   "bbox": [
+    166.9,
+    279.5,
+    223.2,
+    293.4
+   ],
+   "section_end": 1936
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1936,
+   "doc_offset": 1936,
+   "heading_end": 1953,
+   "bbox": [
+    166.9,
+    527.5,
+    279.9,
+    541.4
+   ],
+   "section_end": 4497
+  },
+  {
+   "heading": "State of the field",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1163,
+   "doc_offset": 4497,
+   "heading_end": 4515,
+   "bbox": [
+    166.9,
+    311.7,
+    271.1,
+    325.6
+   ],
+   "section_end": 6004
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2670,
+   "doc_offset": 6004,
+   "heading_end": 6020,
+   "bbox": [
+    166.9,
+    595.2,
+    281.3,
+    609.1
+   ],
+   "section_end": 6388
+  },
+  {
+   "heading": "Figures",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 6388,
+   "heading_end": 6395,
+   "bbox": [
+    166.9,
+    102.0,
+    210.4,
+    115.9
+   ],
+   "section_end": 7297
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 909,
+   "doc_offset": 7297,
+   "heading_end": 7307,
+   "bbox": [
+    166.9,
+    466.3,
+    231.8,
+    480.2
+   ],
+   "section_end": 9754
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 3332,
+   "text": "FijiRelax: Fast and noise-corrected estimation of MRI\nrelaxation maps in 3D + t\nRomain Fernandez 1,2 and Cedric Moisy 3\n\n1 CIRAD, UMR AGAP Institut, F-34398 Montpellier, France 2 AGAP Institut, Univ Montpellier, CIRAD,\nINRAE, Institut Agro, Montpellier, France. 3 IFV, French Institute of Vine and Wine, UMT Géno-Vigne,\nUMR AGAP, F-34398 Montpellier, France.\n\nSummary\n\nQuantitative Magnetic Resonance Imaging (MRI) is a relevant technique to measure water\navailability and binding in animal or vegetal tissues. Among others, MRI is useful to decipher the\nimpact of stresses on living samples (Sidi-Boulenouar et al., 2019). Reproducible measurements\nof anatomical and physiological changes can be obtained by quantitative mapping of biomarkers\n(see Figure 1-a) such as proton density (PD) and magnetization relaxation times (T1, T2)\nin 2D images (Borisjuk et al., 2012 ; Dusschoten et al., 2016). However, the application\nof quantitative MRI to 3D + t microscopic imaging is still challenging. Detection of weak\nsignals associated with small voxels requires longer acquisition times, which favors spatial\ndrift and tissue deformations (Han et al., 2015). In addition, low signal-to-noise ratio (SNR)\nenvironments dramatically reduce the estimation accuracy of the parameters (Raya et al., 2010).\nNon-specialists facing these issues with multi-echo spin-echo data may be discouraged when\nusing available open implementations of T1-T2 relaxometry: there is a lack of a user-friendly\ntools capable of processing large data in a reasonable time. We propose FijiRelax, an efficient\nFiji plugin for the estimation of relaxation parameter maps from 3D + t multi-echo spin-echo\nsequences, integrating Rician noise and spatial drift corrections. The plugin is distributed\nand documented as an ImageJ plugin (Plugin page), available in a graphical interface and\nscriptable in BeanShell to allow batch processing for high-throughput experiments.\n\nStatement of need\nFijiRelax is a generic tool for multi-echo spin-echo T1-T2 relaxometry capable of processing a\nwide variety of MRI images ranging from a plant stem to a human brain (see Figure 1-b). It\nhas been designed for three types of scientists: i) end-users using a GUI, ii) advanced users\nable to use a scripting language to process large number of images, and iii) developers able to\nadapt and extend the application with new functionalities.\n• End-users using a GUI: this mode is recommended for scientists who are not specialists\nin image processing or programming. Download FijiRelax through the official Fiji release,\nand follow the step-by-step installation instructions, as well as the hands-on tutorials\nbuilt on the test dataset hosted at Zenodo (Fernandez & Moisy, 2022). Then, use\nthe graphical user interface to import and process your own Bruker/NIFTI/Custom\ndata, explore the relaxation maps in space and time using the graphical relaxation\ncurve explorer and export your results as 2D/3D/4D TIFF images. This mode is also\nrecommended for studying new datasets or new biological questions. Among the interface\nfeatures, the plugin provides a graphical explorer to visualize the relaxation curves, and\nthe estimated PD-weighted T1 and T2 distributions over customizable areas of interest.\nIn 5D hypermaps, the distributions at each timepoint can be displayed simultaneously,",
+   "margin_text": "DOI: 10.21105/joss.04981\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Britta Westner\nReviewers:\n• @MaximLippeveld\n• @kasasxav\n• @hinerm\n\nSubmitted: 14 October 2022\nPublished: 30 January 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3334,
+   "char_end": 6386,
+   "text": "giving access to valuable information on water distribution in tissues and its evolution\nduring the monitoring period.\n• Advanced users: this mode can be used by scientists with programming skills. Load\nthe sample BeanShell scripts provided in the test directory of the GitHub repository\n(https://github.com/rocsg/fijirelax) by dragging them into the Fiji interface and run\nthe scripts to reproduce the results shown in Figure 1: import a dataset, convert it to a\nHyperMap (see Figure 1-e), compute the parameter maps. Then, adapt these scripts to\nyour needs to process your own data and batch-process multiple experiments.\n• Developers: this mode is for programmers fluent with Java and Maven. Start by exploring\nthe FijiRelax API: API Overview. Build your own tools on top of the FijiRelax library,\nprovided as a jar file hosted at Maven central repository (Artifact), by indicating FijiRelax\nas a dependency in your POM file and run the unit tests. FijiRelax is hosted on a\nGitHub public repository (https://github.com/rocsg/fijirelax) and developers can offer\nto contribute to its development and extend it by requesting features, or proposing new\nfeatures.\n\nState of the field\nOpen-access implementations of T1-T2 relaxometry curve fitting have been released with\nscripting capabilities in Python (Grussu et al., 2020) and with a graphical interface in MATLAB\n(Karakuzu et al., 2020). FijiRelax offers both scripting capabilities and a graphical interface,\nand is 4 times faster than the Python implementation and 100 times faster than the MATLAB\nimplementation (see computation time benchmark in Figure 1-f), while including noise-corrected\nfitting and spatial drift correction. Main features of FijiRelax are:\n• Rice noise integration in the curve fitting algorithm, leading to a more accurate estimation\nin low SNR situations (see Figure 1-d)\n• Spatial drift correction by automatic registration using Fijiyama libraries (Fernandez &\nMoisy, 2021) before map computation (see Figure 1-c).\n• Handling a 2D/3D time-series, capture data and acquisition metadata and storing it as\na single TIFF file (“HyperMap”), which can be visualized with Fiji and investigated with\nthe FijiRelax curve explorer (see the 2D/3D to 5D workflow in Figure 1-e).\nWith these capabilities, this plugin is suitable for studies in low signal-to-noise situations such\nas microscopic MRI and time-lapse MRI. FijiRelax works efficiently with a wide range of data\n(see Figure 1-b) and is suitable for large 3D datasets and time-lapse experiments. We believe\nthat FijiRelax will facilitate the implementation of quantitative MRI approaches to open new\navenues in MRI-based tissue phenotyping.\n\nAcknowledgements\nWe acknowledge the contributions of Jean-Luc Verdeil, Christophe Goze-Back, Anne-Sophie\nSpilmont, Maïda Cardoso, Dimiter Prodanov, Janne Holopainen and Christophe Pradal. This\nwork was funded by the program Plan Deperissement de la Vigne (France Agrimer, VITIMAGE-\n2024 project) and APLIM Project (Agropolis Foundation), and realized within the MaCS4Plants\nnetwork.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6388,
+   "char_end": 8721,
+   "text": "Figures\n\nFigure 1: Quantitative MRI using FijiRelax. a) Computation of PD, T1, and T2 maps (bottom line)\nfrom spin-echo sequences collected on a living Sorghum stem (upper line). Middle: visualization of\nspin-echo values with the GUI. b) Result of the map computation from a benchmarking dataset of a\nhuman brain (left) and a grapevine stem (right). c) Results of the drift artifacts correction with the\nregistration feature. Maps shown are computed before (left) and after (right) registration. d) Comparison\nof the Rice fit model (FijiRelax feature) with fitting models used in other open-source software. From\nleft to right: expected results, exponential fit results, offset fit results, and Rice fit results. e) FijiRelax\nworkflow. Yellow boxes: input/output data; grey boxes: processing operations; white stars: compulsory\nsteps. f) Benchmark of FijiRelax against other open-source equivalent software.\n\nReferences\n\nBorisjuk, L., Rolletschek, H., & Neuberger, T. (2012). Surveying the plant’s world by\nmagnetic resonance imaging. The Plant Journal, 70(1), 129-146. https://doi.org/10.\n1111/j.1365-313x.2012.04927.x\nDusschoten, D. van, Metzner, R., Kochs, J., Postma, J. A., Pflugfelder, D., Bühler, J.,\nSchurr, U., & Jahnke, S. (2016). Quantitative 3D analysis of plant roots growing in\nsoil using magnetic resonance imaging. Plant Physiology, 170(3), 1176-1188. https:\n//doi.org/10.1104/pp.15.01388\nFernandez, R., & Moisy, C. (2022). FijiRelax plugin test data [Data set]. Zenodo. https:\n//doi.org/10.5281/zenodo.4518730\nFernandez, R., & Moisy, C. (2021). Fijiyama: A registration tool for 3D multimodal time-lapse\nimaging. Bioinformatics, 37(10), 1482-1484. https://doi.org/10.1093/bioinformatics/\nbtaa846\nGrussu, F., Battiston, M., Veraart, J., Schneider, T., Cohen-Adad, J., Shepherd, T. M.,\nAlexander, D. C., Fieremans, E., Novikov, D. S., & Gandini Wheeler-Kingshott, C. A. M.\n(2020). Multi-parametric quantitative in vivo spinal cord MRI with unified signal readout\nand image denoising. NeuroImage, 217, 116884. https://doi.org/10.1016/j.neuroimage.\n2020.116884\nHan, R., Wang, L., Xu, F., Zhang, Y., Zhang, M., Liu, Z., Ren, F., & Zhang, F. (2015). Drift\ncorrection for single-molecule imaging by molecular constraint field, a distance minimum\nmetric. BMC Biophysics, 8(1), 1-14. https://doi.org/10.1186/s13628-014-0015-1",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8723,
+   "char_end": 9754,
+   "text": "Karakuzu, A., Boudreau, M., Duval, T., Boshkovski, T., Leppert, I. R., Cabana, J.-F.,\nGagnon, I., Beliveau, P., Pike, G. B., Cohen-Adad, J., & others. (2020). qMRLab:\nQuantitative MRI analysis, under one umbrella. Journal of Open Source Software, 5(53),\n2343. https://doi.org/10.21105/joss.02343\nRaya, J. G., Dietrich, O., Horng, A., Weber, J., Reiser, M. F., & Glaser, C. (2010). T2\nmeasurement in articular cartilage: Impact of the fitting method on accuracy and precision at\nlow SNR. Magnetic Resonance in Medicine: An Official Journal of the International Society\nfor Magnetic Resonance in Medicine, 63(1), 181-193. https://doi.org/10.1002/mrm.22178\nSidi-Boulenouar, R., Cardoso, M., Coillot, C., Rousset, S., Nativel, E., Charbit, A., Baptiste, C.,\nAlibert, E., Gatineau, F., Verdeil, J.-L., & others. (2019). Multiscale NMR investigations\nof two anatomically contrasted genotypes of sorghum under watered conditions and during\ndrought stress. Magnetic Resonance in Chemistry, 57(9), 749-756. https://doi.org/10.\n1002/mrc.4905",
+   "margin_text": ""
+  }
+ ]
+}

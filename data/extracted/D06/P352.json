@@ -1,0 +1,210 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P352",
+ "doi": "10.21105/joss.08862",
+ "title": "Ivy: A Data Acquisition System for Distributed Sensor Networks Supporting Remote Configuration and Software Updates",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.08862.pdf",
+ "pdf_sha256": "fc01f67c9eb05f8e38ab28d13602296dddab63ebfcb4dea06b2e744e45f56c56",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 6,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 267,
+   "doc_offset": 267,
+   "heading_end": 274,
+   "bbox": [
+    166.9,
+    290.4,
+    223.2,
+    304.4
+   ],
+   "section_end": 1858
+  },
+  {
+   "heading": "Statement of Need and Similar Efforts",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 1858,
+   "heading_end": 1895,
+   "bbox": [
+    166.9,
+    102.0,
+    401.9,
+    115.9
+   ],
+   "section_end": 5089
+  },
+  {
+   "heading": "General System Design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 3231,
+   "doc_offset": 5089,
+   "heading_end": 5110,
+   "bbox": [
+    166.9,
+    636.4,
+    308.1,
+    650.4
+   ],
+   "section_end": 6154
+  },
+  {
+   "heading": "Evolution of the Runtime Model",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 597,
+   "doc_offset": 6154,
+   "heading_end": 6184,
+   "bbox": [
+    166.9,
+    381.3,
+    331.0,
+    392.9
+   ],
+   "section_end": 6789
+  },
+  {
+   "heading": "Testing and Documentation",
+   "number": "",
+   "level": 2,
+   "page": 3,
+   "page_offset": 1232,
+   "doc_offset": 6789,
+   "heading_end": 6814,
+   "bbox": [
+    166.9,
+    718.4,
+    307.8,
+    729.9
+   ],
+   "section_end": 7258
+  },
+  {
+   "heading": "Author Contributions",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 258,
+   "doc_offset": 7258,
+   "heading_end": 7278,
+   "bbox": [
+    166.9,
+    156.3,
+    294.4,
+    170.2
+   ],
+   "section_end": 7551
+  },
+  {
+   "heading": "Acknowledgement of Financial Support",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 551,
+   "doc_offset": 7551,
+   "heading_end": 7587,
+   "bbox": [
+    166.9,
+    236.4,
+    403.7,
+    250.3
+   ],
+   "section_end": 7755
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 755,
+   "doc_offset": 7755,
+   "heading_end": 7765,
+   "bbox": [
+    166.9,
+    304.7,
+    231.8,
+    318.6
+   ],
+   "section_end": 16865
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 1856,
+   "text": "Ivy: A Data Acquisition System for Distributed Sensor\nNetworks Supporting Remote Configuration and\nSoftware Updates\nMoritz Makowski 1¶ and Jia Chen 1¶\n1 Environmental Sensing and Modeling, Technical University of Munich (TUM), Munich, Germany ¶\nCorresponding author\n\nSummary\nDistributed sensor networks monitor environmental conditions at remote locations. Each sensor\nnode produces various time series data streams and system logs and sends this data to a central\nbackend. A “sensor node” is an autonomous system collecting data from one or multiple\nsensors connected to it, operated 24/7 by a Data Acquisition System (DAS). As part of the\nICOS Cities PAUL Project (European Commission, 2021), our group has developed a network\nof 20 autonomous GHG (greenhouse gas) sensor nodes (Aigner et al., 2024).\nSince the software architecture of a DAS is independent of a specific sensor network, we present\nIvy - a boilerplate codebase and architecture for a DAS that supports configuring and updating\nitself remotely. Research teams building a new sensor network can use Ivy as a base for their\nown network-specific DAS. Ivy provides the core architecture, and users of the boilerplate\ncodebase only have to plug in their network-specific hardware logic to make it operational. Ivy\nis designed to be customized: one can switch to another documentation system, add another\nbackend, or remove unused parts of Ivy.\n\nFigure 1: System architecture of a distributed sensor network based on a DAS like Ivy.\n\nThe architecture of Ivy shown in Figure 1 results from many iterations of the sensor networks\nour research group has built and operated (Aigner et al., 2023; Dietrich et al., 2021; TUM\nESM et al., 2024). This publication aims to share a reference architecture of how a reliable\nDAS can be built, not claiming that Ivy is the only architecture for this use case.",
+   "margin_text": "DOI: 10.21105/joss.08862\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Neea Rusch\nReviewers:\n• @ChitlangeSahas\n• @cppraveen\n• @brpat07\n\nSubmitted: 05 July 2025\nPublished: 03 October 2025\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 1858,
+   "char_end": 5555,
+   "text": "Statement of Need and Similar Efforts\nContinuous monitoring of our environment improves our understanding of anthropogenic\nimpacts on the environment (IPCC, 2021, 2022). Distributed sensor networks are used to\nmonitor atmospheric composition (Bares et al., 2019; Dietrich et al., 2021; The Berkeley\nAtmospheric CO 2 Observation Network, n.d.), forest ecosystems (Anderson‐Teixeira et al.,\n2014; Zweifel et al., 2021, 2023), soil composition (Al-Yaari et al., 2018; Bogena et al., 2022;\nDorigo et al., 2021), and air quality (Caubel et al., 2019; Popoola et al., 2018; Wenzel et al.,\n2021, 2025).\nThese sensor networks are typically built in a waterfall process: first, the DAS software is\nwritten, then the sensor nodes are deployed. However, many studies report post-deployment\nfailures that can only be fixed by visiting sites in person (Bart et al., 2014; Tolle & Culler,\n2005). A DAS allowing component failures and supporting remote reconfiguration and software\nupdates enables teams to deploy their sensor nodes early and continuously improve their\nsoftware remotely.\nMany backends support collecting data from distributed sensor nodes. The FROST Server\n(Fraunhofer Institute of Optronics, System Technologies and Image Exploitation, 2024) implements the OGC SensorThings API specification (Open Geoscience Consortium, 2024). The\nThings Network (The Things Network, 2024) is a platform to manage LoRaWAN devices using\nThe Things Stack (The Things Stack, 2024). Thingsboard (ThingsBoard, 2024a) and Tenta\n(Böhm et al., 2025) are similar backends offering MQTT and HTTP APIs to store and retrieve\nsensor network data.\nBackends often provide client libraries (Makowski, 2024; ThingsBoard, 2024b; Vogl, 2023),\nbut the complete code autonomously operating a specific network’s sensor nodes is rarely\npublished. This lack of open-sourced architectures makes it hard to assess how systems like\nthis are built. Wireless Sensor Networks (WSNs), which have been widely studied (Kandris et\nal., 2020), consist of a “base station” communicating with many distributed “motes”. However,\nIvy focuses on the architecture of many distributed autonomous base stations, not motes.\nBasing a DAS on the Robot Operating System (ROS) (Macenski et al., 2022; Quigley et al.,\n2009) is a reasonable choice for environmental sensing applications. However, one still has\nto write the operational logic of the DAS because ROS only comes with the communication\ninfrastructure. Both WSNs and ROS are complementary to Ivy since Ivy can operate a base\nstation of a WSN or run inside a ROS node.\nThe Hermes software (TUM ESM et al., 2024) driving the Acropolis network has been opensourced1 and used from early 2023 to early 2025, enabling our group to deploy 38 software\nupdates to the network. By now, this sensor network uses a modified variant of Hermes,\nAcropolis-Edge (TUM ESM et al., 2025), that runs the DAS inside a container and separates\nthe DAS from the updater. However, both Hermes and Acropolis-Edge are not directly reusable\nfor similar networks since they are tailored to the Acropolis network. Ivy refines the DAS\narchitecture of Hermes and Pyra (Aigner et al., 2023; Dietrich et al., 2021) and makes it\nreusable for other sensor networks.\n\nGeneral System Design\nIvy uses a config.json file to store its active configuration. It can receive new configurations\nfrom the backend, change the config file it runs with, or perform a software update. The\nsoftware update logic is built into the DAS, meaning it can also be updated. Figure 2 shows\nthe update process of Ivy, which ensures that the DAS does not update itself to a version that\ndoes not run on the local hardware.\n\n1https://github.com/tum-esm/hermes",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5557,
+   "char_end": 6998,
+   "text": "Figure 2: The software update process of Ivy.\n\nIvy comes with connectors for two backends out of the box - Thingsboard and Tenta - and\nuses the MQTT protocol to communicate with them. Nevertheless, Ivy is not bound to a\nspecific backend or communication protocol. This flexibility prevents vendor lock-in and makes\nIvy’s implementation more reusable. We are happy to support more backends out of the box\nin the future, like Strapi (Strapi, 2024), Kuzzle (Kuzzle IO, 2024), or FROST. Furthermore,\nmany utility functions have been moved to the tum-esm-utils Python package (Makowski et\nal., 2025).\n\nEvolution of the Runtime Model\nWhereas Hermes, Acropolis-Edge, and earlier versions of Pyra run much of the logic on a\nsingle thread, Ivy uses a fully parallel architecture, eliminating the possibility of one faulty\ncomponent blocking other components. Each block of functionality running in an infinite loop\nis packaged into a “procedure”. The “mainloop” is only responsible for managing procedure\nlifecycles and handling configuration changes. Starting with Pyra version 4.2, Pyra follows this\nparallel architecture of Ivy. Figure 3 shows the communication structure within Ivy.\n\nFigure 3: The communication between Ivy procedures.\n\nTesting and Documentation\nIvy is statically typed and tested using Mypy (Python, 2024). Its test suite contains a test\nthat tries to update a known working version to the current codebase and a test that tries",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7000,
+   "char_end": 10375,
+   "text": "to update the current codebase to a known working version. Ivy’s API reference is generated\nautomatically from the codebase and contains rendered schema references for all JSON files\nusers interact with (configuration, local message archive, shared state).\n\nAuthor Contributions\nMM: developed the sensor side of Hermes, designed Ivy, wrote the manuscript, works on Pyra;\nJC (PI): initialized, co-developed, and supervises the GHG sensor networks driven by Hermes\nand Pyra, helped with her expertise in environmental sensing, reviewed the manuscript.\n\nAcknowledgement of Financial Support\nThis work is funded by the Horizon 2020 ICOS Cities PAUL Project under grant no. 101037319,\nand the ERC Consolidator Grant CoSense4Climate under grant no. 101089203.\n\nReferences\nAigner, P., Kühbacher, D., Wenzel, A., Schmitt, A., Böhm, F., Makowski, M., Kürzinger,\nK., Laurent, O., Rubli, P., Grange, S., Emmenegger, L., & Chen, J. (2024). Advancing\nurban greenhouse gas monitoring: Development and evaluation of a high-density CO 2\nsensor network in Munich. ICOS Science Conference 2024. https://www.icos-cp.eu/\nnews-and-events/science-conference/icos2024sc/all-abstracts\nAigner, P., Makowski, M., Luther, A., Dietrich, F., & Chen, J. (2023). Pyra: Automated\nEM27/SUN greenhouse gas measurement software. Journal of Open Source Software,\n8(84), 5131. https://doi.org/10.21105/joss.05131\nAl-Yaari, A., Dayau, S., Chipeaux, C., Aluome, C., Kruszewski, A., Loustau, D., & Wigneron,\nJ.-P. (2018). The AQUI soil moisture network for satellite microwave remote sensing\nvalidation in South-Western France. Remote Sensing, 10(11), 1839. https://doi.org/10.\n3390/rs10111839\nAnderson‐Teixeira, K. J., Davies, S. J., Bennett, A. C., Gonzalez‐Akre, E. B., Muller‐Landau,\nH. C., Joseph Wright, S., Abu Salim, K., Almeyda Zambrano, A. M., Alonso, A., Baltzer,\nJ. L., Basset, Y., Bourg, N. A., Broadbent, E. N., Brockelman, W. Y., Bunyavejchewin,\nS., Burslem, D. F. R. P., Butt, N., Cao, M., Cardenas, D., … Zimmerman, J. (2014).\nCTFS‐ForestGEO: A worldwide network monitoring forests in an era of global change.\nGlobal Change Biology, 21(2), 528-549. https://doi.org/10.1111/gcb.12712\nBares, R., Mitchell, L., Fasoli, B., Bowling, D. R., Catharine, D., Garcia, M., Eng, B., Ehleringer,\nJ., & Lin, J. C. (2019). The Utah urban carbon dioxide (UUCON) and Uintah Basin\ngreenhouse gas networks: instrumentation, data, and measurement uncertainty. Earth\nSystem Science Data, 11(3), 1291-1308. https://doi.org/10.5194/essd-11-1291-2019\nBart, M., Williams, D. E., Ainslie, B., McKendry, I., Salmond, J., Grange, S. K., Alavi-Shoshtari,\nM., Steyn, D., & Henshaw, G. S. (2014). High density ozone monitoring using gas sensitive\nsemi-conductor sensors in the Lower Fraser Valley, British Columbia. Environmental Science\n& Technology, 48(7), 3970-3977. https://doi.org/10.1021/es404610t\nBogena, H. R., Schrön, M., Jakobi, J., Ney, P., Zacharias, S., Andreasen, M., Baatz, R., Boorman, D., Duygu, M. B., Eguibar-Galán, M. A., Fersch, B., Franke, T., Geris, J., González\nSanchis, M., Kerr, Y., Korf, T., Mengistu, Z., Mialon, A., Nasta, P., … Vereecken, H. (2022).\nCOSMOS-Europe: a European network of cosmic-ray neutron soil moisture sensors. Earth\nSystem Science Data, 14(3), 1125-1151. https://doi.org/10.5194/essd-14-1125-2022\nBöhm, F., Makowski, M., Aigner, P., & Chen, J. (2025). Tenta: Remote and real-time",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 10377,
+   "char_end": 13899,
+   "text": "sensor network management. Journal of Open Source Software, 10(105), 7311. https:\n//doi.org/10.21105/joss.07311\nCaubel, J. J., Cados, T. E., Preble, C. V., & Kirchstetter, T. W. (2019). A distributed\nnetwork of 100 black carbon sensors for 100 days of air quality monitoring in West\nOakland, California. Environmental Science & Technology, 53(13), 7564-7573. https:\n//doi.org/10.1021/acs.est.9b00282\nDietrich, F., Chen, J., Voggenreiter, B., Aigner, P., Nachtigall, N., & Reger, B. (2021).\nMUCCnet: Munich urban carbon column network. Atmospheric Measurement Techniques,\n14(2), 1111-1126. https://doi.org/10.5194/amt-14-1111-2021\nDorigo, W., Himmelbauer, I., Aberer, D., Schremmer, L., Petrakovic, I., Zappa, L., Preimesberger, W., Xaver, A., Annor, F., Ardö, J., Baldocchi, D., Bitelli, M., Blöschl, G.,\nBogena, H., Brocca, L., Calvet, J.-C., Camarero, J. J., Capello, G., Choi, M., …\nSabia, R. (2021). The International Soil Moisture Network: serving Earth system science for over a decade. Hydrology and Earth System Sciences, 25(11), 5749-5804.\nhttps://doi.org/10.5194/hess-25-5749-2021\nEuropean Commission. (2021). Pilot Application in Urban Landscapes - Towards integrated\ncity observatories for greenhouse gases. https://doi.org/10.3030/101037319\nFraunhofer Institute of Optronics, System Technologies and Image Exploitation. (2024).\nFROST-server (Version 2.4.2). https://github.com/FraunhoferIOSB/FROST-Server\nIPCC. (2021). Summary for policymakers [Book Section]. In V. Masson-Delmotte, P. Zhai, A.\nPirani, S. L. Connors, C. Péan, S. Berger, N. Caud, Y. Chen, L. Goldfarb, M. I. Gomis,\nM. Huang, K. Leitzell, E. Lonnoy, J. B. R. Matthews, T. K. Maycock, T. Waterfield,\nO. Yelekçi, R. Yu, & B. Zhou (Eds.), Climate change 2021: The physical science basis.\nContribution of working group I to the sixth assessment report of the intergovernmental\npanel on climate change (pp. 3-31). Cambridge University Press. https://doi.org/10.\n1017/9781009157896.001\nIPCC. (2022). Summary for policymakers [Book Section]. In H. O. Pörtner, D. C. Roberts, M.\nTignor, E. S. Poloczanska, K. Mintenbeck, A. Alegría, M. Craig, S. Langsdorf, S. Löschke,\nV. Möller, A. Okem, & B. Rama (Eds.), Climate change 2021: Impacts, adaptation\nand vulnerability. Contribution of working group II to the sixth assessment report of\nthe intergovernmental panel on climate change (pp. 3-33). Cambridge University Press.\nhttps://doi.org/10.1017/9781009325844.001\nKandris, D., Nakas, C., Vomvas, D., & Koulouras, G. (2020). Applications of wireless\nsensor networks: An up-to-date survey. Applied System Innovation, 3(1), 14. https:\n//doi.org/10.3390/asi3010014\nKuzzle IO. (2024). Kuzzle (Version 2.34.0). https://github.com/kuzzleio/kuzzle\nMacenski, S., Foote, T., Gerkey, B., Lalancette, C., & Woodall, W. (2022). Robot operating\nsystem 2: Design, architecture, and uses in the wild. Science Robotics, 7(66). https:\n//doi.org/10.1126/scirobotics.abm6074\nMakowski, M. (2024). Tenta Python client (Version 0.1.5). https://github.com/tum-esm/\ntenta-client\nMakowski, M., Klappenbach, F., & Chen, J. (2025). TUM ESM Python utilities (Version\n2.8.0). https://doi.org/10.5281/zenodo.14284949\nOpen Geoscience Consortium. (2024). OGC SensorThings API. https://www.ogc.org/\nstandard/sensorthings/\nPopoola, O. A. M., Carruthers, D., Lad, C., Bright, V. B., Mead, M. I., Stettler, M. E. J.,\nSaffell, J. R., & Jones, R. L. (2018). Use of networks of low cost air quality sensors\nto quantify air quality in urban settings. Atmospheric Environment, 194, 58-70. https:",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 13901,
+   "char_end": 16865,
+   "text": "//doi.org/10.1016/j.atmosenv.2018.09.030\nPython. (2024). Mypy (Version 1.13.0). https://github.com/python/mypy\nQuigley, M., Gerkey, B., Conley, K., Faust, J., Foote, T., Leibs, J., Berger, E., Wheeler, R., &\nNg, A. (2009, May). ROS: An open-source robot operating system. Proceedings of the\nIEEE International Conference on Robotics and Automation (ICRA), Workshop on Open\nSource Robotics.\nStrapi. (2024). Strapi (Version 5.4.0). https://github.com/strapi/strapi\nThe Berkeley atmospheric CO 2 observation network: Initial evaluation. (n.d.).\nThe Things Network. (2024). https://www.thethingsnetwork.org/\nThe Things Stack. (2024). https://www.thethingsindustries.com/stack/\nThingsBoard. (2024a). ThingsBoard (Version 3.8.1). https://github.com/thingsboard/\nthingsboard\nThingsBoard. (2024b). ThingsBoard client python SDK (Version 1.10.10). https://github.\ncom/thingsboard/thingsboard-python-client-sdk\nTolle, G., & Culler, D. (2005). Design of an application-cooperative management system for\nwireless sensor networks. Proceeedings of the Second European Workshop on Wireless\nSensor Networks, 2005. https://doi.org/10.1109/ewsn.2005.1462004\nTUM ESM, Aigner, P., Böhm, F., Frölich, L., Makowski, M., Schmitt, A., & Chen, J. (2024).\nHermes (Version 1.0.1). https://github.com/tum-esm/hermes\nTUM ESM, Aigner, P., Böhm, F., Frölich, L., Makowski, M., Schmitt, A., & Chen, J. (2025).\nACROPOLIS-edge (Version 0.0.95). https://github.com/tum-esm/ACROPOLIS-edge\nVogl, J. (2023). Python client library for FROST (Version 1.1.45). https://github.com/\nFraunhoferIOSB/FROST-Python-Client\nWenzel, A., Chen, J., Dietrich, F., Thekkekara, S. T., Zollitsch, D., Voggenreiter, B., Setili, L.,\nWenig, M., & Keutsch, F. N. (2021). Stand-alone low-cost sensor network in the inner city of\nMunich for modeling urban air pollutants. https://doi.org/10.5194/egusphere-egu21-15182\nWenzel, A., Chen, J., Klama, T., Böhm, F., Angleitner, M., & Lobmaier, R. (2025). Towards\nhigh-resolution air pollutants sensing through dense low-cost sensor networks - a case study\nin Munich. https://doi.org/10.5194/egusphere-egu25-16784\nZweifel, R., Etzold, S., Basler, D., Bischoff, R., Braun, S., Buchmann, N., Conedera, M., Fonti,\nP., Gessler, A., Haeni, M., Hoch, G., Kahmen, A., Köchli, R., Maeder, M., Nievergelt, D.,\nPeter, M., Peters, R. L., Schaub, M., Trotsiuk, V., … Eugster, W. (2021). TreeNet-the\nbiological drought and growth indicator network. Frontiers in Forests and Global Change,\n4. https://doi.org/10.3389/ffgc.2021.776905\nZweifel, R., Pappas, C., Peters, R. L., Babst, F., Balanzategui, D., Basler, D., Bastos,\nA., Beloiu, M., Buchmann, N., Bose, A. K., Braun, S., Damm, A., D’Odorico, P.,\nEitel, J. U. H., Etzold, S., Fonti, P., Rouholahnejad Freund, E., Gessler, A., Haeni,\nM., … Sterck, F. (2023). Networking the forest infrastructure towards near real-time\nmonitoring - a white paper. Science of The Total Environment, 872, 162167. https:\n//doi.org/10.1016/j.scitotenv.2023.162167",
+   "margin_text": ""
+  }
+ ]
+}

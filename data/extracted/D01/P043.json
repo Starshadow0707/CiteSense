@@ -1,0 +1,134 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P043",
+ "doi": "10.21105/joss.05293",
+ "title": "byteparsing: a functional parser combinator for mixed ASCII/binary data",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.05293.pdf",
+ "pdf_sha256": "4503cec66b467c8b883882a06f173eb0bfa2ecbec0a4bcca79130258c336969f",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 213,
+   "doc_offset": 213,
+   "heading_end": 220,
+   "bbox": [
+    166.9,
+    264.3,
+    223.2,
+    278.2
+   ],
+   "section_end": 720
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 720,
+   "doc_offset": 720,
+   "heading_end": 737,
+   "bbox": [
+    166.9,
+    380.4,
+    279.9,
+    394.3
+   ],
+   "section_end": 2199
+  },
+  {
+   "heading": "A note on architecture",
+   "number": "A",
+   "level": 2,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2199,
+   "heading_end": 2221,
+   "bbox": [
+    166.9,
+    101.0,
+    281.3,
+    112.6
+   ],
+   "section_end": 2914
+  },
+  {
+   "heading": "Conclusion",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 715,
+   "doc_offset": 2914,
+   "heading_end": 2924,
+   "bbox": [
+    166.9,
+    240.4,
+    231.6,
+    254.3
+   ],
+   "section_end": 3331
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1132,
+   "doc_offset": 3331,
+   "heading_end": 3347,
+   "bbox": [
+    166.9,
+    344.5,
+    281.3,
+    358.4
+   ],
+   "section_end": 3589
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1390,
+   "doc_offset": 3589,
+   "heading_end": 3599,
+   "bbox": [
+    166.9,
+    424.7,
+    231.8,
+    438.6
+   ],
+   "section_end": 4218
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2197,
+   "text": "byteparsing: a functional parser combinator for mixed\nASCII/binary data\n\nJohan Hidding 1*¶ and Pablo Rodríguez-Sánchez 1*\n1 Netherlands eScience Center ¶ Corresponding author * These authors contributed equally.\n\nSummary\nByteparsing is a functional parser combinator for Python. It was originally motivated by the\nproblem of parsing OpenFOAM files. OpenFOAM1 is a free, open source computational fluid\ndynamics software package whose input and output files contain both ASCII and binary data.\nOther common formats combining ASCII and binary are PLY triangle data or PPM images2.\nThis makes them particularly hard to parse using traditional tools. Byteparsing is a flexible\ntool capable of dealing with generic formats.\n\nStatement of need\nThere are already a few accessible options for parsing and manipulating data in Python. For\ninstance:\n• pyparsing is the de facto standard for text parsing in Python. It seems to have no\nfeatures for dealing with binary data though.\n• construct deals mostly with pure binary data.\n• Kaitai Struct and Antlr both require a large time investment to learn.\nThe major downside of the remaining binary parser Python packages we could find is that they\nfocus mostly either on parsing network traffic or on data structures that can be described in a\nfixed declarative language.\nOur research problem, namely, manipulating OpenFOAM files from Python, required a parser\nwith the following characteristics:\n• Capable of dealing with files combining ASCII and binary.\n• Easy to program, using concepts similar to those found in other functional parser\ncombinators like pyparsing.\n• Composable and testable at all levels of complexity.\n• Capable of dealing transparently with Python objects that support the buffer protocol\n(i.e., memory mapped file access is trivially supported).\n• Performant enough, considering the use case where we have small ASCII headers and\nlarge contiguous blocks of floating point data.\n• Compliant with best practices, such as automated unit testing and thorough documentation.\nByteparser is the solution we developed based on this list of requirements.\n\n1https://www.openfoam.com/\n2https://parallelwindfarms.github.io/byteparsing/advanced.html",
+   "margin_text": "DOI: 10.21105/joss.05293\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Aoife Hughes\nReviewers:\n• @inakleinbottle\n• @dvberkel\n\nSubmitted: 08 December 2022\nPublished: 25 April 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2199,
+   "char_end": 4218,
+   "text": "A note on architecture\nWriting functional parser combinators is a staple of functional languages like Haskell or Ocaml\n(Frost & Launchbury, 1989; Hutton, 1992). The paper “Monadic Parsing in Haskell” (Hutton\n& Meijer, 1998) gives a complete tutorial on how to write a basic recursive descent parser.\nMost of what Hutton and Meijer teach carries over nicely to Python once we take care of a few\ndetails. We’ve replaced some Haskell idioms by features that are considered more ‘pythonic’.\nAn extended description of the concept of functional parser combinators can be found in the\ndocumentation3. Those readers more interested in starting working right away will probably\nfind our lists of examples4 very practical.\n\nConclusion\nIn research software it is unfortunately still quite common to encounter non-standard data\nformats. For those data formats where a mix of ASCII and binary parsing is needed, Byteparsing\ncan make a useful addition to the existing landscape of parser libraries in Python. Development\nof a parser using Byteparsing can be relatively quick, as it is easy to build up parsers from\nsmaller testable components.\n\nAcknowledgements\nThis project was supported by funding from the Netherlands eScience Center and NWO as\npart of the Joint Call for Energy Research, Project Number CSER.JCER.025. We also want to\nacknowledge Dr. Nicolas Renaud for his support and suggestions.\n\nReferences\n\nFrost, R., & Launchbury, J. (1989). Constructing natural language interpreters in a lazy\nfunctional language. The Computer Journal, 32(2), 108-121. https://doi.org/10.1093/\ncomjnl/32.2.108\nHutton, G. (1992). Higher-order functions for parsing. Journal of Functional Programming,\n2(3), 323-343. https://doi.org/10.1017/S0956796800000411\nHutton, G., & Meijer, E. (1998). Monadic parsing in Haskell. Journal of Functional Programming, 8(4), 437-444. https://doi.org/10.1017/S0956796898003050\n\n3https://parallelwindfarms.github.io/byteparsing/functional.html\n4https://parallelwindfarms.github.io/byteparsing/examples.html",
+   "margin_text": ""
+  }
+ ]
+}

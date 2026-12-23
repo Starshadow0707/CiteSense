@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P576",
+ "doi": "10.21105/joss.04683",
+ "title": "PoUnce: A framework for automatized uncertainty quantification simulations on high-performance clusters",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.04683.pdf",
+ "pdf_sha256": "30474e42f9251dd069bc8ad84a5f6d0aca7fa92ea9372cdaa00066c39f220b1b",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 495,
+   "doc_offset": 495,
+   "heading_end": 502,
+   "bbox": [
+    166.9,
+    326.3,
+    223.2,
+    340.2
+   ],
+   "section_end": 2009
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2009,
+   "doc_offset": 2009,
+   "heading_end": 2026,
+   "bbox": [
+    166.9,
+    604.2,
+    279.9,
+    618.1
+   ],
+   "section_end": 5209
+  },
+  {
+   "heading": "Research based on PoUnce",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2272,
+   "doc_offset": 5209,
+   "heading_end": 5233,
+   "bbox": [
+    166.9,
+    461.1,
+    331.6,
+    475.0
+   ],
+   "section_end": 5561
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2624,
+   "doc_offset": 5561,
+   "heading_end": 5577,
+   "bbox": [
+    166.9,
+    553.7,
+    281.3,
+    567.6
+   ],
+   "section_end": 5863
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2926,
+   "doc_offset": 5863,
+   "heading_end": 5873,
+   "bbox": [
+    166.9,
+    651.8,
+    231.8,
+    665.7
+   ],
+   "section_end": 9301
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2935,
+   "text": "PoUnce: A framework for automatized uncertainty\nquantification simulations on high-performance\nclusters\nJakob Duerrwaechter 1¶, Thomas Kuhn1, Fabian Meyer2, Andrea Beck1,3,\nand Claus-Dieter Munz1\n\n1 Institute of Aerodynamics and Gas Dynamics, University of Stuttgart, Germany 2 Institute of Applied\nAnalysis and Numerical Simulation, University of Stuttgart, Germany 3 The Laboratory of Fluid\nDynamics and Technical Flows, Otto von Guericke University Magdeburg, Germany ¶ Corresponding\nauthor\n\nSummary\n\nPoUnce (Propagation of Uncertainties) is a Python framework for fully automatized runs\nof non-intrusive forward uncertainty quantification (UQ) simulations on high performance\ncomputers.\nIn UQ, some input parameters are not known precisely, but are uncertain with a given random\ndistribution. In non-intrusive UQ methods, a standard simulation model is evaluated many\ntimes with different input parameter values and the model outputs are post-processed to obtain\ninformation about the output quantity of interest (QoI). In the Multilevel Monte Carlo (Giles,\n2008; Heinrich, 2001) and Multifidelity Monte Carlo (Peherstorfer et al., 2016, 2018) methods,\ndifferent models with vastly different cost and fidelity are combined. The number of evaluations\nwith each model is usually determined adaptively and iteratively at simulation runtime.\nPoUnce enables UQ simulations with a computational cost that requires high performance\ncomputing (HPC) clusters. It serves as a connecting piece between UQ methods, simulation\ncodes, and cluster software. The framework is designed to generate simulation input for each\nsingle model evaluation, schedule and run all model evaluations on the cluster, and post-process\ntheir results. It can be easily adapted to individual needs, such as new means of interaction\nwith different baseline simulation codes.\nThree UQ methods are currently implemented: the multilevel Monte Carlo method, the\nmultifidelity Monte Carlo method, and the non-intrusive polynomial chaos method.\n\nStatement of need\nUncertainty quantification has become a central tool over the last years to increase reliability in\nnumerical simulations across a wide range of scientific fields. It captures uncertain simulation\ninput data as a potential source of error and quantifies its effect on the simulation output.\nThere are already several UQ software packages, such as the Dakota toolbox (Adams et\nal., 2014) as the most prominent, and others such as the UQ toolkit (B. Debusschere et\nal., 2017; B. J. Debusschere et al., 2004), UQpy (Olivier et al., 2020), PyMLMC (Sukys et\nal., 2017), ChaosPy (Feinberg & Langtangen, 2015), UQLab (Marelli & Sudret, 2014), and\nUQit (Rezaeiravesh et al., 2021). These existing packages often include a large variety of\nUQ methods, but most do not provide an integrated framework for fully automatized UQ\nruns. Some provide basic scheduling capabilities, which entail, however, several performance",
+   "margin_text": "DOI: 10.21105/joss.04683\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Nikoleta Glynatsi\nReviewers:\n• @georgiastuart\n• @salrm8\n\nSubmitted: 02 August 2022\nPublished: 15 February 2023\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2937,
+   "char_end": 6277,
+   "text": "bottlenecks, as outlined below. PoUnce closes this gap and provides the following capabilities,\nwhich sets it apart from other software:\n• Integration and automatization: A large-scale UQ simulation involves many individual\nsteps, which are usually carried out separately by hand: stochastic input generation for\nsample simulations, determining the required HPC resources, interaction with a HPC\nscheduler, extracting post-processed quantities of interest from the sample simulations\nand stochastic evaluation. In some methods, these steps even have to be carried out\nseveral times in an iterative loop. Unlike with other packages, PoUnce fully automatizes\nthese runs, such that they can be executed with one single command.\n• Efficiency on HPC clusters: Non-intrusive UQ simulations consist of large numbers of\nsmaller sample simulations. This is particularly the case in Multilevel and Multifidelity\nMonte Carlo simulations, where the cost between the computationally least and most\nexpensive sample simulations can differ by many orders of magnitude. HPC clusters\nare not designed for this kind of applications, which entails performance bottlenecks,\nif no measures are taken to prevent them. This includes I/O bottlenecks due to very\nlarge numbers of relatively small files, as well as sub-optimal job-internal scheduling\nand idle times. PoUnce overcomes these issues by grouping large numbers of sample\nsimulations into a common program execution with a common file I/O. Furthermore,\nin the interaction with the HPC scheduler, separate large-scale compute jobs are used\nfor sample simulations of similar size, and post-processing is performed outside of these\nlarge compute jobs. This makes internal scheduling much more efficient and reduces idle\ntimes. Details can be found in the code documentation.\n• Potential for extension: The modularity of PoUnce together with its very compact source\ncode lowers the threshold to extend the code and adapt it to every users’ individual\nneeds. This includes adding adapters to new source codes, adapting interaction with\nnew HPC clusters, and adding new UQ methods. Since users base UQ simulations on\ntheir own baseline codes and use different clusters, this modularity and extensibility is\nvital for PoUnce’s applicability.\n\nResearch based on PoUnce\n\nStudies on uncertainty quantification for cavity aeroacoustics (Kuhn et al., 2019) as well as\non hp-MLMC methods (Beck et al., 2020) are based on earlier versions of this software. A\npublication on uncertainty quantification for iced airfoil performance based on a recent version\nof the software is currently in preparation.\n\nAcknowledgements\nThe development of PoUnce was funded by the Elisabeth and Friedrich Boysen Foundation.\nPoUnce makes use of several libraries which we would like to acknowledge. This includes GNU\nparallel (Tange, 2011), chaospy (Feinberg & Langtangen, 2015) and pyKriging (Paulson &\nRagkousis, 2015).\n\nReferences\nAdams, B. M., Ebeida, M. S., Eldred, M. S., Jakeman, J. D., Swiler, L. P., Stephens, J.\nA., Vigil, D. M., Wildey, T. M., Bohnhoff, W. J., Eddy, J. P., Hu, K. T., Dalbey, K. R.,\nBauman, L. E., & Hough, P. D. (2014). Dakota, a multilevel parallel object-oriented\nframework for design optimization, parameter estimation, uncertainty quantification, and\nsensitivity analysis. https://doi.org/10.2172/1177077",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6279,
+   "char_end": 9301,
+   "text": "Beck, A., Dürrwächter, J., Kuhn, T., Meyer, F., Munz, C.-D., & Rohde, C. (2020). ℎ𝑝multilevel Monte Carlo methods for uncertainty quantification of compressible Navier-Stokes\nequations. SIAM J. Sci. Comput. 10.1137/18M1210575\nDebusschere, B. J., Najm, H. N., Pebay, P. P., Knio, O. M., Ghanem, R. G., & Le Maitre,\nO. P. (2004). Numerical challenges in the use of polynomial chaos representations for\nstochastic processes. SIAM J. Sci. Comput., 26(2), 698-719. https://doi.org/10.1137/\nS1064827503427741\nDebusschere, B., Sargsyan, K., Safta, C., & Chowdhary, K. (2017). The uncertainty quantification toolkit (UQTk). In R. Ghanem, D. Higdon, & H. Owhadi (Eds.), Handbook of\nuncertainty quantification (pp. 1807-1827). Springer.\nFeinberg, J., & Langtangen, H. P. (2015). Chaospy: An open source tool for designing methods\nof uncertainty quantification. J. Comput. Sci., 11, 46-57. https://doi.org/10.1016/j.jocs.\n2015.08.008\nGiles, M. B. (2008). Multilevel Monte Carlo path simulation. Oper. Res., 56(3), 607-617.\nhttps://doi.org/10.1287/opre.1070.0496\nHeinrich, S. (2001). Multilevel Monte Carlo methods. In Large-Scale Scientific Computing\n(pp. 58-67). Springer. https://doi.org/10.1007/3-540-45346-6_5\nKuhn, T., Dürrwächter, J., Meyer, F., Beck, A., Rohde, C., & Munz, C.-D. (2019). Uncertainty\nquantification for direct aeroacoustic simulations of cavity flows. J. Theor. Comput. Acoust.,\n27(01), 1850044. https://doi.org/10.1142/S2591728518500445\nMarelli, S., & Sudret, B. (2014). UQLab: A framework for uncertainty quantification in Matlab.\nAmerican Society of Civil Engineers, 2554-2563. https://doi.org/10.1061/9780784413609.\n257\nOlivier, A., Giovanis, D. G., Aakash, B. S., Chauhan, M., Vandanapu, L., & Shields, M. D.\n(2020). UQpy: A general purpose Python package and development environment for\nuncertainty quantification. J. Comput. Sci., 47, 101204. https://doi.org/10.1016/j.jocs.\n2020.101204\nPaulson, C., & Ragkousis, G. (2015). pyKriging: A Python Kriging toolkit. Zenodo. https:\n//doi.org/10.5281/zenodo.21389\nPeherstorfer, B., Willcox, K., & Gunzburger, M. (2016). Optimal model management for\nmultifidelity Monte Carlo estimation. SIAM J. Sci. Comput. https://doi.org/10.1137/\n15M1046472\nPeherstorfer, B., Willcox, K., & Gunzburger, M. (2018). Survey of multifidelity methods in\nuncertainty propagation, inference, and optimization. SIAM Rev. https://doi.org/10.1137/\n16M1082469\nRezaeiravesh, S., Vinuesa, R., & Schlatter, P. (2021). UQit: A Python package for uncertainty\nquantification (UQ) in computational fluid dynamics (CFD). Journal of Open Source\nSoftware, 6(60), 2871. https://doi.org/10.21105/joss.02871\nSukys, J., Rasthofer, U., Wermelinger, F., Hadjidoukas, P., & Koumoutsakos, P. (2017).\nOptimal fidelity multi-level Monte Carlo for quantification of uncertainty in simulations of\ncloud cavitation collapse. arXiv. https://arxiv.org/abs/1705.04374v1\nTange, O. (2011). GNU parallel - the command-line power tool. ;login: The USENIX\nMagazine, 36(1), 42-47. https://doi.org/10.5281/zenodo.16303",
+   "margin_text": ""
+  }
+ ]
+}

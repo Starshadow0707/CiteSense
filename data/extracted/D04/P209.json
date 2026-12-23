@@ -1,0 +1,264 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P209",
+ "doi": "10.21105/joss.03937",
+ "title": "WaveletsExt.jl: Extending the boundaries of wavelets in Julia",
+ "pdf_file": "data/pdfs/D04/10.21105.joss.03937.pdf",
+ "pdf_sha256": "e6c53d8b643e2608748c83f1449c0052f6f133d62fdd3b3ec2f304d7c8e88804",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 8,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 333,
+   "doc_offset": 333,
+   "heading_end": 340,
+   "bbox": [
+    166.9,
+    276.8,
+    228.2,
+    291.2
+   ],
+   "section_end": 1044
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1044,
+   "doc_offset": 1044,
+   "heading_end": 1061,
+   "bbox": [
+    166.9,
+    428.1,
+    293.0,
+    442.4
+   ],
+   "section_end": 2959
+  },
+  {
+   "heading": "Examples",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2959,
+   "heading_end": 2967,
+   "bbox": [
+    166.9,
+    100.2,
+    228.3,
+    114.5
+   ],
+   "section_end": 2969
+  },
+  {
+   "heading": "1. Redundant Wavelet Transforms",
+   "number": "1",
+   "level": 1,
+   "page": 2,
+   "page_offset": 10,
+   "doc_offset": 2969,
+   "heading_end": 3000,
+   "bbox": [
+    166.9,
+    134.1,
+    355.5,
+    146.1
+   ],
+   "section_end": 4083
+  },
+  {
+   "heading": "2. Best Basis Algorithms",
+   "number": "2",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 4083,
+   "heading_end": 4107,
+   "bbox": [
+    166.9,
+    99.5,
+    303.7,
+    111.5
+   ],
+   "section_end": 5626
+  },
+  {
+   "heading": "3. Denoising Algorithms",
+   "number": "3",
+   "level": 1,
+   "page": 4,
+   "page_offset": 472,
+   "doc_offset": 5626,
+   "heading_end": 5649,
+   "bbox": [
+    166.9,
+    445.1,
+    299.7,
+    457.1
+   ],
+   "section_end": 7194
+  },
+  {
+   "heading": "4. Feature Extraction",
+   "number": "4",
+   "level": 1,
+   "page": 5,
+   "page_offset": 713,
+   "doc_offset": 7194,
+   "heading_end": 7215,
+   "bbox": [
+    166.9,
+    612.5,
+    285.0,
+    624.5
+   ],
+   "section_end": 8938
+  },
+  {
+   "heading": "Reproducible Research",
+   "number": "",
+   "level": 1,
+   "page": 7,
+   "page_offset": 0,
+   "doc_offset": 8938,
+   "heading_end": 8959,
+   "bbox": [
+    166.9,
+    100.2,
+    315.0,
+    114.5
+   ],
+   "section_end": 9557
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 7,
+   "page_offset": 619,
+   "doc_offset": 9557,
+   "heading_end": 9573,
+   "bbox": [
+    166.9,
+    240.0,
+    291.7,
+    254.4
+   ],
+   "section_end": 9734
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 7,
+   "page_offset": 796,
+   "doc_offset": 9734,
+   "heading_end": 9744,
+   "bbox": [
+    166.9,
+    320.3,
+    237.6,
+    334.6
+   ],
+   "section_end": 12859
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 159.0,
+   "char_start": 0,
+   "char_end": 2957,
+   "text": "WaveletsExt.jl: Extending the boundaries of wavelets in\nJulia\nZeng Fung Liew∗1, Shozen Dan†2, and Naoki Saito3\n\n1 Department of Statistics, University of California, Davis, United States 2 Department of\nMathematics, Imperial College London, United Kingdom 3 Department of Mathematics, University\nof California, Davis, United States\n\nSummary\n\nWhether it is seismic surveys, ECG signals, stock market trends, or sensor data, the wavelet\nand wavelet packet transforms are powerful tools for signal analysis and classification with\nmany advantages over the conventional Fourier methods. Primary among them is the ability\nto extract information localized in both time and frequency domains, enabling multiresolution\nanalysis (Daubechies, 1992; Mallat, 2009). As such, wavelets and wavelet packets have\nbecome popular tools for computational harmonic analysis. WaveletsExt.jl was developed\nto augment Wavelets.jl (the existing wavelet toolbox for Julia) by providing routines for\nwavelet analysis, wavelet packet analysis, and associated utilities.\n\nStatement of Need\n\nJulia’s principal package for wavelets is Wavelets.jl (JuliaDSP/Wavelets.jl, 2021), which\nprovides the essential building blocks for data analysis using wavelets. These include 1-D,\n2-D, and 3-D wavelet transforms via filter banks or lifting, a range of thresholding functions,\nand other utilities. However, as a general-purpose package for wavelets, Wavelets.jl does\nnot include many targeted and sophisticated methods present in the literature.\nWaveletsExt.jl (Wavelets Extension) enlarges the wavelet toolbox for Julia by providing a\nhost of useful wavelet-based functions such as Stationary Wavelet Transform (Nason & Silverman, 1995), Autocorrelation Wavelet Transform (Saito & Beylkin, 1993), Local Discriminant\nBasis (Saito & Coifman, 1995), and Shift-invariant Wavelet Packet Decomposition (Cohen\net al., 1995). The package also contains denoising utilities such as SureShrink (Donoho &\nJohnstone, 1995) and Relative Error Shrink (Irion & Saito, 2017) as well as several data\nvisualization utilities.\nOne of the most distinguishing features of WaveletsExt.jl is the presence of algorithms for\nhandling an ensemble of input signals. Currently, Wavelets.jl implements best basis selection utilities for wavelet packets for a single input. However, it does not include methods for\nselecting a single best basis for a set of inputs with similar properties (e.g., signals or images\nbelonging to the same class), which is valuable for feature extraction and data compression. To\naddress this, WaveletsExt.jl implements the Joint Best Basis (JBB) (Wickerhauser, 1996)\nand the Least Statistically Dependent Basis (LSDB) (Saito, 2001), which provide approximations of the Principal Component Analysis (PCA) and Independent Component Analysis\n(ICA), respectively, in a computationally fast manner through a dictionary of orthonormal\nbases.\n\n∗co-first author\n†co-first author, corresponding author",
+   "margin_text": "DOI: 10.21105/joss.03937\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Brian McFee\nReviewers:\n• @lostanlen\n• @malmaud\n\nSubmitted: 11 November 2021\nPublished: 23 January 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2959,
+   "char_end": 4081,
+   "text": "Examples\n\n1. Redundant Wavelet Transforms\n\nWaveletsExt.jl implements several redundant wavelet transforms including Autocorrelation\nWavelet Transform (Saito & Beylkin, 1993) and Stationary Wavelet Transform (SWT) (Nason\n& Silverman, 1995). These transformations can be performed using the acdwt and sdwt\nfunctions, and the resulting decomposition can be visualized with the wiggle function included\nin WaveletsExt.jl.\n\nusing Plots, Wavelets, WaveletsExt\n\nx = zeros(1<<8) # Generate a unit impulse (dirac delta) signal\nx[128] = 1\nwt = wavelet(WT.db4) # Construct Daubechies 4-tap wavelet filter\n\n# ----- Autocorrelation Wavelet Transforms -----\ny = acdwt(x, wt)\np1 = wiggle(y) |> p -> plot!(p, yticks=1:9, title=\"Autocorrelation WT\")\n\n# ----- Stationary Wavelet Transforms -----\ny = sdwt(x, wt)\np2 = wiggle(y) |> p -> plot!(p, yticks=1:9, title=\"Stationary WT\")\n\n# Combine and save plot\np = plot(p1, p2, layout=(1,2), size=(600,300))\nsavefig(p, \"transforms.png\")\n\nFigure 1: “Wiggle” plots displaying the value of coefficients at each level of the autocorrelation and\n\nstationary wavelet transform for a unit impulse signal.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4083,
+   "char_end": 5152,
+   "text": "2. Best Basis Algorithms\n\nWaveletsExt.jl can select a best basis for a multiple signal input (i.e., an array of signals)\nthrough the Joint Best Basis (JBB) (Wickerhauser, 1996) or Least Statistically Dependent\nBasis (LSDB) (Saito, 2001) algorithms. The resulting best basis tree can be visualized using\nplot_tfbdry also included in WaveletsExt.jl.\n\nusing Plots, Wavelets, WaveletsExt\n\n# Generate 100 noisy heavysine signals of length 2￿\nx = generatesignals(:heavysine, 8) |>\nx -> duplicatesignals(x, 100, 2, true, 0.5)\n\n# Wavelet packet decomposition of all signals\nxw = wpdall(x, wt, 6)\n\n# ----- Joint Best Basis (JBB)\ntree = bestbasistree(xw, JBB())\np1 = plot_tfbdry(tree,\nnode_color=:green,\nline_color=:black,\nbackground_color=:white) |>\np -> plot!(p, title=\"JBB\")\n\n# ----- Least Statistically Dependent Basis (LSDB)\ntree = bestbasistree(xw, LSDB())\np2 = plot_tfbdry(tree,\nnode_color=:green,\nline_color=:black,\nbackground_color=:white) |>\np -> plot!(p, title=\"LSDB\")\n\n# Combine and save plot\np = plot(p1, p2, layout=(1,2), size=(600,300))\nsavefig(p, \"bestbasis.png\")",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5154,
+   "char_end": 6479,
+   "text": "Figure 2: The best basis trees of 100 HeaviSine signals (A sinusoid + two Heaviside step functions)\n(Buckheit & Donoho, 1995; Donoho & Johnstone, 1995) selected by the JBB and LSDB algorithms.\nEach row represents a decomposition level, where level 0 is the original input signal, and each cell\nrepresents a frequency subband (low to high frequency from left to right). The colored cells indicate\nthose subbands selected by the JBB (left) and the LSDB (right) algorithms.\n\n3. Denoising Algorithms\n\nWaveletsExt.jl contains two functions for denoising: denoise and denoiseall. The\nformer denoises a single signal input whereas the latter denoises multiple signal input. For\nmore examples of denoising algorithms in WaveletsExt.jl, see (Liew et al., 2021).\n\nusing Plots, Wavelets, WaveletsExt\n\n# Generate 6 circularly shifted HeaviSine signals\nx￿ = generatesignals(:heavisine, 8) |>\nx -> duplicatesignals(x, 6, 2, false)\n\n# Generate 6 noisy versions of the original signals\nx = generatesignals(:heavisine, 8) |>\nx -> duplicatesignals(x, 6, 2, true, 0.8)\n\n# Decompose each noisy signal\nxw = wpdall(x, wt)\n\n# Get best basis tree from the decomposition of signals\nbt = bestbasistree(xw, JBB())\n\n# Get best basis coefficients based on best basis tree\ny = bestbasiscoef(xw, bt)\n\n# Denoise all signals based on computed best basis tree",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6481,
+   "char_end": 7800,
+   "text": "x̂ = denoiseall(y, :wpt, wt, tree=bt)\n\n# Plot results\np1 = plot(title=\"Noisy Signals\")\nwiggle!(x￿, sc=0.7, FaceColor=:white, ZDir=:reverse)\nwiggle!(x, sc=0.7, FaceColor=:white, ZDir=:reverse)\n\np2 = plot(title=\"Denoised Signals\")\nwiggle!(x￿, sc=0.7, FaceColor=:white, ZDir=:reverse)\nwiggle!(x̂, sc=0.7, FaceColor=:white, ZDir=:reverse)\n\n# Combine and save plot\np = plot(p1, p2, layout=(1,2), size=(600,300))\nsavefig(p, \"denoising.png\")\n\nFigure 3: Left: HeaviSine signals with Gaussian noise. Black lines represent the original (non-noisy)\nsignal. Right: Simultaneously denoised signals using the JBB algorithm with a universal thresholding\nconstant determined by the VisuShrink method (Donoho & Johnstone, 1994).\n\n4. Feature Extraction\n\nFor signal classification problems, users can extract distinguishing features localized in both\nthe time and frequency domains using the Local Discriminant Basis (LDB) algorithm. Further\ndetails can be found in the original papers by Saito and his collaborators (Saito et al., 2002;\nSaito & Coifman, 1995) as well as the interactive tutorial (Dan et al., 2021).\n\nusing Plots, Wavelets, WaveletsExt\n\n# Generate 100 signals for each class of cylinder-bell-funnel\nX, y = generateclassdata(ClassData(:cbf, 100, 100, 100))\n# View sample signals and how each class differs from one another",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7802,
+   "char_end": 8936,
+   "text": "cylinder = wiggle(X[:,1:5], sc=0.3, EdgeColor=:white, FaceColor=:white)\nplot!(cylinder, yticks=1:5, ylabel=\"Cylinder\")\nbell = wiggle(X[:,101:105], sc=0.3, EdgeColor=:white, FaceColor=:white)\nplot!(bell, yticks=1:5, ylabel=\"Bell\")\nfunnel = wiggle(X[:,201:205], sc=0.3, EdgeColor=:white, FaceColor=:white)\nplot!(funnel, yticks=1:5, ylabel=\"Funnel\")\np1 = plot(cylinder, bell, funnel, layout=(3,1))\n\n# Instantiate the LDB object\nwt = wavelet(WT.coif4)\nldb = LocalDiscriminantBasis(\nwt=wt,\nmax_dec_level=6,\ndm=SymmetricRelativeEntropy(),\nen=TimeFrequency(),\ndp=BasisDiscriminantMeasure(),\ntop_k=10,\nn_features=10 # Number of features to extract\n)\n\n# Extract features using LDB\nX̂ = fit_transform(ldb, X, y)\n\n# Plot the best basis for feature extraction\np2 = plot_tfbdry(ldb.tree,\nnode_color=:green,\nline_color=:black,\nbackground_color=:white)\nplot!(p2, title=\"Basis Selection using LDB\")\n\n# Combine and save plot\np = plot(p1, p2, size=(600,300))\nsavefig(p, \"ldb.png\")\n\nFigure 4: Left: Examples of Cylinder, Bell, and Funnel signals. Right: The best basis tree selected\n\nby the LDB algorithm for discriminating the three classes of signals.",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8938,
+   "char_end": 11778,
+   "text": "Reproducible Research\n\nWaveletsExt.jl was partially inspired by the WaveLab library in MATLAB, which was developed to enable reproducible wavelet research (Buckheit & Donoho, 1995). In this spirit, we\nwrote a series of tutorials, examples, and experiments using Pluto.jl (Dan et al., 2021; Liew\net al., 2021), a platform with which Julia users can create and share reactive documents (Van\nder Plas, 2021). By downloading and running these so-called Pluto notebooks, researchers and\nstudents alike can reproduce the results of our research and interactively adjust parameters to\nsee the changes in experiment outcomes.\n\nAcknowledgements\n\nThis project was partially supported by the following grants from the US National Science\nFoundation: DMS-1148643; DMS-1418779; DMS-1912747; and CCF-1934568.\n\nReferences\n\nBuckheit, J. B., & Donoho, D. L. (1995). WaveLab and Reproducible Research. In A.\nAntoniadis & G. Oppenheim (Eds.), Wavelets and Statistics (pp. 55-81). Springer.\nhttps://doi.org/10.1007/978-1-4612-2544-7_5\nCohen, I., Raz, S., & Malah, D. (1995). Shift invariant wavelet packet bases. 1995 International Conference on Acoustics, Speech, and Signal Processing, 2, 1081-1084 vol.2.\nhttps://doi.org/10.1109/ICASSP.1995.480422\nDan, S., Liew, Z. F., & Saito, N. (2021). Feature extraction for signal classification with\nlocal discriminant basis. In GitHub repository. GitHub. https://github.com/UCD4IDS/\nLDBExperiment\nDaubechies, I. (1992). Ten Lectures on Wavelets. Society for Industrial & Applied Mathematics. https://doi.org/10.1137/1.9781611970104\nDonoho, D. L., & Johnstone, I. M. (1994). Ideal spatial adaptation by wavelet shrinkage.\nBiometrika, 81(3), 425-455. https://doi.org/10.1093/biomet/81.3.425\nDonoho, D. L., & Johnstone, I. M. (1995). Adapting to Unknown Smoothness via Wavelet\nShrinkage. Journal of the American Statistical Association, 90(432), 1200-1224. https:\n//doi.org/10.2307/2291512\nIrion, J., & Saito, N. (2017). Efficient Approximation and Denoising of Graph Signals Using\nthe Multiscale Basis Dictionaries. IEEE Transactions on Signal and Information Processing\nover Networks, 3(3), 607-616. https://doi.org/10.1109/TSIPN.2016.2632039\nJuliaDSP/Wavelets.jl. (2021). Julia DSP. https://github.com/JuliaDSP/Wavelets.jl\nLiew, Z. F., Dan, S., & Saito, N. (2021). Denoising experiment using wavelet transforms,\nautocorrelation wavelet transforms, stationary wavelet transforms. In GitHub repository.\nGitHub. https://github.com/UCD4IDS/WaveletsDenoisingExperiment\nMallat, S. (2009). A wavelet tour of signal processing (third edition). Academic Press.\nhttps://doi.org/10.1016/B978-0-12-374370-1.50001-9\nNason, G. P., & Silverman, B. W. (1995). The Stationary Wavelet Transform and some\nStatistical Applications (A. Antoniadis & G. Oppenheim, Eds.; pp. 281-299). Springer.\nhttps://doi.org/10.1007/978-1-4612-2544-7_17",
+   "margin_text": ""
+  },
+  {
+   "page": 8,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11780,
+   "char_end": 12859,
+   "text": "Saito, N. (2001).\nImage approximation and modeling via least statistically dependent\nbases. Pattern Recognition, 34(9), 1765-1784. https://doi.org/10.1016/S0031-3203(00)\n00116-3\nSaito, N., & Beylkin, G. (1993). Multiresolution representations using the autocorrelation\nfunctions of compactly supported wavelets. IEEE Transactions on Signal Processing,\n41(12), 3584-3590. https://doi.org/10.1109/78.258102\nSaito, N., & Coifman, R. R. (1995). Local discriminant bases and their applications. Journal of\nMathematical Imaging and Vision, 5(4), 337-358. https://doi.org/10.1007/BF01250288\nSaito, N., Coifman, R. R., Geshwind, F. B., & Warner, F. (2002). Discriminant feature\nextraction using empirical probability density estimation and a local basis library. Pattern\nRecognition, 35(12), 2841-2852. https://doi.org/10.1016/S0031-3203(02)00019-5\nVan der Plas, F. (2021). Pluto.jl. In GitHub repository. GitHub. https://github.com/fonsp/\nPluto.jl\nWickerhauser, M. V. (1996). Adapted Wavelet Analysis: From Theory to Software. A K\nPeters/CRC Press. https://doi.org/10.1201/9781439863619",
+   "margin_text": ""
+  }
+ ]
+}

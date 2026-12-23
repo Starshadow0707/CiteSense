@@ -1,0 +1,118 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P564",
+ "doi": "10.21105/joss.02183",
+ "title": "Scripts for Easier Use of Spice (SEUS): A Perl script package for simulating and creating batches of circuit netlists for Monte Carlo simulations when using Ngspice or Ngspice-based simulators",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.02183.pdf",
+ "pdf_sha256": "32b279c1a418b322ac5626eee7d24bc95fcea2d1878b79ca646e285a7287e31d",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 284,
+   "doc_offset": 284,
+   "heading_end": 296,
+   "bbox": [
+    166.9,
+    302.6,
+    247.7,
+    317.0
+   ],
+   "section_end": 1268
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1268,
+   "doc_offset": 1268,
+   "heading_end": 1285,
+   "bbox": [
+    166.9,
+    490.5,
+    293.0,
+    504.8
+   ],
+   "section_end": 2616
+  },
+  {
+   "heading": "Availability and Support",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2616,
+   "heading_end": 2640,
+   "bbox": [
+    166.9,
+    100.2,
+    324.2,
+    114.5
+   ],
+   "section_end": 3376
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 760,
+   "doc_offset": 3376,
+   "heading_end": 3392,
+   "bbox": [
+    166.9,
+    270.5,
+    291.7,
+    284.8
+   ],
+   "section_end": 3852
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1236,
+   "doc_offset": 3852,
+   "heading_end": 3862,
+   "bbox": [
+    166.9,
+    386.6,
+    237.6,
+    400.9
+   ],
+   "section_end": 5494
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 158.0,
+   "char_start": 0,
+   "char_end": 2614,
+   "text": "Scripts for Easier Use of Spice (SEUS): A Perl script\npackage for simulating and creating batches of circuit\nnetlists for Monte Carlo simulations when using Ngspice\nor Ngspice-based simulators\n\nMichael A. Turi1\n\n1 Computer Engineering Program, California State University, Fullerton\n\nIntroduction\n\nSpice, or Spice-based, circuit simulators are typically used to simulate electronic circuits at\nthe transistor level. There are many Spice simulators available, with Ngspice being a popular\nopen-source Spice option (“Ngspice, the open source Spice circuit simulator,” n.d.). This\nPerl script package, Scripts for Easier Use of Spice, or SEUS, allows users to more easily\nrun Ngspice to simulate and create batches of circuit netlists for Monte Carlo simulations\n(“SEUS,” n.d.). Monte Carlo simulations are used in many fields; these are often used in circuit\ndesign to simulate the effects of process, voltage, and/or temperature (PVT) variations on\ncircuits. Process variations are important because they may change the physical dimensions\nof transistors or other devices and affect the intended operation and/or performance of a\ncircuit. Likewise, variations in operational voltages and temperatures may affect the intended\noperation and/or performance of a circuit.\n\nStatement of Need\n\nNgspice and many other current Spice simulators support Monte Carlo simulations. However,\nsome older Spice simulators or Spice-based simulators, such as University of Florida’s Spice3-\nUFDG (Linux version 3.71) (Fossum et al., 2004; Fossum, Trivedi, Chowdhury, Kim, & Zhang,\n2006), do not provide this support. Without SEUS, a user cannot use Monte Carlo simulations\nto analyze the effects of PVT variations when using this Spice3-UFDG simulator and its builtin model for FinFET, or tri-gate, transistor technology. Lack of simulation support can occur\nwith Spice-based simulators for alternative technologies, such as FinFETs. SEUS was originally\ndesigned to add Monte Carlo simulation support to the Spice3-UFDG simulator, but has since\nbeen revised to work with current versions of Ngspice.\nSEUS offers users Monte Carlo support with Ngspice or Ngspice-based simulators, which is\nespecially useful when the simulator lacks native Monte Carlo simulation support. The Monte\nCarlo initialization algorithm used by init_batch_seus.pl is already published (Turi & Delgado-\nFrias, 2017a), and the SEUS package enabled the use of Monte Carlo simulations for a few\nengineering publications (Turi & Delgado-Frias, 2017b, 2020). SEUS can enable additional\nresearch or exploration by analyzing PVT variation effects on circuit designs.",
+   "margin_text": "DOI: 10.21105/joss.02183\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Viviane Pons\nReviewers:\n• @mzszym\n• @victorvalgenti\n\nSubmitted: 30 December 2019\nPublished: 08 September 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2616,
+   "char_end": 5494,
+   "text": "Availability and Support\n\nThe SEUS Perl script package is found at the git repository at (“SEUS,” n.d.) and is licensed\nunder version 3 of the GNU Affero General Public License. Please refer to the README\nin the repository and the script documentation for information about installing and using\nthis package; documentation for each script is available via HTML files and manual pages\nafter installing the package or by using the perldoc command with the script’s name (e.g.,\nperldoc seus.pl).\nTo contribute to the SEUS package or seek support, please contact the author via the repository\nor via the email address in the documentation. An issue tracker is available in the repository\nto report a bug or request a feature or enhancement (“SEUS issues,” n.d.).\n\nAcknowledgements\n\nThe author wishes to acknowledge Jose G. Delgado-Frias of the School of Electrical Engineering and Computer Science at Washington State University for a doctoral assistantship under\nhis supervision and for his ideas on FinFET circuit design and simulation, which drove the\ndevelopment of this project. The author also wishes to thank the reviewers and editors for\ntheir efforts and for their helpful comments to improve this paper and the software package.\n\nReferences\n\nFossum, J. G., Ge, L., Chiang, M.-H., Trivedi, V. P., Chowdhury, M. M., Mathew, L., Workman, G. O., et al. (2004). A process/physics-based compact model for nonclassical CMOS\ndevice and circuit design. Solid-State Electronics, 48(6), 919-926. doi:10.1016/j.sse.2003.\n12.030\nFossum, J. G., Trivedi, V. P., Chowdhury, M. M., Kim, S.-H., & Zhang, W. (2006).\nRecent upgrades and applications of UFDG (Vol.\n3, pp.\n674-679).\nTechnical\nProceedings of the 2006 NSTI Nanotechnology Conference and Trade Show (Workshop on Compact Modeling). Retrieved from https://briefs.techconnect.org/papers/\nrecent-upgrades-and-applications-of-ufdg/\nNgspice, the open source Spice circuit simulator. (n.d.). http://ngspice.sourceforge.net/.\nSEUS issues. (n.d.). https://bitbucket.org/miketuri/perl-spice-sim-seus/issues.\nSEUS: Scripts for easier use of Spice.\n(n.d.).\nhttps://bitbucket.org/miketuri/\nperl-spice-sim-seus/.\nTuri, M. A., & Delgado-Frias, J. G. (2017a). An implemented, initialization algorithm for\nmany-dimension, Monte Carlo circuit simulations using Spice. IEEE 7th Annual Computing and Communication Workshop and Conference (CCWC). doi:10.1109/CCWC.2017.\n7868469\nTuri, M. A., & Delgado-Frias, J. G. (2017b). Full-VDD and near-threshold performance of\n8T FinFET SRAM cells. Integration, the VLSI Journal, 57(2), 169-183. doi:10.1016/j.\nvlsi.2016.12.003\nTuri, M. A., & Delgado-Frias, J. G. (2020). Effective low leakage 6T and 8T FinFET SRAMs:\nUsing cells with reverse-biased FinFETs, near-threshold operation, and power gating. IEEE\nTransactions on Circuits and Systems II: Express Briefs, 67(4), 765-769. doi:10.1109/\nTCSII.2019.2922921",
+   "margin_text": ""
+  }
+ ]
+}

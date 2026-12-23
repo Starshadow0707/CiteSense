@@ -1,0 +1,145 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P569",
+ "doi": "10.21105/joss.03324",
+ "title": "bwsample: Processing Best-Worst Scaling data",
+ "pdf_file": "data/pdfs/D10/10.21105.joss.03324.pdf",
+ "pdf_sha256": "7edee583793181e773a03052a2e1c0a1c19326eb2de677a7de9f0d35ecd73f1a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 134,
+   "doc_offset": 134,
+   "heading_end": 141,
+   "bbox": [
+    166.9,
+    236.9,
+    228.2,
+    251.2
+   ],
+   "section_end": 346
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 346,
+   "doc_offset": 346,
+   "heading_end": 363,
+   "bbox": [
+    166.9,
+    328.9,
+    289.7,
+    343.2
+   ],
+   "section_end": 1069
+  },
+  {
+   "heading": "Software Features",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 1069,
+   "heading_end": 1086,
+   "bbox": [
+    166.9,
+    101.2,
+    248.7,
+    111.1
+   ],
+   "section_end": 2333
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1264,
+   "doc_offset": 2333,
+   "heading_end": 2349,
+   "bbox": [
+    166.9,
+    316.3,
+    291.7,
+    330.7
+   ],
+   "section_end": 2459
+  },
+  {
+   "heading": "Software Dependencies",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1390,
+   "doc_offset": 2459,
+   "heading_end": 2480,
+   "bbox": [
+    166.9,
+    396.9,
+    319.0,
+    411.3
+   ],
+   "section_end": 2800
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1731,
+   "doc_offset": 2800,
+   "heading_end": 2810,
+   "bbox": [
+    166.9,
+    529.3,
+    237.6,
+    543.7
+   ],
+   "section_end": 4799
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 159.0,
+   "char_start": 0,
+   "char_end": 1067,
+   "text": "bwsample: Processing Best-Worst Scaling data\nUlf A. Hamster1\n\n1 Berlin-Brandenburgische Akademie der Wissenschaften, Berlin, Germany\n\nSummary\n\nbwsample is a Python package that provides algorithms to sample best-worst scaling sets\n(BWS sets), extract and count pairwise comparisons from user-evaluated BWS sets, and\ncompute rankings and scores.\n\nStatement of need\n\nWe are using the bwsample package as part of an Active Learning experiment in which\nlinguistics experts and lay people (crowdsourcing) judge sentences examples with the Best-\nWorst Scaling (BWS) method (Fig. 1). BWS is “… the cognitive process by which respondents\nrepeatedly choose the two objects in varying sets of three or more objects that they feel exhibit\nthe largest perceptual difference on an underlying continuum of interest” (Finn & Louviere,\n1992, p. 13). In our context, BWS is primarily used as a means of data collection that is\nmore economically efficient than using pairwise comparison user interfaces (Hamster, 2021).\n\nFigure 1: Using bwsample (bws) in an Active Learning experiment.",
+   "margin_text": "DOI: 10.21105/joss.03324\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mikkel Meyer Andersen\n\nReviewers:\n• @ejhigson\n• @jakryd\n\nSubmitted: 13 March 2021\nPublished: 23 August 2021\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 1069,
+   "char_end": 3918,
+   "text": "Software Features\n\nThe sampling algorithms ensure overlapping BWS sets, and are deployed in the REST API\nfor a Web App. Overlaps are required for counting pairs by logical inference (Hamster, 2021).\nA possible question is how many items have to be shown twice a) initially, and b) after the\npair frequency database grew over time to gather reasonable amounts of counting or resp.\nfrequency data? The implemented counting algorithms can distinguish between 3 types of\ndirectly extract pairs and 7 types of logically inferred pairs. This creates an opportunity\nfor further analysis, e.g., to detect inconsistent evaluations (Hamster, 2021), or to assign\nweights to different types of pairs. To compute rank items from pairwise comparison data,\nfive algorithms are available: a) Eigenvector estimation of the reciprocal pairwise comparison\nmatrix as scores (Saaty, 2003), b) MLE estimation of the Bradley-Terry-Luce probability model\n(Hunter, 2004, pp. 386-387), c) Simple ratios for each pair and sum the ratios for each item,\nd) Chi-Squared based p-value for each pair and sum 1 minus p-values for each item, and e)\nEstimation of the transition probability that the next element is better. All ranking algorithms\nare implemented based on sparse matrix operations.\n\nAcknowledgements\n\nThis work was funded by the Deutsche Forschungsgemeinschaft (DFG, German Research\nFoundation) - 433249742.\n\nSoftware Dependencies\n\nbwsample is written in Python 3.6+ (Van Rossum & Drake, 2009) and uses the following\nsoftware packages:\n\n• NumPy, https://github.com/numpy/numpy (Harris et al., 2020)\n• SciPy, https://github.com/scipy/scipy (Virtanen et al., 2020)\n• scikit-learn, https://github.com/scikit-learn/scikit-learn (Pedregosa et al., 2011)\n\nReferences\n\nFinn, A., & Louviere, J. J. (1992). Determining the Appropriate Response to Evidence of\nPublic Concern: The Case of Food Safety. Journal of Public Policy & Marketing, 11(2),\n12-25. https://doi.org/10.1177/074391569201100202\nHamster, U. (2021). Extracting Pairwise Comparisons Data from Best-Worst Scaling Surveys\nby Logical Inference. OSF Preprints. https://doi.org/10.31219/osf.io/qkxej\nHarris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau,\nD., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk,\nM. H. van, Brett, M., Haldane, A., Río, J. F. del, Wiebe, M., Peterson, P., … Oliphant,\nT. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https:\n//doi.org/10.1038/s41586-020-2649-2\nHunter, D. R. (2004). MM algorithms for generalized Bradley-Terry models. The Annals of\nStatistics, 32(1), 384-406. https://doi.org/10.1214/aos/1079120141\nPedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel,\nM., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau,",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3920,
+   "char_end": 4799,
+   "text": "D., Brucher, M., Perrot, M., & Duchesnay, E. (2011). Scikit-learn: Machine learning in\nPython. Journal of Machine Learning Research, 12, 2825-2830.\nSaaty, T. L. (2003). Decision-making with the AHP: Why is the principal eigenvector necessary. European Journal of Operational Research, 145(1), 85-91. https://doi.org/10.\n1016/S0377-2217(02)00227-8\nVan Rossum, G., & Drake, F. L. (2009).\nPython 3 reference manual.\nCreateSpace.\nISBN: 1441412697\nVirtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D.,\nBurovski, E., Peterson, P., Weckesser, W., Bright, J., Walt, S. J. van der, Brett, M.,\nWilson, J., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E.,\n… Mulbregt, P. van. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in\nPython. Nature Methods, 17(3), 261-272. https://doi.org/10.1038/s41592-019-0686-2",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P084",
+ "doi": "10.21105/joss.01774",
+ "title": "widgyts: Custom Jupyter Widgets for Interactive Data Exploration with yt",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.01774.pdf",
+ "pdf_sha256": "10891e7a7149422d669c4ecf28a43273e0d184f75396df9d23213f36f59a786a",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 245,
+   "doc_offset": 245,
+   "heading_end": 252,
+   "bbox": [
+    166.9,
+    269.8,
+    228.2,
+    284.1
+   ],
+   "section_end": 1441
+  },
+  {
+   "heading": "Motivation",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1441,
+   "doc_offset": 1441,
+   "heading_end": 1451,
+   "bbox": [
+    166.9,
+    499.2,
+    238.4,
+    513.6
+   ],
+   "section_end": 5198
+  },
+  {
+   "heading": "The WebAssembly Backend",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2109,
+   "doc_offset": 5198,
+   "heading_end": 5221,
+   "bbox": [
+    166.9,
+    632.4,
+    350.1,
+    646.7
+   ],
+   "section_end": 6415
+  },
+  {
+   "heading": "Results",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 527,
+   "doc_offset": 6415,
+   "heading_end": 6422,
+   "bbox": [
+    166.9,
+    196.3,
+    213.9,
+    210.7
+   ],
+   "section_end": 8356
+  },
+  {
+   "heading": "Conclusions",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 267,
+   "doc_offset": 8356,
+   "heading_end": 8367,
+   "bbox": [
+    166.9,
+    160.2,
+    243.3,
+    174.6
+   ],
+   "section_end": 8935
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 846,
+   "doc_offset": 8935,
+   "heading_end": 8951,
+   "bbox": [
+    166.9,
+    299.7,
+    291.7,
+    314.0
+   ],
+   "section_end": 9236
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1147,
+   "doc_offset": 9236,
+   "heading_end": 9246,
+   "bbox": [
+    166.9,
+    403.4,
+    237.6,
+    417.7
+   ],
+   "section_end": 10873
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 160.0,
+   "char_start": 0,
+   "char_end": 3087,
+   "text": "widgyts: Custom Jupyter Widgets for Interactive Data\nExploration with yt\n\nMadicken Munk1 and Matthew J. Turk1\n\n1 National Center for Supercomputing Applications, University of Illinois at Urbana-Champaign.\n1205 W Clark St, Urbana, IL USA 61801\n\nSummary\n\nwidgyts is a custom Jupyter widget library to assist in interactive data visualization and\nexploration with yt. yt (Turk et al., 2011) is a python package designed to read, process,\nand visualize multidimensional scientific data. yt allows users to ingest and visualize data from\na variety of scientific domains with a nearly identical set of commands. Often, these datasets\nare large, sparse, complex, and located remotely. Creating a publication-quality figure of\nan area of interest for this data may take numerous exploratory visualizations and subsequent\nparameter-tuning events. The widgyts package allows for interactive exploratory visualization\nwith yt, enabling users to more readily determine which parameters and selections they need\nto best display their data.\nThe widgyts package is built on the ipywidgets (Grout, Frederic, Corlay, & Ragan-Kelley,\n2019) framework, which allows yt users to browse their data using a Jupyter notebook or a\nJupyterlab instance. widgyts is developed on GitHub in the Data Exploration Lab organization. Issues, questions, new feature requests, and any other relevant discussion can be found\nat the source code repository (Munk & Turk, 2019).\n\nMotivation\n\nData visualization and manipulation are integral to scientific discovery. A scientist may slice\nand pan through various regions of a dataset before finding a region they wish to share with\ncolleagues. These events may also require shifting colormap settings, like the scale, type, or\nbounds, before the features are highlighted to effectively convey a message. Each of these\ninteractions will require a new image to be calculated and displayed.\nA number of packages in the python ecosystem use interactivity to help users parameter-tune\ntheir visualizations. Matplotlib (Hunter, 2007) and ITK (Ibanez et al., 2019) have custom\nwidgets build on the ipywidgets framework (Corlay, Silvester, et al., 2019; McCormick et al.,\n2020) that act as supplements to their plots. This is the principle that widgyts follows as well.\nOther libraries like Bokeh (Bokeh Development Team, 2019) distribute interactive javascriptbacked widgets. Other frameworks like bqplot (Corlay, Sunkara, et al., 2019) have every plot\nreturned with interactive features. The packages named here are by no means comprehensive;\nthe python ecosystem is rich with interactive tools for visualization. However, it is illustrative\nof the need and investment in interactivity for the visualization community.\nA common user case for visualization is to have data stored remotely on a server and some\ninterface with which to interact with the data over the web. Because every plot interaction\nrequires a new image calculation, this may result in significant data transfer needs. For\nthis case, a request is sent to the server, which calculates the images, with every new plot",
+   "margin_text": "DOI: 10.21105/joss.01774\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Lorena Pantano\nReviewers:\n• @harpolea\n• @KayleighRutherford\n\nSubmitted: 18 September 2019\nPublished: 29 January 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3089,
+   "char_end": 5886,
+   "text": "interaction. When the request is sent the server calculates a new image, serializes it, and\nthe image is sent back to the client. The total time to generate one image can generally be\nexpressed as T server , where\n\nt server = t request + t image calc, server + t pull, image + t display :\n\nThe total compute time spent on image generation is T server = n ∗ t server , where n is the\nnumber of interactions with the figure.\nwidgyts modifies this process by shifting image calculation to occur client-side in the browser.\nRather than image serialization and calculation happening on a remote server, a portion of the\noriginal data is uploaded into the WebAssembly backend of widgyts. The time to calculate\nimage client-side can be expressed as:\n\nt client = t request + t pull,data + t image calc, client + t display :\n\nSubsequent interactions (n) with the image only affect the final two terms of the equation, so\n\nT client = t request + t pull,data + n ∗ [t image calc, client + t display ]:\n\nThus, this becomes advantageous as\n\nT client < T server\n\nor\n\nn ∗ t image calc, client + t pull, data < n ∗ [t image calc, server + t pull, image ]:\n\nThe time to pull an image or data is dependent on the data size and the transfer rate.\nT client will be lower than T server as the number of interactions n grows, as the size of the\nimage (data image ) grows, and as the time to calculate the image on the client t image calc, client\ndecreases.\nMoving image calculation to the client requires a large initial cost of transferring a portion\nof the original data to the client, which may be substantially larger than the size of a single\nimage. However, a dataset with sparse regions will be more efficient to transfer to the client\nand subsequently calculate and pixelize there. Pixelizing a dataset with large, sparse regions\nof low resolution, such as one calculated from an adaptive mesh, with a fixed higher resolution\nwill require recalculating and sending pixel values for a region that may only be represented\nby a single value. Thus, for certain data representations this methodology also becomes\nadvantageous.\n\nThe WebAssembly Backend\n\nTo allow for efficient data loading into the browser we chose to use Rust compiled to WebAssembly. The WebAssembly backing of widgyts allows for binary, zero-copy storage of\nloaded data on the client side, and WebAssembly has been designed to interface well with\nJavaScript. Further, the primitive structure of WebAssembly reduces the time to calculate\nthe image in the browser, thus reducing the time to calculate the image client-side. Finally,\nWebAssembly is executed in a sandboxed environment separate from other processes and is\nmemory safe. At the time of writing, widgyts is the only webassembly-native backed visualization widget in the python ecosystem.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5888,
+   "char_end": 8087,
+   "text": "While yt can access data at an arbitrary location within the dataset, widgyts is structured\nto access any data within a 2D slice. Thus, only a slice of the data is uploaded client-side, not\nthe entire dataset. For the large, sparse datasets that widgyts has been designed for, it would\nbe infeasible to upload the entire dataset into the browser. A new slice in the third dimension\nwill require an additional data upload from the server. Therefore, not all exploration of the\ndataset can be performed exclusively client-side.\n\nResults\n\nThe following image is a simple timing comparison between using yt with the Jupyter widgets\npackage ipywidgets and using the widgyts package on the same dataset. The dataset is\nthe IsolatedGalaxy dataset; a commonly used example in the yt documentation consisting of\na galaxy simulation perfomed on an adaptive mesh. The dataset has variable resolution and is\nsparse near the domain boundaries. A notebook is included in the widgyts repository (Munk\n& Turk, 2019) for one interested in replicating this analysis.\n\nFigure 1: A timing comparison between using ipywidgets with yt and widgyts on the IsolatedGalaxy\ndataset distributed with yt. The image generated by each tool is 512x512 pixels. Each timing point\nis based on a number of panning interactions in x, averaged over 10 measurements. The data points\nare accompanied by a 95% confidence interval.\n\nWhile widgyts outperforms the implementation of ipywidgets with yt that we wrote for\nthis paper, there are a number of factors that may affect these timing results beyond loading\nthe data in the browser. In the Jupyter widgets implementation we are using yt functionality\nto recalculate image and convert it into a .png, which is being done in WebAssembly in\nwidgyts. This is the most extreme example of reducing the time to compute in the browser,\nbecause almost no computation is being performed browser-side in the ipywidgets case.\nThis calculation was performed locally, so while the data is being transfered continuously to\nthe browser with the Jupyter widgets implementation, the timing results may become more\ndisparate with a slower data transfer time from a remote server. Other packages with custom",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8089,
+   "char_end": 10873,
+   "text": "tools for interactivity may be faster than the naive implementation with ipywidgets that\nwe’ve included here. However, these results remain an illustrative example that loading data\ninto the browser and performing image recalculation in the browser is advantageous.\n\nConclusions\n\nIn this paper we introduced widgyts, a custom widget library to interactively visualize and\nexplore data with yt. widgyts makes large, sparse, data exploration accessible by passing\ndata to the browser with WebAssembly, allowing for image generation to occur client-side. As\nthe number of interactions from the user increases and as datasets vary in sparsity, widgyts’\nfeatures will allow for faster responsiveness. This will reduce the use of expensive compute\nresources (like those of a lab or campus cluster) and move parameter-tuning events to a local\nmachine.\n\nAcknowledgements\n\nWe would like to acknowledge the contributions to this project from other developers, including\nNathanael Claussen, Kacper Kowalik, and Vasu Chaudhary. This work was supported by\nthe Gordon and Betty Moore Foundation’s Data-Driven Discovery Initiative through Grant\nGBMF4561 (MJT).\n\nReferences\n\nBokeh Development Team. (2019). Bokeh: Python library for interactive visualization.\nBokeh. Retrieved from https://bokeh.org/\nCorlay, S., Silvester, S., martinRenou, Boone, K., Caswell, T. A., Nielsen, J. H., Sundell,\nE., et al. (2019, November). Jupyter-matplotlib. Matplotlib Developers. Retrieved from\nhttps://github.com/matplotlib/jupyter-matplotlib\nCorlay, S., Sunkara, S., Madeka, D., Menegaux, R., Cherukuri, C., Grout, J., & Mabille,\nJ. (2019, November). Bqplot: Plotting for jupyter. Bloomberg. Retrieved from https:\n//github.com/bloomberg/bqplot\nGrout, J., Frederic, J., Corlay, S., & Ragan-Kelley, M. (2019, September). Ipywidgets. Jupyter\nWidgets. Retrieved from https://github.com/jupyter-widgets/ipywidgets\nHunter, J. D. (2007). Matplotlib: A 2D graphics environment. Computing in Science &\nEngineering, 9(3), 90-95. doi:10.1109/MCSE.2007.55\nIbanez, L., Lorensen, B., McCormick, M., King, B., Blezek, D., Johnson, H., Lowekamp, B.,\net al. (2019). InsightSoftwareConsortium/itk: ITK 5.0.1. Zenodo. doi:10.5281/zenodo.\n3351620\nMcCormick, M., Musy, M., Mader, K., Chen, D., Sullivan, B., Chandradevan, R., Fillion-\nRobin, J.-C., et al. (2020). InsightSoftwareConsortium/itkwidgets: itkwidgets 0.24.2.\nZenodo. doi:10.5281/zenodo.3603359\nMunk, M., & Turk, M. J. (2019, July). Widgyts. Data Exploration Lab. Retrieved from\nhttps://github.com/data-exp-lab/widgyts\nTurk, M. J., Smith, B. D., Oishi, J. S., Skory, S., Skillman, S. W., Abel, T., & Norman,\nM. L. (2011). yt: A Multi-code Analysis Toolkit for Astrophysical Simulation Data. The\nAstrophysical Journal Supplement Series, 192, 9. doi:10.1088/0067-0049/192/1/9",
+   "margin_text": ""
+  }
+ ]
+}

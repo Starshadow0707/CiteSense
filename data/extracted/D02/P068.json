@@ -1,0 +1,59 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P068",
+ "doi": "10.21105/joss.00280",
+ "title": "AmgXWrapper: An interface between PETSc and the NVIDIA AmgX library",
+ "pdf_file": "data/pdfs/D02/10.21105.joss.00280.pdf",
+ "pdf_sha256": "e1de235f7fc834cfb63979c12b04f45173beb6a66e082fb64d16a6d66b9b4893",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 1,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 142,
+   "doc_offset": 142,
+   "heading_end": 149,
+   "bbox": [
+    166.9,
+    248.3,
+    228.2,
+    262.6
+   ],
+   "section_end": 1683
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1683,
+   "doc_offset": 1683,
+   "heading_end": 1693,
+   "bbox": [
+    166.9,
+    529.6,
+    237.5,
+    544.0
+   ],
+   "section_end": 2197
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2197,
+   "text": "AmgXWrapper: An interface between PETSc and the\nNVIDIA AmgX library\nPi-Yueh Chuang1 and Lorena A. Barba1\n\n1 The George Washington University\n\nSummary\n\nThis code provides access to multi-GPU computing from PETSc-based applications, using NVIDIA’s AmgX library. The PETSc (Portable, Extensible Toolkit for Scientific\nComputation) library, developed by Argonne National Laboratory, is a very popular\nhigh-performance software through for scientific applications modeled by partial differential equations (Balay et al. 2016). It executes in distributed systems via message-passing\ncommunications with MPI. NVIDIA’s AmgX library is a multi-GPU linear-algebra package that supports multigrid preconditioners and Krylov solvers. Because PETSc lacks\nsupport for modern heterogeneous platforms (GPU+CPU), AmgX can be a good option\nfor adding GPU computing to PETSc applications. Incorporating AmgX into PETSc\napplications is not straightforward, however, due to the difference between the two libraries in design, underlying data formats, and usage. The purpose of AmgXWrapper is\nto bridge PETSc and AmgX, helping PETSc-application developers use AmgX in their\nsoftware without a thorough understanding of the AmgX API. With AmgXWrapper, developers may need only a few lines of code modification to add AmgX solvers in legacy\nPETSc applications. The wrapper also features implicit data transfer when there are\nmismatched numbers of CPU cores and GPU devices in a computing node. This allows\nexploiting all possible resources on modern heterogeneous platforms. We have presented\nan example of using AmgX and AmgXWrapper to accelerate an existing PETSc-based\nCFD code (Chuang and Barba 2017).\n\nReferences\n\nBalay, Satish, Shrirang Abhyankar, Mark F. Adams, Jed Brown, Peter Brune, Kris\nBuschelman, Lisandro Dalcin, et al. 2016. “PETSc Users Manual.” ANL-95/11 - Revision 3.7. Argonne National Laboratory. http://www.mcs.anl.gov/petsc.\nChuang, Pi-Yueh, and Lorena A. Barba. 2017. “Using Amgx to Accelerate Petsc-Based\nCfd Codes.” Figshare. doi:10.6084/m9.figshare.5018774.v1.\n\nChuang et al., (2017). AmgXWrapper: An interface between PETSc and the NVIDIA AmgX library. Journal of Open Source Software, 2(16), 1",
+   "margin_text": "DOI: 10.21105/joss.00280\nSoftware\n• Review\n• Repository\n• Archive\n\nLicence\nAuthors of JOSS papers retain\ncopyright and release the work under a Creative Commons Attribution 4.0 International License\n(CC-BY)."
+  }
+ ]
+}

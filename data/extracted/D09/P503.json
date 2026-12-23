@@ -1,0 +1,151 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P503",
+ "doi": "10.21105/joss.01555",
+ "title": "FEST-3D: Finite-volume Explicit STructured 3-Dimensional solver",
+ "pdf_file": "data/pdfs/D09/10.21105.joss.01555.pdf",
+ "pdf_sha256": "17b4e404ba9d6f932e8a65190aa75658ff0897595209dbe3393d8143e99ea36e",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 224,
+   "doc_offset": 224,
+   "heading_end": 231,
+   "bbox": [
+    166.9,
+    272.7,
+    228.2,
+    287.1
+   ],
+   "section_end": 7068
+  },
+  {
+   "heading": "Higher-order methods",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 7068,
+   "heading_end": 7088,
+   "bbox": [
+    166.9,
+    100.2,
+    310.6,
+    114.5
+   ],
+   "section_end": 7674
+  },
+  {
+   "heading": "Past and current applications",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 606,
+   "doc_offset": 7674,
+   "heading_end": 7703,
+   "bbox": [
+    166.9,
+    240.1,
+    359.2,
+    254.5
+   ],
+   "section_end": 8289
+  },
+  {
+   "heading": "Acknowledgement",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1221,
+   "doc_offset": 8289,
+   "heading_end": 8304,
+   "bbox": [
+    166.9,
+    380.1,
+    285.6,
+    394.4
+   ],
+   "section_end": 8615
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1547,
+   "doc_offset": 8615,
+   "heading_end": 8625,
+   "bbox": [
+    166.9,
+    484.2,
+    237.6,
+    498.6
+   ],
+   "section_end": 10948
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2744,
+   "text": "FEST-3D: Finite-volume Explicit STructured\n3-Dimensional solver\n\nJatinder Pal Singh Sandhu1, Anant Girdhar1, Rakesh Ramakrishnan1,\nR. D. Teja1, and Santanu Ghosh1\n\n1 Department of Aerospace engineering, IIT Madras, Chennai\n\nSummary\n\nAcademic research in the mechanical- and aerospace-engineering communities has been aided\nin the last couple of decades by the development of open-source software packagess like\nOpenFoam (Weller, Tabor, Jasak, & Fureby, 1998) and SU2 (Economon, Palacios, Copeland,\nLukaczyk, & Alonso, 2016).\nFEST-3D is a modular CFD solver written in FORTRAN 90, developed with a similar motivation: to help solve problems of academic and engineering interest. This software is designed to\nsolve the compressible Favre-averaged Navier-Stokes equations using the finite-volume method\non block-structured grids using MPI-based parallelization. The modularity of the code makes\nit easy to implement a new method for flux reconstruction, or a turbulence model. It provides\na large number of options for higher-order spatial and temporal discretization, along with the\nlatest turbulence and transition models, which are not all available in other open-source CFD\nsoftware. To illustrate, FEST-3D provides the latest one-equation γ transition model (Menter,\nSmirnov, Liu, & Avancha, 2015) and zero-equation BC transition model (Cakmakcioglu, Bas,\n& Kaynak, 2018). It also provides standard turbulence models: SA (Spalart & Allmaras, 1992)\nand SST (Menter, 1994), and the k-kL (Abdol-Hamid, Carlson, & Rumsey, 2016) turbulence\nmodel. As FEST-3D uses structured grids to solve fluid flow problems, higher-order methods of\n3rd (Van Leer, 1979), 4th (Colella & Woodward, 1984), and 5th (Shu, 2003) order accuracy\nin space -- for uniform grids -- can be employed; this is difficult to achieve with solvers\ndesigned for unstructured grids and data-structures.\nA Python script is provided to simplify the user interface with the main FEST-3D code. Most\nof the user inputs can easily be specified in the first few lines of the edit-automaton.py\nscript, as listed in the table below.\n\nVariable\nExpected Input\nDescription\nRunDir\nString\nName of the run directory\nGridDir\nString (path)\nDirectory name having only grid files\nNumberOfBlocks Integer\nTotal number of blocks\nCFL\nReal Number greater than\nCourant-Friedrichs-Lewy number\nzero\nLoadLevel\nInteger\nRestart folder number in the\ntime_directories/ directory\nMaxIterations\nInteger greater than zero\nMaximum number of iteration\nSaveIterations\nInteger lesser than\nSolution is written after every these\nMaxIterations\nmany iterations\nOutputFileFormat ‘vtk’ or ‘tecplot’\nFormat of the solution output file\nOutputDataFormat‘ASCII’\nType of the data in the output files.\nOnly ASCII is supported for now",
+   "margin_text": "DOI: 10.21105/joss.01555\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Lorena A Barba\nReviewers:\n• @hariradh\n• @rouson\n\nSubmitted: 04 July 2019\nPublished: 10 February 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2746,
+   "char_end": 5006,
+   "text": "Variable\nExpected Input\nDescription\nInputFileFormat\n‘vtk’ or ‘tecplot’\nFormat of the solution file from which\nsolution will be restarted\nInputDataFormat ‘ASCII’\nType of the data in the restart file.\nOnly ASCII is supported for now\nPrecision\nInteger, lesser than 14 and\nData precision for residual output; not\ngreater than 1\nused for solution output\nPurge\nInteger\nNumber of recent solution folders to\nkeep and delete others. 0 input will\nkeep all the folders\nResidualWriteIntervaInlteger greater than zero\nResidual is written after every these\nmany iterations\nTolerance\nReal number and\nTolerance value and variable. The\n[“Mass_abs”,\nsolver will stop once this value is\n“Continuity_abs”,\nachieved. List of tolerance variables\n“Viscous_abs”,\nthat can be used is given in the\n“Resnorm_abs”,\nexpected input column. You can\n“TKE_abs”, “Tv_abs”,\nspecify only one tolerance variable.\n“Dissipation_abs”,\nThe variable with rel suffix is\n“Omega_abs”, “Kl_abs”,\nnormalized with first iteration residual\n“Turbulent_abs”,\n“Resnorm_rel”,\n“Viscous_rel”,\n“Turublent_rel”]\nDebugLevel\n1, 2, 3, 4, or 5\n5-Only important information is\nlogged, 1-All the information is logged,\nwhich helps in debugging. Will be\nremoved in later release\nInviscidFlux\n‘ausm’, ‘slau’, ‘ausmUP’, or\nScheme to calculate inviscid fluxes\n‘ldfss0’\nthrough cell faces\nFaceState\n‘none’, ‘muscl’, ‘ppm’,\nScheme for higher-order face-state\n‘weno’, or ‘wenoNM’\nreconstruction\nLimiter\n‘1 1 1 0 0 0’ or ‘0 0 0 0 0 0’\nSwitch for limiters and pressure based\nswitching when using higher order\nface-state reconstruction. Three values\nfor I,J, and K directions; 1->on and\n0-> off\nTurbulenceLimiter ‘1 1 1’ or ‘0 0 0’\nSwitch for limiters when used for\nhigher-order face-state reconstruction\nof turbulent variables; 1->on and 0->\noff\nTurbulenceModel ‘none’, ‘sa’, ‘sst’, or\nTurbulence model\n‘sst2003’\nTransitionModel\n‘none’, ‘bc’, ‘lctm2015’\nTransition model\nTimeStep\n‘l’ or ‘g ’\nTime-step for time-integration. ‘l’ for\nlocal and ‘g’ for global. In case of\nusing a global method, you can provide\nthe exact value of time step here\nTimeIntegration\n‘none’, ‘RK2’, ‘RK4’,\nMethod for time-integration\n‘TVDRK2’, ‘TVDRK3’,\n‘implicit’, or ‘plusgs’\nHigherOrderBC\n0 or 1\nHigher-order symmetry boundary\ncondition. 1->on and 0-> off",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5008,
+   "char_end": 7066,
+   "text": "Variable\nExpected Input\nDescription\nNumberOfVariables5\nTotal number of variables to solve.\nThis number is not used in current\nversion of solver\nDensityInf\nReal Number\nFree-stream density\nUInf\nReal Number\nFree-stream x-component of velocity\nVInf\nReal Number\nFree-stream y-component of velocity\nWInf\nReal Number\nFree-stream z-component of velocity\nPressureInf\nReal Number\nFree-stream pressure\nTurbulenceIntensityReal Number\nFree-stream turbulence intensity in\npercentage\nViscosityRatio\nReal Number\nFree-stream turbulent viscosity to\nlaminar viscosity ratio\nIntermitency\nReal Number\nFree-stream turbulence intermittency\nReferenceViscosity Real Number\nReference laminar viscosity\nViscosityLaw\n‘sutherland_law’ or\nMethod used for viscosity calculation\n‘constant’\nReferenceTemp\nReal Number\nReference temperature for viscosity\ncalculation usiing Sutherland’s law\nSutherlandTemp\nReal Number\nSutherland temperature\nPrandtlNumbers\nTwo real numbers\nPrandtl number and turbulent Prandtl\nnumber\nSpecificHeatRatio Real number\nSpecific heat ratio\nGasConstant\nReal\nSpecific gas Constant\nOutputControl[‘Out[’]“Velocity” , “Density” ,\nVariables to write in the output file.\n“Pressure” , “Mu” , “Mu_t”\nSpecify the only the ones required.\n, “TKE” , “Omega” , “kL” ,\nYou do not need to specify the entire\n“tv” , “Wall_distance” ,\nlist\n“Resnorm”]\nOutputControl[‘In’][“Velocity” ,“Density”\nVariables to read in case of restrart.\n,“Pressure” ,“viscosity”\nSpecify all the variable in the restart\n,“TKE” ,“Omega” ,“kL”\nfile\n,“tv”]\nResidualControl[‘OuEt’x]pected inputs are from\nResidual to write in the resnorm file.\nthe list of “Tolerance”\nSpecify only the ones you want to\nvariables\nwrite and you do not need to specify\nthe entire list\nBoundaryConditions[-3, -4, -5, -8, -6, -6] where\nBoundary conditions used for the six\n<-1:‘SUPERSONIC\nface of a block\nINFLOW (DIRICHLET)’,\n-2:‘SUPERSONIC\nOUTFLOW\n(EXTRAPOLATION)’,\n-3:‘SUBSONIC INFLOW\n(MASS-FLOW RATE\nFIXED)’, -4:‘SUBSONIC\nOUTFLOW (PRESSURE\nFIXED)’, -5:‘WALL (NO\nSLIP)’, -6:‘SYMMETRY’,\n-7:‘POLE’, -8:‘FAR-FIELD’,\n-11:‘TOTAL INLET’>",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7068,
+   "char_end": 9854,
+   "text": "Higher-order methods\n\nMost modern CFD software is based on unstructured-grid data structures and are limited to\na maximum of 3rd order of accuracy in space (Check OpenFoam v6 User Guide: 4.4), as\nit is computationally expensive and difficult to implement higher-order methods in this case.\nFEST-3D uses structured-grid data structures and provides higher than second-order methods\nlike MUSCL (3rd-order accurate in space), PPM (4th-order accurate in space) and WENO\n(5th-order accurate in space), at least for uniform grid spacing. Such higher-order methods\ncan especially be useful in academic research.\n\nPast and current applications\n\nFEST-3D is suitable for academic research and can also be used in industrial research. It\nhas been used for obtaining simulations to investigate the effect of slope limiters on the\nconvergence of the solution of smooth turbulent flows while using higher-order methods(Singh\nSandhu, Girdhar, Ramakrishnan, Teja, & Ghosh, 2018). Currently, FEST-3D is being used\nfor the development of a new local-correlation-based transition model and a 3D immersedboundary method for compressible flows. FEST-3D is also being used for teaching in the\ndepartment of Aerospace Engineering, IIT Madras.\n\nAcknowledgement\n\nWe acknowledge the open source projects which we have used in the FEST-3D code. Seth\nMortron’s template project, available on GitHub as cmake_fortran_template, has been used\nto build the code. To automatically generate documentation, Fortran FOSS Programmers\nGroup’s document generator, FORD, has been used.\n\nReferences\n\nAbdol-Hamid, K. S., Carlson, J.-R., & Rumsey, C. L. (2016). Verification and Validation of\nthe k-kL Turbulence Model in FUN3D and CFL3D Codes. In 46th AIAA Fluid Dynamics\nConference (pp. AIAA 2016-3941). doi:10.2514/6.2016-3941\nCakmakcioglu, S. C., Bas, O., & Kaynak, U. (2018). A correlation-based algebraic transition model. Proceedings of the Institution of Mechanical Engineers, Part C: Journal of\nMechanical Engineering Science, 232(21), 3915-3929. doi:10.1177/0954406217743537\nColella, P., & Woodward, P. R. (1984). The piecewise parabolic method (PPM) for gasdynamical simulations. Journal of Computational Physics, 54(1), 174-201. doi:10.1016/\n0021-9991(84)90143-8\nEconomon, T. D., Palacios, F., Copeland, S. R., Lukaczyk, T. W., & Alonso, J. J. (2016).\nSU2: An open-source suite for multiphysics simulation and design. AIAA Journal, 54(3),\n828-846. doi:10.2514/1.J053813\nMenter, F. R. (1994). Two-equation eddy-viscosity turbulence models for engineering applications. AIAA Journal, 32(8), 1598-1605. doi:10.2514/3.12149\nMenter, F. R., Smirnov, P. E., Liu, T., & Avancha, R. (2015). A one-equation local correlationbased transition model. Flow, Turbulence and Combustion, 95(4), 583-619. doi:10.1007/\ns10494-015-9622-4",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9856,
+   "char_end": 10948,
+   "text": "Shu, C.-W. (2003). High-order Finite Difference and Finite Volume WENO Schemes and\nDiscontinuous Galerkin Methods for CFD. International Journal of Computational Fluid\nDynamics, 17(2), 107-118. doi:10.1080/1061856031000104851\nSingh Sandhu, J. P., Girdhar, A., Ramakrishnan, R., Teja, R., & Ghosh, S. (2018). A\nconvergence study of solutions using two two-equation rans turbulence models on a finite\nvolume solver for structured grids. In 2018 AIAA Fluid Dynamics Conference (pp. AIAA\n2018-3859). doi:10.2514/6.2018-3859\nSpalart, P., & Allmaras, S. (1992). A one-equation turbulence model for aerodynamic flows.\nIn 30th Aerospace Sciences Meeting and Exhibit. doi:10.2514/6.1992-439\nVan Leer, B. (1979). Towards the ultimate conservative difference scheme. V. A secondorder sequel to godunov’s method. Journal of Computational Physics, 32(1), 101-136.\ndoi:10.1016/0021-9991(79)90145-1\nWeller, H. G., Tabor, G., Jasak, H., & Fureby, C. (1998). A tensorial approach to computational continuum mechanics using object-oriented techniques. Computers in Physics,\n12(6), 620-631. doi:10.1063/1.168744",
+   "margin_text": ""
+  }
+ ]
+}

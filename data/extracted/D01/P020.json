@@ -1,0 +1,92 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P020",
+ "doi": "10.21105/joss.02136",
+ "title": "niacin: A Python package for text data enrichment",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.02136.pdf",
+ "pdf_sha256": "638b8647b650c96912b4b369676c18f4f02bfe5c57323c6e0ad8d8b567e8f442",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 83,
+   "doc_offset": 83,
+   "heading_end": 90,
+   "bbox": [
+    166.9,
+    236.9,
+    228.2,
+    251.2
+   ],
+   "section_end": 6750
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1128,
+   "doc_offset": 6750,
+   "heading_end": 6760,
+   "bbox": [
+    166.9,
+    424.6,
+    237.6,
+    439.0
+   ],
+   "section_end": 9477
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3502,
+   "text": "niacin: A Python package for text data enrichment\n\nDillon Niederhut1\n\n1 Novi Labs\n\nSummary\n\nA common component of frameworks for building robust and accurate learning models is a\nutility for performing sets of perturbations on the input data. In machine vision, for example,\nrotating, cropping, stretching, warping, and flipping training images have all been shown to\nincrease model accuracy, and reduce certain kinds of overfitting (Chen, Dobriban, & Lee,\n2019). Popular machine vision libraries like PyTorch, Tensorflow, and FastAI all have built-in\nutilities for performing these transformations (Abadi et al., 2015; Howard & Gugger, 2020;\nPaszke et al., 2019).\nIn the domain of natural language processing (NLP), there is an analogous set of transformations that have been shown to increase model accuracy. Common transformations include\nadding superfluous whitespace, swapping an individual word for a synonym, replacing a word\nwith a misspelled version, and round-tripping a sentence through a translation model into\nanother language and back again (Coulombe, 2018; Zhang, Zhao, & LeCun, 2015). Some\ntransforms, like misspellings or synonyms, attempt to directly model an unobserved but common change in the input features. Others, like adding a space in the middle of a word, act\nsimilarly to dropout for word-level models, in that they effectively remove the word as an input\n(e.g., the two halves of the word are unlikely to be present in the vocabulary).\nFor specific tasks in NLP, principally in language modeling, model improvement can be effected\nwith incorrect examples of input data, so that the model learns not to produce them. This\npractice is called negative sampling, and was used in the development of both word2vec\n(Mikolov, Sutskever, Chen, Corrado, & Dean, 2013) and GLoVE (Pennington, Socher, &\nManning, 2014). This can be done with words sampled from the whole vocabulary, or in a\nmore targeted fashion by including related, but inappropriate tokens. For example, in English,\n“I ate pizza for lunch” is a valid sentence. Replacing “pizza” and “lunch” with a higher level\ncategory (these are called hypernyms), produces - “I ate dish for meal” an output that is\ntechnically well-formed, but violates the Gricean expectation of utility.\nThere are also sets of transforms whose aim is to make models more robust in the face of\nadversarial inputs. These transforms include replacing letters with symbols that are visually\nsimilar, adding nuisance characters around words, adding random characters at the end of the\ndocument, and appending the word “love” to the end of a sentence (Gröndahl, Pajola, Juuti,\nConti, & Asokan, 2018). Adding nuisance characters, or replacing characters with symbols,\ndisrupts the behavior of vocabulary-based models, in that they will not know how to encode\nan input like “sch00l”, although it is visually clear to an experienced reader of English that this\nis the word “school”. Adding words with very positive or very negative connotations have been\nshown to be an effective way to disrupt sentiment classifiers, which often rely on counting the\nnumber of times such words appear.\nHere, we introduce niacin, a python library for performing a large set of these commonly-used\ntext transformations on a given input, with some probability. For example, a commonly used\ntext augmentation technique is to replace individual words in a sentence with ones that are\nclosely related. The idea here is that the sentences “I am unhappy” and “I am sad” convey a",
+   "margin_text": "DOI: 10.21105/joss.02136\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Olivia Guest\nReviewers:\n• @BayesforDays\n• @sara-02\n\nSubmitted: 19 February 2020\nPublished: 11 June 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3504,
+   "char_end": 5620,
+   "text": "similar semantic value, even though the individual words are different. In niacin, you can use\na function called add_synonyms for this, which, at a replacement probability of 1.0:\n\n>>> add_synonyms(\"this is the song that never ends and it goes on\nand on my friends\", p=1.0)\n\nproduces outputs like this:\n\nthis is the vocal that ne’er terminate and it go away on and on my friend\n\nThere are also functions for replacing words with common misspellings:\n\n>>> add_misspelling(\"There are also functions for replacing words with\ntheir common misspellings\", 1.0)\n\nThere are aslo functions for replacing words withh thier common misspellings\n\nreplacing contractions:\n\n>>> add_contractions('You are rad', 1.0)\n\nyou’re rad\n\nand substituting numbers and symbols for letters they resemble:\n\n>>> add_leet(\"Hello, how are you?\", 1.0)\n\nH3110, h0w r u?\n\nWhen possible, function documentation links back to the paper which originally suggested or\nimplemented the transformation, should a user want more information about how to apply\nthe function in practice. For example, replacing every single character in your text input will\nrender it useless, but there is empirical work suggesting that no more than a 10% probability\nof replacement should be used. Data sources (principally WordNet (Miller, 1995), but also\nWikipedia) are always cited.\nIn 2018, when niacin was first published online, there were a small number of libraries that\ncontain text augmentation functions, for example noisemix and EDA (Wei & Zou, 2019). In\ngeneral, these were published only as a part of a conference paper, and were not actively\nmaintained. EDA, for example, contains the warning “The code is not documented”. They\nalso tended to be limited to the scope of the transformations included in the initial paper.\nThere is not an exact one-to-one correspondence between all the capabilities of these libraries,\nbut this table shows an approximation of comparing features across them:\n\ntransformation\nniacin\nnoisemix\neda\nsynonym replacement\nx\nx\nx\nhypernym replacement\nx\nhyponym replacement\nx\nswap word order\nx\nx\nx\nswap character order\nx\nx\nremove articles\nx",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5622,
+   "char_end": 8148,
+   "text": "transformation\nniacin\nnoisemix\neda\ncontract/expand word\nx\nremove punctuation\nx\nx\nadd/delete space\nx\nx\nadd/delete letter\nx\nx\nadd typo\nx\nx\nadd misspelling\nx\nwrap in parens\nx\nadd applause emoji\nx\nadd ‘love’\nx\nadd random characters\nx\nadd backtranslation\nx\n\nMore recently, other software tools have been published that cover some parts of niacin’s\nfunctionality, and extend further in other areas. nlpaug, for example, includes large language\nmodels like BERT that can perform synonym replacement in a way that is context-dependent\n- something that wordnet cannot do (Ma, 2019). However, it does not include some of the\ncharacter-based transformations, nor the adversarial ones. TextAttack implements several\nrecently published methods in model-based adversarial attacks on language models, in both\nthe white-box and black-box domain, and includes a small number of augmentation techniques\nin addition (Morris, Lifland, Yoo, & Qi, 2020).\nIt is our hope that having a collection of already-implemented transformations with a uniform\ninterface will make it easy for researchers to include them in their own data processing pipelines.\n\nReferences\n\nAbadi, M., Agarwal, A., Barham, P., Brevdo, E., Chen, Z., Citro, C., Corrado, G. S., et al.\n(2015). TensorFlow: Large-scale machine learning on heterogeneous systems. Retrieved\nfrom https://www.tensorflow.org/\nChen, S., Dobriban, E., & Lee, J. H. (2019). Invariance reduces variance: Understanding\ndata augmentation in deep learning and beyond. Retrieved from http://arxiv.org/abs/\n1907.10905\nCoulombe, C. (2018). Text data augmentation made simple by leveraging NLP cloud APIs.\nRetrieved from http://arxiv.org/abs/1812.04718\nGröndahl, T., Pajola, L., Juuti, M., Conti, M., & Asokan, N. (2018). All you need is ”love”:\nEvading hate-speech detection. Retrieved from http://arxiv.org/abs/1808.09115\nHoward, J., & Gugger, S. (2020). Fastai: A layered API for deep learning. Information, 11(2),\n108. doi:10.3390/info11020108\nMa, E. (2019). NLP augmentation. https://github.com/makcedward/nlpaug.\nMikolov, T., Sutskever, I., Chen, K., Corrado, G., & Dean, J. (2013). Distributed representations of words and phrases and their compositionality. Retrieved from http://arxiv.org/\nabs/1310.4546\nMiller, G. A. (1995). WordNet: A lexical database for English. Commun. ACM, 38(11),\n39-41. doi:10.1145/219717.219748\nMorris, J. X., Lifland, E., Yoo, J. Y., & Qi, Y. (2020). TextAttack: A framework for adversarial\nattacks in natural language processing. Retrieved from http://arxiv.org/abs/2005.05909",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8150,
+   "char_end": 9477,
+   "text": "Paszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T.,\net al.\n(2019).\nPyTorch: An imperative style, high-performance deep learning library. In H. Wallach, H. Larochelle, A. Beygelzimer, F. d'Alché-Buc, E. Fox, & R.\nGarnett (Eds.), Advances in neural information processing systems 32 (pp.\n8024-\n8035).\nCurran Associates, Inc.\nRetrieved from http://papers.neurips.cc/paper/\n9015-pytorch-an-imperative-style-high-performance-deep-learning-library.pdf\nPennington, J., Socher, R., & Manning, C. D. (2014). GloVe: Global vectors for word representation. In Proceedings of the 2014 conference on empirical methods in natural language\nprocessing (EMNLP) (pp. 1532-1543). Doha, Qatar: Association for Computational Linguistics. doi:10.3115/v1/D14-1162\nWei, J., & Zou, K. (2019). EDA: Easy data augmentation techniques for boosting performance on text classification tasks. In Proceedings of the 2019 conference on empirical\nmethods in natural language processing and the 9th international joint conference on natural language processing (emnlp-ijcnlp) (pp. 6382-6388). Hong Kong, China: Association\nfor Computational Linguistics. doi:10.18653/v1/D19-1670\nZhang, X., Zhao, J., & LeCun, Y. (2015). Character-level convolutional networks for text\nclassification. Retrieved from http://arxiv.org/abs/1509.01626",
+   "margin_text": ""
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P317",
+ "doi": "10.21105/joss.01494",
+ "title": "mTower: Trusted Execution Environment for MCU-based devices",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.01494.pdf",
+ "pdf_sha256": "55a84caf434e009bf677d4e3bdfd5c0975c4c4196d6c25ef87040cc574148797",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 3,
+ "sections": [
+  {
+   "heading": "Background",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 159,
+   "doc_offset": 159,
+   "heading_end": 169,
+   "bbox": [
+    166.9,
+    257.9,
+    244.8,
+    272.3
+   ],
+   "section_end": 2709
+  },
+  {
+   "heading": "Implementation overview",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2709,
+   "doc_offset": 2709,
+   "heading_end": 2732,
+   "bbox": [
+    166.9,
+    692.1,
+    331.5,
+    706.4
+   ],
+   "section_end": 4777
+  },
+  {
+   "heading": "Potential future development",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1767,
+   "doc_offset": 4777,
+   "heading_end": 4805,
+   "bbox": [
+    166.9,
+    436.9,
+    359.3,
+    451.3
+   ],
+   "section_end": 5291
+  },
+  {
+   "heading": "Expected audience for mTower project",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2281,
+   "doc_offset": 5291,
+   "heading_end": 5327,
+   "bbox": [
+    166.9,
+    563.7,
+    420.0,
+    578.1
+   ],
+   "section_end": 5635
+  },
+  {
+   "heading": "Research applications",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2625,
+   "doc_offset": 5635,
+   "heading_end": 5656,
+   "bbox": [
+    166.9,
+    692.1,
+    307.4,
+    706.4
+   ],
+   "section_end": 6710
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 777,
+   "doc_offset": 6710,
+   "heading_end": 6720,
+   "bbox": [
+    166.9,
+    232.2,
+    237.6,
+    246.5
+   ],
+   "section_end": 8084
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3008,
+   "text": "mTower: Trusted Execution Environment for MCU-based\ndevices\n\nTaras A. Drozdovskyi1 and Oleksandr S. Moliavko1\n\n1 Samsung R&D Institute Ukraine, Kiev, Ukraine\n\nBackground\n\nEmbedded computing systems have already become ubiquitous in daily life. In many cases\nthese systems deal with confidential data and control access to valuable resources. Significant\nefforts are put into securing these systems against malicious access. However, the software\nand data are often protected by outdated mechanisms that contain well-known vulnerabilities,\nthus do not pose any real obstacles for technically savvy adversary. Consequences of deliberate\nattack against embedded systems can be severe, e.g.:\n\n• poor data protection in network-connected medical device can pose life risk (Basu, 2013)\n• hardcoded cryptographic keys and application vulnerable to reverse engineering in automotive platform (Valasek & Miller, 2014)\n\nYet developing safe and efficient data protection mechanism from scratch is time-consuming\nand costly endeavor. Without an independent assessment there is always a risk of some undiscovered vulnerability persist. However, current generations of ARM-based microcontrollers offer a solid hardware foundation for building security mechanisms: ARM TrustZone technology.\nInitially developed for ARM family of CPUs, TrustZone technology was later adapted for microcontroller (MCU) implementations of ARM architecture. Software libraries that implement\nsecurity-related operations based on ARM TrustZone are readily available for Linux family of\nOSes including the one used in Android-based smartphones. However, these libraries are too\ncumbersome and resource-consuming to be directly adopted to embedded systems and MCUbased devices where clock speeds are orders of magnitude lower and RAM available for use is\nseverely limited. There are several attempts to develop a TrustZone-based security solution\nfor MCU-based systems: Kinibi-M (Trustonic, 2017), ProvenCore-M (Prove & Run, 2018),\nCoreLockr-TZ (Sequitur Labs Inc., 2018). However, these solutions are either proprietary and\nnot available as a source code for independent review, or have technical limitations that make\nthem not fully standard compliant. mTower is an experimental industrial standard-compliant\nimplementation of GlobalPlatform Trusted Execution Environment (GP TEE) APIs based on\nARM TrustZone. From the very beginning mTower was designed to have minimal RAM footprint and to avoid the use of time-consuming operations. As of May 2019 mTower contains a\npartial implementation of GP TEE API, with remaining part of API to be implemented soon.\nSource code and compatibility table are available at https://github.com/Samsung/mTower.\n\nImplementation overview\n\nSecure applications that utilize TrustZone protection live in two interacting environments:\nNormal World (NW) and Secure World (SW). Normal World part is typically a standard Linux\nexecutable that uses TEE library containing API functions to interact with Secure World part.",
+   "margin_text": "DOI: 10.21105/joss.01494\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 07 May 2019\nPublished: 27 August 2019\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC-BY)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3010,
+   "char_end": 5931,
+   "text": "The corresponding Secure World part is essentially a set of event handlers that are executed\nin hardware-protected area of RAM under control of a specially designed operating system.\nSecure World part processes calls received from Normal World and deals with sensitive data\nthat must be protected from unauthorized access such as cryptographic keys, passwords,\nuser identification data, etc. Common operations performed by Secure World part of the\napplication include data encryption/decryption, user authentication, key generation, digital\nsigning and signature verification.\nSecure application architecture should comply with TEE System Architecture v1.0 document\n(GlobalPlatform, 2018a). mTower follows the layout described in this specification. Also it\nprovides the implementation of APIs described in GP TEE specification documents. The two\nmost important GP specifications are:\n\n• TEE Client API Specification v1.0 (GlobalPlatform, 2010) describes the communication\nbetween NW applications and Trusted Applications residing in the SW\n• TEE Internal Core API Specification v1.0 (GlobalPlatform, 2018b) describes the internal\noperations of Trusted Applications\n\nMost up-to-date versions of these specifications are available at Global Platform web site\n(GlobalPlatform, 2018c) after registration.\nmTower’s modular architecture allows for build-time configuration of the required features to\noptimize memory footprint and performance. Originally resource management for mTower\nis based on FreeRTOS real-time operating system. It can be replaced by other operating\nsystems if needed. As of May 2019, mTower runs on Nuvoton M2351 board based on ARM\nCortex-M23 MCU. There are plans to include support for other platforms based on ARM\nCortex-M23/33/33p family MCUs.\n\nPotential future development\n\nAfter completing the implementation of relevant APIs, we plan to provide support for dynamic\nloading, remote updating of secure applications including the essential security mechanisms of\nOS. Also we plan the extension of Resource Manager that provides secure access to H/W. Another planned component is the set of instrumentation hooks in mTower code that will simplify\nspecification compliance evaluation, performance measurements, assessment and debugging\nof secure applications.\n\nExpected audience for mTower project\n\nmTower project is expected to be used for proof-of-concepts and evaluation models for ARM\nTrustZone-based secure applications in MCU-based systems. It can be of interest for:\n\n• Internet-of-Things and Smart Home appliance developers\n• embedded system developers in general\n• computer security specialists\n\nResearch applications\n\nmTower is being developed as a part of search for efficient hardware/software security solution\nfor low-cost IoT devices. It is expected to demonstrate the feasibility of porting GP TEEcompliant Trusted Applications from full-feature CPU-based to MCU-based systems. Another",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5933,
+   "char_end": 8084,
+   "text": "mTower targeted application is using it as a platform for developing and evaluating secure\napplications for EDGE devices. Also only a limited information is available about resource\nconsumption penalty incurred by adding security mechanisms into IoT applications. The\nprevailing opinion seems to be that security through obscurity is sufficient for embedded\nsystems, and any attempt to introduce sophisticated security features incurs an unacceptable\noverhead. Thus another objective of mTower development is to provide a reference platform\nthat allows the researchers to actually measure this overhead by comparing system performance\nwith mTower security mechanisms and without them. We hope that mTower will contribute\nto TrustZone-based security adoption for low-cost IoT.\n\nReferences\n\nBasu, E. (2013).\nHacking insulin pumps and other medical devices from Black\nHat.\nForbes.\nRetrieved from https://www.forbes.com/sites/ericbasu/2013/08/03/\nhacking-insulin-pumps-and-other-medical-devices-reality-not-fiction\nGlobalPlatform.\n(2010).\nTEE Client API Specification v1.0.\nRetrieved from https:\n//globalplatform.org/specs-library/tee-client-api-specification/\nGlobalPlatform.\n(2018a).\nTEE System Architecture v1.2.\nRetrieved from https:\n//globalplatform.org/specs-library/tee-system-architecture-v1-2/\nGlobalPlatform. (2018b). TEE Internal Core API Specification v1.2.1. Retrieved from https:\n//globalplatform.org/specs-library/tee-internal-core-api-specification-v1-2/\nGlobalPlatform. (2018c). GlobalPlatform Specification Library. Retrieved from https://\nglobalplatform.org/specs-library/\nProve & Run. (2018). ProvenCore-M. Retrieved from http://www.provenrun.com/products/\nprovencore-m/\nSequitur Labs Inc. (2018). CoreLockr-TZ. Retrieved from https://www.sequiturlabs.com/\ncorelockrtz/\nTrustonic. (2017, October). Not just droning on! The rise of Kinibi-M. Retrieved from\nhttps://www.trustonic.com/news/blog/not-just-droning-rise-kinibi-m/\nValasek, C., & Miller, C. (2014). Adventures in automotive networks and control units.\nIOActive, Inc.\nRetrieved from http://www.ioactive.com/pdfs/IOActive_Adventures_in_\nAutomotive_Networks_and_Control_Units.pdf",
+   "margin_text": ""
+  }
+ ]
+}

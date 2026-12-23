@@ -1,0 +1,151 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P423",
+ "doi": "10.21105/jose.00091",
+ "title": "General relativity in R: visual representation of Schwarzschild space using different coordinate systems",
+ "pdf_file": "data/pdfs/D08/10.21105.jose.00091.pdf",
+ "pdf_sha256": "468888334fad09ef99c0fdf82339e89790c19532994eedd7f7276c2e61021f3d",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Introduction",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 164,
+   "doc_offset": 164,
+   "heading_end": 176,
+   "bbox": [
+    166.9,
+    270.2,
+    247.7,
+    284.5
+   ],
+   "section_end": 1337
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1337,
+   "doc_offset": 1337,
+   "heading_end": 1354,
+   "bbox": [
+    166.9,
+    499.8,
+    293.0,
+    514.1
+   ],
+   "section_end": 2546
+  },
+  {
+   "heading": "Functionality and usage",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 0,
+   "doc_offset": 2546,
+   "heading_end": 2569,
+   "bbox": [
+    166.9,
+    100.2,
+    322.1,
+    114.5
+   ],
+   "section_end": 3613
+  },
+  {
+   "heading": "Examples",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1067,
+   "doc_offset": 3613,
+   "heading_end": 3621,
+   "bbox": [
+    166.9,
+    335.7,
+    228.3,
+    350.0
+   ],
+   "section_end": 5489
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1140,
+   "doc_offset": 5489,
+   "heading_end": 5499,
+   "bbox": [
+    166.9,
+    653.9,
+    237.6,
+    668.3
+   ],
+   "section_end": 6862
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 0,
+   "char_end": 2544,
+   "text": "General relativity in R: visual representation of\nSchwarzschild space using different coordinate systems\n\nRobin K. S. Hankin1\n\n1 Auckland University of Technology\n\nIntroduction\n\nIn general relativity, Schwarzschild coordinates for a black hole have desirable properties\nsuch as asymptotic matching with flat-space spherical coordinates; but other coordinate\nsystems can be used which have other advantages such as removing the non-physical coordinate singularity at the event horizon. Following Schwarzschild’s original publication\nin 1916 of his spherically symmetrical solution to the vacuum Einstein field equations, a\nvariety of coordinate transformations have been described that highlight different features\nof the Schwarzschild metric. These include: Kruskal-Szekeres (Kruskal, 1960; Szekeres,\n1960), Eddington-Finkelstein (Eddington, 1924; Finkelstein, 1958), Gullstrand-Painleve\n(Gullstrand, 1922; Painlevé, 1921), Lemaitre (Lemaître, 1933), and various Penrose transforms with or without a black hole (Hawking & Ellis, 1973). These are described in many\nundergraduate GR textbooks such as Schutz (2009) and Carroll (2019).\nThe schwarzschild package is a suite of visualization routines for the coordinate systems\nmentioned above. It creates a large number of mathematically accurate diagrams using\nthe R programming language.\n\nStatement of Need\n\nIn the teaching of numerical subjects such as physics, mathematical accuracy is an important requirement for informative diagrams. However, many users of such diagrams\nwill want the ability to customise or otherwise modify them. In computer terminology,\none would need the source code as well as the final image and such source code is not\ncurrently available. The schwarzschild R package (R Core Team, 2019), available under\nthe General Public License, fills this need.\nThe package is intended as a resource for lecturers of general relativity and it is envisaged\nthat the diagrams be used as visual teaching aids for understanding the Schwarzschild\nmetric. A number of camera-ready PDF diagrams of black holes using a range of coordinate systems are presented as examples of the software’s functionality; the software is\nextensively configurable to users’ requirements.\nThe software has been used in two general relativity teaching contexts: firstly, as resources\nfor astrophysics lectures at Auckland University of Technology; and secondly to support\nthe Trin Tragula YouTube channel General relativity step by step which, as of October\n2020 has over 150000 views and 1200 subscribers.",
+   "margin_text": "DOI: 10.21105/jose.00091\nSoftware\n• Review\n• Repository\n• Archive\n\nSubmitted: 06 November 2019\nPublished: 25 May 2021\nLicense\nAuthors of papers retain copyright and release the work under\na Creative Commons Attribution\n4.0 International License (CC BY\n4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2546,
+   "char_end": 3798,
+   "text": "Functionality and usage\n\nThe schwarzschild package presents structured R code with extensive inline documentation as part of an educational resource package. The package creates mathematically\naccurate diagrams illustrating different aspects of physics near a spherically symmetric\nblack hole. Physical processes such as null geodesics and freely falling objects near a\nSchwarzschild black hole are simulated in R and plotted as usable and accurate PDF\nimages.\nThe package defines over twenty functions that plot diagrams of spacetime in the vicinity\nof a black hole. The principal such function would be schwarzschild(), which shows\na spacetime diagram near a non-spinning stationary black hole using Schwarzschild coordinates but many other coordinate systems are available, including Kruskal-Szekeres\n(kruskal() and variants), Lemaître coordinates (lemaitre()) and others.\nThe code itself is maintainable, extensible, and makes the connection between physics\nand plotted diagram explicit. The package is written to behave well in the wider ecology\nof R software.\n\nExamples\n\nTwo example images are shown below in low-resolution JPG format. All nineteen vectorized PDF images can be seen in the package vignette or online through Microsoft\nSharepoint.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3800,
+   "char_end": 4347,
+   "text": "Figure 1: Low resolution image of space near a black hole, using standard Schwarzschild coordinates.\n\nNeither ingoing light (red) nor outgoing light (blue) crosses the event horizon (fuschia); inside the\nblack hole, ingoing light travels backwards in Schwarzschild time but nears the singularity. As the\nevent horizon is approached from the outside, the light cones (gray) close up but as the event horizon\nis crossed, they become everted. As the singularity is approached, ingoing and outgoing light converge\nand meet the singularity horizontally",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 4349,
+   "char_end": 5805,
+   "text": "Figure 2: Low resolution image of maximally extended space near a black hole, using Kruskal-Szekeres\ncoordinates. Ingoing light (red) and outgoing light (blue) are represented as 45◦ lines. The event\nhorizon (fuschia) is shown as a set of 45◦ lines.\nNeither ingoing nor outgoing light emitted from an object inside the event horizon can escape the\nblack hole and the singularity (thick black line) is unavoidable; the area above the singularity is\nmeaningless. Lines of constant Schwarzschild time are shown in orange and constant Schwarzschild\nradius in green; see how the lines of constant radius are spacelike, and lines of constant Schwarzschild\ntime are timelike, inside the event horizon. The extended coordinates admit two new regions: an\nantiuniverse on the left and a white hole below the black hole. The only way that objects in the\nuniverse can have a causal link with objects in the antiuniverse is via the interior of the black hole\nand examples of intersecting null geodesics are shown. The white hole is a region from which escape\nis inevitable; outgoing null geodesics may emerge in either the universe or the antiuniverse\n\nReferences\n\nCarroll, S. M. (2019). Spacetime and geometry. Cambridge University Press.\nEddington, A. S. (1924). A comparison of Whitehead’s and Einstein’s formulae. Nature,\n113(2832), 192.\nFinkelstein, D. (1958). Past-future asymmetry of the gravitational field of a point particle.\nPhysical Review, 110(4), 965-967.",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5807,
+   "char_end": 6862,
+   "text": "Gullstrand, A. (1922). Allgemeine lösing des statischen einkörperproblems in der Einsteinschen gravitationstherorie. Arkiv för Matematik, Astronomi Och Fysik, 16(8),\n1-15.\nHawking, S. P., & Ellis, G. F. R. (1973). The large scale structure of spacetime. Cambridge\nUniversity Press.\nKruskal, M. D. (1960). Maximal extension of the Schwarzschild metric. Phys. Rev., 119,\n1743.\nLemaître, G. (1933). The expanding universe. Soc. Sci. Bruxelles A, 53, 51.\nPainlevé, M. P. (1921). La mécanique classique et la théorie de la relativité. Académie\nDes Sciences, 173, 677-680.\nR Core Team. (2019). R: A language and environment for statistical computing. R\nFoundation for Statistical Computing. https://www.R-project.org/\nSchutz, B. (2009). A first course in general relativity. Cambridge University Press.\nSchwarzschild, K. (1916). Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie. Sitzungsberichte Der Königlich Preussischen Akademie Der Wissenschaften, 7, 189-196.\nSzekeres, G. (1960). Publicationes Mathematicae Debrecen, 7, 285-301.",
+   "margin_text": ""
+  }
+ ]
+}

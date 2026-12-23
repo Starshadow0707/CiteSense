@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P032",
+ "doi": "10.21105/joss.03741",
+ "title": "text2map: R Tools for Text Matrices",
+ "pdf_file": "data/pdfs/D01/10.21105.joss.03741.pdf",
+ "pdf_sha256": "13f9d8612651f067d007ce8f03aa3de1fea388ed47541ef40b6b1e40c4d31e43",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 4,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 132,
+   "doc_offset": 132,
+   "heading_end": 139,
+   "bbox": [
+    166.9,
+    235.3,
+    228.2,
+    249.7
+   ],
+   "section_end": 3476
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 117,
+   "doc_offset": 3476,
+   "heading_end": 3493,
+   "bbox": [
+    166.9,
+    144.0,
+    293.0,
+    158.3
+   ],
+   "section_end": 4724
+  },
+  {
+   "heading": "Illustration",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 1365,
+   "doc_offset": 4724,
+   "heading_end": 4736,
+   "bbox": [
+    166.9,
+    355.7,
+    237.1,
+    370.0
+   ],
+   "section_end": 6841
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 978,
+   "doc_offset": 6841,
+   "heading_end": 6857,
+   "bbox": [
+    166.9,
+    571.3,
+    291.7,
+    585.6
+   ],
+   "section_end": 7092
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 3,
+   "page_offset": 1229,
+   "doc_offset": 7092,
+   "heading_end": 7102,
+   "bbox": [
+    166.9,
+    651.3,
+    237.6,
+    665.7
+   ],
+   "section_end": 10141
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 3357,
+   "text": "text2map: R Tools for Text Matrices\nDustin S. Stoltz∗1 and Marshall A. Taylor†2\n\n1 Lehigh University 2 New Mexico State University\n\nSummary\ntext2map is an R (R Core Team, 2021) package that provides several tools for working with\ntext matrices, including document-term matrices, term-context matrices, and word embedding\nmatrices. text2map is published at The Comprehensive R Archive Network (CRAN) at\nhttps://cran.r-project.org/package=text2map; its source is available at https://gitlab.com/\nculturalcartography/text2map/. text2map contains vignettes demonstrating basic functionality\nand more advanced uses of the package. The website, which includes function documentation,\nis available at https://culturalcartography.gitlab.io/text2map/.\nSpecifically, text2map offers functions for creating semantic centroids, semantic regions,\nsemantic directions, semantic projections, transforming embeddings, and performing concept\nmover’s distance and concept class analysis (Arseniev-Koehler et al., 2021; Arseniev-Koehler &\nFoster, 2020; Boutyline et al., 2020; Caliskan et al., 2017; Carbone & Mijs, 2022; Jones et al.,\n2020; Nelson, 2021; Stoltz & Taylor, 2019, 2021; Taylor & Stoltz, 2020a, 2020b).\nEmbeddings often need to be transformed after training. find_transformation provides\nmethods for normalizing and centering large embedding matrices. Embedding matrices which\nhave been trained separately can also be “aligned” using find_transformation using the\nProcrustes method. Embeddings can also be “projected” onto a given vector or “rejected”\nfrom a given vector using find_projection and find_rejection respectively.\nSemantic centroids are increasingly used to “fine-tune” pretrained embedding vectors. tex\nt2map takes a vector of “anchor” terms and finds the vector average for those terms. This\nallows the user to specify a given sense of a word or concept. Similarly, semantic directions\nare used to define a one-dimensional subspace corresponding to a bipolar concept - such as\n“big” to “small” (Grand et al., 2022) or “conservative” to “liberal” (Taylor & Stoltz, 2020b).\nThe most well known example is “gender,” where masculine terms anchor one side of the\ndirection and feminine terms anchor the other. text2map offers four methods for defining a\nsemantic direction: paired (each individual term is subtracted from exactly one other paired\nterm), pooled (terms corresponding to one side of a direction are first averaged, and then these\naveraged vectors are subtracted), L2 (the direction is calculated the same as with “pooled”\nbut is then divided by the L2 Euclidean norm), and PCA (vector offsets are calculated for each\npair of terms, as with “paired,” and if n_dirs = 1L (the default) then the direction is the\nfirst principal component). With the latter option, users can return more than one direction.\ntext2map also provides a range of precompiled anchor lists from published works, defining 26\nsemantic relations, including gender and status. We should emphasis that these should be\nused as a starting point, and not as “ground truth.”\nIn addition, text2map provides tools related to the document-term matrix (DTM), including a\nfast unigram DTM builder and comprehensive DTM “stopping” function, both of which are\nbuilt around the Matrix class dgCmatrix. The package’s DTM resampler function takes any\n\n∗co-first author\n†co-first author",
+   "margin_text": "DOI: 10.21105/joss.03741\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Chris Hartgerink\nReviewers:\n• @alexanderfurnas\n• @cmaimone\n\nSubmitted: 25 August 2021\nPublished: 20 April 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3359,
+   "char_end": 5861,
+   "text": "DTM and randomly resamples from each row, creating a new DTM randomly. This can be\nuseful in many downstream tasks.\n\nStatement of Need\ntext2map offers a consistent set of tools built around representing texts as matrices. This\nis in contrast to corpus objects (Perry, 2021) or tidytext’s triplet data frame (Silge &\nRobinson, 2016). This allows text2map to remain close to the underlying matrix mathematics of contemporary computational text analysis as well as make use of memory-efficient\nmatrix packages-e.g., Matrix (Bates & Maechler, 2010). text2map also avoids specialpurpose classes, such as quanteda’s dfm class. While there are R packages for training word\nembeddings-e.g.,text2vec (Selivanov et al., 2020)-none offer methods for working with\nembeddings in downstream tasks, in particular, tasks involved in social scientific and digital\nhumanities research. For example, to the best of our knowledge, text2map is the only R\npackage that provides functions dedicated to finding semantic centroids, semantic directions,\nand embedding matrix transformations. As such, packages such as text2vec can be used to\ntrain embeddings, and text2map can then be used to ready the embeddings for downstream\nanalyses. Further, while quanteda is a general purpose suite of tools built around the corpus\nobject, text2map focuses on the matrix as the central data object.\n\nIllustration\nLet’s consider a simple example of text2map in use in a humanities context. Building off some\nof our previous work (Stoltz & Taylor, 2019; Taylor & Stoltz, 2020b), say a researcher is\ninterested in examining the extent to which Shakespeare’s First Folio plays engage the concept\nof “death.”\nThe text2map package can be used to efficiently convert the raw corpus of plays into a\ndocument-term matrix (DTM), compute several different types of summary statistics on that\nDTM, and then measure each plays engagement with the concept of interest. The package\nwill also work with DTM built from other popular text analysis packages.\nUsing dtm_stats we can get a series of summary statistics. The table below illustrates potential\noutput (hapax, dis, tris refers to terms occurring just once, twice, and thrice, respectively, in\nthe corpus).\n\nTable 1: Basic DTM Information\n\nMeasure\nValue\n1 Total Docs\n37\n2 Percent Sparse\n87.70%\n3 Total Types\n29957\n4 Total Tokens\n889428\n5 Object Size\n3.6 Mb\n\nTable 2: Lexical Richness Metrics\n\nMeasure\nValue\n1 Percent Hapax\n47.00%\n2 Percent Dis\n25.00%\n3 Percent Tris\n21.00%\n4 Type-Token Ratio\n0.03",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 5863,
+   "char_end": 7577,
+   "text": "We can then quickly generate concept mover’s distance (CMD) scores using the CMDist\nfunction and a matrix of word vectors. The user can also add “sensitivity intervals” shown in\nthe plot using the package’s dtm_resampler function to assess how robust each production’s\nCMD score is (or is not) to the specific vocabulary frequency distribution of that document.\nIn the example, the CMD of each play to the single word “death” is computed, however, the\nuser could use get_centroid to specify death using a few synonyms. We could also compute\neach play’s CMD to death as opposed to life by using the output of get_direction and pairs\nof anchors for life and death, respectively.\n\nFigure 1: Illustrative figure. Scatterplot of Shakespeare play’s CMD scores (y-axis) and the body\ncount in the narrative (x-axis). Bands are sensitivity intervals, which are the CMD scores at the 2.5\nand 97.5 percentiles for each document after resampling the vocabulary from the document 20 times.\n\nAcknowledgements\nWe would like to thank Michael Lee Wood for helpful advice and test-runs with the software.\nWe would also like to thank Brandon Sepulvado for his assistance in fixing a parallelization\nerror in earlier iterations of the CMDist code.\n\nReferences\nArseniev-Koehler, A., Cochran, S. D., Mays, V. M., Chang, K.-W., & Foster, J. G. (2021).\nIntegrating topic modeling and word embedding to characterize violent deaths. https:\n//doi.org/10.31235/osf.io/nkyaq\nArseniev-Koehler, A., & Foster, J. G. (2020). Machine learning as a model for cultural learning:\nTeaching an algorithm what it means to be fat. https://doi.org/10.31235/osf.io/c9yj3\nBates, D., & Maechler, M. (2010). Matrix: Sparse and dense matrix classes and methods.",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 7579,
+   "char_end": 10141,
+   "text": "Boutyline, A., Arseniev-Koehler, A., & Cornell, D. (2020). School, studying, and smarts:\nGender stereotypes and education across 80 years of american print media, 1930-2009. In\nSocArxiv. https://doi.org/10.31235/osf.io/bukdg\nCaliskan, A., Bryson, J. J., & Narayanan, A. (2017). Semantics derived automatically\nfrom language corpora contain human-like biases. Science, 356(6334), 183-186. https:\n//doi.org/10.1126/science.aal4230\nCarbone, L., & Mijs, J. (2022). Sounds like meritocracy to my ears: Exploring the link between\ninequality in popular music and personal culture. Information, Communication and Society,\n1-19. https://doi.org/10.1080/1369118X.2021.2020870\nGrand, G., Blank, I. A., Pereira, F., & Fedorenko, E. (2022). Semantic projection recovers\nrich human knowledge of multiple object features from word embeddings. Nature Human\nBehaviour, 1-13. https://doi.org/10.1038/s41562-022-01316-8\nJones, J. J., Amin, M. R., Kim, J., & Skiena, S. (2020). Stereotypical gender associations in\nlanguage have decreased over time. Sociological Science, 7(1), 1-35. https://doi.org/10.\n15195/v7.a1\nNelson, L. K. (2021). Leveraging the alignment between machine learning and intersectionality:\nUsing word embeddings to measure intersectional experiences of the nineteenth century\nU.S. south. Poetics, 88, 101539. https://doi.org/10.1016/j.poetic.2021.101539\nPerry, P. O. (2021). Corpus: Text corpus analysis. https://CRAN.R-project.org/package=\ncorpus\nR Core Team. (2021). R: A Language and Environment for Statistical Computing. R\nFoundation for Statistical Computing. https://www.R-project.org/\nSelivanov, D., Bickel, M., & Wang, Q. (2020). text2vec: Modern text mining framework for\nR.\nSilge, J., & Robinson, D. (2016). Tidytext: Text mining and analysis using tidy data principles\nin r. JOSS, 1(3). https://doi.org/10.21105/joss.00037\nStoltz, D. S., & Taylor, M. A. (2019). Concept mover’s distance. Journal of Computational\nSocial Science, 2, 293-313. https://doi.org/10.1007/s42001-019-00048-6\nStoltz, D. S., & Taylor, M. A. (2021). Cultural cartography with word embeddings. Poetics,\n101567. https://doi.org/10.1016/j.poetic.2021.101567\nTaylor, M. A., & Stoltz, D. S. (2020a). Concept class analysis: A method for identifying cultural\nschemas in texts. Sociological Science, 7(23), 544-569. https://doi.org/10.15195/v7.a23\nTaylor, M. A., & Stoltz, D. S. (2020b). Integrating semantic directions with concept mover’s\ndistance to measure binary concept engagement. Journal of Computational Social Science,\n4, 231-242. https://doi.org/10.1007/s42001-020-00075-8",
+   "margin_text": ""
+  }
+ ]
+}

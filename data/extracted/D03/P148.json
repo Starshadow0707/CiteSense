@@ -1,0 +1,102 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P148",
+ "doi": "10.21105/joss.02761",
+ "title": "pystiche: A Framework for Neural Style Transfer",
+ "pdf_file": "data/pdfs/D03/10.21105.joss.02761.pdf",
+ "pdf_sha256": "b7cf4c3e8824cf9621d8c5c3925d0edb180c1a5f03a3b9143631629855c54597",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 2,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 167,
+   "doc_offset": 167,
+   "heading_end": 174,
+   "bbox": [
+    166.9,
+    226.5,
+    228.2,
+    240.8
+   ],
+   "section_end": 1972
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 1972,
+   "doc_offset": 1972,
+   "heading_end": 1989,
+   "bbox": [
+    166.9,
+    656.7,
+    293.0,
+    671.1
+   ],
+   "section_end": 3158
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 631,
+   "doc_offset": 3158,
+   "heading_end": 3174,
+   "bbox": [
+    166.9,
+    248.1,
+    291.7,
+    262.5
+   ],
+   "section_end": 3437
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 910,
+   "doc_offset": 3437,
+   "heading_end": 3447,
+   "bbox": [
+    166.9,
+    340.3,
+    237.6,
+    354.7
+   ],
+   "section_end": 5437
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 156.0,
+   "char_start": 0,
+   "char_end": 2525,
+   "text": "pystiche: A Framework for Neural Style Transfer\nPhilip Meier1 and Volker Lohweg1\n\n1 inIT - Institute Industrial IT, Technische Hochschule Ostwestfalen-Lippe (TH-OWL)\n\nSummary\n\nThe seminal work of Gatys, Ecker, and Bethge gave birth to the field of Neural Style Transfer\n(NST) in 2016 (Gatys, Ecker, & Bethge, 2016). The general idea behind an NST can be\nconveyed with only three images and two symbols:\n\nIn words: an NST describes the merger between the content and artistic style of two arbitrary\nimages. This idea is nothing new in the field of Non-photorealistic rendering (NPR) (Gooch\n& Gooch, 2001). What distinguishes NST from traditional NPR approaches is its generality:\nan NST only needs a single arbitrary content and style image as input and thus “makes - for\nthe first time - a generalized style transfer practicable” (Semmo, Isenberg, & Döllner, 2017).\nBesides peripheral tasks, an NST at its core is the definition of an optimization criterion\ncalled perceptual loss, which estimates the perceptual quality of the stylized image. Usually\nthe perceptual loss comprises a deep neural network that needs to supply encodings of images\nfrom various depths.\npystiche is a framework for NST written in Python and built upon the Deep Learning (DL)\nframework PyTorch (Paszke et al., 2019). It provides modular and efficient implementations\nfor commonly used perceptual losses (Gatys et al., 2016; Li & Wand, 2016; Mahendran &\nVedaldi, 2015) as well as neural net architectures (Krizhevsky, Sutskever, & Hinton, 2012;\nSimonyan & Zisserman, 2014). This enables users to mix current state-of-the-art techniques\nwith new ideas with ease.\nDue to its vivid nature, the field of NST gained a lot of traction in the short time after its emergence (Jing et al., 2019). While many new techniques or augmentations have been developed,\nthe field lacks standardization, which is especially evident in the reference implementations of\nthe authors. pystiche aims to fill this gap.\n\nStatement of Need\n\nCurrently, unlike DL, there exist no library or framework for implementing NST. Thus, authors\nof new NST techniques either implement everything from scratch or base their implementation\nupon existing ones of other authors. Both ways have their downsides: while the former\ndampens innovation due to the lengthy implementation of reusable parts, with the latter the\nauthor inherits the technical debt due to the rapid development pace of DL hard- and software.\nIn order to overcome this, pystiche pursues similar goals as DL frameworks:",
+   "margin_text": "DOI: 10.21105/joss.02761\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Kristen Thyng\nReviewers:\n• @kthyng\n\nSubmitted: 08 October 2020\nPublished: 19 October 2020\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2527,
+   "char_end": 5437,
+   "text": "1. Accessibility Starting off with NST can be quite overwhelming due to the sheer amount\nof techniques one has to know and be able to deploy. pystiche aims to provide an\neasy-to-use interface that reduces the necessary prior knowledge about NST and DL to\na minimum.\n2. Reproducibility Implementing NST from scratch is not only inconvenient but also errorprone. pystiche aims to provide reusable tools that let developers focus on their ideas\nrather than worrying about everything around it.\n\npystiches core audience are researchers, but its easy-to-use user interface opens up the field\nof NST for recreational use by laypersons.\n\nAcknowledgements\n\nThis contribution is part of the project Fused Security Features, which is funded by the\nMinistry for Culture and Science of North Rhine-Westphalia (MKW NRW) under the Grant\nID 005-1703-0013. The authors thank Julian Bültemeier for extensive internal testing.\n\nReferences\n\nGatys, L. A., Ecker, A. S., & Bethge, M. (2016). Image style transfer using convolutional\nneural networks. In IEEE conference on computer vision and pattern recognition (CVPR).\ndoi:10.1109/CVPR.2016.265\nGooch, B., & Gooch, A. (2001).\nNon-photorealistic rendering.\nA. K. Peters, Ltd.\nISBN: 1568811330\nJing, Y., Yang, Y., Feng, Z., Ye, J., Yu, Y., & Song, M. (2019). Neural style transfer: A\nreview. IEEE Transactions on Visualization and Computer Graphics. doi:10.1109/TVCG.\n2019.2921336\nKrizhevsky, A., Sutskever, I., & Hinton, G. E. (2012). Imagenet classification with deep convolutional neural networks. In Advances in neural information processing systems 25 (NIPS).\nRetrieved from https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks.\npdf\nLi, C., & Wand, M. (2016). Combining markov random fields and convolutional neural networks for image synthesis. In IEEE conference on computer vision and pattern recognition\n(CVPR). doi:10.1109/CVPR.2016.272\nMahendran, A., & Vedaldi, A. (2015). Understanding deep image representations by inverting\nthem. In IEEE conference on computer vision and pattern recognition (CVPR). doi:10.\n1109/CVPR.2015.7299155\nPaszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., et al. (2019).\nPyTorch: An imperative style, high-performance deep learning library. In Advances in\nneural information processing systems 32 (NIPS). Retrieved from http://papers.neurips.\ncc/paper/9015-pytorch-an-imperative-style-high-performance-deep-learning-library.pdf\nSemmo, A., Isenberg, T., & Döllner, J. (2017). Neural style transfer: A paradigm shift for\nimage-based artistic rendering? In Proceedings of the symposium on non-photorealistic\nanimation and rendering (NPAR). doi:10.1145/3092919.3092920\nSimonyan, K., & Zisserman, A. (2014). Very deep convolutional networks for large-scale\nimage recognition. Computing Research Repository (CoRR), abs/1409. Retrieved from\nhttp://arxiv.org/abs/1409.1556",
+   "margin_text": ""
+  }
+ ]
+}

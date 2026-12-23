@@ -1,0 +1,247 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P276",
+ "doi": "10.21105/joss.04442",
+ "title": "SimilaritySearch.jl: Autotuned nearest neighbor indexes for Julia",
+ "pdf_file": "data/pdfs/D05/10.21105.joss.04442.pdf",
+ "pdf_sha256": "4d91156fe915fa0b0500b67c17dbef89461ecb1e586fa7cd8dd60788c6454fd5",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 5,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 350,
+   "doc_offset": 350,
+   "heading_end": 357,
+   "bbox": [
+    166.9,
+    279.0,
+    228.2,
+    293.4
+   ],
+   "section_end": 826
+  },
+  {
+   "heading": "Statement of need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 826,
+   "doc_offset": 826,
+   "heading_end": 843,
+   "bbox": [
+    166.9,
+    395.3,
+    289.7,
+    409.6
+   ],
+   "section_end": 1745
+  },
+  {
+   "heading": "The k nearest neighbor problem",
+   "number": "",
+   "level": 2,
+   "page": 1,
+   "page_offset": 1745,
+   "doc_offset": 1745,
+   "heading_end": 1775,
+   "bbox": [
+    166.9,
+    554.5,
+    342.1,
+    567.7
+   ],
+   "section_end": 3226
+  },
+  {
+   "heading": "Alternatives",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 116,
+   "doc_offset": 3226,
+   "heading_end": 3238,
+   "bbox": [
+    166.9,
+    140.6,
+    232.1,
+    152.6
+   ],
+   "section_end": 4163
+  },
+  {
+   "heading": "Main features of SimilaritySearch",
+   "number": "",
+   "level": 2,
+   "page": 2,
+   "page_offset": 1053,
+   "doc_offset": 4163,
+   "heading_end": 4196,
+   "bbox": [
+    166.9,
+    327.8,
+    393.1,
+    342.1
+   ],
+   "section_end": 5529
+  },
+  {
+   "heading": "Installation",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2419,
+   "doc_offset": 5529,
+   "heading_end": 5541,
+   "bbox": [
+    166.9,
+    629.1,
+    239.3,
+    643.5
+   ],
+   "section_end": 5732
+  },
+  {
+   "heading": "A brief example and a comparison with alternatives",
+   "number": "A",
+   "level": 1,
+   "page": 3,
+   "page_offset": 0,
+   "doc_offset": 5732,
+   "heading_end": 5782,
+   "bbox": [
+    166.9,
+    101.7,
+    504.6,
+    116.0
+   ],
+   "section_end": 8378
+  },
+  {
+   "heading": "Comparison with alternatives",
+   "number": "",
+   "level": 2,
+   "page": 4,
+   "page_offset": 0,
+   "doc_offset": 8378,
+   "heading_end": 8406,
+   "bbox": [
+    166.9,
+    100.8,
+    325.6,
+    112.7
+   ],
+   "section_end": 9493
+  },
+  {
+   "heading": "Final notes",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1115,
+   "doc_offset": 9493,
+   "heading_end": 9504,
+   "bbox": [
+    166.9,
+    281.9,
+    238.9,
+    296.3
+   ],
+   "section_end": 9935
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1557,
+   "doc_offset": 9935,
+   "heading_end": 9951,
+   "bbox": [
+    166.9,
+    386.0,
+    291.7,
+    400.4
+   ],
+   "section_end": 10297
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 1919,
+   "doc_offset": 10297,
+   "heading_end": 10307,
+   "bbox": [
+    166.9,
+    478.1,
+    237.6,
+    492.5
+   ],
+   "section_end": 14257
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 159.0,
+   "char_start": 0,
+   "char_end": 3108,
+   "text": "SimilaritySearch.jl: Autotuned nearest neighbor\nindexes for Julia\nEric S. Tellez 1,2 and Guillermo Ruiz 1,3\n\n1 Consejo Nacional de Ciencia y Tecnología, México. 2 INFOTEC Centro de Investigación e\nInnovación en Tecnologías de la Información y Comunicación, México. 3 CentroGEO Centro de\nInvestigación en Ciencias de Información Geoespacial, México.\n\nSummary\nThis manuscript describes the MIT-licensed Julia (Bezanson et al., 2017) package\nSimilaritySearch.jl that provides algorithms to efficiently retrieve k nearest neighbors from\na metric dataset and other related problems with no knowledge of the underlying algorithms,\nsince our main structure, the SearchGraph, has autotuning capabilities. The package is\ndesigned to work in main memory and takes advantage of multithreading systems in most of\nits primary operations.\n\nStatement of need\nSimilarity search algorithms are fundamental tools for many computer science and data analysis\nmethods. For instance, they are among the underlying machinery behind efficient information\nretrieval systems (Luan et al., 2021; Witten et al., 1999), and they allow fast clustering analysis\non large datasets (Jayaram Subramanya et al., 2019; Weng et al., 2021; Yu et al., 2020).\nAnother example is how they can speed up the construction of all k nearest neighbor graphs,\nwhich are the input of non-linear dimensional reduction methods that are popularly used to\nvisualize complex data (Amid & Warmuth, 2019; Lee & Verleysen, 2007; McInnes et al., 2018;\nVan der Maaten & Hinton, 2008). The number of potential applications is also increasing as\nthe number of problems solved by deep learning methods proliferates, i.e., many deep learning\ninternal representations are direct input for similarity search.\n\nThe k nearest neighbor problem\nGiven a metric dataset, S ⊆ U and a metric distance function d, defined for any pair of\nelements in U, the k nearest neighbor search of q consists of finding the subset R that\nminimize P\nd(q, u) for all possible subsets of size k, i.e., R ⊂ S and |R| = k. The problem\nu∈R\ncan be solved easily with an exhaustive evaluation, but this solution is impractical when the\nnumber of expected queries is large or for high-dimensional datasets. When the dataset can\nbe preprocessed, it is possible to overcome these difficulties by creating an index, i.e., a data\nstructure to solve similarity queries efficiently. Depending on the dimensionality and size of\nthe dataset, it could be necessary to trade speed for quality,1 traditional methods leave this\noptimization to the user. Our approach has automated functions that simplify this task.\nOur SearchGraph is based on the Navigable Small World (NSW) graph index (Y. A. Malkov\n& Yashunin, 2018) using a different search algorithm based on the well-known beam search\nmeta-heuristic, smaller node degrees based on Spatial Access Trees (Navarro, 2002), and\n\n1The quality is often measured as the recall, which is as a proportion of how many relevant results were\nfound in a search; our package contains a function macrorecall that computes the average of this score for a\nset of query results.",
+   "margin_text": "DOI: 10.21105/joss.04442\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Mehmet Hakan Satman\n\nReviewers:\n• @kose-y\n• @ahwillia\n\nSubmitted: 23 May 2022\nPublished: 05 July 2022\nLicense\nAuthors of papers retain\ncopyright and release the work\nunder a Creative Commons\nAttribution 4.0 International\nLicense (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 3110,
+   "char_end": 5730,
+   "text": "autotuned capabilities. The details are provided in (Ruiz et al., 2015; Tellez et al., 2021; Tellez\n& Ruiz, 2022).\n\nAlternatives\nY. Malkov et al. (2014) add a hierarchical structure to the NSW to create the Hierarchical\nNSW (HNSW) search structure. This index is a central component of the hnswlib and the\nnmslib libraries. Along with the HNSW, the faiss library also provides a broad set of efficient\nimplementations of metric, hashing, and product quantization indexes. Dong et al. (2011)\nintroduce the NN Descent method, which uses the graph of neighbors as index structure;\nit is the machinery behind PyNNDescent, which is behind the fast computation of UMAP\nnon-linear low dimensional projection.2 Guo et al. (2020) introduce the SCANN index for\ninner product-based metrics and Euclidean distance, available at the SCANN repository based\non hashing.\nCurrently, there are some packages dedicated to nearest neighbor search, for instance,\nNearestNeighbors.jl, Rayuela.jl, HNSW.jl, and a wrapper for the FAISS library, Faiss.jl,\namong other efforts.\n\nMain features of SimilaritySearch\n\nThe SearchGraph struct is an approximate method designed to trade effectively between speed\nand quality. It has an integrated autotuning feature that almost free the users of any setup\nand manual model selection. In a single pass, the incremental construction adjusts the index\nparameters to achieve the desired performance, optimizing both search speed and quality or a\nminimum quality. This search structure is described in Tellez & Ruiz (2022), which uses the\nSimilaritySearch.jl package as implementation (0.9 version series). Previous versions of\nthe package are benchmarked in Tellez et al. (2021).\nThe main set of functions are:\n• search: Solves a single query.\n• searchbatch: Solves a set of queries.\n• allknn: Computes the k nearest neighbors for all elements in an index.\n• closestpair: Computes the closest pair in a metric dataset.\n• neardup: Removes near-duplicates from a metric dataset.\nNote that our implementations produce complete results with exact indexes and will produce\napproximate results when approximate indexes are used.\nSimilaritySearch.jl can be used with any semi-metric, as defined in the package\nDistances.jl. Note that a number of distance functions for vectors, strings, and sets are also\navailable in our package.\nThe complete set of functions and structures are detailed in the documentation.3\n\nInstallation\nThe package is available in the Julia’s integrated package manager:\n\nusing Pkg\nPkg.add(”SimilaritySearch”)\n\n2https://github.com/lmcinnes/umap.\n3https://sadit.github.io/SimilaritySearch.jl/",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 161.0,
+   "char_start": 5732,
+   "char_end": 8376,
+   "text": "A brief example and a comparison with alternatives\nAs an example, we used the set of 70k hand-written digits MNIST dataset (LeCun et al.,\n1998) (using the traditional partition scheme of 60k objects for indexing and 10k as queries).\nWe use the MLDatasets.jl package for this matter (v0.6); each 28x28 image is loaded as a\n784-dimensional vector using 32-bit floating-point numbers. We select the squared Euclidean\ndistance as the metric.\nusing SimilaritySearch, MLDatasets\n\nfunction load_data()\ntrain, test = MNIST(split = :train), MNIST(split = :test)\n(w, h, n), m = size(train.features), size(test.features, 3)\ndb = MatrixDatabase(reshape(train.features, w * h, n))\nqueries = MatrixDatabase(reshape(test.features, w * h, m))\ndb, queries\nend\n\nfunction example(k, dist = SqL2Distance())\ndb, queries = load_data()\nG = SearchGraph(; dist, db)\nindex!(G; parallel_block = 512)\nid, dist = searchbatch(G, queries, k)\npoint1, point2, mindist = closestpair(G)\nidAll, distAll = allknn(G, k)\nend\n\nexample(32)\n\nThe function example loads the data (line 12), creates the index (line 14), and then finds all k\nnearest neighbors of the test in the indexed partition as a batch of queries (line 15). The same\nindex is used to compute the closest pair of points in the train partition (line 16) and compute\nall k nearest neighbors on the train partition (line 17) for k = 32.\nFor this, we used an Intel(R) Xeon(R) Silver 4216 CPU @ 2.10GHz workstation with 256\nGiB RAM using GNU/Linux CentOS 8. Our system has 32 cores (64 threads), and we use\nall threads in all tested systems. For instance, we used SimilaritySearch.jl v0.9.3 and\nJulia 1.7.2. Table 1 compares the running times of SearchGraph (SG). We consider different\nautotuned versions calling optimize!(G, MinRecall(r)) after the index! function call, for\ndifferent expected recall scores, it defaults to ParetoRecall. We also compare with a parallel\nbrute-force algorithm (replacing lines 13-14 with ExhaustiveSearch(; dist, db)).\n\nTable 1: Performance comparison of running several similarity methods on the MNIST dataset.\n\nSmaller time costs and memory are desirable while high recall scores (close to 1) are better.\n\nmethod\nbuild\nopt.\nsearchbatch\nclosestpair\nallknn\nmem.\nallknn\ncost (s)\ncost (s)\ncost (s)\ncost (s)\ncost (s)\n(MB)\nrecall\nExhaustiveSearch\n0.0\n0.0\n3.56\n22.18\n21.65 179.44\n1.00\nSG ParetoRecall\n0.91 0.0\n0.10\n0.29\n0.41 182.22\n0.78\nSG MinRecall(0.6)\n”\n0.10\n0.04\n0.11\n0.19\n”\n0.66\nSG MinRecall(0.9)\n”\n0.12\n0.13\n0.46\n0.61\n”\n0.86\nSG MinRecall(0.95)\n”\n0.23\n0.15\n0.55\n0.75\n”\n0.93\nSCANN\n25.11\n-\n-\n-\n2.14 201.95\n1.00\nHNSW (FAISS)\n1.91\n-\n-\n-\n1.99 195.02\n0.99\nPyNNDescent\n45.09\n-\n-\n-\n9.94 430.42\n0.99",
+   "margin_text": "1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\n10\n\n11\n\n12\n\n13\n\n14\n\n15\n\n16\n\n17\n\n18\n\n19\n\n20"
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 8378,
+   "char_end": 11647,
+   "text": "Comparison with alternatives\nWe also indexed and searched for all k nearest neighbors using the default values for the\nHNSW, PyNNDescent, and SCANN nearest neighbor search indexes. All these operations were\ncomputed using all available threads. Note that high recall scores indicate that the default\nparameters can be adjusted to improve search times; nonetheless, optimizing parameters\nalso imply using a model selection procedure that requires more computational resources\nand knowledge about the packages and methods. Our SearchGraph (SG) method performs\nthis procedure in a single pass and without extra effort by the user. Note that we run\nseveral optimizations that use the same index and spend a small amount of time effectively\ntrading between quality and speed; this also works for larger and high-dimensional datasets as\nbenchmarked in Tellez & Ruiz (2022). Finally, short-lived tasks like computing all k nearest\nneighbors for non-linear dimensional reductions (e.g., data visualization) also require low build\ncosts; therefore, a complete model selection is prohibitive, especially for large datasets.\n\nFinal notes\nSimilaritySearch.jl provides a metric-agnostic alternative for similarity search in highdimensional datasets. Additionally, our autotuning feature is a milestone in the nearest\nneighbor community since it makes the technology more accessible for users without profound\nknowledge in the field. More examples and notebooks (Pluto and Jupyter) are available in the\nsibling repository https://github.com/sadit/SimilaritySearchDemos.\n\nAcknowledgements\nThe authors would like to thank the reviewers and the editor for their valuable time; their suggestions improved the quality of this manuscript. This research used the computing infrastructure\nof the Laboratorio de GeoInteligencia Territorial at CentroGEO Centro de Investigación en\nCiencias de Información Geoespacial, Aguascalientes, México.\n\nReferences\nAmid, E., & Warmuth, M. K. (2019). TriMap: Large-scale dimensionality reduction using\ntriplets. CoRR, abs/1910.00204. http://arxiv.org/abs/1910.00204\nBezanson, J., Edelman, A., Karpinski, S., & Shah, V. B. (2017). Julia: A fresh approach to\nnumerical computing. SIAM Review, 59(1), 65-98. https://doi.org/10.1137/141000671\nDong, W., Moses, C., & Li, K. (2011). Efficient k-nearest neighbor graph construction for\ngeneric similarity measures. Proceedings of the 20th International Conference on World\nWide Web, 577-586. https://doi.org/10.1145/1963405.1963487\nGuo, R., Sun, P., Lindgren, E., Geng, Q., Simcha, D., Chern, F., & Kumar, S. (2020).\nAccelerating large-scale inference with anisotropic vector quantization.\n37th International Conference on Machine Learning, ICML 2020, PartF168147-5, 3845-3854.\nhttps://www.scopus.com/inward/record.uri?eid=2-s2.0-85105244400&partnerID=40&\nmd5=e3ab797435367141112b5e5843b2cb1e\nJayaram Subramanya, S., Devvrit, F., Simhadri, H. V., Krishnawamy, R., & Kadekodi, R.\n(2019). Diskann: Fast accurate billion-point nearest neighbor search on a single node.\nAdvances in Neural Information Processing Systems, 32.\nLeCun, Y., Bottou, L., Bengio, Y., & Haffner, P. (1998). Gradient-based learning applied to\ndocument recognition. Proceedings of the IEEE, 86(11), 2278-2324. https://doi.org/10.\n1109/5.726791",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 11649,
+   "char_end": 14257,
+   "text": "Lee, J. A., & Verleysen, M. (2007). Nonlinear dimensionality reduction (Vol. 1). Springer.\nLuan, Y., Eisenstein, J., Toutanova, K., & Collins, M. (2021). Sparse, Dense, and Attentional\nRepresentations for Text Retrieval. Transactions of the Association for Computational\nLinguistics, 9, 329-345. https://doi.org/10.1162/tacl_a_00369\nMalkov, Y. A., & Yashunin, D. A. (2018). Efficient and robust approximate nearest neighbor\nsearch using hierarchical navigable small world graphs. IEEE Transactions on Pattern\nAnalysis and Machine Intelligence, 42(4), 824-836. https://doi.org/10.1109/tpami.2018.\n2889473\nMalkov, Y., Ponomarenko, A., Logvinov, A., & Krylov, V. (2014). Approximate nearest\nneighbor algorithm based on navigable small world graphs. Information Systems, 45, 61-68.\nhttps://doi.org/10.1016/j.is.2013.10.006\nMcInnes, L., Healy, J., & Melville, J. (2018). UMAP: Uniform manifold approximation and\nprojection for dimension reduction. arXiv. https://doi.org/10.48550/ARXIV.1802.03426\nNavarro, G. (2002). Searching in metric spaces by spatial approximation. The VLDB Journal,\n11(1), 28-46. https://doi.org/10.1007/s007780200060\nRuiz, G., Chávez, E., Graff, M., & Téllez, E. S. (2015). Finding near neighbors through\nlocal search. International Conference on Similarity Search and Applications, 103-109.\nhttps://doi.org/10.1007/978-3-319-25087-8_10\nTellez, E. S., & Ruiz, G. (2022). Similarity search on neighbor’s graphs with automatic pareto\noptimal performance and minimum expected quality setups based on hyperparameter optimization. arXiv. https://doi.org/10.48550/ARXIV.2201.07917\nTellez, E. S., Ruiz, G., Chavez, E., & Graff, M. (2021). A scalable solution to the nearest\nneighbor search problem through local-search methods on neighbor graphs. Pattern Analysis\nand Applications, 24(2), 763-777. https://doi.org/10.1007/s10044-020-00946-w\nVan der Maaten, L., & Hinton, G. (2008). Visualizing data using t-SNE. Journal of Machine\nLearning Research, 9(11).\nWeng, S., Gou, J., & Fan, Z. (2021). h-DBSCAN: A simple fast DBSCAN algorithm for\nbig data. In V. N. Balasubramanian & I. Tsang (Eds.), Proceedings of the 13th asian\nconference on machine learning (Vol. 157, pp. 81-96). PMLR. https://proceedings.mlr.\npress/v157/weng21a.html\nWitten, I. H., Moffat, A., & Bell, T. C. (1999). Managing gigabytes: Compressing and\nindexing documents and images. Morgan Kaufmann.\nYu, Q., Chen, K.-H., & Chen, J.-J. (2020). Using a set of triangle inequalities to accelerate k-\nmeans clustering. International Conference on Similarity Search and Applications, 297-311.\nhttps://doi.org/10.1007/978-3-030-60936-8_23",
+   "margin_text": ""
+  }
+ ]
+}

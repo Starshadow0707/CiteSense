@@ -1,0 +1,221 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "P360",
+ "doi": "10.21105/joss.11115",
+ "title": "policyengine: A Microsimulation Tool for Tax-Benefit Policy Analysis",
+ "pdf_file": "data/pdfs/D06/10.21105.joss.11115.pdf",
+ "pdf_sha256": "b8f2dfe932c6c7a2e61cb764e077bbb7e00673e82c3dcdf9cebf1974f1290065",
+ "licence": "CC BY 4.0",
+ "body_font_size": 10.0,
+ "page_separator": "\n\n",
+ "n_pages": 7,
+ "sections": [
+  {
+   "heading": "Summary",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 227,
+   "doc_offset": 227,
+   "heading_end": 234,
+   "bbox": [
+    166.9,
+    271.5,
+    223.2,
+    285.4
+   ],
+   "section_end": 870
+  },
+  {
+   "heading": "Statement of Need",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 870,
+   "doc_offset": 870,
+   "heading_end": 887,
+   "bbox": [
+    166.9,
+    399.9,
+    283.6,
+    413.8
+   ],
+   "section_end": 2706
+  },
+  {
+   "heading": "State of the Field",
+   "number": "",
+   "level": 1,
+   "page": 1,
+   "page_offset": 2706,
+   "doc_offset": 2706,
+   "heading_end": 2724,
+   "bbox": [
+    166.9,
+    701.2,
+    274.8,
+    715.2
+   ],
+   "section_end": 5434
+  },
+  {
+   "heading": "Software Design",
+   "number": "",
+   "level": 1,
+   "page": 2,
+   "page_offset": 2525,
+   "doc_offset": 5434,
+   "heading_end": 5449,
+   "bbox": [
+    166.9,
+    616.2,
+    265.5,
+    630.1
+   ],
+   "section_end": 9952
+  },
+  {
+   "heading": "Research Impact Statement",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 843,
+   "doc_offset": 9952,
+   "heading_end": 9977,
+   "bbox": [
+    166.9,
+    341.6,
+    335.8,
+    355.5
+   ],
+   "section_end": 11660
+  },
+  {
+   "heading": "Acknowledgements",
+   "number": "",
+   "level": 1,
+   "page": 4,
+   "page_offset": 2551,
+   "doc_offset": 11660,
+   "heading_end": 11676,
+   "bbox": [
+    166.9,
+    618.9,
+    281.3,
+    632.8
+   ],
+   "section_end": 12672
+  },
+  {
+   "heading": "AI Usage Disclosure",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 207,
+   "doc_offset": 12672,
+   "heading_end": 12691,
+   "bbox": [
+    166.9,
+    156.3,
+    290.0,
+    170.2
+   ],
+   "section_end": 13116
+  },
+  {
+   "heading": "References",
+   "number": "",
+   "level": 1,
+   "page": 5,
+   "page_offset": 651,
+   "doc_offset": 13116,
+   "heading_end": 13126,
+   "bbox": [
+    166.9,
+    260.8,
+    231.8,
+    274.7
+   ],
+   "section_end": 19185
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "margin_column",
+   "gutter": 162.0,
+   "char_start": 0,
+   "char_end": 2907,
+   "text": "policyengine: A Microsimulation Tool for Tax-Benefit\nPolicy Analysis\nVahid Ahmadi 1¶, Max Ghenis 1, Nikhil Woodruff 1, Pavel\nMakarchuk 1, and Anthony Volk 1\n1 PolicyEngine, Washington, DC, United States ¶ Corresponding author\n\nSummary\n\nThe policyengine Python package (PolicyEngine Contributors, 2026) is open-source software\nfor analyzing how tax and benefit policies affect household incomes and government budgets in\nthe US and UK. It gives analysts a common workflow for running simulations on representative\nmicrodata or custom households and for comparing current law with proposed reforms. Countryspecific rules live in dedicated packages (policyengine-us and policyengine-uk), while\npolicyengine provides shared tools for datasets, reforms, outputs, and reproducible release\nbundles. The package also powers the interactive web application at policyengine.org.\n\nStatement of Need\nTax-benefit microsimulation models are standard tools for evaluating the distributional impacts\nof fiscal policy. Governments, think tanks, and researchers use them to estimate how policy\nreforms affect household incomes, poverty rates, and government budgets. In practice, however,\nanalysts work across separate components: statutory rules, representative microdata, reform\ndefinitions, and distributional outputs live in different tools and interfaces. Reproducing a\nbaseline-versus-reform workflow, or carrying the same analysis pattern from one country model\nto another, therefore often requires bespoke scripts and project-specific conventions. Historical\nreplication is especially difficult when policy rules, analysis tooling, and representative microdata\nare versioned independently and the analyst must reconstruct which combination produced a\npublished estimate.\nThe policyengine package provides a consistent Python API for tax-benefit analysis across\nmultiple country models. Users can supply their own microdata or use companion representative\ndatasets, then compute the impact of current law or hypothetical reforms, including parametric\nchanges to existing policy parameters and structural modifications to the tax-benefit system, on\nany household or a national population. The country-specific calculate_household functions\n(pe.us.calculate_household and pe.uk.calculate_household) compute results for a single\nhousehold, while the Simulation class runs population-level analysis on representative survey\ndatasets with calibrated weights. Reforms take the same flat {\"param.path\": value} shape in\nboth entry points. Optional behavioral-response assumptions, such as labor supply elasticities,\nare applied after the static reform. Version-pinned releases reduce the bookkeeping needed for\nreplication.\n\nState of the Field\n\nMicrosimulation, which Orcutt (1957) pioneered and Bourguignon and Spadaro (2006) surveyed\nfor redistribution analysis, underpins much of modern fiscal policy evaluation. In the US,",
+   "margin_text": "DOI: 10.21105/joss.11115\nSoftware\n• Review\n• Repository\n• Archive\n\nEditor: Fangzhou Xie\nReviewers:\n• @acolum\n• @klmedeiros\n\nSubmitted: 23 May 2026\nPublished: 14 September 2026\nLicense\nAuthors of papers retain copyright\nand release the work under a\nCreative Commons Attribution 4.0\nInternational License (CC BY 4.0)."
+  },
+  {
+   "page": 2,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 2909,
+   "char_end": 6327,
+   "text": "TAXSIM (Feenberg & Coutts, 1993) at the National Bureau of Economic Research provides\ntax calculations, while the Congressional Budget Office and Tax Policy Center maintain\nmicrosimulation tax models (Congressional Budget Office, 2018; Tax Policy Center, 2022). In\nthe UK, the primary microsimulation models are UKMOD, which the Institute for Social and\nEconomic Research (ISER) at the University of Essex maintains as part of the EUROMOD\nfamily (EUROMOD, 2026; Sutherland & Figari, 2013); HM Treasury’s Intra-Governmental\nTax and Benefit Microsimulation model (IGOTM) (HM Treasury, 2025); and TAXBEN, which\nthe Institute for Fiscal Studies maintains (Waters, 2017).\nOpenFisca (OpenFisca Contributors, 2024) initiated the open-source approach to tax-benefit\nmicrosimulation in France. Other open-source efforts include the Policy Simulation Library, a\ncollection of policy models and data-preparation routines (Policy Simulation Library, 2026), and\nThe Budget Lab’s public US tax-model codebases, including Tax-Simulator and Cost-Recovery-\nSimulator (The Budget Lab at Yale, 2024, 2025). The PolicyEngine developers originally forked\nthe codebase from OpenFisca and built it on the policyengine-core framework (Woodruff et\nal., 2024).\nExisting tools serve complementary needs - country-specific microsimulation (TAXSIM,\nTAXBEN, IGOTM) or simulation infrastructure without a shared cross-country analyst API\n(policyengine-core, OpenFisca) - leaving a gap in the open-source ecosystem. The\npolicyengine package fills this gap by adding shared dataset management, a stable baselineversus-reform pattern, structured output types for distributional and regional analysis, and\ninterfaces for downstream dashboards and reports. Concretely, the package provides reusable\noutputs such as Aggregate, ChangeAggregate, and IntraDecileImpact, together with bundled\nanalyses such as economic_impact_analysis(). This separation lets country-model packages\nfocus on statutory rules while shared analysis methods evolve independently.\nTable 1: Comparison of policyengine with selected tax-benefit microsimulation tools. Entries\nrefer to capabilities documented for external users at the time of submission.\n\nDimension\npolicyengine\nTAXSIM\nUKMOD\nOpenFisca\nOpen source\nYes\nPartial\nYes\nYes\nCountry\nUS and UK\nUS\nUK\nUS, UK, and\ncoverage\n~10 other\njurisdictions\nTax and benefit\nYes\nTax only\nYes\nYes\nanalysis\nPython-native\nYes\nNo\nNo\nYes\nimplementation\nShared reform\nYes\nNo\nNo\nShared core,\nand output API\ncountry-specific\nacross countries\nparameters\n\nSoftware Design\nThe PolicyEngine software stack has four components. policyengine-core provides reusable\nsimulation abstractions, versioned parameters, and dataset interfaces that country packages\nshare (Woodruff et al., 2024). The policyengine-us and policyengine-uk packages\ncontain statutory logic, variables, and entity structures specific to each tax-benefit system.\nThe policyengine package is the analyst-facing component: it defines shared simulation\norchestration, structured output types, and canonical baseline-versus-reform workflows such as\neconomic_impact_analysis(). Companion data repositories hold enhanced survey microdata\nderived from the Current Population Survey (CPS) (Woodruff & Ghenis, 2024) and Family\nResources Survey (Department for Work and Pensions et al., 2021). The package does not\ninclude a macroeconomic model and does not capture general equilibrium effects.",
+   "margin_text": ""
+  },
+  {
+   "page": 3,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 6329,
+   "char_end": 9107,
+   "text": "This architecture reflects two deliberate trade-offs. Keeping country statutory rules in separate\npackages, rather than bundling them into a monolithic tool, lets each country model release\nindependently; the cost is that policyengine must track and certify compatible combinations.\nModeling reforms statically, with optional post-hoc behavioral responses, gives fast and\ndeterministic baselines at the expense of general equilibrium effects, which are better suited to\ndedicated macroeconomic models.\n\nFigure 1: PolicyEngine runtime architecture. Inputs (rules, microdata, and behavioral responses) flow\nthrough the simulation pipeline to produce structured outputs.\n\nFor reproducibility, the top-level package acts as a certification boundary across these\ncomponents. Country data repositories build immutable microdata artifacts and publish release\nmanifests with checksums and the country-model version used during data construction.\nBundled country manifests in policyengine then certify the runtime bundle: the runtime\ncountry-model version, the microdata-package release, the dataset artifact, and the\ncompatibility basis linking that runtime model to the build-time data provenance. Analysts can\nrequest a dataset such as enhanced_frs_2023_24, while the runtime resolves it to a specific\nversioned artifact and records both runtime and build-time provenance. The same certification\nrecord can be emitted as a TRACE Transparent Research Object declaration (TRACE Project,\n2024), so the internal bundle and data manifests remain the operational source of truth while\na standardized signed provenance document is available for external exchange.\nAt runtime, a simulation combines a country-model version, household microdata, and an\noptional reform; country packages can also apply behavioral responses, such as labor supply\nelasticities, after the static policy reform. The policyengine package then produces reusable\noutputs for decile changes, program statistics, poverty, inequality, and regional impacts.\nBecause the runtime exposes the resolved certified bundle and compatibility basis, results\ncan be traced to a specific policyengine release, runtime country-model release, microdata\nrelease, versioned dataset artifact, and build-time country-model version. Population-scale\nruns operate on representative survey microdata and can require several gigabytes of memory;\nthe US enhanced CPS pipeline is the most demanding of the bundled workloads.\nThe following household-level example computes a household’s net income under baseline law\nand under a reform that doubles the US single-filer standard deduction (to $32,200 for 2026):\n\nimport policyengine as pe\n\nhousehold = dict(\npeople=[{\"age\": 40, \"employment_income\": 50_000}],\ntax_unit={\"filing_status\": \"SINGLE\"},",
+   "margin_text": ""
+  },
+  {
+   "page": 4,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 9109,
+   "char_end": 12463,
+   "text": "household={\"state_code\": \"CA\"},\nyear=2026,\n)\n\nbaseline = pe.us.calculate_household(**household)\nreformed = pe.us.calculate_household(\n**household,\nreform={\"gov.irs.deductions.standard.amount.SINGLE\": 32_200},\n)\n# reformed.household.household_net_income exceeds\n# baseline.household.household_net_income for this household.\n\nParametric reforms take the same flat dict shape at the population level:\nthe\nSimulation\nclass accepts policy={\"gov.irs.deductions.standard.amount.SINGLE\":\n32_200} alongside a dataset and a pinned country-model version. This paper describes\npolicyengine version 4.10.0 (PolicyEngine Contributors, 2026), and the checked-in UK\nreproduction script examples/paper_repro_uk.py documents an executable populationlevel workflow using a pinned interpreter (uv run --python 3.14 --extra uk python\nexamples/paper_repro_uk.py).\n\nResearch Impact Statement\nPolicyEngine has seen use in government, policy, and research settings. In the UK, HM Treasury\nregistered PolicyEngine in the Algorithmic Transparency Recording Standard as a tool under\nevaluation by its Personal Tax, Welfare and Pensions team (HM Treasury, 2024), and co-author\nNikhil Woodruff adapted PolicyEngine during an Innovation Fellowship with the data science\nteam at 10 Downing Street (Woodruff, 2026). In the US, the Joint Economic Committee built\nan immigration fiscal impact calculator on top of PolicyEngine’s microsimulation model (Joint\nEconomic Committee, U.S. Congress, 2026).\nThe package has also been used in external policy analysis and validation exercises. Under a\nmemorandum of understanding with the Federal Reserve Bank of Atlanta, PolicyEngine runs\nthree-way comparisons against TAXSIM and the Atlanta Fed’s Policy Rules Database (Federal\nReserve Bank of Atlanta, 2021). Organizations including the Niskanen Center and the National\nInstitute of Economic and Social Research have used PolicyEngine in published distributional\nanalyses (McCabe & Sargeant, 2024; Mosley et al., 2025), and co-author Max Ghenis and\nJason DeBacker presented related methodology work on the Enhanced CPS at the 117th\nAnnual Conference on Taxation of the National Tax Association (Ghenis & DeBacker, 2024).\nAdditional examples of public-facing use include research collaborations and published analyses\nwith the Better Government Lab, the Beeck Center at Georgetown University, the Institute of\nEconomic Affairs, and Matt Unrath at the University of Southern California (Ghenis, 2024b;\nInstitute for Research on Poverty, 2025; Kennan et al., 2023, 2025; Woodruff, 2024, 2025).\n\nAcknowledgements\n\nArnold Ventures (Arnold Ventures, 2023), NEO Philanthropy (Ghenis, 2024a), the Gerald Huff\nFund for Humanity, and the National Science Foundation (NSF POSE Phase I, Award 2518372)\n(National Science Foundation, 2025) funded this work in the US. The Nuffield Foundation has\nfunded the UK work since September 2024 (Nuffield Foundation, 2024). These funders had\nno involvement in the design, development, or content of this software or paper. All authors\nare employed by PolicyEngine and may benefit reputationally from the software’s adoption;\nthis relationship is disclosed here as a potential conflict of interest.\nWe thank all PolicyEngine contributors and the OpenFisca community for the microsimulation\nframework from which PolicyEngine was forked (OpenFisca Contributors, 2024).\nWe",
+   "margin_text": ""
+  },
+  {
+   "page": 5,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 12465,
+   "char_end": 15390,
+   "text": "acknowledge the US Census Bureau for providing access to the Current Population Survey,\nand the UK Data Service and the Department for Work and Pensions for providing access to\nthe Family Resources Survey.\n\nAI Usage Disclosure\n\nThe authors used generative AI tools, specifically Claude Opus 4 by Anthropic (Anthropic, 2026),\nto assist with code refactoring. Human authors reviewed, edited, and validated all AI-assisted\noutputs and made all design decisions regarding software architecture, policy modeling, and\nparameter implementation. The authors remain fully responsible for the accuracy, originality,\nand correctness of all submitted materials.\n\nReferences\n\nAnthropic. (2026). Claude. https://www.anthropic.com/claude\nArnold Ventures. (2023). Public finance program. https://www.arnoldventures.org/work/\npublic-finance\nBourguignon, F., & Spadaro, A. (2006). Microsimulation as a tool for evaluating redistribution\npolicies. The Journal of Economic Inequality, 4, 77-106. https://doi.org/10.1007/s10888-\n005-9012-6\nCongressional Budget Office. (2018). An overview of CBO’s microsimulation tax model.\nhttps://www.cbo.gov/system/files/2018-06/54096-taxmodel.pdf\nDepartment for Work and Pensions, Office for National Statistics, & NatCen Social Research.\n(2021). Family resources survey, 2019-2020. UK Data Service. https://doi.org/10.5255/\nUKDA-SN-8802-1\nEUROMOD. (2026). Download. https://euromod-web.jrc.ec.europa.eu/download-euromod\nFederal Reserve Bank of Atlanta. (2021). Policy rules database. https://github.com/Research-\nDivision/policy-rules-database\nFeenberg, D. R., & Coutts, E. (1993). TAXSIM: A tool for calculating federal and state income\ntax liabilities. National Tax Journal, 46(3), 271-280. https://doi.org/10.2307/3325474\nGhenis, M. (2024a). NEO Philanthropy awards $200,000 grant to PolicyEngine. https:\n//policyengine.org/us/research/neo-philanthropy\nGhenis, M. (2024b). PolicyEngine and Better Government Lab collaboration. https://www.\npolicyengine.org/us/research/policyengine-better-government-lab-collaboration\nGhenis, M., & DeBacker, J. (2024). Enhanced Current Population Survey: Integrating IRS\npublic use file data using quantile regression forests. https://ntanet.org/2024/07/117thannual-conference-on-taxation-full/\nHM Treasury. (2024). HMT: PolicyEngine UK - algorithmic transparency recording standard.\nhttps://www.gov.uk/algorithmic-transparency-records/hmt-modelling-policy-engine\nHM Treasury. (2025). Impact on households: Distributional analysis to accompany spring\nstatement 2025. https://www.gov.uk/government/publications/supporting-documents-for-spring-statement-2025/impact-on-households-distributional-analysis-to-accompany-spring-statement-2025\nInstitute for Research on Poverty. (2025). 2025-2026 IRP extramural large grants. https:\n//www.irp.wisc.edu/2025-2026-irp-extramural-large-grants/\nJoint Economic Committee, U.S. Congress. (2026). Immigration fiscal impact calculator.",
+   "margin_text": ""
+  },
+  {
+   "page": 6,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 15392,
+   "char_end": 18690,
+   "text": "https://www.jec.senate.gov/public/index.cfm/republicans/2026/3/immigration-fiscal-impact-calculator\nKennan, A., Garcia Guevara, A., & Goodman, J. (2025). AI-powered rules as code:\nExperiments with public benefits policy. Beeck Center for Social Impact and Innovation,\nGeorgetown University. https://beeckcenter.georgetown.edu/report/ai-powered-rules-as-code-experiments-with-public-benefits-policy/\nKennan, A., Singh, L., Dammholz, B., Sengupta, K., & Yi, J. (2023). Exploring rules\ncommunication: Moving beyond static documents to standardized code for U.S. Public\nbenefits programs. Beeck Center for Social Impact and Innovation, Georgetown University.\nhttps://beeckcenter.georgetown.edu/report/exploring-rules-communication-moving-beyond-static-documents-to-standardized-code-for-u-s-public-benefits-programs/\nMcCabe, J., & Sargeant, L. (2024). Building a stronger foundation for American families:\nOptions for Child Tax Credit reform. Niskanen Center. https://www.niskanencenter.org/\nbuilding-a-stronger-foundation-for-american-families-options-for-child-tax-credit-reform/\nMosley, M., Wattam, R., & Vincent, C. (2025). UK living standards review 2025. National\nInstitute of Economic and Social Research. https://niesr.ac.uk/publications/uk-living-standards-review-2025\nNational Science Foundation. (2025). POSE: Phase I: PolicyEngine - advancing public policy\nanalysis. https://www.nsf.gov/awardsearch/showAward.jsp?AWD_ID=2518372\nNuffield Foundation.\n(2024).\nEnhancing, localising and democratising tax-benefit\npolicy analysis. https://www.nuffieldfoundation.org/project/enhancing-localising-and-democratising-tax-benefit-policy-analysis\nOpenFisca Contributors. (2024). OpenFisca: Open rules as code for tax-benefit systems.\nhttps://openfisca.org\nOrcutt, G. H. (1957). A new type of socio-economic system. Review of Economics and\nStatistics, 39(2), 116-123. https://doi.org/10.2307/1928528\nPolicy Simulation Library. (2026). Policy Simulation Library (PSL). https://pslmodels.org/\nPolicyEngine Contributors. (2026). policyengine (Version 4.10.0). https://github.com/\nPolicyEngine/policyengine.py\nSutherland, H., & Figari, F. (2013).\nEUROMOD: The European Union tax-benefit\nmicrosimulation model.\nInternational Journal of Microsimulation, 6(1), 4-26.\nhttps://doi.org/10.34196/ijm.00075\nTax Policy Center. (2022). Brief description of the tax model. https://taxpolicycenter.org/\nresources/brief-description-tax-model\nThe Budget Lab at Yale. (2024). Tax microsimulation at the budget lab. https://budgetlab.\nyale.edu/research/tax-microsimulation-budget-lab\nThe Budget Lab at Yale. (2025). The budget lab’s model for tax depreciation. https:\n//budgetlab.yale.edu/research/budget-labs-model-tax-depreciation\nTRACE Project. (2024). TRACE Transparent Research Object Vocabulary (TROV). https:\n//w3id.org/trace/trov/\nWaters, T. (2017). TAXBEN: The IFS tax and benefit microsimulation model. The IFS.\nhttps://ifs.org.uk/publications/taxben-ifs-tax-and-benefit-microsimulation-model\nWoodruff, N. (2024). Raising employer NIC in the Autumn Budget. Institute of Economic\nAffairs. https://iea.org.uk/publications/raising-employer-nic-in-the-autumn-budget/\nWoodruff, N. (2025). Impact of tax changes 2025-2026. Institute of Economic Affairs.\nhttps://iea.org.uk/publications/impact-of-tax-changes-2025-2026/",
+   "margin_text": ""
+  },
+  {
+   "page": 7,
+   "width": 595.28,
+   "height": 841.89,
+   "layout": "single",
+   "gutter": null,
+   "char_start": 18692,
+   "char_end": 19185,
+   "text": "Woodruff, N. (2026). Informing policy using micro-simulations. https://policyengine.org/ca/\nresearch/policyengine-10-downing-street\nWoodruff, N., & Ghenis, M. (2024). Enhancing survey microdata with administrative records: A\nnovel approach to microsimulation dataset construction. https://github.com/PolicyEngine/\npolicyengine-us-data/tree/main/paper\nWoodruff, N., Ghenis, M., & Volk, A. (2024). PolicyEngine Core: A microsimulation framework.\nhttps://github.com/PolicyEngine/policyengine-core",
+   "margin_text": ""
+  }
+ ]
+}
