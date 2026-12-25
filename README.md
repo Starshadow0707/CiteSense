@@ -222,8 +222,8 @@ Rules were tuned on a fixed dev split (`sha1(paper_id) % 5 == 0`: `152` corpus p
 
 <div align="center">
 
-<a href="assets/logos/citesense-tree-dark.svg#gh-dark-mode-only"><img src="assets/logos/citesense-tree-dark.svg#gh-dark-mode-only" alt="CiteSense repository folder structure" width="100%" /></a>
-<a href="assets/logos/citesense-tree-light.svg#gh-light-mode-only"><img src="assets/logos/citesense-tree-light.svg#gh-light-mode-only" alt="CiteSense repository folder structure" width="100%" /></a>
+<a href="assets/logos/citesense-tree-dark(after Extract).svg#gh-dark-mode-only"><img src="assets/logos/citesense-tree-dark(after Extract).svg#gh-dark-mode-only" alt="CiteSense repository folder structure" width="100%" /></a>
+<a href="assets/logos/citesense-tree-light(after Extract).svg#gh-light-mode-only"><img src="assets/logos/citesense-tree-light(after Extract).svg#gh-light-mode-only" alt="CiteSense repository folder structure" width="100%" /></a>
 
 </div>
 

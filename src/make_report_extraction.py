@@ -141,70 +141,155 @@ def fig_example_page(paper):
     return target
 
 
-def cover_diagram_svg(stats):
-    """Dark rounded showcase diagram matching Volume I cover proportions."""
-    stages = [
-        ("01 / INPUT", "PDF Glyphs", f"{stats['papers']} papers", f"{stats['pages']:,} pages", "#0F243D", "#38BDF8"),
-        ("02 / GUTTER", "Layout Analysis", "words & font", "column split", "#102D3A", "#2DD4BF"),
-        ("03 / STREAM", "Reading Order", "body first", "sidebar apart", "#102D3A", "#2DD4BF"),
-        ("04 / RULES", "Headings", f"{stats['headings']:,} found", "filters applied", "#102D3A", "#14B8A6"),
-        ("05 / OUTPUT", "Anchored JSON", "page + offset", "bounding box", "#17253B", "#F59E0B"),
-    ]
-    cards = []
-    connectors = []
-    x0, gap, w, h, y = 32, 16, 138, 128, 108
-    for i, (tag, title, a, b, bg, stroke) in enumerate(stages):
-        x = x0 + i * (w + gap)
-        cards.append(
-            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="9" fill="{bg}" stroke="{stroke}" stroke-width="1.5"/>'
-            f'<rect x="{x}" y="{y}" width="{w}" height="4" rx="2" fill="{stroke}"/>'
-            f'<text x="{x + 12}" y="{y + 24}" font-family="Consolas, monospace" font-size="8.5" font-weight="700" fill="{stroke}">{tag}</text>'
-            f'<text x="{x + 12}" y="{y + 52}" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">{title}</text>'
-            f'<text x="{x + 12}" y="{y + 82}" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">{a}</text>'
-            f'<text x="{x + 12}" y="{y + 100}" font-family="Consolas, monospace" font-size="10" fill="#94A3B8">{b}</text>'
-        )
-        if i < len(stages) - 1:
-            ax1 = x + w + 2
-            ax2 = ax1 + gap - 4
-            cy = y + h // 2
-            connectors.append(
-                f'<line x1="{ax1}" y1="{cy}" x2="{ax2 - 3}" y2="{cy}" stroke="#5EEAD4" stroke-width="2"/>'
-                f'<polygon points="{ax2},{cy} {ax2 - 6},{cy - 4} {ax2 - 6},{cy + 4}" fill="#5EEAD4"/>'
-            )
-
-    return f"""<svg viewBox="0 0 820 356" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+def cover_diagram_svg(stats, sample):
+    """Editorial PDF-to-anchored-JSON schematic matching Volume I proportions (820x374)."""
+    p0 = sample["pages"][0]
+    s0 = sample["sections"][0]
+    s1 = sample["sections"][1] if len(sample["sections"]) > 1 else s0
+    b0 = ", ".join(str(round(v)) for v in s0["bbox"])
+    h0 = esc(s0["heading"][:20])
+    h1 = esc(s1["heading"][:20])
+    # Realistic horizontal ink-line rows inside the stylized two-column PDF sheet
+    left_lines = "".join(
+        f'<rect x="108" y="{y}" width="{w}" height="3" rx="1.5" fill="#475569"/>'
+        for y, w in [(126, 46), (135, 42), (144, 48), (153, 36), (176, 47), (185, 44), (194, 40), (203, 46), (212, 30), (229, 46), (238, 42), (247, 45), (256, 34)]
+    )
+    right_lines = "".join(
+        f'<rect x="172" y="{y}" width="{w}" height="3" rx="1.5" fill="#475569"/>'
+        for y, w in [(116, 44), (125, 48), (134, 40), (143, 46), (152, 32), (176, 46), (185, 42), (194, 48), (203, 38), (212, 44), (221, 30), (240, 46), (249, 40), (258, 36)]
+    )
+    margin_lines = "".join(
+        f'<rect x="64" y="{y}" width="{w}" height="2.4" rx="1.2" fill="#92400E" fill-opacity="0.72"/>'
+        for y, w in [(120, 20), (127, 17), (134, 21), (141, 14), (160, 19), (167, 16), (174, 20), (192, 18), (199, 13)]
+    )
+    return f"""<svg viewBox="0 0 820 374" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;">
   <defs>
-    <radialGradient id="v3glow1" cx="76%" cy="42%" r="44%">
-      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.22"/>
+    <radialGradient id="v3glow1" cx="76%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.20"/>
       <stop offset="100%" stop-color="#0B1526" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="v3glow2" cx="20%" cy="35%" r="36%">
-      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.16"/>
+    <radialGradient id="v3glow2" cx="18%" cy="38%" r="36%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="#0B1526" stop-opacity="0"/>
     </radialGradient>
     <pattern id="v3grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#94A3B8" stroke-opacity="0.09" stroke-width="0.8"/>
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#94A3B8" stroke-opacity="0.08" stroke-width="0.8"/>
     </pattern>
   </defs>
-  <rect width="820" height="356" rx="14" fill="#0B1526"/>
-  <rect width="820" height="356" rx="14" fill="url(#v3grid)"/>
-  <rect width="820" height="356" rx="14" fill="url(#v3glow1)"/>
-  <rect width="820" height="356" rx="14" fill="url(#v3glow2)"/>
+  <rect width="820" height="374" rx="14" fill="#0B1526"/>
+  <rect width="820" height="374" rx="14" fill="url(#v3grid)"/>
+  <rect width="820" height="374" rx="14" fill="url(#v3glow1)"/>
+  <rect width="820" height="374" rx="14" fill="url(#v3glow2)"/>
 
-  <text x="34" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.6" fill="#94A3B8">COLUMN-AWARE PDF RECONSTRUCTION ARCHITECTURE</text>
-  <text x="786" y="42" text-anchor="end" font-family="Consolas, monospace" font-size="9.5" fill="#5EEAD4">BLIND TO BOOKMARKS &amp; XML</text>
+  <!-- Section labels matching Volume I -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.5" fill="#94A3B8">
+    <text x="142" y="38" text-anchor="middle">SOURCE PDF PAGE</text>
+    <text x="396" y="38" text-anchor="middle">READING ORDER</text>
+    <text x="662" y="38" text-anchor="middle">ANCHORED RECORD</text>
+  </g>
 
-  <path d="M 101 108 C 101 76, 725 76, 725 108" fill="none" stroke="#334155" stroke-width="1.1" stroke-dasharray="4 4"/>
-  <text x="410" y="75" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#64748B">INDEPENDENT GROUND-TRUTH AUDIT (PDF BOOKMARKS + PUBLISHER JATS XML)</text>
+  <!-- Left: clean wireframe PDF page -->
+  <g>
+    <rect x="48" y="62" width="188" height="236" rx="6" fill="#0F1D32" stroke="#334155" stroke-width="1.2"/>
+    <!-- Left sidebar / margin column -->
+    <rect x="58" y="106" width="32" height="162" rx="2" fill="#F59E0B" fill-opacity="0.09" stroke="#D97706" stroke-opacity="0.55" stroke-width="0.9" stroke-dasharray="3 2"/>
+    {margin_lines}
+    <text x="74" y="282" text-anchor="middle" font-family="Consolas, monospace" font-size="6.8" fill="#F59E0B">margin</text>
 
-  {''.join(connectors)}
-  {''.join(cards)}
+    <!-- Full-width title & author rule -->
+    <rect x="108" y="76" width="108" height="7" rx="2" fill="#E2E8F0"/>
+    <rect x="108" y="88" width="76" height="4" rx="1.5" fill="#64748B"/>
+    <line x1="108" y1="99" x2="220" y2="99" stroke="#1E293B" stroke-width="1"/>
 
-  <line x1="32" y1="304" x2="788" y2="304" stroke="#1E293B" stroke-width="1"/>
+    <!-- Detected heading highlights -->
+    <rect x="108" y="114" width="34" height="5" rx="1.5" fill="#2DD4BF"/>
+    <rect x="108" y="164" width="40" height="5" rx="1.5" fill="#2DD4BF"/>
+    <rect x="172" y="164" width="36" height="5" rx="1.5" fill="#2DD4BF"/>
+    <rect x="172" y="229" width="30" height="4.5" rx="1.5" fill="#2DD4BF" fill-opacity="0.78"/>
+
+    <!-- Body ink lines -->
+    {left_lines}
+    {right_lines}
+
+    <!-- Subtle vertical column gutter guide -->
+    <line x1="163" y1="108" x2="163" y2="270" stroke="#2DD4BF" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="220" y="288" text-anchor="end" font-family="Consolas, monospace" font-size="7.5" fill="#64748B">p. 01</text>
+  </g>
+
+  <!-- Subtle connector from page to reading-order trace -->
+  <line x1="236" y1="120" x2="296" y2="108" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="236" y1="184" x2="296" y2="164" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="236" y1="220" x2="296" y2="220" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- Quiet sidebar separation path -->
+  <path d="M 74 298 L 74 307 Q 74 313 80 313 L 348 313" fill="none" stroke="#D97706" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="348" cy="313" r="2.8" fill="#F59E0B"/>
+  <text x="357" y="316" font-family="Consolas, monospace" font-size="8.2" fill="#F59E0B">margin_text kept outside offsets</text>
+
+  <!-- Center: restrained vertical reading-order stream -->
+  <g>
+    <line x1="304" y1="108" x2="304" y2="220" stroke="#2DD4BF" stroke-width="2.6" stroke-opacity="0.28" stroke-linecap="round"/>
+    <line x1="304" y1="108" x2="304" y2="220" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round"/>
+
+    <circle cx="304" cy="108" r="9" fill="#0B1526" stroke="#2DD4BF" stroke-width="1.8"/>
+    <text x="304" y="111.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="322" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#F1F5F9">Title &amp; header</text>
+    <text x="322" y="121" font-family="Consolas, monospace" font-size="8.5" fill="#94A3B8">full-width block</text>
+
+    <circle cx="304" cy="164" r="9" fill="#0B1526" stroke="#2DD4BF" stroke-width="1.8"/>
+    <text x="304" y="167.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="322" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#F1F5F9">Left column</text>
+    <text x="322" y="177" font-family="Consolas, monospace" font-size="8.5" fill="#94A3B8">split at white gutter</text>
+
+    <circle cx="304" cy="220" r="9" fill="#0B1526" stroke="#2DD4BF" stroke-width="1.8"/>
+    <text x="304" y="223.5" text-anchor="middle" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="322" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#F1F5F9">Right column</text>
+    <text x="322" y="233" font-family="Consolas, monospace" font-size="8.5" fill="#94A3B8">headings + body order</text>
+
+    <text x="304" y="264" font-family="Consolas, monospace" font-size="8" fill="#64748B">footers stripped | no XML / bookmarks</text>
+  </g>
+
+  <!-- Clean bridge arrow into JSON panel -->
+  <line x1="482" y1="164" x2="532" y2="164" stroke="#5EEAD4" stroke-width="1.6"/>
+  <polygon points="537,164 529,159.5 529,168.5" fill="#5EEAD4"/>
+
+  <!-- Right: minimal structured JSON output preview grounded in P001.json -->
+  <g>
+    <rect x="542" y="68" width="236" height="224" rx="6" fill="#0F1D32" stroke="#334155" stroke-width="1.2"/>
+    <text x="560" y="92" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#E2E8F0">{esc(sample['paper_id'])}.json</text>
+    <text x="760" y="92" text-anchor="end" font-family="Consolas, monospace" font-size="8" fill="#64748B">schema v{sample.get('schema_version', '1')}</text>
+    <line x1="556" y1="102" x2="764" y2="102" stroke="#1E293B" stroke-width="1"/>
+
+    <g font-family="Consolas, monospace" font-size="8.8">
+      <text x="560" y="124" fill="#64748B">pages[0]</text>
+      <text x="572" y="141" fill="#94A3B8">layout:</text>
+      <text x="628" y="141" fill="#5EEAD4">"{esc(p0['layout'])}"</text>
+      <text x="572" y="157" fill="#94A3B8">chars:</text>
+      <text x="628" y="157" fill="#E2E8F0">{p0['char_start']} .. {p0['char_end']:,}</text>
+
+      <line x1="560" y1="172" x2="760" y2="172" stroke="#1E293B" stroke-width="0.9"/>
+
+      <text x="560" y="191" fill="#64748B">sections[0]</text>
+      <text x="572" y="208" fill="#94A3B8">heading:</text>
+      <text x="628" y="208" fill="#E2E8F0">"{h0}"</text>
+      <text x="572" y="224" fill="#94A3B8">page:</text>
+      <text x="628" y="224" fill="#5EEAD4">{s0['page']}</text>
+      <text x="652" y="224" fill="#94A3B8">offset:</text>
+      <text x="702" y="224" fill="#F59E0B">{s0['page_offset']}</text>
+      <text x="572" y="240" fill="#94A3B8">bbox:</text>
+      <text x="628" y="240" fill="#CBD5E1">[{b0}]</text>
+
+      <text x="560" y="264" fill="#64748B">sections[1]</text>
+      <text x="572" y="280" fill="#94A3B8">"{h1}"  p.{s1['page']}  @{s1['page_offset']}</text>
+    </g>
+  </g>
+
+  <!-- Bottom status strip matching Volume I -->
+  <line x1="30" y1="332" x2="790" y2="332" stroke="#1E293B" stroke-width="1"/>
   <g font-family="Consolas, monospace" font-size="9.5" fill="#94A3B8">
-    <text x="34" y="330">CORPUS: {stats['papers']} PDFs / {stats['pages']:,} PAGES (0 SKIPPED)</text>
-    <text x="422" y="330" text-anchor="middle">TEST HEADING F1: {stats['heading_f1']:.3f} | PAGE MATCH: {stats['page_acc']}</text>
-    <text x="786" y="330" text-anchor="end" fill="#F59E0B">TEXT INTACT: {stats['intact']}</text>
+    <text x="34" y="354">CORPUS: {stats['papers']} PDFs / {stats['pages']:,} PAGES (0 SKIPPED)</text>
+    <text x="415" y="354" text-anchor="middle">TEST HEADING F1: {stats['heading_f1']:.3f} | PAGE MATCH: {stats['page_acc']}</text>
+    <text x="786" y="354" text-anchor="end" fill="#F59E0B">TEXT INTACT: {stats['intact']}</text>
   </g>
 </svg>"""
 
@@ -241,6 +326,7 @@ def build_html(partner=None, organisation=""):
     fig5 = fig_reading_order(corpus, pmlr)
     fig6 = fig_headings(corpus, pmlr)
     example = next(p for p in papers if p["paper_id"] == EXAMPLE_PAPER)
+    sample_record = read_json(DATA / "extracted" / example["domain_code"] / f"{example['paper_id']}.json")
     fig7 = fig_example_page(example)
 
     corpus_rows = [[METHOD_NAMES[m], pct(corpus["dev"]["reading_order"][m]["text_recall_mean"]),
@@ -315,7 +401,7 @@ table.catalog td:nth-child(3) {{ white-space: normal; word-wrap: break-word; ove
       <div class="cover-title"><span class="t-dark">CiteSense</span><br><span class="t-accent">Extraction Monograph</span></div>
       <div class="cover-sub">PDF Text and Section Headings with Page References: Reading Order on Multi-Column Layouts, Measured Accuracy and Failures for Manual Review</div>
     </div>
-    <div class="showcase-frame">{cover_diagram_svg(stats)}</div>
+    <div class="showcase-frame">{cover_diagram_svg(stats, sample_record)}</div>
   </div>
   <div class="cover-bottom">
     <div class="stat-strip">

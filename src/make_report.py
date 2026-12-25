@@ -383,74 +383,59 @@ def org_meta_row_html(meta_org_row=None):
 
 
 def cover_v1_diagram_svg(stats):
-    """Volume I centerpiece dark rounded vector card: Corpus Domain Topology (JOSS+JOSE -> D01..D12 -> 720 PDFs)."""
+    """Volume I editorial data-grounded cover schematic (820x374): Sources -> D01..D12 Grid -> Verified Corpus."""
     corpus = stats["corpus"]
     joss_n = sum(1 for r in corpus if r["source"] == "JOSS")
     jose_n = sum(1 for r in corpus if r["source"] == "JOSE")
+    total_n = len(corpus) or 1
     total_pages = sum(int(r["pages"]) for r in corpus)
     total_mb = sum(float(r["size_kb"]) for r in corpus) / 1024
+    joss_pct = 100.0 * joss_n / total_n
+    jose_pct = 100.0 * jose_n / total_n
+    joss_bar = 148 * (joss_n / total_n)
+    jose_bar = 148 * (jose_n / total_n)
+    lic_ok = sum(1 for r in corpus if r.get("licence_on_pdf") == "yes")
+    doi_ok = sum(1 for r in corpus if r.get("doi_on_pdf") == "yes")
+    dup_n = stats["dup_summary"]["corpus_duplicates"]
 
-    col1_x = 92
-    col2_x = 246
-    col3_x = 406
-    col4_x = 566
-    out_x = 716
-
-    c1_ys = [122, 256]
-    c2_ys = [84, 152, 220, 288]
-    c3_ys = [84, 152, 220, 288]
-    c4_ys = [108, 186, 264]
-    out_y = 186
-
-    edges = []
-    for y1 in c1_ys:
-        for y2 in c2_ys:
-            edges.append(f'<line x1="{col1_x}" y1="{y1}" x2="{col2_x}" y2="{y2}"/>')
-    for y2 in c2_ys:
-        for y3 in c3_ys:
-            edges.append(f'<line x1="{col2_x}" y1="{y2}" x2="{col3_x}" y2="{y3}"/>')
-    for y3 in c3_ys:
-        for y4 in c4_ys:
-            edges.append(f'<line x1="{col3_x}" y1="{y3}" x2="{col4_x}" y2="{y4}"/>')
-    for y4 in c4_ys:
-        edges.append(f'<line x1="{col4_x}" y1="{y4}" x2="{out_x}" y2="{out_y}"/>')
-
-    # Highlighted verification path from JOSS -> D01-D06 -> D07-D12 -> SHA-256 Gate -> 720 Corpus
-    active_pts = f"{col1_x},{c1_ys[0]} {col2_x},{c2_ys[1]} {col3_x},{c3_ys[2]} {col4_x},{c4_ys[1]} {out_x},{out_y}"
-    active_nodes = [
-        (col1_x, c1_ys[0], 7.5),
-        (col2_x, c2_ys[1], 7.0),
-        (col3_x, c3_ys[2], 7.0),
-        (col4_x, c4_ys[1], 7.0),
-    ]
-
-    nodes_dim = []
-    for y in c1_ys:
-        nodes_dim.append(f'<circle cx="{col1_x}" cy="{y}" r="6.5" fill="#0B1526" stroke="#38BDF8" stroke-width="1.8"/>')
-    for i, y in enumerate(c2_ys):
-        nodes_dim.append(f'<circle cx="{col2_x}" cy="{y}" r="5.5" fill="#0B1526" stroke="#2DD4BF" stroke-width="1.6"/>')
-    for i, y in enumerate(c3_ys):
-        nodes_dim.append(f'<circle cx="{col3_x}" cy="{y}" r="5.5" fill="#0B1526" stroke="#2DD4BF" stroke-width="1.6"/>')
-    for y in c4_ys:
-        nodes_dim.append(f'<circle cx="{col4_x}" cy="{y}" r="5.8" fill="#0B1526" stroke="#F59E0B" stroke-width="1.6"/>')
-
-    active_svg = "".join(
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#2DD4BF" stroke="#0B1526" stroke-width="1.5"/>'
-        for cx, cy, r in active_nodes
-    )
+    short_labels = {
+        "D01": "NLP", "D02": "Vision", "D03": "ML / DL", "D04": "Audio",
+        "D05": "IR & Rec", "D06": "RL / Robot", "D07": "BioMed", "D08": "Physics",
+        "D09": "Chem / Eng", "D10": "Math / Stat", "D11": "Software", "D12": "SocSci / Ed",
+    }
+    dom_counts = Counter(r["domain_code"] for r in corpus)
+    cells = []
+    gx0, gy0, cw, ch, gx, gy = 258, 70, 92, 48, 8, 8
+    for idx in range(12):
+        code = f"D{idx + 1:02d}"
+        col, row = idx % 3, idx // 3
+        x = gx0 + col * (cw + gx)
+        y = gy0 + row * (ch + gy)
+        n = dom_counts.get(code, 0)
+        lbl = short_labels[code]
+        cells.append(
+            f'<g>'
+            f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="4" fill="#0F1D32" stroke="#1E3A4C" stroke-width="1"/>'
+            f'<text x="{x + 9}" y="{y + 18}" font-family="Consolas, monospace" font-size="8.8" font-weight="700" fill="#5EEAD4">{code}</text>'
+            f'<text x="{x + cw - 9}" y="{y + 18}" text-anchor="end" font-family="Consolas, monospace" font-size="8.8" font-weight="700" fill="#E2E8F0">{n}</text>'
+            f'<text x="{x + 9}" y="{y + 33}" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" fill="#94A3B8">{lbl}</text>'
+            f'<rect x="{x + 9}" y="{y + 40}" width="{cw - 18}" height="2.2" rx="1" fill="#1E293B"/>'
+            f'<rect x="{x + 9}" y="{y + 40}" width="{(cw - 18) * min(n / 60, 1.0):.1f}" height="2.2" rx="1" fill="#2DD4BF"/>'
+            f'</g>'
+        )
 
     return f"""<svg viewBox="0 0 820 374" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;">
   <defs>
-    <radialGradient id="v1glow1" cx="78%" cy="48%" r="42%">
-      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.24"/>
+    <radialGradient id="v1glow1" cx="76%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="#0B1526" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="v1glow2" cx="18%" cy="35%" r="36%">
-      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.16"/>
+    <radialGradient id="v1glow2" cx="16%" cy="38%" r="36%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.12"/>
       <stop offset="100%" stop-color="#0B1526" stop-opacity="0"/>
     </radialGradient>
     <pattern id="v1grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#94A3B8" stroke-opacity="0.09" stroke-width="0.8"/>
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#94A3B8" stroke-opacity="0.08" stroke-width="0.8"/>
     </pattern>
   </defs>
   <rect width="820" height="374" rx="14" fill="#0B1526"/>
@@ -458,161 +443,222 @@ def cover_v1_diagram_svg(stats):
   <rect width="820" height="374" rx="14" fill="url(#v1glow1)"/>
   <rect width="820" height="374" rx="14" fill="url(#v1glow2)"/>
 
-  <!-- Column headers -->
-  <g font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.6" fill="#94A3B8">
-    <text x="{col1_x}" y="38" text-anchor="middle">SOURCES</text>
-    <text x="{(col2_x+col3_x)/2:.0f}" y="38" text-anchor="middle">12-DOMAIN TAXONOMY &amp; DEDUPE</text>
-    <text x="{col4_x}" y="38" text-anchor="middle">INTEGRITY</text>
-    <text x="{out_x}" y="38" text-anchor="middle">CORPUS</text>
+  <!-- Section headers -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.5" fill="#94A3B8">
+    <text x="42" y="38">PERMITTED SOURCES</text>
+    <text x="404" y="38" text-anchor="middle">12 BALANCED DOMAINS (60 PDFs EACH)</text>
+    <text x="778" y="38" text-anchor="end">VERIFIED CORPUS</text>
   </g>
 
-  <!-- Quiet background mesh -->
-  <g stroke="#334155" stroke-width="0.85" stroke-opacity="0.58">
-    {''.join(edges)}
+  <!-- Left: clean source ledger (no loud borders) -->
+  <g>
+    <rect x="42" y="70" width="176" height="104" rx="6" fill="#0F1D32" stroke="#334155" stroke-width="1.1"/>
+    <text x="56" y="94" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#F1F5F9">JOSS</text>
+    <text x="204" y="94" text-anchor="end" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#5EEAD4">{joss_n}</text>
+    <text x="56" y="111" font-family="Consolas, monospace" font-size="8.2" fill="#94A3B8">CC BY 4.0  |  {joss_pct:.1f}%</text>
+    <rect x="56" y="124" width="148" height="4" rx="2" fill="#1E293B"/>
+    <rect x="56" y="124" width="{joss_bar:.1f}" height="4" rx="2" fill="#2DD4BF"/>
+    <text x="56" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#64748B">Journal of Open Source</text>
+    <text x="56" y="158" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#64748B">Software (pinned commit)</text>
+
+    <rect x="42" y="186" width="176" height="104" rx="6" fill="#0F1D32" stroke="#334155" stroke-width="1.1"/>
+    <text x="56" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#F1F5F9">JOSE</text>
+    <text x="204" y="210" text-anchor="end" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#93C5FD">{jose_n}</text>
+    <text x="56" y="227" font-family="Consolas, monospace" font-size="8.2" fill="#94A3B8">CC BY 4.0  |  {jose_pct:.1f}%</text>
+    <rect x="56" y="240" width="148" height="4" rx="2" fill="#1E293B"/>
+    <rect x="56" y="240" width="{jose_bar:.1f}" height="4" rx="2" fill="#3B82F6"/>
+    <text x="56" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#64748B">Journal of Open Source</text>
+    <text x="56" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#64748B">Education (all 98 collected)</text>
   </g>
 
-  <!-- Glowing primary trace -->
-  <polyline points="{active_pts}" fill="none" stroke="#2DD4BF" stroke-width="3.2" stroke-opacity="0.32" stroke-linecap="round" stroke-linejoin="round"/>
-  <polyline points="{active_pts}" fill="none" stroke="#5EEAD4" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Subtle connector arrows -->
+  <line x1="218" y1="122" x2="250" y2="122" stroke="#334155" stroke-width="1.2"/>
+  <polygon points="254,122 247,118.5 247,125.5" fill="#475569"/>
+  <line x1="218" y1="238" x2="250" y2="238" stroke="#334155" stroke-width="1.2"/>
+  <polygon points="254,238 247,234.5 247,241.5" fill="#475569"/>
 
-  <!-- Nodes -->
-  {''.join(nodes_dim)}
-  {active_svg}
+  <!-- Center: authentic 4x3 domain matrix (D01..D12) -->
+  {''.join(cells)}
 
-  <!-- Target Bullseye Output Node -->
-  <circle cx="{out_x}" cy="{out_y}" r="36" fill="#14B8A6" fill-opacity="0.10" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1.2"/>
-  <circle cx="{out_x}" cy="{out_y}" r="23" fill="#0F172A" stroke="#2DD4BF" stroke-width="2.2"/>
-  <text x="{out_x}" y="{out_y + 5}" text-anchor="middle" font-family="Bahnschrift, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">{len(corpus)}</text>
+  <!-- Subtle connector into verification panel -->
+  <line x1="550" y1="180" x2="582" y2="180" stroke="#5EEAD4" stroke-width="1.4"/>
+  <polygon points="587,180 579,175.8 579,184.2" fill="#5EEAD4"/>
 
-  <!-- Subtle node annotations -->
-  <g font-family="Consolas, monospace" font-size="9.5" fill="#CBD5E1">
-    <text x="{col1_x}" y="100" text-anchor="middle" fill="#E2E8F0">JOSS ({joss_n})</text>
-    <text x="{col1_x}" y="284" text-anchor="middle" fill="#94A3B8">JOSE ({jose_n})</text>
-    <text x="{col4_x}" y="86" text-anchor="middle" fill="#FCD34D">DOI + CC BY</text>
-    <text x="{col4_x}" y="166" text-anchor="middle" fill="#5EEAD4">SHA-256 = OK</text>
-    <text x="{col4_x}" y="292" text-anchor="middle" fill="#94A3B8">0 DUPLICATES</text>
-    <text x="{out_x}" y="242" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#5EEAD4">VERIFIED PDFs</text>
+  <!-- Right: verification ledger + total badge -->
+  <g>
+    <rect x="592" y="70" width="186" height="220" rx="6" fill="#0F1D32" stroke="#334155" stroke-width="1.1"/>
+    <text x="685" y="114" text-anchor="middle" font-family="Bahnschrift, Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#FFFFFF">{len(corpus)}</text>
+    <text x="685" y="134" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" letter-spacing="1.2" fill="#5EEAD4">VERIFIED CC BY 4.0 PDFs</text>
+    <line x1="610" y1="150" x2="760" y2="150" stroke="#1E293B" stroke-width="1"/>
+
+    <g font-family="Consolas, monospace" font-size="8.8">
+      <text x="612" y="176" fill="#94A3B8">Page-1 DOI</text>
+      <text x="758" y="176" text-anchor="end" fill="#5EEAD4">{doi_ok}/{len(corpus)}</text>
+
+      <text x="612" y="200" fill="#94A3B8">Page-1 licence</text>
+      <text x="758" y="200" text-anchor="end" fill="#5EEAD4">{lic_ok}/{len(corpus)}</text>
+
+      <text x="612" y="224" fill="#94A3B8">SHA-256 disk</text>
+      <text x="758" y="224" text-anchor="end" fill="#5EEAD4">{len(corpus)}/{len(corpus)}</text>
+
+      <text x="612" y="248" fill="#94A3B8">Duplicates</text>
+      <text x="758" y="248" text-anchor="end" fill="#F59E0B">{dup_n}</text>
+
+      <text x="612" y="272" fill="#94A3B8">Total pages</text>
+      <text x="758" y="272" text-anchor="end" fill="#E2E8F0">{total_pages:,}</text>
+    </g>
   </g>
 
-  <!-- Bottom crisp status strip inside dark canvas -->
-  <line x1="30" y1="328" x2="790" y2="328" stroke="#1E293B" stroke-width="1"/>
+  <!-- Bottom status strip -->
+  <line x1="30" y1="330" x2="790" y2="330" stroke="#1E293B" stroke-width="1"/>
   <g font-family="Consolas, monospace" font-size="9.5" fill="#94A3B8">
-    <text x="34" y="352">BALANCED COVERAGE: 60 PDFs x 12 DOMAINS (D01-D12)</text>
-    <text x="415" y="352">VOLUME: {total_pages:,} PAGES / {total_mb:.1f} MB</text>
-    <text x="786" y="352" text-anchor="end" fill="#F59E0B">TESTS: {stats['test_count']}/{stats['test_count']} PASS</text>
+    <text x="34" y="353">BALANCED: 60 PDFs x 12 DOMAINS (D01-D12)</text>
+    <text x="415" y="353" text-anchor="middle">SIZE: {total_pages:,} PAGES / {total_mb:.1f} MB</text>
+    <text x="786" y="353" text-anchor="end" fill="#F59E0B">PIPELINE TESTS: {stats['test_count']}/{stats['test_count']} PASS</text>
   </g>
 </svg>"""
 
 
 def cover_v2_diagram_svg(stats):
-    """Volume II centerpiece dark rounded telemetry card: Multi-Source Funnel & Screening Gate."""
+    """Volume II editorial data-reconciliation cover schematic (820x374): Raw 5,848 -> Screen -> Unified 5,696."""
     inv = stats["inventory"]
     corpus = stats["corpus"]
     src_counts = Counter(r["source"] for r in inv)
-    arxiv_n = src_counts["arXiv-cited"] + src_counts["arXiv-listing"]
+    arxiv_kept = src_counts["arXiv-cited"] + src_counts["arXiv-listing"]
     scirex_n = src_counts["SciREX"]
     joss_n = src_counts["JOSS"]
     jose_n = src_counts["JOSE"]
-    raw_n = len(inv) + len(stats["dups_removed"]) + len(stats["arxiv_excluded"])
+    dups_n = len(stats["dups_removed"])
+    excl_n = len(stats["arxiv_excluded"])
+    arxiv_raw = arxiv_kept + dups_n + excl_n
+    raw_n = joss_n + arxiv_raw + scirex_n + jose_n
+    meta_only_n = len(inv) - len(corpus)
 
     n_inv = len(inv) or 1
-    joss_w = 724 * (joss_n / n_inv)
-    arxiv_w = 724 * (arxiv_n / n_inv)
-    scirex_w = 724 * (scirex_n / n_inv)
-    jose_w = 724 - (joss_w + arxiv_w + scirex_w)
+    joss_w = 736 * (joss_n / n_inv)
+    arxiv_w = 736 * (arxiv_kept / n_inv)
+    scirex_w = 736 * (scirex_n / n_inv)
+    jose_w = 736 - (joss_w + arxiv_w + scirex_w)
 
     return f"""<svg viewBox="0 0 820 374" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;">
   <defs>
-    <radialGradient id="v2glow1" cx="52%" cy="46%" r="44%">
-      <stop offset="0%" stop-color="#D97706" stop-opacity="0.20"/>
+    <radialGradient id="v2glow1" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#D97706" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="v2glow2" cx="84%" cy="28%" r="36%">
-      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="v2dots" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.85" fill="#94A3B8" fill-opacity="0.22"/>
+    <pattern id="v2grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#94A3B8" stroke-opacity="0.08" stroke-width="0.8"/>
     </pattern>
   </defs>
   <rect width="820" height="374" rx="14" fill="#0F172A"/>
-  <rect width="820" height="374" rx="14" fill="url(#v2dots)"/>
+  <rect width="820" height="374" rx="14" fill="url(#v2grid)"/>
   <rect width="820" height="374" rx="14" fill="url(#v2glow1)"/>
-  <rect width="820" height="374" rx="14" fill="url(#v2glow2)"/>
 
-  <!-- Header labels inside card -->
-  <g font-family="Bahnschrift, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.4" fill="#94A3B8">
-    <text x="34" y="38">01 / RAW POOLS ({raw_n:,})</text>
-    <text x="410" y="38" text-anchor="middle">02 / SCREEN &amp; DEDUPE GATE</text>
-    <text x="786" y="38" text-anchor="end">03 / UNIFIED OUTPUT</text>
+  <!-- Section headers -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.5" fill="#94A3B8">
+    <text x="42" y="38">RAW INTAKE ({raw_n:,})</text>
+    <text x="412" y="38" text-anchor="middle">RECONCILIATION</text>
+    <text x="778" y="38" text-anchor="end">UNIFIED INDEX ({len(inv):,})</text>
   </g>
 
-  <!-- 4 Source Intake Modules (left) -->
-  <g font-family="Segoe UI, Arial, sans-serif">
-    <rect x="34" y="64" width="196" height="40" rx="6" fill="#132238" stroke="#14B8A6" stroke-width="1.4"/>
-    <rect x="34" y="64" width="5" height="40" rx="2" fill="#14B8A6"/>
-    <text x="48" y="82" font-size="9.5" font-weight="700" fill="#5EEAD4">JOSS OPEN JOURNALS</text>
-    <text x="48" y="96" font-family="Consolas, monospace" font-size="9.5" fill="#CBD5E1">{joss_n:,} records (CC BY 4.0)</text>
+  <!-- Left: clean raw-pool ledger (exact sum = 5,848) -->
+  <g>
+    <rect x="42" y="66" width="224" height="196" rx="6" fill="#131F33" stroke="#334155" stroke-width="1.1"/>
+    <g font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700">
+      <circle cx="58" cy="96" r="3.5" fill="#14B8A6"/>
+      <text x="68" y="99" fill="#E2E8F0">JOSS</text>
+      <text x="250" y="99" text-anchor="end" font-family="Consolas, monospace" font-size="10.5" fill="#5EEAD4">{joss_n:,}</text>
+      <text x="68" y="113" font-family="Consolas, monospace" font-size="7.8" font-weight="400" fill="#64748B">CC BY 4.0 full-text pool</text>
 
-    <rect x="34" y="116" width="196" height="40" rx="6" fill="#132238" stroke="#64748B" stroke-width="1.2"/>
-    <rect x="34" y="116" width="5" height="40" rx="2" fill="#94A3B8"/>
-    <text x="48" y="134" font-size="9.5" font-weight="700" fill="#E2E8F0">arXiv CITED &amp; LISTING</text>
-    <text x="48" y="148" font-family="Consolas, monospace" font-size="9.5" fill="#94A3B8">{arxiv_n:,} metadata records</text>
+      <line x1="56" y1="124" x2="252" y2="124" stroke="#1E293B" stroke-width="0.9"/>
 
-    <rect x="34" y="168" width="196" height="40" rx="6" fill="#132238" stroke="#F59E0B" stroke-width="1.4"/>
-    <rect x="34" y="168" width="5" height="40" rx="2" fill="#F59E0B"/>
-    <text x="48" y="186" font-size="9.5" font-weight="700" fill="#FCD34D">SciREX BENCHMARK</text>
-    <text x="48" y="200" font-family="Consolas, monospace" font-size="9.5" fill="#CBD5E1">{scirex_n:,} annotated docs</text>
+      <circle cx="58" cy="144" r="3.5" fill="#94A3B8"/>
+      <text x="68" y="147" fill="#E2E8F0">arXiv (raw)</text>
+      <text x="250" y="147" text-anchor="end" font-family="Consolas, monospace" font-size="10.5" fill="#CBD5E1">{arxiv_raw:,}</text>
+      <text x="68" y="161" font-family="Consolas, monospace" font-size="7.8" font-weight="400" fill="#64748B">{arxiv_kept:,} kept + {dups_n} dup + {excl_n} no-title</text>
 
-    <rect x="34" y="220" width="196" height="40" rx="6" fill="#132238" stroke="#3B82F6" stroke-width="1.4"/>
-    <rect x="34" y="220" width="5" height="40" rx="2" fill="#3B82F6"/>
-    <text x="48" y="238" font-size="9.5" font-weight="700" fill="#93C5FD">JOSE OPEN JOURNALS</text>
-    <text x="48" y="252" font-family="Consolas, monospace" font-size="9.5" fill="#CBD5E1">{jose_n:,} records (CC BY 4.0)</text>
+      <line x1="56" y1="172" x2="252" y2="172" stroke="#1E293B" stroke-width="0.9"/>
+
+      <circle cx="58" cy="192" r="3.5" fill="#F59E0B"/>
+      <text x="68" y="195" fill="#E2E8F0">SciREX</text>
+      <text x="250" y="195" text-anchor="end" font-family="Consolas, monospace" font-size="10.5" fill="#FCD34D">{scirex_n:,}</text>
+      <text x="68" y="209" font-family="Consolas, monospace" font-size="7.8" font-weight="400" fill="#64748B">Apache-2.0 annotations</text>
+
+      <line x1="56" y1="220" x2="252" y2="220" stroke="#1E293B" stroke-width="0.9"/>
+
+      <circle cx="58" cy="240" r="3.5" fill="#3B82F6"/>
+      <text x="68" y="243" fill="#E2E8F0">JOSE</text>
+      <text x="250" y="243" text-anchor="end" font-family="Consolas, monospace" font-size="10.5" fill="#93C5FD">{jose_n:,}</text>
+      <text x="68" y="255" font-family="Consolas, monospace" font-size="7.8" font-weight="400" fill="#64748B">CC BY 4.0 full-text pool</text>
+    </g>
   </g>
 
-  <!-- Flowing telemetry conduits -->
-  <g fill="none" stroke-linecap="round">
-    <path d="M230 84 C 295 84, 305 162, 368 162" stroke="#14B8A6" stroke-width="2.6" stroke-opacity="0.75"/>
-    <path d="M230 136 C 295 136, 305 162, 368 162" stroke="#94A3B8" stroke-width="1.8" stroke-opacity="0.55"/>
-    <path d="M230 188 C 295 188, 305 162, 368 162" stroke="#F59E0B" stroke-width="2.2" stroke-opacity="0.80"/>
-    <path d="M230 240 C 295 240, 305 162, 368 162" stroke="#3B82F6" stroke-width="1.8" stroke-opacity="0.75"/>
-    <path d="M462 162 C 515 162, 525 118, 584 118" stroke="#F59E0B" stroke-width="2.8" stroke-opacity="0.88"/>
-    <path d="M462 162 C 515 162, 525 208, 584 208" stroke="#2DD4BF" stroke-width="2.4" stroke-opacity="0.82"/>
+  <!-- Clean straight flow line through reconciliation ledger -->
+  <line x1="266" y1="164" x2="310" y2="164" stroke="#475569" stroke-width="1.3"/>
+  <polygon points="315,164 307,160 307,168" fill="#64748B"/>
+
+  <!-- Center: exact arithmetic reconciliation box (editorial, no neon ring) -->
+  <g>
+    <rect x="320" y="88" width="184" height="152" rx="6" fill="#0B1322" stroke="#D97706" stroke-opacity="0.7" stroke-width="1.2"/>
+    <g font-family="Consolas, monospace" font-size="9.5">
+      <text x="336" y="114" fill="#94A3B8">Raw total</text>
+      <text x="488" y="114" text-anchor="end" fill="#E2E8F0">{raw_n:,}</text>
+
+      <text x="336" y="138" fill="#94A3B8">No title (arXiv)</text>
+      <text x="488" y="138" text-anchor="end" fill="#F59E0B">-{excl_n}</text>
+
+      <text x="336" y="162" fill="#94A3B8">Duplicates</text>
+      <text x="488" y="162" text-anchor="end" fill="#F59E0B">-{dups_n}</text>
+
+      <line x1="336" y1="178" x2="488" y2="178" stroke="#334155" stroke-width="1"/>
+
+      <text x="336" y="200" font-weight="700" fill="#E2E8F0">Unique rows</text>
+      <text x="488" y="200" text-anchor="end" font-weight="700" fill="#FFFFFF">{len(inv):,}</text>
+
+      <text x="336" y="222" font-size="7.8" fill="#64748B">5 JOSS version pairs linked</text>
+    </g>
   </g>
 
-  <!-- Centerpiece Deduplication Hub -->
-  <circle cx="414" cy="162" r="59" fill="#F59E0B" fill-opacity="0.06" stroke="#F59E0B" stroke-opacity="0.28" stroke-dasharray="4 4" stroke-width="1.2"/>
-  <circle cx="414" cy="162" r="46" fill="#0B1322" stroke="#F59E0B" stroke-width="2.2"/>
-  <text x="414" y="152" text-anchor="middle" font-family="Bahnschrift, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">DEDUPE</text>
-  <text x="414" y="168" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#FCD34D">-{len(stats['dups_removed'])} dups</text>
-  <text x="414" y="180" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#94A3B8">-{len(stats['arxiv_excluded'])} titleless</text>
+  <!-- Clean bridge arrows to output -->
+  <line x1="504" y1="164" x2="548" y2="164" stroke="#F59E0B" stroke-width="1.4"/>
+  <polygon points="553,164 545,160 545,168" fill="#F59E0B"/>
 
-  <!-- Output Summary Cards (right) -->
-  <rect x="584" y="84" width="202" height="68" rx="8" fill="#17243A" stroke="#F59E0B" stroke-width="1.6"/>
-  <text x="600" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.1" fill="#FCD34D">UNIFIED MASTER INDEX</text>
-  <text x="600" y="135" font-family="Bahnschrift, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">{len(inv):,}</text>
-  <text x="676" y="134" font-family="Consolas, monospace" font-size="9" fill="#94A3B8">unique rows</text>
+  <!-- Right: unified output ledger -->
+  <g>
+    <rect x="558" y="66" width="220" height="90" rx="6" fill="#17243A" stroke="#D97706" stroke-opacity="0.7" stroke-width="1.2"/>
+    <text x="574" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.1" fill="#FCD34D">MASTER INVENTORY</text>
+    <text x="574" y="127" font-family="Bahnschrift, Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">{len(inv):,}</text>
+    <text x="574" y="144" font-family="Consolas, monospace" font-size="8.2" fill="#94A3B8">IDs BB-W01-00001..05716</text>
 
-  <rect x="584" y="174" width="202" height="68" rx="8" fill="#132635" stroke="#14B8A6" stroke-width="1.6"/>
-  <text x="600" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.1" fill="#5EEAD4">HIGHLIGHTED LOCAL PDFs</text>
-  <text x="600" y="225" font-family="Bahnschrift, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">{len(corpus):,}</text>
-  <text x="660" y="224" font-family="Consolas, monospace" font-size="9" fill="#94A3B8">CC BY 4.0 PDFs</text>
+    <rect x="558" y="168" width="220" height="94" rx="6" fill="#112233" stroke="#334155" stroke-width="1.1"/>
+    <g font-family="Consolas, monospace" font-size="9">
+      <text x="574" y="194" fill="#5EEAD4" font-weight="700">Collected PDFs</text>
+      <text x="762" y="194" text-anchor="end" fill="#FFFFFF" font-weight="700">{len(corpus):,}</text>
+      <text x="574" y="210" font-size="7.8" fill="#64748B">CC BY 4.0 (JOSS + JOSE)</text>
 
-  <!-- Bottom Integrated Stacked Mix Bar -->
-  <line x1="34" y1="286" x2="786" y2="286" stroke="#1E293B" stroke-width="1"/>
-  <text x="48" y="308" font-family="Bahnschrift, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#94A3B8">SOURCE SHARE ACROSS {len(inv):,} DEDUPLICATED RECORDS</text>
-  <text x="772" y="308" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#CBD5E1">100.0% VERIFIED</text>
-  <g transform="translate(48, 317)">
-    <rect x="0" y="0" width="{joss_w:.1f}" height="12" rx="2" fill="#14B8A6"/>
-    <rect x="{joss_w:.1f}" y="0" width="{arxiv_w:.1f}" height="12" fill="#64748B"/>
-    <rect x="{joss_w + arxiv_w:.1f}" y="0" width="{scirex_w:.1f}" height="12" fill="#F59E0B"/>
-    <rect x="{joss_w + arxiv_w + scirex_w:.1f}" y="0" width="{jose_w:.1f}" height="12" rx="2" fill="#3B82F6"/>
+      <line x1="574" y1="221" x2="762" y2="221" stroke="#1E293B" stroke-width="0.9"/>
+
+      <text x="574" y="241" fill="#CBD5E1">Metadata / bench</text>
+      <text x="762" y="241" text-anchor="end" fill="#CBD5E1">{meta_only_n:,}</text>
+      <text x="574" y="254" font-size="7.8" fill="#64748B">no unverified PDFs stored</text>
+    </g>
   </g>
-  <g font-family="Consolas, monospace" font-size="9" fill="#CBD5E1">
-    <text x="48" y="352"><tspan fill="#14B8A6">&#9632;</tspan> JOSS {joss_n:,} ({joss_n/n_inv*100:.1f}%)</text>
-    <text x="236" y="352"><tspan fill="#94A3B8">&#9632;</tspan> arXiv {arxiv_n:,} ({arxiv_n/n_inv*100:.1f}%)</text>
-    <text x="434" y="352"><tspan fill="#F59E0B">&#9632;</tspan> SciREX {scirex_n:,} ({scirex_n/n_inv*100:.1f}%)</text>
-    <text x="634" y="352"><tspan fill="#3B82F6">&#9632;</tspan> JOSE {jose_n:,} ({jose_n/n_inv*100:.1f}%)</text>
+
+  <!-- Bottom stacked source-share bar -->
+  <line x1="42" y1="288" x2="778" y2="288" stroke="#1E293B" stroke-width="1"/>
+  <text x="42" y="309" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.2" fill="#94A3B8">SOURCE SHARE ACROSS {len(inv):,} DEDUPLICATED RECORDS</text>
+  <text x="778" y="309" text-anchor="end" font-family="Consolas, monospace" font-size="8.8" fill="#CBD5E1">{raw_n:,} - {excl_n + dups_n} = {len(inv):,}</text>
+  <g transform="translate(42, 318)">
+    <rect x="0" y="0" width="{joss_w:.1f}" height="11" rx="2" fill="#14B8A6"/>
+    <rect x="{joss_w:.1f}" y="0" width="{arxiv_w:.1f}" height="11" fill="#64748B"/>
+    <rect x="{joss_w + arxiv_w:.1f}" y="0" width="{scirex_w:.1f}" height="11" fill="#F59E0B"/>
+    <rect x="{joss_w + arxiv_w + scirex_w:.1f}" y="0" width="{jose_w:.1f}" height="11" rx="2" fill="#3B82F6"/>
+  </g>
+  <g font-family="Consolas, monospace" font-size="8.8" fill="#CBD5E1">
+    <text x="42" y="352"><tspan fill="#14B8A6">&#9632;</tspan> JOSS {joss_n:,} ({joss_n/n_inv*100:.1f}%)</text>
+    <text x="234" y="352"><tspan fill="#94A3B8">&#9632;</tspan> arXiv {arxiv_kept:,} ({arxiv_kept/n_inv*100:.1f}%)</text>
+    <text x="438" y="352"><tspan fill="#F59E0B">&#9632;</tspan> SciREX {scirex_n:,} ({scirex_n/n_inv*100:.1f}%)</text>
+    <text x="640" y="352"><tspan fill="#3B82F6">&#9632;</tspan> JOSE {jose_n:,} ({jose_n/n_inv*100:.1f}%)</text>
   </g>
 </svg>"""
 
