@@ -4,7 +4,7 @@
 <a href="https://github.com/Starshadow0707/CiteSense#gh-light-mode-only"><img src="assets/logos/citesense-logo-light.png#gh-light-mode-only" alt="CiteSense - Intelligent Research Paper Platform" width="480" /></a>
 
 <a href="https://github.com/Starshadow0707/CiteSense">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=2800&pause=1100&color=0EA5C6&center=true&vCenter=true&width=860&height=44&lines=720+CC+BY+4.0+scholarly+PDFs+across+12+research+domains;5%2C696+deduplicated+records%3A+JOSS%2C+JOSE%2C+SciREX+%26+arXiv;100.0%25+DOI+%26+99.95%25+author+recall+header+extraction;Zero+corpus+duplicates+%7C+SciREX+benchmark+%7C+24+pytest+checks" alt="720 CC BY 4.0 scholarly PDFs across 12 research domains. 5,696 deduplicated records: JOSS, JOSE, SciREX and arXiv. 100.0% DOI and 99.95% author recall header extraction." />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=2800&pause=1100&color=0EA5C6&center=true&vCenter=true&width=860&height=44&lines=720+CC+BY+4.0+scholarly+PDFs+across+12+research+domains;5%2C696+deduplicated+records%3A+JOSS%2C+JOSE%2C+SciREX+%26+arXiv;3%2C009+pages+%7C+4%2C604+headings+with+page+offsets+%28F1+0.978%29;Zero+corpus+duplicates+%7C+SciREX+%26+PMLR+benchmarks+%7C+24+pytest+checks" alt="720 CC BY 4.0 scholarly PDFs across 12 research domains. 5,696 deduplicated records: JOSS, JOSE, SciREX and arXiv. 3,009 pages and 4,604 headings with page offsets (F1 0.978). Zero corpus duplicates, SciREX and PMLR benchmarks, 24 pytest checks." />
 </a>
 
 </div>
@@ -13,11 +13,12 @@
 
 **App Name:** CiteSense | **Author:** Patel Hetkumar Sandipbhai | **Organization:** BrainyBeam Info-Tech Pvt. Ltd.
 
-An end-to-end research intelligence data foundation that collects legally permitted scholarly PDFs, normalizes multi-source metadata into a unified inventory, classifies records across 12 research domains, detects duplicates across metadata pools and full-text PDFs, and establishes validated extraction benchmarks and header parsing baselines.
+An end-to-end research intelligence data foundation that collects legally permitted scholarly PDFs, normalizes multi-source metadata into a unified inventory, classifies records across 12 research domains, detects duplicates across metadata pools and full-text PDFs, establishes validated extraction benchmarks and header baselines, and extracts page-referenced full text and section headings with multi-column reading-order evaluation and failure logging.
 
 **Reports:**
 - **[Permitted Full-Text PDF Corpus Report (720 Papers)](report/Corpus_Report_720_Patel_Hetkumar.pdf)** - Complete analytics, figures, database links, benchmarks, and the full 720-paper catalog with clickable DOI and PDF source links.
 - **[Unified Master Inventory Report (5,696 Records)](report/Master_Inventory_Report_5696_Patel_Hetkumar.pdf)** - Complete 5,696-record multi-source inventory catalog across JOSS, JOSE, SciREX, and arXiv with all 720 collected CC BY 4.0 PDFs highlighted.
+- **[Text & Section Extraction Report (720 Papers, 32 Pages)](report/Extraction_Report_720_Patel_Hetkumar.pdf)** - Column-aware layout analysis, reading-order evaluation against publisher XML and PMLR two-column papers, heading ablation, failure log, manual review verdicts, and the full `P001`-`P720` extraction catalog.
 
 > **Note on Git LFS large files:** The 720 corpus PDFs (`~301 MB`), the PDF reports, and the SciREX archive are stored via Git LFS (`.gitattributes`). GitHub's "Download ZIP" button and plain `git clone` without Git LFS download `131`-byte pointer files instead of actual binaries (causing checksum checks to fail). Run `git lfs install` before cloning and `git lfs pull` after cloning (see Section 9), or click **Download** on individual files on GitHub. Every PDF's SHA-256 checksum is recorded in [`data/corpus_inventory.csv`](data/corpus_inventory.csv).
 
@@ -36,7 +37,8 @@ An end-to-end research intelligence data foundation that collects legally permit
 | **Manually Annotated Extraction Benchmark (SciREX)** | `438` full papers (`156,931` mentions); `1` train/test leak excluded; `2` `<1500`-word docs flagged; floor `Macro F1 = 0.4704` | [`results/benchmark_report.json`](results/benchmark_report.json) |
 | **PDF Header & Section Baseline** | `100.0%` DOI, `99.58%` embedded title, `97.78%` layout title, `99.95%` author surname recall, `98.61%` References | [`results/header_extraction_summary.json`](results/header_extraction_summary.json) |
 | **JOSS Metadata Reference Subset** | `115/115` publisher-metadata reference papers (`100.0%` DOI, `93.91%` year, `98.26%` layout title, `100.0%` author recall) | [`results/joss_gold_baseline_summary.json`](results/joss_gold_baseline_summary.json) |
-| **Text & Section Extraction** | `3,009` pages, `4,604` headings with page offsets; heading F1 `0.978` and `97.6%` publisher text intact on test papers | [`docs/EXTRACTION.md`](docs/EXTRACTION.md), [`results/extraction_evaluation.json`](results/extraction_evaluation.json) |
+| **Text & Section Extraction** | `3,009` pages, `4,604` headings with page offsets & bboxes; test heading F1 `0.978` (`0.981` all); `97.6%` publisher text intact; `587` logged failure entries (`56` sampled for review) | [`docs/EXTRACTION.md`](docs/EXTRACTION.md), [`results/extraction_evaluation.json`](results/extraction_evaluation.json), [`results/extraction_failures.csv`](results/extraction_failures.csv) |
+| **Multi-Column Layout Evaluation (PMLR)** | `40` two-column papers (`818` pages, `467` two-column); test split (`31`): `98.4%` headings intact, `0.36%` prose lines joined (vs `26.51%` naive), heading F1 `0.837` | [`benchmark/multicolumn/multicolumn_manifest.csv`](benchmark/multicolumn/multicolumn_manifest.csv), [`results/multicolumn_evaluation.json`](results/multicolumn_evaluation.json) |
 | **Automated Test Pipeline** | `24` unit & data-integrity checks across deduplication, taxonomy, SciREX F1 scorer, 720-PDF disk compliance, layout analysis and page offsets | [`tests/`](tests/) |
 
 ---
@@ -51,6 +53,9 @@ We enforce a strict separation between **redistributable CC BY 4.0 PDFs** stored
 | **JOSE** (Journal of Open Source Education) | [github.com/openjournals/jose-papers](https://github.com/openjournals/jose-papers) | Commit `c3ee90c0e91a4fdfe84de52dd53281f028f41eda` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (Full-text PDF + XML permitted) | Supplies all `98` open-access educational and computational courseware papers, all `98` downloaded as PDFs with Crossref/JATS metadata. |
 | **SciREX** (Allen Institute for AI) | [github.com/allenai/SciREX/tree/master/scirex_dataset](https://github.com/allenai/SciREX/tree/master/scirex_dataset) | Commit `7daad660fe` / [ACL 2020 Paper](https://doi.org/10.18653/v1/2020.acl-main.670) | [Apache-2.0](benchmark/scirex/LICENSE) (Annotations only; source PDFs not redistributed) | Provides `438` manually verified full-text ML/AI papers (`train`/`dev`/`test`) with `Method`, `Task`, `Metric`, and `Material` entity spans, coreference, and n-ary relations. |
 | **arXiv Cited & Listing Pool** | [arxiv.org](https://arxiv.org/) / [arXiv Metadata Docs](https://info.arxiv.org/help/api/index.html) | Bibliographic reference & listing snapshot | CC0 metadata (`Licence to be checked per paper before PDF storage`) | Provides `1,277` `arXiv-cited` and `50` `arXiv-listing` records (`1,327` after removing `20` cross-source duplicates) for citation coverage and deduplication testing; zero unverified arXiv PDFs are stored. |
+| **PMLR Two-Column Papers** | [proceedings.mlr.press](https://proceedings.mlr.press/) (ICML 2021, AISTATS 2022, ICML 2022) | Pinned commits & SHA-256 in [`benchmark/multicolumn/multicolumn_manifest.csv`](benchmark/multicolumn/multicolumn_manifest.csv) | CC BY 4.0 (PMLR publication agreement; fetched on demand, not committed) | Supplies `40` two-column ML papers (`14` ICML 2021, `13` AISTATS 2022, `13` ICML 2022; `818` pages) to benchmark reading order and heading detection on multi-column layouts. |
+
+*Publisher XML reference:* Open Journals JATS XML files (`663/720` available, `57` not published) are pinned by URL and SHA-256 in [`benchmark/jats/jats_manifest.csv`](benchmark/jats/jats_manifest.csv) and fetched locally into `.cache/jats/` by [`src/fetch_jats.py`](src/fetch_jats.py) solely to score reading-order text recall.
 
 **Why these sources:** JOSS and JOSE publish uniformly under CC BY 4.0, permitting direct storage and redistribution of all `720` PDFs alongside XML metadata. Because JOSS and JOSE articles are concise software and educational notes (median `4` pages, `3,009` pages across `720` PDFs), they support layout, header, licence, and duplicate testing rather than full experimental findings/limitations extraction. Full-length research extraction is therefore benchmarked on **SciREX** (`438` papers, Apache-2.0 annotations-only, disjoint from the `720` local PDFs); evaluating extraction on permitted full-length research PDFs follows in subsequent stages.
 
@@ -114,7 +119,7 @@ Implemented in [`src/dedupe.py`](src/dedupe.py) using four escalating signals:
 | **Master Inventory** ([`data/paper_inventory.csv`](data/paper_inventory.csv)) | 5,696 | 2 | 3 | Retains 2 linked exact-title JOSS version pairs (`PyAMG`, `Category Encoders`) + `20` arXiv overlaps removed upfront |
 | **Collected PDF Corpus** ([`data/corpus_inventory.csv`](data/corpus_inventory.csv)) | 720 | 0 | 1 | `0` duplicate PDFs; flags 1 companion-system pair (`P212` *Panako* and `P221` *Olaf* by Joren Six, 5-gram Jaccard `0.2416`) |
 
-The automated verification suite in [`tests/test_pipeline.py`](tests/test_pipeline.py) (`12` checks via `pytest`) tests DOI prefix/case canonicalization, title accent/punctuation normalization, fuzzy review routing, 5-gram body-text overlap, exact AllPairs Jaccard candidate generation against brute force, SciREX exact-span scoring, domain taxonomy classification, disk SHA-256 checksums, page-1 DOI and CC BY 4.0 licence confirmation across all `720` PDFs, `5,696`-record inventory compliance, and README hygiene.
+The automated verification suite (`24` checks via `pytest`) splits across [`tests/test_pipeline.py`](tests/test_pipeline.py) (`12` checks: DOI prefix/case canonicalization, title accent/punctuation normalization, fuzzy review routing, 5-gram body-text overlap, exact AllPairs Jaccard candidate generation against brute force, SciREX exact-span scoring, domain taxonomy classification, disk SHA-256 checksums, page-1 DOI and CC BY 4.0 licence confirmation across all `720` PDFs, `5,696`-record inventory compliance, and README hygiene) and [`tests/test_extraction.py`](tests/test_extraction.py) (`12` checks: column reading order, wide-table protection, sidebar separation, footer removal and hyphenation repair, heading levels and offsets, text helpers, reading-order interleaving metric, per-PDF SHA-256 links, exact character-offset checks across all `4,604` headings, summary consistency, manual review verdict agreement, and zero em-dashes across project files).
 
 ---
 
@@ -143,11 +148,11 @@ Evaluated on all `720` collected PDFs (`pypdfium2` + `pdfplumber` page-1 layout 
 
 ### 6.3 Full-Text and Section Extraction ([`src/extract_text.py`](src/extract_text.py))
 
-All `720` PDFs (`3,009` pages) are extracted to page text plus `4,604` section headings. Each heading keeps its page number, character offset in the page and in the document, and bounding box. Method, schema and failure codes: [`docs/EXTRACTION.md`](docs/EXTRACTION.md). Full report: [`report/Extraction_Report_720_Patel_Hetkumar.pdf`](report/Extraction_Report_720_Patel_Hetkumar.pdf) (Git LFS).
+All `720` PDFs (`3,009` pages: `2,281` `single`, `725` `margin_column`, `3` `two_column`) are extracted into [`data/extracted/`](data/extracted/) as per-paper JSON files containing page-level text, separated sidebar `margin_text`, and `4,604` section headings with page number, page character offset, document character offset, `heading_end`, `section_end`, and bounding box (`bbox`). Method, schema, and failure codes are documented in [`docs/EXTRACTION.md`](docs/EXTRACTION.md); the full visual report is in [`report/Extraction_Report_720_Patel_Hetkumar.pdf`](report/Extraction_Report_720_Patel_Hetkumar.pdf) (Git LFS).
 
-Rules were tuned on a fixed dev split (20% of papers). The numbers below are from the test split.
+Rules were tuned on a fixed dev split (`sha1(paper_id) % 5 == 0`: `152` corpus papers / `9` PMLR papers). The numbers below are from the held-out test split (`568` corpus papers, `524` with publisher JATS XML; `31` PMLR two-column papers).
 
-| Reading order method | Corpus: publisher text intact (524 papers) | Two-column: headings intact | Two-column: prose lines wrongly joined |
+| Reading order method | Corpus: publisher text intact (`524` test papers) | Two-column: headings intact (`31` test papers) | Two-column: prose lines wrongly joined |
 | :--- | ---: | ---: | ---: |
 | File order (PDFium) | 97.3% | 98.4% | 0.44% |
 | Top-to-bottom (pdfplumber default) | 77.8% | 54.1% | 26.51% |
@@ -155,12 +160,14 @@ Rules were tuned on a fixed dev split (20% of papers). The numbers below are fro
 
 | Section headings against PDF bookmarks | Precision | Recall | F1 |
 | :--- | ---: | ---: | ---: |
-| Corpus test split (568 papers) | 0.967 | 0.989 | 0.978 |
-| Two-column test split (31 ICML and AISTATS papers) | 0.759 | 0.931 | 0.837 |
+| Corpus test split (`568` papers) | 0.967 | 0.989 | 0.978 |
+| Two-column test split (`31` ICML and AISTATS papers) | 0.759 | 0.931 | 0.837 |
 
-- On two-column LaTeX papers this method and plain file order are close to equal. Both are far ahead of the top-to-bottom default.
-- `96.4%` of matched headings have the same page as the bookmark. In `157` cases the bookmark points to a page that does not contain the heading.
-- `587` entries are logged for manual review in [`results/extraction_failures.csv`](results/extraction_failures.csv). A sample of `56` was checked against the PDFs: `24` confirmed, `26` false alarms, `6` repaired. The check was AI-assisted and author sign-off is pending.
+- On the full corpus (`720` papers), `full_rules` achieves heading `F1 = 0.9814` (`P = 0.9722`, `R = 0.9907`, `98.5%` level accuracy), outperforming `size_only` (`0.8305`) and `size_or_bold` (`0.8202`).
+- On two-column LaTeX papers (`40` PMLR papers total: `818` pages, `467` two-column pages), this column-aware method and plain file order are close to equal and far ahead of the top-to-bottom default (`26.51%` prose lines wrongly joined, `54.1%` headings intact).
+- Every extracted heading is verified inside raw page text (`100.0%`). Against PDF bookmarks, `96.4%` (`0.9638`) share the bookmark's page; in `157` cases the bookmark itself points to a page that does not contain the heading (`BOOKMARK_ANCHOR_OFF`).
+- **Failure logging & manual review:** `587` entries across `298` papers (`11` high-severity papers: `6` `ENCODING`, `5` `TEXT_LOSS`) are logged in [`results/extraction_failures.csv`](results/extraction_failures.csv) (top codes: `BOOKMARK_ANCHOR_OFF` `157`, `TABLE_REGION` `151`, `HEADING_EXTRA` `128`, `LOW_TEXT_PAGE` `51`, `HEADING_MISSED` `42`, `ROTATED_TEXT` `39`, `HEADING_WRONG_PAGE` `5`, `COLUMN_UNCERTAIN` `3`). A companion log for the two-column set lives in [`results/multicolumn_failures.csv`](results/multicolumn_failures.csv) (`307` entries: `252` `HEADING_EXTRA`, `55` `HEADING_MISSED`).
+- **Review status & pre-fix comparison:** `56` sampled entries in [`validation/extraction_manual_review.csv`](validation/extraction_manual_review.csv) were inspected against rendered PDF pages (`24` confirmed, `26` false alarms, `6` fixed; **AI-assisted page check, author sign-off pending**). Those verdicts propagate to `34` confirmed and `27` false-alarm rows in `results/extraction_failures.csv` (`526` remain `open`). Pre-fix scores are preserved in [`results/frozen_rules_run/`](results/frozen_rules_run/) (`609` failures before repair, including `COLUMN_UNCERTAIN` reduced from `15` to `3`).
 
 ---
 
@@ -192,12 +199,22 @@ Rules were tuned on a fixed dev split (20% of papers). The numbers below are fro
 ### [`data/pool_metadata.csv`](data/pool_metadata.csv) (`3,931` rows, `13` attributes)
 `source`, `source_id`, `doi`, `title`, `year`, `authors`, `keywords`, `domain_code`, `secondary_domain`, `domain_confidence`, `licence`, `pdf_url`, `landing_url`.
 
-### Configuration, Benchmarks, Validation & Results Files
+### `data/extracted/<domain>/<paper_id>.json` (`720` JSON files)
+- **Top-level fields:** `schema_version`, `paper_id`, `doi`, `title`, `pdf_file`, `pdf_sha256`, `licence`, `body_font_size`, `page_separator`, `n_pages`, `pages[]`, `sections[]`.
+- **`pages[]`:** `page`, `width`, `height`, `layout` (`single` / `margin_column` / `two_column`), `gutter`, `char_start`, `char_end`, `text`, `margin_text`.
+- **`sections[]`:** `heading`, `number`, `level`, `page`, `page_offset`, `doc_offset`, `heading_end`, `section_end`, `bbox` (`x0`, `top`, `x1`, `bottom`).
+
+### Configuration, Benchmarks, Validation, Results, Docs & Notebooks
 - **Configuration:** [`config/domains.json`](config/domains.json), [`config/domain_taxonomy.csv`](config/domain_taxonomy.csv), [`config/selection.csv`](config/selection.csv), [`config/screening_log.csv`](config/screening_log.csv)
-- **Benchmarks:** [`benchmark/scirex/SOURCE.txt`](benchmark/scirex/SOURCE.txt), [`benchmark/scirex/LICENSE`](benchmark/scirex/LICENSE), [`benchmark/scirex/scirex_benchmark_manifest.csv`](benchmark/scirex/scirex_benchmark_manifest.csv), [`benchmark/scirex/scirex_rejected_docs.csv`](benchmark/scirex/scirex_rejected_docs.csv), [`benchmark/joss/joss_header_gold.jsonl`](benchmark/joss/joss_header_gold.jsonl), [`benchmark/joss/joss_benchmark_manifest.csv`](benchmark/joss/joss_benchmark_manifest.csv), [`benchmark/joss/joss_sampled_but_left_out.csv`](benchmark/joss/joss_sampled_but_left_out.csv)
-- **Validation:** [`validation/domain_label_review_all_rounds.csv`](validation/domain_label_review_all_rounds.csv), [`validation/REVIEW_PROTOCOL.md`](validation/REVIEW_PROTOCOL.md), [`validation/arxiv_ids_without_title_excluded.csv`](validation/arxiv_ids_without_title_excluded.csv)
-- **Results:** [`results/duplicate_log.csv`](results/duplicate_log.csv), [`results/duplicate_summary.json`](results/duplicate_summary.json), [`results/duplicates_removed_log.csv`](results/duplicates_removed_log.csv), [`results/joss_version_pairs_kept.csv`](results/joss_version_pairs_kept.csv), [`results/benchmark_report.json`](results/benchmark_report.json), [`results/benchmark_split_manifest.csv`](results/benchmark_split_manifest.csv), [`results/domain_validation.json`](results/domain_validation.json), [`results/header_extraction.csv`](results/header_extraction.csv), [`results/header_extraction_summary.json`](results/header_extraction_summary.json), [`results/joss_gold_baseline_per_paper.csv`](results/joss_gold_baseline_per_paper.csv), [`results/joss_gold_baseline_summary.json`](results/joss_gold_baseline_summary.json)
-- **Tests:** [`tests/test_pipeline.py`](tests/test_pipeline.py) (`12` unit and full-corpus verification tests)
+- **Documentation:** [`docs/EXTRACTION.md`](docs/EXTRACTION.md)
+- **Notebooks:** [`notebooks/week01_corpus_and_benchmark.ipynb`](notebooks/week01_corpus_and_benchmark.ipynb), [`notebooks/week02_text_and_section_extraction.ipynb`](notebooks/week02_text_and_section_extraction.ipynb), [`notebooks/requirements.txt`](notebooks/requirements.txt)
+- **Benchmarks:** [`benchmark/scirex/SOURCE.txt`](benchmark/scirex/SOURCE.txt), [`benchmark/scirex/LICENSE`](benchmark/scirex/LICENSE), [`benchmark/scirex/scirex_benchmark_manifest.csv`](benchmark/scirex/scirex_benchmark_manifest.csv), [`benchmark/scirex/scirex_rejected_docs.csv`](benchmark/scirex/scirex_rejected_docs.csv), [`benchmark/joss/joss_header_gold.jsonl`](benchmark/joss/joss_header_gold.jsonl), [`benchmark/joss/joss_benchmark_manifest.csv`](benchmark/joss/joss_benchmark_manifest.csv), [`benchmark/joss/joss_sampled_but_left_out.csv`](benchmark/joss/joss_sampled_but_left_out.csv), [`benchmark/jats/jats_manifest.csv`](benchmark/jats/jats_manifest.csv), [`benchmark/multicolumn/multicolumn_manifest.csv`](benchmark/multicolumn/multicolumn_manifest.csv)
+- **Validation:** [`validation/domain_label_review_all_rounds.csv`](validation/domain_label_review_all_rounds.csv), [`validation/REVIEW_PROTOCOL.md`](validation/REVIEW_PROTOCOL.md), [`validation/arxiv_ids_without_title_excluded.csv`](validation/arxiv_ids_without_title_excluded.csv), [`validation/extraction_manual_review.csv`](validation/extraction_manual_review.csv)
+- **Results (Inventory, Dedupe, Domains & Header Baseline):** [`results/duplicate_log.csv`](results/duplicate_log.csv), [`results/duplicate_summary.json`](results/duplicate_summary.json), [`results/duplicates_removed_log.csv`](results/duplicates_removed_log.csv), [`results/joss_version_pairs_kept.csv`](results/joss_version_pairs_kept.csv), [`results/benchmark_report.json`](results/benchmark_report.json), [`results/benchmark_split_manifest.csv`](results/benchmark_split_manifest.csv), [`results/domain_validation.json`](results/domain_validation.json), [`results/header_extraction.csv`](results/header_extraction.csv), [`results/header_extraction_summary.json`](results/header_extraction_summary.json), [`results/joss_gold_baseline_per_paper.csv`](results/joss_gold_baseline_per_paper.csv), [`results/joss_gold_baseline_summary.json`](results/joss_gold_baseline_summary.json)
+- **Results (Full-Text Extraction & Multi-Column Evaluation):** [`results/extraction_evaluation.json`](results/extraction_evaluation.json), [`results/extraction_per_paper.csv`](results/extraction_per_paper.csv), [`results/extraction_failures.csv`](results/extraction_failures.csv), [`results/section_headings.csv`](results/section_headings.csv), [`results/page_layout.csv`](results/page_layout.csv), [`results/multicolumn_evaluation.json`](results/multicolumn_evaluation.json), [`results/multicolumn_per_paper.csv`](results/multicolumn_per_paper.csv), [`results/multicolumn_failures.csv`](results/multicolumn_failures.csv), [`results/frozen_rules_run/`](results/frozen_rules_run/)
+- **Reports & Figures:** [`report/Corpus_Report_720_Patel_Hetkumar.pdf`](report/Corpus_Report_720_Patel_Hetkumar.pdf), [`report/Master_Inventory_Report_5696_Patel_Hetkumar.pdf`](report/Master_Inventory_Report_5696_Patel_Hetkumar.pdf), [`report/Extraction_Report_720_Patel_Hetkumar.pdf`](report/Extraction_Report_720_Patel_Hetkumar.pdf), [`report/figures/`](report/figures/) (`fig1`-`fig4`), [`report/figures/extraction/`](report/figures/extraction/) (`fig5`-`fig7`)
+- **Source Scripts (`src/`):** `pool.py`, `collect.py`, `domains.py`, `dedupe.py`, `benchmark.py`, `extract_baseline.py`, `metadata_xml.py`, `common.py`, `make_report.py`, `fetch_jats.py`, `pdf_layout.py`, `headings.py`, `extract_text.py`, `scoring.py`, `evaluate_extraction.py`, `multicolumn.py`, `make_report_extraction.py`
+- **Tests:** [`tests/test_pipeline.py`](tests/test_pipeline.py) (`12` tests) and [`tests/test_extraction.py`](tests/test_extraction.py) (`12` tests) = `24` verification checks
 
 ---
 
@@ -209,6 +226,16 @@ Rules were tuned on a fixed dev split (20% of papers). The numbers below are fro
 <a href="assets/logos/citesense-tree-light.svg#gh-light-mode-only"><img src="assets/logos/citesense-tree-light.svg#gh-light-mode-only" alt="CiteSense repository folder structure" width="100%" /></a>
 
 </div>
+
+**Additional extraction & documentation paths alongside the core tree above:**
+- `data/extracted/D01..D12/` - `720` extracted JSON records with page offsets, section headings, and bounding boxes
+- `benchmark/jats/` & `benchmark/multicolumn/` - Pinned JATS XML (`720` entries) and PMLR two-column (`40` papers) manifests
+- `docs/EXTRACTION.md` - Extraction pipeline, JSON schema, evaluation method, and failure codes
+- `notebooks/` - Walkthrough notebooks (`week01_corpus_and_benchmark.ipynb`, `week02_text_and_section_extraction.ipynb`)
+- `report/Extraction_Report_720_Patel_Hetkumar.pdf` & `report/figures/extraction/` - Full-text extraction report (Git LFS) and `fig5`-`fig7`
+- `results/` - Additional extraction outputs (`extraction_*`, `multicolumn_*`, `section_headings.csv`, `page_layout.csv`, `frozen_rules_run/`)
+- `src/` - Additional layout/extraction modules (`fetch_jats.py`, `pdf_layout.py`, `headings.py`, `extract_text.py`, `scoring.py`, `evaluate_extraction.py`, `multicolumn.py`, `make_report_extraction.py`)
+- `tests/test_extraction.py` & `validation/extraction_manual_review.csv` - `12` extraction tests and `56` manual review verdicts
 
 ---
 
@@ -227,13 +254,13 @@ python src/collect.py          # Verify/download 720 CC BY 4.0 PDFs into data/pd
 python src/dedupe.py           # Run multi-scope duplicate detection across pool, inventory, PDFs
 python src/benchmark.py        # Validate SciREX benchmark, floor score & 300-paper domain audit
 python src/extract_baseline.py # Run 720-PDF header/section check & 115-paper reference check
-python src/make_report.py      # Regenerate figures and the PDF reports (720 & 5,696)
-python src/fetch_jats.py        # Publisher XML used as the reading-order reference (pinned, checksummed)
-python src/extract_text.py      # Page text + section headings with page offsets
-python src/evaluate_extraction.py  # Heading, page and reading-order scores + failure log
-python src/multicolumn.py       # 40 two-column PMLR papers (downloaded from pinned commits)
+python src/make_report.py             # Regenerate figures and the PDF reports (720 & 5,696)
+python src/fetch_jats.py              # Publisher XML used as reading-order reference (pinned, checksummed)
+python src/extract_text.py            # Page text + section headings with page offsets
+python src/evaluate_extraction.py     # Heading, page and reading-order scores + failure log
+python src/multicolumn.py             # 40 two-column PMLR papers (downloaded from pinned commits)
 python src/make_report_extraction.py  # Extraction report (needs Edge or Chrome)
-pytest -v tests                # Run 24 unit & end-to-end verification tests (needs LFS files)
+pytest -v tests                       # Run 24 unit & end-to-end verification tests (needs LFS files)
 ```
 
-Pass `--fetch` to [`src/pool.py`](src/pool.py) to re-clone and parse upstream XML metadata from the pinned `joss-papers` and `jose-papers` commits.
+Pass `--fetch` to [`src/pool.py`](src/pool.py) to re-clone and parse upstream XML metadata from the pinned `joss-papers` and `jose-papers` commits. Interactive walkthrough notebooks are stored in [`notebooks/`](notebooks/) (`pip install -r notebooks/requirements.txt`).
