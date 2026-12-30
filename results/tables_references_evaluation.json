@@ -1,0 +1,783 @@
+{
+  "note": "Rules were tuned on the dev split only. Quote the test split.",
+  "corpus": {
+    "papers": 720,
+    "tables": 145,
+    "papers_with_tables": 94,
+    "tables_over_more_than_one_page": 30,
+    "table_values_with_row_and_column": 3447,
+    "references": 9349,
+    "papers_with_references": 716,
+    "references_with_doi": 6347,
+    "review_flags": {
+      "CAPTION_WITHOUT_TABLE": 15,
+      "NO_REFERENCES": 4,
+      "REFERENCE_INCOMPLETE": 191,
+      "SPARSE_TABLE": 2,
+      "TABLE_WITHOUT_CAPTION": 72
+    }
+  },
+  "tables": {
+    "pdfplumber_default": {
+      "dev": {
+        "xml_tables": 30,
+        "parsed_tables": 3,
+        "matched": 0,
+        "detection_recall": 0.0,
+        "detection_precision": 0.0,
+        "exact_shape_share_of_matched": 0.0,
+        "exact_columns_share_of_matched": 0.0,
+        "cell_content_recall": 0.0,
+        "cell_content_precision": 0.0,
+        "association_recall": 0.0,
+        "association_precision": 0.0,
+        "same_row_and_column": 0.0
+      },
+      "test": {
+        "xml_tables": 92,
+        "parsed_tables": 45,
+        "matched": 1,
+        "detection_recall": 0.0109,
+        "detection_precision": 0.0222,
+        "exact_shape_share_of_matched": 0.0,
+        "exact_columns_share_of_matched": 1.0,
+        "cell_content_recall": 0.0,
+        "cell_content_precision": 0.0,
+        "association_recall": 0.0,
+        "association_precision": 0.0,
+        "same_row_and_column": 0.0
+      },
+      "all": {
+        "xml_tables": 122,
+        "parsed_tables": 48,
+        "matched": 1,
+        "detection_recall": 0.0082,
+        "detection_precision": 0.0208,
+        "exact_shape_share_of_matched": 0.0,
+        "exact_columns_share_of_matched": 1.0,
+        "cell_content_recall": 0.0,
+        "cell_content_precision": 0.0,
+        "association_recall": 0.0,
+        "association_precision": 0.0,
+        "same_row_and_column": 0.0
+      }
+    },
+    "rules_without_line_joining": {
+      "dev": {
+        "xml_tables": 30,
+        "parsed_tables": 29,
+        "matched": 28,
+        "detection_recall": 0.9333,
+        "detection_precision": 0.9655,
+        "exact_shape_share_of_matched": 0.3571,
+        "exact_columns_share_of_matched": 0.9643,
+        "cell_content_recall": 0.7686,
+        "cell_content_precision": 0.5956,
+        "association_recall": 0.5639,
+        "association_precision": 0.4124,
+        "same_row_and_column": 0.5081
+      },
+      "test": {
+        "xml_tables": 92,
+        "parsed_tables": 92,
+        "matched": 87,
+        "detection_recall": 0.9457,
+        "detection_precision": 0.9457,
+        "exact_shape_share_of_matched": 0.4713,
+        "exact_columns_share_of_matched": 0.908,
+        "cell_content_recall": 0.8266,
+        "cell_content_precision": 0.675,
+        "association_recall": 0.695,
+        "association_precision": 0.5514,
+        "same_row_and_column": 0.4917
+      },
+      "all": {
+        "xml_tables": 122,
+        "parsed_tables": 121,
+        "matched": 115,
+        "detection_recall": 0.9426,
+        "detection_precision": 0.9504,
+        "exact_shape_share_of_matched": 0.4435,
+        "exact_columns_share_of_matched": 0.9217,
+        "cell_content_recall": 0.8106,
+        "cell_content_precision": 0.6523,
+        "association_recall": 0.6605,
+        "association_precision": 0.5126,
+        "same_row_and_column": 0.4962
+      }
+    },
+    "rules_full": {
+      "dev": {
+        "xml_tables": 30,
+        "parsed_tables": 29,
+        "matched": 28,
+        "detection_recall": 0.9333,
+        "detection_precision": 0.9655,
+        "exact_shape_share_of_matched": 0.7857,
+        "exact_columns_share_of_matched": 0.9643,
+        "cell_content_recall": 0.912,
+        "cell_content_precision": 0.8885,
+        "association_recall": 0.8708,
+        "association_precision": 0.8424,
+        "same_row_and_column": 0.8668
+      },
+      "test": {
+        "xml_tables": 92,
+        "parsed_tables": 92,
+        "matched": 87,
+        "detection_recall": 0.9457,
+        "detection_precision": 0.9457,
+        "exact_shape_share_of_matched": 0.7471,
+        "exact_columns_share_of_matched": 0.908,
+        "cell_content_recall": 0.9027,
+        "cell_content_precision": 0.8868,
+        "association_recall": 0.8362,
+        "association_precision": 0.8271,
+        "same_row_and_column": 0.7117
+      },
+      "all": {
+        "xml_tables": 122,
+        "parsed_tables": 121,
+        "matched": 115,
+        "detection_recall": 0.9426,
+        "detection_precision": 0.9504,
+        "exact_shape_share_of_matched": 0.7565,
+        "exact_columns_share_of_matched": 0.9217,
+        "cell_content_recall": 0.9053,
+        "cell_content_precision": 0.8873,
+        "association_recall": 0.8453,
+        "association_precision": 0.8312,
+        "same_row_and_column": 0.7545
+      }
+    }
+  },
+  "references": {
+    "without_italics": {
+      "dev": {
+        "xml_references": 1846,
+        "parsed_references": 1846,
+        "matched": 1845,
+        "entry_recall": 0.9995,
+        "entry_precision": 0.9995,
+        "fields": {
+          "first_author": {
+            "xml_values": 1825,
+            "accuracy_all": 0.9868,
+            "printed_values": 1821,
+            "accuracy_printed": 0.989
+          },
+          "authors": {
+            "xml_values": 1825,
+            "accuracy_all": 0.9238,
+            "printed_values": 1729,
+            "accuracy_printed": 0.9751
+          },
+          "year": {
+            "xml_values": 1827,
+            "accuracy_all": 0.9962,
+            "printed_values": 1827,
+            "accuracy_printed": 0.9962
+          },
+          "title": {
+            "xml_values": 1845,
+            "accuracy_all": 0.9312,
+            "printed_values": 1843,
+            "accuracy_printed": 0.9316
+          },
+          "container": {
+            "xml_values": 1322,
+            "accuracy_all": 0.82,
+            "printed_values": 1322,
+            "accuracy_printed": 0.82
+          },
+          "volume": {
+            "xml_values": 999,
+            "accuracy_all": 0.8659,
+            "printed_values": 997,
+            "accuracy_printed": 0.8676
+          },
+          "issue": {
+            "xml_values": 730,
+            "accuracy_all": 0.9082,
+            "printed_values": 729,
+            "accuracy_printed": 0.9095
+          },
+          "first_page": {
+            "xml_values": 811,
+            "accuracy_all": 0.894,
+            "printed_values": 811,
+            "accuracy_printed": 0.894
+          },
+          "last_page": {
+            "xml_values": 616,
+            "accuracy_all": 0.8994,
+            "printed_values": 613,
+            "accuracy_printed": 0.9038
+          },
+          "doi": {
+            "xml_values": 1253,
+            "accuracy_all": 0.9984,
+            "printed_values": 1251,
+            "accuracy_printed": 1.0
+          }
+        }
+      },
+      "test": {
+        "xml_references": 6954,
+        "parsed_references": 6946,
+        "matched": 6940,
+        "entry_recall": 0.998,
+        "entry_precision": 0.9991,
+        "fields": {
+          "first_author": {
+            "xml_values": 6819,
+            "accuracy_all": 0.9843,
+            "printed_values": 6796,
+            "accuracy_printed": 0.9876
+          },
+          "authors": {
+            "xml_values": 6819,
+            "accuracy_all": 0.9076,
+            "printed_values": 6404,
+            "accuracy_printed": 0.9664
+          },
+          "year": {
+            "xml_values": 6861,
+            "accuracy_all": 0.998,
+            "printed_values": 6861,
+            "accuracy_printed": 0.998
+          },
+          "title": {
+            "xml_values": 6940,
+            "accuracy_all": 0.9166,
+            "printed_values": 6934,
+            "accuracy_printed": 0.9168
+          },
+          "container": {
+            "xml_values": 5002,
+            "accuracy_all": 0.8059,
+            "printed_values": 4999,
+            "accuracy_printed": 0.8064
+          },
+          "volume": {
+            "xml_values": 3548,
+            "accuracy_all": 0.8777,
+            "printed_values": 3542,
+            "accuracy_printed": 0.8792
+          },
+          "issue": {
+            "xml_values": 2540,
+            "accuracy_all": 0.9102,
+            "printed_values": 2540,
+            "accuracy_printed": 0.9102
+          },
+          "first_page": {
+            "xml_values": 2571,
+            "accuracy_all": 0.867,
+            "printed_values": 2569,
+            "accuracy_printed": 0.8677
+          },
+          "last_page": {
+            "xml_values": 1858,
+            "accuracy_all": 0.8681,
+            "printed_values": 1849,
+            "accuracy_printed": 0.8724
+          },
+          "doi": {
+            "xml_values": 4717,
+            "accuracy_all": 0.9888,
+            "printed_values": 4670,
+            "accuracy_printed": 0.9983
+          }
+        }
+      },
+      "all": {
+        "xml_references": 8800,
+        "parsed_references": 8792,
+        "matched": 8785,
+        "entry_recall": 0.9983,
+        "entry_precision": 0.9992,
+        "fields": {
+          "first_author": {
+            "xml_values": 8644,
+            "accuracy_all": 0.9848,
+            "printed_values": 8617,
+            "accuracy_printed": 0.9879
+          },
+          "authors": {
+            "xml_values": 8644,
+            "accuracy_all": 0.911,
+            "printed_values": 8133,
+            "accuracy_printed": 0.9683
+          },
+          "year": {
+            "xml_values": 8688,
+            "accuracy_all": 0.9976,
+            "printed_values": 8688,
+            "accuracy_printed": 0.9976
+          },
+          "title": {
+            "xml_values": 8785,
+            "accuracy_all": 0.9196,
+            "printed_values": 8777,
+            "accuracy_printed": 0.9199
+          },
+          "container": {
+            "xml_values": 6324,
+            "accuracy_all": 0.8088,
+            "printed_values": 6321,
+            "accuracy_printed": 0.8092
+          },
+          "volume": {
+            "xml_values": 4547,
+            "accuracy_all": 0.8751,
+            "printed_values": 4539,
+            "accuracy_printed": 0.8766
+          },
+          "issue": {
+            "xml_values": 3270,
+            "accuracy_all": 0.9098,
+            "printed_values": 3269,
+            "accuracy_printed": 0.9101
+          },
+          "first_page": {
+            "xml_values": 3382,
+            "accuracy_all": 0.8734,
+            "printed_values": 3380,
+            "accuracy_printed": 0.874
+          },
+          "last_page": {
+            "xml_values": 2474,
+            "accuracy_all": 0.8759,
+            "printed_values": 2462,
+            "accuracy_printed": 0.8802
+          },
+          "doi": {
+            "xml_values": 5970,
+            "accuracy_all": 0.9908,
+            "printed_values": 5921,
+            "accuracy_printed": 0.9986
+          }
+        }
+      }
+    },
+    "without_links": {
+      "dev": {
+        "xml_references": 1846,
+        "parsed_references": 1846,
+        "matched": 1845,
+        "entry_recall": 0.9995,
+        "entry_precision": 0.9995,
+        "fields": {
+          "first_author": {
+            "xml_values": 1825,
+            "accuracy_all": 0.9868,
+            "printed_values": 1821,
+            "accuracy_printed": 0.989
+          },
+          "authors": {
+            "xml_values": 1825,
+            "accuracy_all": 0.9238,
+            "printed_values": 1729,
+            "accuracy_printed": 0.9751
+          },
+          "year": {
+            "xml_values": 1827,
+            "accuracy_all": 0.9962,
+            "printed_values": 1827,
+            "accuracy_printed": 0.9962
+          },
+          "title": {
+            "xml_values": 1845,
+            "accuracy_all": 0.9902,
+            "printed_values": 1843,
+            "accuracy_printed": 0.9908
+          },
+          "container": {
+            "xml_values": 1322,
+            "accuracy_all": 0.9947,
+            "printed_values": 1322,
+            "accuracy_printed": 0.9947
+          },
+          "volume": {
+            "xml_values": 999,
+            "accuracy_all": 0.967,
+            "printed_values": 997,
+            "accuracy_printed": 0.9689
+          },
+          "issue": {
+            "xml_values": 730,
+            "accuracy_all": 0.9822,
+            "printed_values": 729,
+            "accuracy_printed": 0.9835
+          },
+          "first_page": {
+            "xml_values": 811,
+            "accuracy_all": 0.9568,
+            "printed_values": 811,
+            "accuracy_printed": 0.9568
+          },
+          "last_page": {
+            "xml_values": 616,
+            "accuracy_all": 0.9675,
+            "printed_values": 613,
+            "accuracy_printed": 0.9723
+          },
+          "doi": {
+            "xml_values": 1253,
+            "accuracy_all": 0.992,
+            "printed_values": 1251,
+            "accuracy_printed": 0.9936
+          }
+        }
+      },
+      "test": {
+        "xml_references": 6954,
+        "parsed_references": 6946,
+        "matched": 6940,
+        "entry_recall": 0.998,
+        "entry_precision": 0.9991,
+        "fields": {
+          "first_author": {
+            "xml_values": 6819,
+            "accuracy_all": 0.9843,
+            "printed_values": 6796,
+            "accuracy_printed": 0.9876
+          },
+          "authors": {
+            "xml_values": 6819,
+            "accuracy_all": 0.9076,
+            "printed_values": 6404,
+            "accuracy_printed": 0.9664
+          },
+          "year": {
+            "xml_values": 6861,
+            "accuracy_all": 0.998,
+            "printed_values": 6861,
+            "accuracy_printed": 0.998
+          },
+          "title": {
+            "xml_values": 6940,
+            "accuracy_all": 0.98,
+            "printed_values": 6934,
+            "accuracy_printed": 0.9801
+          },
+          "container": {
+            "xml_values": 5002,
+            "accuracy_all": 0.994,
+            "printed_values": 4999,
+            "accuracy_printed": 0.9946
+          },
+          "volume": {
+            "xml_values": 3548,
+            "accuracy_all": 0.9755,
+            "printed_values": 3542,
+            "accuracy_printed": 0.9771
+          },
+          "issue": {
+            "xml_values": 2540,
+            "accuracy_all": 0.9906,
+            "printed_values": 2540,
+            "accuracy_printed": 0.9906
+          },
+          "first_page": {
+            "xml_values": 2571,
+            "accuracy_all": 0.949,
+            "printed_values": 2569,
+            "accuracy_printed": 0.9498
+          },
+          "last_page": {
+            "xml_values": 1858,
+            "accuracy_all": 0.9623,
+            "printed_values": 1849,
+            "accuracy_printed": 0.9659
+          },
+          "doi": {
+            "xml_values": 4717,
+            "accuracy_all": 0.9871,
+            "printed_values": 4670,
+            "accuracy_printed": 0.997
+          }
+        }
+      },
+      "all": {
+        "xml_references": 8800,
+        "parsed_references": 8792,
+        "matched": 8785,
+        "entry_recall": 0.9983,
+        "entry_precision": 0.9992,
+        "fields": {
+          "first_author": {
+            "xml_values": 8644,
+            "accuracy_all": 0.9848,
+            "printed_values": 8617,
+            "accuracy_printed": 0.9879
+          },
+          "authors": {
+            "xml_values": 8644,
+            "accuracy_all": 0.911,
+            "printed_values": 8133,
+            "accuracy_printed": 0.9683
+          },
+          "year": {
+            "xml_values": 8688,
+            "accuracy_all": 0.9976,
+            "printed_values": 8688,
+            "accuracy_printed": 0.9976
+          },
+          "title": {
+            "xml_values": 8785,
+            "accuracy_all": 0.9821,
+            "printed_values": 8777,
+            "accuracy_printed": 0.9823
+          },
+          "container": {
+            "xml_values": 6324,
+            "accuracy_all": 0.9941,
+            "printed_values": 6321,
+            "accuracy_printed": 0.9946
+          },
+          "volume": {
+            "xml_values": 4547,
+            "accuracy_all": 0.9736,
+            "printed_values": 4539,
+            "accuracy_printed": 0.9753
+          },
+          "issue": {
+            "xml_values": 3270,
+            "accuracy_all": 0.9887,
+            "printed_values": 3269,
+            "accuracy_printed": 0.989
+          },
+          "first_page": {
+            "xml_values": 3382,
+            "accuracy_all": 0.9509,
+            "printed_values": 3380,
+            "accuracy_printed": 0.9515
+          },
+          "last_page": {
+            "xml_values": 2474,
+            "accuracy_all": 0.9636,
+            "printed_values": 2462,
+            "accuracy_printed": 0.9675
+          },
+          "doi": {
+            "xml_values": 5970,
+            "accuracy_all": 0.9881,
+            "printed_values": 5921,
+            "accuracy_printed": 0.9963
+          }
+        }
+      }
+    },
+    "full": {
+      "dev": {
+        "xml_references": 1846,
+        "parsed_references": 1846,
+        "matched": 1845,
+        "entry_recall": 0.9995,
+        "entry_precision": 0.9995,
+        "fields": {
+          "first_author": {
+            "xml_values": 1825,
+            "accuracy_all": 0.9868,
+            "printed_values": 1821,
+            "accuracy_printed": 0.989
+          },
+          "authors": {
+            "xml_values": 1825,
+            "accuracy_all": 0.9238,
+            "printed_values": 1729,
+            "accuracy_printed": 0.9751
+          },
+          "year": {
+            "xml_values": 1827,
+            "accuracy_all": 0.9962,
+            "printed_values": 1827,
+            "accuracy_printed": 0.9962
+          },
+          "title": {
+            "xml_values": 1845,
+            "accuracy_all": 0.9902,
+            "printed_values": 1843,
+            "accuracy_printed": 0.9908
+          },
+          "container": {
+            "xml_values": 1322,
+            "accuracy_all": 0.9947,
+            "printed_values": 1322,
+            "accuracy_printed": 0.9947
+          },
+          "volume": {
+            "xml_values": 999,
+            "accuracy_all": 0.967,
+            "printed_values": 997,
+            "accuracy_printed": 0.9689
+          },
+          "issue": {
+            "xml_values": 730,
+            "accuracy_all": 0.9822,
+            "printed_values": 729,
+            "accuracy_printed": 0.9835
+          },
+          "first_page": {
+            "xml_values": 811,
+            "accuracy_all": 0.9568,
+            "printed_values": 811,
+            "accuracy_printed": 0.9568
+          },
+          "last_page": {
+            "xml_values": 616,
+            "accuracy_all": 0.9675,
+            "printed_values": 613,
+            "accuracy_printed": 0.9723
+          },
+          "doi": {
+            "xml_values": 1253,
+            "accuracy_all": 0.9984,
+            "printed_values": 1251,
+            "accuracy_printed": 1.0
+          }
+        }
+      },
+      "test": {
+        "xml_references": 6954,
+        "parsed_references": 6946,
+        "matched": 6940,
+        "entry_recall": 0.998,
+        "entry_precision": 0.9991,
+        "fields": {
+          "first_author": {
+            "xml_values": 6819,
+            "accuracy_all": 0.9843,
+            "printed_values": 6796,
+            "accuracy_printed": 0.9876
+          },
+          "authors": {
+            "xml_values": 6819,
+            "accuracy_all": 0.9076,
+            "printed_values": 6404,
+            "accuracy_printed": 0.9664
+          },
+          "year": {
+            "xml_values": 6861,
+            "accuracy_all": 0.998,
+            "printed_values": 6861,
+            "accuracy_printed": 0.998
+          },
+          "title": {
+            "xml_values": 6940,
+            "accuracy_all": 0.98,
+            "printed_values": 6934,
+            "accuracy_printed": 0.9801
+          },
+          "container": {
+            "xml_values": 5002,
+            "accuracy_all": 0.994,
+            "printed_values": 4999,
+            "accuracy_printed": 0.9946
+          },
+          "volume": {
+            "xml_values": 3548,
+            "accuracy_all": 0.9755,
+            "printed_values": 3542,
+            "accuracy_printed": 0.9771
+          },
+          "issue": {
+            "xml_values": 2540,
+            "accuracy_all": 0.9906,
+            "printed_values": 2540,
+            "accuracy_printed": 0.9906
+          },
+          "first_page": {
+            "xml_values": 2571,
+            "accuracy_all": 0.949,
+            "printed_values": 2569,
+            "accuracy_printed": 0.9498
+          },
+          "last_page": {
+            "xml_values": 1858,
+            "accuracy_all": 0.9623,
+            "printed_values": 1849,
+            "accuracy_printed": 0.9659
+          },
+          "doi": {
+            "xml_values": 4717,
+            "accuracy_all": 0.9888,
+            "printed_values": 4670,
+            "accuracy_printed": 0.9983
+          }
+        }
+      },
+      "all": {
+        "xml_references": 8800,
+        "parsed_references": 8792,
+        "matched": 8785,
+        "entry_recall": 0.9983,
+        "entry_precision": 0.9992,
+        "fields": {
+          "first_author": {
+            "xml_values": 8644,
+            "accuracy_all": 0.9848,
+            "printed_values": 8617,
+            "accuracy_printed": 0.9879
+          },
+          "authors": {
+            "xml_values": 8644,
+            "accuracy_all": 0.911,
+            "printed_values": 8133,
+            "accuracy_printed": 0.9683
+          },
+          "year": {
+            "xml_values": 8688,
+            "accuracy_all": 0.9976,
+            "printed_values": 8688,
+            "accuracy_printed": 0.9976
+          },
+          "title": {
+            "xml_values": 8785,
+            "accuracy_all": 0.9821,
+            "printed_values": 8777,
+            "accuracy_printed": 0.9823
+          },
+          "container": {
+            "xml_values": 6324,
+            "accuracy_all": 0.9941,
+            "printed_values": 6321,
+            "accuracy_printed": 0.9946
+          },
+          "volume": {
+            "xml_values": 4547,
+            "accuracy_all": 0.9736,
+            "printed_values": 4539,
+            "accuracy_printed": 0.9753
+          },
+          "issue": {
+            "xml_values": 3270,
+            "accuracy_all": 0.9887,
+            "printed_values": 3269,
+            "accuracy_printed": 0.989
+          },
+          "first_page": {
+            "xml_values": 3382,
+            "accuracy_all": 0.9509,
+            "printed_values": 3380,
+            "accuracy_printed": 0.9515
+          },
+          "last_page": {
+            "xml_values": 2474,
+            "accuracy_all": 0.9636,
+            "printed_values": 2462,
+            "accuracy_printed": 0.9675
+          },
+          "doi": {
+            "xml_values": 5970,
+            "accuracy_all": 0.9908,
+            "printed_values": 5921,
+            "accuracy_printed": 0.9986
+          }
+        }
+      }
+    }
+  }
+}
