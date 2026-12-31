@@ -362,7 +362,7 @@ table.catalog td:nth-child(3) {{ white-space: normal; overflow-wrap: break-word;
 
 <div class="pb"></div>
 {sec_head_html("04", "Check Against Original Pages")}
-<p>A seeded sample was drawn from the corpus and from the {len(two_column)} two-column papers, which have no XML. Each table and reference was rendered from the PDF and compared with the extracted text. Reviewer: {esc(reviewer)}. Open <code>validation/week03_review.html</code> to repeat the check.</p>
+<p>A seeded sample was drawn from the corpus and from the {len(two_column)} two-column papers, which have no XML. Each table and reference was rendered from the PDF and compared with the extracted text. Reviewer: {esc(reviewer)}.</p>
 {table(["Round", "Table values correct", "References with every field correct"], [
     ["1 (seed 2026)", ratio(round_1[0]), ratio(round_1[1])],
     ["2 (seed 2027, after fixes)", ratio(round_2[0]), ratio(round_2[1])]], widths=["34%", "30%", "36%"])}

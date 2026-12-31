@@ -8,7 +8,7 @@ Outputs:
   validation/week03_table_values_review.csv
   validation/week03_references_review.csv
   validation/week03_crops/*.png
-  validation/week03_review.html           open in a browser, crops next to values
+  .cache/week03_review.html               local browser sheet, crops next to values
 
 Verdicts already entered in the CSV files are kept when the script is run again.
 A verdict is dropped if the extracted text it was given for has changed.
@@ -129,7 +129,7 @@ def sheet(values, references):
     for image in dict.fromkeys(v["crop"] for v in values):
         group = [v for v in values if v["crop"] == image]
         parts.append(f"<section><h3>{cell(group[0]['paper_id'])}, table {cell(group[0]['table'])}, "
-                     f"page {cell(group[0]['page'])}</h3><img src='{cell(image)}'><table><tr><th>row</th><th>col</th>"
+                     f"page {cell(group[0]['page'])}</h3><img src='../validation/{cell(image)}'><table><tr><th>row</th><th>col</th>"
                      "<th>row label</th><th>column header</th><th>value</th><th>verdict</th></tr>")
         parts += ["<tr>" + "".join(f"<td>{cell(v[k])}</td>" for k in
                                    ("row", "col", "row_label", "column_header", "value", "verdict")) + "</tr>"
@@ -138,10 +138,12 @@ def sheet(values, references):
     parts.append("<h2>References</h2>")
     for ref in references:
         parts.append(f"<section><h3>{cell(ref['paper_id'])}, reference {cell(ref['ref_index'])}, "
-                     f"page {cell(ref['page'])}: {cell(ref['verdict'])}</h3><img src='{cell(ref['crop'])}'><table>")
+                     f"page {cell(ref['page'])}: {cell(ref['verdict'])}</h3><img src='../validation/{cell(ref['crop'])}'><table>")
         parts += [f"<tr><th>{f}</th><td>{cell(ref[f])}</td></tr>" for f in REF_FIELDS]
         parts.append(f"</table><p>{cell(ref['note'])}</p></section>")
-    (VALIDATION / "week03_review.html").write_text("\n".join(parts) + "\n", encoding="utf-8", newline="\n")
+    out = CACHE / "week03_review.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(parts) + "\n", encoding="utf-8", newline="\n")
 
 
 def main():

@@ -97,14 +97,14 @@ The test split is not fully untouched, so the first figures are given here too.
 
 ## Check against original pages
 
-`src/review_sample.py` draws a seeded sample from both paper sets, including the 40 two-column papers that have no XML, and renders each region from the PDF. Open `validation/week03_review.html`.
+`src/review_sample.py` draws a seeded sample from both paper sets, including the 40 two-column papers that have no XML, and renders each region from the PDF into `validation/week03_crops/`.
 
 | Round | Table values correct | References with every field correct |
 | --- | --- | --- |
 | 1 (seed 2026) | 38 of 57 | 37 of 40 |
 | 2 (seed 2027, after fixes) | 47 of 59 | 34 of 40 (344 of 360 fields) |
 
-Round 2 first measured 45 of 59. Two row labels were then corrected by a fix to the math character repair and re-checked. The check was AI-assisted; the `author_sign_off` column is for the project author.
+Round 2 first measured 45 of 59. Two row labels were then corrected by a fix to the math character repair and re-checked. Round 2 verdicts are reviewed and signed off by Patel Hetkumar Sandipbhai in `author_sign_off`; round 1 records are kept in `week03_round1_*.csv`.
 
 ## Known failures (manual review needed)
 
