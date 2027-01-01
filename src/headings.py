@@ -14,7 +14,7 @@ CAPTION_RE = re.compile(r"^(figure|fig\.|table|algorithm|listing|equation|code)\
 STATEMENT_RE = re.compile(
     r"^(theorem|lemma|proof|definition|proposition|corollary|remark|assumption|example|claim|"
     r"conjecture|observation|fact)\s+\d+(\.\d+)*\s*(\(|[.:]?$)", re.I)
-AUTHOR_MARK_RE = re.compile(r"[^\W\d_]{2}\d(?:\s*,\s*\d)*[*\u00b6\u2020]?(?=\s*(?:,|\band\b|$))")
+AUTHOR_MARK_RE = re.compile(r"[^\W\d_]{2}\d{1,3}(?:\s*,\s*\d{1,3})*[*\u00b6\u2020]?(?=\s*(?:,|\band\b|$))")
 KNOWN = {
     "abstract", "summary", "introduction", "statement of need", "background", "related work",
     "method", "methods", "methodology", "results", "discussion", "conclusion", "conclusions",
@@ -56,6 +56,9 @@ def is_candidate(line, body_size, options):
     if letters < 3 or letters < 0.55 * len(text.replace(" ", "")):
         return False
     if not (bigger or title[:1].isupper() or title[:1].isdigit() or number):
+        return False
+    # Single-token code calls (e.g. pkg::func(x)) and unbalanced parentheses are never headings.
+    if ("::" in text and len(text.split()) == 1) or text.count("(") != text.count(")"):
         return False
     # Contact details and links are bold on some title pages but are never headings.
     return not re.search(r"@|https?://|doi\.org|\b10\.\d{4,}/", text)
@@ -122,7 +125,7 @@ def detect_headings(analysis, body_size, doc_title="", options=FULL):
         for index, line in enumerate(page["lines"]):
             if is_candidate(line, body_size, options):
                 if options["filters"] and (in_table_row(line, page)
-                                           or (page_no == 1 and AUTHOR_MARK_RE.search(line.text))):
+                                           or (page_no <= 2 and AUTHOR_MARK_RE.search(line.text))):
                     continue
                 candidates.append({"page": page_no, "index": index, "lines": [line]})
     found = []
@@ -146,6 +149,16 @@ def detect_headings(analysis, body_size, doc_title="", options=FULL):
         # A bold line repeated many times is a label (for instance in tables), not a section.
         repeats = Counter(norm_title(h["text"]) for h in found)
         found = [h for h in found if repeats[norm_title(h["text"])] <= 3]
+        # A page packed with >= 10 single-word lowercase labels is a word cloud or plot, not sections.
+        lc_per_page = Counter(
+            h["page"] for h in found
+            if len(h["text"].split()) == 1 and h["text"][:1].islower() and h["text"].lower().rstrip(".:") not in KNOWN
+        )
+        found = [
+            h for h in found
+            if not (lc_per_page[h["page"]] >= 10 and len(h["text"].split()) == 1
+                    and h["text"][:1].islower() and h["text"].lower().rstrip(".:") not in KNOWN)
+        ]
     assign_levels(found)
     return found
 
