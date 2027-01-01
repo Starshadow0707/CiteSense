@@ -21,6 +21,8 @@ An end-to-end research intelligence data foundation that collects legally permit
 - **[Text & Section Extraction Report (720 Papers)](report/Extraction_Report_720_Patel_Hetkumar.pdf)** - Column-aware layout analysis, reading-order evaluation against publisher XML and PMLR two-column papers, heading ablation, failure log, manual review verdicts, and the full `P001`-`P720` extraction catalog.
 - **[Table & Reference Parsing Report (720 Papers)](report/Tables_References_Report_720_Patel_Hetkumar.pdf)** - Table and bibliography parsing, scores against publisher XML with baselines, two rounds of page checks, known failures, and the `P001`-`P720` parsing catalog.
 
+> **Interactive Full-Paper Showcase (Weeks 01 -> 02 -> 03):** Open **[`notebooks/week03_tables_and_references.ipynb` (Section 8)](notebooks/week03_tables_and_references.ipynb#8-complete-paper-showcase-weeks-01---02---03-end-to-end)** to see a complete live extraction on **`P668`** (*evolved*, 6 pages) - horizontal gallery of all PDF pages, full un-truncated section-by-section text with separated sidebar notes, formatted HTML tables (including multi-page `Table 2` with preserved row/column associations), and all 14 references with clickable DOI/URL links. Change only `PAPER_ID` (`'P001'`-`'P720'`) to inspect any paper in the corpus.
+
 > **Note on Git LFS large files:** The 720 corpus PDFs (`~301 MB`), the PDF reports, and the SciREX archive are stored via Git LFS (`.gitattributes`). GitHub's "Download ZIP" button and plain `git clone` without Git LFS download `131`-byte pointer files instead of actual binaries (causing checksum checks to fail). Run `git lfs install` before cloning and `git lfs pull` after cloning (see Section 9), or click **Download** on individual files on GitHub. Every PDF's SHA-256 checksum is recorded in [`data/corpus_inventory.csv`](data/corpus_inventory.csv).
 
 ---
@@ -193,7 +195,7 @@ Scored against publisher XML (the parsers never read it). Test split: `92` table
 
 Entry recall is `99.8%` and precision `99.9%`. Three fixes were made after the first test run (headingless bibliographies, plots read as tables, math characters), so the test split is not fully untouched; the first figures are listed in the method document.
 
-**Page check:** a seeded sample was compared with rendered page crops in two rounds. Round 2 found `47/59` table values (`45/59` before a math-character fix) and `34/40` references fully correct (reviewed and signed off by Patel Hetkumar Sandipbhai). Open failures (drawn diagrams read as tables, headers without a rule, stacked two-line rows, a few article numbers) are listed in the method document, and `284` items are flagged in [`results/tables_references_failures.csv`](results/tables_references_failures.csv).
+**Page check:** a seeded sample was compared with rendered page crops in two rounds. Round 2 found `47/59` table values (`45/59` before a math-character fix) and `37/40` references fully correct after the ISBN/article-number fix (`34/40` pre-fix snapshot); all entries are reviewed and signed off by Patel Hetkumar Sandipbhai. Open failures (drawn diagrams read as tables, headers without a rule, stacked two-line rows) are listed in the method document, and `284` items are flagged in [`results/tables_references_failures.csv`](results/tables_references_failures.csv).
 
 ---
 
