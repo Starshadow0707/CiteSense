@@ -45,7 +45,6 @@ OPEN_FAILURES = [
     ["Two printed rows joined into one", "v139_dawkins21a"],
     ["Ruled grid with the header outside the matched rules", "v151_sander22a (round 1)"],
     ["Math prime read as 0", "v162_seedat22b"],
-    ["Article number not read as a page; ISBN read as a page", "P147, P362, P566"],
     ["Journal set in typewriter italic is missed", "P576"],
     ["Compound loses its hyphen at a line break", "P503"],
 ]
