@@ -299,8 +299,9 @@ def sentences(text):
 
 
 def strip_tail(rest):
-    """Remove links, DOI labels and access notes so they are not read as venue or pages."""
+    """Remove links, DOI labels, ISBNs and access notes so they are not read as venue or pages."""
     rest = re.split(r"(?:\bdoi:\s*|\bURL\b|\bRetrieved (?:from|\w+ \d)|https?://)", rest, maxsplit=1, flags=re.I)[0]
+    rest = re.sub(r"\bISBN(?:-1[03])?:?\s*[\dXx-]{10,17}\b", "", rest, flags=re.I)
     return rest.strip(" ,;:")
 
 
@@ -348,8 +349,8 @@ def volume_issue_pages(tail, fields):
         paged = re.search(r"(?:^|[,:]\s*)" + PAGES + r"(?=\s*(?:[.,;)]|$))", after)
         if paged and re.fullmatch(YEAR, paged.group("first")) and not paged.group("last"):
             paged = None
-    if not paged and number:                         # article number: "383(6687), eabg0818"
-        article = re.match(r"^\s*[,:]\s*([A-Za-z]{1,6}\d{3,}|\d{3,})(?=\s*(?:[.,;]|$))", text[number.end():])
+    if not paged and number:                         # article number: "383(6687), eabg0818", "46(3), R1", "4, e2579v1"
+        article = re.match(r"^\s*[,:]\s*([A-Za-z]{1,6}\d+(?:v\d+)?|\d{3,})(?=\s*(?:[.,;]|$))", text[number.end():])
         if article and not re.fullmatch(YEAR, article.group(1)):
             fields["first_page"] = article.group(1)
     if paged:

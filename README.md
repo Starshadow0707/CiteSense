@@ -4,7 +4,7 @@
 <a href="https://github.com/Starshadow0707/CiteSense#gh-light-mode-only"><img src="assets/logos/citesense-logo-light.png#gh-light-mode-only" alt="CiteSense - Intelligent Research Paper Platform" width="480" /></a>
 
 <a href="https://github.com/Starshadow0707/CiteSense">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=2800&pause=1100&color=0EA5C6&center=true&vCenter=true&width=860&height=44&lines=720+CC+BY+4.0+scholarly+PDFs+across+12+research+domains;5%2C696+deduplicated+records%3A+JOSS%2C+JOSE%2C+SciREX+%26+arXiv;3%2C009+pages+%7C+4%2C604+headings+with+page+offsets+%28F1+0.978%29;9%2C349+references+%26+145+tables+parsed+with+page+links+%7C+44+pytest+checks" alt="720 CC BY 4.0 scholarly PDFs across 12 research domains. 5,696 deduplicated records: JOSS, JOSE, SciREX and arXiv. 3,009 pages and 4,604 headings with page offsets (F1 0.978). 9,349 references and 145 tables parsed with page links, 44 pytest checks." />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=2800&pause=1100&color=0EA5C6&center=true&vCenter=true&width=860&height=44&lines=720+CC+BY+4.0+scholarly+PDFs+across+12+research+domains;5%2C696+deduplicated+records%3A+JOSS%2C+JOSE%2C+SciREX+%26+arXiv;3%2C009+pages+%7C+4%2C604+headings+with+page+offsets+%28F1+0.978%29;9%2C349+references+%26+145+tables+parsed+with+page+links+%7C+48+pytest+checks" alt="720 CC BY 4.0 scholarly PDFs across 12 research domains. 5,696 deduplicated records: JOSS, JOSE, SciREX and arXiv. 3,009 pages and 4,604 headings with page offsets (F1 0.978). 9,349 references and 145 tables parsed with page links, 48 pytest checks." />
 </a>
 
 </div>
@@ -36,14 +36,15 @@ An end-to-end research intelligence data foundation that collects legally permit
 | **Human Domain Audit** | `300` reviewed papers across 3 rounds: `212/300` (`70.7%`) primary match, `233/300` (`77.7%`) top-2 match | [`results/domain_validation.json`](results/domain_validation.json) |
 | **Cross-Source Deduplication** | `20` arXiv duplicates removed; `5` JOSS version pairs (`10` records) linked; `0` duplicates in `720` PDFs | [`results/duplicate_summary.json`](results/duplicate_summary.json) |
 | **Manually Annotated Extraction Benchmark (SciREX)** | `438` full papers (`156,931` mentions); `1` train/test leak excluded; `2` `<1500`-word docs flagged; floor `Macro F1 = 0.4704` | [`results/benchmark_report.json`](results/benchmark_report.json) |
-| **PDF Header & Section Baseline** | `100.0%` DOI, `99.58%` embedded title, `97.78%` layout title, `99.95%` author surname recall, `98.61%` References | [`results/header_extraction_summary.json`](results/header_extraction_summary.json) |
-| **JOSS Metadata Reference Subset** | `115/115` publisher-metadata reference papers (`100.0%` DOI, `93.91%` year, `98.26%` layout title, `100.0%` author recall) | [`results/joss_gold_baseline_summary.json`](results/joss_gold_baseline_summary.json) |
+| **PDF Header & Section Baseline** | `100.0%` DOI, `100.0%` year, `99.58%` embedded title, `97.78%` exact / `98.47%` fuzzy-95 layout title, `99.95%` author surname recall, `98.61%` References | [`results/header_extraction_summary.json`](results/header_extraction_summary.json) |
+| **JOSS Metadata Reference Subset** | `115/115` publisher-metadata reference papers (`100.0%` DOI, `100.0%` year, `98.26%` exact / `99.13%` fuzzy-95 layout title, `100.0%` author recall) | [`results/joss_gold_baseline_summary.json`](results/joss_gold_baseline_summary.json) |
 | **Text & Section Extraction** | `3,009` pages, `4,604` headings with page offsets & bboxes; test heading F1 `0.978` (`0.981` all); `97.6%` publisher text intact; `587` logged failure entries (`56` sampled for review) | [`docs/EXTRACTION.md`](docs/EXTRACTION.md), [`results/extraction_evaluation.json`](results/extraction_evaluation.json), [`results/extraction_failures.csv`](results/extraction_failures.csv) |
 | **Multi-Column Layout Evaluation (PMLR)** | `40` two-column papers (`818` pages, `467` two-column); test split (`31`): `98.4%` headings intact, `0.36%` prose lines joined (vs `26.51%` naive), heading F1 `0.837` | [`benchmark/multicolumn/multicolumn_manifest.csv`](benchmark/multicolumn/multicolumn_manifest.csv), [`results/multicolumn_evaluation.json`](results/multicolumn_evaluation.json) |
 | **Table Parsing** | `145` tables in `94` papers (`3,447` values with row label and column header); test split: detection `94.6%` (precision `94.6%`), row and column association `83.6%` (pdfplumber default: `0.0%`) | [`docs/TABLES_REFERENCES.md`](docs/TABLES_REFERENCES.md), [`results/table_cells.csv`](results/table_cells.csv) |
-| **Reference Parsing** | `9,349` entries from `716` papers with page and character offsets; test split: entry recall `99.8%`, title `98.0%`, journal `99.5%`, DOI `99.8%` of printed values | [`results/references.csv`](results/references.csv), [`results/tables_references_evaluation.json`](results/tables_references_evaluation.json) |
+| **Reference Parsing** | `9,349` entries from `716` papers with page and character offsets; test split: entry recall `99.8%`, title `98.0%`, journal `99.5%`, first page `95.6%`, DOI `99.8%` of printed values | [`results/references.csv`](results/references.csv), [`results/tables_references_evaluation.json`](results/tables_references_evaluation.json) |
 | **Check Against Original Pages** | Round 2: `47/59` table values and `34/40` references fully correct (reviewed and signed off by Patel Hetkumar Sandipbhai) | [`validation/week03_table_values_review.csv`](validation/week03_table_values_review.csv), [`validation/week03_references_review.csv`](validation/week03_references_review.csv) |
-| **Automated Test Pipeline** | `44` unit & data-integrity checks across deduplication, taxonomy, SciREX F1 scorer, 720-PDF disk compliance, layout analysis, page offsets, table and reference parsing | [`tests/`](tests/) |
+| **Single-PDF Analyzer CLI** | Runs full Weeks 01-03 pipeline on any born-digital PDF (`paper.json`, `text.md`, `sections.csv`, `references.csv`, `tables/*.csv`, `warnings[]`) | [`src/analyze_paper.py`](src/analyze_paper.py) |
+| **Automated Test Pipeline** | `48` unit & data-integrity checks across deduplication, taxonomy, SciREX F1 scorer, 720-PDF disk compliance, layout analysis, page offsets, table/reference parsing, `analyze_paper.py` CLI, and `LICENSE` | [`tests/`](tests/) |
 
 ---
 
@@ -123,7 +124,7 @@ Implemented in [`src/dedupe.py`](src/dedupe.py) using four escalating signals:
 | **Master Inventory** ([`data/paper_inventory.csv`](data/paper_inventory.csv)) | 5,696 | 2 | 3 | Retains 2 linked exact-title JOSS version pairs (`PyAMG`, `Category Encoders`) + `20` arXiv overlaps removed upfront |
 | **Collected PDF Corpus** ([`data/corpus_inventory.csv`](data/corpus_inventory.csv)) | 720 | 0 | 1 | `0` duplicate PDFs; flags 1 companion-system pair (`P212` *Panako* and `P221` *Olaf* by Joren Six, 5-gram Jaccard `0.2416`) |
 
-The automated verification suite (`44` checks via `pytest`) splits across [`tests/test_pipeline.py`](tests/test_pipeline.py) (`12` checks: DOI prefix/case canonicalization, title accent/punctuation normalization, fuzzy review routing, 5-gram body-text overlap, exact AllPairs Jaccard candidate generation against brute force, SciREX exact-span scoring, domain taxonomy classification, disk SHA-256 checksums, page-1 DOI and CC BY 4.0 licence confirmation across all `720` PDFs, `5,696`-record inventory compliance, and README hygiene) and [`tests/test_extraction.py`](tests/test_extraction.py) (`12` checks: column reading order, wide-table protection, sidebar separation, footer removal and hyphenation repair, heading levels and offsets, text helpers, reading-order interleaving metric, per-PDF SHA-256 links, exact character-offset checks across all `4,604` headings, summary consistency, manual review verdict agreement, and zero em-dashes across project files), plus [`tests/test_tables_refs.py`](tests/test_tables_refs.py) (`20` checks: table rows, columns and associations, figure rejection, citation styles, DOI joining, math characters, page spans and output integrity).
+The automated verification suite (`48` checks via `pytest`) splits across [`tests/test_pipeline.py`](tests/test_pipeline.py) (`12` checks: DOI prefix/case canonicalization, title accent/punctuation normalization, fuzzy review routing, 5-gram body-text overlap, exact AllPairs Jaccard candidate generation against brute force, SciREX exact-span scoring, domain taxonomy classification, disk SHA-256 checksums, page-1 DOI and CC BY 4.0 licence confirmation across all `720` PDFs, `5,696`-record inventory compliance, and README hygiene), [`tests/test_extraction.py`](tests/test_extraction.py) (`12` checks: column reading order, wide-table protection, sidebar separation, footer removal and hyphenation repair, heading levels and offsets, text helpers, reading-order interleaving metric, per-PDF SHA-256 links, exact character-offset checks across all `4,604` headings, summary consistency, manual review verdict agreement, and zero em-dashes across project files), [`tests/test_tables_refs.py`](tests/test_tables_refs.py) (`20` checks: table rows, columns and associations, figure rejection, citation styles, DOI joining, math characters, page spans and output integrity), and [`tests/test_analyze_paper.py`](tests/test_analyze_paper.py) (`4` checks: end-to-end single-PDF `analyze_paper.py` output schema, early-JOSS citation-block year fallback, ISBN/article-number reference parsing, and `LICENSE` compliance).
 
 ---
 
@@ -143,12 +144,12 @@ Evaluated on all `720` collected PDFs (`pypdfium2` + `pdfplumber` page-1 layout 
 
 | Evaluation Slice | PDFs | DOI | Year | Title (Embedded) | Title (Layout) | Author Recall | Summary | Statement of Need | References |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Full Collected Corpus** | 720 | 100.0% | 92.5% | 99.58% | 97.78% | 99.95% | 92.92% | 69.86% | 98.61% |
-| **JOSS Subset** | 622 | 100.0% | 91.48% | 99.52% | 97.91% | 99.91% | 93.57% | 65.11% | 99.04% |
-| **JOSE Subset** | 98 | 100.0% | 98.98% | 100.0% | 96.94% | 99.87% | 88.78% | 100.0% | 95.92% |
-| **JOSS Metadata Reference Subset** | 115 | 100.0% | 93.91% | 99.13% | 98.26% | 100.0% | 92.17% | 60.00% | 100.0% |
+| **Full Collected Corpus** | 720 | 100.0% | 100.0% | 99.58% | 97.78% | 99.95% | 92.92% | 69.86% | 98.61% |
+| **JOSS Subset** | 622 | 100.0% | 100.0% | 99.52% | 97.91% | 99.91% | 93.57% | 65.11% | 99.04% |
+| **JOSE Subset** | 98 | 100.0% | 100.0% | 100.0% | 96.94% | 99.87% | 88.78% | 100.0% | 95.92% |
+| **JOSS Metadata Reference Subset** | 115 | 100.0% | 100.0% | 99.13% | 98.26% | 100.0% | 92.17% | 60.00% | 100.0% |
 
-*Note on year and title misses:* `53` of the `54` year misses are 2016-2017 JOSS PDFs that omit the `"Published: DD Month YYYY"` header line (using Crossref XML resolves `100%` of years); layout title misses occur primarily when titles embed inline LaTeX math symbols (`\gamma`, `\Phi`, `^3^`).
+*Note on year and title metrics:* Adding the early-JOSS sidebar citation-block fallback (`Author, (YYYY). ... Open Source`) lifted printed-year recovery from `92.5%` (`666/720`) to **`100.0%` (`720/720`)**. Under fuzzy `>= 95` matching alongside strict exact equality, layout title accuracy is **`98.47%` (`709/720`)** (`99.13%` on the 115-paper reference subset). Exact layout title misses occur primarily when titles embed inline LaTeX math symbols (`\gamma`, `\Phi`, `^3^`).
 
 ### 6.3 Full-Text and Section Extraction ([`src/extract_text.py`](src/extract_text.py))
 
@@ -159,7 +160,7 @@ Rules were tuned on a fixed dev split (`sha1(paper_id) % 5 == 0`: `152` corpus p
 | Reading order method | Corpus: publisher text intact (`524` test papers) | Two-column: headings intact (`31` test papers) | Two-column: prose lines wrongly joined |
 | :--- | ---: | ---: | ---: |
 | File order (PDFium) | 97.3% | 98.4% | 0.44% |
-| Top-to-bottom (pdfplumber default) | 77.8% | 54.1% | 26.51% |
+| `pdfplumber` default (`naive`) | 77.8% | 54.1% | 26.51% |
 | **Column-aware (this repo)** | **97.6%** | **98.4%** | **0.36%** |
 
 | Section headings against PDF bookmarks | Precision | Recall | F1 |
@@ -188,7 +189,7 @@ Scored against publisher XML (the parsers never read it). Test split: `92` table
 | Reference field (printed values) | Title | Journal or book | Year | Full authors | Volume | First page | DOI |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Without italic detection | 91.7% | 80.6% | 99.8% | 96.6% | 87.9% | 86.8% | 99.8% |
-| **This parser** | **98.0%** | **99.5%** | **99.8%** | **96.6%** | **97.7%** | **95.0%** | **99.8%** |
+| **This parser** | **98.0%** | **99.5%** | **99.8%** | **96.6%** | **97.7%** | **95.6%** | **99.8%** |
 
 Entry recall is `99.8%` and precision `99.9%`. Three fixes were made after the first test run (headingless bibliographies, plots read as tables, math characters), so the test split is not fully untouched; the first figures are listed in the method document.
 
@@ -236,17 +237,17 @@ Entry recall is `99.8%` and precision `99.9%`. Three fixes were made after the f
 
 ### Configuration, Benchmarks, Validation, Results, Docs & Notebooks
 - **Configuration:** [`config/domains.json`](config/domains.json), [`config/domain_taxonomy.csv`](config/domain_taxonomy.csv), [`config/selection.csv`](config/selection.csv), [`config/screening_log.csv`](config/screening_log.csv)
-- **Documentation:** [`docs/EXTRACTION.md`](docs/EXTRACTION.md), [`docs/TABLES_REFERENCES.md`](docs/TABLES_REFERENCES.md)
-- **Notebooks:** [`notebooks/week01_corpus_and_benchmark.ipynb`](notebooks/week01_corpus_and_benchmark.ipynb), [`notebooks/week02_text_and_section_extraction.ipynb`](notebooks/week02_text_and_section_extraction.ipynb), [`notebooks/week03_tables_and_references.ipynb`](notebooks/week03_tables_and_references.ipynb), [`notebooks/requirements.txt`](notebooks/requirements.txt)
+- **Documentation:** [`docs/EXTRACTION.md`](docs/EXTRACTION.md), [`docs/TABLES_REFERENCES.md`](docs/TABLES_REFERENCES.md), [`LICENSE`](LICENSE)
+- **Notebooks:** [`notebooks/week01_corpus_and_benchmark.ipynb`](notebooks/week01_corpus_and_benchmark.ipynb), [`notebooks/week02_text_and_section_extraction.ipynb`](notebooks/week02_text_and_section_extraction.ipynb), [`notebooks/week03_tables_and_references.ipynb`](notebooks/week03_tables_and_references.ipynb), [`notebooks/requirements.txt`](notebooks/requirements.txt) - step-by-step weekly walkthroughs with pipeline maps, executed tables/charts, Round 2 sign-off checks, and a live `analyze_paper.py` demo.
 - **Benchmarks:** [`benchmark/scirex/SOURCE.txt`](benchmark/scirex/SOURCE.txt), [`benchmark/scirex/LICENSE`](benchmark/scirex/LICENSE), [`benchmark/scirex/scirex_benchmark_manifest.csv`](benchmark/scirex/scirex_benchmark_manifest.csv), [`benchmark/scirex/scirex_rejected_docs.csv`](benchmark/scirex/scirex_rejected_docs.csv), [`benchmark/joss/joss_header_gold.jsonl`](benchmark/joss/joss_header_gold.jsonl), [`benchmark/joss/joss_benchmark_manifest.csv`](benchmark/joss/joss_benchmark_manifest.csv), [`benchmark/joss/joss_sampled_but_left_out.csv`](benchmark/joss/joss_sampled_but_left_out.csv), [`benchmark/jats/jats_manifest.csv`](benchmark/jats/jats_manifest.csv), [`benchmark/multicolumn/multicolumn_manifest.csv`](benchmark/multicolumn/multicolumn_manifest.csv)
 - **Validation:** [`validation/domain_label_review_all_rounds.csv`](validation/domain_label_review_all_rounds.csv), [`validation/REVIEW_PROTOCOL.md`](validation/REVIEW_PROTOCOL.md), [`validation/arxiv_ids_without_title_excluded.csv`](validation/arxiv_ids_without_title_excluded.csv), [`validation/extraction_manual_review.csv`](validation/extraction_manual_review.csv)
 - **Results (Inventory, Dedupe, Domains & Header Baseline):** [`results/duplicate_log.csv`](results/duplicate_log.csv), [`results/duplicate_summary.json`](results/duplicate_summary.json), [`results/duplicates_removed_log.csv`](results/duplicates_removed_log.csv), [`results/joss_version_pairs_kept.csv`](results/joss_version_pairs_kept.csv), [`results/benchmark_report.json`](results/benchmark_report.json), [`results/benchmark_split_manifest.csv`](results/benchmark_split_manifest.csv), [`results/domain_validation.json`](results/domain_validation.json), [`results/header_extraction.csv`](results/header_extraction.csv), [`results/header_extraction_summary.json`](results/header_extraction_summary.json), [`results/joss_gold_baseline_per_paper.csv`](results/joss_gold_baseline_per_paper.csv), [`results/joss_gold_baseline_summary.json`](results/joss_gold_baseline_summary.json)
 - **Results (Full-Text Extraction & Multi-Column Evaluation):** [`results/extraction_evaluation.json`](results/extraction_evaluation.json), [`results/extraction_per_paper.csv`](results/extraction_per_paper.csv), [`results/extraction_failures.csv`](results/extraction_failures.csv), [`results/section_headings.csv`](results/section_headings.csv), [`results/page_layout.csv`](results/page_layout.csv), [`results/multicolumn_evaluation.json`](results/multicolumn_evaluation.json), [`results/multicolumn_per_paper.csv`](results/multicolumn_per_paper.csv), [`results/multicolumn_failures.csv`](results/multicolumn_failures.csv), [`results/frozen_rules_run/`](results/frozen_rules_run/)
 - **Results (Tables & References):** [`results/tables_references_evaluation.json`](results/tables_references_evaluation.json), [`results/tables_index.csv`](results/tables_index.csv), [`results/table_cells.csv`](results/table_cells.csv), [`results/references.csv`](results/references.csv), [`results/table_scores.csv`](results/table_scores.csv), [`results/reference_mismatches.csv`](results/reference_mismatches.csv), [`results/twocolumn_tables_refs.csv`](results/twocolumn_tables_refs.csv), [`results/tables_references_failures.csv`](results/tables_references_failures.csv)
 - **Page check (Week 03):** [`validation/week03_table_values_review.csv`](validation/week03_table_values_review.csv), [`validation/week03_references_review.csv`](validation/week03_references_review.csv), [`validation/week03_round1_table_values.csv`](validation/week03_round1_table_values.csv), [`validation/week03_round1_references.csv`](validation/week03_round1_references.csv)
-- **Reports & Figures:** [`report/Corpus_Report_720_Patel_Hetkumar.pdf`](report/Corpus_Report_720_Patel_Hetkumar.pdf), [`report/Master_Inventory_Report_5696_Patel_Hetkumar.pdf`](report/Master_Inventory_Report_5696_Patel_Hetkumar.pdf), [`report/Extraction_Report_720_Patel_Hetkumar.pdf`](report/Extraction_Report_720_Patel_Hetkumar.pdf), [`report/Tables_References_Report_720_Patel_Hetkumar.pdf`](report/Tables_References_Report_720_Patel_Hetkumar.pdf), [`report/figures/`](report/figures/) (`fig1`-`fig4`), [`report/figures/extraction/`](report/figures/extraction/) (`fig5`-`fig7`)
-- **Source Scripts (`src/`):** `pool.py`, `collect.py`, `domains.py`, `dedupe.py`, `benchmark.py`, `extract_baseline.py`, `metadata_xml.py`, `common.py`, `make_report.py`, `fetch_jats.py`, `pdf_layout.py`, `headings.py`, `extract_text.py`, `scoring.py`, `evaluate_extraction.py`, `multicolumn.py`, `make_report_extraction.py`, `page_structure.py`, `tables.py`, `references.py`, `extract_tables_refs.py`, `jats_truth.py`, `scoring_tables.py`, `scoring_refs.py`, `evaluate_tables_refs.py`, `review_sample.py`, `make_report_tables_refs.py`
-- **Tests:** [`tests/test_pipeline.py`](tests/test_pipeline.py) (`12` tests) and [`tests/test_extraction.py`](tests/test_extraction.py) (`12` tests) and [`tests/test_tables_refs.py`](tests/test_tables_refs.py) (`20` tests) = `44` verification checks
+- **Reports & Figures:** [`report/Corpus_Report_720_Patel_Hetkumar.pdf`](report/Corpus_Report_720_Patel_Hetkumar.pdf), [`report/Master_Inventory_Report_5696_Patel_Hetkumar.pdf`](report/Master_Inventory_Report_5696_Patel_Hetkumar.pdf), [`report/Extraction_Report_720_Patel_Hetkumar.pdf`](report/Extraction_Report_720_Patel_Hetkumar.pdf), [`report/Tables_References_Report_720_Patel_Hetkumar.pdf`](report/Tables_References_Report_720_Patel_Hetkumar.pdf), [`report/figures/`](report/figures/) (`fig1`-`fig4`), [`report/figures/extraction/`](report/figures/extraction/) (`fig5`-`fig7`), [`report/figures/tables_references/`](report/figures/tables_references/) (`fig8`-`fig10`)
+- **Source Scripts (`src/`):** `pool.py`, `collect.py`, `domains.py`, `dedupe.py`, `benchmark.py`, `extract_baseline.py`, `metadata_xml.py`, `common.py`, `make_report.py`, `fetch_jats.py`, `pdf_layout.py`, `headings.py`, `extract_text.py`, `scoring.py`, `evaluate_extraction.py`, `multicolumn.py`, `make_report_extraction.py`, `page_structure.py`, `tables.py`, `references.py`, `extract_tables_refs.py`, `jats_truth.py`, `scoring_tables.py`, `scoring_refs.py`, `evaluate_tables_refs.py`, `review_sample.py`, `make_report_tables_refs.py`, `analyze_paper.py`
+- **Tests:** [`tests/test_pipeline.py`](tests/test_pipeline.py) (`12` tests), [`tests/test_extraction.py`](tests/test_extraction.py) (`12` tests), [`tests/test_tables_refs.py`](tests/test_tables_refs.py) (`20` tests), and [`tests/test_analyze_paper.py`](tests/test_analyze_paper.py) (`4` tests) = `48` verification checks
 
 ---
 
@@ -263,11 +264,14 @@ Entry recall is `99.8%` and precision `99.9%`. Three fixes were made after the f
 - `data/extracted/D01..D12/` - `720` extracted JSON records with page offsets, section headings, and bounding boxes
 - `benchmark/jats/` & `benchmark/multicolumn/` - Pinned JATS XML (`720` entries) and PMLR two-column (`40` papers) manifests
 - `docs/EXTRACTION.md` - Extraction pipeline, JSON schema, evaluation method, and failure codes
-- `notebooks/` - Walkthrough notebooks (`week01_corpus_and_benchmark.ipynb`, `week02_text_and_section_extraction.ipynb`)
+- `notebooks/` - Walkthrough notebooks (`week01_corpus_and_benchmark.ipynb`, `week02_text_and_section_extraction.ipynb`, `week03_tables_and_references.ipynb`)
 - `report/Extraction_Report_720_Patel_Hetkumar.pdf` & `report/figures/extraction/` - Full-text extraction report (Git LFS) and `fig5`-`fig7`
 - `results/` - Additional extraction outputs (`extraction_*`, `multicolumn_*`, `section_headings.csv`, `page_layout.csv`, `frozen_rules_run/`)
-- `src/` - Additional layout/extraction modules (`fetch_jats.py`, `pdf_layout.py`, `headings.py`, `extract_text.py`, `scoring.py`, `evaluate_extraction.py`, `multicolumn.py`, `make_report_extraction.py`)
-- `tests/test_extraction.py` & `validation/extraction_manual_review.csv` - `12` extraction tests and `56` manual review verdicts
+- `src/` - Additional layout/extraction modules (`fetch_jats.py`, `pdf_layout.py`, `headings.py`, `extract_text.py`, `scoring.py`, `evaluate_extraction.py`, `multicolumn.py`, `make_report_extraction.py`, `analyze_paper.py`)
+- `tests/test_extraction.py`, `tests/test_analyze_paper.py`, & `validation/extraction_manual_review.csv` - `12` extraction tests, `4` CLI/license/ref tests, and `56` manual review verdicts
+- `LICENSE` - MIT license with third-party data attribution
+
+*Note on the tree SVG above:* it reflects the 27-script layout prior to adding `LICENSE`, `src/analyze_paper.py`, and `tests/test_analyze_paper.py` (`28` scripts and `48` tests total).
 
 **Week 03 paths:**
 - `data/parsed/D01..D12/` - `720` JSON records with tables and references
@@ -303,7 +307,12 @@ python src/extract_tables_refs.py     # Tables and references with page links
 python src/evaluate_tables_refs.py    # Scores against publisher XML, with baselines
 python src/review_sample.py           # Page crops for the manual check (keeps entered verdicts)
 python src/make_report_tables_refs.py # Table and reference report (needs Edge or Chrome)
-pytest -v tests                       # Run 44 unit & end-to-end verification tests (needs LFS files)
+python src/analyze_paper.py path/to/paper.pdf --out output  # Analyze any single born-digital PDF
+pytest -v tests                       # Run 48 unit & end-to-end verification tests (needs LFS files)
 ```
 
-Pass `--fetch` to [`src/pool.py`](src/pool.py) to re-clone and parse upstream XML metadata from the pinned `joss-papers` and `jose-papers` commits. Interactive walkthrough notebooks are stored in [`notebooks/`](notebooks/) (`pip install -r notebooks/requirements.txt`).
+Pass `--fetch` to [`src/pool.py`](src/pool.py) to re-clone and parse upstream XML metadata from the pinned `joss-papers` and `jose-papers` commits. Interactive step-by-step weekly walkthrough notebooks are stored in [`notebooks/`](notebooks/) (`pip install -r notebooks/requirements.txt`).
+
+## 10. License
+
+Original CiteSense code, scripts, notebooks, and documentation are released under the [MIT License](LICENSE). Third-party scholarly datasets retain their respective licences (JOSS/JOSE: CC BY 4.0; SciREX annotations: Apache-2.0; PMLR papers: CC BY 4.0; arXiv metadata: CC0).

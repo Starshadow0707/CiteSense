@@ -28,6 +28,10 @@ from common import (
 
 DOI_RE = re.compile(r"10\.\d{4,9}/[-._;()/:a-z0-9]+", re.I)
 PUBLISHED_RE = re.compile(r"Published:\s*\d{1,2}\s*[A-Za-z]+\s*(\d{4})")
+CITATION_YEAR_RE = re.compile(
+    r"(?:et\s+al\.?|[^\n,]{1,40}),\s*\(((?:19|20)\d\d)\)\.\s.{5,260}?Open\s+Source",
+    re.S | re.I,
+)
 SUMMARY_RE = re.compile(r"(?m)^\s*(?:\d+\.?\s*)?Summary\b", re.I)
 NEED_RE = re.compile(r"(?m)^\s*(?:\d+\.?\s*)?Statement of [Nn]eed\b", re.I)
 REFS_RE = re.compile(r"(?m)^\s*(?:\d+\.?\s*)?(?:References|Bibliography)\b", re.I)
@@ -80,6 +84,10 @@ def extract_one(args):
 
     doi_hit = DOI_RE.search(p1_text)
     year_hit = PUBLISHED_RE.search(p1_text)
+    year_source = "published_line" if year_hit else ""
+    if not year_hit:
+        year_hit = CITATION_YEAR_RE.search(p1_text)
+        year_source = "citation_block" if year_hit else ""
     embedded = PdfReader(path).metadata
     title_embedded = (embedded.title or "") if embedded else ""
 
@@ -109,7 +117,9 @@ def extract_one(args):
         "pages": pages,
         "doi_ok": int(norm_doi(doi_found) == norm_doi(paper["doi"])),
         "year_ok": int(year_found == paper["year"]),
+        "year_source": year_source,
         "title_layout_ok": int(lay_norm == exp_norm),
+        "title_layout_fuzzy95": int(fuzz.ratio(lay_norm, exp_norm) >= 95),
         "title_embedded_ok": int(emb_norm == exp_norm),
         "title_layout_similarity": round(fuzz.ratio(lay_norm, exp_norm)),
         "n_authors": len(authors),
@@ -131,7 +141,7 @@ def summarize(rows):
         return {}
     metrics = {}
     for field in (
-        "doi_ok", "year_ok", "title_layout_ok", "title_embedded_ok",
+        "doi_ok", "year_ok", "title_layout_ok", "title_layout_fuzzy95", "title_embedded_ok",
         "has_summary", "has_statement_of_need", "has_references",
     ):
         correct = sum(r[field] for r in rows)
